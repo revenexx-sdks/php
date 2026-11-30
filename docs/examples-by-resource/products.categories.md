@@ -94,7 +94,6 @@ $result = $productsCategories->productsCategoriesCreate(
         'sync_owner' => 'erp-nightly'
     ], // optional
     parentId: '', // optional
-    path: 'tools/power_tools/cordless_drills', // optional
     position: 1, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
@@ -174,6 +173,31 @@ $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsCategoriesEmptyTrash();
 ```
+
+## products-categories-products
+
+List a category's products
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\ProductsCategories;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$productsCategories = new ProductsCategories($client);
+
+$result = $productsCategories->productsCategoriesProducts(
+    categoryId: '',
+    limit: 1, // optional
+    offset: 1, // optional
+    includeDescendants: true // optional
+);```
 
 ## products-categories-rules-preview
 
@@ -307,7 +331,6 @@ $result = $productsCategories->productsCategoriesUpdate(
         'sync_owner' => 'erp-nightly'
     ], // optional
     parentId: '', // optional
-    path: 'tools/power_tools/cordless_drills', // optional
     position: 1, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional

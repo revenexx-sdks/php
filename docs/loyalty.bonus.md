@@ -126,11 +126,14 @@ POST https://api.revenexx.com/v1/loyalty/bonus-agreements/{id}/forfeit
 POST https://api.revenexx.com/v1/loyalty/bonus-agreements/{id}/pay
 ```
 
+** What is recorded follows the tenant setting `bonus_payout`: the reference (`reference`, the default), the reference and the amount paid (`amount`), or nothing (`off`: the payout is recorded outside and the route refuses). **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+| paid_amount | number | The amount paid out. Required when the payout is recorded with its amount, refused otherwise. |  |
 | payout_ref | string | The credit note or payment. |  |
 
 
@@ -214,7 +217,7 @@ GET https://api.revenexx.com/v1/loyalty/turnover-entries/{id}
 POST https://api.revenexx.com/v1/loyalty/turnover-imports
 ```
 
-** At most 500 rows, each one line under its own reference. From the first imported line an agreement counts imported lines only. **
+** At most 500 rows, each one line under its own reference. An agreement counting shop orders switches on its first imported line: to imported lines only, or to both when the tenant setting `turnover_counting` is `both`. When the tenant counts shop orders only, such a line is refused (`counts_shop_orders`). A line may name the shop order it invoices (`order_id`); counting both, that order then counts once, as the ERP states it. **
 
 ### Parameters
 

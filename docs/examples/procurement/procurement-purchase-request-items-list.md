@@ -15,5 +15,6 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestItemsList(
     limit: 1, // optional
     offset: 1, // optional
-    order: '' // optional
+    order: '', // optional
+    externalId: 'BANF-0004711' // optional
 );```

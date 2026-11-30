@@ -56,7 +56,9 @@ final class AdsRulesTest extends TestCase
     public function testMethodAdsRulesDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "",
+            "status" => "deleted");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

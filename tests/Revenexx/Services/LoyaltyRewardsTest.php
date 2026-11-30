@@ -103,7 +103,10 @@ final class LoyaltyRewardsTest extends TestCase
     public function testMethodLoyaltyRewardsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -118,7 +121,8 @@ final class LoyaltyRewardsTest extends TestCase
     public function testMethodLoyaltyRewardsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

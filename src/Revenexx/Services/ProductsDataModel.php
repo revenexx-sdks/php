@@ -1389,6 +1389,7 @@ class ProductsDataModel extends Service
      * @param ?bool $localizable
      * @param ?bool $scopable
      * @param ?bool $isUnique
+     * @param ?bool $isRequired
      * @param ?bool $isFilterable
      * @param ?bool $usableInGrid
      * @param ?string $validation
@@ -1406,7 +1407,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $entityType = null, ?string $entityRef = null, ?string $type = null, ?string $groupId = null, ?bool $localizable = null, ?bool $scopable = null, ?bool $isUnique = null, ?bool $isFilterable = null, ?bool $usableInGrid = null, ?string $validation = null, ?string $config = null, ?string $labels = null, ?int $position = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function productsAttributesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $entityType = null, ?string $entityRef = null, ?string $type = null, ?string $groupId = null, ?bool $localizable = null, ?bool $scopable = null, ?bool $isUnique = null, ?bool $isRequired = null, ?bool $isFilterable = null, ?bool $usableInGrid = null, ?string $validation = null, ?string $config = null, ?string $labels = null, ?int $position = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1462,6 +1463,10 @@ class ProductsDataModel extends Service
 
         if (!is_null($isUnique)) {
             $apiParams['is_unique'] = $isUnique;
+        }
+
+        if (!is_null($isRequired)) {
+            $apiParams['is_required'] = $isRequired;
         }
 
         if (!is_null($isFilterable)) {
@@ -1558,6 +1563,7 @@ class ProductsDataModel extends Service
      * @param ?array $externalRefs
      * @param ?string $groupId
      * @param ?bool $isFilterable
+     * @param ?bool $isRequired
      * @param ?bool $isUnique
      * @param ?array $labels
      * @param ?bool $localizable
@@ -1571,7 +1577,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesCreate(string $code, string $type, ?bool $active = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?bool $usableInGrid = null, ?array $validation = null): array
+    public function productsAttributesCreate(string $code, string $type, ?bool $active = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?bool $usableInGrid = null, ?array $validation = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1598,6 +1604,10 @@ class ProductsDataModel extends Service
 
         if (!is_null($isFilterable)) {
             $apiParams['is_filterable'] = $isFilterable;
+        }
+
+        if (!is_null($isRequired)) {
+            $apiParams['is_required'] = $isRequired;
         }
 
         if (!is_null($isUnique)) {
@@ -1748,6 +1758,7 @@ class ProductsDataModel extends Service
      * @param ?array $externalRefs
      * @param ?string $groupId
      * @param ?bool $isFilterable
+     * @param ?bool $isRequired
      * @param ?bool $isUnique
      * @param ?array $labels
      * @param ?bool $localizable
@@ -1762,7 +1773,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesUpdate(string $id, ?bool $active = null, ?string $code = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $type = null, ?bool $usableInGrid = null, ?array $validation = null): array
+    public function productsAttributesUpdate(string $id, ?bool $active = null, ?string $code = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $type = null, ?bool $usableInGrid = null, ?array $validation = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1792,6 +1803,10 @@ class ProductsDataModel extends Service
 
         if (!is_null($isFilterable)) {
             $apiParams['is_filterable'] = $isFilterable;
+        }
+
+        if (!is_null($isRequired)) {
+            $apiParams['is_required'] = $isRequired;
         }
 
         if (!is_null($isUnique)) {
@@ -2208,6 +2223,46 @@ class ProductsDataModel extends Service
 
         return $this->client->call(
             Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Measures again every product of this family whose stored completeness was
+     * taken against requirements other than the family's current ones (RAD-375).
+     * A change to a family's required attributes measures what fits its own call
+     * and leaves the rest to this route and to the nightly `measure-completeness`
+     * schedule. Only a measurement that changed is written, and
+     * `product.completeness_changed` is published only for a score that moved.
+     *
+     * A large family does NOT finish in one call: the run stops when its
+     * wall-clock budget is spent and answers `done: false` with the `cursor` to
+     * send back, so drive it in a loop until `done` is true.
+     *
+     * @param string $id
+     * @param ?string $cursor
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsFamiliesCompleteness(string $id, ?string $cursor = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/products/families/{id}/completeness'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['cursor'] = $cursor;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
             $apiParams

@@ -53,7 +53,9 @@ final class CampaignsBudgetsTest extends TestCase
     public function testMethodCampaignsBudgetsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "",
+            "status" => "deleted");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

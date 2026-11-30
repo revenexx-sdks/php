@@ -10,6 +10,8 @@ use Revenexx\Enums\Condition;
 use Revenexx\Enums\Effect;
 use Revenexx\Enums\ApproverType;
 use Revenexx\Enums\ProcurementPurchaseRequestItemsCreateType;
+use Revenexx\Enums\Unmatched;
+use Revenexx\Enums\BudgetBasis;
 use Revenexx\Enums\ProcurementVocabulariesGetName;
 
 class Procurement extends Service
@@ -728,10 +730,11 @@ class Procurement extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?string $externalId
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestItemsList(?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function procurementPurchaseRequestItemsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $externalId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -753,6 +756,10 @@ class Procurement extends Service
             $apiParams['order'] = $order;
         }
 
+        if (!is_null($externalId)) {
+            $apiParams['external_id'] = $externalId;
+        }
+
         $apiHeaders = [];
 
         return $this->client->call(
@@ -769,6 +776,8 @@ class Procurement extends Service
      * @param float $quantity
      * @param ?array $configuration
      * @param ?string $costCenter
+     * @param ?string $externalId
+     * @param ?array $externalRefs
      * @param ?float $lineTotal
      * @param ?array $metadata
      * @param ?int $position
@@ -776,6 +785,8 @@ class Procurement extends Service
      * @param ?array $product
      * @param ?string $productId
      * @param ?string $sku
+     * @param ?array $sourceData
+     * @param ?string $sourceSyncedAt
      * @param ?float $taxAmount
      * @param ?float $taxRate
      * @param ?ProcurementPurchaseRequestItemsCreateType $type
@@ -785,7 +796,7 @@ class Procurement extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestItemsCreate(string $name, string $purchaseRequestId, float $quantity, ?array $configuration = null, ?string $costCenter = null, ?float $lineTotal = null, ?array $metadata = null, ?int $position = null, ?string $positionText = null, ?array $product = null, ?string $productId = null, ?string $sku = null, ?float $taxAmount = null, ?float $taxRate = null, ?ProcurementPurchaseRequestItemsCreateType $type = null, ?string $unit = null, ?float $unitPrice = null, ?array $userData = null): array
+    public function procurementPurchaseRequestItemsCreate(string $name, string $purchaseRequestId, float $quantity, ?array $configuration = null, ?string $costCenter = null, ?string $externalId = null, ?array $externalRefs = null, ?float $lineTotal = null, ?array $metadata = null, ?int $position = null, ?string $positionText = null, ?array $product = null, ?string $productId = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxAmount = null, ?float $taxRate = null, ?ProcurementPurchaseRequestItemsCreateType $type = null, ?string $unit = null, ?float $unitPrice = null, ?array $userData = null): array
     {
         $apiPath = str_replace(
             [],
@@ -799,6 +810,8 @@ class Procurement extends Service
         $apiParams['quantity'] = $quantity;
         $apiParams['configuration'] = $configuration;
         $apiParams['cost_center'] = $costCenter;
+        $apiParams['external_id'] = $externalId;
+        $apiParams['external_refs'] = $externalRefs;
 
         if (!is_null($lineTotal)) {
             $apiParams['line_total'] = $lineTotal;
@@ -812,6 +825,8 @@ class Procurement extends Service
         $apiParams['product'] = $product;
         $apiParams['product_id'] = $productId;
         $apiParams['sku'] = $sku;
+        $apiParams['source_data'] = $sourceData;
+        $apiParams['source_synced_at'] = $sourceSyncedAt;
 
         if (!is_null($taxAmount)) {
             $apiParams['tax_amount'] = $taxAmount;
@@ -898,6 +913,8 @@ class Procurement extends Service
      * @param string $id
      * @param ?array $configuration
      * @param ?string $costCenter
+     * @param ?string $externalId
+     * @param ?array $externalRefs
      * @param ?float $lineTotal
      * @param ?array $metadata
      * @param ?string $name
@@ -908,6 +925,8 @@ class Procurement extends Service
      * @param ?string $purchaseRequestId
      * @param ?float $quantity
      * @param ?string $sku
+     * @param ?array $sourceData
+     * @param ?string $sourceSyncedAt
      * @param ?float $taxAmount
      * @param ?float $taxRate
      * @param ?ProcurementPurchaseRequestItemsCreateType $type
@@ -917,7 +936,7 @@ class Procurement extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestItemsUpdate(string $id, ?array $configuration = null, ?string $costCenter = null, ?float $lineTotal = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $positionText = null, ?array $product = null, ?string $productId = null, ?string $purchaseRequestId = null, ?float $quantity = null, ?string $sku = null, ?float $taxAmount = null, ?float $taxRate = null, ?ProcurementPurchaseRequestItemsCreateType $type = null, ?string $unit = null, ?float $unitPrice = null, ?array $userData = null): array
+    public function procurementPurchaseRequestItemsUpdate(string $id, ?array $configuration = null, ?string $costCenter = null, ?string $externalId = null, ?array $externalRefs = null, ?float $lineTotal = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $positionText = null, ?array $product = null, ?string $productId = null, ?string $purchaseRequestId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxAmount = null, ?float $taxRate = null, ?ProcurementPurchaseRequestItemsCreateType $type = null, ?string $unit = null, ?float $unitPrice = null, ?array $userData = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -929,6 +948,8 @@ class Procurement extends Service
         $apiParams['id'] = $id;
         $apiParams['configuration'] = $configuration;
         $apiParams['cost_center'] = $costCenter;
+        $apiParams['external_id'] = $externalId;
+        $apiParams['external_refs'] = $externalRefs;
 
         if (!is_null($lineTotal)) {
             $apiParams['line_total'] = $lineTotal;
@@ -954,6 +975,8 @@ class Procurement extends Service
             $apiParams['quantity'] = $quantity;
         }
         $apiParams['sku'] = $sku;
+        $apiParams['source_data'] = $sourceData;
+        $apiParams['source_synced_at'] = $sourceSyncedAt;
 
         if (!is_null($taxAmount)) {
             $apiParams['tax_amount'] = $taxAmount;
@@ -988,10 +1011,11 @@ class Procurement extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?string $externalId
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestsList(?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function procurementPurchaseRequestsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $externalId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1013,10 +1037,100 @@ class Procurement extends Service
             $apiParams['order'] = $order;
         }
 
+        if (!is_null($externalId)) {
+            $apiParams['external_id'] = $externalId;
+        }
+
         $apiHeaders = [];
 
         return $this->client->call(
             Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * What the Cockpit's CSV import of purchase requests calls (RAD-433). Each
+     * row finds a request by the first of `id`, `number`, `external_id` it
+     * carries and is held to every rule of the correction address: the state
+     * columns and their stamps, what the request was submitted for, the settled
+     * spend of a decided request and the addresses of an ordered one are refused
+     * with that address's codes. A row whose key names no request fails with
+     * `request_not_found` (a purchase request is created by submitting a cart,
+     * where its rules, approvals and budget are decided), unless the run sends
+     * `unmatched: "history"`: then it is taken over as a request that ended in
+     * another system — ordered, declined or cancelled, with its own number,
+     * stamps and totals, marked `imported_at` — and nothing a submission or a
+     * decision does follows (no budget, no approval, no order, no announcement).
+     * A row that says what is stored is `unchanged`. One row per request per
+     * batch (`duplicate_in_batch`). 1 to 100 rows per call (400 `batch_too_large`
+     * / `invalid_batch`); rows the call has no time left for are answered
+     * `not_processed`.
+     *
+     * @param array $rows
+     * @param ?bool $dryRun
+     * @param ?Unmatched $unmatched
+     * @throws RevenexxException
+     * @return array
+     */
+    public function procurementPurchaseRequestsImport(array $rows, ?bool $dryRun = null, ?Unmatched $unmatched = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/procurement/purchase-requests/import'
+        );
+
+        $apiParams = [];
+        $apiParams['rows'] = $rows;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        if (!is_null($unmatched)) {
+            $apiParams['unmatched'] = $unmatched;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Removes a request that holds no lines and no approvals — one nothing was
+     * submitted, reserved or signed for (RAD-427). A request with lines or
+     * approvals is refused with 409 `request_has_lines` /
+     * `request_has_approvals`, `details: { lines, approvals }`: cancel it
+     * instead. Answers `{ deleted: true, id }`.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function procurementPurchaseRequestsDelete(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/procurement/purchase-requests/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -1052,14 +1166,20 @@ class Procurement extends Service
     /**
      * @param string $id
      * @param ?array $billingAddress
+     * @param ?BudgetBasis $budgetBasis
      * @param ?array $buyer
      * @param ?string $cartId
      * @param ?string $channelId
      * @param ?string $contactId
      * @param ?string $currency
      * @param ?string $customerOrderNumber
+     * @param ?bool $discountIncludesZeroRated
+     * @param ?array $discounts
+     * @param ?string $externalId
      * @param ?string $externalRef
+     * @param ?array $externalRefs
      * @param ?float $grandTotal
+     * @param ?string $importedAt
      * @param ?int $itemCount
      * @param ?array $metadata
      * @param ?string $number
@@ -1069,13 +1189,15 @@ class Procurement extends Service
      * @param ?array $shipping
      * @param ?array $shippingAddress
      * @param ?float $shippingTotal
+     * @param ?array $sourceData
+     * @param ?string $sourceSyncedAt
      * @param ?float $subtotal
      * @param ?float $taxTotal
      * @param ?array $userData
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestsUpdate(string $id, ?array $billingAddress = null, ?array $buyer = null, ?string $cartId = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?float $grandTotal = null, ?int $itemCount = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?array $payment = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?float $shippingTotal = null, ?float $subtotal = null, ?float $taxTotal = null, ?array $userData = null): array
+    public function procurementPurchaseRequestsUpdate(string $id, ?array $billingAddress = null, ?BudgetBasis $budgetBasis = null, ?array $buyer = null, ?string $cartId = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?bool $discountIncludesZeroRated = null, ?array $discounts = null, ?string $externalId = null, ?string $externalRef = null, ?array $externalRefs = null, ?float $grandTotal = null, ?string $importedAt = null, ?int $itemCount = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?array $payment = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?float $shippingTotal = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $subtotal = null, ?float $taxTotal = null, ?array $userData = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1086,6 +1208,7 @@ class Procurement extends Service
         $apiParams = [];
         $apiParams['id'] = $id;
         $apiParams['billing_address'] = $billingAddress;
+        $apiParams['budget_basis'] = $budgetBasis;
         $apiParams['buyer'] = $buyer;
         $apiParams['cart_id'] = $cartId;
         $apiParams['channel_id'] = $channelId;
@@ -1095,11 +1218,16 @@ class Procurement extends Service
             $apiParams['currency'] = $currency;
         }
         $apiParams['customer_order_number'] = $customerOrderNumber;
+        $apiParams['discount_includes_zero_rated'] = $discountIncludesZeroRated;
+        $apiParams['discounts'] = $discounts;
+        $apiParams['external_id'] = $externalId;
         $apiParams['external_ref'] = $externalRef;
+        $apiParams['external_refs'] = $externalRefs;
 
         if (!is_null($grandTotal)) {
             $apiParams['grand_total'] = $grandTotal;
         }
+        $apiParams['imported_at'] = $importedAt;
 
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
@@ -1118,6 +1246,8 @@ class Procurement extends Service
         if (!is_null($shippingTotal)) {
             $apiParams['shipping_total'] = $shippingTotal;
         }
+        $apiParams['source_data'] = $sourceData;
+        $apiParams['source_synced_at'] = $sourceSyncedAt;
 
         if (!is_null($subtotal)) {
             $apiParams['subtotal'] = $subtotal;

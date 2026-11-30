@@ -5,7 +5,7 @@
 GET https://api.revenexx.com/v1/journeys/journeys
 ```
 
-** Every journey of this tenant, without the trash unless `trashed` asks for it. Filter `?status=live`, `?campaign_ref=` for the journeys a campaign claimed (the calendar reads `live_from`/`live_until`). **
+** Every journey of this tenant, without the trash unless `trashed` asks for it. Filter `?status=live`, `?campaign_ref=` for the journeys a campaign claimed (the calendar reads `live_from`/`live_until`), `running_from`/`running_to` for the journeys live at some moment of a period, `created_from`/`created_to` for those created in it, `audience_id` and `audience_code` for those that name an audience. These are read from at most 1000 candidate rows, newest change first; `capped: true` in the answer says the read was cut and the oldest may be missing. **
 
 ### Parameters
 
@@ -15,6 +15,12 @@ GET https://api.revenexx.com/v1/journeys/journeys
 | offset | integer | Row offset for pagination (default 0). |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. |  |
 | trashed | string | `exclude` (default) leaves the trash out, `only` is the trash itself, `include` lists both. |  |
+| running_from | string | Keep journeys live at some moment from this day on: not archived before it (`live_until`). A date is the whole day, UTC; a date-time is taken as it is. |  |
+| running_to | string | Keep journeys live at some moment up to this day: went live (`live_from`) on or before it. A paused journey counts as live until it is archived. |  |
+| created_from | string | Keep journeys created on or after this day. |  |
+| created_to | string | Keep journeys created on or before this day. |  |
+| audience_id | string | Keep journeys that name this audience: an audience trigger on it, or an add-to-audience step in the live or draft version — what audiences lists as where it is used. Send `audience_code` with it: an audience trigger may name its audience by code alone. |  |
+| audience_code | string | Keep journeys that name the audience by this code: an audience trigger or an add-to-audience step naming it. With `audience_id` as well, a journey naming either answers. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
 | name | string | Keep only rows whose `name` equals this. |  |
 | description | string | Keep only rows whose `description` equals this. |  |
@@ -260,6 +266,20 @@ POST https://api.revenexx.com/v1/journeys/journeys/{id}/run
 
 
 ```http request
+GET https://api.revenexx.com/v1/journeys/journeys/{id}/story
+```
+
+** The trigger, every step in travel order and the goal as sentences ("Startet, wenn …", "Dann warten: 90 Tage"), each with the gaps it still has and the action that fills them; a Startklar checklist (label, state ok/warning/error, message, action) and a count of what is done and open; and `lines` for a list without a canvas. Worded in the caller language. Decides nothing — publishing refuses on the same problems. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| version | string | `draft` (default: the draft, else the live version), `live`, or a number. |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/journeys/journeys/{id}/timeline
 ```
 
@@ -270,4 +290,19 @@ GET https://api.revenexx.com/v1/journeys/journeys/{id}/timeline
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/journeys/summary
+```
+
+** For the Cockpit's marketing start page „Was steht an?“: running automations and the people inside as a KPI, paused automations that still hold people as something that needs attention, the busiest running automations as ongoing items. Plain strings in the language of `lang` or Accept-Language (de unless en). The `from`/`to` window the start page sends is accepted and has no effect: an automation has no date to plan. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the texts; Accept-Language otherwise. |  |
+| from | string | Start of the start page's window; not used. |  |
+| to | string | End of the start page's window; not used. |  |
 

@@ -6,6 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
+use Revenexx\Enums\Lang;
 
 final class MailingsHealthTest extends TestCase
 {
@@ -28,6 +29,21 @@ final class MailingsHealthTest extends TestCase
             ->andReturn($data);
 
         $response = $this->mailingsHealth->mailingsHealthRead(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMailingsHealthSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsHealth->mailingsHealthSummary(
         );
 
         $this->assertSame($data, $response);

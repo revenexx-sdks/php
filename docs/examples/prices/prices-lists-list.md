@@ -4,6 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\Prices;
 use Revenexx\Enums\PriceListStatus;
+use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListTaxBasis;
 use Revenexx\Enums\PriceListTrashed;
 
@@ -22,6 +23,7 @@ $result = $prices->pricesListsList(
     description: 'The list every buyer falls back to.', // optional
     currency: 'EUR', // optional
     status: PriceListStatus::ACTIVE(), // optional
+    kind: PriceListKind::STANDARD(), // optional
     priority: 1, // optional
     isDefault: true, // optional
     taxBasis: PriceListTaxBasis::NET(), // optional

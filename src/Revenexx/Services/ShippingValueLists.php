@@ -576,10 +576,12 @@ class ShippingValueLists extends Service
     }
 
     /**
-     * Everything but the code and the base flag. A factor sent for the BASE unit
-     * is refused rather than silently ignored: it reads as 1 because every other
-     * factor is relative to it, so changing it would rescale the whole table
-     * without touching another row.
+     * Everything but the code and the base flag. A CHANGED factor for the BASE
+     * unit is refused rather than silently ignored: it reads as 1 because every
+     * other factor is relative to it, so changing it would rescale the whole
+     * table without touching another row. The base unit's factor sent back as it
+     * reads (1) is no change and is accepted, so the record read and sent back
+     * whole is saved.
      *
      * @param string $id
      * @param ?bool $active

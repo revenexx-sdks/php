@@ -13,6 +13,6 @@ $client = (new Client())
 $customers = new Customers($client);
 
 $result = $customers->customersAuthOtpConfirm(
-    secret: '',
-    userId: ''
+    email: 'einkauf@example.com',
+    secret: ''
 );```

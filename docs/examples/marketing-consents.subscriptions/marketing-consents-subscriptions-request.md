@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsSubscriptionsRequestSource;
 
 $client = (new Client())
@@ -17,8 +17,19 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsRequest(
     subscriptionType: 'newsletter',
     address: '', // optional
+    attribution: [
+        'click_id' => 'EAIaIQobChMI',
+        'click_id_kind' => 'gclid',
+        'consent' => [
+            'ads' => true,
+            'analytics' => true,
+            'policy_version' => '2026-10'
+        ],
+        'utm_medium' => 'cpc',
+        'utm_source' => 'google'
+    ], // optional
     campaignRef: '7a8b9c0d-0000-4000-8000-000000000000', // optional
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     consentTextId: '', // optional
     contactId: '', // optional
     email: 'anna.berger@example.com', // optional

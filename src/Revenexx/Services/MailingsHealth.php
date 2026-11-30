@@ -6,6 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
+use Revenexx\Enums\Lang;
 
 class MailingsHealth extends Service
 {
@@ -33,6 +34,54 @@ class MailingsHealth extends Service
         );
 
         $apiParams = [];
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * For the Cockpit's marketing start page „Was steht an?“: mails sent this
+     * month (tenant time zone) as a KPI with how many are scheduled; the
+     * complaint alert of the sending health and mails that failed in the last 14
+     * days as things that need attention; the scheduled mails whose send time
+     * lies in the window `from`…`to` (today … today + 14 days by default),
+     * dated in the tenant time zone, and mails being sent or prepared now as
+     * `ongoing`. Plain strings in the language of `lang` or Accept-Language (de
+     * unless en).
+     *
+     * @param ?Lang $lang
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function mailingsHealthSummary(?Lang $lang = null, ?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/mailings/summary'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($lang)) {
+            $apiParams['lang'] = $lang;
+        }
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
 
         $apiHeaders = [];
 

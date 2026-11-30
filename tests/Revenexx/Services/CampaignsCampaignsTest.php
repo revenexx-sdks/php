@@ -7,10 +7,12 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
+use Revenexx\Enums\AttributionModel;
 use Revenexx\Enums\GoalMetric;
 use Revenexx\Enums\CampaignsCampaignsCreateStatus;
 use Revenexx\Enums\AssetApp;
-use Revenexx\Enums\Model;
+use Revenexx\Enums\CampaignsCampaignsPerformanceModel;
+use Revenexx\Enums\Lang;
 
 final class CampaignsCampaignsTest extends TestCase
 {
@@ -48,7 +50,6 @@ final class CampaignsCampaignsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsCreate(
-            "",
             ""
         );
 
@@ -73,7 +74,10 @@ final class CampaignsCampaignsTest extends TestCase
     public function testMethodCampaignsCampaignsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -88,7 +92,8 @@ final class CampaignsCampaignsTest extends TestCase
     public function testMethodCampaignsCampaignsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -149,6 +154,23 @@ final class CampaignsCampaignsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodCampaignsCampaignsCollect(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->campaignsCampaigns->campaignsCampaignsCollect(
+            "",
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodCampaignsCampaignsDetach(): void
     {
 
@@ -168,7 +190,10 @@ final class CampaignsCampaignsTest extends TestCase
     public function testMethodCampaignsCampaignsLinks(): void
     {
 
-        $data = array();
+        $data = array(
+            "campaign_id" => "",
+            "url" => "",
+            "utm" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -186,7 +211,12 @@ final class CampaignsCampaignsTest extends TestCase
     public function testMethodCampaignsCampaignsPerformance(): void
     {
 
-        $data = array();
+        $data = array(
+            "assets" => array(),
+            "budget" => array(),
+            "campaign_id" => "",
+            "figures" => array(),
+            "model" => "first_touch");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -210,6 +240,65 @@ final class CampaignsCampaignsTest extends TestCase
 
         $response = $this->campaignsCampaigns->campaignsCampaignsRestore(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCampaignsCampaignsResults(): void
+    {
+
+        $data = array(
+            "campaign_id" => "",
+            "channels" => array(),
+            "started" => true,
+            "view" => array());
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->campaignsCampaigns->campaignsCampaignsResults(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCampaignsCampaignsWorkspace(): void
+    {
+
+        $data = array(
+            "audience" => array(),
+            "campaign_id" => "",
+            "channels" => array(),
+            "open_points" => array(),
+            "steps" => array());
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->campaignsCampaigns->campaignsCampaignsWorkspace(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCampaignsCampaignsSummary(): void
+    {
+
+        $data = array(
+            "attention" => array(),
+            "kpis" => array(),
+            "upcoming" => array());
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->campaignsCampaigns->campaignsCampaignsSummary(
         );
 
         $this->assertSame($data, $response);

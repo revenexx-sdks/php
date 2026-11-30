@@ -29,10 +29,11 @@ class MailingsRecipients extends Service
      * @param ?string $reason
      * @param ?string $market
      * @param ?string $messageId
+     * @param ?string $variantId
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsRecipientsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $mailingId = null, ?string $contactId = null, ?string $email = null, ?string $outcome = null, ?string $reason = null, ?string $market = null, ?string $messageId = null): array
+    public function mailingsRecipientsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $mailingId = null, ?string $contactId = null, ?string $email = null, ?string $outcome = null, ?string $reason = null, ?string $market = null, ?string $messageId = null, ?string $variantId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -84,6 +85,10 @@ class MailingsRecipients extends Service
 
         if (!is_null($messageId)) {
             $apiParams['message_id'] = $messageId;
+        }
+
+        if (!is_null($variantId)) {
+            $apiParams['variant_id'] = $variantId;
         }
 
         $apiHeaders = [];

@@ -53,6 +53,21 @@ final class ReviewsReviewsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodReviewsReviewsBackfillProducts(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->reviewsReviews->reviewsReviewsBackfillProducts(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodReviewsReviewsEmptyTrash(): void
     {
 
@@ -71,7 +86,10 @@ final class ReviewsReviewsTest extends TestCase
     public function testMethodReviewsReviewsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -86,7 +104,8 @@ final class ReviewsReviewsTest extends TestCase
     public function testMethodReviewsReviewsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

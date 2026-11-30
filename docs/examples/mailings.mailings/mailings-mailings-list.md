@@ -27,5 +27,10 @@ $result = $mailingsMailings->mailingsMailingsList(
     templateKey: '', // optional
     starter: '', // optional
     timezoneMode: '', // optional
-    duplicatedFromId: '' // optional
+    duplicatedFromId: '', // optional
+    abStatus: '', // optional
+    sentFrom: '2026-11-01', // optional
+    sentTo: '2026-11-30', // optional
+    scheduledFrom: '2026-12-01', // optional
+    scheduledTo: '2026-12-14' // optional
 );```

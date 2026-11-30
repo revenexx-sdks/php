@@ -15,6 +15,7 @@ $paymentsLedger = new PaymentsLedger($client);
 $result = $paymentsLedger->paymentsWebhooksIngest(
     provider: 'stripe',
     id: , // optional
+    receivedAt: , // optional
     request: [], // optional
     verified:  // optional
 );```

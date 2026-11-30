@@ -15,6 +15,51 @@ class CustomersFollowUps extends Service
     }
 
     /**
+     * Changes who does a follow-up (`assignee`), when it is due (`due_at`) and
+     * when it was done (`done_at`) — the address every Cockpit surface edits an
+     * entry through. Send only what changes; `null` clears a field: a cleared
+     * `done_at` reopens the follow-up, a cleared `due_at` makes it a plain entry
+     * again. What was filed stays as filed: `contact_id`, `organization_id`,
+     * `kind`, `name`, `subject`, `payload`, `actor` and `occurred_at` — and the
+     * store's `id` and `created_at` — are accepted when sent back exactly as
+     * stored (a form echoing the whole entry) and refused when they differ. Only
+     * a follow-up — a task, or an entry that has a due date once this write
+     * lands — can carry `done_at`. A write that changes nothing answers the
+     * entry as it is.
+     *
+     * @param string $id
+     * @param ?string $assignee
+     * @param ?string $doneAt
+     * @param ?string $dueAt
+     * @throws RevenexxException
+     * @return array
+     */
+    public function customersContactEventsUpdate(string $id, ?string $assignee = null, ?string $doneAt = null, ?string $dueAt = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/customers/contact_events/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['assignee'] = $assignee;
+        $apiParams['done_at'] = $doneAt;
+        $apiParams['due_at'] = $dueAt;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * A follow-up — a task, or any entry with a due date — is done: `done_at`
      * is set and it leaves every list of open tasks. The entry stays on the
      * timeline as it was filed. Done twice answers the entry as it is.

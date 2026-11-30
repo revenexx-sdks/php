@@ -72,7 +72,10 @@ final class AdsAccountsTest extends TestCase
     public function testMethodAdsAccountsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -87,7 +90,8 @@ final class AdsAccountsTest extends TestCase
     public function testMethodAdsAccountsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

@@ -22,6 +22,28 @@ $result = $quotesPricing->quotesPricingExpire(
     data: []
 );```
 
+## quotes-pricing-sync-follow-ups
+
+Carry follow-ups over to customers
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\QuotesPricing;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$quotesPricing = new QuotesPricing($client);
+
+$result = $quotesPricing->quotesPricingSyncFollowUps(
+    limit: 1 // optional
+);```
+
 ## quotes-pricing-remove-item
 
 Take a position off a quote being shaped
@@ -65,6 +87,7 @@ $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingFollowUp(
     id: '',
+    assignee: 'VK-04711', // optional
     followUpAt: '2026-10-25' // optional
 );```
 
@@ -141,10 +164,12 @@ $result = $quotesPricing->quotesPricingItem(
     id: '',
     itemId: '',
     discountPercent: 8, // optional
+    effectiveDiscountPercent: 8, // optional
     leadTimeDays: 1, // optional
     priceReason: PriceReason::VOLUME(), // optional
     quantity: 12, // optional
-    quotedPrice: 980 // optional
+    quotedPrice: 980, // optional
+    unitPrice: 980 // optional
 );```
 
 ## quotes-pricing-price

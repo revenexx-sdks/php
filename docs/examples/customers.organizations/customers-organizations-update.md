@@ -17,9 +17,11 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsUpdate(
     id: '',
+    allowedPaymentMethods: ["novalnet","invoice"], // optional
     balance: 12450.75, // optional
     balanceDue: 320, // optional
     branche: 'Maschinenbau', // optional
+    claimedCustomerNumber: '10042', // optional
     creditLimit: 5000, // optional
     creditLimitMode: CreditLimitMode::LIMITED(), // optional
     customerNumber: 'K-10042', // optional

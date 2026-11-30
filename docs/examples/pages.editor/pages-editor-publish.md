@@ -14,6 +14,7 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorPublish(
     pageId: '',
+    actor: [], // optional
     force: true, // optional
     label: 'Autumn campaign' // optional
 );```

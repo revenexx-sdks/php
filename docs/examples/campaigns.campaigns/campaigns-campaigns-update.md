@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CampaignsCampaigns;
+use Revenexx\Enums\AttributionModel;
 use Revenexx\Enums\GoalMetric;
 use Revenexx\Enums\CampaignsCampaignsCreateStatus;
 
@@ -16,7 +17,10 @@ $campaignsCampaigns = new CampaignsCampaigns($client);
 
 $result = $campaignsCampaigns->campaignsCampaignsUpdate(
     id: '',
+    attributionModel: AttributionModel::FIRSTTOUCH(), // optional
+    audienceIds: , // optional
     code: '', // optional
+    compareCampaignId: '', // optional
     currency: '', // optional
     description: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional

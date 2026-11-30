@@ -21,7 +21,9 @@ final class AdsVocabulariesTest extends TestCase
     public function testMethodAdsVocabulariesList(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "vocabularies" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -36,7 +38,10 @@ final class AdsVocabulariesTest extends TestCase
     public function testMethodAdsVocabulariesGet(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "name" => "",
+            "values" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

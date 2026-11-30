@@ -22,6 +22,7 @@ use Revenexx\Enums\ReturnBehaviour;
 use Revenexx\Enums\PromotionsPromotionsCreateStatus;
 use Revenexx\Enums\PromotionsPromotionsCopyParts;
 use Revenexx\Enums\When;
+use Revenexx\Enums\Lang;
 
 class PromotionsPromotions extends Service
 {
@@ -1410,6 +1411,8 @@ class PromotionsPromotions extends Service
      * @param ?int $offset
      * @param ?string $order
      * @param ?Trashed $trashed
+     * @param ?string $runningFrom
+     * @param ?string $runningTo
      * @param ?string $id
      * @param ?string $code
      * @param ?string $name
@@ -1426,7 +1429,7 @@ class PromotionsPromotions extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?Trashed $trashed = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $description = null, ?string $reach = null, ?string $status = null, ?string $effectiveState = null, ?string $priority = null, ?string $exclusive = null, ?string $groupId = null, ?string $searchBestCombination = null, ?string $conditionMatch = null, ?string $campaignRef = null): array
+    public function promotionsPromotionsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?Trashed $trashed = null, ?string $runningFrom = null, ?string $runningTo = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $description = null, ?string $reach = null, ?string $status = null, ?string $effectiveState = null, ?string $priority = null, ?string $exclusive = null, ?string $groupId = null, ?string $searchBestCombination = null, ?string $conditionMatch = null, ?string $campaignRef = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1450,6 +1453,14 @@ class PromotionsPromotions extends Service
 
         if (!is_null($trashed)) {
             $apiParams['trashed'] = $trashed;
+        }
+
+        if (!is_null($runningFrom)) {
+            $apiParams['running_from'] = $runningFrom;
+        }
+
+        if (!is_null($runningTo)) {
+            $apiParams['running_to'] = $runningTo;
         }
 
         if (!is_null($id)) {
@@ -1515,7 +1526,6 @@ class PromotionsPromotions extends Service
     }
 
     /**
-     * @param string $code
      * @param string $name
      * @param ?mixed $audienceChannels
      * @param ?mixed $audienceRoles
@@ -1524,6 +1534,7 @@ class PromotionsPromotions extends Service
      * @param ?int $budgetRedemptions
      * @param ?string $campaignRef
      * @param ?string $channelId
+     * @param ?string $code
      * @param ?ConditionMatch $conditionMatch
      * @param ?string $currency
      * @param ?string $deletedAt
@@ -1533,11 +1544,15 @@ class PromotionsPromotions extends Service
      * @param ?string $endsAt
      * @param ?bool $exclusive
      * @param ?string $groupId
+     * @param ?string $labelId
      * @param ?mixed $labels
      * @param ?int $limitPerContact
      * @param ?int $limitPerOrganization
      * @param ?mixed $metadata
      * @param ?int $priority
+     * @param ?mixed $productIds
+     * @param ?mixed $productSkus
+     * @param ?mixed $productSync
      * @param ?string $purgeAt
      * @param ?string $purgeBlockedReason
      * @param ?Reach $reach
@@ -1554,10 +1569,11 @@ class PromotionsPromotions extends Service
      * @param ?string $template
      * @param ?string $timezone
      * @param ?string $trashBatch
+     * @param ?bool $whileInStock
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsCreate(string $code, string $name, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?int $priority = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null): array
+    public function promotionsPromotionsCreate(string $name, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1566,7 +1582,6 @@ class PromotionsPromotions extends Service
         );
 
         $apiParams = [];
-        $apiParams['code'] = $code;
         $apiParams['name'] = $name;
 
         if (!is_null($audienceChannels)) {
@@ -1585,6 +1600,10 @@ class PromotionsPromotions extends Service
         $apiParams['campaign_ref'] = $campaignRef;
         $apiParams['channel_id'] = $channelId;
 
+        if (!is_null($code)) {
+            $apiParams['code'] = $code;
+        }
+
         if (!is_null($conditionMatch)) {
             $apiParams['condition_match'] = $conditionMatch;
         }
@@ -1599,6 +1618,7 @@ class PromotionsPromotions extends Service
             $apiParams['exclusive'] = $exclusive;
         }
         $apiParams['group_id'] = $groupId;
+        $apiParams['label_id'] = $labelId;
 
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
@@ -1612,6 +1632,18 @@ class PromotionsPromotions extends Service
 
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
+        }
+
+        if (!is_null($productIds)) {
+            $apiParams['product_ids'] = $productIds;
+        }
+
+        if (!is_null($productSkus)) {
+            $apiParams['product_skus'] = $productSkus;
+        }
+
+        if (!is_null($productSync)) {
+            $apiParams['product_sync'] = $productSync;
         }
         $apiParams['purge_at'] = $purgeAt;
         $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
@@ -1650,6 +1682,10 @@ class PromotionsPromotions extends Service
         $apiParams['template'] = $template;
         $apiParams['timezone'] = $timezone;
         $apiParams['trash_batch'] = $trashBatch;
+
+        if (!is_null($whileInStock)) {
+            $apiParams['while_in_stock'] = $whileInStock;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1827,12 +1863,16 @@ class PromotionsPromotions extends Service
      * @param ?string $endsAt
      * @param ?bool $exclusive
      * @param ?string $groupId
+     * @param ?string $labelId
      * @param ?mixed $labels
      * @param ?int $limitPerContact
      * @param ?int $limitPerOrganization
      * @param ?mixed $metadata
      * @param ?string $name
      * @param ?int $priority
+     * @param ?mixed $productIds
+     * @param ?mixed $productSkus
+     * @param ?mixed $productSync
      * @param ?string $purgeAt
      * @param ?string $purgeBlockedReason
      * @param ?Reach $reach
@@ -1849,10 +1889,11 @@ class PromotionsPromotions extends Service
      * @param ?string $template
      * @param ?string $timezone
      * @param ?string $trashBatch
+     * @param ?bool $whileInStock
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsUpdate(string $id, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?string $name = null, ?int $priority = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null): array
+    public function promotionsPromotionsUpdate(string $id, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?string $name = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1897,6 +1938,7 @@ class PromotionsPromotions extends Service
             $apiParams['exclusive'] = $exclusive;
         }
         $apiParams['group_id'] = $groupId;
+        $apiParams['label_id'] = $labelId;
 
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
@@ -1914,6 +1956,18 @@ class PromotionsPromotions extends Service
 
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
+        }
+
+        if (!is_null($productIds)) {
+            $apiParams['product_ids'] = $productIds;
+        }
+
+        if (!is_null($productSkus)) {
+            $apiParams['product_skus'] = $productSkus;
+        }
+
+        if (!is_null($productSync)) {
+            $apiParams['product_sync'] = $productSync;
         }
         $apiParams['purge_at'] = $purgeAt;
         $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
@@ -1952,6 +2006,10 @@ class PromotionsPromotions extends Service
         $apiParams['template'] = $template;
         $apiParams['timezone'] = $timezone;
         $apiParams['trash_batch'] = $trashBatch;
+
+        if (!is_null($whileInStock)) {
+            $apiParams['while_in_stock'] = $whileInStock;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2259,6 +2317,55 @@ class PromotionsPromotions extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * For the Cockpit's marketing start page „Was steht an?“: the promotions
+     * running now (with how many are scheduled and how many ended this month) and
+     * this month's revenue of orders with a promotion, each order once, as KPIs;
+     * drafts meant to run by the end of the window but not released, and running
+     * promotions whose discount budget is used up or nearly so, as things that
+     * need attention; released promotions starting or ending inside the window as
+     * upcoming. Plain strings in the language of `lang` or Accept-Language (de
+     * unless en). Days are read in each promotion's time zone, Berlin when it
+     * names none.
+     *
+     * @param ?Lang $lang
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function promotionsPromotionsSummary(?Lang $lang = null, ?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/promotions/summary'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($lang)) {
+            $apiParams['lang'] = $lang;
+        }
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
 
         $apiHeaders = [];
 

@@ -33,6 +33,40 @@ final class MailingsVariantsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodMailingsVariantsCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsVariants->mailingsVariantsCreate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMailingsVariantsDelete(): void
+    {
+
+        $data = array(
+            "deleted" => true,
+            "id" => "");
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsVariants->mailingsVariantsDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodMailingsVariantsGet(): void
     {
 
@@ -44,6 +78,39 @@ final class MailingsVariantsTest extends TestCase
 
         $response = $this->mailingsVariants->mailingsVariantsGet(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMailingsVariantsUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsVariants->mailingsVariantsUpdate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMailingsVariantsWin(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsVariants->mailingsVariantsWin(
+            "",
+            array()
         );
 
         $this->assertSame($data, $response);

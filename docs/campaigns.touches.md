@@ -19,6 +19,7 @@ GET https://api.revenexx.com/v1/campaigns/touches
 | campaign_id | string | Keep only rows whose `campaign_id` equals this. |  |
 | kind | string | Keep only rows whose `kind` equals this. |  |
 | ref | string | Keep only rows whose `ref` equals this. |  |
+| variant_id | string | Keep only rows whose `variant_id` equals this. |  |
 | contact_id | string | Keep only rows whose `contact_id` equals this. |  |
 | session_key | string | Keep only rows whose `session_key` equals this. |  |
 | order_id | string | Keep only rows whose `order_id` equals this. |  |

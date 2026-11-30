@@ -15,5 +15,6 @@ $pages = new Pages($client);
 $result = $pages->pagesTemplateAssignmentsPut(
     resourceType: '',
     resourceId: '',
-    pageSlug: 'product-detail'
+    pageSlug: 'product-detail',
+    actor: [] // optional
 );```

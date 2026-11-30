@@ -33,7 +33,12 @@ $result = $mailingsMailings->mailingsMailingsList(
     templateKey: '', // optional
     starter: '', // optional
     timezoneMode: '', // optional
-    duplicatedFromId: '' // optional
+    duplicatedFromId: '', // optional
+    abStatus: '', // optional
+    sentFrom: '2026-11-01', // optional
+    sentTo: '2026-11-30', // optional
+    scheduledFrom: '2026-12-01', // optional
+    scheduledTo: '2026-12-14' // optional
 );```
 
 ## mailings-mailings-create
@@ -45,6 +50,7 @@ Write a mailing down as a draft
 
 use Revenexx\Client;
 use Revenexx\Services\MailingsMailings;
+use Revenexx\Enums\AbWinnerRule;
 use Revenexx\Enums\Starter;
 use Revenexx\Enums\TimezoneMode;
 
@@ -58,6 +64,9 @@ $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsCreate(
     name: '',
+    abTestShare: 1, // optional
+    abWaitHours: 1, // optional
+    abWinnerRule: AbWinnerRule::OPENRATE(), // optional
     audienceId: '', // optional
     campaignRef: '', // optional
     currency: '', // optional
@@ -173,6 +182,7 @@ Change a mailing
 
 use Revenexx\Client;
 use Revenexx\Services\MailingsMailings;
+use Revenexx\Enums\AbWinnerRule;
 use Revenexx\Enums\Starter;
 use Revenexx\Enums\TimezoneMode;
 
@@ -186,6 +196,9 @@ $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsUpdate(
     id: '',
+    abTestShare: 1, // optional
+    abWaitHours: 1, // optional
+    abWinnerRule: AbWinnerRule::OPENRATE(), // optional
     audienceId: '', // optional
     campaignRef: '', // optional
     currency: '', // optional
@@ -205,6 +218,51 @@ $result = $mailingsMailings->mailingsMailingsUpdate(
     templateKey: '', // optional
     timezoneMode: TimezoneMode::TENANT(), // optional
     voucherBatchId: '' // optional
+);```
+
+## mailings-mailings-ab-split
+
+Read what a test share would mean in contacts
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MailingsMailings;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$mailingsMailings = new MailingsMailings($client);
+
+$result = $mailingsMailings->mailingsMailingsAbSplit(
+    id: '',
+    share: 10 // optional
+);```
+
+## mailings-mailings-ab-test
+
+Read the A/B test as a sentence with contact counts
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MailingsMailings;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$mailingsMailings = new MailingsMailings($client);
+
+$result = $mailingsMailings->mailingsMailingsAbTest(
+    id: ''
 );```
 
 ## mailings-mailings-archive
@@ -298,6 +356,28 @@ $result = $mailingsMailings->mailingsMailingsDuplicate(
     data: []
 );```
 
+## mailings-mailings-inbox
+
+Read the line a mail client shows for a mailing
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MailingsMailings;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$mailingsMailings = new MailingsMailings($client);
+
+$result = $mailingsMailings->mailingsMailingsInbox(
+    id: ''
+);```
+
 ## mailings-mailings-preview
 
 Render a mailing as one recipient sees it
@@ -325,7 +405,8 @@ $result = $mailingsMailings->mailingsMailingsPreview(
     firstName: '', // optional
     lastName: '', // optional
     locale: '', // optional
-    market: '' // optional
+    market: '', // optional
+    variantId: '' // optional
 );```
 
 ## mailings-mailings-reach
@@ -420,7 +501,8 @@ $result = $mailingsMailings->mailingsMailingsTest(
     id: '',
     locale: '', // optional
     market: '', // optional
-    recipients: [] // optional
+    recipients: [], // optional
+    variantId: '' // optional
 );```
 
 ## mailings-mailings-unarchive

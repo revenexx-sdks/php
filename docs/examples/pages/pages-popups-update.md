@@ -14,6 +14,7 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPopupsUpdate(
     id: '',
+    actor: [], // optional
     campaignRef: '', // optional
     label: 'Newsletter-Anmeldung Winter', // optional
     metadata: [], // optional

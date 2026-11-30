@@ -14,6 +14,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthHandoff(
     handoffKey: '',
+    actingRep: 'REP-01', // optional
     contactId: '', // optional
-    email: 'einkauf@example.com' // optional
+    email: 'einkauf@example.com', // optional
+    impersonationId: '' // optional
 );```

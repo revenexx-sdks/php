@@ -197,7 +197,13 @@ class Carts extends Service
      * else is defaulted: the name 'Cart', status 'active', both totals 0, and the
      * currency from the market's `default_currency` setting — resolved once and
      * WRITTEN to the cart, so every amount the cart ever holds is read in the
-     * code it was opened in. No column of a cart is unique, so one owner may hold
+     * code it was opened in. The market: a cart opened with `X-Revenexx-Market`
+     * belongs to that market — the platform's scope assignment, read back
+     * through `?select=*,scopes`, and what decides which market's settings,
+     * retention included, the cart runs on. Without the header the cart belongs
+     * to no market and is global. The code is trimmed and lowercased; a header
+     * that is no market code leaves the cart global. Whether the tenant has that
+     * market is not checked. No column of a cart is unique, so one owner may hold
      * as many carts as they like — unless the tenant's `multi_cart_enabled` is
      * off, in which case a second ACTIVE cart for the same owner answers 409
      * naming the cart that already exists, because a storefront that hit that
@@ -450,14 +456,14 @@ class Carts extends Service
      * to the organization, with how the order arrived and the operator's note in
      * `metadata` (`on_behalf`, `ordering_channel`, `note`, `opened_at`). Every
      * rule of carts.create applies unchanged — the currency resolved once and
-     * written, and a second active cart refused with 409 while
-     * `multi_cart_enabled` is off. The cart is never made current, so the buyer's
-     * own basket stays where it was. Lines follow through carts.items.priced,
-     * which prices them for this customer as the shop would; the checkout is the
-     * one every stored cart takes, procurement's submit-cart, which applies the
-     * customer's approval rules and budgets and places the order. A request
-     * acting FOR a contact is refused with 403: a buyer opens their own carts
-     * through carts.create.
+     * written, the market taken from `X-Revenexx-Market`, and a second active
+     * cart refused with 409 while `multi_cart_enabled` is off. The cart is never
+     * made current, so the buyer's own basket stays where it was. Lines follow
+     * through carts.items.priced, which prices them for this customer as the shop
+     * would; the checkout is the one every stored cart takes, procurement's
+     * submit-cart, which applies the customer's approval rules and budgets and
+     * places the order. A request acting FOR a contact is refused with 403: a
+     * buyer opens their own carts through carts.create.
      *
      * @param string $contactId
      * @param ?CartOrderingChannel $channel
@@ -582,15 +588,15 @@ class Carts extends Service
      * cart-maintenance sweep removes on a retention window: clearing out
      * abandoned guest carts is the main thing anyone deletes a cart for, and a
      * merged cart's lines were COPIED into the target, which still holds them.
-     * What the delete does NOT take with it is the trail: `merged_into_cart_id`
-     * is a plain uuid column and not a foreign key, so deleting a cart that other
-     * carts were merged INTO leaves those carts pointing at a row that no longer
-     * exists, and nothing refuses the delete or clears the pointer — the
-     * retention sweep does the same, so this is a property of the column and not
-     * of this route. For a cart a buyer simply walked away from, carts.abandon
-     * keeps the row and the funnel; for deleting on a retention window, the
-     * cart-maintenance sweep does it per market and can be asked first with
-     * `dry_run`.
+     * Deleting a cart that other carts were merged INTO is not refused either:
+     * `merged_into_cart_id` is a foreign key with ON DELETE SET NULL, so those
+     * carts stay 'merged' and their pointer is cleared to null — the retention
+     * sweep does the same, so this is a property of the column and not of this
+     * route. Each of them is an update of its row, so each publishes a
+     * `cart.updated` that no caller wrote. For a cart a buyer simply walked away
+     * from, carts.abandon keeps the row and the funnel; for deleting on a
+     * retention window, the cart-maintenance sweep does it per market and can be
+     * asked first with `dry_run`.
      *
      * @param string $id
      * @param ?string $sessionKey
@@ -676,14 +682,15 @@ class Carts extends Service
      * either derived or a lifecycle move, and both are deliberately out of reach
      * here — `item_count` and `subtotal` are recomputed from the lines,
      * `status` travels through the action routes (activate, abandon, reopen,
-     * order, merge) so that every transition is guarded, and `market_id` is the
-     * platform's scope on the row rather than a column this app writes. A payload
-     * carrying none of the four answers 400 rather than storing nothing quietly,
-     * so a caller never believes an ignored field was saved. The owner is not
-     * updatable either: a guest cart becomes a customer's through carts.claim.
-     * One of the four has a guard behind it: `currency` re-denominates every
-     * amount in the cart, lines included, so it is accepted only while the cart
-     * holds no money and answers 409 once it does.
+     * order, merge) so that every transition is guarded, and a cart's market is
+     * the platform's scope assignment, set when the cart is opened, rather than a
+     * field of the row. A payload carrying none of the four answers 400 rather
+     * than storing nothing quietly, so a caller never believes an ignored field
+     * was saved. The owner is not updatable either: a guest cart becomes a
+     * customer's through carts.claim. One of the four has a guard behind it:
+     * `currency` re-denominates every amount in the cart, lines included, so it
+     * is accepted only while the cart holds no money and answers 409 once it
+     * does.
      *
      * @param string $id
      * @param ?string $sessionKey

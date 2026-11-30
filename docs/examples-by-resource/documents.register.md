@@ -11,6 +11,7 @@ use Revenexx\Client;
 use Revenexx\Services\DocumentsRegister;
 use Revenexx\Enums\DocumentsDocumentsListSource;
 use Revenexx\Enums\Visibility;
+use Revenexx\Enums\DocumentTrashedMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -43,6 +44,13 @@ $result = $documentsRegister->documentsDocumentsList(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
+    deletedAt: '2026-01-01T12:00:00Z', // optional
+    deletedBy: 'ops@example.test', // optional
+    deletedById: '', // optional
+    trashBatch: '', // optional
+    purgeAt: '2026-01-01T12:00:00Z', // optional
+    purgeBlockedReason: '', // optional
+    trashed: DocumentTrashedMode::EXCLUDE(), // optional
     limit: 50, // optional
     offset: 0, // optional
     order: 'created_at.desc' // optional
@@ -104,9 +112,53 @@ $result = $documentsRegister->documentsDocumentsCreate(
     visibility: DocumentVisibility::CUSTOMER() // optional
 );```
 
+## documents-documents-empty-trash
+
+Delete every document in the trash for good
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\DocumentsRegister;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$documentsRegister = new DocumentsRegister($client);
+
+$result = $documentsRegister->documentsDocumentsEmptyTrash(
+    data: []
+);```
+
+## documents-documents-purge
+
+Delete for good what outlived the trash retention
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\DocumentsRegister;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$documentsRegister = new DocumentsRegister($client);
+
+$result = $documentsRegister->documentsDocumentsPurge(
+    data: []
+);```
+
 ## documents-documents-delete
 
-Remove one document from the register
+Move one document to the trash, or delete a trashed one for good
 
 ```php
 <?php
@@ -224,5 +276,27 @@ $client = (new Client())
 $documentsRegister = new DocumentsRegister($client);
 
 $result = $documentsRegister->documentsDocumentsLink(
+    id: ''
+);```
+
+## documents-documents-restore
+
+Take one document back out of the trash
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\DocumentsRegister;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$documentsRegister = new DocumentsRegister($client);
+
+$result = $documentsRegister->documentsDocumentsRestore(
     id: ''
 );```

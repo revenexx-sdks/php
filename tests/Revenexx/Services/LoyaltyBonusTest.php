@@ -152,7 +152,10 @@ final class LoyaltyBonusTest extends TestCase
     public function testMethodLoyaltyBonusProgress(): void
     {
 
-        $data = array();
+        $data = array(
+            "agreement_id" => "",
+            "bars" => array(),
+            "tiers" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

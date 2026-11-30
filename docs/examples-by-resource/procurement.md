@@ -509,7 +509,8 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestItemsList(
     limit: 1, // optional
     offset: 1, // optional
-    order: '' // optional
+    order: '', // optional
+    externalId: 'BANF-0004711' // optional
 );```
 
 ## procurement-purchase-request-items-create
@@ -537,6 +538,11 @@ $result = $procurement->procurementPurchaseRequestItemsCreate(
     quantity: 9.99,
     configuration: [], // optional
     costCenter: '', // optional
+    externalId: 'BANF-0004711', // optional
+    externalRefs: [
+        'business-central' => 'BANF-0004711',
+        'coupa' => 'REQ-88231'
+    ], // optional
     lineTotal: 9.99, // optional
     metadata: [], // optional
     position: 1, // optional
@@ -544,6 +550,14 @@ $result = $procurement->procurementPurchaseRequestItemsCreate(
     product: [], // optional
     productId: '', // optional
     sku: '', // optional
+    sourceData: [
+        'etag' => 'W/"JzQ0O0c2"',
+        'raw' => [
+            'Status' => 'Released'
+        ],
+        'system' => 'business-central'
+    ], // optional
+    sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
     type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
@@ -619,6 +633,11 @@ $result = $procurement->procurementPurchaseRequestItemsUpdate(
     id: '',
     configuration: [], // optional
     costCenter: '', // optional
+    externalId: 'BANF-0004711', // optional
+    externalRefs: [
+        'business-central' => 'BANF-0004711',
+        'coupa' => 'REQ-88231'
+    ], // optional
     lineTotal: 9.99, // optional
     metadata: [], // optional
     name: '', // optional
@@ -629,6 +648,14 @@ $result = $procurement->procurementPurchaseRequestItemsUpdate(
     purchaseRequestId: '', // optional
     quantity: 9.99, // optional
     sku: '', // optional
+    sourceData: [
+        'etag' => 'W/"JzQ0O0c2"',
+        'raw' => [
+            'Status' => 'Released'
+        ],
+        'system' => 'business-central'
+    ], // optional
+    sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
     type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
@@ -658,7 +685,55 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestsList(
     limit: 1, // optional
     offset: 1, // optional
-    order: '' // optional
+    order: '', // optional
+    externalId: 'BANF-0004711' // optional
+);```
+
+## procurement-purchase-requests-import
+
+Import purchase-request corrections from a file — each row judged as PUT /procurement/purchase-requests/{id} judges it, with a dry run
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Procurement;
+use Revenexx\Enums\Unmatched;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$procurement = new Procurement($client);
+
+$result = $procurement->procurementPurchaseRequestsImport(
+    rows: [],
+    dryRun: true, // optional
+    unmatched: Unmatched::REJECT() // optional
+);```
+
+## procurement-purchase-requests-delete
+
+Delete a purchase request
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Procurement;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$procurement = new Procurement($client);
+
+$result = $procurement->procurementPurchaseRequestsDelete(
+    id: ''
 );```
 
 ## procurement-purchase-requests-get
@@ -692,6 +767,7 @@ Update a purchase request
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
+use Revenexx\Enums\BudgetBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -704,14 +780,23 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestsUpdate(
     id: '',
     billingAddress: [], // optional
+    budgetBasis: BudgetBasis::DISCOUNTED(), // optional
     buyer: [], // optional
     cartId: '', // optional
     channelId: '', // optional
     contactId: '', // optional
     currency: '', // optional
     customerOrderNumber: '', // optional
+    discountIncludesZeroRated: true, // optional
+    discounts: [], // optional
+    externalId: 'BANF-0004711', // optional
     externalRef: '', // optional
+    externalRefs: [
+        'business-central' => 'BANF-0004711',
+        'coupa' => 'REQ-88231'
+    ], // optional
     grandTotal: 9.99, // optional
+    importedAt: '2026-01-01T12:00:00Z', // optional
     itemCount: 1, // optional
     metadata: [], // optional
     number: '', // optional
@@ -721,6 +806,14 @@ $result = $procurement->procurementPurchaseRequestsUpdate(
     shipping: [], // optional
     shippingAddress: [], // optional
     shippingTotal: 9.99, // optional
+    sourceData: [
+        'etag' => 'W/"JzQ0O0c2"',
+        'raw' => [
+            'Status' => 'Released'
+        ],
+        'system' => 'business-central'
+    ], // optional
+    sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     subtotal: 9.99, // optional
     taxTotal: 9.99, // optional
     userData: [] // optional

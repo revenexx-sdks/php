@@ -196,6 +196,51 @@ final class PagesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodPagesPagesBundles(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->pages->pagesPagesBundles(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPagesPagesPublishSourceTranslations(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->pages->pagesPagesPublishSourceTranslations(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPagesPagesTrashEmpty(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->pages->pagesPagesTrashEmpty(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodPagesPagesDelete(): void
     {
 
@@ -254,6 +299,22 @@ final class PagesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->pages->pagesPagesDuplicate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPagesPagesPurge(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->pages->pagesPagesPurge(
             ""
         );
 
@@ -502,36 +563,7 @@ final class PagesTest extends TestCase
     public function testMethodPagesTemplatesGet(): void
     {
 
-        $data = array(
-            "body_html" => "",
-            "body_text" => "",
-            "channel" => "",
-            "content_sid" => "",
-            "created_at" => "2026-01-01T12:00:00Z",
-            "design" => array(),
-            "enabled" => true,
-            "has_unpublished_changes" => "",
-            "id" => "",
-            "is_published" => "",
-            "key" => "",
-            "layout_id" => "",
-            "lifecycle_state" => "",
-            "locale" => "",
-            "markets" => array(),
-            "message_class" => "",
-            "published_version_id" => "",
-            "source_library_key" => "",
-            "subject" => "",
-            "tenant_id" => "",
-            "test_mode" => true,
-            "title" => "",
-            "updated_at" => "2026-01-01T12:00:00Z",
-            "uses_raw_html" => "",
-            "valid_from" => "2026-01-01T12:00:00Z",
-            "valid_until" => "2026-01-01T12:00:00Z",
-            "variable_defaults" => array(),
-            "variables" => array(),
-            "whatsapp_category" => "");
+        $data = array();
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -544,39 +576,26 @@ final class PagesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodPagesTemplatesPatch(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->pages->pagesTemplatesPatch(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodPagesTemplatesUpdate(): void
     {
 
-        $data = array(
-            "body_html" => "",
-            "body_text" => "",
-            "channel" => "",
-            "content_sid" => "",
-            "created_at" => "2026-01-01T12:00:00Z",
-            "design" => array(),
-            "enabled" => true,
-            "has_unpublished_changes" => "",
-            "id" => "",
-            "is_published" => "",
-            "key" => "",
-            "layout_id" => "",
-            "lifecycle_state" => "",
-            "locale" => "",
-            "markets" => array(),
-            "message_class" => "",
-            "published_version_id" => "",
-            "source_library_key" => "",
-            "subject" => "",
-            "tenant_id" => "",
-            "test_mode" => true,
-            "title" => "",
-            "updated_at" => "2026-01-01T12:00:00Z",
-            "uses_raw_html" => "",
-            "valid_from" => "2026-01-01T12:00:00Z",
-            "valid_until" => "2026-01-01T12:00:00Z",
-            "variable_defaults" => array(),
-            "variables" => array(),
-            "whatsapp_category" => "");
+        $data = array();
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

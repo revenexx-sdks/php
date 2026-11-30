@@ -21,7 +21,7 @@ GET https://api.revenexx.com/v1/quotes/open-items
 GET https://api.revenexx.com/v1/quotes/quotes
 ```
 
-** The quote list — a merchant's work queue and a buyer's history, depending on who is asking. Filter `?status=quoted` for what is waiting on the customer, `?status=requested` for what nobody has picked up yet, and `?owner_id=` for one salesperson's desk; `status` takes several values separated by commas. A call the gateway attributes to a buyer is narrowed to that buyer's organisation whatever it asks for. Newest first unless `order` says otherwise. **
+** The quote list — a merchant's work queue and a buyer's history, depending on who is asking. Filter `?status=quoted` for what is waiting on the customer, `?status=requested` for what nobody has picked up yet, and `?owner_id=` for one salesperson's desk; `status` takes several values separated by commas. A call the gateway attributes to a buyer is narrowed to that buyer's organisation whatever it asks for. Newest first unless `order` says otherwise. A SALES REP (a caller the rep portal asserts) is answered only the quotes of the organizations they cover in sales-reps — any other quote is absent from a list and its total, and a 404 at its address — and reads the detail as the customer does. **
 
 ### Parameters
 
@@ -71,7 +71,7 @@ POST https://api.revenexx.com/v1/quotes/quotes
 GET https://api.revenexx.com/v1/quotes/quotes/{id}
 ```
 
-** The quote record without its positions. For everything at once — positions, trail and attachments — read the detail. **
+** The quote record without its positions. For everything at once — positions, trail and attachments — read the detail. A SALES REP (a caller the rep portal asserts) is answered only the quotes of the organizations they cover in sales-reps — any other quote is absent from a list and its total, and a 404 at its address — and reads the detail as the customer does. **
 
 ### Parameters
 
@@ -98,7 +98,7 @@ POST https://api.revenexx.com/v1/quotes/quotes/{id}/copy
 GET https://api.revenexx.com/v1/quotes/quotes/{id}/detail
 ```
 
-** The whole quote in one call: the record, its positions in order, the trail of every move and note, and the attachments. This is what a record page and a storefront both read. A buyer — or any caller asking with `audience=customer` — reads only the entries and files meant for the customer; the merchant's internal notes stay on the merchant's side. Another organisation's quote does not exist for a buyer. **
+** The whole quote in one call: the record, its positions in order, the trail of every move and note, and the attachments. This is what a record page and a storefront both read. A buyer — or any caller asking with `audience=customer` — reads only the entries and files meant for the customer; the merchant's internal notes stay on the merchant's side. Another organisation's quote does not exist for a buyer. A SALES REP (a caller the rep portal asserts) is answered only the quotes of the organizations they cover in sales-reps — any other quote is absent from a list and its total, and a 404 at its address — and reads the detail as the customer does. **
 
 ### Parameters
 

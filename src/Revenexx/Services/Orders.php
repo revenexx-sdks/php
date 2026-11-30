@@ -39,7 +39,10 @@ class Orders extends Service
      * the 'filter' echo against what you sent) — and the jsonb columns buyer,
      * billing_address, shipping_address, payment, shipping, user_data and
      * metadata reach the database as a text comparison and answer 400
-     * invalid_value for anything that is not a whole JSON document.
+     * invalid_value for anything that is not a whole JSON document. A SALES REP
+     * (a caller the rep portal asserts) is answered only the orders of the
+     * organizations they cover in sales-reps: any other order is absent from a
+     * list and its total, and a 404 at its address.
      *
      * @param ?string $id
      * @param ?string $number
@@ -57,6 +60,7 @@ class Orders extends Service
      * @param ?bool $onHold
      * @param ?string $holdReason
      * @param ?int $itemCount
+     * @param ?int $lineCount
      * @param ?float $subtotal
      * @param ?float $discountTotal
      * @param ?float $shippingTotal
@@ -79,6 +83,10 @@ class Orders extends Service
      * @param ?string $requestedDeliveryDate
      * @param ?string $utmCampaign
      * @param ?string $campaignRef
+     * @param ?string $placedByRep
+     * @param ?string $placedByRepName
+     * @param ?string $placedByRepExternalId
+     * @param ?string $importedAt
      * @param ?string $createdAt
      * @param ?string $updatedAt
      * @param ?int $limit
@@ -87,7 +95,7 @@ class Orders extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function ordersList(?string $id = null, ?string $number = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?string $acknowledgedAt = null, ?string $cartId = null, ?string $contactId = null, ?string $organizationId = null, ?string $channelId = null, ?string $currency = null, ?OrderStatus $status = null, ?OrderPaymentStatus $paymentStatus = null, ?OrderFulfillmentStatus $fulfillmentStatus = null, ?bool $onHold = null, ?string $holdReason = null, ?int $itemCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $shippingTaxRate = null, ?float $shippingTaxAmount = null, ?float $paymentFeeAmount = null, ?float $paymentFeeTaxRate = null, ?float $paymentFeeTaxAmount = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $placedAt = null, ?string $placedOn = null, ?string $completedAt = null, ?string $cancelledAt = null, ?OrderCancellationKind $cancellationKind = null, ?string $cancelledBy = null, ?string $cancellationReason = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $requestedDeliveryDate = null, ?string $utmCampaign = null, ?string $campaignRef = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function ordersList(?string $id = null, ?string $number = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?string $acknowledgedAt = null, ?string $cartId = null, ?string $contactId = null, ?string $organizationId = null, ?string $channelId = null, ?string $currency = null, ?OrderStatus $status = null, ?OrderPaymentStatus $paymentStatus = null, ?OrderFulfillmentStatus $fulfillmentStatus = null, ?bool $onHold = null, ?string $holdReason = null, ?int $itemCount = null, ?int $lineCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $shippingTaxRate = null, ?float $shippingTaxAmount = null, ?float $paymentFeeAmount = null, ?float $paymentFeeTaxRate = null, ?float $paymentFeeTaxAmount = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $placedAt = null, ?string $placedOn = null, ?string $completedAt = null, ?string $cancelledAt = null, ?OrderCancellationKind $cancellationKind = null, ?string $cancelledBy = null, ?string $cancellationReason = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $requestedDeliveryDate = null, ?string $utmCampaign = null, ?string $campaignRef = null, ?string $placedByRep = null, ?string $placedByRepName = null, ?string $placedByRepExternalId = null, ?string $importedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -159,6 +167,10 @@ class Orders extends Service
 
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
+        }
+
+        if (!is_null($lineCount)) {
+            $apiParams['line_count'] = $lineCount;
         }
 
         if (!is_null($subtotal)) {
@@ -249,6 +261,22 @@ class Orders extends Service
             $apiParams['campaign_ref'] = $campaignRef;
         }
 
+        if (!is_null($placedByRep)) {
+            $apiParams['placed_by_rep'] = $placedByRep;
+        }
+
+        if (!is_null($placedByRepName)) {
+            $apiParams['placed_by_rep_name'] = $placedByRepName;
+        }
+
+        if (!is_null($placedByRepExternalId)) {
+            $apiParams['placed_by_rep_external_id'] = $placedByRepExternalId;
+        }
+
+        if (!is_null($importedAt)) {
+            $apiParams['imported_at'] = $importedAt;
+        }
+
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
@@ -280,6 +308,102 @@ class Orders extends Service
     }
 
     /**
+     * Take over orders that already happened in another system — an ERP's order
+     * history, typically — with their own numbers, statuses, positions, booked
+     * quantities, totals and placement times, taken as sent. It is not a
+     * placement: no number is drawn from the tenant's range, no total is
+     * computed, and the only event is order.imported, marked imported: true —
+     * never order.placed, so nothing that reacts to a new order (stock, payment,
+     * mails, loyalty) reacts to history. placed_at is the source's and the day
+     * the order counts on follows it; created_at is when the record first arrived
+     * here, and imported_at when an import last wrote it. Repeatable by the
+     * source key: a row whose external_id an imported order carries corrects that
+     * order (positions matched by their number), a row whose source_synced_at is
+     * not newer is answered unchanged, an order placed here or moved here since
+     * its import is skipped and left alone. Each row is answered on its own, and
+     * a broken one fails alone with a code and the field; the batch frame (no
+     * rows, more than 100, a non-boolean dry_run) is the only 400. A call that
+     * runs out of time hands the rows it did not reach back as not_processed.
+     * dry_run: true judges and looks up every row exactly as a real run would and
+     * writes nothing. The platform's order.created row event still fires for an
+     * order an import founds; the row carries imported_at.
+     *
+     * @param array $rows
+     * @param ?bool $dryRun
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersImport(array $rows, ?bool $dryRun = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orders/import'
+        );
+
+        $apiParams = [];
+        $apiParams['rows'] = $rows;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A MIGRATION rather than a feature: an order counts its lines of goods in
+     * `line_count` since 3.26.0, beside `item_count`, which counts units. The
+     * orders stored before carry no count. This counts the order lines of every
+     * order still without one (a discount position is not counted) and writes the
+     * number. Only an order with no count is read and written, so a second call
+     * writes nothing (`filled` 0); the platform stamps `updated_at` on every
+     * order it counts. A count is written only from a read of ALL the order's
+     * lines, which is paged, so an order with many lines is never counted short.
+     * The scan stops itself before the gateway's timeout and hands back a
+     * `cursor`; send it back unchanged until `done` is true. A failure half way
+     * answers 500 with code `backfill_failed` and `scanned`, `filled` and
+     * `cursor` in its details: what was counted stays counted, an order whose
+     * lines were not read keeps no count, and the cursor resumes after the last
+     * order written.
+     *
+     * @param ?string $cursor
+     * @param ?int $limit
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersMigrationsLineCount(?string $cursor = null, ?int $limit = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orders/migrations/line-count'
+        );
+
+        $apiParams = [];
+        $apiParams['cursor'] = $cursor;
+        $apiParams['limit'] = $limit;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * A one-off per tenant, and a MIGRATION rather than a feature: the day a
      * buyer asked to be delivered on was collected long before it had a field of
      * its own, in `user_data.requested_date` — a free-form blob, so the date
@@ -292,10 +416,10 @@ class Orders extends Service
      * that genuinely asked for no day is read by every later run. THE JSONB KEY
      * IS LEFT WHERE IT IS: `user_data` belongs to the caller and is handed back
      * untouched, so the key stays as a deprecated echo of the column — the
-     * column is what is compared, sorted and mapped from here on. `updated_at` is
-     * not touched either: it says when the row last changed for the merchant, and
-     * stamping the whole table with today would destroy that reading for every
-     * reader of it, a delta run included. A value in the key that is not a
+     * column is what is compared, sorted and mapped from here on. Only an order
+     * that receives a day is written, and the platform stamps its `updated_at`
+     * — a delta reader sees each filled order once as changed; an order with
+     * nothing to lift is not written at all. A value in the key that is not a
      * calendar day is counted under `skipped` and left alone rather than refusing
      * the run. The scan stops itself before the gateway's timeout and hands back
      * a `cursor`; send it back unchanged until `done` is true.
@@ -311,6 +435,50 @@ class Orders extends Service
             [],
             [],
             '/v1/orders/migrations/requested-delivery-date'
+        );
+
+        $apiParams = [];
+        $apiParams['cursor'] = $cursor;
+        $apiParams['limit'] = $limit;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A MIGRATION rather than a feature: a return position carries the SKU and
+     * name of its order line since 3.18.0, and the returns registered before
+     * carry only the line's id. This copies the SKU and name from the order line
+     * onto every position still missing them. Only an EMPTY field is filled and
+     * only from a non-empty value of its own order line, so a name a source sent
+     * is kept, and a position whose line has no SKU (or no longer exists) is left
+     * exactly as it is — a return nothing can improve is not written at all.
+     * The platform stamps `updated_at` on every return it writes. Safe to run
+     * again: a second call writes nothing (`filled` 0). The scan stops itself
+     * before the gateway's timeout and hands back a `cursor`; send it back
+     * unchanged until `done` is true. A failure half way answers 500 with code
+     * `backfill_failed` and `scanned`, `filled` and `cursor` in its details: what
+     * was named stays named, and the cursor resumes after the last return
+     * finished. Placing an order never runs it.
+     *
+     * @param ?string $cursor
+     * @param ?int $limit
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersMigrationsReturnPositions(?string $cursor = null, ?int $limit = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orders/migrations/return-positions'
         );
 
         $apiParams = [];
@@ -489,19 +657,13 @@ class Orders extends Service
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
-        if (!is_null($channelId)) {
-            $apiParams['channel_id'] = $channelId;
-        }
+        $apiParams['channel_id'] = $channelId;
 
         if (!is_null($counter)) {
             $apiParams['counter'] = $counter;
         }
         $apiParams['labels'] = $labels;
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
+        $apiParams['metadata'] = $metadata;
 
         if (!is_null($padding)) {
             $apiParams['padding'] = $padding;
@@ -544,7 +706,11 @@ class Orders extends Service
      * 'existing' and is left EXACTLY as it is, counter included, so a merchant
      * who changed the prefix keeps their change. Answers 200, never 201 — it is
      * a reconcile, not a create — and it never repairs or renames a range that
-     * is already there.
+     * is already there. It also runs one bounded pass of the return-position
+     * backfill (see return_positions); a pass that did not finish is continued
+     * with POST /orders/migrations/return-positions, and a failure of the
+     * backfill is reported there rather than failing the seed. Placing an order
+     * never runs the backfill.
      *
      * @throws RevenexxException
      * @return array
@@ -649,8 +815,9 @@ class Orders extends Service
      * hand out numbers orders already carry — resending the counter the range
      * already has is fine, only a change is checked. Renaming `code` to one
      * another range of this tenant already holds is a 409. updated_at is stamped
-     * by the server; a body carrying created_at or updated_at is 400
-     * server_owned_field.
+     * by the server: any updated_at in the body is dropped, an older one from an
+     * edit form included, so the edit is saved. A created_at other than the
+     * stored one is 400 server_owned_field; one repeated as stored is dropped.
      *
      * @param string $id
      * @param ?bool $active
@@ -682,10 +849,7 @@ class Orders extends Service
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
-        if (!is_null($channelId)) {
-            $apiParams['channel_id'] = $channelId;
-        }
+        $apiParams['channel_id'] = $channelId;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
@@ -695,10 +859,7 @@ class Orders extends Service
             $apiParams['counter'] = $counter;
         }
         $apiParams['labels'] = $labels;
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
+        $apiParams['metadata'] = $metadata;
 
         if (!is_null($padding)) {
             $apiParams['padding'] = $padding;
@@ -765,12 +926,14 @@ class Orders extends Service
      * @param ?string $contactId
      * @param ?string $currency
      * @param ?string $customerOrderNumber
+     * @param ?array $discounts
      * @param ?string $externalId
      * @param ?array $externalRefs
      * @param ?float $grandTotal
      * @param ?array $metadata
      * @param ?string $organizationId
      * @param ?array $payment
+     * @param ?string $placedByRep
      * @param ?string $requestedDeliveryDate
      * @param ?string $senderCountry
      * @param ?array $shipping
@@ -782,7 +945,7 @@ class Orders extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function ordersPlace(array $items, ?array $attribution = null, ?array $billingAddress = null, ?array $buyer = null, ?string $cartId = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?string $externalId = null, ?array $externalRefs = null, ?float $grandTotal = null, ?array $metadata = null, ?string $organizationId = null, ?array $payment = null, ?string $requestedDeliveryDate = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?float $shippingTotal = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?array $userData = null): array
+    public function ordersPlace(array $items, ?array $attribution = null, ?array $billingAddress = null, ?array $buyer = null, ?string $cartId = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?array $discounts = null, ?string $externalId = null, ?array $externalRefs = null, ?float $grandTotal = null, ?array $metadata = null, ?string $organizationId = null, ?array $payment = null, ?string $placedByRep = null, ?string $requestedDeliveryDate = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?float $shippingTotal = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?array $userData = null): array
     {
         $apiPath = str_replace(
             [],
@@ -800,12 +963,14 @@ class Orders extends Service
         $apiParams['contact_id'] = $contactId;
         $apiParams['currency'] = $currency;
         $apiParams['customer_order_number'] = $customerOrderNumber;
+        $apiParams['discounts'] = $discounts;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['grand_total'] = $grandTotal;
         $apiParams['metadata'] = $metadata;
         $apiParams['organization_id'] = $organizationId;
         $apiParams['payment'] = $payment;
+        $apiParams['placed_by_rep'] = $placedByRep;
         $apiParams['requested_delivery_date'] = $requestedDeliveryDate;
         $apiParams['sender_country'] = $senderCountry;
         $apiParams['shipping'] = $shipping;
@@ -832,26 +997,29 @@ class Orders extends Service
      * over the last 30, 90 and 365 days. This is what a customer segment like
      * "bought for more than 100k last year" is built on, and the customers app
      * materialises it into a local projection its segment rules query. It answers
-     * about ORGANIZATIONS only — a private or guest order carries none and is
+     * about ORGANIZATIONS — a private or guest order carries none and is
      * counted in orders_without_organization rather than attributed to anybody
-     * — and it converts nothing, so an organization that ordered in two
-     * currencies gets both listed and one summed number to read with care.
-     * Revenue lives in orders, customer segments live in the customers app, and
-     * the two may not join (ADR-0055: no cross-app FK, grant or view). This
-     * capability is the hand-over. Every number is additive (count/sum/min/max)
-     * so partial answers merge; the average order value is deliberately not
-     * returned — it is revenue_total / order_count over the merged parts.
-     * Windows are anchored at as_of, which is echoed back so a loop measures one
-     * consistent picture.
+     * — unless the caller names contact_ids, which answers the same figures per
+     * private buyer over their orders without an organization (a guest order
+     * without a contact stays unattributed). It converts nothing, so an
+     * organization that ordered in two currencies gets both listed and one summed
+     * number to read with care. Revenue lives in orders, customer segments live
+     * in the customers app, and the two may not join (ADR-0055: no cross-app FK,
+     * grant or view). This capability is the hand-over. Every number is additive
+     * (count/sum/min/max) so partial answers merge; the average order value is
+     * deliberately not returned — it is revenue_total / order_count over the
+     * merged parts. Windows are anchored at as_of, which is echoed back so a loop
+     * measures one consistent picture.
      *
      * @param ?string $asOf
+     * @param ?array $contactIds
      * @param ?string $cursor
      * @param ?array $organizationIds
      * @param ?array $statuses
      * @throws RevenexxException
      * @return array
      */
-    public function ordersReportsCustomerRollup(?string $asOf = null, ?string $cursor = null, ?array $organizationIds = null, ?array $statuses = null): array
+    public function ordersReportsCustomerRollup(?string $asOf = null, ?array $contactIds = null, ?string $cursor = null, ?array $organizationIds = null, ?array $statuses = null): array
     {
         $apiPath = str_replace(
             [],
@@ -861,6 +1029,7 @@ class Orders extends Service
 
         $apiParams = [];
         $apiParams['as_of'] = $asOf;
+        $apiParams['contact_ids'] = $contactIds;
         $apiParams['cursor'] = $cursor;
         $apiParams['organization_ids'] = $organizationIds;
         $apiParams['statuses'] = $statuses;
@@ -1174,6 +1343,75 @@ class Orders extends Service
     }
 
     /**
+     * What a company or a person saved with promotions over a period — the
+     * figure a customer account dashboard shows as "Gespart mit Aktionen". Two
+     * parts, both frozen on the order when it was placed and never recomputed:
+     * the compare price on each position (compare_unit_price − unit_price, per
+     * piece the buyer kept, so a returned or cancelled piece saves nothing), and
+     * what the promotions engine took off the order (its discount_total, less the
+     * line discounts of cancelled quantities and the discount every completed
+     * return gave back). `saved` adds the compare savings of the reasons in
+     * `reasons` — 'promotion' unless the call names others — to the engine's;
+     * every reason is answered on its own in compare_saved either way. Counted
+     * are placed, in_fulfillment and completed orders, dated by placed_at
+     * (created_at where there is none) and inside the period when from ≤ that
+     * moment < to. Nothing is converted: one row per currency. organization_id,
+     * contact_id or both name whose orders count. On a buyer's own call the reach
+     * is the order list's: a buyer reads the savings on their own orders, an
+     * approver (orders.approve) the organization's or a colleague's; a contact_id
+     * or organization_id that names somebody else is 400 buyer_mismatch.
+     * `complete` is false when the scan stopped at its time budget — the
+     * figures are then a lower bound.
+     *
+     * @param ?string $organizationId
+     * @param ?string $contactId
+     * @param ?string $from
+     * @param ?string $to
+     * @param ?string $reasons
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersSavings(?string $organizationId = null, ?string $contactId = null, ?string $from = null, ?string $to = null, ?string $reasons = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orders/savings'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($organizationId)) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+
+        if (!is_null($contactId)) {
+            $apiParams['contact_id'] = $contactId;
+        }
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
+
+        if (!is_null($reasons)) {
+            $apiParams['reasons'] = $reasons;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Where no carrier interface reports delivery, the back office records it:
      * delivery_status becomes 'delivered', delivered_at is the given time or now,
      * delivery_source is 'manual' and the optional note is kept. It books nothing
@@ -1217,14 +1455,18 @@ class Orders extends Service
     /**
      * Which value sets this app will describe for you, by name — order
      * statuses, payment statuses, fulfillment statuses, item types, return
-     * statuses and return resolutions — so a client can discover them instead
-     * of shipping its own copy of five statuses that goes stale one release
-     * later. The values themselves are deliberately NOT here: this is the index,
-     * and each set is fetched on its own. Discovery for the vocabulary routes.
-     * Names: cancellation-kinds, cancellation-scopes, comment-visibilities,
-     * delivery-sources, delivery-statuses, discount-applies-to,
+     * statuses, return resolutions and the names an order's history is written
+     * under, among others — so a client can discover them instead of shipping
+     * its own copy of five statuses that goes stale one release later. The values
+     * themselves are deliberately NOT here: this is the index, and each set is
+     * fetched on its own. Most sets are read from a column's CHECK constraint;
+     * two have no constraint behind them and are enforced by the routes instead
+     * — 'return-resolutions' and 'event-names' — and the set itself says
+     * which ('source'). Discovery for the vocabulary routes. Names:
+     * cancellation-kinds, cancellation-scopes, comment-visibilities,
+     * compare-reasons, delivery-sources, delivery-statuses, discount-applies-to,
      * discount-effect-kinds, discount-placements, discount-sources,
-     * discount-value-types, fulfillment-statuses, item-types,
+     * discount-value-types, event-names, fulfillment-statuses, item-types,
      * order-cancellation-kinds, payment-statuses, refund-modes,
      * return-reason-tones, return-resolutions, return-statuses, statuses. Fetch
      * one with GET /orders/vocabularies/{name}; a client holding the qualified
@@ -1270,18 +1512,18 @@ class Orders extends Service
      * END the lifecycle (completed, cancelled) so a client can ask "is this order
      * still open?" instead of matching names it guessed. Every set is exhaustive
      * ('closed' is always true); 'source' says who enforces it — 'schema' for a
-     * CHECK constraint, 'app' for 'return-resolutions', whose column carries none
-     * and whose words the return routes enforce instead. Those values
-     * additionally carry 'stage' (complete | reject): the transition that accepts
-     * them. 'title' and 'description' are locale maps where the copy was written
-     * and plain strings where the key-derived fallback answered, on the
-     * vocabulary and on every value alike. Names: cancellation-kinds,
-     * cancellation-scopes, comment-visibilities, delivery-sources,
-     * delivery-statuses, discount-applies-to, discount-effect-kinds,
-     * discount-placements, discount-sources, discount-value-types,
-     * fulfillment-statuses, item-types, order-cancellation-kinds,
-     * payment-statuses, refund-modes, return-reason-tones, return-resolutions,
-     * return-statuses, statuses.
+     * CHECK constraint, 'app' for 'return-resolutions' and 'event-names', whose
+     * columns carry none and whose words the routes enforce instead. The values
+     * of 'return-resolutions' additionally carry 'stage' (complete | reject): the
+     * transition that accepts them. 'title' and 'description' are locale maps
+     * where the copy was written and plain strings where the key-derived fallback
+     * answered, on the vocabulary and on every value alike. Names:
+     * cancellation-kinds, cancellation-scopes, comment-visibilities,
+     * compare-reasons, delivery-sources, delivery-statuses, discount-applies-to,
+     * discount-effect-kinds, discount-placements, discount-sources,
+     * discount-value-types, event-names, fulfillment-statuses, item-types,
+     * order-cancellation-kinds, payment-statuses, refund-modes,
+     * return-reason-tones, return-resolutions, return-statuses, statuses.
      *
      * @param OrdersVocabulariesGetName $name
      * @throws RevenexxException
@@ -1319,7 +1561,10 @@ class Orders extends Service
      * bound. Addressed by uuid — an order number goes through GET
      * /orders?number=… first. The fields currency, grand_total, contact_id and
      * status and the five statuses are read by other apps (payments checks a
-     * payment against them) and are stable from 1.0.
+     * payment against them) and are stable from 1.0. A SALES REP (a caller the
+     * rep portal asserts) is answered only the orders of the organizations they
+     * cover in sales-reps: any other order is absent from a list and its total,
+     * and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -1359,8 +1604,9 @@ class Orders extends Service
      * new confirmation time arrive here. It moves nothing: status,
      * payment_status, fulfillment_status and the quantities belong to the action
      * routes, and a body carrying them is accepted with those keys quietly
-     * dropped — except created_at and updated_at, which are the server's and
-     * answer 400 server_owned_field. The window closes when the fulfilling system
+     * dropped — except created_at, which is the server's and answers 400
+     * server_owned_field when it differs from the stored one. Any updated_at is
+     * dropped: the server stamps it. The window closes when the fulfilling system
      * acknowledges the order, because from then on the ERP holds the copy that
      * ships — unless the tenant set allow_modification_after_acknowledge. Every
      * accepted change writes an order.updated event naming the columns it
@@ -1392,36 +1638,18 @@ class Orders extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
-
-        if (!is_null($billingAddress)) {
-            $apiParams['billing_address'] = $billingAddress;
-        }
-
-        if (!is_null($buyer)) {
-            $apiParams['buyer'] = $buyer;
-        }
-
-        if (!is_null($customerOrderNumber)) {
-            $apiParams['customer_order_number'] = $customerOrderNumber;
-        }
+        $apiParams['billing_address'] = $billingAddress;
+        $apiParams['buyer'] = $buyer;
+        $apiParams['customer_order_number'] = $customerOrderNumber;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
+        $apiParams['metadata'] = $metadata;
         $apiParams['requested_delivery_date'] = $requestedDeliveryDate;
         $apiParams['sender_country'] = $senderCountry;
-
-        if (!is_null($shippingAddress)) {
-            $apiParams['shipping_address'] = $shippingAddress;
-        }
+        $apiParams['shipping_address'] = $shippingAddress;
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
-
-        if (!is_null($userData)) {
-            $apiParams['user_data'] = $userData;
-        }
+        $apiParams['user_data'] = $userData;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1549,11 +1777,12 @@ class Orders extends Service
      *
      * @param string $id
      * @param ?string $cancelledBy
+     * @param ?string $cancelledByOther
      * @param ?string $reason
      * @throws RevenexxException
      * @return array
      */
-    public function ordersCancel(string $id, ?string $cancelledBy = null, ?string $reason = null): array
+    public function ordersCancel(string $id, ?string $cancelledBy = null, ?string $cancelledByOther = null, ?string $reason = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1567,6 +1796,7 @@ class Orders extends Service
         if (!is_null($cancelledBy)) {
             $apiParams['cancelled_by'] = $cancelledBy;
         }
+        $apiParams['cancelled_by_other'] = $cancelledByOther;
 
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;
@@ -1729,11 +1959,12 @@ class Orders extends Service
      * 'order.completed' with via='manual'.
      *
      * @param string $id
+     * @param ?bool $checkOpen
      * @param ?string $completedBy
      * @throws RevenexxException
      * @return array
      */
-    public function ordersComplete(string $id, ?string $completedBy = null): array
+    public function ordersComplete(string $id, ?bool $checkOpen = null, ?string $completedBy = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1743,6 +1974,10 @@ class Orders extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        if (!is_null($checkOpen)) {
+            $apiParams['check_open'] = $checkOpen;
+        }
 
         if (!is_null($completedBy)) {
             $apiParams['completed_by'] = $completedBy;
@@ -1904,11 +2139,12 @@ class Orders extends Service
      * @param string $id
      * @param array $positions
      * @param ?string $cancelledBy
+     * @param ?string $cancelledByOther
      * @param ?string $reason
      * @throws RevenexxException
      * @return array
      */
-    public function ordersItemsCancel(string $id, array $positions, ?string $cancelledBy = null, ?string $reason = null): array
+    public function ordersItemsCancel(string $id, array $positions, ?string $cancelledBy = null, ?string $cancelledByOther = null, ?string $reason = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1923,6 +2159,7 @@ class Orders extends Service
         if (!is_null($cancelledBy)) {
             $apiParams['cancelled_by'] = $cancelledBy;
         }
+        $apiParams['cancelled_by_other'] = $cancelledByOther;
 
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;

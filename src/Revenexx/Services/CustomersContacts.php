@@ -29,14 +29,15 @@ class CustomersContacts extends Service
      * logged (a call, a visit, a meeting, a note) or a registration decision this
      * app recorded itself. Every entry is keyed by a CONTACT and stamped with the
      * organization derived from that contact, so a company's history is one
-     * indexed read rather than a join. Append-only — there is no update and no
-     * delete, which is what makes it usable as evidence. The activity feed,
-     * filtered by whichever column the question needs: `contact_id` for one
-     * person, `organization_id` for a whole company, `kind` for one type of
-     * activity. `kind: "system"` is this app's own registration decision trail
-     * (`registration.submitted` / `.approved` / `.rejected`), and no caller may
-     * file one of those. Paged with `limit`/`offset`/`order`; newest first is
-     * `order=occurred_at.desc`.
+     * indexed read rather than a join. What was filed is never edited and nothing
+     * is deleted, which is what makes it usable as evidence; only the follow-up
+     * half — due date, assignee, done — changes, through PUT
+     * /customers/contact_events/{id}. The activity feed, filtered by whichever
+     * column the question needs: `contact_id` for one person, `organization_id`
+     * for a whole company, `kind` for one type of activity. `kind: "system"` is
+     * this app's own registration decision trail (`registration.submitted` /
+     * `.approved` / `.rejected`), and no caller may file one of those. Paged with
+     * `limit`/`offset`/`order`; newest first is `order=occurred_at.desc`.
      *
      * @param ?string $id
      * @param ?string $contactId
@@ -141,10 +142,12 @@ class CustomersContacts extends Service
      * logged (a call, a visit, a meeting, a note) or a registration decision this
      * app recorded itself. Every entry is keyed by a CONTACT and stamped with the
      * organization derived from that contact, so a company's history is one
-     * indexed read rather than a join. Append-only — there is no update and no
-     * delete, which is what makes it usable as evidence. One timeline entry by
-     * id, as it was written. Entries are never edited, so what this answers is
-     * what was recorded at the time.
+     * indexed read rather than a join. What was filed is never edited and nothing
+     * is deleted, which is what makes it usable as evidence; only the follow-up
+     * half — due date, assignee, done — changes, through PUT
+     * /customers/contact_events/{id}. One timeline entry by id. What was filed is
+     * what was recorded at the time; the due date, the assignee and the done date
+     * are as they stand now.
      *
      * @param string $id
      * @throws RevenexxException
@@ -179,7 +182,10 @@ class CustomersContacts extends Service
      * list, and the read behind an approval queue: `registration_status=pending`
      * is every application waiting for a decision. Every column is a filter —
      * `external_user_id` in particular is how a storefront turns a platform auth
-     * id back into a customer — and the page is `limit`/`offset`/`order`.
+     * id back into a customer — and the page is `limit`/`offset`/`order`. A
+     * SALES REP is answered only the contacts of the organizations they cover:
+     * any other contact is absent from a list and its total, and a 404 at its
+     * address.
      *
      * @param ?string $id
      * @param ?string $organizationId
@@ -189,6 +195,7 @@ class CustomersContacts extends Service
      * @param ?string $lastName
      * @param ?string $phone
      * @param ?string $jobTitle
+     * @param ?string $salutation
      * @param ?string $role
      * @param ?CustomersContactsListStatus $status
      * @param ?ShopAccess $shopAccess
@@ -228,7 +235,7 @@ class CustomersContacts extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsList(?string $id = null, ?string $organizationId = null, ?string $email = null, ?string $username = null, ?string $firstName = null, ?string $lastName = null, ?string $phone = null, ?string $jobTitle = null, ?string $role = null, ?CustomersContactsListStatus $status = null, ?ShopAccess $shopAccess = null, ?string $invitedAt = null, ?string $accessBlockedReason = null, ?OrderApprovalMode $orderApprovalMode = null, ?float $orderApprovalLimit = null, ?RegistrationStatus $registrationStatus = null, ?string $registrationDecidedAt = null, ?string $registrationDecidedBy = null, ?string $registrationReason = null, ?string $locale = null, ?bool $consentMarketing = null, ?string $lifecycleStage = null, ?string $lifecycleChangedAt = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $ownerId = null, ?int $leadScore = null, ?string $consentMarketingSyncedAt = null, ?bool $isPrimary = null, ?string $externalUserId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function customersContactsList(?string $id = null, ?string $organizationId = null, ?string $email = null, ?string $username = null, ?string $firstName = null, ?string $lastName = null, ?string $phone = null, ?string $jobTitle = null, ?string $salutation = null, ?string $role = null, ?CustomersContactsListStatus $status = null, ?ShopAccess $shopAccess = null, ?string $invitedAt = null, ?string $accessBlockedReason = null, ?OrderApprovalMode $orderApprovalMode = null, ?float $orderApprovalLimit = null, ?RegistrationStatus $registrationStatus = null, ?string $registrationDecidedAt = null, ?string $registrationDecidedBy = null, ?string $registrationReason = null, ?string $locale = null, ?bool $consentMarketing = null, ?string $lifecycleStage = null, ?string $lifecycleChangedAt = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $ownerId = null, ?int $leadScore = null, ?string $consentMarketingSyncedAt = null, ?bool $isPrimary = null, ?string $externalUserId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -268,6 +275,10 @@ class CustomersContacts extends Service
 
         if (!is_null($jobTitle)) {
             $apiParams['job_title'] = $jobTitle;
+        }
+
+        if (!is_null($salutation)) {
+            $apiParams['salutation'] = $salutation;
         }
 
         if (!is_null($role)) {
@@ -451,11 +462,12 @@ class CustomersContacts extends Service
      * @param ?string $phone
      * @param ?CustomersContactsCreateRegistrationStatus $registrationStatus
      * @param ?string $role
+     * @param ?string $salutation
      * @param ?ContactStatus $status
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsCreate(string $email, ?string $createdAt = null, ?string $externalId = null, ?string $firstName = null, ?bool $isPrimary = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?float $orderApprovalLimit = null, ?OrderApprovalMode $orderApprovalMode = null, ?string $organizationId = null, ?string $phone = null, ?CustomersContactsCreateRegistrationStatus $registrationStatus = null, ?string $role = null, ?ContactStatus $status = null): array
+    public function customersContactsCreate(string $email, ?string $createdAt = null, ?string $externalId = null, ?string $firstName = null, ?bool $isPrimary = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?float $orderApprovalLimit = null, ?OrderApprovalMode $orderApprovalMode = null, ?string $organizationId = null, ?string $phone = null, ?CustomersContactsCreateRegistrationStatus $registrationStatus = null, ?string $role = null, ?string $salutation = null, ?ContactStatus $status = null): array
     {
         $apiPath = str_replace(
             [],
@@ -493,6 +505,7 @@ class CustomersContacts extends Service
         if (!is_null($role)) {
             $apiParams['role'] = $role;
         }
+        $apiParams['salutation'] = $salutation;
 
         if (!is_null($status)) {
             $apiParams['status'] = $status;
@@ -550,13 +563,15 @@ class CustomersContacts extends Service
      * @param string $contactId
      * @param string $subject
      * @param ?string $actor
+     * @param ?string $assignee
+     * @param ?string $dueAt
      * @param ?ContactActivityKind $kind
      * @param ?string $note
      * @param ?string $occurredAt
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsEventsCreate(string $contactId, string $subject, ?string $actor = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null): array
+    public function customersContactsEventsCreate(string $contactId, string $subject, ?string $actor = null, ?string $assignee = null, ?string $dueAt = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -568,6 +583,8 @@ class CustomersContacts extends Service
         $apiParams['contact_id'] = $contactId;
         $apiParams['subject'] = $subject;
         $apiParams['actor'] = $actor;
+        $apiParams['assignee'] = $assignee;
+        $apiParams['due_at'] = $dueAt;
 
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
@@ -937,7 +954,9 @@ class CustomersContacts extends Service
      * the same company are two contacts sharing an `organization_id`. One person
      * by id. What they are ALLOWED to do is not in here: permissions are derived
      * from `role` at read time and answered by `GET
-     * /customers/contacts/{contact_id}/permissions`.
+     * /customers/contacts/{contact_id}/permissions`. A SALES REP is answered only
+     * the contacts of the organizations they cover: any other contact is absent
+     * from a list and its total, and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -990,11 +1009,12 @@ class CustomersContacts extends Service
      * @param ?string $organizationId
      * @param ?string $phone
      * @param ?string $role
+     * @param ?string $salutation
      * @param ?ContactStatus $status
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsUpdate(string $id, ?string $email = null, ?string $externalId = null, ?string $firstName = null, ?bool $isPrimary = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?float $orderApprovalLimit = null, ?OrderApprovalMode $orderApprovalMode = null, ?string $organizationId = null, ?string $phone = null, ?string $role = null, ?ContactStatus $status = null): array
+    public function customersContactsUpdate(string $id, ?string $email = null, ?string $externalId = null, ?string $firstName = null, ?bool $isPrimary = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?float $orderApprovalLimit = null, ?OrderApprovalMode $orderApprovalMode = null, ?string $organizationId = null, ?string $phone = null, ?string $role = null, ?string $salutation = null, ?ContactStatus $status = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1028,6 +1048,7 @@ class CustomersContacts extends Service
         if (!is_null($role)) {
             $apiParams['role'] = $role;
         }
+        $apiParams['salutation'] = $salutation;
 
         if (!is_null($status)) {
             $apiParams['status'] = $status;
@@ -1120,13 +1141,15 @@ class CustomersContacts extends Service
      * @param string $contactId
      * @param string $subject
      * @param ?string $actor
+     * @param ?string $assignee
+     * @param ?string $dueAt
      * @param ?ContactActivityKind $kind
      * @param ?string $note
      * @param ?string $occurredAt
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsEventsCreate(string $organizationId, string $contactId, string $subject, ?string $actor = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null): array
+    public function customersOrganizationsEventsCreate(string $organizationId, string $contactId, string $subject, ?string $actor = null, ?string $assignee = null, ?string $dueAt = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null): array
     {
         $apiPath = str_replace(
             ['{organization_id}'],
@@ -1139,6 +1162,8 @@ class CustomersContacts extends Service
         $apiParams['contact_id'] = $contactId;
         $apiParams['subject'] = $subject;
         $apiParams['actor'] = $actor;
+        $apiParams['assignee'] = $assignee;
+        $apiParams['due_at'] = $dueAt;
 
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;

@@ -14,5 +14,6 @@ $journeysTemplates = new JourneysTemplates($client);
 
 $result = $journeysTemplates->journeysTemplatesCopy(
     code: '',
+    campaignRef: '', // optional
     name: '' // optional
 );```

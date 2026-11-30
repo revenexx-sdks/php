@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
 use Revenexx\Enums\State;
 
@@ -18,7 +18,7 @@ $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 $result = $marketingConsentsEvidence->marketingConsentsImportsList(
     id: '', // optional
     subscriptionTypeId: '', // optional
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     legalBasis: MarketingConsentsImportsListLegalBasis::CONSENTSINGLE(), // optional
     fileRef: '', // optional
     proofNote: '', // optional

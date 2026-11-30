@@ -9,6 +9,7 @@ class OrderVocabularyName implements JsonSerializable
     private static OrderVocabularyName $CANCELLATIONKINDS;
     private static OrderVocabularyName $CANCELLATIONSCOPES;
     private static OrderVocabularyName $COMMENTVISIBILITIES;
+    private static OrderVocabularyName $COMPAREREASONS;
     private static OrderVocabularyName $DELIVERYSOURCES;
     private static OrderVocabularyName $DELIVERYSTATUSES;
     private static OrderVocabularyName $DISCOUNTAPPLIESTO;
@@ -16,6 +17,7 @@ class OrderVocabularyName implements JsonSerializable
     private static OrderVocabularyName $DISCOUNTPLACEMENTS;
     private static OrderVocabularyName $DISCOUNTSOURCES;
     private static OrderVocabularyName $DISCOUNTVALUETYPES;
+    private static OrderVocabularyName $EVENTNAMES;
     private static OrderVocabularyName $FULFILLMENTSTATUSES;
     private static OrderVocabularyName $ITEMTYPES;
     private static OrderVocabularyName $ORDERCANCELLATIONKINDS;
@@ -63,6 +65,13 @@ class OrderVocabularyName implements JsonSerializable
             self::$COMMENTVISIBILITIES = new OrderVocabularyName('comment-visibilities');
         }
         return self::$COMMENTVISIBILITIES;
+    }
+    public static function COMPAREREASONS(): OrderVocabularyName
+    {
+        if (!isset(self::$COMPAREREASONS)) {
+            self::$COMPAREREASONS = new OrderVocabularyName('compare-reasons');
+        }
+        return self::$COMPAREREASONS;
     }
     public static function DELIVERYSOURCES(): OrderVocabularyName
     {
@@ -112,6 +121,13 @@ class OrderVocabularyName implements JsonSerializable
             self::$DISCOUNTVALUETYPES = new OrderVocabularyName('discount-value-types');
         }
         return self::$DISCOUNTVALUETYPES;
+    }
+    public static function EVENTNAMES(): OrderVocabularyName
+    {
+        if (!isset(self::$EVENTNAMES)) {
+            self::$EVENTNAMES = new OrderVocabularyName('event-names');
+        }
+        return self::$EVENTNAMES;
     }
     public static function FULFILLMENTSTATUSES(): OrderVocabularyName
     {

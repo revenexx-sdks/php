@@ -16,5 +16,6 @@ $result = $orders->ordersItemsCancel(
     id: '',
     positions: [],
     cancelledBy: 'service-desk', // optional
+    cancelledByOther: 'Außendienst Süd', // optional
     reason: 'Out of stock, customer agreed' // optional
 );```

@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\AudiencesRulesCreateKind;
 use Revenexx\Enums\MatchMode;
 
@@ -121,7 +121,7 @@ class AudiencesRules extends Service
 
     /**
      * @param string $audienceId
-     * @param ?Channel $channel
+     * @param ?AudiencesRulesCreateChannel $channel
      * @param ?string $field
      * @param ?AudiencesRulesCreateKind $kind
      * @param ?MatchMode $matchMode
@@ -136,7 +136,7 @@ class AudiencesRules extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesRulesCreate(string $audienceId, ?Channel $channel = null, ?string $field = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $operator = null, ?string $parentId = null, ?int $position = null, ?string $subject = null, mixed $value = null, mixed $valueTo = null, ?int $windowDays = null): array
+    public function audiencesRulesCreate(string $audienceId, ?AudiencesRulesCreateChannel $channel = null, ?string $field = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $operator = null, ?string $parentId = null, ?int $position = null, ?string $subject = null, mixed $value = null, mixed $valueTo = null, ?int $windowDays = null): array
     {
         $apiPath = str_replace(
             [],
@@ -240,7 +240,7 @@ class AudiencesRules extends Service
     /**
      * @param string $id
      * @param ?string $audienceId
-     * @param ?Channel $channel
+     * @param ?AudiencesRulesCreateChannel $channel
      * @param ?string $field
      * @param ?AudiencesRulesCreateKind $kind
      * @param ?MatchMode $matchMode
@@ -255,7 +255,7 @@ class AudiencesRules extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesRulesUpdate(string $id, ?string $audienceId = null, ?Channel $channel = null, ?string $field = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $operator = null, ?string $parentId = null, ?int $position = null, ?string $subject = null, mixed $value = null, mixed $valueTo = null, ?int $windowDays = null): array
+    public function audiencesRulesUpdate(string $id, ?string $audienceId = null, ?AudiencesRulesCreateChannel $channel = null, ?string $field = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $operator = null, ?string $parentId = null, ?int $position = null, ?string $subject = null, mixed $value = null, mixed $valueTo = null, ?int $windowDays = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

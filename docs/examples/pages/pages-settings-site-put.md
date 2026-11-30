@@ -14,5 +14,6 @@ $pages = new Pages($client);
 
 $result = $pages->pagesSettingsSitePut(
     key: '',
-    value: []
+    value: [],
+    actor: [] // optional
 );```

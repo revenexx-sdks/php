@@ -60,6 +60,7 @@ Create a PSP configuration
 
 use Revenexx\Client;
 use Revenexx\Services\PaymentsProviders;
+use Revenexx\Enums\PaymentCheckoutMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -71,6 +72,7 @@ $paymentsProviders = new PaymentsProviders($client);
 
 $result = $paymentsProviders->paymentsProvidersCreate(
     provider: 'stripe',
+    checkoutMode: PaymentCheckoutMode::EMBEDDED(), // optional
     credentials: [], // optional
     enabled: true, // optional
     name: 'Stripe', // optional
@@ -79,6 +81,7 @@ $result = $paymentsProviders->paymentsProvidersCreate(
         'logo_url' => 'https://apps.example.com/payments/logos/stripe',
         'three_ds' => false
     ], // optional
+    publicKey: '', // optional
     testMode: true, // optional
     webhookSecret: '' // optional
 );```
@@ -157,6 +160,7 @@ Update a PSP configuration
 
 use Revenexx\Client;
 use Revenexx\Services\PaymentsProviders;
+use Revenexx\Enums\PaymentCheckoutMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -168,6 +172,7 @@ $paymentsProviders = new PaymentsProviders($client);
 
 $result = $paymentsProviders->paymentsProvidersUpdate(
     id: '',
+    checkoutMode: PaymentCheckoutMode::EMBEDDED(), // optional
     credentials: [], // optional
     enabled: true, // optional
     name: 'Stripe', // optional
@@ -177,6 +182,7 @@ $result = $paymentsProviders->paymentsProvidersUpdate(
         'three_ds' => false
     ], // optional
     provider: 'stripe', // optional
+    publicKey: '', // optional
     testMode: true, // optional
     webhookSecret: '' // optional
 );```

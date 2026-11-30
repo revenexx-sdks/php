@@ -64,6 +64,7 @@ class Products extends Service
      * @param ?string $quantifiedAssociations
      * @param ?string $completeness
      * @param ?bool $manufacturerGpsrComplete
+     * @param ?string $thumbnail
      * @param ?string $externalId
      * @param ?string $externalRefs
      * @param ?string $sourceSyncedAt
@@ -79,7 +80,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $sku = null, ?ProductsListKind $kind = null, ?string $parentId = null, ?string $familyId = null, ?string $familyVariantId = null, ?string $manufacturerId = null, ?bool $enabled = null, ?ProductsListStatus $status = null, ?string $statusChangedAt = null, ?string $channelRelease = null, ?string $channels = null, ?string $taxClass = null, ?string $baseValues = null, ?string $attributeValues = null, ?string $label = null, ?string $quantifiedAssociations = null, ?string $completeness = null, ?bool $manufacturerGpsrComplete = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
+    public function productsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $sku = null, ?ProductsListKind $kind = null, ?string $parentId = null, ?string $familyId = null, ?string $familyVariantId = null, ?string $manufacturerId = null, ?bool $enabled = null, ?ProductsListStatus $status = null, ?string $statusChangedAt = null, ?string $channelRelease = null, ?string $channels = null, ?string $taxClass = null, ?string $baseValues = null, ?string $attributeValues = null, ?string $label = null, ?string $quantifiedAssociations = null, ?string $completeness = null, ?bool $manufacturerGpsrComplete = null, ?string $thumbnail = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
     {
         $apiPath = str_replace(
             [],
@@ -181,6 +182,10 @@ class Products extends Service
             $apiParams['manufacturer_gpsr_complete'] = $manufacturerGpsrComplete;
         }
 
+        if (!is_null($thumbnail)) {
+            $apiParams['thumbnail'] = $thumbnail;
+        }
+
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
@@ -270,7 +275,6 @@ class Products extends Service
      * @param ?string $categoryId
      * @param ?array $channelRelease
      * @param ?array $channels
-     * @param ?array $completeness
      * @param ?string $copyFrom
      * @param ?string $deletedAt
      * @param ?string $deletedBy
@@ -295,7 +299,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsCreate(string $sku, ?array $attributeValues = null, ?array $baseValues = null, ?string $categoryId = null, ?array $channelRelease = null, ?array $channels = null, ?array $completeness = null, ?string $copyFrom = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $name = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
+    public function productsCreate(string $sku, ?array $attributeValues = null, ?array $baseValues = null, ?string $categoryId = null, ?array $channelRelease = null, ?array $channels = null, ?string $copyFrom = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $name = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
     {
         $apiPath = str_replace(
             [],
@@ -322,7 +326,6 @@ class Products extends Service
         if (!is_null($channels)) {
             $apiParams['channels'] = $channels;
         }
-        $apiParams['completeness'] = $completeness;
 
         if (!is_null($copyFrom)) {
             $apiParams['copy_from'] = $copyFrom;
@@ -395,13 +398,14 @@ class Products extends Service
      * what you sent with what came back if a miss matters. For a scannable list
      * use `GET /products/grid`.
      *
+     * @param ?bool $badges
      * @param ?bool $full
      * @param ?array $ids
      * @param ?array $skus
      * @throws RevenexxException
      * @return array
      */
-    public function productsBatch(?bool $full = null, ?array $ids = null, ?array $skus = null): array
+    public function productsBatch(?bool $badges = null, ?bool $full = null, ?array $ids = null, ?array $skus = null): array
     {
         $apiPath = str_replace(
             [],
@@ -410,6 +414,10 @@ class Products extends Service
         );
 
         $apiParams = [];
+
+        if (!is_null($badges)) {
+            $apiParams['badges'] = $badges;
+        }
 
         if (!is_null($full)) {
             $apiParams['full'] = $full;
@@ -514,23 +522,30 @@ class Products extends Service
     /**
      * What is this product CALLED? A product's name is an attribute rather than a
      * column, and which attribute it is, is per family — so no plain read can
-     * answer it. This resolves up to 500 products at once, by id and/or SKU: it
-     * reads families.label_attribute (falling back to the default_label_attribute
+     * answer it. This resolves up to 500 products at once, by id and/or SKU; more
+     * than 500 of either is refused with 400 rather than cut short. It reads
+     * families.label_attribute (falling back to the default_label_attribute
      * setting, then to the conventional `name`) and looks the value up through
      * the scoped attribute_values document — common, then locale_specific in
      * the label_locales order, then the channel buckets.
+     *
+     * With `channel`, that channel's own name wins: its channel_specific value,
+     * then its channel_locale_specific values in the label_locales order, before
+     * everything else. A product that carries no name of its own in the channel
+     * resolves as without one. Without `channel` the answer is unchanged.
      *
      * It reports WHERE the name was found, which is the half that matters:
      * `source: "sku"` means the catalog holds no name for this product and the
      * SKU is standing in for one, so show it as a missing name rather than as a
      * name. Writes nothing, and answers only what it found.
      *
+     * @param ?string $channel
      * @param ?array $ids
      * @param ?array $skus
      * @throws RevenexxException
      * @return array
      */
-    public function productsLabels(?array $ids = null, ?array $skus = null): array
+    public function productsLabels(?string $channel = null, ?array $ids = null, ?array $skus = null): array
     {
         $apiPath = str_replace(
             [],
@@ -539,6 +554,10 @@ class Products extends Service
         );
 
         $apiParams = [];
+
+        if (!is_null($channel)) {
+            $apiParams['channel'] = $channel;
+        }
 
         if (!is_null($ids)) {
             $apiParams['ids'] = $ids;
@@ -858,10 +877,65 @@ class Products extends Service
     }
 
     /**
+     * Releases, once per tenant, the products that were live before the release
+     * status existed: every product that is `enabled`, still `draft`, and whose
+     * status nobody has moved since (`status_changed_at` is empty) becomes
+     * `released`. A product a merchant created or moved since carries a status
+     * time and is left alone, as is every other status and every switched-off
+     * product. Each release is an ordinary update, so the product's history keeps
+     * an entry for it, with a note saying what it was.
+     *
+     * **Run by hand, never on its own.** Nothing calls this route but a person; a
+     * deploy does not.
+     *
+     * **Dry run by default.** Without `"dry_run": false` nothing is written and
+     * `would_release` counts what a real run would release among the products
+     * this call walked.
+     *
+     * **Chunked and caller-driven**, like the manufacturer migration: a call
+     * walks those products in id order for as long as the gateway budget allows,
+     * and answers `done` and, while there is more, the `cursor` to send back.
+     * Counts are per call. Idempotent: a product is released with a
+     * compare-and-set on all three conditions, so one moved in the meantime is
+     * skipped, and a second run finds nothing to release.
+     *
+     * @param ?string $cursor
+     * @param ?bool $dryRun
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsReleaseMigration(?string $cursor = null, ?bool $dryRun = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/release-migration'
+        );
+
+        $apiParams = [];
+        $apiParams['cursor'] = $cursor;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * What this app needs once before it is ready, as the checklist the Cockpit's
      * „Einrichtung“ shows: every step of `cockpit.json#setup`, done or not. A
      * step is done when what it names exists — at least one live row of a
-     * table, or a setting with a value.
+     * table, or a setting with a value — or when somebody marked it done by
+     * hand (`PUT /products/setup/{key}`); `by` says which.
      *
      * @throws RevenexxException
      * @return array
@@ -880,6 +954,69 @@ class Products extends Service
 
         return $this->client->call(
             Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Removes the mark `PUT /products/setup/{key}` set, so the step answers what
+     * its data says again: done with `by: 'data'` when what it names exists, open
+     * otherwise. Removing a mark that is not there changes nothing. Answers the
+     * whole checklist as `GET /products/setup` does.
+     *
+     * @param string $key
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsSetupUnmark(string $key): array
+    {
+        $apiPath = str_replace(
+            ['{key}'],
+            [$key],
+            '/v1/products/setup/{key}'
+        );
+
+        $apiParams = [];
+        $apiParams['key'] = $key;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Marks one step of the setup checklist done by hand, for a step that is
+     * settled outside this app or that a merchant decides to skip. The step then
+     * answers done with `by: 'hand'` whatever its data says, until the mark is
+     * removed. Marking a marked step again changes nothing. Answers the whole
+     * checklist as `GET /products/setup` does.
+     *
+     * @param string $key
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsSetupMark(string $key): array
+    {
+        $apiPath = str_replace(
+            ['{key}'],
+            [$key],
+            '/v1/products/setup/{key}'
+        );
+
+        $apiParams = [];
+        $apiParams['key'] = $key;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -922,6 +1059,54 @@ class Products extends Service
 
         return $this->client->call(
             Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Works out every product's thumbnail from its family's image attribute and
+     * stores it wherever the stored one differs: the fill for products from
+     * before the thumbnail was stored, and the way to finish what a write's own
+     * budget or the nightly walk left — a large family whose image attribute
+     * changed, an import, an asset created after the products that name it.
+     *
+     * **Dry run by default.** Without `"dry_run": false` nothing is written and
+     * `would_change` counts what a real run would store among the products this
+     * call walked.
+     *
+     * **Chunked and caller-driven**, like the manufacturer migration: a call
+     * walks the products in id order for as long as the gateway budget allows,
+     * and answers `done` and, while there is more, the `cursor` to send back.
+     * Counts are per call. Idempotent: only a product whose stored thumbnail
+     * differs is written, so a second pass writes nothing.
+     *
+     * @param ?string $cursor
+     * @param ?bool $dryRun
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsThumbnailsRefresh(?string $cursor = null, ?bool $dryRun = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/thumbnails/refresh'
+        );
+
+        $apiParams = [];
+        $apiParams['cursor'] = $cursor;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -1141,7 +1326,6 @@ class Products extends Service
      * @param ?array $baseValues
      * @param ?array $channelRelease
      * @param ?array $channels
-     * @param ?array $completeness
      * @param ?string $deletedAt
      * @param ?string $deletedBy
      * @param ?string $deletedById
@@ -1165,7 +1349,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsUpdate(string $id, ?array $attributeValues = null, ?array $baseValues = null, ?array $channelRelease = null, ?array $channels = null, ?array $completeness = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
+    public function productsUpdate(string $id, ?array $attributeValues = null, ?array $baseValues = null, ?array $channelRelease = null, ?array $channels = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1188,7 +1372,6 @@ class Products extends Service
         if (!is_null($channels)) {
             $apiParams['channels'] = $channels;
         }
-        $apiParams['completeness'] = $completeness;
         $apiParams['deleted_at'] = $deletedAt;
         $apiParams['deleted_by'] = $deletedBy;
         $apiParams['deleted_by_id'] = $deletedById;

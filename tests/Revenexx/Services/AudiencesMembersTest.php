@@ -6,6 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
+use Revenexx\Enums\Channel;
 
 final class AudiencesMembersTest extends TestCase
 {
@@ -219,6 +220,22 @@ final class AudiencesMembersTest extends TestCase
 
         $response = $this->audiencesMembers->audiencesMembersMemberships(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAudiencesMembersReach(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->audiencesMembers->audiencesMembersReach(
+            array()
         );
 
         $this->assertSame($data, $response);

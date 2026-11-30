@@ -14,7 +14,17 @@ $pages = new Pages($client);
 
 $result = $pages->pagesMenusUpdate(
     id: '',
+    actor: [], // optional
+    createdAt: '2026-01-01T12:00:00Z', // optional
+    createdBy: '', // optional
+    deletedAt: '2026-01-01T12:00:00Z', // optional
+    idBody: '', // optional
     items: [], // optional
     label: 'Main navigation', // optional
-    metadata: [] // optional
+    menuKey: 'main', // optional
+    metadata: [], // optional
+    purgeAt: '2026-01-01T12:00:00Z', // optional
+    purgeBlockedReason: 'this record is still referenced by other records', // optional
+    tenantId: '', // optional
+    updatedAt: '2026-01-01T12:00:00Z' // optional
 );```

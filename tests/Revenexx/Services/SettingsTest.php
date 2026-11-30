@@ -34,4 +34,34 @@ final class SettingsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodSettingsListStorefronts(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->settings->settingsListStorefronts(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSettingsListTeam(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->settings->settingsListTeam(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
 }

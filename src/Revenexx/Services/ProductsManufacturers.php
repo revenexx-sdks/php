@@ -49,6 +49,7 @@ class ProductsManufacturers extends Service
      * @param ?string $id
      * @param ?string $code
      * @param ?string $name
+     * @param ?string $aliases
      * @param ?string $descriptions
      * @param ?string $logo
      * @param ?string $website
@@ -84,7 +85,7 @@ class ProductsManufacturers extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $descriptions = null, ?string $logo = null, ?string $website = null, ?string $legalName = null, ?string $street = null, ?string $postalCode = null, ?string $city = null, ?string $country = null, ?string $email = null, ?string $eeaResponsibleName = null, ?string $eeaResponsibleStreet = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $postalAddress = null, ?string $eeaResponsibleAddress = null, ?bool $gpsrComplete = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
+    public function productsManufacturersList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $aliases = null, ?string $descriptions = null, ?string $logo = null, ?string $website = null, ?string $legalName = null, ?string $street = null, ?string $postalCode = null, ?string $city = null, ?string $country = null, ?string $email = null, ?string $eeaResponsibleName = null, ?string $eeaResponsibleStreet = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $postalAddress = null, ?string $eeaResponsibleAddress = null, ?bool $gpsrComplete = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
     {
         $apiPath = str_replace(
             [],
@@ -120,6 +121,10 @@ class ProductsManufacturers extends Service
 
         if (!is_null($name)) {
             $apiParams['name'] = $name;
+        }
+
+        if (!is_null($aliases)) {
+            $apiParams['aliases'] = $aliases;
         }
 
         if (!is_null($descriptions)) {
@@ -284,6 +289,7 @@ class ProductsManufacturers extends Service
      * @param ?string $country
      * @param string $name
      * @param ?bool $active
+     * @param ?array $aliases
      * @param ?string $city
      * @param ?string $deletedAt
      * @param ?string $deletedBy
@@ -314,7 +320,7 @@ class ProductsManufacturers extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersCreate(string $code, ?string $country, string $name, ?bool $active = null, ?string $city = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?array $descriptions = null, ?array $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?string $legalName = null, ?string $logo = null, ?array $metadata = null, ?array $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null): array
+    public function productsManufacturersCreate(string $code, ?string $country, string $name, ?bool $active = null, ?array $aliases = null, ?string $city = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?array $descriptions = null, ?array $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?string $legalName = null, ?string $logo = null, ?array $metadata = null, ?array $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null): array
     {
         $apiPath = str_replace(
             [],
@@ -330,6 +336,7 @@ class ProductsManufacturers extends Service
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['aliases'] = $aliases;
         $apiParams['city'] = $city;
         $apiParams['deleted_at'] = $deletedAt;
         $apiParams['deleted_by'] = $deletedBy;
@@ -412,6 +419,48 @@ class ProductsManufacturers extends Service
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The manufacturer record a name names — what an import calls instead of
+     * founding manufacturers its own way. The name is matched the way the
+     * migration matches it: trimmed, whitespace collapsed, case ignored, so 'Paul
+     * Horn' and 'PAUL HORN' are one; failing that, a record whose code the name
+     * would become. Nothing matches → the record is founded, assigned to no
+     * market. It matches and `postal_address` differs from the stored one →
+     * that address is written, with every check a manufacturer write applies. It
+     * matches and nothing differs → nothing is written. A second identical call
+     * therefore changes nothing and answers `resolved: matched`.
+     *
+     * A record founded without an address has no country, as one the migration
+     * founds, and stays incomplete for GPSR until somebody fills it in.
+     *
+     * @param string $name
+     * @param ?array $postalAddress
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsManufacturersResolve(string $name, ?array $postalAddress = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/manufacturers/resolve'
+        );
+
+        $apiParams = [];
+        $apiParams['name'] = $name;
+        $apiParams['postal_address'] = $postalAddress;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -569,6 +618,7 @@ class ProductsManufacturers extends Service
      *
      * @param string $id
      * @param ?bool $active
+     * @param ?array $aliases
      * @param ?string $city
      * @param ?string $code
      * @param ?string $country
@@ -602,7 +652,7 @@ class ProductsManufacturers extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersUpdate(string $id, ?bool $active = null, ?string $city = null, ?string $code = null, ?string $country = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?array $descriptions = null, ?array $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?string $legalName = null, ?string $logo = null, ?array $metadata = null, ?string $name = null, ?array $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null): array
+    public function productsManufacturersUpdate(string $id, ?bool $active = null, ?array $aliases = null, ?string $city = null, ?string $code = null, ?string $country = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?array $descriptions = null, ?array $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?string $legalName = null, ?string $logo = null, ?array $metadata = null, ?string $name = null, ?array $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -616,6 +666,7 @@ class ProductsManufacturers extends Service
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['aliases'] = $aliases;
         $apiParams['city'] = $city;
 
         if (!is_null($code)) {
@@ -772,6 +823,74 @@ class ProductsManufacturers extends Service
 
         return $this->client->call(
             Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Folds the manufacturers named in `from` into the one in the path, which
+     * stays. The way to clean up records of one manufacturer founded in several
+     * spellings — 'f-tronic' and 'F-tronic GmbH' — after a migration or an
+     * import.
+     *
+     * **What moves.** Every product that points at a merged manufacturer points
+     * at the one that stays, with its GPSR state — products in the trash too,
+     * so a restore brings them back under it. Once no product points at a merged
+     * manufacturer any more, it goes to the trash, with `metadata.merged_into`
+     * naming the one that stays, and its code stays reserved there like any
+     * trashed record's. `manufacturer.merged` is published once, on the channel
+     * of the one that stays.
+     *
+     * **The one that stays wins.** A field it leaves empty is filled from the
+     * first merged manufacturer, in the order of `from`, that has it: legal name,
+     * e-mail, website, logo and external id one by one; its own address and the
+     * responsible person in the EEA each as a whole, never one line from each;
+     * the country with the address, or from the first that names one;
+     * descriptions, external refs and metadata key by key. An address in another
+     * country than its own is not taken and is named in `conflicts`. Code, name,
+     * active flag and market assignments stay its own. The merged manufacturers'
+     * names become its `aliases`, so resolving or migrating an old spelling lands
+     * on it.
+     *
+     * **Dry run by default.** Without `"dry_run": false` nothing is written and
+     * the answer says what would move, what would be filled and which aliases
+     * would be added.
+     *
+     * **Chunked and caller-driven**, like the migration: a call moves products
+     * for as long as the gateway budget allows and answers `done: false` while
+     * some remain; send the same body again. Idempotent: a call after the merge
+     * is done finds nothing to fill, nothing to move and nothing to trash, and
+     * publishes nothing.
+     *
+     * @param string $id
+     * @param array $from
+     * @param ?bool $dryRun
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsManufacturersMerge(string $id, array $from, ?bool $dryRun = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/products/manufacturers/{id}/merge'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['from'] = $from;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
             $apiParams

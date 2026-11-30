@@ -24,10 +24,19 @@ $result = $campaignsCampaigns->campaignsCampaignsList(
     description: '', // optional
     status: '', // optional
     effectiveState: '', // optional
+    startMissed: '', // optional
     ownerId: '', // optional
+    firstAudienceId: '', // optional
     utmCampaign: '', // optional
     goalMetric: '', // optional
     currency: '', // optional
+    attributionModel: '', // optional
+    compareCampaignId: '', // optional
     ordersCount: '', // optional
-    externalId: '' // optional
+    externalId: '', // optional
+    deletedBy: '', // optional
+    deletedById: '', // optional
+    trashBatch: '', // optional
+    purgeBlockedReason: '', // optional
+    audienceId: '' // optional
 );```

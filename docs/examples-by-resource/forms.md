@@ -54,13 +54,35 @@ $forms = new Forms($client);
 
 $result = $forms->formsCreate(
     name: 'Price request',
-    slug: 'price-request',
     campaignRef: '', // optional
     definition: [{"$formkit":"text","label":"Company","name":"company","validation":"required"},{"$formkit":"email","label":"Email","name":"email","validation":"required|email"},{"$formkit":"textarea","label":"What do you need a price for?","name":"message","rows":4},{"$el":"p","children":"We answer price requests within one working day."}], // optional
     leadStage: 'lead', // optional
     metadata: [], // optional
     settings: [], // optional
+    slug: 'price-request', // optional
     status: FormStatus::DRAFT() // optional
+);```
+
+## forms-blocks
+
+Ready building blocks for a form
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsBlocks(
+    subscriptionType: 'newsletter' // optional
 );```
 
 ## forms-defaults
@@ -113,6 +135,7 @@ $result = $forms->formsSubmissionsList(
     pageUrl: 'https://example.com/kontakt', // optional
     campaignRef: '', // optional
     leadStage: 'lead', // optional
+    isPreview: true, // optional
     createdAt: '2026-01-31T09:15:00Z', // optional
     updatedAt: '2026-01-31T09:15:00Z', // optional
     limit: 50, // optional
@@ -145,11 +168,13 @@ $result = $forms->formsSubmissionsCreate(
         'message' => 'Please quote 200 units of ACME-4711-BLK, delivered to Hamburg.'
     ],
     formId: '',
+    attribution: [], // optional
     campaignRef: '', // optional
     ip: '203.0.113.10', // optional
     locale: 'de-DE', // optional
     metadata: [], // optional
     pageUrl: 'https://example.com/kontakt', // optional
+    previewToken: '', // optional
     source: '/contact', // optional
     userAgent: 'Mozilla/5.0' // optional
 );```
@@ -176,6 +201,7 @@ $forms = new Forms($client);
 $result = $forms->formsSubmissionsPrune(
     dryRun: true, // optional
     formSlug: 'contact', // optional
+    isPreview: true, // optional
     olderThanDays: 1, // optional
     status: FormsSubmissionsPruneStatus::NEW() // optional
 );```
@@ -255,6 +281,31 @@ $result = $forms->formsSubmissionsUpdate(
     metadata: [], // optional
     source: '/contact', // optional
     status: FormSubmissionStatus::NEW() // optional
+);```
+
+## forms-summary
+
+Read this app's part of the marketing start page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsSummary(
+    lang: Lang::DE(), // optional
+    from: '2026-11-26', // optional
+    to: '2026-12-10' // optional
 );```
 
 ## forms-vocabularies-list
@@ -374,4 +425,160 @@ $result = $forms->formsUpdate(
     settings: [], // optional
     slug: 'price-request', // optional
     status: FormStatus::DRAFT() // optional
+);```
+
+## forms-after-submit
+
+What happens after a form is sent
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsAfterSubmit(
+    id: ''
+);```
+
+## forms-checklist
+
+Is a form ready to publish
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsChecklist(
+    id: ''
+);```
+
+## forms-figures
+
+What a form brought in
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsFigures(
+    id: ''
+);```
+
+## forms-preview-grant
+
+Issue a preview grant
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsPreviewGrant(
+    id: '',
+    ttlHours: 72 // optional
+);```
+
+## forms-preview-grants-list
+
+List a form's preview grants
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsPreviewGrantsList(
+    id: ''
+);```
+
+## forms-preview-grants-revoke
+
+Revoke a preview grant
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsPreviewGrantsRevoke(
+    id: '',
+    grantId: ''
+);```
+
+## forms-share
+
+How a form gets onto a page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Forms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$forms = new Forms($client);
+
+$result = $forms->formsShare(
+    id: ''
 );```

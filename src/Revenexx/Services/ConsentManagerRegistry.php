@@ -185,15 +185,18 @@ class ConsentManagerRegistry extends Service
      *
      * @param string $name
      * @param string $vendorId
+     * @param ?string $createdAt
      * @param ?array $description
      * @param ?array $duration
      * @param ?string $host
+     * @param ?string $id
      * @param ?ConsentManagerCookiesListKind $kind
      * @param ?int $position
+     * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerCookiesCreate(string $name, string $vendorId, ?array $description = null, ?array $duration = null, ?string $host = null, ?ConsentManagerCookiesListKind $kind = null, ?int $position = null): array
+    public function consentManagerCookiesCreate(string $name, string $vendorId, ?string $createdAt = null, ?array $description = null, ?array $duration = null, ?string $host = null, ?string $id = null, ?ConsentManagerCookiesListKind $kind = null, ?int $position = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -204,17 +207,14 @@ class ConsentManagerRegistry extends Service
         $apiParams = [];
         $apiParams['name'] = $name;
         $apiParams['vendor_id'] = $vendorId;
+        $apiParams['created_at'] = $createdAt;
         $apiParams['description'] = $description;
         $apiParams['duration'] = $duration;
         $apiParams['host'] = $host;
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
+        $apiParams['id'] = $id;
+        $apiParams['kind'] = $kind;
+        $apiParams['position'] = $position;
+        $apiParams['updated_at'] = $updatedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -284,20 +284,24 @@ class ConsentManagerRegistry extends Service
     }
 
     /**
-     * Partial update of one cookie.
+     * Partial update of one cookie. A whole form echoed back is accepted; a null
+     * for a field with a default restores the default.
      *
      * @param string $id
+     * @param ?string $createdAt
      * @param ?array $description
      * @param ?array $duration
      * @param ?string $host
+     * @param ?string $idBody
      * @param ?ConsentManagerCookiesListKind $kind
      * @param ?string $name
      * @param ?int $position
+     * @param ?string $updatedAt
      * @param ?string $vendorId
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerCookiesUpdate(string $id, ?array $description = null, ?array $duration = null, ?string $host = null, ?ConsentManagerCookiesListKind $kind = null, ?string $name = null, ?int $position = null, ?string $vendorId = null): array
+    public function consentManagerCookiesUpdate(string $id, ?string $createdAt = null, ?array $description = null, ?array $duration = null, ?string $host = null, ?string $idBody = null, ?ConsentManagerCookiesListKind $kind = null, ?string $name = null, ?int $position = null, ?string $updatedAt = null, ?string $vendorId = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -307,21 +311,18 @@ class ConsentManagerRegistry extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+        $apiParams['created_at'] = $createdAt;
         $apiParams['description'] = $description;
         $apiParams['duration'] = $duration;
         $apiParams['host'] = $host;
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
+        $apiParams['id'] = $idBody;
+        $apiParams['kind'] = $kind;
 
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
+        $apiParams['position'] = $position;
+        $apiParams['updated_at'] = $updatedAt;
 
         if (!is_null($vendorId)) {
             $apiParams['vendor_id'] = $vendorId;
@@ -462,16 +463,19 @@ class ConsentManagerRegistry extends Service
      * are owed; the code is fixed once created.
      *
      * @param string $code
-     * @param LegalBasis $legalBasis
+     * @param ?LegalBasis $legalBasis
      * @param ?array $name
+     * @param ?string $createdAt
      * @param ?array $description
      * @param ?array $googleSignals
+     * @param ?string $id
      * @param ?bool $isActive
      * @param ?int $position
+     * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerPurposesCreate(string $code, LegalBasis $legalBasis, ?array $name, ?array $description = null, ?array $googleSignals = null, ?bool $isActive = null, ?int $position = null): array
+    public function consentManagerPurposesCreate(string $code, ?LegalBasis $legalBasis, ?array $name, ?string $createdAt = null, ?array $description = null, ?array $googleSignals = null, ?string $id = null, ?bool $isActive = null, ?int $position = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -483,16 +487,13 @@ class ConsentManagerRegistry extends Service
         $apiParams['code'] = $code;
         $apiParams['legal_basis'] = $legalBasis;
         $apiParams['name'] = $name;
+        $apiParams['created_at'] = $createdAt;
         $apiParams['description'] = $description;
         $apiParams['google_signals'] = $googleSignals;
-
-        if (!is_null($isActive)) {
-            $apiParams['is_active'] = $isActive;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
+        $apiParams['id'] = $id;
+        $apiParams['is_active'] = $isActive;
+        $apiParams['position'] = $position;
+        $apiParams['updated_at'] = $updatedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -569,16 +570,19 @@ class ConsentManagerRegistry extends Service
      *
      * @param string $id
      * @param ?string $code
+     * @param ?string $createdAt
      * @param ?array $description
      * @param ?array $googleSignals
+     * @param ?string $idBody
      * @param ?bool $isActive
      * @param ?LegalBasis $legalBasis
      * @param ?array $name
      * @param ?int $position
+     * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerPurposesUpdate(string $id, ?string $code = null, ?array $description = null, ?array $googleSignals = null, ?bool $isActive = null, ?LegalBasis $legalBasis = null, ?array $name = null, ?int $position = null): array
+    public function consentManagerPurposesUpdate(string $id, ?string $code = null, ?string $createdAt = null, ?array $description = null, ?array $googleSignals = null, ?string $idBody = null, ?bool $isActive = null, ?LegalBasis $legalBasis = null, ?array $name = null, ?int $position = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -592,21 +596,15 @@ class ConsentManagerRegistry extends Service
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
+        $apiParams['created_at'] = $createdAt;
         $apiParams['description'] = $description;
         $apiParams['google_signals'] = $googleSignals;
-
-        if (!is_null($isActive)) {
-            $apiParams['is_active'] = $isActive;
-        }
-
-        if (!is_null($legalBasis)) {
-            $apiParams['legal_basis'] = $legalBasis;
-        }
+        $apiParams['id'] = $idBody;
+        $apiParams['is_active'] = $isActive;
+        $apiParams['legal_basis'] = $legalBasis;
         $apiParams['name'] = $name;
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
+        $apiParams['position'] = $position;
+        $apiParams['updated_at'] = $updatedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -770,13 +768,17 @@ class ConsentManagerRegistry extends Service
      * @param string $code
      * @param string $name
      * @param ?string $address
+     * @param ?string $catalogKey
+     * @param ?string $catalogVersion
      * @param ?string $category
      * @param ?array $chains
      * @param ?string $company
      * @param ?string $country
+     * @param ?string $createdAt
      * @param ?array $description
      * @param ?string $dpaUrl
      * @param ?array $hosts
+     * @param ?string $id
      * @param ?bool $isActive
      * @param ?LegalBasisOverride $legalBasisOverride
      * @param ?string $logo
@@ -787,10 +789,11 @@ class ConsentManagerRegistry extends Service
      * @param ?array $retentionNote
      * @param ?bool $thirdCountryTransfer
      * @param ?string $transferBasis
+     * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerVendorsCreate(string $code, string $name, ?string $address = null, ?string $category = null, ?array $chains = null, ?string $company = null, ?string $country = null, ?array $description = null, ?string $dpaUrl = null, ?array $hosts = null, ?bool $isActive = null, ?LegalBasisOverride $legalBasisOverride = null, ?string $logo = null, ?int $position = null, ?string $privacyPolicyUrl = null, ?array $purposes = null, ?string $registryKey = null, ?array $retentionNote = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null): array
+    public function consentManagerVendorsCreate(string $code, string $name, ?string $address = null, ?string $catalogKey = null, ?string $catalogVersion = null, ?string $category = null, ?array $chains = null, ?string $company = null, ?string $country = null, ?string $createdAt = null, ?array $description = null, ?string $dpaUrl = null, ?array $hosts = null, ?string $id = null, ?bool $isActive = null, ?LegalBasisOverride $legalBasisOverride = null, ?string $logo = null, ?int $position = null, ?string $privacyPolicyUrl = null, ?array $purposes = null, ?string $registryKey = null, ?array $retentionNote = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -802,35 +805,28 @@ class ConsentManagerRegistry extends Service
         $apiParams['code'] = $code;
         $apiParams['name'] = $name;
         $apiParams['address'] = $address;
+        $apiParams['catalog_key'] = $catalogKey;
+        $apiParams['catalog_version'] = $catalogVersion;
         $apiParams['category'] = $category;
         $apiParams['chains'] = $chains;
         $apiParams['company'] = $company;
         $apiParams['country'] = $country;
+        $apiParams['created_at'] = $createdAt;
         $apiParams['description'] = $description;
         $apiParams['dpa_url'] = $dpaUrl;
         $apiParams['hosts'] = $hosts;
-
-        if (!is_null($isActive)) {
-            $apiParams['is_active'] = $isActive;
-        }
+        $apiParams['id'] = $id;
+        $apiParams['is_active'] = $isActive;
         $apiParams['legal_basis_override'] = $legalBasisOverride;
         $apiParams['logo'] = $logo;
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
+        $apiParams['position'] = $position;
         $apiParams['privacy_policy_url'] = $privacyPolicyUrl;
-
-        if (!is_null($purposes)) {
-            $apiParams['purposes'] = $purposes;
-        }
+        $apiParams['purposes'] = $purposes;
         $apiParams['registry_key'] = $registryKey;
         $apiParams['retention_note'] = $retentionNote;
-
-        if (!is_null($thirdCountryTransfer)) {
-            $apiParams['third_country_transfer'] = $thirdCountryTransfer;
-        }
+        $apiParams['third_country_transfer'] = $thirdCountryTransfer;
         $apiParams['transfer_basis'] = $transferBasis;
+        $apiParams['updated_at'] = $updatedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -902,19 +898,25 @@ class ConsentManagerRegistry extends Service
     }
 
     /**
-     * Partial update. `purposes`, when sent, replaces the vendor's purposes. The
-     * code may be sent only unchanged.
+     * Partial update. `purposes`, when sent as a list, replaces the vendor's
+     * purposes; null leaves them. The code may be sent only unchanged. A whole
+     * form echoed back — the stored id, timestamps and provenance included —
+     * is accepted, and a null for a field with a default restores the default.
      *
      * @param string $id
      * @param ?string $address
+     * @param ?string $catalogKey
+     * @param ?string $catalogVersion
      * @param ?string $category
      * @param ?array $chains
      * @param ?string $code
      * @param ?string $company
      * @param ?string $country
+     * @param ?string $createdAt
      * @param ?array $description
      * @param ?string $dpaUrl
      * @param ?array $hosts
+     * @param ?string $idBody
      * @param ?bool $isActive
      * @param ?LegalBasisOverride $legalBasisOverride
      * @param ?string $logo
@@ -926,10 +928,11 @@ class ConsentManagerRegistry extends Service
      * @param ?array $retentionNote
      * @param ?bool $thirdCountryTransfer
      * @param ?string $transferBasis
+     * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerVendorsUpdate(string $id, ?string $address = null, ?string $category = null, ?array $chains = null, ?string $code = null, ?string $company = null, ?string $country = null, ?array $description = null, ?string $dpaUrl = null, ?array $hosts = null, ?bool $isActive = null, ?LegalBasisOverride $legalBasisOverride = null, ?string $logo = null, ?string $name = null, ?int $position = null, ?string $privacyPolicyUrl = null, ?array $purposes = null, ?string $registryKey = null, ?array $retentionNote = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null): array
+    public function consentManagerVendorsUpdate(string $id, ?string $address = null, ?string $catalogKey = null, ?string $catalogVersion = null, ?string $category = null, ?array $chains = null, ?string $code = null, ?string $company = null, ?string $country = null, ?string $createdAt = null, ?array $description = null, ?string $dpaUrl = null, ?array $hosts = null, ?string $idBody = null, ?bool $isActive = null, ?LegalBasisOverride $legalBasisOverride = null, ?string $logo = null, ?string $name = null, ?int $position = null, ?string $privacyPolicyUrl = null, ?array $purposes = null, ?string $registryKey = null, ?array $retentionNote = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -940,6 +943,8 @@ class ConsentManagerRegistry extends Service
         $apiParams = [];
         $apiParams['id'] = $id;
         $apiParams['address'] = $address;
+        $apiParams['catalog_key'] = $catalogKey;
+        $apiParams['catalog_version'] = $catalogVersion;
         $apiParams['category'] = $category;
         $apiParams['chains'] = $chains;
 
@@ -948,35 +953,26 @@ class ConsentManagerRegistry extends Service
         }
         $apiParams['company'] = $company;
         $apiParams['country'] = $country;
+        $apiParams['created_at'] = $createdAt;
         $apiParams['description'] = $description;
         $apiParams['dpa_url'] = $dpaUrl;
         $apiParams['hosts'] = $hosts;
-
-        if (!is_null($isActive)) {
-            $apiParams['is_active'] = $isActive;
-        }
+        $apiParams['id'] = $idBody;
+        $apiParams['is_active'] = $isActive;
         $apiParams['legal_basis_override'] = $legalBasisOverride;
         $apiParams['logo'] = $logo;
 
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
+        $apiParams['position'] = $position;
         $apiParams['privacy_policy_url'] = $privacyPolicyUrl;
-
-        if (!is_null($purposes)) {
-            $apiParams['purposes'] = $purposes;
-        }
+        $apiParams['purposes'] = $purposes;
         $apiParams['registry_key'] = $registryKey;
         $apiParams['retention_note'] = $retentionNote;
-
-        if (!is_null($thirdCountryTransfer)) {
-            $apiParams['third_country_transfer'] = $thirdCountryTransfer;
-        }
+        $apiParams['third_country_transfer'] = $thirdCountryTransfer;
         $apiParams['transfer_basis'] = $transferBasis;
+        $apiParams['updated_at'] = $updatedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -14,5 +14,6 @@ $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingFollowUp(
     id: '',
+    assignee: 'VK-04711', // optional
     followUpAt: '2026-10-25' // optional
 );```

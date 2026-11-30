@@ -14,5 +14,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersPrincipalResolve(
     contactId: '', // optional
+    sessionId: '', // optional
     userId: '284392058374652910' // optional
 );```

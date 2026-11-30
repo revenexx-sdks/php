@@ -15,5 +15,6 @@ $pagesEditor = new PagesEditor($client);
 $result = $pagesEditor->pagesEditorHistory(
     pageId: '',
     index: 1,
+    actor: [], // optional
     langcode: 'de' // optional
 );```

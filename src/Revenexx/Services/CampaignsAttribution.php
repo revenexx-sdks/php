@@ -32,11 +32,13 @@ class CampaignsAttribution extends Service
      * @param ?string $market
      * @param ?string $touchKind
      * @param ?string $touchRef
+     * @param ?string $variantId
      * @param ?string $isFirstTouch
+     * @param ?string $isLastTouch
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsAttributionList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $factKey = null, ?string $campaignId = null, ?string $orderId = null, ?string $orderNumber = null, ?string $contactId = null, ?string $organizationId = null, ?string $currency = null, ?string $market = null, ?string $touchKind = null, ?string $touchRef = null, ?string $isFirstTouch = null): array
+    public function campaignsAttributionList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $factKey = null, ?string $campaignId = null, ?string $orderId = null, ?string $orderNumber = null, ?string $contactId = null, ?string $organizationId = null, ?string $currency = null, ?string $market = null, ?string $touchKind = null, ?string $touchRef = null, ?string $variantId = null, ?string $isFirstTouch = null, ?string $isLastTouch = null): array
     {
         $apiPath = str_replace(
             [],
@@ -102,8 +104,16 @@ class CampaignsAttribution extends Service
             $apiParams['touch_ref'] = $touchRef;
         }
 
+        if (!is_null($variantId)) {
+            $apiParams['variant_id'] = $variantId;
+        }
+
         if (!is_null($isFirstTouch)) {
             $apiParams['is_first_touch'] = $isFirstTouch;
+        }
+
+        if (!is_null($isLastTouch)) {
+            $apiParams['is_last_touch'] = $isLastTouch;
         }
 
         $apiHeaders = [];

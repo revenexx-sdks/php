@@ -27,6 +27,28 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsConfirm
     orderId: '' // optional
 );```
 
+## marketing-consents-contacts-link-run
+
+Link subscriptions to the one contact holding their address
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsSubscriptions;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
+
+$result = $marketingConsentsSubscriptions->marketingConsentsContactsLinkRun(
+    data: []
+);```
+
 ## marketing-consents-eligibility-check
 
 Ask which recipients may get a marketing send of a type
@@ -36,7 +58,7 @@ Ask which recipients may get a marketing send of a type
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -49,7 +71,30 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 $result = $marketingConsentsSubscriptions->marketingConsentsEligibilityCheck(
     recipients: [],
     subscriptionType: 'newsletter',
-    channel: Channel::EMAIL() // optional
+    channel: AudiencesRulesCreateChannel::EMAIL() // optional
+);```
+
+## marketing-consents-setup-overview
+
+Read the setup checklist and the figures of the consent page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsSubscriptions;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
+
+$result = $marketingConsentsSubscriptions->marketingConsentsSetupOverview(
+    lang: Lang::DE() // optional
 );```
 
 ## marketing-consents-preferences-links
@@ -61,7 +106,7 @@ Issue preference centre links for addresses
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -73,7 +118,7 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsPreferencesLinks(
     recipients: [],
-    channel: Channel::EMAIL() // optional
+    channel: AudiencesRulesCreateChannel::EMAIL() // optional
 );```
 
 ## marketing-consents-preferences-get
@@ -135,7 +180,7 @@ List the subscriptions
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListState;
 use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListSource;
@@ -151,7 +196,7 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsList(
     id: '', // optional
     contactId: '', // optional
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     address: '', // optional
     addressHash: '', // optional
     subscriptionTypeId: '', // optional
@@ -189,7 +234,7 @@ Sign an address up for a subscription type
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsSubscriptionsRequestSource;
 
 $client = (new Client())
@@ -203,8 +248,19 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsRequest(
     subscriptionType: 'newsletter',
     address: '', // optional
+    attribution: [
+        'click_id' => 'EAIaIQobChMI',
+        'click_id_kind' => 'gclid',
+        'consent' => [
+            'ads' => true,
+            'analytics' => true,
+            'policy_version' => '2026-10'
+        ],
+        'utm_medium' => 'cpc',
+        'utm_source' => 'google'
+    ], // optional
     campaignRef: '7a8b9c0d-0000-4000-8000-000000000000', // optional
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     consentTextId: '', // optional
     contactId: '', // optional
     email: 'anna.berger@example.com', // optional
@@ -241,6 +297,54 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsGet(
     id: ''
 );```
 
+## marketing-consents-subscriptions-create-contact
+
+Create the contact of a subscription without one
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsSubscriptions;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
+
+$result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsCreateContact(
+    id: '',
+    firstName: 'Anna', // optional
+    lastName: 'Berger', // optional
+    organizationId: '' // optional
+);```
+
+## marketing-consents-subscriptions-link-contact
+
+Link a subscription without a contact to a contact
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsSubscriptions;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
+
+$result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsLinkContact(
+    id: '',
+    contactId: ''
+);```
+
 ## marketing-consents-subscriptions-withdraw
 
 Withdraw a subscription from the back office
@@ -265,4 +369,29 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsWithdra
     allocations: [], // optional
     currency: '', // optional
     note: '' // optional
+);```
+
+## marketing-consents-setup-summary
+
+Read this app's part of the marketing start page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsSubscriptions;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
+
+$result = $marketingConsentsSubscriptions->marketingConsentsSetupSummary(
+    lang: Lang::DE(), // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 );```

@@ -7,6 +7,8 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
+use Revenexx\Enums\Locale;
+use Revenexx\Enums\Locales;
 use Revenexx\Enums\Channels;
 use Revenexx\Enums\MarketingConsentsVocabulariesGetName;
 
@@ -167,6 +169,44 @@ class MarketingConsentsTypes extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A short, plain B2B consent text — what the person agrees to, that a
+     * confirmation mail follows (double opt-in) and that they can withdraw at any
+     * time — plus the objection notice the checkout shows for the
+     * existing-customer basis (§ 7 Abs. 3 UWG), which is not consent. Names the
+     * mail sender's name from mailings as the company, or a placeholder to fill
+     * in. Always "Vorschlag, vor Verwendung rechtlich prüfen" / "Suggestion —
+     * have it checked legally before use": the wording is a starting point to
+     * edit and have checked, never legal advice.
+     *
+     * @param ?Locale $locale
+     * @throws RevenexxException
+     * @return array
+     */
+    public function marketingConsentsConsentTextsSuggestion(?Locale $locale = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/marketing-consents/consent-texts/suggestion'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($locale)) {
+            $apiParams['locale'] = $locale;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -380,6 +420,48 @@ class MarketingConsentsTypes extends Service
         $apiParams['id'] = $id;
 
         $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Writes the suggestion as a DRAFT consent text per language for the named
+     * Verteiler (or the first one on email), where that language has no text yet.
+     * Never publishes: a person edits it, has it checked and publishes it. Always
+     * "Vorschlag, vor Verwendung rechtlich prüfen" / "Suggestion — have it
+     * checked legally before use": the wording is a starting point to edit and
+     * have checked, never legal advice.
+     *
+     * @param ?array $locales
+     * @param ?string $subscriptionTypeId
+     * @throws RevenexxException
+     * @return array
+     */
+    public function marketingConsentsSetupConsentTexts(?array $locales = null, ?string $subscriptionTypeId = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/marketing-consents/setup/consent-texts'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($locales)) {
+            $apiParams['locales'] = $locales;
+        }
+
+        if (!is_null($subscriptionTypeId)) {
+            $apiParams['subscription_type_id'] = $subscriptionTypeId;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
 
         return $this->client->call(
             Client::METHOD_POST,

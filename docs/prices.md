@@ -27,6 +27,98 @@ Configuration, not a buyer route: it names lists a buyer must not learn about. T
 
 
 ```http request
+POST https://api.revenexx.com/v1/prices/entries
+```
+
+** The same add as `POST /prices/lists/{list_id}/entries`, with the list named in the body instead of the path — the address the Cockpit writes a new entry through, because a form knows the list as a field it filled in, not as part of a route. Every rule of the nested add applies unchanged: the product named for a SKU-only entry, the write rules, the trash check and the `price_list.entries_changed` event.
+
+`price_list_id` is required and must name a list of this tenant; a list id nobody has answers 404 rather than attaching a price to nothing. The `unit_price` default of 0 warned about on the nested add applies here too. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| description | string | The source’s own label for this price line — what a price book prints next to the amount. Free text, never read into a price, and not the LIST’s description. |  |
+| discount_percent | number | The line discount the SOURCE stated, kept so a document can show it. NEVER APPLIED: unit_price is the authoritative amount and resolution never computes with this field. Import it as it arrived and subtract nothing. |  |
+| metadata | object | Free-form bag: whatever JSON object you write round-trips exactly, and this app never reads it. Its keys are yours. |  |
+| price_list_id | string | The price list this entry belongs to — its currency and tax basis are the ones the amount is quoted in. |  |
+| price_quantity | number | How many units unit_price is the price OF — 100 for a price per 100 m. Omit (null) for one, the ordinary case. A resolution divides unit_price by it to answer the price of one unit. |  |
+| price_quantity_unit | string | The unit price_quantity counts in — NOT a duplicate of `unit`. A line can be priced per 100 kg for an article sold by the piece, and both come off the same source line. A resolution converts it into `unit` within one family — mass (mg, g, kg, t), length (mm, cm, dm, m, km), area (mm2, cm2, dm2, m2) and volume (ml, cl, dl, l, hl, cm3, dm3, m3), by symbol or UN/ECE code (KGM, MTR, LTR, …) — and answers an item whose two units no factor joins `on_request` with `unit_not_convertible`, never a wrong price. |  |
+| price_type | string | Default 'standard'; 'on_request' is the explicit no-price marker — it STOPS resolution for this item on this list and answers "price on request" even where a cheaper list exists. |  |
+| product_id | string | The product this rung prices. An entry needs product_id or sku — the row CHECK enforces it. |  |
+| quantity_min | number | Tier threshold (Staffelpreis): this price applies from this quantity upwards (default 1). The rungs of one item are the entries sharing its identity; the highest threshold at or below the requested quantity wins. |  |
+| reference_price | number | The recommended retail price (RRP) the source stated for this line, on the same terms as unit_price (per price_quantity units, list currency, list tax basis). Never priced with: resolve answers it as the compare price with reason rrp when the compare_price_rrp setting is on and it is higher than the price. Below 0 is refused with 400 invalid_reference_price. |  |
+| sku | string | The article number this rung prices (alternative to product_id). Matched exactly on resolve — never normalised or case-folded. |  |
+| unit | string | Unit of measure the price is per — free text, neither validated nor converted here. A resolve call’s `quantity` is counted in it. |  |
+| unit_price | number | The price of `price_quantity` units of `unit` (of ONE where it is null), in the LIST’s currency and on the LIST’s tax basis — a decimal amount in major units (19.90), never minor units/cents. Stored at 4 decimals and echoed back exactly as sent (default 0). |  |
+| valid_from | string | Start of this entry’s own validity (ISO 8601) — how a promo price is expressed: a second rung, live only for its window. null = open-ended. |  |
+| valid_until | string | End of this entry’s own validity; null = open-ended. Outside it the rung is skipped and the ladder resolves as if it were not there. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/prices/entries/migrate-products
+```
+
+** A one-off, by-hand migration (RAD-387). An entry may name its item by SKU alone, and such an entry shows no product in any list that labels it by product. Since 3.4.0 an entry written through this app is linked when it is written; this route links the entries written before that, across every list of the tenant.
+
+It walks the entries that carry a SKU and no `product_id`, in id order, and asks the products app (`products.batch`) which product carries each SKU — an exact match. Caller-driven and chunked: one call works for about six seconds and answers a `cursor`; send it back until `done` is true.
+
+`dry_run` defaults to TRUE, so a call that forgets it writes nothing and answers what it would link. A real run (`dry_run: false`) writes each link with a compare-and-set on `product_id is null`: an entry somebody linked in the meantime keeps its link, and a second run links nothing twice. A SKU the catalogue does not know is left as it is and named in `unresolved_skus`; an entry of a list in the trash is counted under `in_trash` and not written until the list is restored.
+
+A real run publishes one `price_list.entries_changed` (operation `link_products`) per list it linked rungs of: a resolve by product id finds those rungs from now on. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| cursor | string | Where to resume: the `cursor` the previous call answered. Omit it, or send null, to start at the first entry. |  |
+| dry_run | boolean | True (the default) writes nothing and answers what a real run would link. | 1 |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/prices/entries/{id}
+```
+
+** The same delete as `DELETE /prices/lists/{list_id}/entries/{id}`, addressed by the entry alone — the address the Cockpit removes an entry through. What removing a tier does to the price a buyer sees is described there: below the first remaining tier the first one applies, and an item whose last tier goes falls through to the next list or comes back on request, never €0. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The price entry, by id. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/prices/entries/{id}
+```
+
+** The same partial update as `PUT /prices/lists/{list_id}/entries/{id}`, addressed by the entry alone — the address every Cockpit surface writes an entry through, a single edited cell as much as the edit form, because a surface writing one entry always knows its id and not always its list. Send only what changes; `null` clears an optional field. An entry left without a product names the catalogue product of its SKU, as on the nested update.
+
+An entry stays on its list: `price_list_id` may be echoed as stored and is refused with 400 `entry_list_fixed` when it names another list, because the amount is quoted in the list's currency and on its basis and a move would reinterpret it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The price entry, by id. |  |
+| description | string | The source’s own label for this price line — what a price book prints next to the amount. Free text, never read into a price, and not the LIST’s description. |  |
+| discount_percent | number | The line discount the SOURCE stated, kept so a document can show it. NEVER APPLIED: unit_price is the authoritative amount and resolution never computes with this field. Import it as it arrived and subtract nothing. |  |
+| metadata | object | Free-form bag: whatever JSON object you write round-trips exactly, and this app never reads it. Its keys are yours. |  |
+| price_list_id | string | Echo only: the list the entry is on. Another list is refused with 400 `entry_list_fixed` — an entry stays on its list. |  |
+| price_quantity | number | How many units unit_price is the price OF — 100 for a price per 100 m. Omit (null) for one, the ordinary case. A resolution divides unit_price by it to answer the price of one unit. |  |
+| price_quantity_unit | string | The unit price_quantity counts in — NOT a duplicate of `unit`. A line can be priced per 100 kg for an article sold by the piece, and both come off the same source line. A resolution converts it into `unit` within one family — mass (mg, g, kg, t), length (mm, cm, dm, m, km), area (mm2, cm2, dm2, m2) and volume (ml, cl, dl, l, hl, cm3, dm3, m3), by symbol or UN/ECE code (KGM, MTR, LTR, …) — and answers an item whose two units no factor joins `on_request` with `unit_not_convertible`, never a wrong price. |  |
+| price_type | string | Default 'standard'; 'on_request' is the explicit no-price marker — it STOPS resolution for this item on this list and answers "price on request" even where a cheaper list exists. |  |
+| product_id | string | The product this rung prices. An entry needs product_id or sku — the row CHECK enforces it. |  |
+| quantity_min | number | Tier threshold (Staffelpreis): this price applies from this quantity upwards (default 1). The rungs of one item are the entries sharing its identity; the highest threshold at or below the requested quantity wins. |  |
+| reference_price | number | The recommended retail price (RRP) the source stated for this line, on the same terms as unit_price (per price_quantity units, list currency, list tax basis). Never priced with: resolve answers it as the compare price with reason rrp when the compare_price_rrp setting is on and it is higher than the price. Below 0 is refused with 400 invalid_reference_price. |  |
+| sku | string | The article number this rung prices (alternative to product_id). Matched exactly on resolve — never normalised or case-folded. |  |
+| unit | string | Unit of measure the price is per — free text, neither validated nor converted here. A resolve call’s `quantity` is counted in it. |  |
+| unit_price | number | The price of `price_quantity` units of `unit` (of ONE where it is null), in the LIST’s currency and on the LIST’s tax basis — a decimal amount in major units (19.90), never minor units/cents. Stored at 4 decimals and echoed back exactly as sent (default 0). |  |
+| valid_from | string | Start of this entry’s own validity (ISO 8601) — how a promo price is expressed: a second rung, live only for its window. null = open-ended. |  |
+| valid_until | string | End of this entry’s own validity; null = open-ended. Outside it the rung is skipped and the ladder resolves as if it were not there. |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/prices/lists
 ```
 
@@ -46,6 +138,7 @@ Market is deliberately not among them: a list is scoped to a market by an assign
 | description | string | Filter by the exact description text. Exact match, not a search. |  |
 | currency | string | Filter to one ISO 4217 currency. Resolution only ever considers lists in the currency of the call, so this is how to see the set a given quote can draw on. |  |
 | status | string | Filter by status. Only `active` lists take part in resolution, so `?status=active` is the candidate set. |  |
+| kind | string | Filter by kind. `?kind=promotion` is every promotion list — the lists whose win makes resolve answer a compare price with reason `promotion`. |  |
 | priority | integer | Filter to one exact priority value — the tie-break within a specificity group. |  |
 | is_default | boolean | Filter to the default list — the one `prices.lists.make-default` moves the flag onto. `?is_default=true` should answer exactly one row; two is the state that leaves a tie unsettled. |  |
 | tax_basis | string | Filter by declared basis. `?tax_basis=` cannot select the lists that state NONE (a filter is an equality, never a null test) — those are the lists that inherit the tenant’s `tax_inclusive_default`, and the resolve answer names them with `tax_basis_source: "tenant"`. |  |
@@ -91,6 +184,7 @@ A new list prices nothing at all until it has entries, so it is inert until you 
 | currency | string | ISO 4217 code (default EUR) — the currency of EVERY amount in this list, since entries carry none of their own. Resolution only considers lists matching the currency of the call; nothing is ever converted. |  |
 | description | string | Free text for whoever maintains the list — why it exists and who it is for. Never shown to a buyer. |  |
 | is_default | boolean | The fallback list. Within its group it sorts LAST, so it wins only where nothing more specific priced the item. Taken on a create only while no list carries the flag (409 default_exists otherwise); a change may restate it but never move it (400 default_via_make_default). prices.lists.make-default moves it. |  |
+| kind | string | Default 'standard'. 'promotion' marks the list's prices as a promotion: when it prices an item, resolve can answer the price without any promotion list as the compare price (setting compare_price_promotion). Anything else is refused with 400 invalid_kind. |  |
 | labels | object | Localised names, keyed by language tag — {"de": "Händlerpreise", "en": "Dealer prices"}. Omit to show `name` everywhere. |  |
 | metadata | object | Free-form bag: whatever JSON object you write round-trips exactly, and this app never reads it. Its keys are yours — ERP provenance is the usual content. |  |
 | name | string | Operator-facing name, shown wherever a human picks a list. |  |
@@ -165,7 +259,7 @@ PUT https://api.revenexx.com/v1/prices/lists/{id}
 
 ** A partial update: send only what changes, omitted fields keep their value, and a payload with no updatable column at all is refused rather than answered with an unchanged row. There is no draft and no publish step — the next resolve call reads what this one wrote.
 
-Three edits do more than their field names suggest. `currency` re-denominates without converting: entries carry no currency of their own, so 19.90 EUR becomes 19.90 CHF and the whole book is re-priced by one edit. `status: "inactive"` takes the list out of every quote immediately while keeping its prices — the reversible way to stop selling on a list, and the one to reach for instead of deleting it. `code` is the handle imports and integrations address the list by, and a code another list already holds is a 409.
+Three edits do more than their field names suggest. `currency` is the currency of every amount in the list, and entries carry none of their own, so once the list holds a non-zero amount a change to another currency is refused with 409 `currency_immutable`, naming the list and the currency it stays in — nothing converts, and a re-denomination would silently re-price the whole book. `status: "inactive"` takes the list out of every quote immediately while keeping its prices — the reversible way to stop selling on a list, and the one to reach for instead of deleting it. `code` is the handle imports and integrations address the list by, and a code another list already holds is a 409.
 
 `is_default` may be restated as it stands, never changed: a change that sets or clears it is refused with 400 `default_via_make_default`. `POST /prices/lists/{list_id}/make-default` moves the flag and demotes in the same call. On every write rule a change is checked only where a value changes, so a list stored before a rule existed can be saved back as it is. **
 
@@ -180,6 +274,7 @@ Three edits do more than their field names suggest. `currency` re-denominates wi
 | currency | string | ISO 4217 code (default EUR) — the currency of EVERY amount in this list, since entries carry none of their own. Resolution only considers lists matching the currency of the call; nothing is ever converted. |  |
 | description | string | Free text for whoever maintains the list — why it exists and who it is for. Never shown to a buyer. |  |
 | is_default | boolean | The fallback list. Within its group it sorts LAST, so it wins only where nothing more specific priced the item. Taken on a create only while no list carries the flag (409 default_exists otherwise); a change may restate it but never move it (400 default_via_make_default). prices.lists.make-default moves it. |  |
+| kind | string | Default 'standard'. 'promotion' marks the list's prices as a promotion: when it prices an item, resolve can answer the price without any promotion list as the compare price (setting compare_price_promotion). Anything else is refused with 400 invalid_kind. |  |
 | labels | object | Localised names, keyed by language tag — {"de": "Händlerpreise", "en": "Dealer prices"}. Omit to show `name` everywhere. |  |
 | metadata | object | Free-form bag: whatever JSON object you write round-trips exactly, and this app never reads it. Its keys are yours — ERP provenance is the usual content. |  |
 | name | string | Operator-facing name, shown wherever a human picks a list. |  |
@@ -245,6 +340,7 @@ The ladder of one item is the set of entries sharing an identity, so `?product_i
 | unit | string | Filter by exact unit of measure. |  |
 | price_quantity | number | Filter to the entries whose amount is the price of exactly this many units — `?price_quantity=100` is every line priced per hundred. Equality, not a range. |  |
 | price_quantity_unit | string | Filter by the exact unit the price quantity counts in. It is not the same column as `unit`: a line can be priced per 100 kg for an article sold by the piece. |  |
+| reference_price | number | Filter to the entries stating exactly this reference price (RRP). Equality, not a range. The column is never priced with; it only feeds the compare price. |  |
 | discount_percent | number | Filter to the entries carrying exactly this stated line discount. The column is never applied to a price, so this audits what a source sent, not what a buyer pays. |  |
 | description | string | Filter by the exact label the source gave the line. Exact match, not a search. |  |
 | valid_from | string | Exact equality on the start of the entry’s own validity — matched to the stored microsecond, not a range. This app publishes no from/until query; narrow a period client-side, or by `order` plus `limit`. |  |
@@ -278,14 +374,15 @@ This route is for a rung at a time. A whole ladder in one call is `POST …/entr
 | description | string | The source’s own label for this price line — what a price book prints next to the amount. Free text, never read into a price, and not the LIST’s description. |  |
 | discount_percent | number | The line discount the SOURCE stated, kept so a document can show it. NEVER APPLIED: unit_price is the authoritative amount and resolution never computes with this field. Import it as it arrived and subtract nothing. |  |
 | metadata | object | Free-form bag: whatever JSON object you write round-trips exactly, and this app never reads it. Its keys are yours. |  |
-| price_quantity | number | How many units unit_price is the price OF — 100 for a price per 100 m. Omit (null) for one, the ordinary case. Nothing divides by it: unit_price stays the number a resolve answer quotes. |  |
-| price_quantity_unit | string | The unit price_quantity counts in — NOT a duplicate of `unit`. A line can be priced per 100 kg for an article sold by the piece, and both come off the same source line. |  |
+| price_quantity | number | How many units unit_price is the price OF — 100 for a price per 100 m. Omit (null) for one, the ordinary case. A resolution divides unit_price by it to answer the price of one unit. |  |
+| price_quantity_unit | string | The unit price_quantity counts in — NOT a duplicate of `unit`. A line can be priced per 100 kg for an article sold by the piece, and both come off the same source line. A resolution converts it into `unit` within one family — mass (mg, g, kg, t), length (mm, cm, dm, m, km), area (mm2, cm2, dm2, m2) and volume (ml, cl, dl, l, hl, cm3, dm3, m3), by symbol or UN/ECE code (KGM, MTR, LTR, …) — and answers an item whose two units no factor joins `on_request` with `unit_not_convertible`, never a wrong price. |  |
 | price_type | string | Default 'standard'; 'on_request' is the explicit no-price marker — it STOPS resolution for this item on this list and answers "price on request" even where a cheaper list exists. |  |
 | product_id | string | The product this rung prices. An entry needs product_id or sku — the row CHECK enforces it. |  |
 | quantity_min | number | Tier threshold (Staffelpreis): this price applies from this quantity upwards (default 1). The rungs of one item are the entries sharing its identity; the highest threshold at or below the requested quantity wins. |  |
+| reference_price | number | The recommended retail price (RRP) the source stated for this line, on the same terms as unit_price (per price_quantity units, list currency, list tax basis). Never priced with: resolve answers it as the compare price with reason rrp when the compare_price_rrp setting is on and it is higher than the price. Below 0 is refused with 400 invalid_reference_price. |  |
 | sku | string | The article number this rung prices (alternative to product_id). Matched exactly on resolve — never normalised or case-folded. |  |
 | unit | string | Unit of measure the price is per — free text, neither validated nor converted here. A resolve call’s `quantity` is counted in it. |  |
-| unit_price | number | Price for ONE unit of `unit`, in the LIST’s currency and on the LIST’s tax basis — a decimal amount in major units (19.90), never minor units/cents. Stored at 4 decimals and echoed back exactly as sent (default 0). |  |
+| unit_price | number | The price of `price_quantity` units of `unit` (of ONE where it is null), in the LIST’s currency and on the LIST’s tax basis — a decimal amount in major units (19.90), never minor units/cents. Stored at 4 decimals and echoed back exactly as sent (default 0). |  |
 | valid_from | string | Start of this entry’s own validity (ISO 8601) — how a promo price is expressed: a second rung, live only for its window. null = open-ended. |  |
 | valid_until | string | End of this entry’s own validity; null = open-ended. Outside it the rung is skipped and the ladder resolves as if it were not there. |  |
 
@@ -388,7 +485,7 @@ Delete an item's LAST rung and this list stops pricing it altogether: the item f
 GET https://api.revenexx.com/v1/prices/lists/{list_id}/entries/{id}
 ```
 
-** One rung of one ladder, exactly as stored — nothing is rounded, converted or taxed on the way out. `unit_price` is per ONE unit of `unit`, in the LIST's currency and on the LIST's tax basis; the entry itself carries neither, which is why a rung read on its own is not yet a price you can show a buyer. `POST /prices/resolve` is what turns it into one: it picks the rung that applies to a quantity, names the basis, and adds the net/gross pair and the tax rate. The id is checked against the list in the path, so an entry belonging to another list answers 404 rather than being read through the wrong parent. **
+** One rung of one ladder, exactly as stored — nothing is rounded, converted or taxed on the way out. `unit_price` is the price of `price_quantity` units of `unit` (of ONE where it is null), in the LIST's currency and on the LIST's tax basis; the entry itself carries neither, which is why a rung read on its own is not yet a price you can show a buyer. `POST /prices/resolve` is what turns it into one: it picks the rung that applies to a quantity, names the basis, and adds the net/gross pair and the tax rate. The id is checked against the list in the path, so an entry belonging to another list answers 404 rather than being read through the wrong parent. **
 
 ### Parameters
 
@@ -417,14 +514,15 @@ What this route cannot change is what the amount MEANS: currency and tax basis b
 | description | string | The source’s own label for this price line — what a price book prints next to the amount. Free text, never read into a price, and not the LIST’s description. |  |
 | discount_percent | number | The line discount the SOURCE stated, kept so a document can show it. NEVER APPLIED: unit_price is the authoritative amount and resolution never computes with this field. Import it as it arrived and subtract nothing. |  |
 | metadata | object | Free-form bag: whatever JSON object you write round-trips exactly, and this app never reads it. Its keys are yours. |  |
-| price_quantity | number | How many units unit_price is the price OF — 100 for a price per 100 m. Omit (null) for one, the ordinary case. Nothing divides by it: unit_price stays the number a resolve answer quotes. |  |
-| price_quantity_unit | string | The unit price_quantity counts in — NOT a duplicate of `unit`. A line can be priced per 100 kg for an article sold by the piece, and both come off the same source line. |  |
+| price_quantity | number | How many units unit_price is the price OF — 100 for a price per 100 m. Omit (null) for one, the ordinary case. A resolution divides unit_price by it to answer the price of one unit. |  |
+| price_quantity_unit | string | The unit price_quantity counts in — NOT a duplicate of `unit`. A line can be priced per 100 kg for an article sold by the piece, and both come off the same source line. A resolution converts it into `unit` within one family — mass (mg, g, kg, t), length (mm, cm, dm, m, km), area (mm2, cm2, dm2, m2) and volume (ml, cl, dl, l, hl, cm3, dm3, m3), by symbol or UN/ECE code (KGM, MTR, LTR, …) — and answers an item whose two units no factor joins `on_request` with `unit_not_convertible`, never a wrong price. |  |
 | price_type | string | Default 'standard'; 'on_request' is the explicit no-price marker — it STOPS resolution for this item on this list and answers "price on request" even where a cheaper list exists. |  |
 | product_id | string | The product this rung prices. An entry needs product_id or sku — the row CHECK enforces it. |  |
 | quantity_min | number | Tier threshold (Staffelpreis): this price applies from this quantity upwards (default 1). The rungs of one item are the entries sharing its identity; the highest threshold at or below the requested quantity wins. |  |
+| reference_price | number | The recommended retail price (RRP) the source stated for this line, on the same terms as unit_price (per price_quantity units, list currency, list tax basis). Never priced with: resolve answers it as the compare price with reason rrp when the compare_price_rrp setting is on and it is higher than the price. Below 0 is refused with 400 invalid_reference_price. |  |
 | sku | string | The article number this rung prices (alternative to product_id). Matched exactly on resolve — never normalised or case-folded. |  |
 | unit | string | Unit of measure the price is per — free text, neither validated nor converted here. A resolve call’s `quantity` is counted in it. |  |
-| unit_price | number | Price for ONE unit of `unit`, in the LIST’s currency and on the LIST’s tax basis — a decimal amount in major units (19.90), never minor units/cents. Stored at 4 decimals and echoed back exactly as sent (default 0). |  |
+| unit_price | number | The price of `price_quantity` units of `unit` (of ONE where it is null), in the LIST’s currency and on the LIST’s tax basis — a decimal amount in major units (19.90), never minor units/cents. Stored at 4 decimals and echoed back exactly as sent (default 0). |  |
 | valid_from | string | Start of this entry’s own validity (ISO 8601) — how a promo price is expressed: a second rung, live only for its window. null = open-ended. |  |
 | valid_until | string | End of this entry’s own validity; null = open-ended. Outside it the rung is skipped and the ladder resolves as if it were not there. |  |
 
@@ -459,9 +557,9 @@ Which price wins when several match is the whole value of this app, and it is no
 4. **A genuine tie** (same specificity, same priority, same default flag) is settled by the tenant’s `price_list_priority_tiebreak` setting — `lowest_price`, `highest_price`, `newest` or `code` — never by the order the database happened to return rows in. The setting in force is echoed in `basis.price_list_priority_tiebreak`.
 5. **The first list that prices the item wins, and the search stops there** — even if a later, less specific list is cheaper. Its FULL tier ladder comes back in `tiers`; the rung with the highest `quantity_min` at or below the requested `quantity` sets `unit_price`, and below the first rung the first rung applies.
 6. **An `on_request` entry stops the search too**, and inside a tie it outranks every price: a list that says "ask us" for this buyer is authoritative, and cannot be undercut by a list that happens to sort after it.
-7. **Nothing found → `on_request`, never 0**, with a reason (`not_priced`, `on_request_entry`, `anonymous_denied`, `no_identity`). A storefront shows "price on request"; it must never show €0.
+7. **Nothing found → `on_request`, never 0**, with a reason (`not_priced`, `on_request_entry`, `unit_not_convertible`, `anonymous_denied`, `no_identity`). A storefront shows "price on request"; it must never show €0.
 
-Amounts: `unit_price` is per ONE unit of the entry’s `unit`, in `currency`, as a decimal in MAJOR units (19.90) — never minor units/cents — and on the basis `tax_basis` names. `tax_basis` comes from the list’s own column, else from a legacy `tax_included: true` on it, else from the tenant’s `tax_inclusive_default`; `tax_basis_source` says which of the three. Read `unit_price_net`/`unit_price_gross` where you need an unambiguous number.
+Amounts: `unit_price` is per ONE unit of the entry’s `unit` — a rung stated per `price_quantity` units is divided by it and rounded to `basis.price_precision` — in `currency`, as a decimal in MAJOR units (19.90) — never minor units/cents — and on the basis `tax_basis` names. `tax_basis` comes from the list’s own column, else from a legacy `tax_included: true` on it, else from the tenant’s `tax_inclusive_default`; `tax_basis_source` says which of the three. Read `unit_price_net`/`unit_price_gross` where you need an unambiguous number.
 
 Whose prices: a request acting for a contact (the gateway resolved the principal) is priced for THAT contact and its organization, taken from the platform. The body may restate them; a `contact_id` or `organization_id` naming anybody else is refused with 400 `buyer_mismatch`, and `segment_codes` with 400 `segments_not_accepted`, because the platform does not state segment membership yet. A call acting for no contact — the back office, another app — states its buyer context in the body. The market and the channel are the caller's to choose on either plane.
 
@@ -469,7 +567,7 @@ Tax is never guessed. The market comes from the `X-Revenexx-Market` header (a ma
 
 An item that cannot be priced never fails the call: it comes back on_request with its reason, so one bad line in a cart does not cost the other lines their prices.
 
-One last thing worth knowing before you build on it. This is the most customised surface this app has in the field: pricing is where a tenant's ERP usually has the last word, and a tenant whose prices are computed there does not want this app's resolution order at all. So the route is deliberately shaped to be REPLACED — one required field, no rejection of an item the caller got wrong, an answer that stands on its own — and it is designed to be swapped 1:1 for a custom app through the gateway's capability override. An ERP-priced tenant overrides `prices.resolve` alone: the same path, the same request and the same response, answered by their own service, while every configuration route here (lists, entries, ladders, bulk changes, vocabularies) stays standard and keeps working. That is why the contract below is smaller than the machinery behind it, and why it changes reluctantly. **
+One last thing worth knowing before you build on it. This is the most customised surface this app has in the field: pricing is where a tenant's ERP usually has the last word, and a tenant whose prices are computed there does not want this app's resolution order at all. So the route is deliberately shaped to be REPLACED — one required field, no rejection of an item the caller got wrong, an answer that stands on its own — and it is designed to be swapped 1:1 for a custom app through the gateway's capability override. An ERP-priced tenant overrides `prices.resolve` alone: the same path, the same request and the same response, answered by their own service, while every configuration route here (lists, entries, ladders, bulk changes, vocabularies) stays standard and keeps working. That is why the contract below is smaller than the machinery behind it, and why it changes reluctantly. A SALES REP (a caller the rep portal asserts) prices for one of the organizations they cover in sales-reps, named in `organization_id`, or with none for the prices anyone may see. An organization the rep does not cover is answered 404 `organization_not_found` and never priced; a rep names no `contact_id` and no `segment_codes` (400). **
 
 ### Parameters
 
@@ -489,14 +587,14 @@ One last thing worth knowing before you build on it. This is the most customised
 GET https://api.revenexx.com/v1/prices/vocabularies
 ```
 
-** Discovery for the vocabulary routes: the enums this app enforces, each with its name, its title and its description — and deliberately WITHOUT its values, so a UI can cache this one small answer and then fetch only the value sets it actually renders. Names: list-statuses, price-types, tax-bases. Fetch one with GET /prices/vocabularies/{name}; a client holding the qualified pair 'prices.<name>' builds that URL from the pair alone. **
+** Discovery for the vocabulary routes: the enums this app enforces, each with its name, its title and its description — and deliberately WITHOUT its values, so a UI can cache this one small answer and then fetch only the value sets it actually renders. Names: list-kinds, list-statuses, price-types, tax-bases. Fetch one with GET /prices/vocabularies/{name}; a client holding the qualified pair 'prices.<name>' builds that URL from the pair alone. **
 
 
 ```http request
 GET https://api.revenexx.com/v1/prices/vocabularies/{name}
 ```
 
-** One vocabulary in full: every permitted value, each with the title and description a human reads for it and the badge tone a UI colours it with — enough to render a select or a status chip without keeping a private copy of an enum this app enforces. The values are read out of the column's CHECK constraint, so the served set IS the enforced set and the two cannot drift — a value added to the constraint appears here even before anyone labels it, titled from its own key. Values come back in constraint order, which is the order a select should offer. 'closed' says the set is exhaustive, so a value outside it is stale data rather than a missing label. Answers 404 for an unknown name. Names: list-statuses, price-types, tax-bases. **
+** One vocabulary in full: every permitted value, each with the title and description a human reads for it and the badge tone a UI colours it with — enough to render a select or a status chip without keeping a private copy of an enum this app enforces. The values are read out of the column's CHECK constraint, so the served set IS the enforced set and the two cannot drift — a value added to the constraint appears here even before anyone labels it, titled from its own key. Values come back in constraint order, which is the order a select should offer. 'closed' says the set is exhaustive, so a value outside it is stale data rather than a missing label. Answers 404 for an unknown name. Names: list-kinds, list-statuses, price-types, tax-bases. **
 
 ### Parameters
 

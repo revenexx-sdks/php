@@ -7,7 +7,7 @@ use JsonSerializable;
 class Scope implements JsonSerializable
 {
     private static Scope $ALL;
-    private static Scope $MARKETING;
+    private static Scope $CAMPAIGNS;
 
     private string $value;
 
@@ -33,11 +33,11 @@ class Scope implements JsonSerializable
         }
         return self::$ALL;
     }
-    public static function MARKETING(): Scope
+    public static function CAMPAIGNS(): Scope
     {
-        if (!isset(self::$MARKETING)) {
-            self::$MARKETING = new Scope('marketing');
+        if (!isset(self::$CAMPAIGNS)) {
+            self::$CAMPAIGNS = new Scope('campaigns');
         }
-        return self::$MARKETING;
+        return self::$CAMPAIGNS;
     }
 }

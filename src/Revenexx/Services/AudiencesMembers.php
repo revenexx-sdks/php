@@ -6,6 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
+use Revenexx\Enums\Channel;
 
 class AudiencesMembers extends Service
 {
@@ -16,8 +17,9 @@ class AudiencesMembers extends Service
 
     /**
      * Members per market (largest first, at most eight named, the rest summed,
-     * members without a market last) and per source (rule, import, by hand), each
-     * with its share. Labels follow Accept-Language (de or en).
+     * members without a market last — they are reached in every market, which
+     * is no error) and per source (rule, import, by hand), each with its share.
+     * Labels follow Accept-Language (de or en).
      *
      * @param string $id
      * @throws RevenexxException
@@ -565,6 +567,52 @@ class AudiencesMembers extends Service
 
         $apiParams = [];
         $apiParams['contact_id'] = $contactId;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The union of 1 to 50 audiences without duplicates: `members` are distinct
+     * contacts, `reachable` those among them whose member row says they may get
+     * marketing mail (customers' consent flag at each audience's last recompute).
+     * A person in two audiences counts once — the reachable size of a campaign
+     * with several equal-ranked audiences. An audience in the trash counts nobody
+     * and says `in_trash`; an unknown id is listed in `missing`. When nobody is
+     * reachable, `reason` says why (`no_audiences`, `no_members`,
+     * `consents_without_contact` with `count` and a `link` to the consent list
+     * „Ohne Kontakt“, `no_consents`, `members_without_consent`,
+     * `consents_unknown`), in the language of Accept-Language. A planning figure:
+     * whoever sends still asks marketing-consents per batch. Each audience is
+     * counted in full; the union of several reads at most 100,000 member rows in
+     * all, and says `capped` when it stopped there.
+     *
+     * @param array $audienceIds
+     * @param ?Channel $channel
+     * @throws RevenexxException
+     * @return array
+     */
+    public function audiencesMembersReach(array $audienceIds, ?Channel $channel = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/audiences/reach'
+        );
+
+        $apiParams = [];
+        $apiParams['audience_ids'] = $audienceIds;
+
+        if (!is_null($channel)) {
+            $apiParams['channel'] = $channel;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

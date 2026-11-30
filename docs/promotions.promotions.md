@@ -11,7 +11,7 @@ GET https://api.revenexx.com/v1/promotions/bundles
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -87,7 +87,7 @@ GET https://api.revenexx.com/v1/promotions/conditions
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -189,7 +189,7 @@ GET https://api.revenexx.com/v1/promotions/custom-effect-types
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -266,7 +266,7 @@ GET https://api.revenexx.com/v1/promotions/effects
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -292,7 +292,7 @@ POST https://api.revenexx.com/v1/promotions/effects
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | amount | number | The figure the value type is read with. |  |
-| applies_to | any | Which goods the effect touches, as `{skus, product_ids, categories, attribute}`. Empty touches every line. |  |
+| applies_to | any | Which goods the effect touches, as `{skus, product_ids, categories, attribute}`. Empty touches every line. `exclude: {skus, product_ids, categories, attribute}` (or the flat `exclude_skus`, `exclude_product_ids`, `exclude_categories`, `exclude_attribute` the Cockpit writes) takes lines back out: any one criterion is enough, and an excluded line is neither reduced nor counted into the amount a cart-wide effect is measured on. An excluded attribute names both `name` and `value`, and `exclude` takes no other keys; anything else is refused with 400. |  |
 | bundle_id | string | The bundle a bundle effect discounts. |  |
 | custom_payload | any | What a custom effect carries. Checked against the type shape when the promotion is written, and handed back unchanged when it applies. |  |
 | custom_shape_version | integer | The shape version the payload was checked against. |  |
@@ -345,7 +345,7 @@ PUT https://api.revenexx.com/v1/promotions/effects/{id}
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
 | amount | number | The figure the value type is read with. |  |
-| applies_to | any | Which goods the effect touches, as `{skus, product_ids, categories, attribute}`. Empty touches every line. |  |
+| applies_to | any | Which goods the effect touches, as `{skus, product_ids, categories, attribute}`. Empty touches every line. `exclude: {skus, product_ids, categories, attribute}` (or the flat `exclude_skus`, `exclude_product_ids`, `exclude_categories`, `exclude_attribute` the Cockpit writes) takes lines back out: any one criterion is enough, and an excluded line is neither reduced nor counted into the amount a cart-wide effect is measured on. An excluded attribute names both `name` and `value`, and `exclude` takes no other keys; anything else is refused with 400. |  |
 | bundle_id | string | The bundle a bundle effect discounts. |  |
 | custom_payload | any | What a custom effect carries. Checked against the type shape when the promotion is written, and handed back unchanged when it applies. |  |
 | custom_shape_version | integer | The shape version the payload was checked against. |  |
@@ -376,7 +376,7 @@ GET https://api.revenexx.com/v1/promotions/groups
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -457,10 +457,12 @@ GET https://api.revenexx.com/v1/promotions/promotions
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | trashed | string | Whether promotions in the trash are listed: `exclude` (default) leaves them out, `only` is the trash itself, `include` lists both. |  |
+| running_from | string | Keep only the promotions still running on or after this day (`YYYY-MM-DD`, from its start in UTC) or instant: their window ends then or later, or has no end. With `running_to`, the promotions running at some point in the period. Anything else is a 400 `invalid_value` naming the parameter. |  |
+| running_to | string | Keep only the promotions that have started by this day (`YYYY-MM-DD`, to its end in UTC) or instant: their window opens then or earlier, or has no start. A `running_from` after it is a 400 `invalid_value`. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
 | code | string | Keep only rows whose `code` equals this. |  |
 | name | string | Keep only rows whose `name` equals this. |  |
@@ -501,12 +503,16 @@ POST https://api.revenexx.com/v1/promotions/promotions
 | ends_at | string | When it stops. Empty means it runs until somebody stops it. |  |
 | exclusive | boolean | When true, this promotion applying ends the whole evaluation across every group — the "cannot be combined with anything" printed on a voucher. |  |
 | group_id | string | The stacking group this promotion is weighed in. A promotion in no group follows the tenant default. |  |
+| label_id | string | The label from the products app's label library (the id of a `badges` row there) the promotion puts on its products while it is scheduled or running, with its own window. Empty (null or an empty string) puts none. Only an offer every shopper can get is labelled: one that needs a code, names a channel, segment, role or market, or asks about the buyer is not. |  |
 | labels | any | Display text per locale, e.g. `{"de": "Sommeraktion", "en": "Summer sale"}`. What a storefront shows; `name` is what a merchant searches by. |  |
 | limit_per_contact | integer | How often one person may redeem it. |  |
 | limit_per_organization | integer | How often one company may redeem it. In B2B this is usually what a merchant means by "once per customer". |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
 | name | string | What the promotion is called. |  |
 | priority | integer | Higher goes first. The order decides the money as soon as two effects touch the same amount, and a tie is settled by creation time so one cart never produces two different bills. |  |
+| product_ids | any | The same, by product id. |  |
+| product_skus | any | The products this promotion is about, by SKU, beside those its effects select. What it marks with its label and the product attribute — also when it takes nothing off because the price comes from a dated price list. |  |
+| product_sync | any | What was last applied to products: the label and window, the products resolved and the ones that named nothing, whether the attribute is set and on which products (`attribute_products`), an attribute products lacks (`attribute_missing`), why the promotion marks nothing (`withheld`: `code`, `audience`, `market`, `buyer_condition`), the products out of stock, `state` (`synced`, `pending` while a large set is still being written, or `failed`) and the error. Written by this app on every write and by the quarter-hourly sweep; never by a caller. |  |
 | purge_at | string | When the daily purge deletes it for good: the moment it was trashed plus the tenant trash retention. |  |
 | purge_blocked_reason | string | Why the purge could not delete it for good. Empty unless a purge tried and was refused; cleared on restore. |  |
 | reach | string | How a buyer arrives at it: `automatic` applies on its own, `code` applies only to a buyer who entered one of its vouchers. |  |
@@ -523,6 +529,7 @@ POST https://api.revenexx.com/v1/promotions/promotions
 | template | string | Which template the Cockpit wizard started the promotion from. A record of where it began; nothing reads it. |  |
 | timezone | string | The IANA timezone the window and the recurrence are read in. Empty follows the market, then the tenant setting — a merchant means their own midnight. |  |
 | trash_batch | string | One id per trash action, shared by everything that went in with it. Restoring brings back exactly that batch. |  |
+| while_in_stock | boolean | "Solange Vorrat reicht": a product inventories reports with nothing available loses the label and the attribute and is not discounted by this promotion until stock returns. |  |
 
 
 ```http request
@@ -596,12 +603,16 @@ PUT https://api.revenexx.com/v1/promotions/promotions/{id}
 | ends_at | string | When it stops. Empty means it runs until somebody stops it. |  |
 | exclusive | boolean | When true, this promotion applying ends the whole evaluation across every group — the "cannot be combined with anything" printed on a voucher. |  |
 | group_id | string | The stacking group this promotion is weighed in. A promotion in no group follows the tenant default. |  |
+| label_id | string | The label from the products app's label library (the id of a `badges` row there) the promotion puts on its products while it is scheduled or running, with its own window. Empty (null or an empty string) puts none. Only an offer every shopper can get is labelled: one that needs a code, names a channel, segment, role or market, or asks about the buyer is not. |  |
 | labels | any | Display text per locale, e.g. `{"de": "Sommeraktion", "en": "Summer sale"}`. What a storefront shows; `name` is what a merchant searches by. |  |
 | limit_per_contact | integer | How often one person may redeem it. |  |
 | limit_per_organization | integer | How often one company may redeem it. In B2B this is usually what a merchant means by "once per customer". |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
 | name | string | What the promotion is called. |  |
 | priority | integer | Higher goes first. The order decides the money as soon as two effects touch the same amount, and a tie is settled by creation time so one cart never produces two different bills. |  |
+| product_ids | any | The same, by product id. |  |
+| product_skus | any | The products this promotion is about, by SKU, beside those its effects select. What it marks with its label and the product attribute — also when it takes nothing off because the price comes from a dated price list. |  |
+| product_sync | any | What was last applied to products: the label and window, the products resolved and the ones that named nothing, whether the attribute is set and on which products (`attribute_products`), an attribute products lacks (`attribute_missing`), why the promotion marks nothing (`withheld`: `code`, `audience`, `market`, `buyer_condition`), the products out of stock, `state` (`synced`, `pending` while a large set is still being written, or `failed`) and the error. Written by this app on every write and by the quarter-hourly sweep; never by a caller. |  |
 | purge_at | string | When the daily purge deletes it for good: the moment it was trashed plus the tenant trash retention. |  |
 | purge_blocked_reason | string | Why the purge could not delete it for good. Empty unless a purge tried and was refused; cleared on restore. |  |
 | reach | string | How a buyer arrives at it: `automatic` applies on its own, `code` applies only to a buyer who entered one of its vouchers. |  |
@@ -618,6 +629,7 @@ PUT https://api.revenexx.com/v1/promotions/promotions/{id}
 | template | string | Which template the Cockpit wizard started the promotion from. A record of where it began; nothing reads it. |  |
 | timezone | string | The IANA timezone the window and the recurrence are read in. Empty follows the market, then the tenant setting — a merchant means their own midnight. |  |
 | trash_batch | string | One id per trash action, shared by everything that went in with it. Restoring brings back exactly that batch. |  |
+| while_in_stock | boolean | "Solange Vorrat reicht": a product inventories reports with nothing available loses the label and the attribute and is not discounted by this promotion until stock returns. |  |
 
 
 ```http request
@@ -740,4 +752,19 @@ GET https://api.revenexx.com/v1/promotions/promotions/{id}/timeline
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/promotions/summary
+```
+
+** For the Cockpit's marketing start page „Was steht an?“: the promotions running now (with how many are scheduled and how many ended this month) and this month's revenue of orders with a promotion, each order once, as KPIs; drafts meant to run by the end of the window but not released, and running promotions whose discount budget is used up or nearly so, as things that need attention; released promotions starting or ending inside the window as upcoming. Plain strings in the language of `lang` or Accept-Language (de unless en). Days are read in each promotion's time zone, Berlin when it names none. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the texts; Accept-Language otherwise. |  |
+| from | string | Start of the start page's window; today when left out. |  |
+| to | string | End of the start page's window; 14 days after `from` when left out. |  |
 

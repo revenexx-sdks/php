@@ -48,6 +48,19 @@ POST https://api.revenexx.com/v1/marketing-consents/consent-texts
 
 
 ```http request
+GET https://api.revenexx.com/v1/marketing-consents/consent-texts/suggestion
+```
+
+** A short, plain B2B consent text — what the person agrees to, that a confirmation mail follows (double opt-in) and that they can withdraw at any time — plus the objection notice the checkout shows for the existing-customer basis (§ 7 Abs. 3 UWG), which is not consent. Names the mail sender's name from mailings as the company, or a placeholder to fill in. Always "Vorschlag, vor Verwendung rechtlich prüfen" / "Suggestion — have it checked legally before use": the wording is a starting point to edit and have checked, never legal advice. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| locale | string | Language; Accept-Language otherwise, de unless en. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/marketing-consents/consent-texts/trash/empty
 ```
 
@@ -126,6 +139,20 @@ POST https://api.revenexx.com/v1/marketing-consents/consent-texts/{id}/restore
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The consent text. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/marketing-consents/setup/consent-texts
+```
+
+** Writes the suggestion as a DRAFT consent text per language for the named Verteiler (or the first one on email), where that language has no text yet. Never publishes: a person edits it, has it checked and publishes it. Always "Vorschlag, vor Verwendung rechtlich prüfen" / "Suggestion — have it checked legally before use": the wording is a starting point to edit and have checked, never legal advice. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| locales | array | Default ["de", "en"]. |  |
+| subscription_type_id | string | The Verteiler; the first live one on email when left out. |  |
 
 
 ```http request

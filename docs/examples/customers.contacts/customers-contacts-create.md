@@ -30,5 +30,6 @@ $result = $customersContacts->customersContactsCreate(
     phone: '+49 30 5550123', // optional
     registrationStatus: CustomersContactsCreateRegistrationStatus::PENDING(), // optional
     role: 'buyer', // optional
+    salutation: 'Frau', // optional
     status: ContactStatus::INVITED() // optional
 );```

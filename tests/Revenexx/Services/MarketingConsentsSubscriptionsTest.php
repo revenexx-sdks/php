@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\Lang;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListState;
 use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListSource;
@@ -40,6 +41,22 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodMarketingConsentsContactsLinkRun(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsSubscriptions->marketingConsentsContactsLinkRun(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodMarketingConsentsEligibilityCheck(): void
     {
 
@@ -52,6 +69,21 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
         $response = $this->marketingConsentsSubscriptions->marketingConsentsEligibilityCheck(
             array(),
             "newsletter"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMarketingConsentsSetupOverview(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsSubscriptions->marketingConsentsSetupOverview(
         );
 
         $this->assertSame($data, $response);
@@ -152,6 +184,39 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodMarketingConsentsSubscriptionsCreateContact(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsSubscriptions->marketingConsentsSubscriptionsCreateContact(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMarketingConsentsSubscriptionsLinkContact(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsSubscriptions->marketingConsentsSubscriptionsLinkContact(
+            "",
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodMarketingConsentsSubscriptionsWithdraw(): void
     {
 
@@ -164,6 +229,21 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
         $response = $this->marketingConsentsSubscriptions->marketingConsentsSubscriptionsWithdraw(
             "",
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMarketingConsentsSetupSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsSubscriptions->marketingConsentsSetupSummary(
         );
 
         $this->assertSame($data, $response);

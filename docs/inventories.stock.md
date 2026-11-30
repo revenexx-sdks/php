@@ -11,6 +11,7 @@ POST https://api.revenexx.com/v1/inventories/adjust
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| external_ref | string | Your own key for this call — the ERP document number, say — so that a retry books once. Unique per tenant and route. The first call with it books; a later call with the same ref and the same body books nothing and answers exactly what the first call answered. The same ref with a different body is refused with 409 `external_ref_reused`; while the first call is still running, a retry is answered 409 `external_ref_in_progress`. Every movement the call writes carries the ref. Omitted, the call books every time, as before. |  |
 | items | array | The corrections, at most 200 in one call — a stocktake, breakage, shrinkage. Quantities are SIGNED deltas, not new balances. |  |
 | location_code | string | Which location is being corrected. Omitted, the `default_location_code` setting decides. A correction is per location: the same SKU in two warehouses is two corrections. |  |
 | product_id | string | Inline single-item form: the product to move, instead of a one-entry `items` array. The two forms are equivalent — nothing downstream knows which arrived. |  |
@@ -92,7 +93,7 @@ POST https://api.revenexx.com/v1/inventories/availability-states
 DELETE https://api.revenexx.com/v1/inventories/availability-states/{id}
 ```
 
-** Removes one of the tenant's availability codes. An availability state is one of the codes THIS TENANT keeps for what a source system says about an article: a stock row stores one in `availability_code`, and the row's `expected_at` says when the article is due back. The set is a table rather than a fixed list because the number a source system delivers for availability is that system's number and what it means is the merchant's to state. Each value carries `orderable` — whether an item in this state may still be ordered — which is the fact a storefront needs in order to offer or withhold the order button without keeping a list of its own. Nothing points at it by foreign key, so the database takes nothing else with it. Read that carefully before calling it, because the thing that is NOT checked is the thing that matters: a stock row stores the CODE and not this id, so nothing refuses the delete while rows still carry it, and those rows keep a code the vocabulary no longer resolves. The vocabulary is `closed`, so a client reads such a value as stale data rather than as a missing label — but it reads no `orderable` for it either, and a shop that was withholding the order button on that state stops knowing to. Move the rows onto another code first (PUT /inventories/stock/{id}), or leave the state in place and give it a `title` that says it is retired. Deleting all of them is undone by the next read of GET /inventories/vocabularies/availability-states, which seeds the shipped set back into an empty table. **
+** Removes one of the tenant's availability codes. An availability state is one of the codes THIS TENANT keeps for what a source system says about an article: a stock row stores one in `availability_code`, and the row's `expected_at` says when the article is due back. The set is a table rather than a fixed list because the number a source system delivers for availability is that system's number and what it means is the merchant's to state. Each value carries `orderable` — whether an item in this state may still be ordered — which is the fact a storefront needs in order to offer or withhold the order button without keeping a list of its own. Nothing points at it by foreign key, so the database takes nothing else with it. Read that carefully before calling it, because the thing that is NOT checked is the thing that matters: a stock row stores the CODE and not this id, so nothing refuses the delete while rows still carry it, and those rows keep a code the vocabulary no longer resolves. The vocabulary is `closed`, so a client reads such a value as stale data rather than as a missing label — but it reads no `orderable` for it either, and a shop that was withholding the order button on that state stops knowing to. Move the rows onto another code first (PUT /inventories/stock/{id}), or leave the state in place and give it a `title` that says it is retired. Deleting all of them leaves the tenant with an empty set: no read seeds it back. POST /inventories/locations/defaults restores the shipped codes. **
 
 ### Parameters
 
@@ -160,6 +161,7 @@ GET https://api.revenexx.com/v1/inventories/movements
 | order_ref | string | Exact-match filter on `order_ref`. One order's whole stock history: its reserve, release, shipment and restock bookings. |  |
 | reason | string | Exact-match filter on `reason`. Why the booking happened, in a person's words — a delivery note number, 'stocktake 2026-03', 'damaged in transit'. |  |
 | metadata | string | Exact-match filter on `metadata`. Free-form, and two keys this app writes itself: `backordered` — on a `reserve` booking, how much of the hold was not covered by stock on hand; `shortfall` — on a `shipment` booking, how much was committed that was not physically there (`on_hand` floors at 0, so the difference is recorded here instead of vanishing). The WHOLE jsonb document is compared, serialized as JSON — this is equality, not a key lookup or a containment query, and a value that does not parse is answered 400. |  |
+| external_ref | string | Exact-match filter on `external_ref`. The caller's own key for the call that wrote this booking — the `external_ref` a receive, adjust or restock was sent with, typically the ERP's document number. |  |
 | created_at | string | Exact-match filter on `created_at`. Exact timestamp. There is no range filter on the ledger — page it with `?order=created_at.desc` instead. |  |
 
 
@@ -186,6 +188,7 @@ POST https://api.revenexx.com/v1/inventories/receive
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| external_ref | string | Your own key for this call — the ERP document number, say — so that a retry books once. Unique per tenant and route. The first call with it books; a later call with the same ref and the same body books nothing and answers exactly what the first call answered. The same ref with a different body is refused with 409 `external_ref_reused`; while the first call is still running, a retry is answered 409 `external_ref_in_progress`. Every movement the call writes carries the ref. Omitted, the call books every time, as before. |  |
 | items | array | The goods that arrived, at most 200 in one call — a delivery, a production batch, an opening balance. |  |
 | location_code | string | Which location took the delivery. Omitted, the `default_location_code` setting decides; a code no location carries is answered 400 rather than booked somewhere else. |  |
 | product_id | string | Inline single-item form: the product to move, instead of a one-entry `items` array. The two forms are equivalent — nothing downstream knows which arrived. |  |
@@ -224,6 +227,7 @@ POST https://api.revenexx.com/v1/inventories/restock
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| external_ref | string | Your own key for this call — the ERP document number, say — so that a retry books once. Unique per tenant and route. The first call with it books; a later call with the same ref and the same body books nothing and answers exactly what the first call answered. The same ref with a different body is refused with 409 `external_ref_reused`; while the first call is still running, a retry is answered 409 `external_ref_in_progress`. Every movement the call writes carries the ref. Omitted, the call books every time, as before. |  |
 | items | array | The goods that came back, at most 200 in one call. Whether they rejoin sellable stock is `restock`, not this list. |  |
 | location_code | string | Where the goods came back to — a returns warehouse is a location like any other. Omitted, the `default_location_code` setting decides. |  |
 | order_ref | string | The order the goods came back from. It is written onto the ledger booking, so the return shows up in that order's stock history next to its reserve and shipment — no reservation is touched by it. |  |
@@ -287,6 +291,26 @@ POST https://api.revenexx.com/v1/inventories/stock
 
 
 ```http request
+POST https://api.revenexx.com/v1/inventories/stock/migrate-products
+```
+
+** A one-off, by-hand migration (RAD-386). A stock row or a reservation may name its item by SKU alone, and such a record shows no product in any list that labels it by product. Since 3.9.0 a new record is linked when it is written; this route links the records written before that.
+
+It walks the stock rows, then the reservations, that carry a SKU and no `product_id`, in id order, and asks the products app (`products.batch`) which product carries each SKU — an exact match, whatever market the product is assigned to. Caller-driven and chunked: one call works for about six seconds, stopping between records once its time is up, and answers a `cursor`; send it back until `done` is true.
+
+`dry_run` defaults to TRUE, so a call that forgets it writes nothing and answers what it would link. A real run (`dry_run: false`) writes each link with a compare-and-set on `product_id is null`: a record somebody linked in the meantime keeps its link, and a second run links nothing twice. A SKU the catalogue does not know is left as it is and named in `unresolved_skus`. A SKU the products app cannot look up (it answers an error for it, not an outage) is left as it is, counted under `failed` and named in `failed_skus`, and the cursor moves past it. A record whose link would split a balance — a stock row whose location already keeps a row for that product, or a reservation whose product would make it match a different stock row than the one it was booked against — is left as it is, counted under `conflicts` and named in `conflict_records`, for a person to merge. The ledger of movements is not rewritten: a booking is written once, and a new one already names the product its stock row names.
+
+Every linked stock row is an update, so it publishes `stock_level.updated` like any other. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| cursor | string | Where to resume: the `cursor` the previous call answered. Omit it, or send null, to start at the first record. |  |
+| dry_run | boolean | True (the default) writes nothing and answers what a real run would link. | 1 |
+
+
+```http request
 DELETE https://api.revenexx.com/v1/inventories/stock/{id}
 ```
 
@@ -316,7 +340,7 @@ GET https://api.revenexx.com/v1/inventories/stock/{id}
 PUT https://api.revenexx.com/v1/inventories/stock/{id}
 ```
 
-** Partial update of everything on the row EXCEPT its balance: reorder_point, metadata, identity. on_hand and reserved are dropped from the body — every stock change is a movement, and a body carrying nothing else is answered 422 with the route that was meant (POST /inventories/stock/{id}/adjust). **
+** Partial update of everything on the row EXCEPT its balance and its location: reorder_point, metadata, availability, and the item it names. on_hand and reserved are dropped from the body — every stock change is a movement, and a body carrying nothing else is answered 422 with the route that was meant (POST /inventories/stock/{id}/adjust). `location_id` may be repeated as the row holds it and is then dropped; another location is refused, because moving a balance to another place is a booking. The item (`product_id`, `sku`) may be corrected, but never onto an item another row of the same location already tracks. **
 
 ### Parameters
 
@@ -358,7 +382,7 @@ GET https://api.revenexx.com/v1/inventories/vocabularies
 GET https://api.revenexx.com/v1/inventories/vocabularies/{name}
 ```
 
-** One vocabulary in full: every permitted value, each carrying the title and description a person reads for it and the badge tone a UI colours it with, so a client renders a status or a movement type without a hard-coded table of its own. `source` says who OWNS the set. 'schema' — the values are read out of the column's CHECK constraint, so the served set IS the enforced set and the two cannot drift; a value added to the constraint appears here even before anyone labels it, titled from its own key, and they come back in constraint order, which is lifecycle order for a status. 'table' — the values are the TENANT's own rows, read per request and ordered by the position they gave them, so a merchant extends the set without waiting for a release of this app; those values carry `orderable`, `is_default`, `is_system` and their per-language labels as well, and reading the set is what seeds the shipped one into a tenant that has never had it. 'closed' is true either way: the set is exhaustive at this moment, so a value outside it is stale data rather than a missing label. Names: availability-states, location-types, movement-types, reservation-statuses. **
+** One vocabulary in full: every permitted value, each carrying the title and description a person reads for it and the badge tone a UI colours it with, so a client renders a status or a movement type without a hard-coded table of its own. `source` says who OWNS the set. 'schema' — the values are read out of the column's CHECK constraint, so the served set IS the enforced set and the two cannot drift; a value added to the constraint appears here even before anyone labels it, titled from its own key, and they come back in constraint order, which is lifecycle order for a status. 'table' — the values are the TENANT's own rows, read per request and ordered by the position they gave them, so a merchant extends the set without waiting for a release of this app; those values carry `orderable`, `is_default`, `is_system` and their per-language labels as well. Reading the set never writes it: the shipped one is seeded on install and by POST /inventories/locations/defaults, and a tenant that cleared its set reads it empty. 'closed' is true either way: the set is exhaustive at this moment, so a value outside it is stale data rather than a missing label. Names: availability-states, location-types, movement-types, reservation-statuses. **
 
 ### Parameters
 

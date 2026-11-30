@@ -14,6 +14,7 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPopupsCreate(
     label: 'Newsletter-Anmeldung Herbst',
+    actor: [], // optional
     campaignRef: '', // optional
     metadata: [], // optional
     popup: [], // optional

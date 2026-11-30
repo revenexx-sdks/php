@@ -63,11 +63,11 @@ $client = (new Client())
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsCreate(
-    code: '',
     kind: LoyaltyProgramsCreateKind::POINTS(),
     labels: ,
     active: true, // optional
     autoEnroll: true, // optional
+    code: '', // optional
     currency: '', // optional
     description: '', // optional
     externalId: '', // optional
@@ -204,6 +204,28 @@ $result = $loyaltyPrograms->loyaltyProgramsUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
 );```
 
+## loyalty-programs-checklist
+
+Check whether a programme is ready to start
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\LoyaltyPrograms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$loyaltyPrograms = new LoyaltyPrograms($client);
+
+$result = $loyaltyPrograms->loyaltyProgramsChecklist(
+    id: ''
+);```
+
 ## loyalty-programs-figures
 
 Read the active members of a programme per tier
@@ -224,6 +246,34 @@ $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsFigures(
     id: ''
+);```
+
+## loyalty-programs-near-next-tier
+
+List the holders just below their next tier
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\LoyaltyPrograms;
+use Revenexx\Enums\Order;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$loyaltyPrograms = new LoyaltyPrograms($client);
+
+$result = $loyaltyPrograms->loyaltyProgramsNearNextTier(
+    id: '',
+    period: '2026', // optional
+    gap: 5000, // optional
+    limit: 50, // optional
+    offset: 0, // optional
+    order: Order::GAPASC() // optional
 );```
 
 ## loyalty-programs-open-period
@@ -249,6 +299,30 @@ $result = $loyaltyPrograms->loyaltyProgramsOpenPeriod(
     period: '' // optional
 );```
 
+## loyalty-programs-preview
+
+Preview who would hold which tier today, and what the programme would cost
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\LoyaltyPrograms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$loyaltyPrograms = new LoyaltyPrograms($client);
+
+$result = $loyaltyPrograms->loyaltyProgramsPreview(
+    id: '',
+    period: '2026', // optional
+    gap: 5000 // optional
+);```
+
 ## loyalty-programs-restore
 
 Bring a programme back out of the trash
@@ -269,4 +343,52 @@ $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsRestore(
     id: ''
+);```
+
+## loyalty-programs-start
+
+Start a programme
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\LoyaltyPrograms;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$loyaltyPrograms = new LoyaltyPrograms($client);
+
+$result = $loyaltyPrograms->loyaltyProgramsStart(
+    id: '',
+    data: []
+);```
+
+## loyalty-programs-summary
+
+Read this app's part of the marketing start page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\LoyaltyPrograms;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$loyaltyPrograms = new LoyaltyPrograms($client);
+
+$result = $loyaltyPrograms->loyaltyProgramsSummary(
+    lang: Lang::DE(), // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 );```

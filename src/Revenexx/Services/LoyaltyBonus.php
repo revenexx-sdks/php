@@ -388,12 +388,17 @@ class LoyaltyBonus extends Service
     }
 
     /**
+     * What is recorded follows the tenant setting `bonus_payout`: the reference
+     * (`reference`, the default), the reference and the amount paid (`amount`),
+     * or nothing (`off`: the payout is recorded outside and the route refuses).
+     *
      * @param string $id
+     * @param ?float $paidAmount
      * @param ?string $payoutRef
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyBonusPay(string $id, ?string $payoutRef = null): array
+    public function loyaltyBonusPay(string $id, ?float $paidAmount = null, ?string $payoutRef = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -403,6 +408,7 @@ class LoyaltyBonus extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+        $apiParams['paid_amount'] = $paidAmount;
 
         if (!is_null($payoutRef)) {
             $apiParams['payout_ref'] = $payoutRef;
@@ -626,8 +632,13 @@ class LoyaltyBonus extends Service
     }
 
     /**
-     * At most 500 rows, each one line under its own reference. From the first
-     * imported line an agreement counts imported lines only.
+     * At most 500 rows, each one line under its own reference. An agreement
+     * counting shop orders switches on its first imported line: to imported lines
+     * only, or to both when the tenant setting `turnover_counting` is `both`.
+     * When the tenant counts shop orders only, such a line is refused
+     * (`counts_shop_orders`). A line may name the shop order it invoices
+     * (`order_id`); counting both, that order then counts once, as the ERP states
+     * it.
      *
      * @param array $rows
      * @throws RevenexxException

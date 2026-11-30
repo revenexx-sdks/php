@@ -1,0 +1,181 @@
+# sales-reps.portal
+
+## sales-reps-acting-end
+
+The shop ends a handed-over session
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsActingEnd(
+    id: ''
+);```
+
+## sales-reps-my-acting-leave
+
+End the signed-in rep's open handover
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyActingLeave();
+```
+
+## sales-reps-my-customers-list
+
+The signed-in rep's worklist: the customers they carry
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyCustomersList(
+    limit: 50, // optional
+    offset: 0 // optional
+);```
+
+## sales-reps-my-customers-contacts-list
+
+The people of one customer the signed-in rep carries
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyCustomersContactsList(
+    organizationId: '',
+    limit: 50, // optional
+    offset: 0 // optional
+);```
+
+## sales-reps-my-customers-contacts-act
+
+Open the shop as one buyer of a customer the rep carries
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyCustomersContactsAct(
+    organizationId: '',
+    contactId: '',
+    reason: 'placed a telephone order' // optional
+);```
+
+## sales-reps-my-profile-update
+
+Choose what a buyer sees of the signed-in rep
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyProfileUpdate(
+    showsEmail: false, // optional
+    showsPhone: false // optional
+);```
+
+## sales-reps-my-reps-list
+
+The reps who carry the signed-in buyer's company
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyRepsList();
+```
+
+## sales-reps-principal-resolve
+
+Resolve an asserted sales rep for the gateway
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsPrincipalResolve(
+    repCode: 'VK-04711'
+);```

@@ -5,7 +5,7 @@
 GET https://api.revenexx.com/v1/customers/contact_events
 ```
 
-** A contact event is one entry on a customer's timeline: an activity somebody logged (a call, a visit, a meeting, a note) or a registration decision this app recorded itself. Every entry is keyed by a CONTACT and stamped with the organization derived from that contact, so a company's history is one indexed read rather than a join. Append-only — there is no update and no delete, which is what makes it usable as evidence. The activity feed, filtered by whichever column the question needs: `contact_id` for one person, `organization_id` for a whole company, `kind` for one type of activity. `kind: "system"` is this app's own registration decision trail (`registration.submitted` / `.approved` / `.rejected`), and no caller may file one of those. Paged with `limit`/`offset`/`order`; newest first is `order=occurred_at.desc`. **
+** A contact event is one entry on a customer's timeline: an activity somebody logged (a call, a visit, a meeting, a note) or a registration decision this app recorded itself. Every entry is keyed by a CONTACT and stamped with the organization derived from that contact, so a company's history is one indexed read rather than a join. What was filed is never edited and nothing is deleted, which is what makes it usable as evidence; only the follow-up half — due date, assignee, done — changes, through PUT /customers/contact_events/{id}. The activity feed, filtered by whichever column the question needs: `contact_id` for one person, `organization_id` for a whole company, `kind` for one type of activity. `kind: "system"` is this app's own registration decision trail (`registration.submitted` / `.approved` / `.rejected`), and no caller may file one of those. Paged with `limit`/`offset`/`order`; newest first is `order=occurred_at.desc`. **
 
 ### Parameters
 
@@ -21,7 +21,7 @@ GET https://api.revenexx.com/v1/customers/contact_events
 | occurred_at | string | Exact timestamp equality on when it happened — there is no range filter on this API. Use `order=occurred_at.desc` with limit/offset to walk a timeline. |  |
 | due_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When a follow-up is due. Null for an entry that is not a follow-up. |  |
 | assignee | string | Filter to rows whose `assignee` is exactly this value. Who does the follow-up, as the caller named them. Null when nobody was named. |  |
-| done_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the follow-up was done — set by POST /customers/contact_events/{id}/done. Null while it is open. |  |
+| done_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the follow-up was done — set by POST /customers/contact_events/{id}/done or PUT /customers/contact_events/{id}. Null while it is open. |  |
 | created_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the row was written. Together with `occurred_at` this is what tells a late entry from a live one. |  |
 | limit | integer | Page size (default 50, max 200). |  |
 | offset | integer | Row offset for pagination (default 0). |  |
@@ -32,7 +32,7 @@ GET https://api.revenexx.com/v1/customers/contact_events
 GET https://api.revenexx.com/v1/customers/contact_events/{id}
 ```
 
-** A contact event is one entry on a customer's timeline: an activity somebody logged (a call, a visit, a meeting, a note) or a registration decision this app recorded itself. Every entry is keyed by a CONTACT and stamped with the organization derived from that contact, so a company's history is one indexed read rather than a join. Append-only — there is no update and no delete, which is what makes it usable as evidence. One timeline entry by id, as it was written. Entries are never edited, so what this answers is what was recorded at the time. **
+** A contact event is one entry on a customer's timeline: an activity somebody logged (a call, a visit, a meeting, a note) or a registration decision this app recorded itself. Every entry is keyed by a CONTACT and stamped with the organization derived from that contact, so a company's history is one indexed read rather than a join. What was filed is never edited and nothing is deleted, which is what makes it usable as evidence; only the follow-up half — due date, assignee, done — changes, through PUT /customers/contact_events/{id}. One timeline entry by id. What was filed is what was recorded at the time; the due date, the assignee and the done date are as they stand now. **
 
 ### Parameters
 
@@ -45,7 +45,7 @@ GET https://api.revenexx.com/v1/customers/contact_events/{id}
 GET https://api.revenexx.com/v1/customers/contacts
 ```
 
-** A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The people list, and the read behind an approval queue: `registration_status=pending` is every application waiting for a decision. Every column is a filter — `external_user_id` in particular is how a storefront turns a platform auth id back into a customer — and the page is `limit`/`offset`/`order`. **
+** A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. The people list, and the read behind an approval queue: `registration_status=pending` is every application waiting for a decision. Every column is a filter — `external_user_id` in particular is how a storefront turns a platform auth id back into a customer — and the page is `limit`/`offset`/`order`. A SALES REP is answered only the contacts of the organizations they cover: any other contact is absent from a list and its total, and a 404 at its address. **
 
 ### Parameters
 
@@ -59,6 +59,7 @@ GET https://api.revenexx.com/v1/customers/contacts
 | last_name | string | Filter to rows whose `last_name` is exactly this value. Family name. Optional for the same reason. |  |
 | phone | string | Filter to rows whose `phone` is exactly this value. Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send. |  |
 | job_title | string | Filter to rows whose `job_title` is exactly this value. What this person does at the company — free text on purpose, because it is a title and not a grant. The permission ladder is `role`; overloading a job title with authority silently un-grants everyone the day the ledger is enforced. |  |
+| salutation | string | Filter to rows whose `salutation` is exactly this value. How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given. |  |
 | role | string | Filter by role. One of the tenant's own roles (GET /customers/roles) — a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. |  |
 | status | string | Filter by status. |  |
 | shop_access | string | Filter to rows whose `shop_access` is exactly this value. Whether this person can buy in the shop, in one word: 'can_order', 'invited' (the invitation went out), 'pending' (an application nobody decided), 'blocked' (access revoked) or 'none' (never invited, or rejected). Derived from `status`, `registration_status` and `invited_at`, never written. |  |
@@ -76,7 +77,7 @@ GET https://api.revenexx.com/v1/customers/contacts
 | lifecycle_changed_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When `lifecycle_stage` last changed. Written by this app. |  |
 | lead_source | string | Filter to rows whose `lead_source` is exactly this value. How the person first came: form, campaign, import, trade_fair, newsletter, referral or manual. Null when nobody said. |  |
 | lead_source_ref | string | Filter to rows whose `lead_source_ref` is exactly this value. What exactly they came through — a campaign id, `form:{form_id}:{submission_id}`, a fair code. Free text the caller supplied; a campaign counts a lead whose ref is its id. |  |
-| owner_id | string | Filter to rows whose `owner_id` is exactly this value. The sales rep who owns this person, as the rep CODE of the sales-reps app. Set by POST /customers/contacts/{contact_id}/handover or an edit. |  |
+| owner_id | string | Filter to rows whose `owner_id` is exactly this value. The sales rep who owns this person, as the rep CODE of the sales-reps app. Set by POST /customers/contacts/{contact_id}/handover, a create or an edit; a code the sales-reps app does not know is refused (`unknown_owner`), and where that app cannot be asked the code is taken as given. |  |
 | lead_score | integer | Filter to rows whose `lead_score` is exactly this value. A score marketing writes — a whole number from 0, higher is warmer. Null until something scores the person; this app computes nothing. |  |
 | consent_marketing_synced_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the consent mirror last changed `consent_marketing`. Null while the mirror never touched the row. |  |
 | is_primary | boolean | Filter to the primary contacts — with `organization_id`, the one person a merchant calls first at that company. |  |
@@ -87,7 +88,7 @@ GET https://api.revenexx.com/v1/customers/contacts
 | deleted_by | string | Filter to rows whose `deleted_by` is exactly this value. Who moved it to the trash, as the platform named them — an email, or `system`. Null while it is live. |  |
 | deleted_by_id | string | Filter to rows whose `deleted_by_id` is exactly this value. The platform subject of whoever moved it to the trash. Kept beside the name so the person can be pseudonymised later without losing who acted. Null while it is live, and for the system. |  |
 | trash_batch | string | Filter to rows whose `trash_batch` is exactly this value. The trash action this record went with. An organization and the contacts it took along share one; a restore brings back exactly the records that carry it. |  |
-| purge_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the daily purge deletes it for good unless it is restored first: `deleted_at` plus the tenant's trash retention (90 days unless the tenant says otherwise). Null while it is live. |  |
+| purge_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the daily purge deletes it for good unless it is restored first: `deleted_at` plus the tenant's trash retention (30 days unless the tenant says otherwise). Null while it is live, and while the tenant has switched the automatic purge off. |  |
 | purge_blocked_reason | string | Filter to rows whose `purge_blocked_reason` is exactly this value. Why the purge could not delete it for good — an open order, a quote, a price list another app still holds. Null when nothing stopped it. Cleared by a restore. |  |
 | created_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When this person record was created in this app. |  |
 | updated_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When any column of this row last changed. |  |
@@ -121,6 +122,7 @@ POST https://api.revenexx.com/v1/customers/contacts
 | phone | string | Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send. |  |
 | registration_status | string | Where this person's own application stands: 'approved' (the default, and what an open store creates), 'pending' while a merchant has yet to decide, 'rejected' once they declined. Only the approve/reject routes move it; it is ignored on an ordinary update. On CREATE only, and only to file the contact as an application: 'pending' creates the platform user disabled and routes the contact through approve/reject. |  |
 | role | string | The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400. |  |
+| salutation | string | How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given. |  |
 | status | string | Whether this person may act: 'invited' has been created but has not accepted, 'active' works, 'blocked' cannot log in. A create through the API defaults to 'invited'; a self-registration in an open store lands 'active'. Default 'invited' on create. |  |
 
 
@@ -143,6 +145,8 @@ POST https://api.revenexx.com/v1/customers/contacts/{contact_id}/events
 | --- | --- | --- | --- |
 | contact_id | string | **Required** The person the entry is about. The organization is derived from them. |  |
 | actor | string | Who logged it (operator id or email). Free text; this app does not resolve it. |  |
+| assignee | string | Who does the follow-up — a name or a sales-rep code, as the caller names them. Free text; this app does not resolve it. |  |
+| due_at | string | When the follow-up is due. Makes the entry a follow-up: it is listed under Follow-ups until POST /customers/contact_events/{id}/done. Null or absent: a plain entry. |  |
 | kind | string | What happened. 'system' is deliberately NOT accepted — those rows are the registration decision trail and are written by the approve/reject routes. Default 'note'. |  |
 | note | string | The long form. Stored inside the event payload as `note`, not as a column of its own. |  |
 | occurred_at | string | When it actually happened. Defaults to now — a call logged on Monday about Friday should say Friday. |  |
@@ -281,7 +285,7 @@ DELETE https://api.revenexx.com/v1/customers/contacts/{id}
 GET https://api.revenexx.com/v1/customers/contacts/{id}
 ```
 
-** A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. One person by id. What they are ALLOWED to do is not in here: permissions are derived from `role` at read time and answered by `GET /customers/contacts/{contact_id}/permissions`. **
+** A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. One person by id. What they are ALLOWED to do is not in here: permissions are derived from `role` at read time and answered by `GET /customers/contacts/{contact_id}/permissions`. A SALES REP is answered only the contacts of the organizations they cover: any other contact is absent from a list and its total, and a 404 at its address. **
 
 ### Parameters
 
@@ -313,6 +317,7 @@ PUT https://api.revenexx.com/v1/customers/contacts/{id}
 | organization_id | string | The company this person belongs to. NULL is a legitimate state, not a defect: a standalone buyer with no company behind them. Deleting the organization sets this null and keeps the person. Membership is mirrored to the platform team. |  |
 | phone | string | Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send. |  |
 | role | string | The person's role INSIDE its organization, and the only thing permissions are derived from. One of the tenant's own roles (GET /customers/roles); a tenant that never edited the ledger has viewer, requester, buyer, approver, admin. Also the team role on the platform mirror. There is no global role — the same person in two companies is two contacts. A tenant that never edited the ledger has viewer, requester, buyer, approver, admin; a create without a role gets the one flagged as default, and a role the tenant does not keep is a 400. |  |
+| salutation | string | How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given. |  |
 | status | string | Whether this person may act: 'invited' has been created but has not accepted, 'active' works, 'blocked' cannot log in. A create through the API defaults to 'invited'; a self-registration in an open store lands 'active'. Default 'invited' on create. |  |
 
 
@@ -354,7 +359,9 @@ POST https://api.revenexx.com/v1/customers/organizations/{organization_id}/event
 | --- | --- | --- | --- |
 | organization_id | string | **Required** The company the entry is filed under. The `contact_id` in the body has to belong to it. |  |
 | actor | string | Who logged it (operator id or email). Free text; this app does not resolve it. |  |
+| assignee | string | Who does the follow-up — a name or a sales-rep code, as the caller names them. Free text; this app does not resolve it. |  |
 | contact_id | string | The person dealt with. Must be a contact of this organization. |  |
+| due_at | string | When the follow-up is due. Makes the entry a follow-up: it is listed under Follow-ups until POST /customers/contact_events/{id}/done. Null or absent: a plain entry. |  |
 | kind | string | What happened. 'system' is deliberately NOT accepted — those rows are the registration decision trail and are written by the approve/reject routes. Default 'note'. |  |
 | note | string | The long form. Stored inside the event payload as `note`, not as a column of its own. |  |
 | occurred_at | string | When it actually happened. Defaults to now — a call logged on Monday about Friday should say Friday. |  |

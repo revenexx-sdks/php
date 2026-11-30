@@ -27,6 +27,7 @@ $result = $campaignsTouches->campaignsTouchesList(
     campaignId: '', // optional
     kind: '', // optional
     ref: '', // optional
+    variantId: '', // optional
     contactId: '', // optional
     sessionKey: '', // optional
     orderId: '', // optional

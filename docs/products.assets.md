@@ -242,3 +242,16 @@ Restoring needs the same right as deleting. **
 | --- | --- | --- | --- |
 | id | string | **Required** The `assets` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/assets`. An id no asset of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
 
+
+```http request
+GET https://api.revenexx.com/v1/products/assets/{id}/usage
+```
+
+** How many products name this asset — by its code or its delivery path — in a media attribute of their common values (RAD-376). Counted on request, never stored, so it cannot go stale; it is the same count a trash of the asset warns with. Products in the trash are not counted. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `assets` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/assets`. An id no asset of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+

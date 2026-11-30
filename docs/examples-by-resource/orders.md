@@ -39,6 +39,7 @@ $result = $orders->ordersList(
     onHold: true, // optional
     holdReason: 'Credit check pending', // optional
     itemCount: 3, // optional
+    lineCount: 2, // optional
     subtotal: 149.7, // optional
     discountTotal: 7.85, // optional
     shippingTotal: 5.9, // optional
@@ -61,11 +62,61 @@ $result = $orders->ordersList(
     requestedDeliveryDate: '2026-01-01', // optional
     utmCampaign: 'herbst-2026', // optional
     campaignRef: '', // optional
+    placedByRep: 'VK-04711', // optional
+    placedByRepName: 'Anna Berger', // optional
+    placedByRepExternalId: '4711', // optional
+    importedAt: '2026-01-01T12:00:00Z', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 50, // optional
     offset: 0, // optional
     order: 'created_at.desc' // optional
+);```
+
+## orders-import
+
+Import order history from a source system
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Orders;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$orders = new Orders($client);
+
+$result = $orders->ordersImport(
+    rows: [],
+    dryRun: true // optional
+);```
+
+## orders-migrations-line-count
+
+Count the lines of orders stored before line_count
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Orders;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$orders = new Orders($client);
+
+$result = $orders->ordersMigrationsLineCount(
+    cursor: '', // optional
+    limit: 200 // optional
 );```
 
 ## orders-migrations-requested-delivery-date
@@ -89,6 +140,29 @@ $orders = new Orders($client);
 $result = $orders->ordersMigrationsRequestedDeliveryDate(
     cursor: '', // optional
     limit: 500 // optional
+);```
+
+## orders-migrations-return-positions
+
+Name return positions stored without SKU and name
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Orders;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$orders = new Orders($client);
+
+$result = $orders->ordersMigrationsReturnPositions(
+    cursor: '', // optional
+    limit: 200 // optional
 );```
 
 ## orders-number-ranges-list
@@ -328,6 +402,7 @@ $result = $orders->ordersPlace(
     contactId: '', // optional
     currency: 'EUR', // optional
     customerOrderNumber: 'PO-2026-0042', // optional
+    discounts: [], // optional
     externalId: 'SO-004711', // optional
     externalRefs: [
         'legacy_shop' => '88231',
@@ -342,6 +417,7 @@ $result = $orders->ordersPlace(
         'method' => 'invoice',
         'status' => 'open'
     ], // optional
+    placedByRep: 'VK-04711', // optional
     requestedDeliveryDate: '2026-03-17', // optional
     senderCountry: 'DE', // optional
     shipping: [
@@ -402,6 +478,7 @@ $orders = new Orders($client);
 
 $result = $orders->ordersReportsCustomerRollup(
     asOf: '2026-01-01T12:00:00Z', // optional
+    contactIds: [], // optional
     cursor: '', // optional
     organizationIds: [], // optional
     statuses: [OrderStatus::PENDING()] // optional
@@ -508,6 +585,32 @@ $result = $orders->ordersReturnsList(
     limit: 50, // optional
     offset: 0, // optional
     order: 'created_at.desc' // optional
+);```
+
+## orders-savings
+
+Read what a customer saved with promotions
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Orders;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$orders = new Orders($client);
+
+$result = $orders->ordersSavings(
+    organizationId: '', // optional
+    contactId: '', // optional
+    from: '2026-01-01', // optional
+    to: '2027-01-01', // optional
+    reasons: 'promotion' // optional
 );```
 
 ## orders-shipments-mark-delivered
@@ -763,6 +866,7 @@ $orders = new Orders($client);
 $result = $orders->ordersCancel(
     id: '',
     cancelledBy: 'service-desk', // optional
+    cancelledByOther: 'Außendienst Süd', // optional
     reason: 'Customer withdrew the order' // optional
 );```
 
@@ -843,6 +947,7 @@ $orders = new Orders($client);
 
 $result = $orders->ordersComplete(
     id: '',
+    checkOpen: true, // optional
     completedBy: 'service-desk' // optional
 );```
 
@@ -921,6 +1026,7 @@ $result = $orders->ordersItemsCancel(
     id: '',
     positions: [],
     cancelledBy: 'service-desk', // optional
+    cancelledByOther: 'Außendienst Süd', // optional
     reason: 'Out of stock, customer agreed' // optional
 );```
 

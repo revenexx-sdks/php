@@ -2,6 +2,22 @@
 
 
 ```http request
+PUT https://api.revenexx.com/v1/customers/contact_events/{id}
+```
+
+** Changes who does a follow-up (`assignee`), when it is due (`due_at`) and when it was done (`done_at`) — the address every Cockpit surface edits an entry through. Send only what changes; `null` clears a field: a cleared `done_at` reopens the follow-up, a cleared `due_at` makes it a plain entry again. What was filed stays as filed: `contact_id`, `organization_id`, `kind`, `name`, `subject`, `payload`, `actor` and `occurred_at` — and the store's `id` and `created_at` — are accepted when sent back exactly as stored (a form echoing the whole entry) and refused when they differ. Only a follow-up — a task, or an entry that has a due date once this write lands — can carry `done_at`. A write that changes nothing answers the entry as it is. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The timeline entry. |  |
+| assignee | string | Who does the follow-up — a name or a sales-rep code. Free text; null or empty clears it. |  |
+| done_at | string | When the follow-up was done. Null reopens it. POST /customers/contact_events/{id}/done stamps it with now. |  |
+| due_at | string | When the follow-up is due. Null makes the entry a plain one again. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/customers/contact_events/{id}/done
 ```
 

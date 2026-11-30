@@ -527,6 +527,22 @@ final class ProductsDataModelTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsFamiliesCompleteness(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsFamiliesCompleteness(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsFamilyAttributesList(): void
     {
 

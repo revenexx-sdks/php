@@ -22,11 +22,10 @@ class SalesRepsRoster extends Service
      * stores it. This is the roster: `?code=` resolves the one rep an ERP or a
      * customer record names, `?active=false` is the list of the ones who have
      * left, and `?territory=` groups a patch. Nothing in the answer is narrowed
-     * by who is asking — this app resolves no principal of its own, so an
-     * operator and a storefront caller read the same rows. That is a stated gap
-     * rather than an oversight: the gateway injects its identity with no subject
-     * header, and a rep resolved as a principal would arrive at every other app
-     * as a buyer.
+     * by who is asking: an operator and a storefront caller read the same rows,
+     * deliberately. A rep does not call this list — a rep reads their own
+     * customers at GET /sales-reps/my/customers, and a buyer the reps who carry
+     * them at GET /sales-reps/my/reps.
      *
      * @param ?string $id
      * @param ?string $code
@@ -35,6 +34,9 @@ class SalesRepsRoster extends Service
      * @param ?string $phone
      * @param ?string $territory
      * @param ?bool $active
+     * @param ?bool $mayActForBuyers
+     * @param ?bool $showsEmail
+     * @param ?bool $showsPhone
      * @param ?string $platformUserId
      * @param ?bool $hasLogin
      * @param ?int $customerCount
@@ -49,7 +51,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function salesRepsRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?bool $mayActForBuyers = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -85,6 +87,18 @@ class SalesRepsRoster extends Service
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
+        }
+
+        if (!is_null($mayActForBuyers)) {
+            $apiParams['may_act_for_buyers'] = $mayActForBuyers;
+        }
+
+        if (!is_null($showsEmail)) {
+            $apiParams['shows_email'] = $showsEmail;
+        }
+
+        if (!is_null($showsPhone)) {
+            $apiParams['shows_phone'] = $showsPhone;
         }
 
         if (!is_null($platformUserId)) {
@@ -154,8 +168,8 @@ class SalesRepsRoster extends Service
      * than merged into: the unique index `(tenant_id, code)` is the guard, the
      * pre-flight read only makes the refusal readable, and two simultaneous
      * creates are separated by the index rather than by that read. Nothing is
-     * mailed and nobody is told — creating a rep grants no access at all,
-     * because this release has no login to grant.
+     * mailed and nobody is told — creating a rep grants no access at all.
+     * Access is the invitation's: POST /sales-reps/reps/{id}/invite.
      *
      * @param string $code
      * @param string $name
@@ -163,16 +177,19 @@ class SalesRepsRoster extends Service
      * @param ?string $email
      * @param ?string $externalId
      * @param ?array $externalRefs
+     * @param ?bool $mayActForBuyers
      * @param ?array $metadata
      * @param ?string $phone
      * @param ?string $platformUserId
+     * @param ?bool $showsEmail
+     * @param ?bool $showsPhone
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $territory
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $territory = null): array
+    public function salesRepsRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?bool $mayActForBuyers = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $territory = null): array
     {
         $apiPath = str_replace(
             [],
@@ -190,9 +207,21 @@ class SalesRepsRoster extends Service
         $apiParams['email'] = $email;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
+
+        if (!is_null($mayActForBuyers)) {
+            $apiParams['may_act_for_buyers'] = $mayActForBuyers;
+        }
         $apiParams['metadata'] = $metadata;
         $apiParams['phone'] = $phone;
         $apiParams['platform_user_id'] = $platformUserId;
+
+        if (!is_null($showsEmail)) {
+            $apiParams['shows_email'] = $showsEmail;
+        }
+
+        if (!is_null($showsPhone)) {
+            $apiParams['shows_phone'] = $showsPhone;
+        }
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
         $apiParams['territory'] = $territory;
@@ -256,6 +285,12 @@ class SalesRepsRoster extends Service
      * `active: false` is what "this person has left" means, and it keeps
      * everything the history needs. What this route is for is a row created by
      * mistake: a typo in a code, a duplicate an import filed before it was fixed.
+     * A rep with a login takes it along when no contact of the customers app uses
+     * it: the login is deleted, sessions and all, and the answer carries `login`.
+     * A login a shop buyer shares is left as it is. When that cannot be settled
+     * — the customers app unreachable, the identity service refusing the delete
+     * — nothing is removed and the answer is a 502, so the call can simply be
+     * repeated.
      *
      * @param string $id
      * @throws RevenexxException
@@ -333,7 +368,11 @@ class SalesRepsRoster extends Service
      * could follow, so a rename would silently orphan every one of them. The
      * provenance columns are the other ones to leave alone — `source_data`
      * holds the ETag a write-back to the ERP has to return, and an edit here does
-     * not touch it.
+     * not touch it. Deactivating ends the rep's access at once — every sign-in
+     * and `me` ask for an active rep — and when the rep has a login the answer
+     * carries `login`: it is switched off and its sessions deleted only when no
+     * contact of the customers app uses it, because a buyer sharing it keeps the
+     * shop. Reactivating switches it back on under the same rule.
      *
      * @param string $id
      * @param ?bool $active
@@ -341,17 +380,20 @@ class SalesRepsRoster extends Service
      * @param ?string $email
      * @param ?string $externalId
      * @param ?array $externalRefs
+     * @param ?bool $mayActForBuyers
      * @param ?array $metadata
      * @param ?string $name
      * @param ?string $phone
      * @param ?string $platformUserId
+     * @param ?bool $showsEmail
+     * @param ?bool $showsPhone
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $territory
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $territory = null): array
+    public function salesRepsRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?bool $mayActForBuyers = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $territory = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -372,6 +414,10 @@ class SalesRepsRoster extends Service
         $apiParams['email'] = $email;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
+
+        if (!is_null($mayActForBuyers)) {
+            $apiParams['may_act_for_buyers'] = $mayActForBuyers;
+        }
         $apiParams['metadata'] = $metadata;
 
         if (!is_null($name)) {
@@ -379,6 +425,14 @@ class SalesRepsRoster extends Service
         }
         $apiParams['phone'] = $phone;
         $apiParams['platform_user_id'] = $platformUserId;
+
+        if (!is_null($showsEmail)) {
+            $apiParams['shows_email'] = $showsEmail;
+        }
+
+        if (!is_null($showsPhone)) {
+            $apiParams['shows_phone'] = $showsPhone;
+        }
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
         $apiParams['territory'] = $territory;

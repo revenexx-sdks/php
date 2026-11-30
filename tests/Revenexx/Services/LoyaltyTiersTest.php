@@ -45,7 +45,6 @@ final class LoyaltyTiersTest extends TestCase
             ->andReturn($data);
 
         $response = $this->loyaltyTiers->loyaltyTiersCreate(
-            "",
             null,
             ""
         );
@@ -71,7 +70,10 @@ final class LoyaltyTiersTest extends TestCase
     public function testMethodLoyaltyTiersPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -86,7 +88,8 @@ final class LoyaltyTiersTest extends TestCase
     public function testMethodLoyaltyTiersDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

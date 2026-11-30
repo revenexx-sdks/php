@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Prices;
+use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListStatus;
 use Revenexx\Enums\PriceListTaxBasis;
 
@@ -22,6 +23,7 @@ $result = $prices->pricesListsCreate(
     currency: 'EUR', // optional
     description: 'Contract prices for authorised dealers.', // optional
     isDefault: true, // optional
+    kind: PriceListKind::STANDARD(), // optional
     labels: [
         'de' => 'Händlerpreise',
         'en' => 'Dealer prices'

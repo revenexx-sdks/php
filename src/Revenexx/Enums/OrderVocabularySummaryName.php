@@ -9,6 +9,7 @@ class OrderVocabularySummaryName implements JsonSerializable
     private static OrderVocabularySummaryName $CANCELLATIONKINDS;
     private static OrderVocabularySummaryName $CANCELLATIONSCOPES;
     private static OrderVocabularySummaryName $COMMENTVISIBILITIES;
+    private static OrderVocabularySummaryName $COMPAREREASONS;
     private static OrderVocabularySummaryName $DELIVERYSOURCES;
     private static OrderVocabularySummaryName $DELIVERYSTATUSES;
     private static OrderVocabularySummaryName $DISCOUNTAPPLIESTO;
@@ -16,6 +17,7 @@ class OrderVocabularySummaryName implements JsonSerializable
     private static OrderVocabularySummaryName $DISCOUNTPLACEMENTS;
     private static OrderVocabularySummaryName $DISCOUNTSOURCES;
     private static OrderVocabularySummaryName $DISCOUNTVALUETYPES;
+    private static OrderVocabularySummaryName $EVENTNAMES;
     private static OrderVocabularySummaryName $FULFILLMENTSTATUSES;
     private static OrderVocabularySummaryName $ITEMTYPES;
     private static OrderVocabularySummaryName $ORDERCANCELLATIONKINDS;
@@ -63,6 +65,13 @@ class OrderVocabularySummaryName implements JsonSerializable
             self::$COMMENTVISIBILITIES = new OrderVocabularySummaryName('comment-visibilities');
         }
         return self::$COMMENTVISIBILITIES;
+    }
+    public static function COMPAREREASONS(): OrderVocabularySummaryName
+    {
+        if (!isset(self::$COMPAREREASONS)) {
+            self::$COMPAREREASONS = new OrderVocabularySummaryName('compare-reasons');
+        }
+        return self::$COMPAREREASONS;
     }
     public static function DELIVERYSOURCES(): OrderVocabularySummaryName
     {
@@ -112,6 +121,13 @@ class OrderVocabularySummaryName implements JsonSerializable
             self::$DISCOUNTVALUETYPES = new OrderVocabularySummaryName('discount-value-types');
         }
         return self::$DISCOUNTVALUETYPES;
+    }
+    public static function EVENTNAMES(): OrderVocabularySummaryName
+    {
+        if (!isset(self::$EVENTNAMES)) {
+            self::$EVENTNAMES = new OrderVocabularySummaryName('event-names');
+        }
+        return self::$EVENTNAMES;
     }
     public static function FULFILLMENTSTATUSES(): OrderVocabularySummaryName
     {

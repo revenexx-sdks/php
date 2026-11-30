@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsConsentEventsListKind;
 use Revenexx\Enums\MarketingConsentsConsentEventsListSource;
 use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
@@ -21,7 +21,7 @@ $result = $marketingConsentsEvidence->marketingConsentsConsentEventsList(
     subscriptionId: '', // optional
     contactId: '', // optional
     subscriptionTypeId: '', // optional
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     addressHash: '', // optional
     kind: MarketingConsentsConsentEventsListKind::REQUESTED(), // optional
     source: MarketingConsentsConsentEventsListSource::FORM(), // optional

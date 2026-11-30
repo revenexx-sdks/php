@@ -51,7 +51,7 @@ $result = $reviewsAggregates->reviewsAggregatesRebuild(
 
 ## reviews-aggregates-review-stars
 
-Read how the review's product is rated, as bar rows
+Read how the review's product is rated
 
 ```php
 <?php

@@ -14,6 +14,7 @@ $client = (new Client())
 $quotesRanges = new QuotesRanges($client);
 
 $result = $quotesRanges->quotesRangesDefaults(
+    actor: [], // optional
     library: [], // optional
     menus: [], // optional
     mode: PagesSeedMode::FILL(), // optional

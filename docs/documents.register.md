@@ -5,7 +5,7 @@
 GET https://api.revenexx.com/v1/documents/documents
 ```
 
-** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. This is the list an account area reads: filter `?entity_type=order&entity_id=…` for one transaction's papers, `?kind=invoice` for one sort of record, `?number=` for the one a customer quoted. Read `visibility` before trusting the answer to be complete — a STOREFRONT caller (one acting for a buyer, or one asking with `?audience=customer`) is confined to the customer documents in the query itself, so an internal one is absent from `items` AND from `page.total`, which is what stops the count telling a buyer how many documents it is not being shown. The narrowing only ever narrows: `?visibility=internal` from such a caller answers the customer ones, not a 403. **
+** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. This is the list an account area reads: filter `?entity_type=order&entity_id=…` for one transaction's papers, `?kind=invoice` for one sort of record, `?number=` for the one a customer quoted. Read `visibility` before trusting the answer to be complete — a STOREFRONT caller (one acting for a buyer, or one asking with `?audience=customer`) is confined to the customer documents in the query itself, so an internal one is absent from `items` AND from `page.total`, which is what stops the count telling a buyer how many documents it is not being shown. The narrowing only ever narrows: `?visibility=internal` from such a caller answers the customer ones, not a 403. A document in the trash is left out unless an operator asks with `?trashed=only` or `?trashed=include`, and a storefront caller never sees one. A SALES REP (a caller the rep portal asserts) is answered like a storefront caller — customer documents only — and on top of that only the documents of the organizations they cover: an uncovered document is absent from a list and a 404 at its address. **
 
 ### Parameters
 
@@ -33,6 +33,13 @@ GET https://api.revenexx.com/v1/documents/documents
 | source_synced_at | string | Exact equality — this API has no range filter. To bound a period, sort with `order` and page. When this row was last confirmed against its source. A delta run asks for changes since it, and an operator reads it to see that a feed has gone quiet. An edit made here does not touch it: it records when the SOURCE was last seen, not when the row changed. |  |
 | created_at | string | Exact equality — this API has no range filter. To bound a period, sort with `order` and page. When the row was created. Server-set: it is in no request body, and a value sent for it is ignored. |  |
 | updated_at | string | Exact equality — this API has no range filter. To bound a period, sort with `order` and page. When the row was last written. Server-set — every route that changes this row stamps it. |  |
+| deleted_at | string | Exact equality — this API has no range filter. To bound a period, sort with `order` and page. When this document went into the trash, or null while it is live. A trashed document is left out of the list unless `?trashed=only` or `?trashed=include` asks for it, is never answered to a storefront caller, hands out no link and refuses every edit until it is restored. Set by DELETE and cleared by POST /documents/documents/{id}/restore — a write body that names it is refused. |  |
+| deleted_by | string | Filter to rows whose `deleted_by` is exactly this value. Who put this document into the trash, as a name a person reads — the e-mail or subject of the acting operator. Null while the document is live, and attribution only: it is not a lookup key. |  |
+| deleted_by_id | string | Filter to rows whose `deleted_by_id` is exactly this value. The platform subject of whoever put this document into the trash, kept so a data-protection erasure can find and pseudonymise it. Null while the document is live. |  |
+| trash_batch | string | Filter to rows whose `trash_batch` is exactly this value. The group this document went into the trash with. A document goes alone, so the batch names one row; it is cleared on restore. Null while the document is live. |  |
+| purge_at | string | Exact equality — this API has no range filter. To bound a period, sort with `order` and page. The day this document will be deleted for good if nobody restores it: when it went into the trash plus the tenant's trash retention (90 days unless the tenant set another). Recomputed by the nightly purge from the retention it reads. Null while the document is live. |  |
+| purge_blocked_reason | string | Filter to rows whose `purge_blocked_reason` is exactly this value. Why the purge left this document in the trash, in a sentence for the operator. Null while nothing stands in the way; cleared on restore. |  |
+| trashed | string | Whether the trash is in the answer: 'exclude' (the default) leaves it out, 'only' answers the trash and nothing else, 'include' answers both. A storefront caller never sees the trash, whatever it sends. |  |
 | limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc' — a bare column sorts ascending. The column has to be one this entity has; anything else is refused with 400. |  |
@@ -73,23 +80,49 @@ POST https://api.revenexx.com/v1/documents/documents
 
 
 ```http request
-DELETE https://api.revenexx.com/v1/documents/documents/{id}
+POST https://api.revenexx.com/v1/documents/documents/trash/empty
 ```
 
-** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. Deleting the register entry does NOT delete the file: the bytes live in the platform's asset storage or on the tenant's own host, and this app has never held them. So this is "stop offering this document", not "destroy it" — and there is no undo here, because the row carried the only record of which transaction the file belonged to. A feed that still knows the document will re-file it on its next run, under the same `external_id`. **
+** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. Removes every register entry in the trash for good, oldest first, up to 1000 per call — the Cockpit's "empty the trash". What could not be deleted stays in the trash and is listed under `blocked` with the reason. The files are not touched. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required** The document to remove. |  |
+| data | object | Request body |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/documents/documents/trash/purge
+```
+
+** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. The purge the nightly schedule runs, callable by hand: every document that went into the trash longer ago than the tenant's trash retention is deleted for good, and `purge_at` of the rest is brought in line with that retention. When the retention cannot be read the run does nothing and says so (`skipped: true`) — guessing would be the dangerous direction. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| data | object | Request body |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/documents/documents/{id}
+```
+
+** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. Deleting is two steps. A live document goes into the TRASH: it stays where it is with `deleted_at` set, is left out of every list and every storefront answer, hands out no link and refuses edits — and POST /documents/documents/{id}/restore brings it back exactly as it was. A DELETE on a document that is already in the trash removes the register entry for good, and so do emptying the trash and the nightly purge once the tenant's trash retention (90 days unless the tenant set another) has passed. Neither step deletes the file: the bytes live in the platform's asset storage or on the tenant's own host, and this app has never held them. A feed re-sending a trashed document by its `external_id` is refused with 409 `in_trash` rather than reviving it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The document to move to the trash, or — when it is already there — to delete for good. |  |
 
 
 ```http request
 GET https://api.revenexx.com/v1/documents/documents/{id}
 ```
 
-** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. This is the route that turns an id back into a document, and the one place the visibility promise is easiest to get wrong: an `internal` document answers 404 to a storefront caller rather than 403, because a refusal that admitted the document exists would confirm what a guessed address was fishing for. An operator reads the same row at the same address. **
+** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. This is the route that turns an id back into a document, and the one place the visibility promise is easiest to get wrong: an `internal` document answers 404 to a storefront caller rather than 403, because a refusal that admitted the document exists would confirm what a guessed address was fishing for. An operator reads the same row at the same address, a trashed one included; to a storefront caller a document in the trash is a 404 like an internal one. A SALES REP (a caller the rep portal asserts) is answered like a storefront caller — customer documents only — and on top of that only the documents of the organizations they cover: an uncovered document is absent from a list and a 404 at its address. **
 
 ### Parameters
 
@@ -137,11 +170,24 @@ PUT https://api.revenexx.com/v1/documents/documents/{id}
 POST https://api.revenexx.com/v1/documents/documents/{id}/link
 ```
 
-** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. This is how the bytes are handed over, and the ONLY way: the storage bucket is private, so the answer is a signed URL valid for minutes, which the caller then fetches directly. Nothing streams through this app — a 40 MB invoice through a function with a 15-second timeout is a bad trade, and the signature is the authorisation, so proxying it would add a second copy of a check that is already in the URL. There is no upload route for the same reason in reverse: whoever ISSUES the document uploads it to POST /v1/storage/assets itself, takes the `ast_…` id back and records it here. It is a POST because each call mints a new signature with a new expiry, so the answer must not be cached. ⚠ The AUDIENCE RULE applies here exactly as it does at the document's own address: a storefront caller asking for a link to an `internal` document is answered 404 — not 403 — because a link is the one thing that would turn a guessed id into another buyer's invoice. An `external` document has no asset of ours to sign and is refused with its `external_url` instead. **
+** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. This is how the bytes are handed over, and the ONLY way: the storage bucket is private, so the answer is a signed URL valid for minutes, which the caller then fetches directly. Nothing streams through this app — a 40 MB invoice through a function with a 15-second timeout is a bad trade, and the signature is the authorisation, so proxying it would add a second copy of a check that is already in the URL. There is no upload route for the same reason in reverse: whoever ISSUES the document uploads it to POST /v1/storage/assets itself, takes the `ast_…` id back and records it here. It is a POST because each call mints a new signature with a new expiry, so the answer must not be cached. ⚠ The AUDIENCE RULE applies here exactly as it does at the document's own address: a storefront caller asking for a link to an `internal` document is answered 404 — not 403 — because a link is the one thing that would turn a guessed id into another buyer's invoice. An `external` document has no asset of ours to sign and is refused with its `external_url` instead. A SALES REP (a caller the rep portal asserts) is answered like a storefront caller — customer documents only — and on top of that only the documents of the organizations they cover: an uncovered document is absent from a list and a 404 at its address. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The document to mint a link for. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/documents/documents/{id}/restore
+```
+
+** A document is one record a merchant issued and filed against a transaction — an invoice, a delivery note, a credit note, a return receipt. The row is the REGISTER entry: it says which transaction the document belongs to, what kind of record it is, the number a customer quotes, who may read it and where its bytes live. It never holds the bytes, and this app never produces a document. Restoring clears the trash columns and nothing else: the document is back in the lists, in the storefront's answers and at its link exactly as it was before it was deleted. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The trashed document to restore. |  |
 

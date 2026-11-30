@@ -8,6 +8,7 @@ class TurnoverSource implements JsonSerializable
 {
     private static TurnoverSource $ORDERS;
     private static TurnoverSource $IMPORT;
+    private static TurnoverSource $BOTH;
 
     private string $value;
 
@@ -39,5 +40,12 @@ class TurnoverSource implements JsonSerializable
             self::$IMPORT = new TurnoverSource('import');
         }
         return self::$IMPORT;
+    }
+    public static function BOTH(): TurnoverSource
+    {
+        if (!isset(self::$BOTH)) {
+            self::$BOTH = new TurnoverSource('both');
+        }
+        return self::$BOTH;
     }
 }

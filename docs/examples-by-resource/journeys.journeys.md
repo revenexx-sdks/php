@@ -24,6 +24,12 @@ $result = $journeysJourneys->journeysJourneysList(
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: Trashed::EXCLUDE(), // optional
+    runningFrom: '2026-11-01', // optional
+    runningTo: '2026-11-01', // optional
+    createdFrom: '2026-11-01', // optional
+    createdTo: '2026-11-01', // optional
+    audienceId: '', // optional
+    audienceCode: '', // optional
     id: '', // optional
     name: '', // optional
     description: '', // optional
@@ -428,6 +434,29 @@ $result = $journeysJourneys->journeysJourneysRun(
     data: []
 );```
 
+## journeys-journeys-story
+
+Read a journey as sentences with its gaps and Startklar list
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\JourneysJourneys;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$journeysJourneys = new JourneysJourneys($client);
+
+$result = $journeysJourneys->journeysJourneysStory(
+    id: '',
+    version: '' // optional
+);```
+
 ## journeys-journeys-timeline
 
 Read entries and reached goals of a journey per day
@@ -448,4 +477,29 @@ $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysTimeline(
     id: ''
+);```
+
+## journeys-journeys-summary
+
+Read this app's part of the marketing start page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\JourneysJourneys;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$journeysJourneys = new JourneysJourneys($client);
+
+$result = $journeysJourneys->journeysJourneysSummary(
+    lang: Lang::DE(), // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 );```

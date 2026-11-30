@@ -15,6 +15,9 @@ $productsManufacturers = new ProductsManufacturers($client);
 $result = $productsManufacturers->productsManufacturersUpdate(
     id: '',
     active: true, // optional
+    aliases: [
+        '0' => 'F-tronic GmbH'
+    ], // optional
     city: 'Tübingen', // optional
     code: 'paul_horn', // optional
     country: 'DE', // optional

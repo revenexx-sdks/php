@@ -150,8 +150,19 @@ class PaymentsLedger extends Service
      * is legal (free orders); negative is 400. Eligibility is enforced HERE and
      * not only in the checkout UI — the same country and order-value rules POST
      * /payments/methods/eligible applies answer 422 if the method does not apply
-     * to this buyer. What comes back depends on the method: a self-managed one
-     * (invoice, prepayment) is `authorized` at once with the dunning clock
+     * to this buyer, and a method the buyer's organization may not use — the
+     * organization `organization_id` names or the one the order belongs to —
+     * answers 403 `method_not_allowed_for_organization` before anything is
+     * written or any provider is asked (RAD-512; `details` names the method, the
+     * organization and whether it came from the body or the order). A method
+     * limited to customer `segments` (RAD-518) answers 403
+     * `method_not_allowed_for_segment` when the payment is for no organization at
+     * all, or for one that is a member of none of them (`details` names the
+     * method, its segments, the organization and its source). Both checks fail
+     * closed: a customers app that cannot be asked is 503
+     * `organization_lookup_failed` and nothing is created, so an outage never
+     * lifts a restriction. What comes back depends on the method: a self-managed
+     * one (invoice, prepayment) is `authorized` at once with the dunning clock
      * already started, and a PSP one is `captured` or `authorized`, or
      * `requires_action` with `next_action` — the instruction the storefront
      * must carry out, typically a redirect, set at that status and at no other.
@@ -171,19 +182,23 @@ class PaymentsLedger extends Service
      * @param ?string $contactId
      * @param ?string $country
      * @param ?string $currency
+     * @param ?array $customer
      * @param ?string $externalId
      * @param ?array $externalRefs
      * @param ?string $idempotencyKey
+     * @param ?array $instrument
+     * @param ?string $language
      * @param ?array $metadata
      * @param ?string $orderId
      * @param ?string $orderRef
+     * @param ?string $organizationId
      * @param ?string $returnUrl
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsCreate(float $amount, string $methodCode, ?string $cartId = null, ?string $contactId = null, ?string $country = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?string $idempotencyKey = null, ?array $metadata = null, ?string $orderId = null, ?string $orderRef = null, ?string $returnUrl = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function paymentsCreate(float $amount, string $methodCode, ?string $cartId = null, ?string $contactId = null, ?string $country = null, ?string $currency = null, ?array $customer = null, ?string $externalId = null, ?array $externalRefs = null, ?string $idempotencyKey = null, ?array $instrument = null, ?string $language = null, ?array $metadata = null, ?string $orderId = null, ?string $orderRef = null, ?string $organizationId = null, ?string $returnUrl = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -201,12 +216,16 @@ class PaymentsLedger extends Service
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
+        $apiParams['customer'] = $customer;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['idempotency_key'] = $idempotencyKey;
+        $apiParams['instrument'] = $instrument;
+        $apiParams['language'] = $language;
         $apiParams['metadata'] = $metadata;
         $apiParams['order_id'] = $orderId;
         $apiParams['order_ref'] = $orderRef;
+        $apiParams['organization_id'] = $organizationId;
         $apiParams['return_url'] = $returnUrl;
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
@@ -453,19 +472,27 @@ class PaymentsLedger extends Service
      * so a deployment that needs a provider's callbacks normalized differently
      * replaces this operation instead of touching the lifecycle routes. Consumes
      * the dispatch envelope from webhooks.revenexx.com: normalizes the provider
-     * callback (stripe payment intents + a generic shape), resolves the payment
-     * by psp_payment_id or order_ref and moves the ledger. Facts only move
-     * forward — provider retries and redeliveries are idempotent no-ops;
-     * unverified envelopes are refused.
+     * callback (stripe payment intents, PayPal events, the payment SDK's reading
+     * of the provider's own shape + a generic shape), resolves the payment by
+     * psp_payment_id or order_ref and moves the ledger. An envelope the edge did
+     * not verify is verified here, per the provider's `webhook_verification`: the
+     * payment SDK checks the provider's signature (prism), the app checks
+     * Stripe's signature header or asks PayPal's verify API, or — for a
+     * provider whose callback cannot be verified but whose payment can be read
+     * back — only the payment id is taken and the status is fetched from the
+     * provider (refetch); PayPal or the provider not answering is a 502 the
+     * dispatcher retries. Facts only move forward — provider retries and
+     * redeliveries are idempotent no-ops; a callback nobody verified is refused.
      *
      * @param string $provider
      * @param ?mixed $id
+     * @param ?mixed $receivedAt
      * @param ?array $request
      * @param ?mixed $verified
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsWebhooksIngest(string $provider, mixed $id = null, ?array $request = null, mixed $verified = null): array
+    public function paymentsWebhooksIngest(string $provider, mixed $id = null, mixed $receivedAt = null, ?array $request = null, mixed $verified = null): array
     {
         $apiPath = str_replace(
             ['{provider}'],
@@ -478,6 +505,10 @@ class PaymentsLedger extends Service
 
         if (!is_null($id)) {
             $apiParams['id'] = $id;
+        }
+
+        if (!is_null($receivedAt)) {
+            $apiParams['received_at'] = $receivedAt;
         }
 
         if (!is_null($request)) {
@@ -629,19 +660,21 @@ class PaymentsLedger extends Service
      * how it went and writes the answer to the ledger. It starts from
      * `requires_action` and from nothing else, so a payment that already came
      * back authorized needs no confirm and the lattice answers 400 rather than
-     * repeating one. `next_action` is cleared by this call whatever the outcome.
-     * Where the tenant's `auto_capture_policy` is 'immediate' the money is taken
-     * straight after the authorization, in the same request, so a successful
-     * confirm can come back `captured` rather than `authorized`; a failed
-     * auto-capture does not fail the confirm, because a good authorization is
-     * worth more than a tidy status. On a buyer's own call a payment of another
-     * contact answers 404.
+     * repeating one — except a payment a checkout flow made, which answers as
+     * it stands (200). `next_action` is cleared by this call whatever the
+     * outcome. Where the tenant's `auto_capture_policy` is 'immediate' the money
+     * is taken straight after the authorization, in the same request, so a
+     * successful confirm can come back `captured` rather than `authorized`; a
+     * failed auto-capture does not fail the confirm, because a good authorization
+     * is worth more than a tidy status. On a buyer's own call a payment of
+     * another contact answers 404.
      *
      * @param string $id
+     * @param ?array $returnParams
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsConfirm(string $id): array
+    public function paymentsConfirm(string $id, ?array $returnParams = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -651,8 +684,10 @@ class PaymentsLedger extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+        $apiParams['return_params'] = $returnParams;
 
         $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
 
         return $this->client->call(
             Client::METHOD_POST,

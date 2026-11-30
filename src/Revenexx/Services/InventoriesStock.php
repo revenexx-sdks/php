@@ -31,6 +31,7 @@ class InventoriesStock extends Service
      * item are refused. A reason is mandatory unless movement_reason_required is
      * 'none'.
      *
+     * @param ?string $externalRef
      * @param ?array $items
      * @param ?string $locationCode
      * @param ?string $productId
@@ -40,7 +41,7 @@ class InventoriesStock extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesAdjust(?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?string $sku = null): array
+    public function inventoriesAdjust(?string $externalRef = null, ?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?string $sku = null): array
     {
         $apiPath = str_replace(
             [],
@@ -49,6 +50,7 @@ class InventoriesStock extends Service
         );
 
         $apiParams = [];
+        $apiParams['external_ref'] = $externalRef;
 
         if (!is_null($items)) {
             $apiParams['items'] = $items;
@@ -365,9 +367,8 @@ class InventoriesStock extends Service
      * withholding the order button on that state stops knowing to. Move the rows
      * onto another code first (PUT /inventories/stock/{id}), or leave the state
      * in place and give it a `title` that says it is retired. Deleting all of
-     * them is undone by the next read of GET
-     * /inventories/vocabularies/availability-states, which seeds the shipped set
-     * back into an empty table.
+     * them leaves the tenant with an empty set: no read seeds it back. POST
+     * /inventories/locations/defaults restores the shipped codes.
      *
      * @param string $id
      * @throws RevenexxException
@@ -550,11 +551,12 @@ class InventoriesStock extends Service
      * @param ?string $orderRef
      * @param ?string $reason
      * @param ?string $metadata
+     * @param ?string $externalRef
      * @param ?string $createdAt
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesMovementsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $locationId = null, ?string $productId = null, ?string $sku = null, ?InventoriesMovementsListType $type = null, ?float $quantity = null, ?string $orderRef = null, ?string $reason = null, ?string $metadata = null, ?string $createdAt = null): array
+    public function inventoriesMovementsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $locationId = null, ?string $productId = null, ?string $sku = null, ?InventoriesMovementsListType $type = null, ?float $quantity = null, ?string $orderRef = null, ?string $reason = null, ?string $metadata = null, ?string $externalRef = null, ?string $createdAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -610,6 +612,10 @@ class InventoriesStock extends Service
 
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
+        }
+
+        if (!is_null($externalRef)) {
+            $apiParams['external_ref'] = $externalRef;
         }
 
         if (!is_null($createdAt)) {
@@ -673,6 +679,7 @@ class InventoriesStock extends Service
      * is new. A reason is optional unless movement_reason_required is 'all'.
      * Takes a batch or one item inline.
      *
+     * @param ?string $externalRef
      * @param ?array $items
      * @param ?string $locationCode
      * @param ?string $productId
@@ -682,7 +689,7 @@ class InventoriesStock extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesReceive(?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?string $sku = null): array
+    public function inventoriesReceive(?string $externalRef = null, ?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?string $sku = null): array
     {
         $apiPath = str_replace(
             [],
@@ -691,6 +698,7 @@ class InventoriesStock extends Service
         );
 
         $apiParams = [];
+        $apiParams['external_ref'] = $externalRef;
 
         if (!is_null($items)) {
             $apiParams['items'] = $items;
@@ -790,6 +798,7 @@ class InventoriesStock extends Service
      * because no stock moved. That branch is why this route answers 200 and its
      * sibling `receive` answers 201: a restock may legitimately create nothing.
      *
+     * @param ?string $externalRef
      * @param ?array $items
      * @param ?string $locationCode
      * @param ?string $orderRef
@@ -801,7 +810,7 @@ class InventoriesStock extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesRestock(?array $items = null, ?string $locationCode = null, ?string $orderRef = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?bool $restock = null, ?string $sku = null): array
+    public function inventoriesRestock(?string $externalRef = null, ?array $items = null, ?string $locationCode = null, ?string $orderRef = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?bool $restock = null, ?string $sku = null): array
     {
         $apiPath = str_replace(
             [],
@@ -810,6 +819,7 @@ class InventoriesStock extends Service
         );
 
         $apiParams = [];
+        $apiParams['external_ref'] = $externalRef;
 
         if (!is_null($items)) {
             $apiParams['items'] = $items;
@@ -1043,6 +1053,68 @@ class InventoriesStock extends Service
     }
 
     /**
+     * A one-off, by-hand migration (RAD-386). A stock row or a reservation may
+     * name its item by SKU alone, and such a record shows no product in any list
+     * that labels it by product. Since 3.9.0 a new record is linked when it is
+     * written; this route links the records written before that.
+     *
+     * It walks the stock rows, then the reservations, that carry a SKU and no
+     * `product_id`, in id order, and asks the products app (`products.batch`)
+     * which product carries each SKU — an exact match, whatever market the
+     * product is assigned to. Caller-driven and chunked: one call works for about
+     * six seconds, stopping between records once its time is up, and answers a
+     * `cursor`; send it back until `done` is true.
+     *
+     * `dry_run` defaults to TRUE, so a call that forgets it writes nothing and
+     * answers what it would link. A real run (`dry_run: false`) writes each link
+     * with a compare-and-set on `product_id is null`: a record somebody linked in
+     * the meantime keeps its link, and a second run links nothing twice. A SKU
+     * the catalogue does not know is left as it is and named in
+     * `unresolved_skus`. A SKU the products app cannot look up (it answers an
+     * error for it, not an outage) is left as it is, counted under `failed` and
+     * named in `failed_skus`, and the cursor moves past it. A record whose link
+     * would split a balance — a stock row whose location already keeps a row
+     * for that product, or a reservation whose product would make it match a
+     * different stock row than the one it was booked against — is left as it
+     * is, counted under `conflicts` and named in `conflict_records`, for a person
+     * to merge. The ledger of movements is not rewritten: a booking is written
+     * once, and a new one already names the product its stock row names.
+     *
+     * Every linked stock row is an update, so it publishes `stock_level.updated`
+     * like any other.
+     *
+     * @param ?string $cursor
+     * @param ?bool $dryRun
+     * @throws RevenexxException
+     * @return array
+     */
+    public function inventoriesStockMigrateProducts(?string $cursor = null, ?bool $dryRun = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/inventories/stock/migrate-products'
+        );
+
+        $apiParams = [];
+        $apiParams['cursor'] = $cursor;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Stops tracking one item at one location. A stock level is ONE item at ONE
      * location, and it carries two numbers, neither of which is the sellable one:
      * `on_hand` is what is physically there INCLUDING everything already
@@ -1145,11 +1217,15 @@ class InventoriesStock extends Service
     }
 
     /**
-     * Partial update of everything on the row EXCEPT its balance: reorder_point,
-     * metadata, identity. on_hand and reserved are dropped from the body —
-     * every stock change is a movement, and a body carrying nothing else is
-     * answered 422 with the route that was meant (POST
-     * /inventories/stock/{id}/adjust).
+     * Partial update of everything on the row EXCEPT its balance and its
+     * location: reorder_point, metadata, availability, and the item it names.
+     * on_hand and reserved are dropped from the body — every stock change is a
+     * movement, and a body carrying nothing else is answered 422 with the route
+     * that was meant (POST /inventories/stock/{id}/adjust). `location_id` may be
+     * repeated as the row holds it and is then dropped; another location is
+     * refused, because moving a balance to another place is a booking. The item
+     * (`product_id`, `sku`) may be corrected, but never onto an item another row
+     * of the same location already tracks.
      *
      * @param string $id
      * @param ?string $availabilityCode
@@ -1279,9 +1355,10 @@ class InventoriesStock extends Service
      * 'table' — the values are the TENANT's own rows, read per request and
      * ordered by the position they gave them, so a merchant extends the set
      * without waiting for a release of this app; those values carry `orderable`,
-     * `is_default`, `is_system` and their per-language labels as well, and
-     * reading the set is what seeds the shipped one into a tenant that has never
-     * had it. 'closed' is true either way: the set is exhaustive at this moment,
+     * `is_default`, `is_system` and their per-language labels as well. Reading
+     * the set never writes it: the shipped one is seeded on install and by POST
+     * /inventories/locations/defaults, and a tenant that cleared its set reads it
+     * empty. 'closed' is true either way: the set is exhaustive at this moment,
      * so a value outside it is stale data rather than a missing label. Names:
      * availability-states, location-types, movement-types, reservation-statuses.
      *

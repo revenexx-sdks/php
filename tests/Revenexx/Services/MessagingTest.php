@@ -7,7 +7,7 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\ResourceType;
-use Revenexx\Enums\Scope;
+use Revenexx\Enums\SuppressionIndexScope;
 use Revenexx\Enums\SuppressionIndexReason;
 use Revenexx\Enums\MessageClass;
 use Revenexx\Enums\WhatsappCategory;

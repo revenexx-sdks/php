@@ -25,6 +25,7 @@ $result = $productsDataModel->productsAssetFamiliesCreate(
             '1' => 'png'
         ],
         'pattern' => '{sku}_{index}',
-        'source' => 'sku'
+        'source' => 'sku',
+        'target_attribute' => 'images'
     ] // optional
 );```

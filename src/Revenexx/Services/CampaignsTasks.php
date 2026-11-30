@@ -15,6 +15,36 @@ class CampaignsTasks extends Service
     }
 
     /**
+     * The active members of the tenant's Cockpit team — the people who sign in
+     * to its Cockpit, not the shop's buyers or sales reps — sorted by name; a
+     * member without a name is named by the user id and listed last. Read through
+     * the gateway's team read, which needs this app's `identity: team` grant
+     * consented to by the tenant. What the assignee picker of a task offers.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function campaignsTasksAssignees(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/campaigns/assignees'
+        );
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * List campaign tasks
      *
      * @param ?int $limit
@@ -25,10 +55,11 @@ class CampaignsTasks extends Service
      * @param ?string $title
      * @param ?string $notes
      * @param ?string $assignee
+     * @param ?string $assigneeUserId
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsTasksList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $campaignId = null, ?string $title = null, ?string $notes = null, ?string $assignee = null): array
+    public function campaignsTasksList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $campaignId = null, ?string $title = null, ?string $notes = null, ?string $assignee = null, ?string $assigneeUserId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -70,6 +101,10 @@ class CampaignsTasks extends Service
             $apiParams['assignee'] = $assignee;
         }
 
+        if (!is_null($assigneeUserId)) {
+            $apiParams['assignee_user_id'] = $assigneeUserId;
+        }
+
         $apiHeaders = [];
 
         return $this->client->call(
@@ -84,13 +119,14 @@ class CampaignsTasks extends Service
      * @param string $campaignId
      * @param string $title
      * @param ?string $assignee
+     * @param ?string $assigneeUserId
      * @param ?string $doneAt
      * @param ?string $dueAt
      * @param ?string $notes
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsTasksCreate(string $campaignId, string $title, ?string $assignee = null, ?string $doneAt = null, ?string $dueAt = null, ?string $notes = null): array
+    public function campaignsTasksCreate(string $campaignId, string $title, ?string $assignee = null, ?string $assigneeUserId = null, ?string $doneAt = null, ?string $dueAt = null, ?string $notes = null): array
     {
         $apiPath = str_replace(
             [],
@@ -102,6 +138,7 @@ class CampaignsTasks extends Service
         $apiParams['campaign_id'] = $campaignId;
         $apiParams['title'] = $title;
         $apiParams['assignee'] = $assignee;
+        $apiParams['assignee_user_id'] = $assigneeUserId;
         $apiParams['done_at'] = $doneAt;
         $apiParams['due_at'] = $dueAt;
         $apiParams['notes'] = $notes;
@@ -172,6 +209,7 @@ class CampaignsTasks extends Service
     /**
      * @param string $id
      * @param ?string $assignee
+     * @param ?string $assigneeUserId
      * @param ?string $campaignId
      * @param ?string $doneAt
      * @param ?string $dueAt
@@ -180,7 +218,7 @@ class CampaignsTasks extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsTasksUpdate(string $id, ?string $assignee = null, ?string $campaignId = null, ?string $doneAt = null, ?string $dueAt = null, ?string $notes = null, ?string $title = null): array
+    public function campaignsTasksUpdate(string $id, ?string $assignee = null, ?string $assigneeUserId = null, ?string $campaignId = null, ?string $doneAt = null, ?string $dueAt = null, ?string $notes = null, ?string $title = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -191,6 +229,7 @@ class CampaignsTasks extends Service
         $apiParams = [];
         $apiParams['id'] = $id;
         $apiParams['assignee'] = $assignee;
+        $apiParams['assignee_user_id'] = $assigneeUserId;
 
         if (!is_null($campaignId)) {
             $apiParams['campaign_id'] = $campaignId;

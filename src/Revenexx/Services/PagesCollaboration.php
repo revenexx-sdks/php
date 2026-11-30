@@ -184,12 +184,13 @@ class PagesCollaboration extends Service
      *
      * @param string $pageId
      * @param string $body
+     * @param ?array $actor
      * @param ?array $blockUuids
      * @param ?string $parentUuid
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsCreate(string $pageId, string $body, ?array $blockUuids = null, ?string $parentUuid = null): array
+    public function pagesEditorCommentsCreate(string $pageId, string $body, ?array $actor = null, ?array $blockUuids = null, ?string $parentUuid = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -200,6 +201,10 @@ class PagesCollaboration extends Service
         $apiParams = [];
         $apiParams['page_id'] = $pageId;
         $apiParams['body'] = $body;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['blockUuids'] = $blockUuids;
         $apiParams['parentUuid'] = $parentUuid;
 
@@ -215,7 +220,10 @@ class PagesCollaboration extends Service
     }
 
     /**
-     * A hard delete, and deleting a root takes its replies with it.
+     * A hard delete, and deleting a root takes its replies with it. Only the
+     * author may delete a comment, as only the author may edit one; a comment
+     * that records no author is open to everyone. Answers the page's whole
+     * comment list.
      *
      * @param string $pageId
      * @param string $uuid
@@ -256,10 +264,11 @@ class PagesCollaboration extends Service
      * @param string $pageId
      * @param string $uuid
      * @param string $body
+     * @param ?array $actor
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsUpdate(string $pageId, string $uuid, string $body): array
+    public function pagesEditorCommentsUpdate(string $pageId, string $uuid, string $body, ?array $actor = null): array
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
@@ -271,6 +280,10 @@ class PagesCollaboration extends Service
         $apiParams['page_id'] = $pageId;
         $apiParams['uuid'] = $uuid;
         $apiParams['body'] = $body;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -328,10 +341,11 @@ class PagesCollaboration extends Service
      * @param string $pageId
      * @param string $uuid
      * @param int $taskIndex
+     * @param ?array $actor
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsToggleTask(string $pageId, string $uuid, int $taskIndex): array
+    public function pagesEditorCommentsToggleTask(string $pageId, string $uuid, int $taskIndex, ?array $actor = null): array
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
@@ -343,6 +357,10 @@ class PagesCollaboration extends Service
         $apiParams['page_id'] = $pageId;
         $apiParams['uuid'] = $uuid;
         $apiParams['taskIndex'] = $taskIndex;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

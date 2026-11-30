@@ -21,7 +21,9 @@ final class JourneysJobsTest extends TestCase
     public function testMethodJourneysJobsSteps(): void
     {
 
-        $data = array();
+        $data = array(
+            "done" => true,
+            "processed" => 1);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -36,7 +38,10 @@ final class JourneysJobsTest extends TestCase
     public function testMethodJourneysJobsTriggers(): void
     {
 
-        $data = array();
+        $data = array(
+            "date_triggers" => array(),
+            "sweep" => array(),
+            "templates_settled" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

@@ -15,5 +15,6 @@ $pages = new Pages($client);
 $result = $pages->pagesMenusUpsert(
     label: 'Main navigation',
     menuKey: 'main',
+    actor: [], // optional
     items: [] // optional
 );```

@@ -7,6 +7,7 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Model;
+use Revenexx\Enums\Lang;
 
 final class AdsSpendTest extends TestCase
 {
@@ -35,6 +36,22 @@ final class AdsSpendTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodAdsSpendCampaigns(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->adsSpend->adsSpendCampaigns(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodAdsSpendRoas(): void
     {
 
@@ -45,6 +62,22 @@ final class AdsSpendTest extends TestCase
             ->andReturn($data);
 
         $response = $this->adsSpend->adsSpendRoas(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAdsSpendCampaign(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->adsSpend->adsSpendCampaign(
             ""
         );
 
@@ -93,6 +126,21 @@ final class AdsSpendTest extends TestCase
 
         $response = $this->adsSpend->adsSpendGet(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAdsSpendSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->adsSpend->adsSpendSummary(
         );
 
         $this->assertSame($data, $response);

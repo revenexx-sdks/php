@@ -59,8 +59,8 @@ $client = (new Client())
 $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesCreate(
-    code: '',
     active: true, // optional
+    code: '', // optional
     description: '', // optional
     externalId: '', // optional
     externalRefs: , // optional
@@ -265,6 +265,28 @@ $result = $audiencesAudiences->audiencesAudiencesPreview(
     rules: [] // optional
 );```
 
+## audiences-audiences-reach
+
+Read whom an audience reaches by email, why nobody when nobody, and its rule as a sentence
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AudiencesAudiences;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$audiencesAudiences = new AudiencesAudiences($client);
+
+$result = $audiencesAudiences->audiencesAudiencesReach(
+    id: ''
+);```
+
 ## audiences-audiences-recompute
 
 Recompute an active audience — chunked, continues where it stopped
@@ -308,6 +330,53 @@ $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesRestore(
     id: ''
+);```
+
+## audiences-audiences-usage
+
+Read the campaigns, mails and journeys that use an audience
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AudiencesAudiences;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$audiencesAudiences = new AudiencesAudiences($client);
+
+$result = $audiencesAudiences->audiencesAudiencesUsage(
+    id: ''
+);```
+
+## audiences-audiences-summary
+
+Read this app's part of the marketing start page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AudiencesAudiences;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$audiencesAudiences = new AudiencesAudiences($client);
+
+$result = $audiencesAudiences->audiencesAudiencesSummary(
+    lang: Lang::DE(), // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 );```
 
 ## audiences-vocabularies-list

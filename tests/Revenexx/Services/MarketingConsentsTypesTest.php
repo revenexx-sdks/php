@@ -7,6 +7,8 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
+use Revenexx\Enums\Locale;
+use Revenexx\Enums\Locales;
 use Revenexx\Enums\Channels;
 use Revenexx\Enums\MarketingConsentsVocabulariesGetName;
 
@@ -54,6 +56,21 @@ final class MarketingConsentsTypesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodMarketingConsentsConsentTextsSuggestion(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsSuggestion(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodMarketingConsentsConsentTextsEmptyTrash(): void
     {
 
@@ -72,7 +89,10 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsConsentTextsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -87,7 +107,8 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsConsentTextsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -166,6 +187,21 @@ final class MarketingConsentsTypesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodMarketingConsentsSetupConsentTexts(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsTypes->marketingConsentsSetupConsentTexts(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodMarketingConsentsSubscriptionTypesList(): void
     {
 
@@ -216,7 +252,10 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsSubscriptionTypesPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -231,7 +270,8 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsSubscriptionTypesDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -329,7 +369,9 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsVocabulariesList(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "vocabularies" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -344,7 +386,10 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsVocabulariesGet(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "name" => "",
+            "values" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

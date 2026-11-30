@@ -13,6 +13,7 @@ class PriceCheckResponseReasonCode implements JsonSerializable
     private static PriceCheckResponseReasonCode $DEFAULT;
     private static PriceCheckResponseReasonCode $OPEN;
     private static PriceCheckResponseReasonCode $ONREQUESTENTRY;
+    private static PriceCheckResponseReasonCode $UNITNOTCONVERTIBLE;
     private static PriceCheckResponseReasonCode $NOTPRICED;
 
     private string $value;
@@ -80,6 +81,13 @@ class PriceCheckResponseReasonCode implements JsonSerializable
             self::$ONREQUESTENTRY = new PriceCheckResponseReasonCode('on_request_entry');
         }
         return self::$ONREQUESTENTRY;
+    }
+    public static function UNITNOTCONVERTIBLE(): PriceCheckResponseReasonCode
+    {
+        if (!isset(self::$UNITNOTCONVERTIBLE)) {
+            self::$UNITNOTCONVERTIBLE = new PriceCheckResponseReasonCode('unit_not_convertible');
+        }
+        return self::$UNITNOTCONVERTIBLE;
     }
     public static function NOTPRICED(): PriceCheckResponseReasonCode
     {

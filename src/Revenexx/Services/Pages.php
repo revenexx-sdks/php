@@ -154,6 +154,7 @@ class Pages extends Service
      * route.
      *
      * @param string $id
+     * @param ?array $actor
      * @param ?string $bundle
      * @param ?string $label
      * @param ?array $metadata
@@ -161,7 +162,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesLibraryUpdate(string $id, ?string $bundle = null, ?string $label = null, ?array $metadata = null, ?array $tree = null): array
+    public function pagesLibraryUpdate(string $id, ?array $actor = null, ?string $bundle = null, ?string $label = null, ?array $metadata = null, ?array $tree = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -171,6 +172,10 @@ class Pages extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         if (!is_null($bundle)) {
             $apiParams['bundle'] = $bundle;
@@ -257,11 +262,12 @@ class Pages extends Service
      *
      * @param string $label
      * @param string $menuKey
+     * @param ?array $actor
      * @param ?array $items
      * @throws RevenexxException
      * @return array
      */
-    public function pagesMenusUpsert(string $label, string $menuKey, ?array $items = null): array
+    public function pagesMenusUpsert(string $label, string $menuKey, ?array $actor = null, ?array $items = null): array
     {
         $apiPath = str_replace(
             [],
@@ -272,6 +278,10 @@ class Pages extends Service
         $apiParams = [];
         $apiParams['label'] = $label;
         $apiParams['menuKey'] = $menuKey;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         if (!is_null($items)) {
             $apiParams['items'] = $items;
@@ -359,16 +369,31 @@ class Pages extends Service
      * upsert when reconciling a theme's defaults. `menu_key` is deliberately not
      * editable here: the key is the handle every theme reads the menu by, so
      * changing it would empty whatever is rendering that key without anything
-     * reporting an error.
+     * reporting an error. The menu as `GET /pages/menus/{id}` answered it may be
+     * sent back whole: `menu_key` and the other fields of the read are dropped
+     * when they repeat the record and refused with 400 when they say something
+     * else (`store_owned_field` for `id` and `tenant_id`, `read_only_field` for
+     * the rest), and a body that changes nothing is answered with the menu. Any
+     * other key is refused with 400 `unknown_field`.
      *
      * @param string $id
+     * @param ?array $actor
+     * @param ?string $createdAt
+     * @param ?string $createdBy
+     * @param ?string $deletedAt
+     * @param ?string $idBody
      * @param ?array $items
      * @param ?string $label
+     * @param ?string $menuKey
      * @param ?array $metadata
+     * @param ?string $purgeAt
+     * @param ?string $purgeBlockedReason
+     * @param ?string $tenantId
+     * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function pagesMenusUpdate(string $id, ?array $items = null, ?string $label = null, ?array $metadata = null): array
+    public function pagesMenusUpdate(string $id, ?array $actor = null, ?string $createdAt = null, ?string $createdBy = null, ?string $deletedAt = null, ?string $idBody = null, ?array $items = null, ?string $label = null, ?string $menuKey = null, ?array $metadata = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $tenantId = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -379,6 +404,14 @@ class Pages extends Service
         $apiParams = [];
         $apiParams['id'] = $id;
 
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
+        $apiParams['created_at'] = $createdAt;
+        $apiParams['created_by'] = $createdBy;
+        $apiParams['deleted_at'] = $deletedAt;
+        $apiParams['id'] = $idBody;
+
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
@@ -386,10 +419,12 @@ class Pages extends Service
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
+        $apiParams['menu_key'] = $menuKey;
+        $apiParams['metadata'] = $metadata;
+        $apiParams['purge_at'] = $purgeAt;
+        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        $apiParams['tenant_id'] = $tenantId;
+        $apiParams['updated_at'] = $updatedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -484,16 +519,18 @@ class Pages extends Service
      * its source translation from default_page_status (draft | published).
      *
      * @param string $title
+     * @param ?array $actor
      * @param ?string $bundle
      * @param ?array $hostOptions
      * @param ?array $meta
+     * @param ?string $route
      * @param ?string $slug
      * @param ?string $sourceLanguage
      * @param ?string $templateId
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesCreate(string $title, ?string $bundle = null, ?array $hostOptions = null, ?array $meta = null, ?string $slug = null, ?string $sourceLanguage = null, ?string $templateId = null): array
+    public function pagesPagesCreate(string $title, ?array $actor = null, ?string $bundle = null, ?array $hostOptions = null, ?array $meta = null, ?string $route = null, ?string $slug = null, ?string $sourceLanguage = null, ?string $templateId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -503,12 +540,149 @@ class Pages extends Service
 
         $apiParams = [];
         $apiParams['title'] = $title;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['bundle'] = $bundle;
         $apiParams['hostOptions'] = $hostOptions;
         $apiParams['meta'] = $meta;
+        $apiParams['route'] = $route;
         $apiParams['slug'] = $slug;
         $apiParams['sourceLanguage'] = $sourceLanguage;
         $apiParams['templateId'] = $templateId;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Every page type at least one live page has, with how many pages have it —
+     * what a type filter on the editorial list offers. The value set belongs to
+     * the active theme and is never published by this app, so this is the only
+     * place a client learns which types a tenant actually uses. A type whose last
+     * page was deleted is not listed. With `?deleted=only` the same answer is
+     * given over the trash. Sorted by type; `bundle` is the value `GET
+     * /pages/pages?bundle=` filters by.
+     *
+     * @param ?int $limit
+     * @param ?int $offset
+     * @param ?Deleted $deleted
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pagesPagesBundles(?int $limit = null, ?int $offset = null, ?Deleted $deleted = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/pages/pages/bundles'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        if (!is_null($offset)) {
+            $apiParams['offset'] = $offset;
+        }
+
+        if (!is_null($deleted)) {
+            $apiParams['deleted'] = $deleted;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A one-off repair for pages published before version 1.0.1. A publish then
+     * kept the status the page's own language was created with, so `GET
+     * /pages/delivery/pages` listed a live page's source language as `draft` with
+     * no `published_at`. A publish now marks it published; this route does the
+     * same for every live, published page whose source language is not, and
+     * creates the entry where a page has none. No other language is touched and
+     * nothing is published. Each changed page has its `updated_at` stamped, so a
+     * reader of the delivery list with `updated_since` picks the change up. A dry
+     * run — the default — writes nothing and answers what a real run would
+     * change; a second real run finds nothing to change.
+     *
+     * @param ?array $actor
+     * @param ?bool $dryRun
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pagesPagesPublishSourceTranslations(?array $actor = null, ?bool $dryRun = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/pages/pages/publish-source-translations'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Deletes every page in the trash for good, longest deleted first and at most
+     * fifty per call. A page deleted for good takes everything that hangs off it
+     * — its translations, blocks, edit state and its log, revisions, comments
+     * and preview grants — and cannot be restored; each one is announced as
+     * `page.deleted`. Live pages are never touched. A page the data backend
+     * refuses to remove stays in the trash and is listed in `blocked` with the
+     * reason. POST again while `more` is true. The back office's right, never a
+     * buyer's.
+     *
+     * @param ?array $actor
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pagesPagesTrashEmpty(?array $actor = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/pages/pages/trash/empty'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -529,7 +703,9 @@ class Pages extends Service
      * all keep their rows, because their `on delete cascade` belongs to a hard
      * delete and this is not one. So a page comes back intact through `POST
      * /pages/pages/{id}/restore`, and until then it is listed in the trash at
-     * `GET /pages/pages?deleted=only`.
+     * `GET /pages/pages?deleted=only`; `POST /pages/pages/{id}/purge` or `POST
+     * /pages/pages/trash/empty` deletes it for good. Announced as `page.trashed`,
+     * with the page id as `topic_id`.
      *
      * @param string $id
      * @throws RevenexxException
@@ -590,27 +766,54 @@ class Pages extends Service
     }
 
     /**
-     * Corrects the page RECORD — the five fields an editor changes without
-     * opening the visual editor, which are `title`, `slug`, `status`, `meta` and
-     * `bundle`, and no others. Anything else in the body is dropped rather than
-     * refused, and the block tree is unreachable from here by design: content
-     * moves only through the editor's mutation log, so a caller cannot half-edit
-     * a page behind the undo history's back. Two consequences worth knowing
-     * before you call it: a slug is unique among live pages, so claiming one that
-     * is held answers 409; and setting `status` to published does NOT put
-     * anything in front of a visitor — delivery needs a revision, which only
-     * `POST /pages/editor/{page_id}/publish` writes.
+     * Corrects the page RECORD — the six fields an editor changes without
+     * opening the visual editor, which are `title`, `slug`, `route`, `status`,
+     * `meta` and `bundle`, and no others. The page as `GET /pages/pages/{id}`
+     * answered it may be sent back whole with some of those changed: every other
+     * field of the read is dropped when it repeats the record and refused with
+     * 400 when it says something else (`store_owned_field` for `id` and
+     * `tenant_id`, `read_only_field` for the rest, `details.field` naming it),
+     * and a body that changes nothing is answered with the record and writes
+     * nothing. A key that is neither one of the six nor a field of the read is
+     * refused with 400 (`unknown_field`, naming the keys) and nothing is written
+     * — only `_actor` and `at`, which every write may carry, are accepted
+     * besides. The block tree is unreachable from here by design: content moves
+     * only through the editor's mutation log, so a caller cannot half-edit a page
+     * behind the undo history's back. Two consequences worth knowing before you
+     * call it: a slug and a route are each unique among live pages, so claiming
+     * one that is held answers 409; and a page becomes published only through
+     * `POST /pages/editor/{page_id}/publish`, which writes the revision delivery
+     * serves — writing `status: published` here onto a page that is not
+     * published is refused with 400, while a published page may be sent the
+     * status it already has. Setting a published page back to draft announces
+     * `page.unpublished`, and archiving a page announces `page.archived`.
      *
      * @param string $id
+     * @param ?array $actor
+     * @param ?array $analyzeIgnored
      * @param ?string $bundle
+     * @param ?string $createdAt
+     * @param ?string $createdBy
+     * @param ?string $deletedAt
+     * @param ?array $hostOptions
+     * @param ?string $idBody
      * @param ?array $meta
+     * @param ?string $publishedRevisionId
+     * @param ?string $purgeAt
+     * @param ?string $purgeBlockedReason
+     * @param ?string $route
+     * @param ?string $searchText
      * @param ?string $slug
+     * @param ?string $sourceLanguage
      * @param ?PageStatus $status
+     * @param ?string $tenantId
      * @param ?string $title
+     * @param ?string $updatedAt
+     * @param ?string $updatedBy
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesUpdate(string $id, ?string $bundle = null, ?array $meta = null, ?string $slug = null, ?PageStatus $status = null, ?string $title = null): array
+    public function pagesPagesUpdate(string $id, ?array $actor = null, ?array $analyzeIgnored = null, ?string $bundle = null, ?string $createdAt = null, ?string $createdBy = null, ?string $deletedAt = null, ?array $hostOptions = null, ?string $idBody = null, ?array $meta = null, ?string $publishedRevisionId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $route = null, ?string $searchText = null, ?string $slug = null, ?string $sourceLanguage = null, ?PageStatus $status = null, ?string $tenantId = null, ?string $title = null, ?string $updatedAt = null, ?string $updatedBy = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -621,22 +824,41 @@ class Pages extends Service
         $apiParams = [];
         $apiParams['id'] = $id;
 
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
+        $apiParams['analyze_ignored'] = $analyzeIgnored;
+
         if (!is_null($bundle)) {
             $apiParams['bundle'] = $bundle;
         }
+        $apiParams['created_at'] = $createdAt;
+        $apiParams['created_by'] = $createdBy;
+        $apiParams['deleted_at'] = $deletedAt;
+        $apiParams['host_options'] = $hostOptions;
+        $apiParams['id'] = $idBody;
 
         if (!is_null($meta)) {
             $apiParams['meta'] = $meta;
         }
+        $apiParams['published_revision_id'] = $publishedRevisionId;
+        $apiParams['purge_at'] = $purgeAt;
+        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        $apiParams['route'] = $route;
+        $apiParams['search_text'] = $searchText;
         $apiParams['slug'] = $slug;
+        $apiParams['source_language'] = $sourceLanguage;
 
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
+        $apiParams['tenant_id'] = $tenantId;
 
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
+        $apiParams['updated_at'] = $updatedAt;
+        $apiParams['updated_by'] = $updatedBy;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -662,12 +884,13 @@ class Pages extends Service
      * collides with nothing.
      *
      * @param string $id
+     * @param ?array $actor
      * @param ?string $slug
      * @param ?string $title
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesDuplicate(string $id, ?string $slug = null, ?string $title = null): array
+    public function pagesPagesDuplicate(string $id, ?array $actor = null, ?string $slug = null, ?string $title = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -677,6 +900,10 @@ class Pages extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['slug'] = $slug;
 
         if (!is_null($title)) {
@@ -695,13 +922,53 @@ class Pages extends Service
     }
 
     /**
+     * Deletes one page in the trash for good, with everything that hangs off it
+     * — its translations, blocks, edit state and its log, revisions, comments
+     * and preview grants. It cannot be restored afterwards, and it is announced
+     * as `page.deleted`. Only a page already in the trash: a live page is refused
+     * with 409, so destroying one always takes a DELETE first. The back office's
+     * right, never a buyer's.
+     *
+     * @param string $id
+     * @param ?array $actor
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pagesPagesPurge(string $id, ?array $actor = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/pages/pages/{id}/purge'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Clears the tombstone, and that is the whole restore: a soft delete never
      * touched the translations, blocks, edit state, revisions, comments or
      * preview grants, so the page returns to every list, read and delivery
-     * exactly as it was, including its published revision. Only the slug can have
-     * moved on — deleting freed it, so another live page may hold it now. Then
-     * the page stays in the trash and the call answers 409; free or change the
-     * other page's slug and restore again.
+     * exactly as it was, including its published revision. Only the slug and the
+     * route can have moved on — deleting freed both, so another live page may
+     * hold one now. Then the page stays in the trash and the call answers 409;
+     * free or change the other page's slug or route and restore again. A restore
+     * is announced as `page.restored`.
      *
      * @param string $id
      * @throws RevenexxException
@@ -850,6 +1117,7 @@ class Pages extends Service
      * the live ones from `GET /pages/delivery/popups`.
      *
      * @param string $label
+     * @param ?array $actor
      * @param ?string $campaignRef
      * @param ?array $metadata
      * @param ?array $popup
@@ -857,7 +1125,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPopupsCreate(string $label, ?string $campaignRef = null, ?array $metadata = null, ?array $popup = null, ?array $tree = null): array
+    public function pagesPopupsCreate(string $label, ?array $actor = null, ?string $campaignRef = null, ?array $metadata = null, ?array $popup = null, ?array $tree = null): array
     {
         $apiPath = str_replace(
             [],
@@ -867,6 +1135,10 @@ class Pages extends Service
 
         $apiParams = [];
         $apiParams['label'] = $label;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['campaign_ref'] = $campaignRef;
 
         if (!is_null($metadata)) {
@@ -898,6 +1170,7 @@ class Pages extends Service
      * releases it from its campaign.
      *
      * @param string $id
+     * @param ?array $actor
      * @param ?string $campaignRef
      * @param ?string $label
      * @param ?array $metadata
@@ -906,7 +1179,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPopupsUpdate(string $id, ?string $campaignRef = null, ?string $label = null, ?array $metadata = null, ?array $popup = null, ?array $tree = null): array
+    public function pagesPopupsUpdate(string $id, ?array $actor = null, ?string $campaignRef = null, ?string $label = null, ?array $metadata = null, ?array $popup = null, ?array $tree = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -916,6 +1189,10 @@ class Pages extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['campaign_ref'] = $campaignRef;
 
         if (!is_null($label)) {
@@ -962,6 +1239,7 @@ class Pages extends Service
      * default_page_status setting deliberately does not apply, because a theme
      * that activates with invisible pages looks broken.
      *
+     * @param ?array $actor
      * @param ?array $library
      * @param ?array $menus
      * @param ?PagesSeedMode $mode
@@ -970,7 +1248,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesSeed(?array $library = null, ?array $menus = null, ?PagesSeedMode $mode = null, ?array $pages = null, ?array $settings = null): array
+    public function pagesSeed(?array $actor = null, ?array $library = null, ?array $menus = null, ?PagesSeedMode $mode = null, ?array $pages = null, ?array $settings = null): array
     {
         $apiPath = str_replace(
             [],
@@ -979,6 +1257,10 @@ class Pages extends Service
         );
 
         $apiParams = [];
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['library'] = $library;
         $apiParams['menus'] = $menus;
 
@@ -1093,17 +1375,21 @@ class Pages extends Service
     /**
      * Stores the value under the key, creating the key or replacing its value —
      * both answer 200 with the stored row, because after either call the key
-     * holds exactly what was sent. The value is replaced whole, never merged, and
-     * it is not checked against what a theme expects: this app stores JSON and
-     * the theme reading the key decides its shape. It reaches every storefront of
-     * the tenant at once, through `GET /pages/delivery/site-settings`.
+     * holds exactly what was sent. The value is replaced whole, never merged. A
+     * key of the tenant's own holds any JSON; the three keys every storefront
+     * theme reads are refused in another shape — `appearance` and `design` take
+     * an object, `customCss` a string. A tenant holds at most 200 keys, the most
+     * one read answers: a new key beyond them is refused with 409, while the keys
+     * already held can always be set again. It reaches every storefront of the
+     * tenant at once, through `GET /pages/delivery/site-settings`.
      *
      * @param string $key
      * @param array $value
+     * @param ?array $actor
      * @throws RevenexxException
      * @return array
      */
-    public function pagesSettingsSitePut(string $key, array $value): array
+    public function pagesSettingsSitePut(string $key, array $value, ?array $actor = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -1114,6 +1400,10 @@ class Pages extends Service
         $apiParams = [];
         $apiParams['key'] = $key;
         $apiParams['value'] = $value;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1224,10 +1514,11 @@ class Pages extends Service
      * @param string $resourceType
      * @param string $resourceId
      * @param string $pageSlug
+     * @param ?array $actor
      * @throws RevenexxException
      * @return array
      */
-    public function pagesTemplateAssignmentsPut(string $resourceType, string $resourceId, string $pageSlug): array
+    public function pagesTemplateAssignmentsPut(string $resourceType, string $resourceId, string $pageSlug, ?array $actor = null): array
     {
         $apiPath = str_replace(
             ['{resource_type}', '{resource_id}'],
@@ -1239,6 +1530,10 @@ class Pages extends Service
         $apiParams['resource_type'] = $resourceType;
         $apiParams['resource_id'] = $resourceId;
         $apiParams['pageSlug'] = $pageSlug;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1252,10 +1547,13 @@ class Pages extends Service
     }
 
     /**
-     * Every column of a template is an exact-match filter here:
-     * `?page_bundle=standard&field_name=content` is how a picker asks for the
-     * templates offered in one place, and `?is_default=true` is how a "new page"
-     * flow finds the one to start from.
+     * The filters are the ones listed here and no others — any other query key
+     * is refused with 400 (`unknown_filter`), the blocks (`tree`) among them.
+     * Each is an exact match: `?page_bundle=standard&field_name=content` is how a
+     * picker asks for the templates offered in one place, and
+     * `?page_bundle=standard&is_page_default=true` is how a "new page" flow finds
+     * the one to suggest — at most one per type. `?is_default=true` lists the
+     * editor's block defaults, which are never a page's starting point.
      *
      * @param ?int $limit
      * @param ?int $offset
@@ -1266,13 +1564,14 @@ class Pages extends Service
      * @param ?string $pageBundle
      * @param ?string $fieldName
      * @param ?bool $isDefault
+     * @param ?bool $isPageDefault
      * @param ?string $createdBy
      * @param ?string $createdAt
      * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function pagesTemplatesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $label = null, ?string $description = null, ?string $pageBundle = null, ?string $fieldName = null, ?bool $isDefault = null, ?string $createdBy = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function pagesTemplatesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $label = null, ?string $description = null, ?string $pageBundle = null, ?string $fieldName = null, ?bool $isDefault = null, ?bool $isPageDefault = null, ?string $createdBy = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1316,6 +1615,10 @@ class Pages extends Service
 
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
+        }
+
+        if (!is_null($isPageDefault)) {
+            $apiParams['is_page_default'] = $isPageDefault;
         }
 
         if (!is_null($createdBy)) {
@@ -1407,23 +1710,27 @@ class Pages extends Service
      * Edits what a future page will start from. Because templates copy rather
      * than share, this reaches nothing that already exists — pages built from
      * it keep the blocks they were handed, which is exactly the property that
-     * makes a template safe to edit and a library item dangerous. `is_default` is
-     * the one field with an effect past the picker: it decides what a new page of
-     * `page_bundle` starts with, and nothing here stops two templates of the same
-     * bundle from both claiming it, so which one wins is left to whoever reads
-     * the list.
+     * makes a template safe to edit and a library item dangerous. Two fields mark
+     * a template, and they mean different things: `is_default` is the page
+     * editor's block default (auto-applied when a block of its type is added, so
+     * only for a single-block template), and `is_page_default` is the starting
+     * point a "new page" dialog suggests for its `page_bundle`. A type has at
+     * most one starting point: naming a second answers 409 with the one in the
+     * way in `details.existing`, so unset it there first.
      *
      * @param string $id
+     * @param ?array $actor
      * @param ?string $description
      * @param ?string $fieldName
      * @param ?bool $isDefault
+     * @param ?bool $isPageDefault
      * @param ?string $label
      * @param ?string $pageBundle
      * @param ?array $tree
      * @throws RevenexxException
      * @return array
      */
-    public function pagesTemplatesUpdate(string $id, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?string $label = null, ?string $pageBundle = null, ?array $tree = null): array
+    public function pagesTemplatesPatch(string $id, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?bool $isPageDefault = null, ?string $label = null, ?string $pageBundle = null, ?array $tree = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1433,12 +1740,83 @@ class Pages extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['description'] = $description;
         $apiParams['field_name'] = $fieldName;
 
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
+        $apiParams['is_page_default'] = $isPageDefault;
+
+        if (!is_null($label)) {
+            $apiParams['label'] = $label;
+        }
+        $apiParams['page_bundle'] = $pageBundle;
+
+        if (!is_null($tree)) {
+            $apiParams['tree'] = $tree;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Edits what a future page will start from. Because templates copy rather
+     * than share, this reaches nothing that already exists — pages built from
+     * it keep the blocks they were handed, which is exactly the property that
+     * makes a template safe to edit and a library item dangerous. Two fields mark
+     * a template, and they mean different things: `is_default` is the page
+     * editor's block default (auto-applied when a block of its type is added, so
+     * only for a single-block template), and `is_page_default` is the starting
+     * point a "new page" dialog suggests for its `page_bundle`. A type has at
+     * most one starting point: naming a second answers 409 with the one in the
+     * way in `details.existing`, so unset it there first.
+     *
+     * @param string $id
+     * @param ?array $actor
+     * @param ?string $description
+     * @param ?string $fieldName
+     * @param ?bool $isDefault
+     * @param ?bool $isPageDefault
+     * @param ?string $label
+     * @param ?string $pageBundle
+     * @param ?array $tree
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pagesTemplatesUpdate(string $id, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?bool $isPageDefault = null, ?string $label = null, ?string $pageBundle = null, ?array $tree = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/pages/templates/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
+        $apiParams['description'] = $description;
+        $apiParams['field_name'] = $fieldName;
+
+        if (!is_null($isDefault)) {
+            $apiParams['is_default'] = $isDefault;
+        }
+        $apiParams['is_page_default'] = $isPageDefault;
 
         if (!is_null($label)) {
             $apiParams['label'] = $label;

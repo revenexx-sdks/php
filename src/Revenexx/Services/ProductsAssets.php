@@ -604,4 +604,35 @@ class ProductsAssets extends Service
             $apiParams
         );
     }
+
+    /**
+     * How many products name this asset — by its code or its delivery path —
+     * in a media attribute of their common values (RAD-376). Counted on request,
+     * never stored, so it cannot go stale; it is the same count a trash of the
+     * asset warns with. Products in the trash are not counted.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsAssetsUsage(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/products/assets/{id}/usage'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
 }

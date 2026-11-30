@@ -19,6 +19,7 @@ $result = $journeysTemplates->journeysTemplatesList(
     id: '', // optional
     code: '', // optional
     tier: '', // optional
+    availability: '', // optional
     triggerKind: '', // optional
     position: '', // optional
     active: '' // optional

@@ -37,7 +37,9 @@ final class PromotionsEvaluationTest extends TestCase
     public function testMethodPromotionsEvaluationCheckCode(): void
     {
 
-        $data = array();
+        $data = array(
+            "code" => "",
+            "usable" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -66,10 +68,27 @@ final class PromotionsEvaluationTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPromotionsEvaluationVocabularies(): void
+    public function testMethodPromotionsEvaluationProducts(): void
     {
 
         $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->promotionsEvaluation->promotionsEvaluationProducts(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPromotionsEvaluationVocabularies(): void
+    {
+
+        $data = array(
+            "app" => "promotions",
+            "vocabularies" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -84,7 +103,10 @@ final class PromotionsEvaluationTest extends TestCase
     public function testMethodPromotionsEvaluationVocabulary(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "promotions",
+            "name" => "",
+            "values" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

@@ -65,6 +65,29 @@ $result = $marketingConsentsTypes->marketingConsentsConsentTextsCreate(
     wording: 'Ja, ich möchte den Newsletter mit Neuheiten und Aktionen erhalten. Abmeldung jederzeit über den Link in jeder Mail.'
 );```
 
+## marketing-consents-consent-texts-suggestion
+
+Read the suggested consent text
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsTypes;
+use Revenexx\Enums\Locale;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsTypes = new MarketingConsentsTypes($client);
+
+$result = $marketingConsentsTypes->marketingConsentsConsentTextsSuggestion(
+    locale: Locale::DE() // optional
+);```
+
 ## marketing-consents-consent-texts-empty-trash
 
 Empty the consent text trash, deleting each one for good
@@ -217,6 +240,30 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsRestore(
     id: ''
+);```
+
+## marketing-consents-setup-consent-texts
+
+Draft the suggested consent text for a Verteiler
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsTypes;
+use Revenexx\Enums\Locales;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsTypes = new MarketingConsentsTypes($client);
+
+$result = $marketingConsentsTypes->marketingConsentsSetupConsentTexts(
+    locales: [Locales::DE()], // optional
+    subscriptionTypeId: '' // optional
 );```
 
 ## marketing-consents-subscription-types-list

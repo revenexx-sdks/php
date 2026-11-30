@@ -7,6 +7,7 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
+use Revenexx\Enums\AbWinnerRule;
 use Revenexx\Enums\Starter;
 use Revenexx\Enums\TimezoneMode;
 use Revenexx\Enums\Device;
@@ -71,7 +72,10 @@ final class MailingsMailingsTest extends TestCase
     public function testMethodMailingsMailingsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -86,7 +90,8 @@ final class MailingsMailingsTest extends TestCase
     public function testMethodMailingsMailingsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -125,6 +130,38 @@ final class MailingsMailingsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsUpdate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMailingsMailingsAbSplit(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsMailings->mailingsMailingsAbSplit(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMailingsMailingsAbTest(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsMailings->mailingsMailingsAbTest(
             ""
         );
 
@@ -193,6 +230,22 @@ final class MailingsMailingsTest extends TestCase
         $response = $this->mailingsMailings->mailingsMailingsDuplicate(
             "",
             array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMailingsMailingsInbox(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->mailingsMailings->mailingsMailingsInbox(
+            ""
         );
 
         $this->assertSame($data, $response);

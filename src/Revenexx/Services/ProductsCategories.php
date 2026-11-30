@@ -254,7 +254,6 @@ class ProductsCategories extends Service
      * @param ?array $labels
      * @param ?array $metadata
      * @param ?string $parentId
-     * @param ?string $xpath
      * @param ?int $position
      * @param ?string $purgeAt
      * @param ?string $purgeBlockedReason
@@ -268,7 +267,7 @@ class ProductsCategories extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsCategoriesCreate(string $code, ?bool $active = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?string $parentId = null, ?string $xpath = null, ?int $position = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?CategoriesRuleMatch $ruleMatch = null, ?array $rules = null, ?string $rulesComputedAt = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $trashBatch = null, ?array $values = null): array
+    public function productsCategoriesCreate(string $code, ?bool $active = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?string $parentId = null, ?int $position = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?CategoriesRuleMatch $ruleMatch = null, ?array $rules = null, ?string $rulesComputedAt = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $trashBatch = null, ?array $values = null): array
     {
         $apiPath = str_replace(
             [],
@@ -290,7 +289,6 @@ class ProductsCategories extends Service
         $apiParams['labels'] = $labels;
         $apiParams['metadata'] = $metadata;
         $apiParams['parent_id'] = $parentId;
-        $apiParams['path'] = $xpath;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
@@ -374,6 +372,58 @@ class ProductsCategories extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The products filed into one category, as its memberships: hand-picked ones
+     * first, then those a rule filed, each group in `position` order — a
+     * merchant arranges a category by hand, and a rule never pushes the arranged
+     * products down. Only the category itself is read: a product filed into a
+     * child is not a member of the parent. With `include_descendants=true` every
+     * category below it is read too, and each item names the category it was
+     * filed into, so a product filed into two of them appears once per
+     * membership. A product in the trash keeps its memberships and is answered
+     * with `in_trash: true`. Paged; a query parameter it does not take is
+     * refused.
+     *
+     * @param string $categoryId
+     * @param ?int $limit
+     * @param ?int $offset
+     * @param ?bool $includeDescendants
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsCategoriesProducts(string $categoryId, ?int $limit = null, ?int $offset = null, ?bool $includeDescendants = null): array
+    {
+        $apiPath = str_replace(
+            ['{category_id}'],
+            [$categoryId],
+            '/v1/products/categories/{category_id}/products'
+        );
+
+        $apiParams = [];
+        $apiParams['category_id'] = $categoryId;
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        if (!is_null($offset)) {
+            $apiParams['offset'] = $offset;
+        }
+
+        if (!is_null($includeDescendants)) {
+            $apiParams['include_descendants'] = $includeDescendants;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -579,7 +629,6 @@ class ProductsCategories extends Service
      * @param ?array $labels
      * @param ?array $metadata
      * @param ?string $parentId
-     * @param ?string $xpath
      * @param ?int $position
      * @param ?string $purgeAt
      * @param ?string $purgeBlockedReason
@@ -593,7 +642,7 @@ class ProductsCategories extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsCategoriesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?string $parentId = null, ?string $xpath = null, ?int $position = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?CategoriesRuleMatch $ruleMatch = null, ?array $rules = null, ?string $rulesComputedAt = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $trashBatch = null, ?array $values = null): array
+    public function productsCategoriesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?string $parentId = null, ?int $position = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?CategoriesRuleMatch $ruleMatch = null, ?array $rules = null, ?string $rulesComputedAt = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $trashBatch = null, ?array $values = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -619,7 +668,6 @@ class ProductsCategories extends Service
         $apiParams['labels'] = $labels;
         $apiParams['metadata'] = $metadata;
         $apiParams['parent_id'] = $parentId;
-        $apiParams['path'] = $xpath;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;

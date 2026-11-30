@@ -40,7 +40,7 @@ POST https://api.revenexx.com/v1/ads/conversion-rules
 | fixed_value | number | The value when value_source is fixed. |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
 | name | string | What the merchant calls the rule. |  |
-| value_source | string | `order_net` (goods after discount, no tax or freight), `order_gross`, `fixed` or `none`. |  |
+| value_source | string | `order_net` (goods after discount, no tax or freight), `order_gross`, `fixed` or `none`. A sign-up or a form has no order, so it reports a value only when it is `fixed`. |  |
 
 
 ```http request
@@ -82,5 +82,5 @@ PUT https://api.revenexx.com/v1/ads/conversion-rules/{id}
 | fixed_value | number | The value when value_source is fixed. |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
 | name | string | What the merchant calls the rule. |  |
-| value_source | string | `order_net` (goods after discount, no tax or freight), `order_gross`, `fixed` or `none`. |  |
+| value_source | string | `order_net` (goods after discount, no tax or freight), `order_gross`, `fixed` or `none`. A sign-up or a form has no order, so it reports a value only when it is `fixed`. |  |
 

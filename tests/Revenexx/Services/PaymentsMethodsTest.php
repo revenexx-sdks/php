@@ -52,6 +52,21 @@ final class PaymentsMethodsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodPaymentsMethodsCleanup(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->paymentsMethods->paymentsMethodsCleanup(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodPaymentsMethodsDefaults(): void
     {
 

@@ -28,6 +28,7 @@ class PromotionsRedemptions extends Service
      * @param ?string $currency
      * @param ?string $market
      * @param ?string $orderNumber
+     * @param ?float $orderValue
      * @param ?string $organizationId
      * @param ?array $promotions
      * @param ?string $redeemedBy
@@ -35,7 +36,7 @@ class PromotionsRedemptions extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsRedemptionsCommit(string $orderId, ?string $cartId = null, ?string $contactId = null, ?string $currency = null, ?string $market = null, ?string $orderNumber = null, ?string $organizationId = null, ?array $promotions = null, ?string $redeemedBy = null, ?array $terms = null): array
+    public function promotionsRedemptionsCommit(string $orderId, ?string $cartId = null, ?string $contactId = null, ?string $currency = null, ?string $market = null, ?string $orderNumber = null, ?float $orderValue = null, ?string $organizationId = null, ?array $promotions = null, ?string $redeemedBy = null, ?array $terms = null): array
     {
         $apiPath = str_replace(
             [],
@@ -64,6 +65,10 @@ class PromotionsRedemptions extends Service
 
         if (!is_null($orderNumber)) {
             $apiParams['order_number'] = $orderNumber;
+        }
+
+        if (!is_null($orderValue)) {
+            $apiParams['order_value'] = $orderValue;
         }
 
         if (!is_null($organizationId)) {
@@ -412,6 +417,50 @@ class PromotionsRedemptions extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The goods value (`order_value`) of the orders at least one promotion was
+     * redeemed in, each order counted ONCE however many promotions it had —
+     * unlike `consumed_revenue`, which counts an order with two promotions for
+     * each. Read from the redemptions that stand: an order cancelled, or returned
+     * in full for every promotion it had, no longer counts; an order committed
+     * without a value adds nothing. Per currency, because two markets' orders do
+     * not add up; `revenue` and `currency` are the currency with the most
+     * revenue. The Cockpit tile on the promotion list sums the same figure
+     * (`order_revenue` on the redemptions).
+     *
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function promotionsRedemptionsRevenue(?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/promotions/revenue'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams

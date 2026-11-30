@@ -22,6 +22,30 @@ $result = $adsSpend->adsSpendFigures(
     id: ''
 );```
 
+## ads-spend-campaigns
+
+Read the ad spend of several campaigns
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AdsSpend;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$adsSpend = new AdsSpend($client);
+
+$result = $adsSpend->adsSpendCampaigns(
+    campaignIds: '',
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
+);```
+
 ## ads-spend-roas
 
 Read the return on ad spend of a campaign
@@ -44,6 +68,30 @@ $adsSpend = new AdsSpend($client);
 $result = $adsSpend->adsSpendRoas(
     campaignId: '',
     model: Model::FIRSTTOUCH() // optional
+);```
+
+## ads-spend-campaign
+
+Read a campaign's ad spend per platform
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AdsSpend;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$adsSpend = new AdsSpend($client);
+
+$result = $adsSpend->adsSpendCampaign(
+    campaignId: '',
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 );```
 
 ## ads-spend-list
@@ -124,4 +172,29 @@ $adsSpend = new AdsSpend($client);
 
 $result = $adsSpend->adsSpendGet(
     id: ''
+);```
+
+## ads-spend-summary
+
+Read this app's part of the marketing start page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AdsSpend;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$adsSpend = new AdsSpend($client);
+
+$result = $adsSpend->adsSpendSummary(
+    lang: Lang::DE(), // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 );```

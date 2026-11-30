@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
 use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,6 +19,6 @@ $result = $marketingConsentsEvidence->marketingConsentsImportsCreate(
     proofNote: 'Altsystem Shopware, Double-Opt-in-Log 2019–2026',
     rows: [],
     subscriptionType: 'newsletter',
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     fileRef: 'newsletter-export-2026-09.csv' // optional
 );```

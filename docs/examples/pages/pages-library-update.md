@@ -14,6 +14,7 @@ $pages = new Pages($client);
 
 $result = $pages->pagesLibraryUpdate(
     id: '',
+    actor: [], // optional
     bundle: 'teaser', // optional
     label: 'Newsletter teaser', // optional
     metadata: [], // optional

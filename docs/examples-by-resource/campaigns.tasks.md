@@ -1,5 +1,26 @@
 # campaigns.tasks
 
+## campaigns-tasks-assignees
+
+List the Cockpit team members a task can be assigned to
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CampaignsTasks;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$campaignsTasks = new CampaignsTasks($client);
+
+$result = $campaignsTasks->campaignsTasksAssignees();
+```
+
 ## campaigns-tasks-list
 
 List campaign tasks
@@ -26,7 +47,8 @@ $result = $campaignsTasks->campaignsTasksList(
     campaignId: '', // optional
     title: '', // optional
     notes: '', // optional
-    assignee: '' // optional
+    assignee: '', // optional
+    assigneeUserId: '' // optional
 );```
 
 ## campaigns-tasks-create
@@ -51,6 +73,7 @@ $result = $campaignsTasks->campaignsTasksCreate(
     campaignId: '',
     title: '',
     assignee: '', // optional
+    assigneeUserId: '', // optional
     doneAt: '2026-01-01T12:00:00Z', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional
     notes: '' // optional
@@ -121,6 +144,7 @@ $campaignsTasks = new CampaignsTasks($client);
 $result = $campaignsTasks->campaignsTasksUpdate(
     id: '',
     assignee: '', // optional
+    assigneeUserId: '', // optional
     campaignId: '', // optional
     doneAt: '2026-01-01T12:00:00Z', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional

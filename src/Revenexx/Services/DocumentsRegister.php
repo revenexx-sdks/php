@@ -8,6 +8,7 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\DocumentsDocumentsListSource;
 use Revenexx\Enums\Visibility;
+use Revenexx\Enums\DocumentTrashedMode;
 use Revenexx\Enums\DocumentSource;
 use Revenexx\Enums\DocumentVisibility;
 
@@ -33,7 +34,13 @@ class DocumentsRegister extends Service
      * itself, so an internal one is absent from `items` AND from `page.total`,
      * which is what stops the count telling a buyer how many documents it is not
      * being shown. The narrowing only ever narrows: `?visibility=internal` from
-     * such a caller answers the customer ones, not a 403.
+     * such a caller answers the customer ones, not a 403. A document in the trash
+     * is left out unless an operator asks with `?trashed=only` or
+     * `?trashed=include`, and a storefront caller never sees one. A SALES REP (a
+     * caller the rep portal asserts) is answered like a storefront caller —
+     * customer documents only — and on top of that only the documents of the
+     * organizations they cover: an uncovered document is absent from a list and a
+     * 404 at its address.
      *
      * @param ?string $id
      * @param ?string $entityType
@@ -57,13 +64,20 @@ class DocumentsRegister extends Service
      * @param ?string $sourceSyncedAt
      * @param ?string $createdAt
      * @param ?string $updatedAt
+     * @param ?string $deletedAt
+     * @param ?string $deletedBy
+     * @param ?string $deletedById
+     * @param ?string $trashBatch
+     * @param ?string $purgeAt
+     * @param ?string $purgeBlockedReason
+     * @param ?DocumentTrashedMode $trashed
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsList(?string $id = null, ?string $entityType = null, ?string $entityId = null, ?string $organizationId = null, ?string $kind = null, ?string $number = null, ?DocumentsDocumentsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $filename = null, ?string $contentType = null, ?int $byteSize = null, ?string $issuedAt = null, ?string $dueDate = null, ?float $totalAmount = null, ?string $currency = null, ?Visibility $visibility = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function documentsDocumentsList(?string $id = null, ?string $entityType = null, ?string $entityId = null, ?string $organizationId = null, ?string $kind = null, ?string $number = null, ?DocumentsDocumentsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $filename = null, ?string $contentType = null, ?int $byteSize = null, ?string $issuedAt = null, ?string $dueDate = null, ?float $totalAmount = null, ?string $currency = null, ?Visibility $visibility = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?DocumentTrashedMode $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -159,6 +173,34 @@ class DocumentsRegister extends Service
 
         if (!is_null($updatedAt)) {
             $apiParams['updated_at'] = $updatedAt;
+        }
+
+        if (!is_null($deletedAt)) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+
+        if (!is_null($deletedBy)) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+
+        if (!is_null($deletedById)) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
+
+        if (!is_null($trashBatch)) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
+
+        if (!is_null($purgeAt)) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+
+        if (!is_null($purgeBlockedReason)) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+
+        if (!is_null($trashed)) {
+            $apiParams['trashed'] = $trashed;
         }
 
         if (!is_null($limit)) {
@@ -285,13 +327,93 @@ class DocumentsRegister extends Service
      * is the REGISTER entry: it says which transaction the document belongs to,
      * what kind of record it is, the number a customer quotes, who may read it
      * and where its bytes live. It never holds the bytes, and this app never
-     * produces a document. Deleting the register entry does NOT delete the file:
-     * the bytes live in the platform's asset storage or on the tenant's own host,
-     * and this app has never held them. So this is "stop offering this document",
-     * not "destroy it" — and there is no undo here, because the row carried the
-     * only record of which transaction the file belonged to. A feed that still
-     * knows the document will re-file it on its next run, under the same
-     * `external_id`.
+     * produces a document. Removes every register entry in the trash for good,
+     * oldest first, up to 1000 per call — the Cockpit's "empty the trash". What
+     * could not be deleted stays in the trash and is listed under `blocked` with
+     * the reason. The files are not touched.
+     *
+     * @param array $data
+     * @throws RevenexxException
+     * @return array
+     */
+    public function documentsDocumentsEmptyTrash(array $data): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/documents/documents/trash/empty'
+        );
+
+        $apiParams = [];
+        $apiParams = \array_merge($apiParams, $data);
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A document is one record a merchant issued and filed against a transaction
+     * — an invoice, a delivery note, a credit note, a return receipt. The row
+     * is the REGISTER entry: it says which transaction the document belongs to,
+     * what kind of record it is, the number a customer quotes, who may read it
+     * and where its bytes live. It never holds the bytes, and this app never
+     * produces a document. The purge the nightly schedule runs, callable by hand:
+     * every document that went into the trash longer ago than the tenant's trash
+     * retention is deleted for good, and `purge_at` of the rest is brought in
+     * line with that retention. When the retention cannot be read the run does
+     * nothing and says so (`skipped: true`) — guessing would be the dangerous
+     * direction.
+     *
+     * @param array $data
+     * @throws RevenexxException
+     * @return array
+     */
+    public function documentsDocumentsPurge(array $data): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/documents/documents/trash/purge'
+        );
+
+        $apiParams = [];
+        $apiParams = \array_merge($apiParams, $data);
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A document is one record a merchant issued and filed against a transaction
+     * — an invoice, a delivery note, a credit note, a return receipt. The row
+     * is the REGISTER entry: it says which transaction the document belongs to,
+     * what kind of record it is, the number a customer quotes, who may read it
+     * and where its bytes live. It never holds the bytes, and this app never
+     * produces a document. Deleting is two steps. A live document goes into the
+     * TRASH: it stays where it is with `deleted_at` set, is left out of every
+     * list and every storefront answer, hands out no link and refuses edits —
+     * and POST /documents/documents/{id}/restore brings it back exactly as it
+     * was. A DELETE on a document that is already in the trash removes the
+     * register entry for good, and so do emptying the trash and the nightly purge
+     * once the tenant's trash retention (90 days unless the tenant set another)
+     * has passed. Neither step deletes the file: the bytes live in the platform's
+     * asset storage or on the tenant's own host, and this app has never held
+     * them. A feed re-sending a trashed document by its `external_id` is refused
+     * with 409 `in_trash` rather than reviving it.
      *
      * @param string $id
      * @throws RevenexxException
@@ -329,7 +451,11 @@ class DocumentsRegister extends Service
      * an `internal` document answers 404 to a storefront caller rather than 403,
      * because a refusal that admitted the document exists would confirm what a
      * guessed address was fishing for. An operator reads the same row at the same
-     * address.
+     * address, a trashed one included; to a storefront caller a document in the
+     * trash is a 404 like an internal one. A SALES REP (a caller the rep portal
+     * asserts) is answered like a storefront caller — customer documents only
+     * — and on top of that only the documents of the organizations they cover:
+     * an uncovered document is absent from a list and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -479,7 +605,11 @@ class DocumentsRegister extends Service
      * caller asking for a link to an `internal` document is answered 404 — not
      * 403 — because a link is the one thing that would turn a guessed id into
      * another buyer's invoice. An `external` document has no asset of ours to
-     * sign and is refused with its `external_url` instead.
+     * sign and is refused with its `external_url` instead. A SALES REP (a caller
+     * the rep portal asserts) is answered like a storefront caller — customer
+     * documents only — and on top of that only the documents of the
+     * organizations they cover: an uncovered document is absent from a list and a
+     * 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -491,6 +621,41 @@ class DocumentsRegister extends Service
             ['{id}'],
             [$id],
             '/v1/documents/documents/{id}/link'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A document is one record a merchant issued and filed against a transaction
+     * — an invoice, a delivery note, a credit note, a return receipt. The row
+     * is the REGISTER entry: it says which transaction the document belongs to,
+     * what kind of record it is, the number a customer quotes, who may read it
+     * and where its bytes live. It never holds the bytes, and this app never
+     * produces a document. Restoring clears the trash columns and nothing else:
+     * the document is back in the lists, in the storefront's answers and at its
+     * link exactly as it was before it was deleted.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function documentsDocumentsRestore(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/documents/documents/{id}/restore'
         );
 
         $apiParams = [];

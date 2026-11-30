@@ -746,7 +746,7 @@ Who is not being mailed, and why. Newest first
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\Scope;
+use Revenexx\Enums\SuppressionIndexScope;
 use Revenexx\Enums\SuppressionIndexReason;
 
 $client = (new Client())
@@ -759,7 +759,7 @@ $messaging = new Messaging($client);
 
 $result = $messaging->suppressionIndex(
     channel: '', // optional
-    scope: Scope::ALL(), // optional
+    scope: SuppressionIndexScope::ALL(), // optional
     reason: SuppressionIndexReason::HARDBOUNCE(), // optional
     address: '', // optional
     limit: 1 // optional
@@ -775,7 +775,7 @@ Suppress an address by hand
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
 use Revenexx\Enums\SuppressionIndexReason;
-use Revenexx\Enums\Scope;
+use Revenexx\Enums\SuppressionIndexScope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -791,7 +791,7 @@ $result = $messaging->suppressionStore(
     reason: SuppressionIndexReason::HARDBOUNCE(),
     expiresAt: '2026-01-01T12:00:00Z', // optional
     note: '', // optional
-    scope: Scope::ALL() // optional
+    scope: SuppressionIndexScope::ALL() // optional
 );```
 
 ## suppression-destroy

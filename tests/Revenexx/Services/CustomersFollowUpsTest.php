@@ -18,6 +18,22 @@ final class CustomersFollowUpsTest extends TestCase
         $this->customersFollowUps = new CustomersFollowUps($this->client);
     }
 
+    public function testMethodCustomersContactEventsUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->customersFollowUps->customersContactEventsUpdate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodCustomersContactEventsDone(): void
     {
 

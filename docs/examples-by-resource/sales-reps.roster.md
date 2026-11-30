@@ -26,6 +26,9 @@ $result = $salesRepsRoster->salesRepsRepsList(
     phone: '+49 921 897 214', // optional
     territory: 'Nordbayern', // optional
     active: true, // optional
+    mayActForBuyers: true, // optional
+    showsEmail: true, // optional
+    showsPhone: true, // optional
     platformUserId: 'usr_7c19f4a2e0', // optional
     hasLogin: true, // optional
     customerCount: 12, // optional
@@ -67,11 +70,14 @@ $result = $salesRepsRoster->salesRepsRepsCreate(
         'business-central' => 'BC-SALESPERSON-0007',
         'crm' => 'CRM-88214'
     ], // optional
+    mayActForBuyers: true, // optional
     metadata: [
         'cost_center' => 'VT-NORD'
     ], // optional
     phone: '+49 921 897 214', // optional
     platformUserId: 'usr_7c19f4a2e0', // optional
+    showsEmail: false, // optional
+    showsPhone: false, // optional
     sourceData: [
         'etag' => 'W/"JzQ0O0c2"',
         'raw' => [
@@ -176,12 +182,15 @@ $result = $salesRepsRoster->salesRepsRepsUpdate(
         'business-central' => 'BC-SALESPERSON-0007',
         'crm' => 'CRM-88214'
     ], // optional
+    mayActForBuyers: true, // optional
     metadata: [
         'cost_center' => 'VT-NORD'
     ], // optional
     name: 'Sabine Vogt', // optional
     phone: '+49 921 897 214', // optional
     platformUserId: 'usr_7c19f4a2e0', // optional
+    showsEmail: false, // optional
+    showsPhone: false, // optional
     sourceData: [
         'etag' => 'W/"JzQ0O0c2"',
         'raw' => [

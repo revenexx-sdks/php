@@ -155,6 +155,13 @@ DELETE https://api.revenexx.com/v1/tag-manager/tags/{id}/triggers/{trigger_id}
 
 
 ```http request
+GET https://api.revenexx.com/v1/tag-manager/theme-events
+```
+
+** The theme event contract version this app speaks (theme-events/1), its event names in the contract's order, which a trigger and an event map may name, and the page types a page view names. **
+
+
+```http request
 GET https://api.revenexx.com/v1/tag-manager/triggers
 ```
 
@@ -324,5 +331,18 @@ PUT https://api.revenexx.com/v1/tag-manager/variables/{id}
 GET https://api.revenexx.com/v1/tag-manager/vocabularies
 ```
 
-** The event names of the theme event contract version this app supports (theme-events/1), which a trigger and an event map may name, plus the value sets of tags, triggers and variables. **
+** The value sets this app publishes, without their values: tag-kinds, load-timings, trigger-kinds, variable-kinds, page-types, check-reasons. Read one with GET /tag-manager/vocabularies/{name}, and the theme event names with GET /tag-manager/theme-events. The flat fields after `vocabularies` are the earlier shape of this answer, kept as deprecated aliases until 2.0. **
+
+
+```http request
+GET https://api.revenexx.com/v1/tag-manager/vocabularies/{name}
+```
+
+** One value set with every value and its German and English label. The sets are closed: a value outside one is refused by the routes that take it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| name | string | **Required** One of tag-kinds, load-timings, trigger-kinds, variable-kinds, page-types, check-reasons. |  |
 

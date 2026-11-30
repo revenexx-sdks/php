@@ -44,6 +44,37 @@ final class OrdersTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodOrdersImport(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orders->ordersImport(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrdersMigrationsLineCount(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orders->ordersMigrationsLineCount(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodOrdersMigrationsRequestedDeliveryDate(): void
     {
 
@@ -54,6 +85,21 @@ final class OrdersTest extends TestCase
             ->andReturn($data);
 
         $response = $this->orders->ordersMigrationsRequestedDeliveryDate(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrdersMigrationsReturnPositions(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orders->ordersMigrationsReturnPositions(
         );
 
         $this->assertSame($data, $response);
@@ -225,6 +271,21 @@ final class OrdersTest extends TestCase
             ->andReturn($data);
 
         $response = $this->orders->ordersReturnsList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrdersSavings(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orders->ordersSavings(
         );
 
         $this->assertSame($data, $response);

@@ -5,7 +5,7 @@
 GET https://api.revenexx.com/v1/reviews/reviews
 ```
 
-** Every review of this tenant in every state, without the trash unless `trashed` asks for it. Filter `?state=pending` for the moderation queue, `?product_id=`, `?contact_id=` (what the audiences rule reads), `?rating=`, `?verified_purchase=true`. **
+** Every review of this tenant in every state, without the trash unless `trashed` asks for it. Filter `?state=pending` for the moderation queue, `?product_id=`, `?contact_id=` (what the audiences rule reads), `?rating=`, `?verified_purchase=true`; every filter is an exact match. Free text and personal data are not filters (author_first_name, author_last_name, title, body, merchant_reply, rejection_reason, moderated_by, replied_by, deleted_by, deleted_by_id, purge_blocked_reason; refused with 400 `unknown_filter`): search the text with `?q=`. **
 
 ### Parameters
 
@@ -15,6 +15,7 @@ GET https://api.revenexx.com/v1/reviews/reviews
 | offset | integer | Row offset for pagination (default 0). |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. |  |
 | trashed | string | `exclude` (default) leaves the trash out, `only` is the trash itself, `include` lists both. |  |
+| q | string | Search the title and the text of the reviews: case-insensitive, as a substring, 2 to 200 characters. Without `order` the matches come newest first; a search pages up to offset 1000. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
 | product_id | string | Keep only rows whose `product_id` equals this. |  |
 | sku | string | Keep only rows whose `sku` equals this. |  |
@@ -24,21 +25,14 @@ GET https://api.revenexx.com/v1/reviews/reviews
 | request_id | string | Keep only rows whose `request_id` equals this. |  |
 | contact_id | string | Keep only rows whose `contact_id` equals this. |  |
 | organization_id | string | Keep only rows whose `organization_id` equals this. |  |
-| author_first_name | string | Keep only rows whose `author_first_name` equals this. |  |
-| author_last_name | string | Keep only rows whose `author_last_name` equals this. |  |
 | rating | string | Keep only rows whose `rating` equals this. |  |
-| title | string | Keep only rows whose `title` equals this. |  |
-| body | string | Keep only rows whose `body` equals this. |  |
 | locale | string | Keep only rows whose `locale` equals this. |  |
 | market | string | Keep only rows whose `market` equals this. |  |
 | verified_purchase | string | Keep only rows whose `verified_purchase` equals this. |  |
 | source | string | Keep only rows whose `source` equals this. |  |
 | state | string | Keep only rows whose `state` equals this. |  |
-| rejection_reason | string | Keep only rows whose `rejection_reason` equals this. |  |
-| moderated_by | string | Keep only rows whose `moderated_by` equals this. |  |
-| merchant_reply | string | Keep only rows whose `merchant_reply` equals this. |  |
-| replied_by | string | Keep only rows whose `replied_by` equals this. |  |
 | external_id | string | Keep only rows whose `external_id` equals this. |  |
+| trash_batch | string | Keep only rows whose `trash_batch` equals this. |  |
 
 
 ```http request
@@ -70,6 +64,20 @@ POST https://api.revenexx.com/v1/reviews/reviews
 | source_synced_at | string | When a sync last wrote this record from its source system. Null for a record only ever kept here. |  |
 | state | string | Empty is `pending`. |  |
 | title | string |  |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/reviews/reviews/backfill-products
+```
+
+** Deprecated: the hourly job and `POST /reviews/maintenance/run` do the same; this route stays until 2.0. Looks at the next `limit` reviews (default 500, by id after `after`) that miss `sku` or `product_name`, looks their products up from products in batches of 500 (`POST /v1/products/labels`) and fills what is missing; a value already there is kept, and a product the catalogue holds no name for leaves `product_name` empty rather than storing its SKU as one. Idempotent; only a filled review is written, and its `updated_at` moves. Continue with `after: next_after` until `done` is true: a review that cannot be named never holds back the ones behind it. Counts: `updated` reviews filled, `unresolved` reviews of a product the catalogue does not know, `unnamed` reviews whose product has no name to add, `unanswered` reviews whose lookup got no answer (not passed by `next_after`, so a retry asks again). The hourly job and `POST /reviews/maintenance/run` do the same for up to 2000 reviews per run. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| after | string | The `next_after` of the previous call; leave out to start at the beginning. |  |
+| limit | integer | Reviews to look at in this call (default 500). |  |
 
 
 ```http request

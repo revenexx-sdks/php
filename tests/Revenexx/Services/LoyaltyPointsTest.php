@@ -52,7 +52,10 @@ final class LoyaltyPointsTest extends TestCase
     public function testMethodLoyaltyPointsAward(): void
     {
 
-        $data = array();
+        $data = array(
+            "balance" => 1,
+            "created" => true,
+            "membership_id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

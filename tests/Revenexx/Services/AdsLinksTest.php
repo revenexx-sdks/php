@@ -53,7 +53,9 @@ final class AdsLinksTest extends TestCase
     public function testMethodAdsLinksDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "",
+            "status" => "deleted");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

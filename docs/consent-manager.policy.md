@@ -25,6 +25,27 @@ PUT https://api.revenexx.com/v1/consent-manager/banner
 
 
 ```http request
+PUT https://api.revenexx.com/v1/consent-manager/banner/{id}
+```
+
+** Partial update of one market's draft, named by its own id — for a screen that lists every market's draft and edits the row it was given. The draft keeps its market; the rules are those of PUT /consent-manager/banner. Nothing a visitor sees changes until the next publish. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The banner draft. |  |
+| created_at | string | As a form echoes it. Ignored — server-set. |  |
+| id_body | string | The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`. |  |
+| imprint_url | string | The shop's imprint, linked from the first layer. |  |
+| layout | string | The layout this draft asks for — box, bar or modal — or null to follow the `banner_layout` setting. |  |
+| market | string | The draft's market as stored. Another market is refused with 422 `market_immutable`. |  |
+| privacy_url | string | The shop's privacy policy, linked from the first layer. |  |
+| texts | object | The banner's labels per language: { "de": { "title": …, "body": …, "accept_all": …, "reject_all": …, "settings": …, "save": … } }. Required per language before publishing: title, body, accept_all, reject_all, settings, save. Optional: preferences_title, preferences_body, object, load_once, gate_text, privacy_link, cookie_details, always_active, close. |  |
+| updated_at | string | As a form echoes it. Ignored — server-set. |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/consent-manager/policy-versions
 ```
 

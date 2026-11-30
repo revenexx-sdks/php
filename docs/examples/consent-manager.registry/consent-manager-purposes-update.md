@@ -17,13 +17,16 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 $result = $consentManagerRegistry->consentManagerPurposesUpdate(
     id: '',
     code: 'statistics', // optional
+    createdAt: '', // optional
     description: [], // optional
     googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
+    idBody: '', // optional
     isActive: true, // optional
     legalBasis: LegalBasis::CONSENT(), // optional
     name: [
         'de' => 'Statistik',
         'en' => 'Statistics'
     ], // optional
-    position: 1 // optional
+    position: 1, // optional
+    updatedAt: '' // optional
 );```

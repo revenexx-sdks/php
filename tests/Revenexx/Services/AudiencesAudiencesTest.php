@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\Kind;
 use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\Lang;
 
 final class AudiencesAudiencesTest extends TestCase
 {
@@ -46,7 +47,6 @@ final class AudiencesAudiencesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesCreate(
-            ""
         );
 
         $this->assertSame($data, $response);
@@ -85,7 +85,10 @@ final class AudiencesAudiencesTest extends TestCase
     public function testMethodAudiencesAudiencesPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -100,7 +103,8 @@ final class AudiencesAudiencesTest extends TestCase
     public function testMethodAudiencesAudiencesDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -177,6 +181,22 @@ final class AudiencesAudiencesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodAudiencesAudiencesReach(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->audiencesAudiences->audiencesAudiencesReach(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodAudiencesAudiencesRecompute(): void
     {
 
@@ -204,6 +224,37 @@ final class AudiencesAudiencesTest extends TestCase
 
         $response = $this->audiencesAudiences->audiencesAudiencesRestore(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAudiencesAudiencesUsage(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->audiencesAudiences->audiencesAudiencesUsage(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAudiencesAudiencesSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->audiencesAudiences->audiencesAudiencesSummary(
         );
 
         $this->assertSame($data, $response);

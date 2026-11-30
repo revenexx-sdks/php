@@ -5,6 +5,7 @@ use Revenexx\Client;
 use Revenexx\Services\DocumentsRegister;
 use Revenexx\Enums\DocumentsDocumentsListSource;
 use Revenexx\Enums\Visibility;
+use Revenexx\Enums\DocumentTrashedMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -37,6 +38,13 @@ $result = $documentsRegister->documentsDocumentsList(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
+    deletedAt: '2026-01-01T12:00:00Z', // optional
+    deletedBy: 'ops@example.test', // optional
+    deletedById: '', // optional
+    trashBatch: '', // optional
+    purgeAt: '2026-01-01T12:00:00Z', // optional
+    purgeBlockedReason: '', // optional
+    trashed: DocumentTrashedMode::EXCLUDE(), // optional
     limit: 50, // optional
     offset: 0, // optional
     order: 'created_at.desc' // optional

@@ -252,6 +252,51 @@ class PromotionsEvaluation extends Service
     }
 
     /**
+     * The read a product page, a listing tile and a cart line make: for each SKU
+     * or product id, the promotions running now that mark it — by naming it, or
+     * through an effect that selects it — with their label, name and end. Only
+     * offers every shopper can get are named: a promotion that needs a code,
+     * names a channel, segment, role or market, or asks about the buyer is left
+     * out, because this answer is cached for the tenant, not the buyer. A "while
+     * in stock" promotion leaves out a product inventories reports with nothing
+     * available. Writes nothing and prices nothing; whether a promotion actually
+     * reduces a price is `POST /promotions/evaluate`. Answered from the gateway
+     * cache for up to five minutes.
+     *
+     * @param ?string $skus
+     * @param ?string $productIds
+     * @throws RevenexxException
+     * @return array
+     */
+    public function promotionsEvaluationProducts(?string $skus = null, ?string $productIds = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/promotions/products'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($skus)) {
+            $apiParams['skus'] = $skus;
+        }
+
+        if (!is_null($productIds)) {
+            $apiParams['product_ids'] = $productIds;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * The subjects a condition may ask about, the comparisons it may use, the
      * effect kinds and target scopes, the stacking modes, and the closed lists of
      * refusal, skip and release reasons. A caller building a form reads these

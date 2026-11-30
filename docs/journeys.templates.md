@@ -17,9 +17,36 @@ GET https://api.revenexx.com/v1/journeys/templates
 | id | string | Keep only rows whose `id` equals this. |  |
 | code | string | Keep only rows whose `code` equals this. |  |
 | tier | string | Keep only rows whose `tier` equals this. |  |
+| availability | string | Keep only rows whose `availability` equals this. |  |
 | trigger_kind | string | Keep only rows whose `trigger_kind` equals this. |  |
 | position | string | Keep only rows whose `position` equals this. |  |
 | active | string | Keep only rows whose `active` equals this. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/journeys/templates/defaults
+```
+
+** Deprecated since 0.4.1: use `POST /journeys/templates/ensure` (`journeys.templates.ensure`). This alias runs the same handler and gives the same answer. Idempotent: writes every shipped template that has no row and corrects one whose flow changed. A template another request wrote in the meantime is answered as existing. Always runs on real time, never backdated. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| data | object | Request body |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/journeys/templates/ensure
+```
+
+** Idempotent: writes every shipped template that has no row and corrects one whose flow changed. Installing the app does the same; this is the write for a tenant installed without them. Reading the template list never writes. A template another request wrote in the meantime is answered as existing. Always runs on real time, never backdated. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| data | object | Request body |  |
 
 
 ```http request
@@ -31,6 +58,7 @@ POST https://api.revenexx.com/v1/journeys/templates/{code}/copy
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | code | string | **Required** e.g. cart_recovery |  |
+| campaign_ref | string | The campaign the copy belongs to, when a campaign creates it. |  |
 | name | string | Defaults to the template name. |  |
 
 

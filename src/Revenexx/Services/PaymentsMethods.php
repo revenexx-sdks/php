@@ -103,6 +103,7 @@ class PaymentsMethods extends Service
      * @param string $name
      * @param ?array $countries
      * @param ?string $description
+     * @param ?array $descriptions
      * @param ?bool $enabled
      * @param ?float $feeAmount
      * @param ?string $feeCurrency
@@ -115,10 +116,11 @@ class PaymentsMethods extends Service
      * @param ?int $position
      * @param ?string $provider
      * @param ?string $providerMethod
+     * @param ?array $segments
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsMethodsCreate(string $code, string $name, ?array $countries = null, ?string $description = null, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, ?array $labels = null, ?float $maxOrderValue = null, ?array $metadata = null, ?float $minOrderValue = null, ?int $position = null, ?string $provider = null, ?string $providerMethod = null): array
+    public function paymentsMethodsCreate(string $code, string $name, ?array $countries = null, ?string $description = null, ?array $descriptions = null, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, ?array $labels = null, ?float $maxOrderValue = null, ?array $metadata = null, ?float $minOrderValue = null, ?int $position = null, ?string $provider = null, ?string $providerMethod = null, ?array $segments = null): array
     {
         $apiPath = str_replace(
             [],
@@ -131,6 +133,7 @@ class PaymentsMethods extends Service
         $apiParams['name'] = $name;
         $apiParams['countries'] = $countries;
         $apiParams['description'] = $description;
+        $apiParams['descriptions'] = $descriptions;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -161,6 +164,51 @@ class PaymentsMethods extends Service
         }
         $apiParams['provider'] = $provider;
         $apiParams['provider_method'] = $providerMethod;
+        $apiParams['segments'] = $segments;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Tenants seeded on 5.1.0 to 5.1.2 carry each seeded method's plain
+     * `description` copied into `descriptions.de` (and into `en` for card). A
+     * language line wins over the plain one, so editing the plain description
+     * changed nothing in that language's shop. This removes every `descriptions`
+     * language whose line is exactly the method's `description`, and writes
+     * `descriptions: null` when none is left; a shop shows the same text
+     * afterwards, from the fallback. A line that differs by a single character is
+     * the merchant's and is kept. Dry-run by default — reports what it would
+     * remove and changes nothing until apply:true. `limit` methods a run in id
+     * order; `after` continues from the `next` of the previous run. Idempotent: a
+     * method without a copy is never written, not even its `updated_at`, so a
+     * second run reports 0.
+     *
+     * @param ?string $after
+     * @param ?bool $apply
+     * @param ?int $limit
+     * @throws RevenexxException
+     * @return array
+     */
+    public function paymentsMethodsCleanup(?string $after = null, ?bool $apply = null, ?int $limit = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/payments/methods/cleanup'
+        );
+
+        $apiParams = [];
+        $apiParams['after'] = $after;
+        $apiParams['apply'] = $apply;
+        $apiParams['limit'] = $limit;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -235,17 +283,28 @@ class PaymentsMethods extends Service
      * method's PSP is configured and enabled (a method whose provider is switched
      * off is still offered here and fails at POST /payments — a provider a
      * method names can no longer be deleted, which closes the other half of the
-     * same gap), and anything about the buyer beyond country and amount. A
-     * context that matches nothing is 200 with an empty `methods` list, never
-     * 404.
+     * same gap), and anything about the buyer beyond country, amount and — when
+     * `organization_id` is sent — the methods the buyer's organization may use
+     * (its `allowed_payment_methods` in the customers app; a method not on a
+     * non-empty list is excluded as `not allowed for this organization`, and an
+     * organization that cannot be read is offered every method) and the customer
+     * segments it is a member of (RAD-518: a method naming `segments` is offered
+     * only to an organization in at least one of them — excluded as
+     * `organization not in customer segments [...]`, as `only for customer
+     * segments [...], and no organization was named` without an
+     * `organization_id`, and as `customer segments [...] could not be checked`
+     * when the customers app cannot say; this one dimension fails closed, every
+     * other method stays offered). A context that matches nothing is 200 with an
+     * empty `methods` list, never 404.
      *
      * @param ?float $amount
      * @param ?string $country
      * @param ?string $currency
+     * @param ?string $organizationId
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsMethodsEligible(?float $amount = null, ?string $country = null, ?string $currency = null): array
+    public function paymentsMethodsEligible(?float $amount = null, ?string $country = null, ?string $currency = null, ?string $organizationId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -257,6 +316,7 @@ class PaymentsMethods extends Service
         $apiParams['amount'] = $amount;
         $apiParams['country'] = $country;
         $apiParams['currency'] = $currency;
+        $apiParams['organization_id'] = $organizationId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -349,26 +409,30 @@ class PaymentsMethods extends Service
      * things an operator changes about a method after it exists — the `enabled`
      * switch that puts it in or out of checkout, the fee it charges (`fee_type`,
      * `fee_amount`, `fee_currency`) and the restrictions that decide who is
-     * offered it (`countries`, `min_order_value`, `max_order_value`) —
-     * alongside its labels, description and `position`. `enabled: false` is the
-     * safe way to retire one — it disappears from POST
-     * /payments/methods/eligible immediately and stays on every payment ever made
-     * with it. The one write this route refuses is a rename of `code` while the
-     * ledger still names the old one. The three tables of this app carry no
-     * foreign keys at all: a payment names its method by `method_code` and its
-     * acquirer by `provider`, both plain text, because a payment records what
-     * happened and has to survive the configuration it was made with. So the
-     * database will not stop this — whatever the ledger still names, it goes on
-     * naming. A rename would therefore leave every recorded payment pointing at a
-     * code no configuration carries, which is the same harm DELETE on this row
-     * answers 409 for — so it answers the same 409, with the same
-     * `method_in_use` code and the same count. Renaming a method nothing has been
-     * paid with is still free, and so is every other column at any time.
+     * offered it (`countries`, `min_order_value`, `max_order_value`, and the
+     * customer `segments` since RAD-518) — alongside its labels, description,
+     * descriptions and `position`. `labels` and `descriptions` are written per
+     * language: the languages the body names change, every other one stays, and a
+     * language sent as null or "" is removed. `enabled: false` is the safe way to
+     * retire one — it disappears from POST /payments/methods/eligible
+     * immediately and stays on every payment ever made with it. The one write
+     * this route refuses is a rename of `code` while the ledger still names the
+     * old one. The three tables of this app carry no foreign keys at all: a
+     * payment names its method by `method_code` and its acquirer by `provider`,
+     * both plain text, because a payment records what happened and has to survive
+     * the configuration it was made with. So the database will not stop this —
+     * whatever the ledger still names, it goes on naming. A rename would
+     * therefore leave every recorded payment pointing at a code no configuration
+     * carries, which is the same harm DELETE on this row answers 409 for — so
+     * it answers the same 409, with the same `method_in_use` code and the same
+     * count. Renaming a method nothing has been paid with is still free, and so
+     * is every other column at any time.
      *
      * @param string $id
      * @param ?string $code
      * @param ?array $countries
      * @param ?string $description
+     * @param ?array $descriptions
      * @param ?bool $enabled
      * @param ?float $feeAmount
      * @param ?string $feeCurrency
@@ -382,10 +446,11 @@ class PaymentsMethods extends Service
      * @param ?int $position
      * @param ?string $provider
      * @param ?string $providerMethod
+     * @param ?array $segments
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsMethodsUpdate(string $id, ?string $code = null, ?array $countries = null, ?string $description = null, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, ?array $labels = null, ?float $maxOrderValue = null, ?array $metadata = null, ?float $minOrderValue = null, ?string $name = null, ?int $position = null, ?string $provider = null, ?string $providerMethod = null): array
+    public function paymentsMethodsUpdate(string $id, ?string $code = null, ?array $countries = null, ?string $description = null, ?array $descriptions = null, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, ?array $labels = null, ?float $maxOrderValue = null, ?array $metadata = null, ?float $minOrderValue = null, ?string $name = null, ?int $position = null, ?string $provider = null, ?string $providerMethod = null, ?array $segments = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -401,6 +466,7 @@ class PaymentsMethods extends Service
         }
         $apiParams['countries'] = $countries;
         $apiParams['description'] = $description;
+        $apiParams['descriptions'] = $descriptions;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -435,6 +501,7 @@ class PaymentsMethods extends Service
         }
         $apiParams['provider'] = $provider;
         $apiParams['provider_method'] = $providerMethod;
+        $apiParams['segments'] = $segments;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

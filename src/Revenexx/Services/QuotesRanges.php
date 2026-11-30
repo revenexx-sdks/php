@@ -71,20 +71,19 @@ class QuotesRanges extends Service
      * @param ?bool $active
      * @param ?int $counter
      * @param ?string $createdAt
-     * @param ?string $id
      * @param ?array $labels
+     * @param ?string $nextNumber
      * @param ?int $padding
      * @param ?int $positionStep
      * @param ?string $prefix
      * @param ?int $step
      * @param ?string $suffix
-     * @param ?string $tenantId
      * @param ?string $title
      * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesCreate(string $code, ?bool $active = null, ?int $counter = null, ?string $createdAt = null, ?string $id = null, ?array $labels = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $tenantId = null, ?string $title = null, ?string $updatedAt = null): array
+    public function quotesRangesCreate(string $code, ?bool $active = null, ?int $counter = null, ?string $createdAt = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -106,11 +105,8 @@ class QuotesRanges extends Service
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
         $apiParams['labels'] = $labels;
+        $apiParams['next_number'] = $nextNumber;
 
         if (!is_null($padding)) {
             $apiParams['padding'] = $padding;
@@ -130,10 +126,6 @@ class QuotesRanges extends Service
 
         if (!is_null($suffix)) {
             $apiParams['suffix'] = $suffix;
-        }
-
-        if (!is_null($tenantId)) {
-            $apiParams['tenant_id'] = $tenantId;
         }
         $apiParams['title'] = $title;
 
@@ -158,6 +150,7 @@ class QuotesRanges extends Service
      * marketplace install. A range that exists is left as it is, so one a
      * merchant switched off stays off.
      *
+     * @param ?array $actor
      * @param ?array $library
      * @param ?array $menus
      * @param ?PagesSeedMode $mode
@@ -166,7 +159,7 @@ class QuotesRanges extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesDefaults(?array $library = null, ?array $menus = null, ?PagesSeedMode $mode = null, ?array $pages = null, ?array $settings = null): array
+    public function quotesRangesDefaults(?array $actor = null, ?array $library = null, ?array $menus = null, ?PagesSeedMode $mode = null, ?array $pages = null, ?array $settings = null): array
     {
         $apiPath = str_replace(
             [],
@@ -175,6 +168,10 @@ class QuotesRanges extends Service
         );
 
         $apiParams = [];
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['library'] = $library;
         $apiParams['menus'] = $menus;
 
@@ -196,8 +193,10 @@ class QuotesRanges extends Service
     }
 
     /**
-     * Removes a counter. The standard one comes back on the next draw rather than
-     * breaking quoting.
+     * Removes a counter that has drawn no number yet. One that has is refused
+     * with 409 `range_in_use`: a range that is gone comes back on the next draw
+     * at 0, and every number it then drew would already exist. Switch such a
+     * range off (`active: false`) instead.
      *
      * @param string $id
      * @throws RevenexxException
@@ -253,9 +252,11 @@ class QuotesRanges extends Service
     }
 
     /**
-     * Changes a counter — its prefix, its padding, or the counter itself.
-     * Lowering the counter will hand out numbers that already exist, which the
-     * unique index then refuses.
+     * Changes a counter — its prefix, its padding, or the counter itself. A
+     * range that has drawn a number keeps its `code` (409 `range_in_use`). The
+     * counter only moves forward: a lower one would hand out numbers quotes
+     * already carry, so it is refused with 422 `counter_rewind`. A counter sent
+     * back as it stands is no change.
      *
      * @param string $id
      * @param ?bool $active
@@ -264,18 +265,18 @@ class QuotesRanges extends Service
      * @param ?string $createdAt
      * @param ?string $idBody
      * @param ?array $labels
+     * @param ?string $nextNumber
      * @param ?int $padding
      * @param ?int $positionStep
      * @param ?string $prefix
      * @param ?int $step
      * @param ?string $suffix
-     * @param ?string $tenantId
      * @param ?string $title
      * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesUpdate(string $id, ?bool $active = null, ?string $code = null, ?int $counter = null, ?string $createdAt = null, ?string $idBody = null, ?array $labels = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $tenantId = null, ?string $title = null, ?string $updatedAt = null): array
+    public function quotesRangesUpdate(string $id, ?bool $active = null, ?string $code = null, ?int $counter = null, ?string $createdAt = null, ?string $idBody = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -306,6 +307,7 @@ class QuotesRanges extends Service
             $apiParams['id'] = $idBody;
         }
         $apiParams['labels'] = $labels;
+        $apiParams['next_number'] = $nextNumber;
 
         if (!is_null($padding)) {
             $apiParams['padding'] = $padding;
@@ -325,10 +327,6 @@ class QuotesRanges extends Service
 
         if (!is_null($suffix)) {
             $apiParams['suffix'] = $suffix;
-        }
-
-        if (!is_null($tenantId)) {
-            $apiParams['tenant_id'] = $tenantId;
         }
         $apiParams['title'] = $title;
 

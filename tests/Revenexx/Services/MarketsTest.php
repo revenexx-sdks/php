@@ -179,6 +179,23 @@ final class MarketsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodMarketsActivate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->markets->marketsActivate(
+            "northwind",
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodMarketsBackfill(): void
     {
 

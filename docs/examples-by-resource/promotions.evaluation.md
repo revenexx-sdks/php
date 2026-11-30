@@ -93,6 +93,29 @@ $result = $promotionsEvaluation->promotionsEvaluationEvaluate(
     taxIncluded: true // optional
 );```
 
+## promotions-evaluation-products
+
+List the running promotions that mark these products
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\PromotionsEvaluation;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$promotionsEvaluation = new PromotionsEvaluation($client);
+
+$result = $promotionsEvaluation->promotionsEvaluationProducts(
+    skus: '', // optional
+    productIds: '' // optional
+);```
+
 ## promotions-evaluation-vocabularies
 
 List the closed vocabularies this app enforces

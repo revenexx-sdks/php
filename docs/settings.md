@@ -14,3 +14,17 @@ GET https://api.revenexx.com/v1/settings/apps/{app}
 | app | string | **Required** App name, e.g. `pages`. |  |
 | market | string | Resolve market-scoped settings for this market code; falls back to the tenant value. |  |
 
+
+```http request
+GET https://api.revenexx.com/v1/settings/storefronts
+```
+
+** The shops the tenant runs: its active web domains in Experience Studio, with the market each is bound to and the page a sign-in link on it lands on. Sign-in and account links point at these. **
+
+
+```http request
+GET https://api.revenexx.com/v1/settings/team
+```
+
+** The people who sign in to the tenant's Cockpit, for an app that offers one of them — as the person responsible for a task, say. Read by an app only: the request carries the platform's app context, and the app's installation must hold `identity: team` with read access, consented to by the tenant; otherwise the answer is 403 `identity_team_not_granted`. Each member's e-mail address takes the separate grant `identity: team_email`. **
+

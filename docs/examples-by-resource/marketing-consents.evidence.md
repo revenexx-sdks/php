@@ -9,7 +9,7 @@ List the consent events
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsConsentEventsListKind;
 use Revenexx\Enums\MarketingConsentsConsentEventsListSource;
 use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
@@ -27,7 +27,7 @@ $result = $marketingConsentsEvidence->marketingConsentsConsentEventsList(
     subscriptionId: '', // optional
     contactId: '', // optional
     subscriptionTypeId: '', // optional
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     addressHash: '', // optional
     kind: MarketingConsentsConsentEventsListKind::REQUESTED(), // optional
     source: MarketingConsentsConsentEventsListSource::FORM(), // optional
@@ -144,7 +144,7 @@ List the imports
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
 use Revenexx\Enums\State;
 
@@ -159,7 +159,7 @@ $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 $result = $marketingConsentsEvidence->marketingConsentsImportsList(
     id: '', // optional
     subscriptionTypeId: '', // optional
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     legalBasis: MarketingConsentsImportsListLegalBasis::CONSENTSINGLE(), // optional
     fileRef: '', // optional
     proofNote: '', // optional
@@ -185,7 +185,7 @@ Import an existing list with its recorded basis
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
 use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -200,7 +200,7 @@ $result = $marketingConsentsEvidence->marketingConsentsImportsCreate(
     proofNote: 'Altsystem Shopware, Double-Opt-in-Log 2019–2026',
     rows: [],
     subscriptionType: 'newsletter',
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     fileRef: 'newsletter-export-2026-09.csv' // optional
 );```
 
@@ -272,7 +272,7 @@ $result = $marketingConsentsEvidence->marketingConsentsLapseRun(
 
 ## marketing-consents-sweep-run
 
-Read what the event bus does not deliver yet
+Catch up on announcements that did not arrive
 
 ```php
 <?php

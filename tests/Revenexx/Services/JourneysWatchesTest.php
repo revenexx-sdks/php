@@ -51,7 +51,9 @@ final class JourneysWatchesTest extends TestCase
     public function testMethodJourneysWatchesDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => true,
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

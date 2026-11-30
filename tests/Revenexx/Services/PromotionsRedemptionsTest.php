@@ -128,4 +128,19 @@ final class PromotionsRedemptionsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodPromotionsRedemptionsRevenue(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->promotionsRedemptions->promotionsRedemptionsRevenue(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
 }

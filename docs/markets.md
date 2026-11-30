@@ -32,7 +32,7 @@ GET https://api.revenexx.com/v1/markets
 POST https://api.revenexx.com/v1/markets
 ```
 
-** A market needs a 'code' and a 'name' — currency defaults to EUR. A tenant's first market starts active and becomes the default market when the body names neither (a first market created inactive stays unflagged); every later market starts inactive unless the body names a status, because it still needs its locales, currencies and tax classes before it sells. To get a market that can actually trade, clone an existing one instead: POST /markets/{id}/clone. **
+** A market needs a 'code' and a 'name' — currency defaults to EUR. A tenant's first market starts active unless the body names a status, and becomes the default market unless the body sends `is_default: false` or creates it inactive; `is_default: true` on an inactive market is refused with 409 `default_market_inactive`. Every later market starts inactive unless the body names a status, because it still needs its locales, currencies and tax classes before it sells. To get a market that can actually trade, clone an existing one instead: POST /markets/{id}/clone. **
 
 ### Parameters
 
@@ -142,6 +142,20 @@ PUT https://api.revenexx.com/v1/markets/{id}
 | ship_from_country | string | Upper-case ISO 3166-1 alpha-2 country this market ships from, checked against the assigned codes (400 `invalid_country` otherwise — it is not uppercased for you). On a create it may be omitted only when the code is a country code, and is then taken from it (`de` → DE); otherwise 400 `ship_from_country_required`. On an update it cannot be cleared. Naming it confirms it and clears `ship_from_country_review`. |  |
 | ship_from_country_review | boolean | Set by the backfill only. A body may send back `false` or the stored value; anything else is refused with 400 `server_owned_field`. |  |
 | status | string | Default 'active'. Only an active market serves a storefront; 'inactive' keeps the market and all its configuration but takes it out of service. Readiness reports an active market that cannot trade as `serving: true, ready: false` — live and broken. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/markets/{id}/activate
+```
+
+** Switches an inactive market to `active`, but only while its readiness verdict is green — the same verdict `GET /markets/{id}/readiness` answers, so a guided setup's last step cannot disagree with the readiness tile. A market that is not ready is refused with 409 `market_not_ready`, and `details.blocking` names what blocks it. An active market is answered unchanged and nothing is written. Accepts an id or a market CODE. `PUT /markets/{id}` with `status: active` is unchanged: this is the guarded way to switch a market on, not the only one. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The market to switch on — a uuid or a market code. |  |
+| data | object | Request body |  |
 
 
 ```http request

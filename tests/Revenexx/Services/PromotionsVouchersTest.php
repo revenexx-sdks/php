@@ -54,7 +54,9 @@ final class PromotionsVouchersTest extends TestCase
     public function testMethodPromotionsBatchesDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => true,
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -134,7 +136,11 @@ final class PromotionsVouchersTest extends TestCase
     public function testMethodPromotionsBatchesExportFile(): void
     {
 
-        $data = array();
+        $data = array(
+            "batch_id" => "",
+            "content" => "",
+            "content_type" => "text/csv",
+            "filename" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -232,7 +238,9 @@ final class PromotionsVouchersTest extends TestCase
     public function testMethodPromotionsVoucherReservationsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => true,
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -312,7 +320,8 @@ final class PromotionsVouchersTest extends TestCase
     public function testMethodPromotionsVouchersDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

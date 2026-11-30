@@ -5,7 +5,7 @@
 GET https://api.revenexx.com/v1/campaigns/campaigns
 ```
 
-** Every campaign of this tenant. Filter `?effective_state=running` for what runs now, `?utm_campaign=` to resolve the campaign a tracked landing names. **
+** Every campaign of this tenant. Filter `?effective_state=running` for what runs now, `?utm_campaign=` to resolve the campaign a tracked landing names, `?audience_id=` for the campaigns that speak to an audience (its „Wo verwendet“): every campaign naming it among its `audience_ids`, with the usual paging, total and other filters, and `audience_id` echoed in `filter`. A version without this filter refuses it with 400 `unknown_filter`. **
 
 ### Parameters
 
@@ -21,12 +21,21 @@ GET https://api.revenexx.com/v1/campaigns/campaigns
 | description | string | Keep only rows whose `description` equals this. |  |
 | status | string | Keep only rows whose `status` equals this. |  |
 | effective_state | string | Keep only rows whose `effective_state` equals this. |  |
+| start_missed | string | Keep only rows whose `start_missed` equals this. |  |
 | owner_id | string | Keep only rows whose `owner_id` equals this. |  |
+| first_audience_id | string | Keep only rows whose `first_audience_id` equals this. |  |
 | utm_campaign | string | Keep only rows whose `utm_campaign` equals this. |  |
 | goal_metric | string | Keep only rows whose `goal_metric` equals this. |  |
 | currency | string | Keep only rows whose `currency` equals this. |  |
+| attribution_model | string | Keep only rows whose `attribution_model` equals this. |  |
+| compare_campaign_id | string | Keep only rows whose `compare_campaign_id` equals this. |  |
 | orders_count | string | Keep only rows whose `orders_count` equals this. |  |
 | external_id | string | Keep only rows whose `external_id` equals this. |  |
+| deleted_by | string | Keep only rows whose `deleted_by` equals this. |  |
+| deleted_by_id | string | Keep only rows whose `deleted_by_id` equals this. |  |
+| trash_batch | string | Keep only rows whose `trash_batch` equals this. |  |
+| purge_blocked_reason | string | Keep only rows whose `purge_blocked_reason` equals this. |  |
+| audience_id | string | Keep only the campaigns that name this audience among their `audience_ids`. Echoed in `filter`. |  |
 
 
 ```http request
@@ -37,7 +46,10 @@ POST https://api.revenexx.com/v1/campaigns/campaigns
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| code | string | The short identifier a marketer recognises the campaign by. Unique per tenant. |  |
+| attribution_model | string | The attribution model this campaign is judged by: first_touch, last_touch, linear or time_decay. Empty means the tenant default. The mirrored figures and a performance read without `?model=` follow it. |  |
+| audience_ids | any | The audiences the campaign speaks to, as a list of audience ids of the audiences app, all of equal rank. Duplicates are dropped and an empty list is stored as null. Its reach is read in `GET /campaigns/campaigns/{id}/workspace`, and mails, automations and promotions created from the campaign start with them. |  |
+| code | string | The short identifier a marketer recognises the campaign by. Unique per tenant. Made from the name when a create leaves it out (`Frühjahrsaktion 2027` becomes `FRUEHJAHRSAKTION-2027`, then `-2`, `-3` while taken); an update that empties it makes it again. |  |
+| compare_campaign_id | string | The campaign this one is compared with in its results, e.g. last year's edition. Empty means the latest campaign that ended before this one started. |  |
 | currency | string | The currency the budget and the revenue figures are stated in. |  |
 | description | string | What the campaign is for, in the marketer own words. |  |
 | ends_at | string | When the window closes. Empty means open-ended. Never before `starts_at`. |  |
@@ -103,7 +115,10 @@ PUT https://api.revenexx.com/v1/campaigns/campaigns/{id}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
-| code | string | The short identifier a marketer recognises the campaign by. Unique per tenant. |  |
+| attribution_model | string | The attribution model this campaign is judged by: first_touch, last_touch, linear or time_decay. Empty means the tenant default. The mirrored figures and a performance read without `?model=` follow it. |  |
+| audience_ids | any | The audiences the campaign speaks to, as a list of audience ids of the audiences app, all of equal rank. Duplicates are dropped and an empty list is stored as null. Its reach is read in `GET /campaigns/campaigns/{id}/workspace`, and mails, automations and promotions created from the campaign start with them. |  |
+| code | string | The short identifier a marketer recognises the campaign by. Unique per tenant. Made from the name when a create leaves it out (`Frühjahrsaktion 2027` becomes `FRUEHJAHRSAKTION-2027`, then `-2`, `-3` while taken); an update that empties it makes it again. |  |
+| compare_campaign_id | string | The campaign this one is compared with in its results, e.g. last year's edition. Empty means the latest campaign that ended before this one started. |  |
 | currency | string | The currency the budget and the revenue figures are stated in. |  |
 | description | string | What the campaign is for, in the marketer own words. |  |
 | ends_at | string | When the window closes. Empty means open-ended. Never before `starts_at`. |  |
@@ -144,6 +159,20 @@ POST https://api.revenexx.com/v1/campaigns/campaigns/{id}/attach
 | mailing_id | string | Shorthand for a marketing mail. |  |
 | page_id | string | Shorthand for a page. |  |
 | promotion_id | string | Shorthand for a promotion. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/campaigns/campaigns/{id}/collect
+```
+
+** Reads promotions, mailings, journeys and forms filtered by `campaign_ref` and makes the asset rows follow them: an asset that names this campaign gets a row (moved here from another campaign if needed), a row whose asset no longer names it is released. Pages and ad campaigns are untouched. Idempotent; the hourly `sweep-attribution` run does the same for every campaign that is not archived. An app that did not answer is `false` in `sources` and changes nothing. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| data | object | Request body |  |
 
 
 ```http request
@@ -192,14 +221,14 @@ POST https://api.revenexx.com/v1/campaigns/campaigns/{id}/links
 GET https://api.revenexx.com/v1/campaigns/campaigns/{id}/performance
 ```
 
-** Revenue and orders under the chosen model, returns netted out; redemptions, clicks, impressions, subscriptions and leads; goal progress; budget planned and spent with return on ad spend; the same figures per attached asset. `results`, `goal_rows`, `budget_rows` and `asset_rows` carry the same figures as rows of label and value, worded and formatted in the caller language (Accept-Language; German unless English is asked for); `days` carries clicks, redemptions, sign-ups and credited orders per day. **
+** Revenue and orders under the chosen model (first touch, last touch, linear or time decay; the campaign own model, else the tenant default), returns netted out; the same under every model in `by_model`; redemptions, clicks, impressions, subscriptions and leads; goal progress; budget planned and spent with return on ad spend; the same figures per attached asset, a form with its submissions and a page with its views instead of revenue (`metric`, `count`), listed after the revenue ranking. `results`, `goal_rows`, `budget_rows` and `asset_rows` carry the same figures as rows of label and value, worded and formatted in the caller language (Accept-Language; German unless English is asked for); `days` carries clicks, redemptions, sign-ups and credited orders per day. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
-| model | string | Attribution model. Defaults to the tenant setting. |  |
+| model | string | Attribution model. Defaults to the campaign own model, else the tenant setting. |  |
 
 
 ```http request
@@ -213,4 +242,47 @@ POST https://api.revenexx.com/v1/campaigns/campaigns/{id}/restore
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/campaigns/campaigns/{id}/results
+```
+
+** Revenue with goal progress and pace (`on_track`, `behind`; `reached`, `missed` once ended), compared with the campaign named in `compare_campaign_id`, else the latest one that ended before this one started — over the same number of days while this one runs, as a whole afterwards. Orders and the average order. Revenue per euro of budget, with how much of the spend the ads app booked. `channels` is what brought the most: each attached mail, automation and promotion, the ad campaigns together with their costs and what came back per euro, and revenue through links and the shop, the most revenue first; after them each attached form with its submissions and each page with its views (`metric`, `count`), outside the revenue ranking — never as 0 €. `view` names the way revenue is counted in one plain sentence, with the other ways and their revenue. Before the start `started` is false and the rows are empty. `headline_rows`, `channel_rows` and `view_rows` carry the same as rows worded in the caller language. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| model | string | The way revenue is counted. Defaults to the campaign own, else the tenant setting. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/campaigns/campaigns/{id}/workspace
+```
+
+** The campaign as a workspace. `steps` are goal, audience, channels, schedule and result, each `done`, `current` (the first with a gap), `open`, `blocked` (nobody reachable, an app did not answer, a missed start) or `pending` (the result before the start) with a value, a hint and the tab it opens; `next` is the next step with one button, `ready` and `items` the readiness check. `open_points` lists every gap in step order, `next_step` is the first, `can_start` says there is none. `audience` is the reach of the campaign audiences: the union of their members without duplicates, `reachable` counting only members the audiences app marks as allowed to receive marketing; `null` when the audiences app did not answer, `exact: false` when one audience was too large to read whole. `channels` lists every mail, automation, promotion and form that names the campaign in its own app (attached here or not), every page attached here and every ad campaign the ads app maps to it, each with its date and a state (`ready`, `open`, `running`, `done`, `unknown`); a draft mail is judged by the mailings app own check (at most ten per read). Ad rows carry the spend the ads app booked. `prefill` is what a channel created from the campaign starts with. `step_rows`, `open_rows`, `audience_rows` and `channel_rows` carry the same as rows worded in the caller language (Accept-Language; German unless English is asked for). Writes nothing. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/campaigns/summary
+```
+
+** For the Cockpit marketing start page „Was steht an?“: the campaigns running now (with how many start in the window) and those that ended this month (with how many reached their goal) as KPIs; a draft whose window has opened and tasks past their due date as attention; campaign starts and ends and due tasks in the window as upcoming. States are read against now. Archived and trashed campaigns are left out. Plain strings in the language of `lang` or Accept-Language. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the texts; Accept-Language otherwise (de unless en). |  |
+| from | string | Start of the start page window; today by default. |  |
+| to | string | End of the start page window, the whole day; 14 days after today by default. |  |
+| market | string | Only campaigns in this market, or in no market. |  |
 

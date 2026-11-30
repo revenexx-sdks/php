@@ -44,6 +44,7 @@ $client = (new Client())
 $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorTranslate(
+    actor: [], // optional
     items: [] // optional
 );```
 
@@ -87,6 +88,7 @@ $client = (new Client())
 $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorUserSettingsPut(
+    actor: [], // optional
     settings: [] // optional
 );```
 
@@ -111,6 +113,7 @@ $pagesEditor = new PagesEditor($client);
 $result = $pagesEditor->pagesEditorHistory(
     pageId: '',
     index: 1,
+    actor: [], // optional
     langcode: 'de' // optional
 );```
 
@@ -158,6 +161,7 @@ $result = $pagesEditor->pagesEditorMutationStatus(
     pageId: '',
     enabled: true,
     index: 1,
+    actor: [], // optional
     langcode: 'de' // optional
 );```
 
@@ -182,6 +186,7 @@ $pagesEditor = new PagesEditor($client);
 $result = $pagesEditor->pagesEditorMutate(
     pageId: '',
     plugin: 'add',
+    actor: [], // optional
     langcode: 'de', // optional
     payload: [] // optional
 );```
@@ -206,6 +211,7 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorPreviewGrant(
     pageId: '',
+    actor: [], // optional
     ttlHours: 1 // optional
 );```
 
@@ -229,6 +235,7 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorPublish(
     pageId: '',
+    actor: [], // optional
     force: true, // optional
     label: 'Autumn campaign' // optional
 );```
@@ -275,7 +282,8 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorSchedule(
     pageId: '',
-    scheduledAt: '2026-01-01T12:00:00Z'
+    scheduledAt: '2026-01-01T12:00:00Z',
+    actor: [] // optional
 );```
 
 ## pages-editor-state
@@ -346,6 +354,7 @@ $result = $pagesEditor->pagesEditorTemplatesCreate(
     pageId: '',
     label: 'Hero with two teasers',
     uuids: [],
+    actor: [], // optional
     description: 'Full-width hero followed by a two-column teaser row.', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional

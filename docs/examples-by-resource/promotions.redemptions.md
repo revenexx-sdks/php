@@ -25,6 +25,7 @@ $result = $promotionsRedemptions->promotionsRedemptionsCommit(
     currency: '', // optional
     market: '', // optional
     orderNumber: '', // optional
+    orderValue: 9.99, // optional
     organizationId: '', // optional
     promotions: [], // optional
     redeemedBy: '', // optional
@@ -188,4 +189,27 @@ $result = $promotionsRedemptions->promotionsRedemptionsReturns(
     remainingAmounts: [], // optional
     remainingLines: [], // optional
     returnRef: '' // optional
+);```
+
+## promotions-redemptions-revenue
+
+Read the revenue of orders with at least one promotion, each order counted once
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\PromotionsRedemptions;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$promotionsRedemptions = new PromotionsRedemptions($client);
+
+$result = $promotionsRedemptions->promotionsRedemptionsRevenue(
+    from: '2026-11-01', // optional
+    to: '2026-11-30' // optional
 );```

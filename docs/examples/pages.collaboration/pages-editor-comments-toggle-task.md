@@ -15,5 +15,6 @@ $pagesCollaboration = new PagesCollaboration($client);
 $result = $pagesCollaboration->pagesEditorCommentsToggleTask(
     pageId: '',
     uuid: '',
-    taskIndex: 1
+    taskIndex: 1,
+    actor: [] // optional
 );```

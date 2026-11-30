@@ -16,5 +16,6 @@ $result = $mailingsMailings->mailingsMailingsTest(
     id: '',
     locale: '', // optional
     market: '', // optional
-    recipients: [] // optional
+    recipients: [], // optional
+    variantId: '' // optional
 );```

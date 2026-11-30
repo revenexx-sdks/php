@@ -36,6 +36,21 @@ final class QuotesPricingTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodQuotesPricingSyncFollowUps(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->quotesPricing->quotesPricingSyncFollowUps(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodQuotesPricingRemoveItem(): void
     {
 

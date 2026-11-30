@@ -7,7 +7,7 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\ResourceType;
-use Revenexx\Enums\Scope;
+use Revenexx\Enums\SuppressionIndexScope;
 use Revenexx\Enums\SuppressionIndexReason;
 use Revenexx\Enums\MessageClass;
 use Revenexx\Enums\WhatsappCategory;
@@ -1386,14 +1386,14 @@ class Messaging extends Service
      * address left to match on, and the question is still the same question.
      *
      * @param ?string $channel
-     * @param ?Scope $scope
+     * @param ?SuppressionIndexScope $scope
      * @param ?SuppressionIndexReason $reason
      * @param ?string $address
      * @param ?int $limit
      * @throws RevenexxException
      * @return array
      */
-    public function suppressionIndex(?string $channel = null, ?Scope $scope = null, ?SuppressionIndexReason $reason = null, ?string $address = null, ?int $limit = null): array
+    public function suppressionIndex(?string $channel = null, ?SuppressionIndexScope $scope = null, ?SuppressionIndexReason $reason = null, ?string $address = null, ?int $limit = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1449,11 +1449,11 @@ class Messaging extends Service
      * @param SuppressionIndexReason $reason
      * @param ?string $expiresAt
      * @param ?string $note
-     * @param ?Scope $scope
+     * @param ?SuppressionIndexScope $scope
      * @throws RevenexxException
      * @return array
      */
-    public function suppressionStore(string $address, string $channel, SuppressionIndexReason $reason, ?string $expiresAt = null, ?string $note = null, ?Scope $scope = null): array
+    public function suppressionStore(string $address, string $channel, SuppressionIndexReason $reason, ?string $expiresAt = null, ?string $note = null, ?SuppressionIndexScope $scope = null): array
     {
         $apiPath = str_replace(
             [],

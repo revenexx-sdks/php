@@ -140,7 +140,7 @@ final class PaymentsLedgerTest extends TestCase
             ->andReturn($data);
 
         $response = $this->paymentsLedger->paymentsVocabulariesGet(
-            PaymentsVocabulariesGetName::CONNECTIONSTATES()
+            PaymentsVocabulariesGetName::CHECKOUTMODES()
         );
 
         $this->assertSame($data, $response);

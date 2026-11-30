@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\MarketingConsentsConsentEventsListKind;
 use Revenexx\Enums\MarketingConsentsConsentEventsListSource;
 use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
@@ -29,7 +29,7 @@ class MarketingConsentsEvidence extends Service
      * @param ?string $subscriptionId
      * @param ?string $contactId
      * @param ?string $subscriptionTypeId
-     * @param ?Channel $channel
+     * @param ?AudiencesRulesCreateChannel $channel
      * @param ?string $addressHash
      * @param ?MarketingConsentsConsentEventsListKind $kind
      * @param ?MarketingConsentsConsentEventsListSource $source
@@ -49,7 +49,7 @@ class MarketingConsentsEvidence extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsConsentEventsList(?string $id = null, ?string $subscriptionId = null, ?string $contactId = null, ?string $subscriptionTypeId = null, ?Channel $channel = null, ?string $addressHash = null, ?MarketingConsentsConsentEventsListKind $kind = null, ?MarketingConsentsConsentEventsListSource $source = null, ?string $sourceRef = null, ?MarketingConsentsConsentEventsListLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $campaignRef = null, ?string $pageUrl = null, ?string $ip = null, ?string $userAgent = null, ?string $ipTruncatedAt = null, ?string $at = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function marketingConsentsConsentEventsList(?string $id = null, ?string $subscriptionId = null, ?string $contactId = null, ?string $subscriptionTypeId = null, ?AudiencesRulesCreateChannel $channel = null, ?string $addressHash = null, ?MarketingConsentsConsentEventsListKind $kind = null, ?MarketingConsentsConsentEventsListSource $source = null, ?string $sourceRef = null, ?MarketingConsentsConsentEventsListLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $campaignRef = null, ?string $pageUrl = null, ?string $ip = null, ?string $userAgent = null, ?string $ipTruncatedAt = null, ?string $at = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -280,7 +280,7 @@ class MarketingConsentsEvidence extends Service
      *
      * @param ?string $id
      * @param ?string $subscriptionTypeId
-     * @param ?Channel $channel
+     * @param ?AudiencesRulesCreateChannel $channel
      * @param ?MarketingConsentsImportsListLegalBasis $legalBasis
      * @param ?string $fileRef
      * @param ?string $proofNote
@@ -297,7 +297,7 @@ class MarketingConsentsEvidence extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsImportsList(?string $id = null, ?string $subscriptionTypeId = null, ?Channel $channel = null, ?MarketingConsentsImportsListLegalBasis $legalBasis = null, ?string $fileRef = null, ?string $proofNote = null, ?int $rows = null, ?int $accepted = null, ?int $rejected = null, ?State $state = null, ?string $createdBy = null, ?string $finishedAt = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function marketingConsentsImportsList(?string $id = null, ?string $subscriptionTypeId = null, ?AudiencesRulesCreateChannel $channel = null, ?MarketingConsentsImportsListLegalBasis $legalBasis = null, ?string $fileRef = null, ?string $proofNote = null, ?int $rows = null, ?int $accepted = null, ?int $rejected = null, ?State $state = null, ?string $createdBy = null, ?string $finishedAt = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -393,12 +393,12 @@ class MarketingConsentsEvidence extends Service
      * @param string $proofNote
      * @param array $rows
      * @param string $subscriptionType
-     * @param ?Channel $channel
+     * @param ?AudiencesRulesCreateChannel $channel
      * @param ?string $fileRef
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsImportsCreate(MarketingConsentsImportsListLegalBasis $legalBasis, string $proofNote, array $rows, string $subscriptionType, ?Channel $channel = null, ?string $fileRef = null): array
+    public function marketingConsentsImportsCreate(MarketingConsentsImportsListLegalBasis $legalBasis, string $proofNote, array $rows, string $subscriptionType, ?AudiencesRulesCreateChannel $channel = null, ?string $fileRef = null): array
     {
         $apiPath = str_replace(
             [],
@@ -522,12 +522,14 @@ class MarketingConsentsEvidence extends Service
     }
 
     /**
-     * Until the platform delivers other apps' events (PE-748), this reads them
-     * from their owners: the sequencer's newest unsubscribe and complaint
-     * suppressions (48 h) become withdrawals — rows this app wrote itself are
-     * skipped; orders placed in the last three hours open the existing-customer
-     * basis; subscriptions without a contact are linked to the customers contact
-     * of their address. Idempotent; the hourly `sweep-events` schedule runs it.
+     * An idempotent backstop for other apps' announcements: it reads the same
+     * facts from their owners and acts through the same handlers, so a lost
+     * announcement is caught up and one that arrived changes nothing again —
+     * the sequencer's newest unsubscribe and complaint suppressions (48 h) become
+     * withdrawals — rows this app wrote itself are skipped; orders placed in
+     * the last three hours open the existing-customer basis; subscriptions
+     * without a contact are linked to the customers contact of their address.
+     * Idempotent; the hourly `sweep-events` schedule runs it.
      *
      * @param array $data
      * @throws RevenexxException

@@ -19,14 +19,16 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     code: 'invoice', // optional
     countries: ["DE","AT"], // optional
     description: 'Pay within 14 days of the invoice date.', // optional
+    descriptions: [
+        'en' => 'Pay within 30 days of the invoice date.'
+    ], // optional
     enabled: true, // optional
     feeAmount: 2.5, // optional
     feeCurrency: 'EUR', // optional
     feeType: PaymentFeeType::NONE(), // optional
     kind: PaymentMethodKind::SELFMANAGED(), // optional
     labels: [
-        'de' => 'Rechnung',
-        'en' => 'Invoice'
+        'en' => 'Invoice (30 days)'
     ], // optional
     maxOrderValue: 2500, // optional
     metadata: [
@@ -36,5 +38,6 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     name: 'Invoice', // optional
     position: 0, // optional
     provider: 'stripe', // optional
-    providerMethod: 'card' // optional
+    providerMethod: 'card', // optional
+    segments: ["rechnungskauf"] // optional
 );```

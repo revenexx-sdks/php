@@ -9,6 +9,7 @@ Read every dated campaign activity in a range
 
 use Revenexx\Client;
 use Revenexx\Services\CampaignsCalendar;
+use Revenexx\Enums\Scope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -24,5 +25,7 @@ $result = $campaignsCalendar->campaignsCalendarRead(
     type: '', // optional
     market: '', // optional
     status: '', // optional
-    ownerId: '' // optional
+    ownerId: '', // optional
+    campaignId: '', // optional
+    scope: Scope::ALL() // optional
 );```

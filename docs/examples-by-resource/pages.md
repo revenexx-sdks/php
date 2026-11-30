@@ -90,6 +90,7 @@ $pages = new Pages($client);
 
 $result = $pages->pagesLibraryUpdate(
     id: '',
+    actor: [], // optional
     bundle: 'teaser', // optional
     label: 'Newsletter teaser', // optional
     metadata: [], // optional
@@ -141,6 +142,7 @@ $pages = new Pages($client);
 $result = $pages->pagesMenusUpsert(
     label: 'Main navigation',
     menuKey: 'main',
+    actor: [], // optional
     items: [] // optional
 );```
 
@@ -208,9 +210,19 @@ $pages = new Pages($client);
 
 $result = $pages->pagesMenusUpdate(
     id: '',
+    actor: [], // optional
+    createdAt: '2026-01-01T12:00:00Z', // optional
+    createdBy: '', // optional
+    deletedAt: '2026-01-01T12:00:00Z', // optional
+    idBody: '', // optional
     items: [], // optional
     label: 'Main navigation', // optional
-    metadata: [] // optional
+    menuKey: 'main', // optional
+    metadata: [], // optional
+    purgeAt: '2026-01-01T12:00:00Z', // optional
+    purgeBlockedReason: 'this record is still referenced by other records', // optional
+    tenantId: '', // optional
+    updatedAt: '2026-01-01T12:00:00Z' // optional
 );```
 
 ## pages-pages-list
@@ -263,12 +275,84 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPagesCreate(
     title: 'About us',
+    actor: [], // optional
     bundle: 'standard', // optional
     hostOptions: [], // optional
     meta: [], // optional
+    route: '/cart', // optional
     slug: 'about-us', // optional
     sourceLanguage: 'de', // optional
     templateId: '' // optional
+);```
+
+## pages-pages-bundles
+
+List the page types in use
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Pages;
+use Revenexx\Enums\Deleted;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$pages = new Pages($client);
+
+$result = $pages->pagesPagesBundles(
+    limit: 1, // optional
+    offset: 1, // optional
+    deleted: Deleted::ONLY() // optional
+);```
+
+## pages-pages-publish-source-translations
+
+Publish the source language of live pages
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Pages;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$pages = new Pages($client);
+
+$result = $pages->pagesPagesPublishSourceTranslations(
+    actor: [], // optional
+    dryRun: true // optional
+);```
+
+## pages-pages-trash-empty
+
+Empty the page trash
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Pages;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$pages = new Pages($client);
+
+$result = $pages->pagesPagesTrashEmpty(
+    actor: [] // optional
 );```
 
 ## pages-pages-delete
@@ -336,11 +420,28 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPagesUpdate(
     id: '',
+    actor: [], // optional
+    analyzeIgnored: [], // optional
     bundle: 'standard', // optional
+    createdAt: '2026-01-01T12:00:00Z', // optional
+    createdBy: '', // optional
+    deletedAt: '2026-01-01T12:00:00Z', // optional
+    hostOptions: [], // optional
+    idBody: '', // optional
     meta: [], // optional
+    publishedRevisionId: '', // optional
+    purgeAt: '2026-01-01T12:00:00Z', // optional
+    purgeBlockedReason: 'this record is still referenced by other records', // optional
+    route: '/cart', // optional
+    searchText: 'About us
+about-us', // optional
     slug: 'about-us', // optional
+    sourceLanguage: 'de', // optional
     status: PageStatus::DRAFT(), // optional
-    title: 'About us' // optional
+    tenantId: '', // optional
+    title: 'About us', // optional
+    updatedAt: '2026-01-01T12:00:00Z', // optional
+    updatedBy: '' // optional
 );```
 
 ## pages-pages-duplicate
@@ -363,8 +464,32 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPagesDuplicate(
     id: '',
+    actor: [], // optional
     slug: 'about-us-2', // optional
     title: 'About us (copy)' // optional
+);```
+
+## pages-pages-purge
+
+Delete a page in the trash for good
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Pages;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$pages = new Pages($client);
+
+$result = $pages->pagesPagesPurge(
+    id: '',
+    actor: [] // optional
 );```
 
 ## pages-pages-restore
@@ -463,6 +588,7 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPopupsCreate(
     label: 'Newsletter-Anmeldung Herbst',
+    actor: [], // optional
     campaignRef: '', // optional
     metadata: [], // optional
     popup: [], // optional
@@ -489,6 +615,7 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPopupsUpdate(
     id: '',
+    actor: [], // optional
     campaignRef: '', // optional
     label: 'Newsletter-Anmeldung Winter', // optional
     metadata: [], // optional
@@ -516,6 +643,7 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesSeed(
+    actor: [], // optional
     library: [], // optional
     menus: [], // optional
     mode: PagesSeedMode::FILL(), // optional
@@ -608,7 +736,8 @@ $pages = new Pages($client);
 
 $result = $pages->pagesSettingsSitePut(
     key: '',
-    value: []
+    value: [],
+    actor: [] // optional
 );```
 
 ## pages-template-assignments-list
@@ -681,7 +810,8 @@ $pages = new Pages($client);
 $result = $pages->pagesTemplateAssignmentsPut(
     resourceType: '',
     resourceId: '',
-    pageSlug: 'product-detail'
+    pageSlug: 'product-detail',
+    actor: [] // optional
 );```
 
 ## pages-templates-list
@@ -712,6 +842,7 @@ $result = $pages->pagesTemplatesList(
     pageBundle: 'standard', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional
+    isPageDefault: true, // optional
     createdBy: '', // optional
     createdAt: '', // optional
     updatedAt: '' // optional
@@ -761,6 +892,36 @@ $result = $pages->pagesTemplatesGet(
     id: ''
 );```
 
+## pages-templates-patch
+
+Patch a template
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Pages;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$pages = new Pages($client);
+
+$result = $pages->pagesTemplatesPatch(
+    id: '',
+    actor: [], // optional
+    description: 'Full-width hero followed by a two-column teaser row.', // optional
+    fieldName: 'content', // optional
+    isDefault: true, // optional
+    isPageDefault: true, // optional
+    label: 'Hero with two teasers', // optional
+    pageBundle: 'standard', // optional
+    tree: [] // optional
+);```
+
 ## pages-templates-update
 
 Update a template
@@ -781,9 +942,11 @@ $pages = new Pages($client);
 
 $result = $pages->pagesTemplatesUpdate(
     id: '',
+    actor: [], // optional
     description: 'Full-width hero followed by a two-column teaser row.', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional
+    isPageDefault: true, // optional
     label: 'Hero with two teasers', // optional
     pageBundle: 'standard', // optional
     tree: [] // optional

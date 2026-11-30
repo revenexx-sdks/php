@@ -765,6 +765,8 @@ $result = $promotionsPromotions->promotionsPromotionsList(
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: Trashed::EXCLUDE(), // optional
+    runningFrom: '2026-11-01', // optional
+    runningTo: '2026-11-30', // optional
     id: '', // optional
     code: '', // optional
     name: '', // optional
@@ -804,7 +806,6 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsCreate(
-    code: '',
     name: '',
     audienceChannels: , // optional
     audienceRoles: , // optional
@@ -813,6 +814,7 @@ $result = $promotionsPromotions->promotionsPromotionsCreate(
     budgetRedemptions: 1, // optional
     campaignRef: '', // optional
     channelId: '', // optional
+    code: '', // optional
     conditionMatch: ConditionMatch::ALL(), // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
@@ -822,11 +824,15 @@ $result = $promotionsPromotions->promotionsPromotionsCreate(
     endsAt: '2026-01-01T12:00:00Z', // optional
     exclusive: true, // optional
     groupId: '', // optional
+    labelId: '', // optional
     labels: , // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
     metadata: , // optional
     priority: 1, // optional
+    productIds: , // optional
+    productSkus: , // optional
+    productSync: , // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: Reach::AUTOMATIC(), // optional
@@ -842,7 +848,8 @@ $result = $promotionsPromotions->promotionsPromotionsCreate(
     tags: , // optional
     template: '', // optional
     timezone: '', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    whileInStock: true // optional
 );```
 
 ## promotions-promotions-overlap-check
@@ -994,12 +1001,16 @@ $result = $promotionsPromotions->promotionsPromotionsUpdate(
     endsAt: '2026-01-01T12:00:00Z', // optional
     exclusive: true, // optional
     groupId: '', // optional
+    labelId: '', // optional
     labels: , // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
     metadata: , // optional
     name: '', // optional
     priority: 1, // optional
+    productIds: , // optional
+    productSkus: , // optional
+    productSync: , // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: Reach::AUTOMATIC(), // optional
@@ -1015,7 +1026,8 @@ $result = $promotionsPromotions->promotionsPromotionsUpdate(
     tags: , // optional
     template: '', // optional
     timezone: '', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    whileInStock: true // optional
 );```
 
 ## promotions-promotions-conditions
@@ -1221,4 +1233,29 @@ $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsTimeline(
     id: ''
+);```
+
+## promotions-promotions-summary
+
+Read this app's part of the marketing start page
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\PromotionsPromotions;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$promotionsPromotions = new PromotionsPromotions($client);
+
+$result = $promotionsPromotions->promotionsPromotionsSummary(
+    lang: Lang::DE(), // optional
+    from: '2026-01-01', // optional
+    to: '2026-01-01' // optional
 );```

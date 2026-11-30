@@ -71,7 +71,9 @@ final class CustomersTest extends TestCase
     public function testMethodCustomersAuthMagicLink(): void
     {
 
-        $data = array();
+        $data = array(
+            "expire" => "2026-01-01T12:00:00Z",
+            "mail" => "tenant");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -156,7 +158,9 @@ final class CustomersTest extends TestCase
     public function testMethodCustomersAuthOtp(): void
     {
 
-        $data = array();
+        $data = array(
+            "expire" => "2026-01-01T12:00:00Z",
+            "mail" => "tenant");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -179,7 +183,7 @@ final class CustomersTest extends TestCase
             ->andReturn($data);
 
         $response = $this->customers->customersAuthOtpConfirm(
-            "",
+            "einkauf@example.com",
             ""
         );
 
@@ -189,7 +193,9 @@ final class CustomersTest extends TestCase
     public function testMethodCustomersAuthRecovery(): void
     {
 
-        $data = array();
+        $data = array(
+            "expire" => "2026-01-01T12:00:00Z",
+            "mail" => "tenant");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

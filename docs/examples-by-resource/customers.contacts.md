@@ -91,6 +91,7 @@ $result = $customersContacts->customersContactsList(
     lastName: 'Berger', // optional
     phone: '+49 30 5550123', // optional
     jobTitle: 'Einkaufsleitung', // optional
+    salutation: 'Frau', // optional
     role: 'buyer', // optional
     status: CustomersContactsListStatus::INVITED(), // optional
     shopAccess: ShopAccess::CANORDER(), // optional
@@ -165,6 +166,7 @@ $result = $customersContacts->customersContactsCreate(
     phone: '+49 30 5550123', // optional
     registrationStatus: CustomersContactsCreateRegistrationStatus::PENDING(), // optional
     role: 'buyer', // optional
+    salutation: 'Frau', // optional
     status: ContactStatus::INVITED() // optional
 );```
 
@@ -212,6 +214,8 @@ $result = $customersContacts->customersContactsEventsCreate(
     contactId: '',
     subject: 'Called about the annual requirement',
     actor: 'vertrieb@example.com', // optional
+    assignee: 'VK-04711', // optional
+    dueAt: '2026-01-01T12:00:00Z', // optional
     kind: ContactActivityKind::NOTE(), // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
     occurredAt: '2026-01-01T12:00:00Z' // optional
@@ -483,6 +487,7 @@ $result = $customersContacts->customersContactsUpdate(
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
     role: 'buyer', // optional
+    salutation: 'Frau', // optional
     status: ContactStatus::INVITED() // optional
 );```
 
@@ -554,6 +559,8 @@ $result = $customersContacts->customersOrganizationsEventsCreate(
     contactId: '',
     subject: 'Called about the annual requirement',
     actor: 'vertrieb@example.com', // optional
+    assignee: 'VK-04711', // optional
+    dueAt: '2026-01-01T12:00:00Z', // optional
     kind: ContactActivityKind::NOTE(), // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
     occurredAt: '2026-01-01T12:00:00Z' // optional

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AudiencesRules;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudiencesRulesCreateChannel;
 use Revenexx\Enums\AudiencesRulesCreateKind;
 use Revenexx\Enums\MatchMode;
 
@@ -17,7 +17,7 @@ $audiencesRules = new AudiencesRules($client);
 
 $result = $audiencesRules->audiencesRulesCreate(
     audienceId: '',
-    channel: Channel::EMAIL(), // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
     field: '', // optional
     kind: AudiencesRulesCreateKind::GROUP(), // optional
     matchMode: MatchMode::ALL(), // optional

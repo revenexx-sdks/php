@@ -21,8 +21,11 @@ $result = $consentManagerRegistry->consentManagerPurposesCreate(
         'de' => 'Statistik',
         'en' => 'Statistics'
     ],
+    createdAt: '', // optional
     description: [], // optional
     googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
+    id: '', // optional
     isActive: true, // optional
-    position: 1 // optional
+    position: 1, // optional
+    updatedAt: '' // optional
 );```

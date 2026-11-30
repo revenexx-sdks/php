@@ -119,11 +119,11 @@ class LoyaltyTiers extends Service
     }
 
     /**
-     * @param string $code
      * @param mixed $labels
      * @param string $programId
      * @param ?bool $active
      * @param ?float $bonusPercent
+     * @param ?string $code
      * @param ?string $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $metadata
@@ -137,7 +137,7 @@ class LoyaltyTiers extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersCreate(string $code, mixed $labels, string $programId, ?bool $active = null, ?float $bonusPercent = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null): array
+    public function loyaltyTiersCreate(mixed $labels, string $programId, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null): array
     {
         $apiPath = str_replace(
             [],
@@ -146,7 +146,6 @@ class LoyaltyTiers extends Service
         );
 
         $apiParams = [];
-        $apiParams['code'] = $code;
         $apiParams['labels'] = $labels;
         $apiParams['program_id'] = $programId;
 
@@ -156,6 +155,10 @@ class LoyaltyTiers extends Service
 
         if (!is_null($bonusPercent)) {
             $apiParams['bonus_percent'] = $bonusPercent;
+        }
+
+        if (!is_null($code)) {
+            $apiParams['code'] = $code;
         }
         $apiParams['external_id'] = $externalId;
 

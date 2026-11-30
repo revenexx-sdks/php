@@ -55,6 +55,7 @@ PUT https://api.revenexx.com/v1/pages/library/{id}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The library item id. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | bundle | string | The block type this item instantiates. Changing it moves the item to a different part of the picker. |  |
 | label | string | What the item is called in the picker. |  |
 | metadata | object | The item's own bag, replaced wholesale. This route is the only way to write it — the library item itself is made by the `make_reusable` editor step, which writes none — so an importer creates the item and then names it here. |  |
@@ -86,6 +87,7 @@ POST https://api.revenexx.com/v1/pages/menus
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | items | array | The ordered navigation tree. Replaces the stored one completely. |  |
 | label | string | What this menu is called for the people who edit it. Required on a create; an update keeps the label it had when this is left out. |  |
 | menuKey | string | The stable slot the theme asks for this menu by. Idempotency is keyed on it: sending an existing key replaces that menu instead of creating a second one. |  |
@@ -121,16 +123,26 @@ GET https://api.revenexx.com/v1/pages/menus/{id}
 PUT https://api.revenexx.com/v1/pages/menus/{id}
 ```
 
-** The same write as the upsert, for a caller that already holds the row id — use this when editing a menu a person picked from a list, and the upsert when reconciling a theme's defaults. `menu_key` is deliberately not editable here: the key is the handle every theme reads the menu by, so changing it would empty whatever is rendering that key without anything reporting an error. **
+** The same write as the upsert, for a caller that already holds the row id — use this when editing a menu a person picked from a list, and the upsert when reconciling a theme's defaults. `menu_key` is deliberately not editable here: the key is the handle every theme reads the menu by, so changing it would empty whatever is rendering that key without anything reporting an error. The menu as `GET /pages/menus/{id}` answered it may be sent back whole: `menu_key` and the other fields of the read are dropped when they repeat the record and refused with 400 when they say something else (`store_owned_field` for `id` and `tenant_id`, `read_only_field` for the rest), and a body that changes nothing is answered with the menu. Any other key is refused with 400 `unknown_field`. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The menu row id. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
+| created_at | string | When the menu was created, as the read answered it. Dropped when it is the same instant, however it is spelled; any other is refused with 400 `read_only_field`. |  |
+| created_by | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is who created the menu. |  |
+| deleted_at | string | The tombstone, as the read answered it — `null` on a live menu, and dropped as such. A value is refused with 400 `read_only_field`: a menu goes to the trash through DELETE. |  |
+| id_body | string | The menu id, as the read answered it. Dropped when it is the id in the path; any other id is refused with 400 `store_owned_field`. |  |
 | items | array | The ordered navigation tree. Replaces the stored one completely. |  |
 | label | string | What this menu is called for the people who edit it. |  |
-| metadata | object | The menu's own bag, replaced wholesale. This route is the only way to write it — the upsert reads `menuKey`, `label` and `items` and nothing else — so a caller that seeds a menu by key names its metadata here afterwards. |  |
+| menu_key | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — the key is the handle a theme reads the menu by; the upsert by key is where a key is chosen. |  |
+| metadata | object | The menu's own bag, replaced wholesale; `null`, as the read answers a menu without one, clears it. This route is the only way to write it — the upsert reads `menuKey`, `label` and `items` and nothing else — so a caller that seeds a menu by key names its metadata here afterwards. |  |
+| purge_at | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is when a menu in the trash is deleted for good, set by the delete and the nightly purge. |  |
+| purge_blocked_reason | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is why the nightly purge could not delete a menu in the trash. |  |
+| tenant_id | string | The tenant. A read no longer answers it; a body that still carries it has it dropped when it is the menu's own, and any other is refused with 400 `store_owned_field`. |  |
+| updated_at | string | When the record last changed, as the read answered it. Always dropped: the change time is stamped by every write, and a cached read carries an older one. |  |
 
 
 ```http request
@@ -148,7 +160,7 @@ GET https://api.revenexx.com/v1/pages/pages
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. A bare column sorts ascending. A column this entity does not have, or any other shape, is refused with 400. |  |
 | bundle | string | Exact page type. The value set belongs to the active theme, so this app constrains it to a non-empty string and nothing more. |  |
 | status | string | Exact lifecycle status. |  |
-| q | string | Case-insensitive substring search over the page title. Runs in the query, so `page.total` counts the matches. Empty means no search. |  |
+| q | string | Case-insensitive substring search over the page title and the slug: a page matches when either holds it. `%`, `_` and a backslash match themselves; an asterisk matches any one character, itself included. Runs in the query, so `page.total` counts the matches. Empty means no search. |  |
 | deleted | string | Send `only` for the trash: soft-deleted pages instead of live ones, default order `deleted_at.desc`. Every other filter, the search and `order` apply as on the live list. Any other value is refused with 400. |  |
 
 
@@ -162,20 +174,64 @@ POST https://api.revenexx.com/v1/pages/pages
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | bundle | string | The page type. Omit to take the default_page_bundle setting. |  |
 | hostOptions | object | Page-level blökkli display options as a flat `option key → value` map. Theme-defined; usually left out and set later from the editor. |  |
 | meta | object | The page's metadata bag (SEO and social fields). Stored and handed back untouched — this app reads no key of it, so the theme decides what goes in. |  |
+| route | string | The storefront route the page is served at, when it is not served at its own slug — `/` for the home. Omit or send null for a page served at its slug. A path starting with `/`, without spaces, `?` or `#`; anything else is refused with 400. |  |
 | slug | string | The path segment the storefront routes it under, without a leading slash. Unique per tenant among live pages; omit or send null for a page reached only by id. Nothing here derives one from the title. |  |
 | sourceLanguage | string | The language you are authoring in, and the fallback for every later translation. Omit to take the default_source_language setting for the request market. |  |
-| templateId | string | Start from a template instead of an empty page: its blocks become the page's blocks, with new ids, in the template's `field_name` (or `content` when it has none), and the page takes the template's `page_bundle` as its type. Nothing is published — the page starts at default_page_status like any other. `GET /pages/templates?page_bundle=` lists the templates for a type, and `is_default` marks the one to offer first. Omit or send null for an empty page. |  |
+| templateId | string | Start from a template instead of an empty page: its blocks become the page's blocks, with new ids, in the template's `field_name` (or `content` when it has none), and the page takes the template's `page_bundle` as its type. Nothing is published — the page starts at default_page_status like any other. `GET /pages/templates?page_bundle=` lists the templates for a type, and `is_page_default` marks the one to offer first. Omit or send null for an empty page — the starting point of the type is a suggestion for the dialog and is not applied by itself. |  |
 | title | string | What the page is called, in its source language. Shown in the editorial list and searched by `?q=`. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/pages/pages/bundles
+```
+
+** Every page type at least one live page has, with how many pages have it — what a type filter on the editorial list offers. The value set belongs to the active theme and is never published by this app, so this is the only place a client learns which types a tenant actually uses. A type whose last page was deleted is not listed. With `?deleted=only` the same answer is given over the trash. Sorted by type; `bundle` is the value `GET /pages/pages?bundle=` filters by. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| limit | integer | Page size (default 50, max 200). |  |
+| offset | integer | Row offset for pagination (default 0). |  |
+| deleted | string | Send `only` for the types in the trash instead of the live pages. Any other value is refused with 400. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/pages/pages/publish-source-translations
+```
+
+** A one-off repair for pages published before version 1.0.1. A publish then kept the status the page's own language was created with, so `GET /pages/delivery/pages` listed a live page's source language as `draft` with no `published_at`. A publish now marks it published; this route does the same for every live, published page whose source language is not, and creates the entry where a page has none. No other language is touched and nothing is published. Each changed page has its `updated_at` stamped, so a reader of the delivery list with `updated_since` picks the change up. A dry run — the default — writes nothing and answers what a real run would change; a second real run finds nothing to change. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
+| dry_run | boolean | True (the default) answers what would change and writes nothing. False writes it. | 1 |
+
+
+```http request
+POST https://api.revenexx.com/v1/pages/pages/trash/empty
+```
+
+** Deletes every page in the trash for good, longest deleted first and at most fifty per call. A page deleted for good takes everything that hangs off it — its translations, blocks, edit state and its log, revisions, comments and preview grants — and cannot be restored; each one is announced as `page.deleted`. Live pages are never touched. A page the data backend refuses to remove stays in the trash and is listed in `blocked` with the reason. POST again while `more` is true. The back office's right, never a buyer's. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 
 
 ```http request
 DELETE https://api.revenexx.com/v1/pages/pages/{id}
 ```
 
-** Writes a tombstone. The page leaves every list, every read and all delivery at once, and its slug is immediately free for another page — the unique index counts live rows only. Nothing is erased: the translations, blocks, edit state, revisions, comments and preview grants that hang off the page all keep their rows, because their `on delete cascade` belongs to a hard delete and this is not one. So a page comes back intact through `POST /pages/pages/{id}/restore`, and until then it is listed in the trash at `GET /pages/pages?deleted=only`. **
+** Writes a tombstone. The page leaves every list, every read and all delivery at once, and its slug is immediately free for another page — the unique index counts live rows only. Nothing is erased: the translations, blocks, edit state, revisions, comments and preview grants that hang off the page all keep their rows, because their `on delete cascade` belongs to a hard delete and this is not one. So a page comes back intact through `POST /pages/pages/{id}/restore`, and until then it is listed in the trash at `GET /pages/pages?deleted=only`; `POST /pages/pages/{id}/purge` or `POST /pages/pages/trash/empty` deletes it for good. Announced as `page.trashed`, with the page id as `topic_id`. **
 
 ### Parameters
 
@@ -201,18 +257,34 @@ GET https://api.revenexx.com/v1/pages/pages/{id}
 PUT https://api.revenexx.com/v1/pages/pages/{id}
 ```
 
-** Corrects the page RECORD — the five fields an editor changes without opening the visual editor, which are `title`, `slug`, `status`, `meta` and `bundle`, and no others. Anything else in the body is dropped rather than refused, and the block tree is unreachable from here by design: content moves only through the editor's mutation log, so a caller cannot half-edit a page behind the undo history's back. Two consequences worth knowing before you call it: a slug is unique among live pages, so claiming one that is held answers 409; and setting `status` to published does NOT put anything in front of a visitor — delivery needs a revision, which only `POST /pages/editor/{page_id}/publish` writes. **
+** Corrects the page RECORD — the six fields an editor changes without opening the visual editor, which are `title`, `slug`, `route`, `status`, `meta` and `bundle`, and no others. The page as `GET /pages/pages/{id}` answered it may be sent back whole with some of those changed: every other field of the read is dropped when it repeats the record and refused with 400 when it says something else (`store_owned_field` for `id` and `tenant_id`, `read_only_field` for the rest, `details.field` naming it), and a body that changes nothing is answered with the record and writes nothing. A key that is neither one of the six nor a field of the read is refused with 400 (`unknown_field`, naming the keys) and nothing is written — only `_actor` and `at`, which every write may carry, are accepted besides. The block tree is unreachable from here by design: content moves only through the editor's mutation log, so a caller cannot half-edit a page behind the undo history's back. Two consequences worth knowing before you call it: a slug and a route are each unique among live pages, so claiming one that is held answers 409; and a page becomes published only through `POST /pages/editor/{page_id}/publish`, which writes the revision delivery serves — writing `status: published` here onto a page that is not published is refused with 400, while a published page may be sent the status it already has. Setting a published page back to draft announces `page.unpublished`, and archiving a page announces `page.archived`. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The page id. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
+| analyze_ignored | array | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — ignored findings change through the editor's `set_ignored_analyze` step. |  |
 | bundle | string | The page type. Changing it changes which template the theme renders. |  |
+| created_at | string | When the page was created, as the read answered it. Dropped when it is the same instant, however it is spelled; any other is refused with 400 `read_only_field`. |  |
+| created_by | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is who created the page. |  |
+| deleted_at | string | The tombstone, as the read answered it — `null` on a live page, and dropped as such. A value is refused with 400 `read_only_field`: a page goes to the trash through DELETE. |  |
+| host_options | object | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — display options change through the editor's `update_host_options` step. |  |
+| id_body | string | The page id, as the read answered it. Dropped when it is the id in the path; any other id is refused with 400 `store_owned_field`. |  |
 | meta | object | The page's metadata bag. Replaced wholesale, not merged. |  |
+| published_revision_id | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — only `POST /pages/editor/{page_id}/publish` moves the live revision. |  |
+| purge_at | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is when a page in the trash is deleted for good, set by the delete and the nightly purge. |  |
+| purge_blocked_reason | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is why the nightly purge could not delete a page in the trash. |  |
+| route | string | The storefront route the page is served at — `/` makes it the home. A route another live page holds answers 409 naming that page; null or an empty string clears it, and the page is served at its slug again. A path starting with `/`, without spaces, `?` or `#`; anything else is refused with 400. |  |
+| search_text | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — the database computes it from the title and the slug. |  |
 | slug | string | The path segment the storefront routes it under. Sending a slug another live page holds answers 409; sending null makes the page unreachable by path. |  |
-| status | string | The lifecycle status. Setting `published` here does NOT publish content — delivery still needs a revision, which only `POST /pages/editor/{page_id}/publish` writes. |  |
+| source_language | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — the language a page is authored in is chosen when it is created. |  |
+| status | string | The lifecycle status. `draft` and `archived` take a page off the storefront. `published` is refused unless the page already is published — only `POST /pages/editor/{page_id}/publish` makes a page published, because it writes the revision delivery serves. |  |
+| tenant_id | string | The tenant. A read no longer answers it; a body that still carries it has it dropped when it is the page's own, and any other is refused with 400 `store_owned_field`. |  |
 | title | string | The page title in its source language. |  |
+| updated_at | string | When the record last changed, as the read answered it. Always dropped: the change time is stamped by every write, and a cached read carries an older one. |  |
+| updated_by | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is stamped from the person acting. |  |
 
 
 ```http request
@@ -226,15 +298,30 @@ POST https://api.revenexx.com/v1/pages/pages/{id}/duplicate
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The page to copy. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | slug | string | The path segment to route the copy under. Omit or send null for none — the source's slug stays the source's. One another live page or a live page's translation holds answers 409. |  |
 | title | string | The copy's title in its source language. Omit for the source title plus `(Kopie)` / `(copy)`. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/pages/pages/{id}/purge
+```
+
+** Deletes one page in the trash for good, with everything that hangs off it — its translations, blocks, edit state and its log, revisions, comments and preview grants. It cannot be restored afterwards, and it is announced as `page.deleted`. Only a page already in the trash: a live page is refused with 409, so destroying one always takes a DELETE first. The back office's right, never a buyer's. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The page in the trash, as `GET /pages/pages?deleted=only` lists it. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 
 
 ```http request
 POST https://api.revenexx.com/v1/pages/pages/{id}/restore
 ```
 
-** Clears the tombstone, and that is the whole restore: a soft delete never touched the translations, blocks, edit state, revisions, comments or preview grants, so the page returns to every list, read and delivery exactly as it was, including its published revision. Only the slug can have moved on — deleting freed it, so another live page may hold it now. Then the page stays in the trash and the call answers 409; free or change the other page's slug and restore again. **
+** Clears the tombstone, and that is the whole restore: a soft delete never touched the translations, blocks, edit state, revisions, comments or preview grants, so the page returns to every list, read and delivery exactly as it was, including its published revision. Only the slug and the route can have moved on — deleting freed both, so another live page may hold one now. Then the page stays in the trash and the call answers 409; free or change the other page's slug or route and restore again. A restore is announced as `page.restored`. **
 
 ### Parameters
 
@@ -289,6 +376,7 @@ POST https://api.revenexx.com/v1/pages/popups
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | campaign_ref | string | The campaign it belongs to. |  |
 | label | string | What the pop-up is called in the library. |  |
 | metadata | object | The item's own bag, stored as given. |  |
@@ -307,6 +395,7 @@ PUT https://api.revenexx.com/v1/pages/popups/{id}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The pop-up (library item) id. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | campaign_ref | string | Claim for a campaign, or null to release. |  |
 | label | string | A new name. |  |
 | metadata | object | Replace the bag. |  |
@@ -324,6 +413,7 @@ POST https://api.revenexx.com/v1/pages/seed
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | library | array | The reusable blocks to create. Idempotent by label among live items. One without a label or without a block tree is reported under `skipped`. |  |
 | menus | array | The menus to create. One with no key or no label is reported under `skipped`. |  |
 | mode | string | `fill` (the default) adds what is missing and keeps everything that exists. `reset` replaces every section that is sent — pages, menus and library items go to the trash first, site settings are removed — and must be asked for by name. |  |
@@ -368,13 +458,14 @@ GET https://api.revenexx.com/v1/pages/settings/site/{key}
 PUT https://api.revenexx.com/v1/pages/settings/site/{key}
 ```
 
-** Stores the value under the key, creating the key or replacing its value — both answer 200 with the stored row, because after either call the key holds exactly what was sent. The value is replaced whole, never merged, and it is not checked against what a theme expects: this app stores JSON and the theme reading the key decides its shape. It reaches every storefront of the tenant at once, through `GET /pages/delivery/site-settings`. **
+** Stores the value under the key, creating the key or replacing its value — both answer 200 with the stored row, because after either call the key holds exactly what was sent. The value is replaced whole, never merged. A key of the tenant's own holds any JSON; the three keys every storefront theme reads are refused in another shape — `appearance` and `design` take an object, `customCss` a string. A tenant holds at most 200 keys, the most one read answers: a new key beyond them is refused with 409, while the keys already held can always be set again. It reaches every storefront of the tenant at once, through `GET /pages/delivery/site-settings`. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | key | string | **Required** The setting key: a lower-case letter, then letters and digits, 64 characters at most. The storefront themes read `appearance`, `design` and `customCss`. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | value | object | The value, as JSON. `appearance` and `design` hold objects, `customCss` a string; any other key holds whatever the theme reading it expects. At most 128 KiB serialized. |  |
 
 
@@ -421,6 +512,7 @@ PUT https://api.revenexx.com/v1/pages/template-assignments/{resource_type}/{reso
 | --- | --- | --- | --- |
 | resource_type | string | **Required** The kind of record: `product`, `category`, … Lower case. |  |
 | resource_id | string | **Required** The record's id in the app that owns it. This app never looks it up. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | pageSlug | string | The slug of the page that renders as this record's template. |  |
 
 
@@ -428,7 +520,7 @@ PUT https://api.revenexx.com/v1/pages/template-assignments/{resource_type}/{reso
 GET https://api.revenexx.com/v1/pages/templates
 ```
 
-** Every column of a template is an exact-match filter here: `?page_bundle=standard&field_name=content` is how a picker asks for the templates offered in one place, and `?is_default=true` is how a "new page" flow finds the one to start from. **
+** The filters are the ones listed here and no others — any other query key is refused with 400 (`unknown_filter`), the blocks (`tree`) among them. Each is an exact match: `?page_bundle=standard&field_name=content` is how a picker asks for the templates offered in one place, and `?page_bundle=standard&is_page_default=true` is how a "new page" flow finds the one to suggest — at most one per type. `?is_default=true` lists the editor's block defaults, which are never a page's starting point. **
 
 ### Parameters
 
@@ -442,7 +534,8 @@ GET https://api.revenexx.com/v1/pages/templates
 | description | string | Exact description text. An equality, so it is the round-trip of the value a picker already showed, not a search. |  |
 | page_bundle | string | Exact page type the template is offered on. A template offered everywhere has no page_bundle and is not returned by this filter. |  |
 | field_name | string | Exact field the template is offered in. |  |
-| is_default | boolean | Whether the template is the starting point for new pages of its bundle. |  |
+| is_default | boolean | Whether the template is the page editor's block default: auto-applied when a block of its type is added. Says nothing about new pages. |  |
+| is_page_default | boolean | Whether the template is the starting point for new pages of its page_bundle. With `page_bundle`, it answers at most one template. |  |
 | created_by | string | Exact user id of whoever saved the template. |  |
 | created_at | string | Exact creation timestamp, RFC 3339. Equality only — there is no range operator here, so walk the list with `order` instead. |  |
 | updated_at | string | Exact last-change timestamp, RFC 3339. Equality only. |  |
@@ -475,21 +568,44 @@ GET https://api.revenexx.com/v1/pages/templates/{id}
 
 
 ```http request
-PUT https://api.revenexx.com/v1/pages/templates/{id}
+PATCH https://api.revenexx.com/v1/pages/templates/{id}
 ```
 
-** Edits what a future page will start from. Because templates copy rather than share, this reaches nothing that already exists — pages built from it keep the blocks they were handed, which is exactly the property that makes a template safe to edit and a library item dangerous. `is_default` is the one field with an effect past the picker: it decides what a new page of `page_bundle` starts with, and nothing here stops two templates of the same bundle from both claiming it, so which one wins is left to whoever reads the list. **
+** Edits what a future page will start from. Because templates copy rather than share, this reaches nothing that already exists — pages built from it keep the blocks they were handed, which is exactly the property that makes a template safe to edit and a library item dangerous. Two fields mark a template, and they mean different things: `is_default` is the page editor's block default (auto-applied when a block of its type is added, so only for a single-block template), and `is_page_default` is the starting point a "new page" dialog suggests for its `page_bundle`. A type has at most one starting point: naming a second answers 409 with the one in the way in `details.existing`, so unset it there first. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The template id. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | description | string | A sentence about when to reach for it, shown next to the label. |  |
 | field_name | string | The field this template is offered in. Null offers it in every field. |  |
-| is_default | boolean | Whether a new page of this bundle starts from this template. |  |
+| is_default | boolean | The page editor's block default: auto-apply this template when a block of its type is added. Only for a single-block template; true on a template of several blocks answers 400. |  |
+| is_page_default | boolean | Make this template the starting point a "new page" dialog suggests for its `page_bundle`, or stop it being one. Null means false. Needs a `page_bundle`; a second starting point for the same type answers 409. |  |
 | label | string | What the template is called in the picker. |  |
-| page_bundle | string | The page type this template is offered on. Null offers it on every page type. |  |
+| page_bundle | string | The page type this template is offered on. Null offers it on every page type — refused while the template is the starting point of its type. |  |
+| tree | array | The blocks the template inserts, in order. Replaces the stored tree completely. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/pages/templates/{id}
+```
+
+** Edits what a future page will start from. Because templates copy rather than share, this reaches nothing that already exists — pages built from it keep the blocks they were handed, which is exactly the property that makes a template safe to edit and a library item dangerous. Two fields mark a template, and they mean different things: `is_default` is the page editor's block default (auto-applied when a block of its type is added, so only for a single-block template), and `is_page_default` is the starting point a "new page" dialog suggests for its `page_bundle`. A type has at most one starting point: naming a second answers 409 with the one in the way in `details.existing`, so unset it there first. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The template id. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
+| description | string | A sentence about when to reach for it, shown next to the label. |  |
+| field_name | string | The field this template is offered in. Null offers it in every field. |  |
+| is_default | boolean | The page editor's block default: auto-apply this template when a block of its type is added. Only for a single-block template; true on a template of several blocks answers 400. |  |
+| is_page_default | boolean | Make this template the starting point a "new page" dialog suggests for its `page_bundle`, or stop it being one. Null means false. Needs a `page_bundle`; a second starting point for the same type answers 409. |  |
+| label | string | What the template is called in the picker. |  |
+| page_bundle | string | The page type this template is offered on. Null offers it on every page type — refused while the template is the starting point of its type. |  |
 | tree | array | The blocks the template inserts, in order. Replaces the stored tree completely. |  |
 
 

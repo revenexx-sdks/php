@@ -6,6 +6,7 @@ use JsonSerializable;
 
 class PaymentsVocabulariesGetName implements JsonSerializable
 {
+    private static PaymentsVocabulariesGetName $CHECKOUTMODES;
     private static PaymentsVocabulariesGetName $CONNECTIONSTATES;
     private static PaymentsVocabulariesGetName $DUNNINGSTAGES;
     private static PaymentsVocabulariesGetName $FEETYPES;
@@ -31,6 +32,13 @@ class PaymentsVocabulariesGetName implements JsonSerializable
         return $this->value;
     }
 
+    public static function CHECKOUTMODES(): PaymentsVocabulariesGetName
+    {
+        if (!isset(self::$CHECKOUTMODES)) {
+            self::$CHECKOUTMODES = new PaymentsVocabulariesGetName('checkout-modes');
+        }
+        return self::$CHECKOUTMODES;
+    }
     public static function CONNECTIONSTATES(): PaymentsVocabulariesGetName
     {
         if (!isset(self::$CONNECTIONSTATES)) {

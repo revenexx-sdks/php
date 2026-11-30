@@ -9,6 +9,7 @@ class OrdersVocabulariesGetName implements JsonSerializable
     private static OrdersVocabulariesGetName $CANCELLATIONKINDS;
     private static OrdersVocabulariesGetName $CANCELLATIONSCOPES;
     private static OrdersVocabulariesGetName $COMMENTVISIBILITIES;
+    private static OrdersVocabulariesGetName $COMPAREREASONS;
     private static OrdersVocabulariesGetName $DELIVERYSOURCES;
     private static OrdersVocabulariesGetName $DELIVERYSTATUSES;
     private static OrdersVocabulariesGetName $DISCOUNTAPPLIESTO;
@@ -16,6 +17,7 @@ class OrdersVocabulariesGetName implements JsonSerializable
     private static OrdersVocabulariesGetName $DISCOUNTPLACEMENTS;
     private static OrdersVocabulariesGetName $DISCOUNTSOURCES;
     private static OrdersVocabulariesGetName $DISCOUNTVALUETYPES;
+    private static OrdersVocabulariesGetName $EVENTNAMES;
     private static OrdersVocabulariesGetName $FULFILLMENTSTATUSES;
     private static OrdersVocabulariesGetName $ITEMTYPES;
     private static OrdersVocabulariesGetName $ORDERCANCELLATIONKINDS;
@@ -63,6 +65,13 @@ class OrdersVocabulariesGetName implements JsonSerializable
             self::$COMMENTVISIBILITIES = new OrdersVocabulariesGetName('comment-visibilities');
         }
         return self::$COMMENTVISIBILITIES;
+    }
+    public static function COMPAREREASONS(): OrdersVocabulariesGetName
+    {
+        if (!isset(self::$COMPAREREASONS)) {
+            self::$COMPAREREASONS = new OrdersVocabulariesGetName('compare-reasons');
+        }
+        return self::$COMPAREREASONS;
     }
     public static function DELIVERYSOURCES(): OrdersVocabulariesGetName
     {
@@ -112,6 +121,13 @@ class OrdersVocabulariesGetName implements JsonSerializable
             self::$DISCOUNTVALUETYPES = new OrdersVocabulariesGetName('discount-value-types');
         }
         return self::$DISCOUNTVALUETYPES;
+    }
+    public static function EVENTNAMES(): OrdersVocabulariesGetName
+    {
+        if (!isset(self::$EVENTNAMES)) {
+            self::$EVENTNAMES = new OrdersVocabulariesGetName('event-names');
+        }
+        return self::$EVENTNAMES;
     }
     public static function FULFILLMENTSTATUSES(): OrdersVocabulariesGetName
     {

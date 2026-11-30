@@ -62,7 +62,8 @@ $result = $productsDataModel->productsAssetFamiliesCreate(
             '1' => 'png'
         ],
         'pattern' => '{sku}_{index}',
-        'source' => 'sku'
+        'source' => 'sku',
+        'target_attribute' => 'images'
     ] // optional
 );```
 
@@ -142,7 +143,8 @@ $result = $productsDataModel->productsAssetFamiliesUpdate(
             '1' => 'png'
         ],
         'pattern' => '{sku}_{index}',
-        'source' => 'sku'
+        'source' => 'sku',
+        'target_attribute' => 'images'
     ] // optional
 );```
 
@@ -694,6 +696,7 @@ $result = $productsDataModel->productsAttributesList(
     localizable: true, // optional
     scopable: true, // optional
     isUnique: true, // optional
+    isRequired: true, // optional
     isFilterable: true, // optional
     usableInGrid: true, // optional
     validation: '{}', // optional
@@ -744,6 +747,7 @@ $result = $productsDataModel->productsAttributesCreate(
     ], // optional
     groupId: '', // optional
     isFilterable: true, // optional
+    isRequired: false, // optional
     isUnique: true, // optional
     labels: [
         'de' => 'Nettogewicht',
@@ -849,6 +853,7 @@ $result = $productsDataModel->productsAttributesUpdate(
     ], // optional
     groupId: '', // optional
     isFilterable: true, // optional
+    isRequired: false, // optional
     isUnique: true, // optional
     labels: [
         'de' => 'Nettogewicht',
@@ -1071,6 +1076,29 @@ $result = $productsDataModel->productsFamiliesUpdate(
         'system' => 'pim'
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+);```
+
+## products-families-completeness
+
+Re-measure a family's products
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\ProductsDataModel;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$productsDataModel = new ProductsDataModel($client);
+
+$result = $productsDataModel->productsFamiliesCompleteness(
+    id: '',
+    cursor: '' // optional
 );```
 
 ## products-family-attributes-list

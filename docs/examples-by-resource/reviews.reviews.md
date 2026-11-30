@@ -24,6 +24,7 @@ $result = $reviewsReviews->reviewsReviewsList(
     offset: 0, // optional
     order: 'created_at.desc', // optional
     trashed: Trashed::EXCLUDE(), // optional
+    q: '', // optional
     id: '', // optional
     productId: '', // optional
     sku: '', // optional
@@ -33,21 +34,14 @@ $result = $reviewsReviews->reviewsReviewsList(
     requestId: '', // optional
     contactId: '', // optional
     organizationId: '', // optional
-    authorFirstName: '', // optional
-    authorLastName: '', // optional
     rating: '', // optional
-    title: '', // optional
-    body: '', // optional
     locale: '', // optional
     market: '', // optional
     verifiedPurchase: '', // optional
     source: '', // optional
     state: '', // optional
-    rejectionReason: '', // optional
-    moderatedBy: '', // optional
-    merchantReply: '', // optional
-    repliedBy: '', // optional
-    externalId: '' // optional
+    externalId: '', // optional
+    trashBatch: '' // optional
 );```
 
 ## reviews-reviews-create
@@ -90,6 +84,29 @@ $result = $reviewsReviews->reviewsReviewsCreate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     state: ReviewsReviewsCreateState::PENDING(), // optional
     title: '' // optional
+);```
+
+## reviews-reviews-backfill-products
+
+Name the product on reviews written without its SKU or name
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\ReviewsReviews;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$reviewsReviews = new ReviewsReviews($client);
+
+$result = $reviewsReviews->reviewsReviewsBackfillProducts(
+    after: '', // optional
+    limit: 1 // optional
 );```
 
 ## reviews-reviews-empty-trash

@@ -27,6 +27,7 @@ $result = $productsManufacturers->productsManufacturersList(
     id: '', // optional
     code: 'paul_horn', // optional
     name: 'Paul Horn', // optional
+    aliases: '{}', // optional
     descriptions: '{}', // optional
     logo: 'paul_horn_logo', // optional
     website: 'https://www.phorn.de', // optional
@@ -84,6 +85,9 @@ $result = $productsManufacturers->productsManufacturersCreate(
     country: 'DE',
     name: 'Paul Horn',
     active: true, // optional
+    aliases: [
+        '0' => 'F-tronic GmbH'
+    ], // optional
     city: 'Tübingen', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
@@ -175,6 +179,35 @@ $result = $productsManufacturers->productsManufacturersMigrate(
     dryRun: true // optional
 );```
 
+## products-manufacturers-resolve
+
+Resolve a manufacturer by name and address
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\ProductsManufacturers;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$productsManufacturers = new ProductsManufacturers($client);
+
+$result = $productsManufacturers->productsManufacturersResolve(
+    name: 'Paul Horn GmbH',
+    postalAddress: [
+        'address_line1' => 'Unter dem Holz 33-35',
+        'country_code' => 'DE',
+        'locality' => 'Tübingen',
+        'organization_name' => 'Paul Horn GmbH',
+        'postal_code' => '72072'
+    ] // optional
+);```
+
 ## products-manufacturers-empty-trash
 
 Empty the trash of manufacturers
@@ -261,6 +294,9 @@ $productsManufacturers = new ProductsManufacturers($client);
 $result = $productsManufacturers->productsManufacturersUpdate(
     id: '',
     active: true, // optional
+    aliases: [
+        '0' => 'F-tronic GmbH'
+    ], // optional
     city: 'Tübingen', // optional
     code: 'paul_horn', // optional
     country: 'DE', // optional
@@ -398,6 +434,30 @@ $result = $productsManufacturers->productsManufacturersLogoSet(
     id: '',
     assetId: '', // optional
     path: 'manufacturers/paul_horn.svg' // optional
+);```
+
+## products-manufacturers-merge
+
+Merge manufacturers into one
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\ProductsManufacturers;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$productsManufacturers = new ProductsManufacturers($client);
+
+$result = $productsManufacturers->productsManufacturersMerge(
+    id: '',
+    from: [],
+    dryRun: true // optional
 );```
 
 ## products-manufacturers-products

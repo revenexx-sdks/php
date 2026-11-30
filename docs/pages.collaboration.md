@@ -60,6 +60,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/comments
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | blockUuids | array | The blocks this thread is about, so the editor can draw a marker next to them. Leave empty for a comment about the page as a whole. |  |
 | body | string | The comment, as editor HTML. `<span data-type="mention" data-id="USER_ID">` is what this app reads to decide whom to notify; `<li data-type="taskItem" data-checked="false">` makes a checkbox the toggle-task route can flip. |  |
 | parentUuid | string | The root comment this replies to. Omit for a new thread — only roots can be resolved. |  |
@@ -69,7 +70,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/comments
 DELETE https://api.revenexx.com/v1/pages/editor/{page_id}/comments/{uuid}
 ```
 
-** A hard delete, and deleting a root takes its replies with it. **
+** A hard delete, and deleting a root takes its replies with it. Only the author may delete a comment, as only the author may edit one; a comment that records no author is open to everyone. Answers the page's whole comment list. **
 
 ### Parameters
 
@@ -91,6 +92,7 @@ PUT https://api.revenexx.com/v1/pages/editor/{page_id}/comments/{uuid}
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
 | uuid | string | **Required** The comment id — the `uuid` of a `PageCommentItem`, not a row id of any other shape. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | body | string | The comment, as editor HTML. Replaces the old body completely. |  |
 
 
@@ -120,6 +122,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/comments/{uuid}/toggle-t
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
 | uuid | string | **Required** The comment id — the `uuid` of a `PageCommentItem`, not a row id of any other shape. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | taskIndex | integer | The task item to toggle, counted in document order from 0. A comment with fewer tasks than that answers 400, and so does anything that is not a whole number at or above 0. |  |
 
 

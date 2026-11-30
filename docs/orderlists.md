@@ -45,10 +45,103 @@ POST https://api.revenexx.com/v1/orderlists
 
 
 ```http request
+POST https://api.revenexx.com/v1/orderlists/backfill-owner-names
+```
+
+** Lists created before 4.1.0 may carry the owner's e-mail address as `owner_name`, which every list and detail screen shows as the owner. This walks the tenant's lists one page per call, in creation order, and renames a list to its owner's first and last name when its stored name is exactly that contact's address (trimmed, case-insensitive) and the customers app (customers.contacts.get, once per owner per call) knows a name. Any other name is left alone, an `@` in it included; a contact without a name keeps the address; an owner the customers app cannot answer for is counted in `failed` and left for the next run. Renaming a row does not move it in the walk, so call again with `next_offset` until it is null; a second pass renames nothing. Back office only: a call with an acting contact is a 403. Only `owner_name` is written. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| limit | integer | Lists to read in this call. | 200 |
+| offset | integer | Where to start in creation order — the previous call's `next_offset`. | 0 |
+
+
+```http request
 POST https://api.revenexx.com/v1/orderlists/defaults
 ```
 
 ** Seeds the two kinds a fresh tenant starts with — `shopping` and `label` — and gives `shopping` the default flag. Idempotent by code: `created` names the kinds this call wrote, `existing` the ones that were already there and were left exactly as the tenant keeps them, renamed, retoned and reordered included. On a settled tenant `created` is empty. It is rarely the call you need — the `app.installed` event runs the same seed, and the first read of GET /orderlists/kinds on an empty table seeds before it answers. It never removes a kind and never restores one a merchant deleted. **
+
+
+```http request
+POST https://api.revenexx.com/v1/orderlists/items
+```
+
+** The add of POST /orderlists/{list_id}/items for a caller that names the list in the body rather than the path. Everything else is that route: the owner rule, the tenant's `max_items_per_list`, the article check where `reject_unknown_articles` is on, the next free position, the touched list. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| category_slug | string | The catalogue category the article sat in when the position was saved, as a slug. Kept so a long list can be grouped the way the shop groups it without a call to the catalogue. |  |
+| cost_center_id | string | The cost centre this position books to, as the tenant's ERP names it. Free text and not our enum. A cart line has no column for it, so the cart conversion carries it in the line snapshot. |  |
+| currency | string | The ISO 4217 code `price` is in, upper case. Named by the caller, or — when a position with a price names none — the currency the prices app quotes in for the request (the market's, else the tenant's default), asked once per write; EUR when the prices app cannot be asked or the position has no price. Informational like `price`: the cart conversion takes its own `currency`. |  |
+| custom_sku | string | The buyer's OWN article number for this article — what their purchasing system calls it, which is rarely what the shop calls it. Free text, and the field a B2B buyer searches their own lists by. |  |
+| external_id | string | The id this position has in the system that OWNS it — the line as the shop this tenant migrated from numbered it, usually the old list id and the line number. Unique per tenant where it is set. It is what makes a re-run of the migration update the line rather than append a second one, which on a list of two hundred positions is the difference between a correction and a mess. |  |
+| external_refs | object | Every OTHER system that knows this position, keyed by system name. Answered on read and carrying no query parameter of its own — a jsonb field is compared as a WHOLE document, so a filter over part of one is refused. Look the position up by `external_id` and read this off the answer. |  |
+| image | string | The article image at the time the position was saved, as a URL or a path — a snapshot like `name`, and nothing here refreshes it. It rides into the cart line's snapshot, because a cart line has no column for it. |  |
+| list_id | string | The list the position joins. The caller must be allowed to change it. |  |
+| metadata | object | Free-form data the tenant keeps on the position. Never read by this app; it is never copied into a cart line. A write replaces the whole document rather than merging into it. |  |
+| name | string | The article name AS IT WAS when the position was saved. A snapshot on purpose: the list is the buyer's own record, so a renamed or withdrawn article still reads the way they wrote it down. |  |
+| position | integer | Sort order within the list, ascending — the order the positions collection returns by default and the order the cart conversion hands the lines over in. Neither dense nor unique: an add with no `position` of its own takes the list's current position COUNT, so removing a position from the middle and adding another leaves two rows sharing a number. A bulk replace assigns the array index the same way, so it renumbers only the positions it is not given explicitly. |  |
+| position_texts | array | Per-position notes the buyer wrote — an engraving, a delivery instruction, a reference for the picker. An ARRAY OF STRINGS, one entry per line; a single string is accepted on a write and stored as a one-line array, anything else is a 400. The cart conversion carries the array in the line snapshot. |  |
+| price | number | The price when saved — what the buyer saw when they saved the position, in whatever way the catalogue quoted it. Informational only and never binding: the cart conversion prices every line through the prices app at the current price, and carries this one in the line snapshot as `saved_price`. A line the prices app cannot price is left out rather than sent at this price. |  |
+| product_id | string | The catalogue product this position stands for. One of `product_id` / `sku` must be set (the database enforces it); this is the identity the products app answers to, and the one `reject_unknown_articles` and the cart conversion check against. |  |
+| quantity | number | How much of the article the list holds. Greater than zero — the database refuses the rest — and fractional to three decimals, because a B2B position may be 2.5 metres or 0.75 kilos. |  |
+| sku | string | The article number as the catalogue knows it — the alternative identity to `product_id`, and the one an ERP integration usually joins on. |  |
+| source_data | object | What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`, and there is nowhere else to keep it between two runs. `raw` holds the source fields this app does not model, so an edit here does not silently throw them away. |  |
+| source_synced_at | string | When this row was last confirmed against its source. A delta run asks the source for what changed since it, and an operator reads it to see that a feed has gone quiet. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed. |  |
+| subcategory_slug | string | The catalogue subcategory, as a slug. Same purpose as `category_slug`, one level down. |  |
+| tax_rate | number | The VAT rate that applied when the position was saved, as a PERCENT (19 = 19 %). Four decimals so a rate like 8.25 % survives; carts and orders document the same field the same way. Informational like `price`: the cart line always takes the rate the prices app quotes, and carries this one in its snapshot as `saved_tax_rate`; where the prices app cannot tax the call, the conversion is refused rather than falling back to it. |  |
+| unit | string | The unit `quantity` counts in, in the tenant's own words. Deliberately open text and deliberately NOT a vocabulary: a B2B catalogue units in pieces, metres, kilos, rolls and pallets, and any closed list published here would be a guess. |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/orderlists/items/{id}
+```
+
+** The removal of DELETE /orderlists/{list_id}/items/{id}, addressed by the position alone, for a caller that holds the position and not its list — a delete dialog, a rollback. The owner rule of the list the position is on applies exactly as under the list, the list is touched, and nothing else goes with the position. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The position, by its own id. Its list is the one it was saved to; a position on a list the caller may not read answers 404. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/orderlists/items/{id}
+```
+
+** The partial update of PUT /orderlists/{list_id}/items/{id}, addressed by the position alone. The list is the stored one: `list_id` may be echoed as stored, and naming another list is a 400 (`item_list_fixed`) — a position is added to the other list and removed here instead. An edit form's echo of the row (`id`, the times, the read-only columns) is accepted; only the columns a position update writes are taken from it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The position, by its own id. Its list is the one it was saved to; a position on a list the caller may not read answers 404. |  |
+| category_slug | string | The catalogue category the article sat in when the position was saved, as a slug. Kept so a long list can be grouped the way the shop groups it without a call to the catalogue. |  |
+| cost_center_id | string | The cost centre this position books to, as the tenant's ERP names it. Free text and not our enum. A cart line has no column for it, so the cart conversion carries it in the line snapshot. |  |
+| currency | string | The ISO 4217 code `price` is in, upper case. Named by the caller, or — when a position with a price names none — the currency the prices app quotes in for the request (the market's, else the tenant's default), asked once per write; EUR when the prices app cannot be asked or the position has no price. Informational like `price`: the cart conversion takes its own `currency`. |  |
+| custom_sku | string | The buyer's OWN article number for this article — what their purchasing system calls it, which is rarely what the shop calls it. Free text, and the field a B2B buyer searches their own lists by. |  |
+| external_id | string | The id this position has in the system that OWNS it — the line as the shop this tenant migrated from numbered it, usually the old list id and the line number. Unique per tenant where it is set. It is what makes a re-run of the migration update the line rather than append a second one, which on a list of two hundred positions is the difference between a correction and a mess. |  |
+| external_refs | object | Every OTHER system that knows this position, keyed by system name. Answered on read and carrying no query parameter of its own — a jsonb field is compared as a WHOLE document, so a filter over part of one is refused. Look the position up by `external_id` and read this off the answer. |  |
+| image | string | The article image at the time the position was saved, as a URL or a path — a snapshot like `name`, and nothing here refreshes it. It rides into the cart line's snapshot, because a cart line has no column for it. |  |
+| metadata | object | Free-form data the tenant keeps on the position. Never read by this app; it is never copied into a cart line. A write replaces the whole document rather than merging into it. |  |
+| name | string | The article name AS IT WAS when the position was saved. A snapshot on purpose: the list is the buyer's own record, so a renamed or withdrawn article still reads the way they wrote it down. |  |
+| position | integer | Sort order within the list, ascending — the order the positions collection returns by default and the order the cart conversion hands the lines over in. Neither dense nor unique: an add with no `position` of its own takes the list's current position COUNT, so removing a position from the middle and adding another leaves two rows sharing a number. A bulk replace assigns the array index the same way, so it renumbers only the positions it is not given explicitly. |  |
+| position_texts | array | Per-position notes the buyer wrote — an engraving, a delivery instruction, a reference for the picker. An ARRAY OF STRINGS, one entry per line; a single string is accepted on a write and stored as a one-line array, anything else is a 400. The cart conversion carries the array in the line snapshot. |  |
+| price | number | The price when saved — what the buyer saw when they saved the position, in whatever way the catalogue quoted it. Informational only and never binding: the cart conversion prices every line through the prices app at the current price, and carries this one in the line snapshot as `saved_price`. A line the prices app cannot price is left out rather than sent at this price. |  |
+| product_id | string | The catalogue product this position stands for. One of `product_id` / `sku` must be set (the database enforces it); this is the identity the products app answers to, and the one `reject_unknown_articles` and the cart conversion check against. |  |
+| quantity | number | How much of the article the list holds. Greater than zero — the database refuses the rest — and fractional to three decimals, because a B2B position may be 2.5 metres or 0.75 kilos. |  |
+| sku | string | The article number as the catalogue knows it — the alternative identity to `product_id`, and the one an ERP integration usually joins on. |  |
+| source_data | object | What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to send back in `If-Match`, and there is nowhere else to keep it between two runs. `raw` holds the source fields this app does not model, so an edit here does not silently throw them away. |  |
+| source_synced_at | string | When this row was last confirmed against its source. A delta run asks the source for what changed since it, and an operator reads it to see that a feed has gone quiet. An edit made HERE does not touch it — it records when the source was last seen, not when the row changed. |  |
+| subcategory_slug | string | The catalogue subcategory, as a slug. Same purpose as `category_slug`, one level down. |  |
+| tax_rate | number | The VAT rate that applied when the position was saved, as a PERCENT (19 = 19 %). Four decimals so a rate like 8.25 % survives; carts and orders document the same field the same way. Informational like `price`: the cart line always takes the rate the prices app quotes, and carries this one in its snapshot as `saved_tax_rate`; where the prices app cannot tax the call, the conversion is refused rather than falling back to it. |  |
+| unit | string | The unit `quantity` counts in, in the tenant's own words. Deliberately open text and deliberately NOT a vocabulary: a B2B catalogue units in pieces, metres, kilos, rolls and pallets, and any closed list published here would be a guess. |  |
 
 
 ```http request
@@ -149,17 +242,57 @@ POST https://api.revenexx.com/v1/orderlists/kinds/{id}/make-default
 
 
 ```http request
+GET https://api.revenexx.com/v1/orderlists/preferences/{contact_id}
+```
+
+** Whether this contact wants the daily mail naming the products on their order lists that went on promotion. A contact who never set it has it off: nobody is enrolled by default. An acting contact (a storefront buyer) reaches only their own switch; another contact's answers 404. The mail also needs the tenant's own switch (`promotion_alerts_enabled`) and a confirmed marketing subscription, asked when it is sent. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| contact_id | string | **Required** The contact whose switch this is. An acting contact may name only themselves. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/orderlists/preferences/{contact_id}
+```
+
+** The buyer's own consent to the promotion notice, set from their account. On, the daily notice may mail them about products on their own order lists that went on promotion; off, it never does. Setting the value it already has changes nothing and keeps `promotion_alerts_changed_at`. An acting contact reaches only their own switch; the back office may set anyone's. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| contact_id | string | **Required** The contact whose switch this is. An acting contact may name only themselves. |  |
+| promotion_alerts | boolean | True to get the daily mail about products on my lists that went on promotion, false to stop it. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/orderlists/promotion-digest
+```
+
+** What the `promotion-digest` schedule does every morning at 06:00 UTC, started by hand from the back office. The promotions recorded since the last notice (from the promotions app's `promotion.updated` event, for promotions that run and that every shopper can get, decided only once promotions has synced them) are matched against the positions on every list, and promotions is asked again right before sending (promotions.evaluation.products); what it no longer runs for the product is withdrawn. Each list owner who switched the notice on gets one marketing mail through the mail service, under the tenant's `promotion_alert_template` or, left empty, the notice the app ships (template `orderlists-promotion-alert`, German and English, declared in the manifest's `messages`), only when marketing-consents allows a send of `promotion_alert_subscription_type` to them now. A buyer gets at most one notice a day and each product of a promotion once; a second run the same day mails nobody twice. A promotion that ended before the run is not mailed. Without the tenant's switch nothing happens. A buyer whose mail could not be handed over (another app unreachable), a wrong subscription type or template setting (or the shipped notice not yet in the tenant's templates), and a run that ran out of time (`complete: false`) keep the products for the next run. Back office only: a call with an acting contact is a 403. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| data | object | Request body |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/orderlists/vocabularies
 ```
 
-** Discovery for the vocabulary routes, and nothing more: every enum this app publishes, each as a name plus the words a person reads for it — its title and its description — and never the values, which are one call further down at GET /orderlists/vocabularies/{name}. It exists so that a client holding a qualified pair like 'orderlists.kinds' can build that URL from the pair alone and keep no copy of an enum of its own. Names: kinds. The split is deliberate rather than an economy: the set of NAMES is fixed by a release of this app, so a client may cache this answer for as long as it caches the contract, while the values under 'kinds' are the tenant's own rows and change without a release — which is why this route says nothing about them and why a UI building a select must make the second call rather than read the values off here. Title and description come back either as a plain string or as a locale map keyed by language tag, so a client reads the tag it wants and falls back to `en` — the same shape every localized field in this app carries. **
+** Discovery for the vocabulary routes, and nothing more: every enum this app publishes, each as a name plus the words a person reads for it — its title and its description — and never the values, which are one call further down at GET /orderlists/vocabularies/{name}. It exists so that a client holding a qualified pair like 'orderlists.kinds' can build that URL from the pair alone and keep no copy of an enum of its own. Names: digest-statuses, kinds. The split is deliberate rather than an economy: the set of NAMES is fixed by a release of this app, so a client may cache this answer for as long as it caches the contract, while the values under 'kinds' are the tenant's own rows and change without a release — which is why this route says nothing about them and why a UI building a select must make the second call rather than read the values off here. Title and description come back either as a plain string or as a locale map keyed by language tag, so a client reads the tag it wants and falls back to `en` — the same shape every localized field in this app carries. **
 
 
 ```http request
 GET https://api.revenexx.com/v1/orderlists/vocabularies/{name}
 ```
 
-** One named enum with every value it permits, and enough about each value to render it without a second source: the `key` the database stores and enforces, the title and the description a person reads, and the semantic badge `tone` a UI colours it with — which is why no client needs a colour map of its own, and why the Cockpit's hand-kept one could go. A value that names no tone of its own inherits the vocabulary's `default_tone`, so the field is never empty. 'kinds' is table-backed: the tenant's own rows ARE the value set, so a value they added appears here without a release of this app, and each value carries its `labels`, `descriptions` and the `is_default` flag besides. Values come back in `position` order, which is the order a select should offer. 'closed' says the set is exhaustive at this moment, so a value outside it is stale data rather than a missing label — what changed with the move to a table is WHO may extend it, not whether the set is closed. `source` says which: 'schema' where a CHECK constraint owns the values, 'table' where the tenant's rows do. Names: kinds. **
+** One named enum with every value it permits, and enough about each value to render it without a second source: the `key` the database stores and enforces, the title and the description a person reads, and the semantic badge `tone` a UI colours it with — which is why no client needs a colour map of its own, and why the Cockpit's hand-kept one could go. A value that names no tone of its own inherits the vocabulary's `default_tone`, so the field is never empty. 'kinds' is table-backed: the tenant's own rows ARE the value set, so a value they added appears here without a release of this app, and each value carries its `labels`, `descriptions` and the `is_default` flag besides. Values come back in `position` order, which is the order a select should offer. 'closed' says the set is exhaustive at this moment, so a value outside it is stale data rather than a missing label — what changed with the move to a table is WHO may extend it, not whether the set is closed. `source` says which: 'schema' where a CHECK constraint owns the values, 'table' where the tenant's rows do. Names: digest-statuses, kinds. **
 
 ### Parameters
 
@@ -185,7 +318,7 @@ DELETE https://api.revenexx.com/v1/orderlists/{id}
 GET https://api.revenexx.com/v1/orderlists/{id}
 ```
 
-** The whole list in one call: the row plus every position inline, in `position` order, up to a thousand of them. The nested positions collection exists to CHANGE the positions, not to page them, so this is the read a detail view makes. Reading is wider than writing here — an acting contact sees their own lists and their organization's shared ones, and a list that is neither answers 404 rather than 403, so an outsider learns nothing from the difference. The row carries the dead `public` column next to `shared`; read `shared`. **
+** The whole list in one call: the row plus every position inline, in `position` order, up to a thousand of them. The nested positions collection exists to CHANGE the positions, not to page them, so this is the read a detail view makes. Reading is wider than writing here — an acting contact sees their own lists and their organization's shared ones, and a list that is neither answers 404 rather than 403, so an outsider learns nothing from the difference. **
 
 ### Parameters
 
@@ -198,7 +331,7 @@ GET https://api.revenexx.com/v1/orderlists/{id}
 PUT https://api.revenexx.com/v1/orderlists/{id}
 ```
 
-** Rename, share or reclassify — the whole of what a list says about itself, plus `metadata`. Positions go through the items routes. `owner_id` and `organization_id` are fixed at create: sending the value the list has is accepted as no change, any other value is a 400. `shared` is what the column `public` was renamed to in June 2026; `public` is still on the wire because the provisioner is additive, is false on every row written since, and says nothing about who may see the list. A `kind` this tenant does not keep is a 400, as on the create and the collection filter. An empty body, a field of the wrong type, and a body that names no field this route changes are all 400s rather than a no-op that only moves `updated_at`. **
+** Rename, share or reclassify — the whole of what a list says about itself, plus `metadata`. Positions go through the items routes. `owner_id` and `organization_id` are fixed at create: sending the value the list has is accepted as no change, any other value is a 400. A `kind` this tenant does not keep is a 400, as on the create and the collection filter. An empty body, a field of the wrong type, and a body that names no field this route changes are all 400s rather than a no-op that only moves `updated_at`. **
 
 ### Parameters
 
@@ -366,7 +499,7 @@ GET https://api.revenexx.com/v1/orderlists/{list_id}/items/{id}
 PUT https://api.revenexx.com/v1/orderlists/{list_id}/items/{id}
 ```
 
-** A partial update: omitted fields keep the value they have, and an explicit null is the only way to clear one. `quantity` is re-checked (> 0), and where `reject_unknown_articles` is on the article is re-checked against the MERGED row rather than the payload — so changing only the name cannot smuggle an unknown article past the guard that the create applied. `position` is set, not shifted: writing 3 puts this row at 3 and moves nothing else, which is the other way two positions come to share a number. The list's `updated_at` is touched. **
+** A partial update: omitted fields keep the value they have, and an explicit null is the only way to clear one. `quantity` is re-checked (> 0), and where `reject_unknown_articles` is on the article is checked only when the change names another one — a new `sku` or `product_id` — against the row as it will stand. A change that keeps the article (a quantity, a note) passes even when the catalogue no longer knows it, so a discontinued line can still be corrected; the create, the replace and an import check every position they write. `position` is set, not shifted: writing 3 puts this row at 3 and moves nothing else, which is the other way two positions come to share a number. The list's `updated_at` is touched. **
 
 ### Parameters
 

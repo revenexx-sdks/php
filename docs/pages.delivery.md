@@ -37,7 +37,7 @@ GET https://api.revenexx.com/v1/pages/delivery/page
 GET https://api.revenexx.com/v1/pages/delivery/pages
 ```
 
-** The route a sitemap, a static build or a link picker is generated from. Only published pages, never a soft-deleted one — `filter` echoes both predicates the route applies on its own. A `?status=` of your own is ignored: this route is the published view by definition. **
+** The route a sitemap, a static build or a link picker is generated from. Only pages that can be delivered — published AND pointing at the revision a publish wrote, so a page created under a "published" default and never published is not listed — and never a soft-deleted one; `filter` echoes the predicates the route applies on its own. A `?status=` of your own is ignored: this route is the published view by definition. Each page comes with its addresses in every language, the storefront route it is served at when that is not its slug, when it went live, whether it may be indexed, and whether it renders as another record's template. `?updated_since=` keeps a rebuild to the pages that changed. A page that stops being published drops out of this list; that is announced as `page.unpublished`, `page.archived` or `page.trashed`, and a page deleted outright as `page.deleted`, each with the page id as `topic_id`. **
 
 ### Parameters
 
@@ -47,6 +47,7 @@ GET https://api.revenexx.com/v1/pages/delivery/pages
 | offset | integer | Row offset for pagination (default 0). |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. A bare column sorts ascending. A column this entity does not have, or any other shape, is refused with 400. |  |
 | bundle | string | Exact page type — how a theme asks for just its landing pages. The value set belongs to the active theme. |  |
+| updated_since | string | Only pages whose record changed at or after this moment (`updated_at`). A publish, a status change and a restore all change it. Anything that is not an ISO 8601 date-time is refused with 400. |  |
 
 
 ```http request

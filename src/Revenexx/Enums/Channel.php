@@ -7,8 +7,6 @@ use JsonSerializable;
 class Channel implements JsonSerializable
 {
     private static Channel $EMAIL;
-    private static Channel $SMS;
-    private static Channel $WHATSAPP;
 
     private string $value;
 
@@ -33,19 +31,5 @@ class Channel implements JsonSerializable
             self::$EMAIL = new Channel('email');
         }
         return self::$EMAIL;
-    }
-    public static function SMS(): Channel
-    {
-        if (!isset(self::$SMS)) {
-            self::$SMS = new Channel('sms');
-        }
-        return self::$SMS;
-    }
-    public static function WHATSAPP(): Channel
-    {
-        if (!isset(self::$WHATSAPP)) {
-            self::$WHATSAPP = new Channel('whatsapp');
-        }
-        return self::$WHATSAPP;
     }
 }

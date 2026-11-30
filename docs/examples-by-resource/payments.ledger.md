@@ -66,17 +66,21 @@ $result = $paymentsLedger->paymentsCreate(
     contactId: '', // optional
     country: 'DE', // optional
     currency: 'EUR', // optional
+    customer: [], // optional
     externalId: 'ZAHL-4711', // optional
     externalRefs: [
         'bank_statement' => 'AZ-88120',
         'erp_ledger' => 'BEL-2026-004417'
     ], // optional
     idempotencyKey: 'checkout-2f9c41', // optional
+    instrument: [], // optional
+    language: 'de', // optional
     metadata: [
         'order_source' => 'web'
     ], // optional
     orderId: '', // optional
     orderRef: 'ORD-10042', // optional
+    organizationId: '', // optional
     returnUrl: 'https://shop.example.com/checkout/return', // optional
     sourceData: [
         'etag' => 'W/"JzQ0O0c2"',
@@ -220,7 +224,7 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsVocabulariesGet(
-    name: PaymentsVocabulariesGetName::CONNECTIONSTATES()
+    name: PaymentsVocabulariesGetName::CHECKOUTMODES()
 );```
 
 ## payments-webhooks-ingest
@@ -244,6 +248,7 @@ $paymentsLedger = new PaymentsLedger($client);
 $result = $paymentsLedger->paymentsWebhooksIngest(
     provider: 'stripe',
     id: , // optional
+    receivedAt: , // optional
     request: [], // optional
     verified:  // optional
 );```
@@ -334,7 +339,14 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsConfirm(
-    id: ''
+    id: '',
+    returnParams: [
+        'checksum' => '…',
+        'rx_payment' => '…',
+        'status' => 'SUCCESS',
+        'tid' => '14500000000000001',
+        'txn_secret' => '…'
+    ] // optional
 );```
 
 ## payments-refund

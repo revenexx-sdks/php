@@ -10,6 +10,7 @@ use Revenexx\Enums\TagManagerTagsCreateKind;
 use Revenexx\Enums\Load;
 use Revenexx\Enums\TagManagerTriggersCreateKind;
 use Revenexx\Enums\TagManagerVariablesCreateKind;
+use Revenexx\Enums\TagManagerVocabulariesGetName;
 
 final class TagManagerTagsTest extends TestCase
 {
@@ -160,6 +161,21 @@ final class TagManagerTagsTest extends TestCase
         $response = $this->tagManagerTags->tagManagerTagsTriggersDetach(
             "",
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodTagManagerThemeEventsList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->tagManagerTags->tagManagerThemeEventsList(
         );
 
         $this->assertSame($data, $response);
@@ -331,6 +347,22 @@ final class TagManagerTagsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVocabulariesList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodTagManagerVocabulariesGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->tagManagerTags->tagManagerVocabulariesGet(
+            TagManagerVocabulariesGetName::TAGKINDS()
         );
 
         $this->assertSame($data, $response);

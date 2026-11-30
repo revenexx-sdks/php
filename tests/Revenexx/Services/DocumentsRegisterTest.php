@@ -8,6 +8,7 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\DocumentsDocumentsListSource;
 use Revenexx\Enums\Visibility;
+use Revenexx\Enums\DocumentTrashedMode;
 use Revenexx\Enums\DocumentSource;
 use Revenexx\Enums\DocumentVisibility;
 
@@ -51,6 +52,38 @@ final class DocumentsRegisterTest extends TestCase
             "order",
             "RE-2026-004711.pdf",
             "invoice"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodDocumentsDocumentsEmptyTrash(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->documentsRegister->documentsDocumentsEmptyTrash(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodDocumentsDocumentsPurge(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->documentsRegister->documentsDocumentsPurge(
+            array()
         );
 
         $this->assertSame($data, $response);
@@ -114,6 +147,22 @@ final class DocumentsRegisterTest extends TestCase
             ->andReturn($data);
 
         $response = $this->documentsRegister->documentsDocumentsLink(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodDocumentsDocumentsRestore(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->documentsRegister->documentsDocumentsRestore(
             ""
         );
 

@@ -25,7 +25,9 @@ GET https://api.revenexx.com/v1/campaigns/attribution-facts
 | market | string | Keep only rows whose `market` equals this. |  |
 | touch_kind | string | Keep only rows whose `touch_kind` equals this. |  |
 | touch_ref | string | Keep only rows whose `touch_ref` equals this. |  |
+| variant_id | string | Keep only rows whose `variant_id` equals this. |  |
 | is_first_touch | string | Keep only rows whose `is_first_touch` equals this. |  |
+| is_last_touch | string | Keep only rows whose `is_last_touch` equals this. |  |
 
 
 ```http request

@@ -116,8 +116,11 @@ class SalesRepsActingFor extends Service
      * loses, leaving an order nobody can attribute. Three fields are owed.
      * `started_at` defaults to the moment of the write and may be sent
      * explicitly, because a system that noticed afterwards has to be able to say
-     * when it really began. `ended_at` and `reason` are optional and are written
-     * HERE or never: there is no route that fills them in later.
+     * when it really began. `ended_at` and `reason` are optional. An entry
+     * recorded here with no end can be closed once, by the rep leaving or the
+     * shop ending the session; nothing else edits it. A rep's own handover
+     * records itself — this route is for a system that noticed one some other
+     * way.
      *
      * @param string $contactId
      * @param string $organizationId

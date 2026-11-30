@@ -2,6 +2,13 @@
 
 
 ```http request
+GET https://api.revenexx.com/v1/campaigns/assignees
+```
+
+** The active members of the tenant's Cockpit team — the people who sign in to its Cockpit, not the shop's buyers or sales reps — sorted by name; a member without a name is named by the user id and listed last. Read through the gateway's team read, which needs this app's `identity: team` grant consented to by the tenant. What the assignee picker of a task offers. **
+
+
+```http request
 GET https://api.revenexx.com/v1/campaigns/tasks
 ```
 
@@ -19,6 +26,7 @@ GET https://api.revenexx.com/v1/campaigns/tasks
 | title | string | Keep only rows whose `title` equals this. |  |
 | notes | string | Keep only rows whose `notes` equals this. |  |
 | assignee | string | Keep only rows whose `assignee` equals this. |  |
+| assignee_user_id | string | Keep only rows whose `assignee_user_id` equals this. |  |
 
 
 ```http request
@@ -29,7 +37,8 @@ POST https://api.revenexx.com/v1/campaigns/tasks
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| assignee | string | Who does it: a name, an email or a sales-rep code. |  |
+| assignee | string | The name of whoever does it. Written from the tenant's Cockpit team when `assignee_user_id` is set, and a sent name is ignored while it is; free text only on a task without a user, such as one from before that holds the name typed at the time. |  |
+| assignee_user_id | string | The member of the tenant's Cockpit team who does it (their user id), as `GET /campaigns/assignees` lists them. Someone not in the team is refused with 400 `unknown_user`, a member who is no longer active with 400 `inactive_user`. Setting it writes `assignee`; emptying it empties both. An empty string is stored as null. |  |
 | campaign_id | string | The campaign this row belongs to. |  |
 | done_at | string | When it was ticked off. Empty while open. |  |
 | due_at | string | When it is due. A task with a due date appears on the calendar. |  |
@@ -68,7 +77,8 @@ PUT https://api.revenexx.com/v1/campaigns/tasks/{id}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
-| assignee | string | Who does it: a name, an email or a sales-rep code. |  |
+| assignee | string | The name of whoever does it. Written from the tenant's Cockpit team when `assignee_user_id` is set, and a sent name is ignored while it is; free text only on a task without a user, such as one from before that holds the name typed at the time. |  |
+| assignee_user_id | string | The member of the tenant's Cockpit team who does it (their user id), as `GET /campaigns/assignees` lists them. Someone not in the team is refused with 400 `unknown_user`, a member who is no longer active with 400 `inactive_user`. Setting it writes `assignee`; emptying it empties both. An empty string is stored as null. |  |
 | campaign_id | string | The campaign this row belongs to. |  |
 | done_at | string | When it was ticked off. Empty while open. |  |
 | due_at | string | When it is due. A task with a due date appears on the calendar. |  |

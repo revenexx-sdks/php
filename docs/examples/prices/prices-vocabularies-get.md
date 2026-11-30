@@ -14,5 +14,5 @@ $client = (new Client())
 $prices = new Prices($client);
 
 $result = $prices->pricesVocabulariesGet(
-    name: PricesVocabulariesGetName::LISTSTATUSES()
+    name: PricesVocabulariesGetName::LISTKINDS()
 );```

@@ -74,6 +74,7 @@ class Punchout extends Service
      * @param ?string $externalId
      * @param ?array $externalRefs
      * @param ?string $fallbackContactId
+     * @param ?string $frameAncestors
      * @param ?string $idsCustomerName
      * @param ?string $loginToken
      * @param ?array $metadata
@@ -90,7 +91,7 @@ class Punchout extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, ?string $authStrategy = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $organizationId = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
+    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, ?string $authStrategy = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $organizationId = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
     {
         $apiPath = str_replace(
             [],
@@ -112,6 +113,7 @@ class Punchout extends Service
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['fallback_contact_id'] = $fallbackContactId;
+        $apiParams['frame_ancestors'] = $frameAncestors;
         $apiParams['ids_customer_name'] = $idsCustomerName;
         $apiParams['login_token'] = $loginToken;
         $apiParams['metadata'] = $metadata;
@@ -202,6 +204,7 @@ class Punchout extends Service
      * @param ?string $externalId
      * @param ?array $externalRefs
      * @param ?string $fallbackContactId
+     * @param ?string $frameAncestors
      * @param ?string $idsCustomerName
      * @param ?string $loginToken
      * @param ?array $metadata
@@ -220,7 +223,7 @@ class Punchout extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsUpdate(string $id, ?string $authStrategy = null, ?string $channelCode = null, ?string $code = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $protocol = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
+    public function punchoutAccountsUpdate(string $id, ?string $authStrategy = null, ?string $channelCode = null, ?string $code = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $protocol = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -247,6 +250,7 @@ class Punchout extends Service
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['fallback_contact_id'] = $fallbackContactId;
+        $apiParams['frame_ancestors'] = $frameAncestors;
         $apiParams['ids_customer_name'] = $idsCustomerName;
         $apiParams['login_token'] = $loginToken;
         $apiParams['metadata'] = $metadata;

@@ -36,12 +36,16 @@ $result = $promotionsPromotions->promotionsPromotionsUpdate(
     endsAt: '2026-01-01T12:00:00Z', // optional
     exclusive: true, // optional
     groupId: '', // optional
+    labelId: '', // optional
     labels: , // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
     metadata: , // optional
     name: '', // optional
     priority: 1, // optional
+    productIds: , // optional
+    productSkus: , // optional
+    productSync: , // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: Reach::AUTOMATIC(), // optional
@@ -57,5 +61,6 @@ $result = $promotionsPromotions->promotionsPromotionsUpdate(
     tags: , // optional
     template: '', // optional
     timezone: '', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    whileInStock: true // optional
 );```

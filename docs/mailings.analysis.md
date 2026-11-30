@@ -80,7 +80,7 @@ GET https://api.revenexx.com/v1/mailings/mailings/{id}/clicks
 GET https://api.revenexx.com/v1/mailings/mailings/{id}/stats
 ```
 
-** Recipient outcomes, deliveries, bounces, opens by people and by machines apart, clicks, click rate, click-to-open, unsubscribes, complaints and revenue. Rates are computed from unique clicks and human opens only. `funnel`, `attention` and `outcomes` carry the same figures as rows of label and value, worded in the caller language. **
+** Recipient outcomes, deliveries, bounces, opens by people and by machines apart, clicks, click rate, click-to-open, unsubscribes, complaints and revenue. Rates are computed from unique clicks and human opens only. `funnel`, `attention` and `outcomes` carry the same figures as rows of label and value, worded in the caller language. A mailing with A/B variants also answers `ab` (rule, state, winner, how and when it was decided) and `variants` with the figures of each. **
 
 ### Parameters
 

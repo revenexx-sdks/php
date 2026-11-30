@@ -17,6 +17,7 @@ POST https://api.revenexx.com/v1/promotions/commit
 | market | string | The market, carried onto the published fact. |  |
 | order_id | string | The order the redemptions are recorded against. |  |
 | order_number | string | The order number, kept on the ledger rows so a list can search it. |  |
+| order_value | number | The goods value of the order after its discounts, in the order currency. Kept on every redemption committed with it and added to each promotion's `consumed_revenue`, so the list can set the revenue made with a promotion beside the discount it gave. Optional: an order committed without it adds no revenue. |  |
 | organization_id | string | The company, for a direct commitment. |  |
 | promotions | array | What to record, for a commitment with no prior hold. |  |
 | redeemed_by | string | The buyer name, kept on the ledger rows so a list can search it. |  |
@@ -40,7 +41,7 @@ GET https://api.revenexx.com/v1/promotions/redemptions
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -118,4 +119,18 @@ POST https://api.revenexx.com/v1/promotions/returns
 | remaining_amounts | object | Per promotion, what the kept goods are owed — for a promotion that re-decides rather than reversing in proportion. |  |
 | remaining_lines | array | What the buyer kept. Given these, the answer says which bundles no longer form; without them it says nothing rather than guessing, because this app holds the redemption and order management holds the order. |  |
 | return_ref | string | The return identifier, so a repeated report credits nothing further. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/promotions/revenue
+```
+
+** The goods value (`order_value`) of the orders at least one promotion was redeemed in, each order counted ONCE however many promotions it had — unlike `consumed_revenue`, which counts an order with two promotions for each. Read from the redemptions that stand: an order cancelled, or returned in full for every promotion it had, no longer counts; an order committed without a value adds nothing. Per currency, because two markets' orders do not add up; `revenue` and `currency` are the currency with the most revenue. The Cockpit tile on the promotion list sums the same figure (`order_revenue` on the redemptions). **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| from | string | Only orders committed on or after this day (`YYYY-MM-DD`, from its start in UTC) or instant. |  |
+| to | string | Only orders committed on or before this day (`YYYY-MM-DD`, to its end in UTC) or instant. A `from` after it is a 400 `invalid_value`. |  |
 

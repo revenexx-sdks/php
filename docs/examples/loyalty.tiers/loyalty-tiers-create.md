@@ -14,11 +14,11 @@ $client = (new Client())
 $loyaltyTiers = new LoyaltyTiers($client);
 
 $result = $loyaltyTiers->loyaltyTiersCreate(
-    code: '',
     labels: ,
     programId: '',
     active: true, // optional
     bonusPercent: 9.99, // optional
+    code: '', // optional
     externalId: '', // optional
     externalRefs: , // optional
     metadata: , // optional

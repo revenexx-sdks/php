@@ -49,6 +49,49 @@ class QuotesPricing extends Service
     }
 
     /**
+     * The follow-up backfill. Closes the open task of every decided or expired
+     * quote that still names one, and logs a task on the contact for every open
+     * quote whose follow-up customers does not know yet — one set before 1.2.0,
+     * or one whose task customers could not take at the time. An open task of the
+     * quote for that day is reused. Bounded (`limit`, default 25, at most 100
+     * quotes of each kind per call) and idempotent: a settled quote is not
+     * selected again, so repeated calls work through the rest. It also closes the
+     * task an open quote still holds as a pending close — a follow-up cleared
+     * while customers could not close its task. One quote whose task keeps
+     * failing holds up no other; a customers app that does not answer, or a run
+     * past its time budget (8 s), stops it (`stopped`). The hourly expiry sweep
+     * runs it too.
+     *
+     * @param ?int $limit
+     * @throws RevenexxException
+     * @return array
+     */
+    public function quotesPricingSyncFollowUps(?int $limit = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/quotes/follow-ups/sync'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Removes one position while its quote is `requested` or `in_review`, and
      * re-totals the quote. The last position stays: a quote with nothing on it is
      * declined or rejected instead.
@@ -84,14 +127,25 @@ class QuotesPricing extends Service
     /**
      * Sets or clears `follow_up_at` on an open quote and writes it to the
      * internal trail. The buyer is not told; nothing happens on the day by
-     * itself.
+     * itself. Where the quote names a contact, the follow-up is also a task with
+     * that due date on the contact in customers (`follow_up_event_id`), so the
+     * desk works one list of follow-ups and marks each done there. A task of this
+     * quote still open for the same day (and the same assignee, when one is
+     * named) is reused, so a retry logs nothing new; every other open task of the
+     * quote is closed, and a close that fails is named in the trail
+     * (`close_failed_event_ids`). Moving the day without an assignee keeps the
+     * one the task had. A new task is logged first: when customers refuses or
+     * cannot be reached, the quote is left as it was. A contact customers no
+     * longer knows keeps the day on the quote alone. Accepting the whole quote,
+     * declining, rejecting or expiring it closes the task.
      *
      * @param string $id
+     * @param ?string $assignee
      * @param ?string $followUpAt
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingFollowUp(string $id, ?string $followUpAt = null): array
+    public function quotesPricingFollowUp(string $id, ?string $assignee = null, ?string $followUpAt = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -101,6 +155,7 @@ class QuotesPricing extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+        $apiParams['assignee'] = $assignee;
         $apiParams['follow_up_at'] = $followUpAt;
 
         $apiHeaders = [];
@@ -242,22 +297,25 @@ class QuotesPricing extends Service
      * (or the discount on the list price, which moves it), its reason and the
      * lead time of one position, re-totals the line and the quote, and tells
      * nobody: no event, no trail entry, no status change. Allowed while the quote
-     * is `requested`, `in_review` or `quoted`; the buyer learns of it when the
-     * quote is sent through `POST /quotes/quotes/{id}/price`. A key left out
-     * keeps what it has; `null` clears it, and a position without a negotiated
-     * price counts at its list price.
+     * is `requested` or `in_review`; the buyer learns of it when the quote is
+     * sent through `POST /quotes/quotes/{id}/price`. A sent quote keeps the
+     * figures the buyer holds: it is priced again through that route, which
+     * leaves a revision. A key left out keeps what it has; `null` clears it, and
+     * a position without a negotiated price counts at its list price.
      *
      * @param string $id
      * @param string $itemId
      * @param ?float $discountPercent
+     * @param ?float $effectiveDiscountPercent
      * @param ?int $leadTimeDays
      * @param ?PriceReason $priceReason
      * @param ?float $quantity
      * @param ?float $quotedPrice
+     * @param ?float $unitPrice
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingItem(string $id, string $itemId, ?float $discountPercent = null, ?int $leadTimeDays = null, ?PriceReason $priceReason = null, ?float $quantity = null, ?float $quotedPrice = null): array
+    public function quotesPricingItem(string $id, string $itemId, ?float $discountPercent = null, ?float $effectiveDiscountPercent = null, ?int $leadTimeDays = null, ?PriceReason $priceReason = null, ?float $quantity = null, ?float $quotedPrice = null, ?float $unitPrice = null): array
     {
         $apiPath = str_replace(
             ['{id}', '{item_id}'],
@@ -269,6 +327,7 @@ class QuotesPricing extends Service
         $apiParams['id'] = $id;
         $apiParams['item_id'] = $itemId;
         $apiParams['discount_percent'] = $discountPercent;
+        $apiParams['effective_discount_percent'] = $effectiveDiscountPercent;
         $apiParams['lead_time_days'] = $leadTimeDays;
         $apiParams['price_reason'] = $priceReason;
 
@@ -276,6 +335,7 @@ class QuotesPricing extends Service
             $apiParams['quantity'] = $quantity;
         }
         $apiParams['quoted_price'] = $quotedPrice;
+        $apiParams['unit_price'] = $unitPrice;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

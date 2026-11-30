@@ -258,6 +258,21 @@ final class InventoriesStockTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodInventoriesStockMigrateProducts(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->inventoriesStock->inventoriesStockMigrateProducts(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodInventoriesStockDelete(): void
     {
 

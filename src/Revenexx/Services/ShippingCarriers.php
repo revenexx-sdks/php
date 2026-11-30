@@ -320,13 +320,16 @@ class ShippingCarriers extends Service
      * `status` off 'active' takes every method that ships with this carrier out
      * of POST /shipping/rates with a reason, which beats disabling each of them
      * and forgetting one; tracking links are deliberately not gated on it, so a
-     * retired carrier's old shipments stay resolvable. Editing `cutoff_time`,
-     * `handling_days` or `eta_days_min`/`max` MOVES THE PROMISED SHIP DATE of
-     * every method that states none of its own: the estimator adds the handling
-     * days, then one further day when the cut-off has already passed at the
-     * instant being evaluated — compared at or after, in UTC, and as calendar
-     * days that do not skip a weekend. Two rows of this tenant may not share
-     * `code` or `external_id` — that is the 409.
+     * retired carrier's old shipments stay resolvable. Editing `cutoff_time` or
+     * `handling_days` MOVES THE PROMISED SHIP DATE of every method that ships
+     * with this carrier: the estimator adds the handling days, then one further
+     * day when the cut-off has already passed at the instant being evaluated —
+     * compared at or after, in UTC, and as calendar days that do not skip a
+     * weekend. Editing `eta_days_min`/`max` leaves the ship date where it is and
+     * moves the DELIVERY WINDOW instead (`earliest` / `latest` are the ship date
+     * plus those transit days) of every method that states no ETA of its own. Two
+     * rows of this tenant may not share `code` or `external_id` — that is the
+     * 409.
      *
      * @param string $id
      * @param ?string $code

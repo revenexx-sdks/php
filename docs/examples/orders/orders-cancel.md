@@ -15,5 +15,6 @@ $orders = new Orders($client);
 $result = $orders->ordersCancel(
     id: '',
     cancelledBy: 'service-desk', // optional
+    cancelledByOther: 'Außendienst Süd', // optional
     reason: 'Customer withdrew the order' // optional
 );```

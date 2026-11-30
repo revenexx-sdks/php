@@ -34,7 +34,7 @@ POST https://api.revenexx.com/v1/forms
 
 ** A form is born a `draft` and stays off the storefront until somebody moves it to `live`, so creating one is safe: the cover BFF resolves live forms only, and nothing renders until the status says it may. `definition` may be omitted entirely — the row is then the empty shell the Form Builder fills in.
 
-`slug` is the one field that is not free. It is unique per tenant and it is what a storefront resolves a form by, so a create that reuses one is a 409 rather than a second form answering to the same page — and the collision is often with a form the caller has never opened. `name` is operator-facing only and may be anything.
+`slug` is the one field that is not free. It is unique per tenant and it is what a storefront resolves a form by, so a create that reuses one is a 409 rather than a second form answering to the same page — and the collision is often with a form the caller has never opened. Since 4.1.0 it may be left out: the app then makes one from `name` and appends `-2`, `-3` … until it is free, so only a slug the caller names can collide. `name` is operator-facing only and may be anything.
 
 An unbounded definition is a storefront page nobody can load, so the tenant sets a ceiling on how many named inputs one form may declare. Only nodes carrying a non-empty `name` count against it: a form with twenty paragraphs of legal text and three inputs is a three-field form. A definition over the ceiling is a 422 and not a 400 — the payload is well formed and would have been accepted under a higher limit — and the body names both the count and the limit. **
 
@@ -53,9 +53,24 @@ On the way IN a node is any object: this is unconstrained jsonb, FormKit owns th
 | lead_stage | string | The contact stage a sender is filed at in the customers app: a person not known yet is created at this stage, a subscriber (or a bare contact nobody placed) is moved to it, anybody further along is left where they are. Default 'lead'; a newsletter form says 'subscriber'; null means the form files no contact at all (an RMA form, a job application). |  |
 | metadata | object | Free-form metadata on the FORM, which this app neither reads nor writes: yours to key however an integration needs, stored and returned verbatim. (The metadata this app does write is on a SUBMISSION — see `FormSubmissionMetadata`.) |  |
 | name | string | What this form is called in the Cockpit's form list. Operator-facing only — the storefront never renders it, so renaming a form breaks no page. |  |
-| settings | object | Submit label, success message, per-form notify email, post-submit actions, translations — see the `FormSettings` schema for every key that is read. Unconstrained jsonb on the way in: nothing here is required and no key is refused. |  |
-| slug | string | URL-safe identifier, unique per tenant. This is the name a storefront resolves a form by (`GET /v1/forms?slug=contact&status=live&limit=1`), so it is part of the page's contract: changing it changes which form a page renders. Lower-case letters, digits and inner hyphens. Taken already? That is the 409 — one slug answers for one form. |  |
+| settings | object | Submit label, success message, the form's own recipient, and the keys the Cockpit's Form Builder writes (locales, default_locale, event_name, i18n, actions) — see the `FormSettings` schema for what each is read by. Any other key is refused with 400 `unknown_setting` naming it; a value of the wrong type with 400 `invalid_setting`; a `notify_email` that is not an e-mail address with 400 `invalid_recipient`. Nothing is required. |  |
+| slug | string | URL-safe identifier, unique per tenant. This is the name a storefront resolves a form by (`GET /v1/forms?slug=contact&status=live&limit=1`), so it is part of the page's contract: changing it changes which form a page renders. Lower-case letters, digits and inner hyphens. Taken already? That is the 409 — one slug answers for one form. Optional on a create: left out, it is made from `name` — lowercase, umlauts spelled out, every other run of characters a hyphen — with `-2`, `-3` … appended when that slug is taken. |  |
 | status | string | Lifecycle. `draft` while it is being built; `live` once the storefront may render it — the cover BFF resolves live forms only, so a draft is a 404 on the storefront and never a broken page; `archived` for a form that is kept for its submissions but no longer offered. Default 'draft'. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/forms/blocks
+```
+
+** The building blocks a Form Builder palette inserts as they are: the consent checkbox first, then the e-mail input it needs beside it.
+
+The consent block is a FormKit checkbox carrying `consent: { subscription_type, channel }` — the node that makes a submission a sign-up request to the consent app. Its words are German, with English as a form translation in the shape `settings.i18n` keeps. It signs up for `newsletter` by e-mail unless `subscription_type` names another code of the consent app. Saved without an e-mail or phone input, a form with it is refused with 422 `invalid_consent_field`, so `requires` names the e-mail block. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| subscription_type | string | The subscription type the consent block signs up for. Default `newsletter`. |  |
 
 
 ```http request
@@ -64,9 +79,9 @@ POST https://api.revenexx.com/v1/forms/defaults
 
 ** Every tenant starts with one sample form so the Form Builder is never empty and there is a live render and submit target from the first minute — the `contact` slug the read examples throughout this document resolve against.
 
-Normally nobody calls it. The same seeding runs on `app.installed`, so a tenant that has had the app for more than a moment already has the sample; this route is the manual re-run, for a tenant installed before the sample existed or one that removed it and wants it back.
+Normally nobody calls it. The same seeding runs on `app.installed`, so a tenant that has had the app for more than a moment already has the sample.
 
-It is idempotent, and keyed on the SLUG rather than on content: a slug that is already taken is left exactly as it stands, so a sample form the merchant has since rewritten is never overwritten and a second call creates nothing at all. The answer says which of the two happened, slug by slug — `created` names what this call wrote, `existing` what was already there — and on a settled tenant `created` is empty. **
+It seeds ONCE per tenant (4.0.0). The sample is created as a draft, and the app records that it did; a sample the merchant has rewritten is never overwritten, and one the merchant deleted is not put back — by this call or by a reinstall. A tenant that holds any form or submission already counts as seeded. The answer says what happened, slug by slug: `created` names what this call wrote, `existing` what is still there, `withheld` a sample seeded before and since deleted. **
 
 
 ```http request
@@ -92,6 +107,7 @@ Paging is `limit`/`offset` with a single-column `order`: the default page is 50,
 | page_url | string | Filter to one page, by its exact URL. |  |
 | campaign_ref | string | Filter to the submissions one campaign brought in. |  |
 | lead_stage | string | Filter to the submissions filed at one contact stage. |  |
+| is_preview | boolean | Filter to the test submissions sent from a form preview (`?is_preview=true`), or to the real ones (`?is_preview=false`). |  |
 | created_at | string | Filter to submissions that arrived at EXACTLY this instant. Equality, not a range, so this is not how a date span is read — sort (`order=created_at.desc`) and page for that, and use POST /forms/submissions/prune for anything age-based. |  |
 | updated_at | string | Filter to submissions last written at EXACTLY this instant — the same equality-not-range caveat as `created_at`. |  |
 | limit | integer | Page size. Default 50; a value above 200 is clamped to 200 rather than refused, and `page.limit` says what was applied. |  |
@@ -105,9 +121,11 @@ POST https://api.revenexx.com/v1/forms/submissions
 
 ** The storefront's path, and the moment a lead enters the platform. A stored submission emits `form.submitted` onto the tenant event bus with the row itself as the payload — that is the event an Integration Studio workflow or a notification email listens to, and it is the only event this app raises about a submission. A call that is refused therefore leaves no trace anywhere: no row, and no automation that ever hears about it.
 
-Only a `live` form accepts submissions: a draft is still being built and an archived form is no longer offered, so either is a 422 and nothing is stored. A submission arrives `new` — or `spam` when the honeypot caught it — and is filed under its form's own slug; a body that names a `status` or a `form_slug` is not refused, and neither is read. Triage is the inbox's, and which form collected a lead is the form's.
+Only a `live` form accepts submissions: a draft is still being built and an archived form is no longer offered, so either is a 422 and nothing is stored. The exception is a preview: a draft accepts a submission that carries `preview_token`, a valid grant for that form from `POST /v1/forms/{id}/preview-grant`. It is recorded with `is_preview: true`, announced like any other, files no contact and signs nobody up. An archived form refuses it all the same. A submission arrives `new` — or `spam` when the honeypot caught it — and is filed under its form's own slug; a body that names a `status` or a `form_slug` is not refused, and neither is read. Triage is the inbox's, and which form collected a lead is the form's.
 
 It is also the only moment anything is known about a submission, so the tenant's policy is applied here. If honeypot_field names a decoy and the submission filled it in, the field is stripped — it is a trap, not an answer the visitor gave, so it never reaches `data` — and spam_handling (flag | reject) decides between storing the row as 'spam' and refusing outright with 422.
+
+The answers are checked against the form's own definition (4.0.0): every key in `data` has to be the `name` of one of its inputs, every input whose `validation` says `required` has to be answered — unless it carries an `if` condition this app does not evaluate — and a value has to have the shape of its input type, as far as the type is one whose shape is unambiguous. An input type this app does not know takes any value. The honeypot decoy is stripped before the check, so it is never an unknown field.
 
 The notification recipient is resolved once, here: the form's own notify_email, else the tenant's, stamped into metadata.notify_email with metadata.notify_source naming which of the two won. It is resolved at insert rather than at delivery because the row IS the event payload — a workflow reads the address off the event instead of re-resolving a form's settings that may since have changed. **
 
@@ -115,6 +133,7 @@ The notification recipient is resolved once, here: the form's own notify_email, 
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| attribution | object | Create only: where the visitor came from — the storefront's attribution object, the same one a cart carries (UTM values, `click_id` with its `click_id_kind`, `consent: { ads, analytics, policy_version, purposes? }`). An unknown key, a click id without its kind or a malformed value is refused with 400 and the field named; nothing is stored then. Stored as `attribution`, and handed with each ticked consent to the consent app. |  |
 | campaign_ref | string | Create only: the campaign the visitor came through, when the storefront resolved one from the UTM campaign. Used only when the form itself belongs to no campaign. |  |
 | data | object | What the visitor typed — the substance of the submission, and the reason this row is the payload of `form.submitted`.
 
@@ -128,7 +147,8 @@ Two values are NOT here: the honeypot field, if the tenant configured one, is st
 | locale | string | Create only: the language the visitor read the form in — handed to the consent app for the confirmation mail. |  |
 | metadata | object | Free-form metadata, yours to key as an integration needs. The resolved notification recipient is merged OVER it at insert, so `notify_email` and `notify_source` sent here are overwritten — see the `FormSubmissionMetadata` schema. |  |
 | page_url | string | Create only: the page the form was sent from. Stored as `page_url`. |  |
-| source | string | Where the submission came from. The storefront sends the `window.location.pathname` of the page that carried the form, so this is normally a path rather than an absolute URL; any other surface (an app, an import) puts its own name here. Null when the caller sent none. |  |
+| preview_token | string | Create only: the token of a preview grant from `POST /v1/forms/{id}/preview-grant`. With a valid one for this form, a draft form accepts the submission and it is recorded as a test submission (`is_preview: true`). A token that is expired, unknown or issued for another form is refused with 422, on a live form too. Not stored on the submission. |  |
+| source | string | Where the submission came from. The storefront sends the `window.location.pathname` of the page that carried the form, so this is normally a path rather than an absolute URL; any other surface (an app, an import) puts its own name here. Null when the caller sent none. At most 2048 characters; a longer one is refused with 400 `source_too_long`. |  |
 | user_agent | string | Create only: the visitor's browser, handed to the consent app with the opt-in and NOT stored on the submission. |  |
 
 
@@ -144,7 +164,7 @@ The sweep is TENANT-WIDE and cannot be narrowed to a market. A submission carrie
 
 `submission_retention_days` is per market, because a retention period is a legal answer and the law is territorial. The floor this sweep applies is therefore the STRICTEST one in the tenant — the longest value configured anywhere, baseline or market — and not the one the calling market sees. `retention_days` reports it and `retention_market` names whose it was. The consequence worth knowing: one market cannot prune on a shorter schedule than another market promised, because the one sweep would take both markets' rows.
 
-The floor is established, never assumed. If the tenant's markets cannot be listed, or a settings read falls back to its declared defaults (which for retention is 0 — no floor at all), the answer is 503 and nothing is deleted. **
+The floor is established, never assumed. If the tenant's markets cannot be listed, or a settings read falls back to its declared defaults (which for retention is 0 — no floor at all), or a stored retention value is not a number of days within its bounds (4.0.0), the answer is 503 and nothing is deleted. **
 
 ### Parameters
 
@@ -152,6 +172,7 @@ The floor is established, never assumed. If the tenant's markets cannot be liste
 | --- | --- | --- | --- |
 | dry_run | boolean | Default TRUE. Nothing is deleted until this is explicitly false. |  |
 | form_slug | string | Narrow the sweep to one form. |  |
+| is_preview | boolean | True narrows the sweep to test submissions from a form preview, and the floor is then preview_retention_days (default 7) instead of the strictest submission_retention_days: nobody's enquiry is in a test submission, so no market's promise binds it. False narrows it to real submissions under the usual floor. Omitted, the sweep takes both under the usual floor. |  |
 | older_than_days | integer | Age threshold. Omit to use the retention floor. A value BELOW the floor is raised to it — the setting is the floor, not a default, and the floor is the LONGEST submission_retention_days configured anywhere in the tenant (see the operation description). |  |
 | status | string | Narrow the sweep to one inbox status, e.g. 'spam'. |  |
 
@@ -217,8 +238,25 @@ Two values are NOT here: the honeypot field, if the tenant configured one, is st
 | form_id | string | The form this submission was made against. It is resolved at insert, so an id no form in this tenant holds is a 404 and nothing is stored — a submission with no form is a lead nobody can read. Required on a create: it is the only thing that says which form was filled in. |  |
 | form_slug | string | The form's slug as it stood when this submission arrived, copied onto the row: the inbox filters by form without a join, and a submission still says which form collected it after that form has been renamed. It does not outlive a DELETED form — the foreign key cascades and takes the submission with it. A create always copies the form's own slug; a body cannot name another. Changeable only where submission_edit allows a rewrite. |  |
 | metadata | object | Free-form metadata, yours to key as an integration needs. The resolved notification recipient is merged OVER it at insert, so `notify_email` and `notify_source` sent here are overwritten — see the `FormSubmissionMetadata` schema. |  |
-| source | string | Where the submission came from. The storefront sends the `window.location.pathname` of the page that carried the form, so this is normally a path rather than an absolute URL; any other surface (an app, an import) puts its own name here. Null when the caller sent none. |  |
+| source | string | Where the submission came from. The storefront sends the `window.location.pathname` of the page that carried the form, so this is normally a path rather than an absolute URL; any other surface (an app, an import) puts its own name here. Null when the caller sent none. At most 2048 characters; a longer one is refused with 400 `source_too_long`. |  |
 | status | string | Inbox triage. `new` until somebody opens it, then `read`, and `archived` once it is dealt with. `spam` is set by code in exactly one place — the honeypot, and only while the tenant's spam_handling is 'flag'; under 'reject' the submission is never stored at all. Default 'new'. Moves freely between the four in any direction, including back to 'new' — an inbox re-opens what it filed. Not settable on a create: a submission arrives 'new', or 'spam' when the honeypot caught it. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/forms/summary
+```
+
+** For the Cockpit's marketing start page „Was steht an?“: real submissions of the last 30 days (neither test submissions nor spam) as a KPI against the 30 days before, with how many are unread; submissions nobody has looked at and drafts worked on in the last 30 days that are not published as things that need attention. A form has no date to plan, so `upcoming` is always empty.
+
+Every figure is one count. Plain strings in the language of `lang` or Accept-Language (de unless en). The `from`/`to` window the start page sends is accepted and has no effect. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the texts; Accept-Language otherwise. |  |
+| from | string | Start of the start page's window; not used. |  |
+| to | string | End of the start page's window; not used. |  |
 
 
 ```http request
@@ -255,9 +293,9 @@ DELETE https://api.revenexx.com/v1/forms/{id}
 
 ** Deleting a form deletes every submission it ever received.
 
-`submissions.form_id` is ON DELETE CASCADE — the one foreign key on this app's tables — so the inbox goes with the form, in the database, permanently. Nothing is archived on the way out, no event is emitted for the submissions that vanish, and there is no soft delete in this app to recover them from. A submission is an end user's data, which is why this is the first sentence rather than a footnote.
+`submissions.form_id` is ON DELETE CASCADE, so the inbox goes with the form, in the database, permanently. The form's preview grants go with it too. Nothing is archived on the way out, no event is emitted for the submissions that vanish, and there is no soft delete in this app to recover them from. A submission is an end user's data, which is why this is the first sentence rather than a footnote.
 
-That is what the tenant setting form_delete_policy (block | archive | cascade, default 'block') stands in front of: REFUSE with 409 and the count, ARCHIVE the form and keep everything, or CASCADE on purpose. A form with no submissions always deletes, under every policy.
+That is what the tenant setting form_delete_policy (block | archive | cascade, default 'block') stands in front of: REFUSE with 409 and the count, ARCHIVE the form and keep everything, or CASCADE on purpose. A form with no submissions always deletes, under every policy. Under 'archive', a form that is ALREADY archived is deleted for good with its submissions (4.0.0): archiving answered the first delete, and a second one asks for the form and its inbox to go.
 
 That setting is the one in this app with ONE value for the whole tenant. The other six are per-market, because what they decide is market-local; this one is not, so `X-Revenexx-Market` does not change the answer this route gives. A market that could set 'cascade' for itself would be deleting leads that belong to markets which had said 'block'.
 
@@ -295,6 +333,8 @@ PUT https://api.revenexx.com/v1/forms/{id}
 
 ** A partial update over everything a create may set — `definition`, `settings`, `status`, `name`, `slug`, `metadata` — where an omitted field keeps the value it has. It is the write behind the Form Builder's save, and equally behind the one-field change that publishes a form by moving `status` from `draft` to `live`. `updated_at` is stamped on every call, so it is the column an editor sorts by.
 
+An editor may send the whole record back. `id`, `created_at` and `updated_at` in the body are ignored rather than refused, so a save that echoes the stored form works; a body that carries nothing else is an empty change. An `id` other than the path's, or a `tenant_id` other than the request's, is not an echo: it is refused with 400 and the code `store_owned_field`, naming the field.
+
 The same field ceiling applies as on the create, or a form would simply grow past it later: the tenant's `max_form_fields` is counted over the nodes of the NEW `definition` that carry a non-empty `name`, and a definition above it is refused with 422 rather than stored truncated.
 
 Moving `slug` is the edit to think about twice. It is unique per tenant, so a rename onto a slug another form holds is a 409 — but it is the rename that SUCCEEDS that changes behaviour, because the slug is how a storefront page resolves this form: change it and the page naming the old one resolves nothing. The submissions already collected are unaffected either way; each keeps the slug it arrived under in its own `form_slug`, which is exactly what that copy is for. **
@@ -315,7 +355,118 @@ On the way IN a node is any object: this is unconstrained jsonb, FormKit owns th
 | lead_stage | string | The contact stage a sender is filed at in the customers app: a person not known yet is created at this stage, a subscriber (or a bare contact nobody placed) is moved to it, anybody further along is left where they are. Default 'lead'; a newsletter form says 'subscriber'; null means the form files no contact at all (an RMA form, a job application). |  |
 | metadata | object | Free-form metadata on the FORM, which this app neither reads nor writes: yours to key however an integration needs, stored and returned verbatim. (The metadata this app does write is on a SUBMISSION — see `FormSubmissionMetadata`.) |  |
 | name | string | What this form is called in the Cockpit's form list. Operator-facing only — the storefront never renders it, so renaming a form breaks no page. |  |
-| settings | object | Submit label, success message, per-form notify email, post-submit actions, translations — see the `FormSettings` schema for every key that is read. Unconstrained jsonb on the way in: nothing here is required and no key is refused. |  |
+| settings | object | Submit label, success message, the form's own recipient, and the keys the Cockpit's Form Builder writes (locales, default_locale, event_name, i18n, actions) — see the `FormSettings` schema for what each is read by. Any other key is refused with 400 `unknown_setting` naming it; a value of the wrong type with 400 `invalid_setting`; a `notify_email` that is not an e-mail address with 400 `invalid_recipient`. Nothing is required. |  |
 | slug | string | URL-safe identifier, unique per tenant. This is the name a storefront resolves a form by (`GET /v1/forms?slug=contact&status=live&limit=1`), so it is part of the page's contract: changing it changes which form a page renders. Lower-case letters, digits and inner hyphens. Taken already? That is the 409 — one slug answers for one form. |  |
 | status | string | Lifecycle. `draft` while it is being built; `live` once the storefront may render it — the cover BFF resolves live forms only, so a draft is a 404 on the storefront and never a broken page; `archived` for a form that is kept for its submissions but no longer offered. Default 'draft'. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/forms/{id}/after-submit
+```
+
+** What a submission to this form sets off, in plain words and in order — worded from the stored form alone, in the caller's language (`Accept-Language`: English when asked for, German otherwise).
+
+`steps` is a checklist: the thank-you text, the recipient the submission is reported to (the form's own, else the tenant's fallback), the contact the sender is filed as, one step per consent field (a double opt-in into the mailing list for its subscription type) and the campaign. What the form does is `state: ok`; a gap the merchant can close — a draft, no thank-you text, no recipient, no consent field, a contact stage with no e-mail or phone input — is `state: warning` with an `action` (`route`, `label`) leading to where it is closed.
+
+`elsewhere` names what other areas may do with a submission — an audience with a rule on this form, an automation starting on `form.submitted` — as hints: they are decided there and not known here. `advanced` holds the technical facts the screens used to lead with: the event, a custom event name, where the recipient comes from and the storefront hand-offs (webhook, entity). **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The form, by id. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/forms/{id}/checklist
+```
+
+** "Ready to go?" for one form, in the caller's language: `ready` and one item per thing a form needs — fields that ask something, an e-mail or phone input beside a consent field, a consent field, a thank-you text, a recipient, and the status.
+
+`state` is `ok`, `warning` (shown, does not block) or `error` (blocks: no field asks anything, or a consent field nobody can be written to). An empty value is never `ok`. A gap carries an `action` (`label`, `route`) leading to where it is closed. The list is advisory: publishing a form refuses none of it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The form, by id. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/forms/{id}/figures
+```
+
+** Submissions in the last 30 days against the 30 days before, and how many of the recent ones ticked a consent — test submissions and spam left out and counted as left out. In the caller's language.
+
+`rows` is a bar list (`label`, `value`, `display`, `sub`, `share`, a `footer` row for what was left out). The figures count at most the newest 5,000 submissions of the 60 days. `orders` is null: the orders that followed a submission are not counted yet. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The form, by id. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/forms/{id}/preview-grant
+```
+
+** A short-lived token that lets this form be test-submitted before it is live. A draft form refuses every submission; a submission that carries this token in `preview_token` is accepted and recorded as a test submission (`is_preview: true`), so an operator can try a form end to end, notifications included, before publishing it.
+
+The token is bound to this one form and expires after `ttl_hours` (default 72, at most 168). It is the only trusted sign of a preview this API has: identity headers do not reach the app and anything else in a body is the caller's own word. Hand it only to the preview, never to a public page. An archived form takes no submissions, preview or not, so it gets no grant.
+
+A grant ends with its expiry, with its form — deleting the form deletes its grants — or when it is revoked: `GET /v1/forms/{id}/preview-grants` lists a form's grants and `DELETE /v1/forms/{id}/preview-grants/{grant_id}` revokes one. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The form, by id. |  |
+| ttl_hours | integer | How long the token is valid, in hours. Default 72. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/forms/{id}/preview-grants
+```
+
+** Every preview grant issued for this form, newest first, live or expired — so an operator can see who handed out a test link and until when, and revoke one that should not run its course.
+
+A listed grant never carries its token. The token is what lets a draft be test-submitted, and it is shown once, in the answer that issues it; a list is read far more widely than a grant is issued. `expired` says whether the grant still opens the form. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The form, by id. |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/forms/{id}/preview-grants/{grant_id}
+```
+
+** Ends one preview grant before it expires. From this answer on, a submission carrying its token is refused with 422 `preview_grant_invalid`, as a token nobody issued is.
+
+Test submissions already recorded under the grant stay: they are cleared by the retention sweep on the test-submission period, or one by one. Revoking is permanent; issue a new grant for a new test. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The form, by id. |  |
+| grant_id | string | **Required** The id of the grant, from the list or from the answer that issued it. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/forms/{id}/share
+```
+
+** How this form is put on a storefront page, and the slug and preview facts that belong with sharing rather than beside Save. In the caller's language.
+
+A form is embedded through the Experience Studio's Form block, which names it by `slug`; only a `live` form is `embeddable`. `link` is null: the storefront offers no page of its own per form, so there is no address to hand out. `preview_grants_active` counts the preview links that still open the form — never their tokens, which are shown once when issued (`POST /v1/forms/{id}/preview-grant`). **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The form, by id. |  |
 

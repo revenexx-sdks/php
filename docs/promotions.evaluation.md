@@ -68,6 +68,20 @@ POST https://api.revenexx.com/v1/promotions/evaluate
 
 
 ```http request
+GET https://api.revenexx.com/v1/promotions/products
+```
+
+** The read a product page, a listing tile and a cart line make: for each SKU or product id, the promotions running now that mark it — by naming it, or through an effect that selects it — with their label, name and end. Only offers every shopper can get are named: a promotion that needs a code, names a channel, segment, role or market, or asks about the buyer is left out, because this answer is cached for the tenant, not the buyer. A "while in stock" promotion leaves out a product inventories reports with nothing available. Writes nothing and prices nothing; whether a promotion actually reduces a price is `POST /promotions/evaluate`. Answered from the gateway cache for up to five minutes. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| skus | string | Comma-separated SKUs. At most 200. |  |
+| product_ids | string | Comma-separated product ids. At most 200. |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/promotions/vocabularies
 ```
 

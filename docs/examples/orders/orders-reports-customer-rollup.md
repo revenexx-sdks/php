@@ -15,6 +15,7 @@ $orders = new Orders($client);
 
 $result = $orders->ordersReportsCustomerRollup(
     asOf: '2026-01-01T12:00:00Z', // optional
+    contactIds: [], // optional
     cursor: '', // optional
     organizationIds: [], // optional
     statuses: [OrderStatus::PENDING()] // optional

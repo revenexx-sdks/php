@@ -95,14 +95,19 @@ class CustomersOrganizations extends Service
     }
 
     /**
-     * A postal address used for billing or for shipping, owned by exactly one of
-     * the two parties: an organization (the company address everyone in it may
-     * use) or a contact (a private one only that person uses). Both owner columns
-     * are nullable and exactly one is set — sending both, or neither, is
-     * refused. Every address this tenant holds, filterable by owner
-     * (`organization_id`, `contact_id`), by `type` and by any other column. It is
-     * how the addresses tab of a company or a person is filled; the page is
-     * `limit`/`offset`/`order`.
+     * A postal address used for billing or for shipping, owned by an organization
+     * (the company address everyone in it may use), a contact (a private one only
+     * that person uses), or both: a person's address inside their company. Both
+     * owner columns are nullable and at least one is set. Sending neither is
+     * refused (`address_owner_required`), and so is sending both when the contact
+     * belongs to another organization (`contact_not_in_organization`). Every
+     * address this tenant holds, filterable by owner (`organization_id`,
+     * `contact_id`), by `type` and by any other column. It is how the addresses
+     * tab of a company or a person is filled; the page is
+     * `limit`/`offset`/`order`. A SALES REP is answered only the addresses of the
+     * organizations they cover (`organization_id`): an address held by a contact
+     * alone, or by an uncovered organization, is absent from a list and a 404 at
+     * its address.
      *
      * @param ?string $id
      * @param ?string $organizationId
@@ -313,17 +318,19 @@ class CustomersOrganizations extends Service
     }
 
     /**
-     * A postal address used for billing or for shipping, owned by exactly one of
-     * the two parties: an organization (the company address everyone in it may
-     * use) or a contact (a private one only that person uses). Both owner columns
-     * are nullable and exactly one is set — sending both, or neither, is
-     * refused. `type` names one of this tenant's own address types — billing
-     * and shipping are seeded, and a merchant may add a works entrance or a
-     * central accounts office without a release of this app. `is_default` picks
-     * the one a checkout should preselect for that owner and that type. `country`
-     * is the only field a create cannot omit; everything else is optional or
-     * defaulted by the database. Two rows of this tenant may not share
-     * `external_id` (while external_id IS NOT NULL).
+     * A postal address used for billing or for shipping, owned by an organization
+     * (the company address everyone in it may use), a contact (a private one only
+     * that person uses), or both: a person's address inside their company. Both
+     * owner columns are nullable and at least one is set. Sending neither is
+     * refused (`address_owner_required`), and so is sending both when the contact
+     * belongs to another organization (`contact_not_in_organization`). `type`
+     * names one of this tenant's own address types — billing and shipping are
+     * seeded, and a merchant may add a works entrance or a central accounts
+     * office without a release of this app. `is_default` picks the one a checkout
+     * should preselect for that owner and that type. `country` is the only field
+     * a create cannot omit; everything else is optional or defaulted by the
+     * database. Two rows of this tenant may not share `external_id` (while
+     * external_id IS NOT NULL).
      *
      * @param ?string $addressLine1
      * @param ?string $addressLine2
@@ -450,14 +457,15 @@ class CustomersOrganizations extends Service
     }
 
     /**
-     * A postal address used for billing or for shipping, owned by exactly one of
-     * the two parties: an organization (the company address everyone in it may
-     * use) or a contact (a private one only that person uses). Both owner columns
-     * are nullable and exactly one is set — sending both, or neither, is
-     * refused. Removes the address. Orders already placed keep the address they
-     * were placed with; nothing in this app reaches back. Deleting one takes
-     * every `contact_points` row that points at it with it — the foreign keys
-     * decide, not this route.
+     * A postal address used for billing or for shipping, owned by an organization
+     * (the company address everyone in it may use), a contact (a private one only
+     * that person uses), or both: a person's address inside their company. Both
+     * owner columns are nullable and at least one is set. Sending neither is
+     * refused (`address_owner_required`), and so is sending both when the contact
+     * belongs to another organization (`contact_not_in_organization`). Removes
+     * the address. Orders already placed keep the address they were placed with;
+     * nothing in this app reaches back. Deleting one takes every `contact_points`
+     * row that points at it with it — the foreign keys decide, not this route.
      *
      * @param string $id
      * @throws RevenexxException
@@ -485,11 +493,16 @@ class CustomersOrganizations extends Service
     }
 
     /**
-     * A postal address used for billing or for shipping, owned by exactly one of
-     * the two parties: an organization (the company address everyone in it may
-     * use) or a contact (a private one only that person uses). Both owner columns
-     * are nullable and exactly one is set — sending both, or neither, is
-     * refused. One address by id, whichever of the two owners it hangs off.
+     * A postal address used for billing or for shipping, owned by an organization
+     * (the company address everyone in it may use), a contact (a private one only
+     * that person uses), or both: a person's address inside their company. Both
+     * owner columns are nullable and at least one is set. Sending neither is
+     * refused (`address_owner_required`), and so is sending both when the contact
+     * belongs to another organization (`contact_not_in_organization`). One
+     * address by id, whichever of the two owners it hangs off. A SALES REP is
+     * answered only the addresses of the organizations they cover
+     * (`organization_id`): an address held by a contact alone, or by an uncovered
+     * organization, is absent from a list and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -517,14 +530,17 @@ class CustomersOrganizations extends Service
     }
 
     /**
-     * A postal address used for billing or for shipping, owned by exactly one of
-     * the two parties: an organization (the company address everyone in it may
-     * use) or a contact (a private one only that person uses). Both owner columns
-     * are nullable and exactly one is set — sending both, or neither, is
-     * refused. A partial update — send only what changes. An empty body is
-     * refused rather than answered as a no-op, so a client that built the wrong
-     * patch finds out. Two rows of this tenant may not share `external_id` (while
-     * external_id IS NOT NULL).
+     * A postal address used for billing or for shipping, owned by an organization
+     * (the company address everyone in it may use), a contact (a private one only
+     * that person uses), or both: a person's address inside their company. Both
+     * owner columns are nullable and at least one is set. Sending neither is
+     * refused (`address_owner_required`), and so is sending both when the contact
+     * belongs to another organization (`contact_not_in_organization`). A partial
+     * update — send only what changes. An empty body is refused rather than
+     * answered as a no-op, so a client that built the wrong patch finds out; a
+     * body that only repeats the record — a read sent back unchanged — is
+     * answered 200 with the record and writes nothing. Two rows of this tenant
+     * may not share `external_id` (while external_id IS NOT NULL).
      *
      * @param string $id
      * @param ?string $addressLine1
@@ -913,10 +929,11 @@ class CustomersOrganizations extends Service
      * one point per company and kind is flagged as the one to use. A partial
      * update — send only what changes. The owning company is fixed (the flag is
      * scoped by it, so moving a point between companies would move an invariant
-     * with it) and an empty body is refused. A flag MOVES rather than switching
-     * off: send `is_primary` on the point that should take over, because a kind
-     * with points and no flag is a question with no answer. Two rows of this
-     * tenant may not share the combination of `organization_id` + `kind` (while
+     * with it) and an empty body is refused, while a body that only repeats the
+     * record is answered 200 with it. A flag MOVES rather than switching off:
+     * send `is_primary` on the point that should take over, because a kind with
+     * points and no flag is a question with no answer. Two rows of this tenant
+     * may not share the combination of `organization_id` + `kind` (while
      * is_primary) or `external_id` (while external_id IS NOT NULL).
      *
      * @param string $id
@@ -1279,13 +1296,17 @@ class CustomersOrganizations extends Service
      * `limit`/`offset`/`order` — including the two that are constantly
      * confused: `status` is ACCESS (active or blocked) and `lifecycle_stage` is
      * the sales PIPELINE, so filtering the wrong one answers with the wrong
-     * companies rather than with an error.
+     * companies rather than with an error. A SALES REP (a caller the rep portal
+     * asserts) is answered only the organizations they cover in sales-reps: an
+     * uncovered one is absent from a list and its total, and a 404 at its
+     * address.
      *
      * @param ?string $id
      * @param ?string $name
      * @param ?string $vatId
      * @param ?string $branche
      * @param ?string $customerNumber
+     * @param ?string $claimedCustomerNumber
      * @param ?CustomersOrganizationsListStatus $status
      * @param ?string $blockReason
      * @param ?string $blockNote
@@ -1330,7 +1351,7 @@ class CustomersOrganizations extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsList(?string $id = null, ?string $name = null, ?string $vatId = null, ?string $branche = null, ?string $customerNumber = null, ?CustomersOrganizationsListStatus $status = null, ?string $blockReason = null, ?string $blockNote = null, ?string $blockedAt = null, ?string $blockedBy = null, ?string $lifecycleStage = null, ?string $paymentTerms = null, ?CreditLimitMode $creditLimitMode = null, ?float $creditLimit = null, ?float $balance = null, ?float $balanceDue = null, ?float $creditAvailable = null, ?int $creditUtilisation = null, ?string $priceList = null, ?ShippingAdvice $shippingAdvice = null, ?string $locationCode = null, ?bool $deliveryBlock = null, ?string $deliveryBlockReason = null, ?string $deliveryBlockedAt = null, ?string $deliveryBlockedBy = null, ?string $primaryContactId = null, ?string $parentOrganizationId = null, ?string $city = null, ?string $accountManagerName = null, ?float $revenue365d = null, ?string $lastOrderAt = null, ?string $externalTeamId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function customersOrganizationsList(?string $id = null, ?string $name = null, ?string $vatId = null, ?string $branche = null, ?string $customerNumber = null, ?string $claimedCustomerNumber = null, ?CustomersOrganizationsListStatus $status = null, ?string $blockReason = null, ?string $blockNote = null, ?string $blockedAt = null, ?string $blockedBy = null, ?string $lifecycleStage = null, ?string $paymentTerms = null, ?CreditLimitMode $creditLimitMode = null, ?float $creditLimit = null, ?float $balance = null, ?float $balanceDue = null, ?float $creditAvailable = null, ?int $creditUtilisation = null, ?string $priceList = null, ?ShippingAdvice $shippingAdvice = null, ?string $locationCode = null, ?bool $deliveryBlock = null, ?string $deliveryBlockReason = null, ?string $deliveryBlockedAt = null, ?string $deliveryBlockedBy = null, ?string $primaryContactId = null, ?string $parentOrganizationId = null, ?string $city = null, ?string $accountManagerName = null, ?float $revenue365d = null, ?string $lastOrderAt = null, ?string $externalTeamId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1358,6 +1379,10 @@ class CustomersOrganizations extends Service
 
         if (!is_null($customerNumber)) {
             $apiParams['customer_number'] = $customerNumber;
+        }
+
+        if (!is_null($claimedCustomerNumber)) {
+            $apiParams['claimed_customer_number'] = $claimedCustomerNumber;
         }
 
         if (!is_null($status)) {
@@ -1553,9 +1578,11 @@ class CustomersOrganizations extends Service
      * (while external_id IS NOT NULL).
      *
      * @param string $name
+     * @param ?array $allowedPaymentMethods
      * @param ?float $balance
      * @param ?float $balanceDue
      * @param ?string $branche
+     * @param ?string $claimedCustomerNumber
      * @param ?string $createdAt
      * @param ?float $creditLimit
      * @param ?CreditLimitMode $creditLimitMode
@@ -1572,7 +1599,7 @@ class CustomersOrganizations extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsCreate(string $name, ?float $balance = null, ?float $balanceDue = null, ?string $branche = null, ?string $createdAt = null, ?float $creditLimit = null, ?CreditLimitMode $creditLimitMode = null, ?string $customerNumber = null, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, ?string $locationCode = null, ?string $paymentTerms = null, ?string $priceList = null, ?array $settings = null, ?ShippingAdvice $shippingAdvice = null, ?OrganizationStatus $status = null, ?string $vatId = null): array
+    public function customersOrganizationsCreate(string $name, ?array $allowedPaymentMethods = null, ?float $balance = null, ?float $balanceDue = null, ?string $branche = null, ?string $claimedCustomerNumber = null, ?string $createdAt = null, ?float $creditLimit = null, ?CreditLimitMode $creditLimitMode = null, ?string $customerNumber = null, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, ?string $locationCode = null, ?string $paymentTerms = null, ?string $priceList = null, ?array $settings = null, ?ShippingAdvice $shippingAdvice = null, ?OrganizationStatus $status = null, ?string $vatId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1582,9 +1609,11 @@ class CustomersOrganizations extends Service
 
         $apiParams = [];
         $apiParams['name'] = $name;
+        $apiParams['allowed_payment_methods'] = $allowedPaymentMethods;
         $apiParams['balance'] = $balance;
         $apiParams['balance_due'] = $balanceDue;
         $apiParams['branche'] = $branche;
+        $apiParams['claimed_customer_number'] = $claimedCustomerNumber;
 
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
@@ -1627,12 +1656,12 @@ class CustomersOrganizations extends Service
 
     /**
      * Found a business customer the way a merchant thinks of it: the company, its
-     * billing address, its main contact — invited to the shop unless told
-     * otherwise — and its responsible sales rep, in one call. The company and
-     * the person go through the same checks their plain creates run; a failure
-     * after the company exists takes everything this call founded back out. The
-     * sales rep is best effort: an unknown code or an unreachable sales-reps app
-     * founds the customer without one.
+     * billing address, its main contact — invited to the shop when
+     * `send_invite` is true — and its responsible sales rep, in one call. The
+     * company and the person go through the same checks their plain creates run;
+     * a failure after the company exists takes everything this call founded back
+     * out. The sales rep is best effort: an unknown code or an unreachable
+     * sales-reps app founds the customer without one.
      *
      * @param string $name
      * @param ?string $accountManager
@@ -1651,11 +1680,12 @@ class CustomersOrganizations extends Service
      * @param ?string $lifecycleStage
      * @param ?string $paymentTerms
      * @param ?bool $sendInvite
+     * @param ?string $url
      * @param ?string $vatId
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsOnboard(string $name, ?string $accountManager = null, ?string $billingCity = null, ?string $billingCountry = null, ?string $billingStreet = null, ?string $billingZip = null, ?string $branche = null, ?string $contactEmail = null, ?string $contactFirstName = null, ?string $contactJobTitle = null, ?string $contactLastName = null, ?string $contactPhone = null, ?string $contactRole = null, ?string $customerNumber = null, ?string $lifecycleStage = null, ?string $paymentTerms = null, ?bool $sendInvite = null, ?string $vatId = null): array
+    public function customersOrganizationsOnboard(string $name, ?string $accountManager = null, ?string $billingCity = null, ?string $billingCountry = null, ?string $billingStreet = null, ?string $billingZip = null, ?string $branche = null, ?string $contactEmail = null, ?string $contactFirstName = null, ?string $contactJobTitle = null, ?string $contactLastName = null, ?string $contactPhone = null, ?string $contactRole = null, ?string $customerNumber = null, ?string $lifecycleStage = null, ?string $paymentTerms = null, ?bool $sendInvite = null, ?string $url = null, ?string $vatId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1683,6 +1713,10 @@ class CustomersOrganizations extends Service
 
         if (!is_null($sendInvite)) {
             $apiParams['send_invite'] = $sendInvite;
+        }
+
+        if (!is_null($url)) {
+            $apiParams['url'] = $url;
         }
         $apiParams['vat_id'] = $vatId;
 
@@ -1780,7 +1814,9 @@ class CustomersOrganizations extends Service
      * written here is the name storefront authentication shows. One company by
      * id, with its commercial terms as stored. What it has BOUGHT is not in here
      * — that is the `organization_metrics` row for the same id, refreshed on
-     * its own schedule.
+     * its own schedule. A SALES REP (a caller the rep portal asserts) is answered
+     * only the organizations they cover in sales-reps: an uncovered one is absent
+     * from a list and its total, and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -1822,9 +1858,11 @@ class CustomersOrganizations extends Service
      * NOT NULL) or `external_id` (while external_id IS NOT NULL).
      *
      * @param string $id
+     * @param ?array $allowedPaymentMethods
      * @param ?float $balance
      * @param ?float $balanceDue
      * @param ?string $branche
+     * @param ?string $claimedCustomerNumber
      * @param ?float $creditLimit
      * @param ?CreditLimitMode $creditLimitMode
      * @param ?string $customerNumber
@@ -1841,7 +1879,7 @@ class CustomersOrganizations extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsUpdate(string $id, ?float $balance = null, ?float $balanceDue = null, ?string $branche = null, ?float $creditLimit = null, ?CreditLimitMode $creditLimitMode = null, ?string $customerNumber = null, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, ?string $locationCode = null, ?string $name = null, ?string $paymentTerms = null, ?string $priceList = null, ?array $settings = null, ?ShippingAdvice $shippingAdvice = null, ?OrganizationStatus $status = null, ?string $vatId = null): array
+    public function customersOrganizationsUpdate(string $id, ?array $allowedPaymentMethods = null, ?float $balance = null, ?float $balanceDue = null, ?string $branche = null, ?string $claimedCustomerNumber = null, ?float $creditLimit = null, ?CreditLimitMode $creditLimitMode = null, ?string $customerNumber = null, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, ?string $locationCode = null, ?string $name = null, ?string $paymentTerms = null, ?string $priceList = null, ?array $settings = null, ?ShippingAdvice $shippingAdvice = null, ?OrganizationStatus $status = null, ?string $vatId = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1851,9 +1889,11 @@ class CustomersOrganizations extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+        $apiParams['allowed_payment_methods'] = $allowedPaymentMethods;
         $apiParams['balance'] = $balance;
         $apiParams['balance_due'] = $balanceDue;
         $apiParams['branche'] = $branche;
+        $apiParams['claimed_customer_number'] = $claimedCustomerNumber;
         $apiParams['credit_limit'] = $creditLimit;
 
         if (!is_null($creditLimitMode)) {

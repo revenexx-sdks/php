@@ -54,6 +54,29 @@ final class OrderlistsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodOrderlistsBackfillOwnerNames(): void
+    {
+
+        $data = array(
+            "failed" => 1,
+            "kept" => 1,
+            "next_offset" => 1,
+            "offset" => 1,
+            "renamed" => 1,
+            "renamed_ids" => array(),
+            "scanned" => 1,
+            "total" => 1);
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orderlists->orderlistsBackfillOwnerNames(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodOrderlistsDefaults(): void
     {
 
@@ -64,6 +87,55 @@ final class OrderlistsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->orderlists->orderlistsDefaults(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrderlistsItemCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orderlists->orderlistsItemCreate(
+            "7f3c2a10-5b1e-4c8a-9d2f-1a2b3c4d5e6f",
+            "Copy paper A4, 80 g/m², white"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrderlistsItemDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orderlists->orderlistsItemDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrderlistsItemUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orderlists->orderlistsItemUpdate(
+            ""
         );
 
         $this->assertSame($data, $response);
@@ -166,6 +238,56 @@ final class OrderlistsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodOrderlistsPreferencesGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orderlists->orderlistsPreferencesGet(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrderlistsPreferencesUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orderlists->orderlistsPreferencesUpdate(
+            "",
+            true
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrderlistsPromotionDigestRun(): void
+    {
+
+        $data = array(
+            "enabled" => true);
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->orderlists->orderlistsPromotionDigestRun(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodOrderlistsVocabulariesList(): void
     {
 
@@ -191,7 +313,7 @@ final class OrderlistsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->orderlists->orderlistsVocabulariesGet(
-            OrderlistsVocabulariesGetName::KINDS()
+            OrderlistsVocabulariesGetName::DIGESTSTATUSES()
         );
 
         $this->assertSame($data, $response);

@@ -45,6 +45,7 @@ $result = $products->productsList(
     quantifiedAssociations: '{}', // optional
     completeness: '{}', // optional
     manufacturerGpsrComplete: true, // optional
+    thumbnail: 'acme/products/S1230020C1TI25_front.jpg', // optional
     externalId: 'ART-4711', // optional
     externalRefs: '{}', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -123,17 +124,6 @@ $result = $products->productsCreate(
         'webshop-de' => 'released'
     ], // optional
     channels: ["webshop-de","punchout"], // optional
-    completeness: [
-        'computed_at' => '2026-01-01T12:00:00Z',
-        'filled' => 9,
-        'missing' => [
-            '0' => 'net_weight',
-            '1' => 'packaging_unit',
-            '2' => 'safety_datasheet'
-        ],
-        'ratio' => 0.75,
-        'required' => 12
-    ], // optional
     copyFrom: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
@@ -195,6 +185,7 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsBatch(
+    badges: true, // optional
     full: true, // optional
     ids: [], // optional
     skus: [] // optional
@@ -248,6 +239,7 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsLabels(
+    channel: 'shop', // optional
     ids: [], // optional
     skus: [] // optional
 );```
@@ -381,6 +373,29 @@ $result = $products->productsProductAssociationsUpdate(
     targetProductId: '' // optional
 );```
 
+## products-release-migration
+
+Release the enabled drafts from before the release status, once
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsReleaseMigration(
+    cursor: '', // optional
+    dryRun: true // optional
+);```
+
 ## products-setup
 
 Read the setup checklist
@@ -402,6 +417,50 @@ $products = new Products($client);
 $result = $products->productsSetup();
 ```
 
+## products-setup-unmark
+
+Remove the hand mark from a setup step
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsSetupUnmark(
+    key: 'release'
+);```
+
+## products-setup-mark
+
+Mark a setup step done by hand
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsSetupMark(
+    key: 'release'
+);```
+
 ## products-tax-classes-usage
 
 Count the products using a tax class
@@ -422,6 +481,29 @@ $products = new Products($client);
 
 $result = $products->productsTaxClassesUsage(
     code: 'reduced'
+);```
+
+## products-thumbnails-refresh
+
+Store the thumbnail of every product again
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsThumbnailsRefresh(
+    cursor: '', // optional
+    dryRun: true // optional
 );```
 
 ## products-empty-trash
@@ -595,17 +677,6 @@ $result = $products->productsUpdate(
         'webshop-de' => 'released'
     ], // optional
     channels: ["webshop-de","punchout"], // optional
-    completeness: [
-        'computed_at' => '2026-01-01T12:00:00Z',
-        'filled' => 9,
-        'missing' => [
-            '0' => 'net_weight',
-            '1' => 'packaging_unit',
-            '2' => 'safety_datasheet'
-        ],
-        'ratio' => 0.75,
-        'required' => 12
-    ], // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
     deletedById: '283746592837465012', // optional

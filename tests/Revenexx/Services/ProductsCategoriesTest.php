@@ -86,6 +86,22 @@ final class ProductsCategoriesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsCategoriesProducts(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsCategories->productsCategoriesProducts(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsCategoriesRulesPreview(): void
     {
 

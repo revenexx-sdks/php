@@ -9,6 +9,7 @@ use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\Kind;
 use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\Lang;
 
 class AudiencesAudiences extends Service
 {
@@ -125,8 +126,8 @@ class AudiencesAudiences extends Service
     }
 
     /**
-     * @param string $code
      * @param ?bool $active
+     * @param ?string $code
      * @param ?string $description
      * @param ?string $externalId
      * @param ?mixed $externalRefs
@@ -139,7 +140,7 @@ class AudiencesAudiences extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesCreate(string $code, ?bool $active = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function audiencesAudiencesCreate(?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -148,10 +149,13 @@ class AudiencesAudiences extends Service
         );
 
         $apiParams = [];
-        $apiParams['code'] = $code;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
+        }
+
+        if (!is_null($code)) {
+            $apiParams['code'] = $code;
         }
         $apiParams['description'] = $description;
         $apiParams['external_id'] = $externalId;
@@ -506,6 +510,39 @@ class AudiencesAudiences extends Service
     }
 
     /**
+     * The reach of one audience in the shape of `audiences.members.reach`, plus
+     * what its page shows: `kpis` (Erreichbar per Mail first, then members and
+     * the ones not yet reachable), `rule_sentence` (the rule as one sentence),
+     * `rows` for a panel and `checks` (a warning with a link when nobody is
+     * reachable). Texts follow Accept-Language (de or en). An audience in the
+     * trash answers too.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function audiencesAudiencesReach(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/audiences/audiences/{id}/reach'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Evaluates the rules over the tenant's contacts and writes who joined and
      * who left, for as long as the tenant's budget allows. An unfinished pass
      * answers `done: false` and continues on the next call. `restart: true` drops
@@ -565,6 +602,87 @@ class AudiencesAudiences extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * „Verwendet in“: campaigns naming the audience in `audience_ids` (or
+     * `audience_id`), mails addressed to it, and journeys entering people by it
+     * or adding them to it — read from those apps with the caller's identity.
+     * An app that is not installed contributes nothing; one that did not answer
+     * is named in `unverifiable`, so the list may be incomplete. `rows` are ready
+     * for a panel, in the language of Accept-Language.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function audiencesAudiencesUsage(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/audiences/audiences/{id}/usage'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * For the Cockpit's marketing start page „Was steht an?“: the switched-on
+     * audiences outside the trash as a KPI (how many update themselves, how many
+     * are fixed lists), and as something that needs attention the audiences whose
+     * last recompute failed and those with members of whom nobody may get
+     * marketing mail — named up to three, counted beyond. Read from the counts
+     * of the last recompute. Plain strings in the language of `lang` or
+     * Accept-Language (de unless en). The `from`/`to` window the start page sends
+     * is accepted and has no effect: an audience has no date to plan.
+     *
+     * @param ?Lang $lang
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function audiencesAudiencesSummary(?Lang $lang = null, ?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/audiences/summary'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($lang)) {
+            $apiParams['lang'] = $lang;
+        }
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams

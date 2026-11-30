@@ -134,4 +134,20 @@ final class ProductsAssetsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsAssetsUsage(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsAssets->productsAssetsUsage(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
 }

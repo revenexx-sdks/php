@@ -22,6 +22,7 @@ $result = $pages->pagesTemplatesList(
     pageBundle: 'standard', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional
+    isPageDefault: true, // optional
     createdBy: '', // optional
     createdAt: '', // optional
     updatedAt: '' // optional

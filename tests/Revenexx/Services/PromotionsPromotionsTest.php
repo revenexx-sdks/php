@@ -22,6 +22,7 @@ use Revenexx\Enums\ReturnBehaviour;
 use Revenexx\Enums\PromotionsPromotionsCreateStatus;
 use Revenexx\Enums\PromotionsPromotionsCopyParts;
 use Revenexx\Enums\When;
+use Revenexx\Enums\Lang;
 
 final class PromotionsPromotionsTest extends TestCase
 {
@@ -69,7 +70,9 @@ final class PromotionsPromotionsTest extends TestCase
     public function testMethodPromotionsBundlesDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => true,
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -163,7 +166,8 @@ final class PromotionsPromotionsTest extends TestCase
     public function testMethodPromotionsConditionsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -242,7 +246,8 @@ final class PromotionsPromotionsTest extends TestCase
     public function testMethodPromotionsCustomEffectTypesDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -321,7 +326,8 @@ final class PromotionsPromotionsTest extends TestCase
     public function testMethodPromotionsEffectsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -401,7 +407,9 @@ final class PromotionsPromotionsTest extends TestCase
     public function testMethodPromotionsGroupsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => true,
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -471,7 +479,6 @@ final class PromotionsPromotionsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->promotionsPromotions->promotionsPromotionsCreate(
-            "",
             ""
         );
 
@@ -511,7 +518,9 @@ final class PromotionsPromotionsTest extends TestCase
     public function testMethodPromotionsPromotionsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "deleted" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -711,6 +720,21 @@ final class PromotionsPromotionsTest extends TestCase
 
         $response = $this->promotionsPromotions->promotionsPromotionsTimeline(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPromotionsPromotionsSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->promotionsPromotions->promotionsPromotionsSummary(
         );
 
         $this->assertSame($data, $response);

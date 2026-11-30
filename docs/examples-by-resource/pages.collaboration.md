@@ -129,6 +129,7 @@ $pagesCollaboration = new PagesCollaboration($client);
 $result = $pagesCollaboration->pagesEditorCommentsCreate(
     pageId: '',
     body: '<p>Please shorten this headline.</p>',
+    actor: [], // optional
     blockUuids: [], // optional
     parentUuid: '' // optional
 );```
@@ -177,7 +178,8 @@ $pagesCollaboration = new PagesCollaboration($client);
 $result = $pagesCollaboration->pagesEditorCommentsUpdate(
     pageId: '',
     uuid: '',
-    body: '<p>Please shorten this headline.</p>'
+    body: '<p>Please shorten this headline.</p>',
+    actor: [] // optional
 );```
 
 ## pages-editor-comments-resolve
@@ -224,7 +226,8 @@ $pagesCollaboration = new PagesCollaboration($client);
 $result = $pagesCollaboration->pagesEditorCommentsToggleTask(
     pageId: '',
     uuid: '',
-    taskIndex: 1
+    taskIndex: 1,
+    actor: [] // optional
 );```
 
 ## pages-editor-comments-unresolve

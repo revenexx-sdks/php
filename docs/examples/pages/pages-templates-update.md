@@ -14,9 +14,11 @@ $pages = new Pages($client);
 
 $result = $pages->pagesTemplatesUpdate(
     id: '',
+    actor: [], // optional
     description: 'Full-width hero followed by a two-column teaser row.', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional
+    isPageDefault: true, // optional
     label: 'Hero with two teasers', // optional
     pageBundle: 'standard', // optional
     tree: [] // optional

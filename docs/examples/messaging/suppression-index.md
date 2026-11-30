@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\Scope;
+use Revenexx\Enums\SuppressionIndexScope;
 use Revenexx\Enums\SuppressionIndexReason;
 
 $client = (new Client())
@@ -16,7 +16,7 @@ $messaging = new Messaging($client);
 
 $result = $messaging->suppressionIndex(
     channel: '', // optional
-    scope: Scope::ALL(), // optional
+    scope: SuppressionIndexScope::ALL(), // optional
     reason: SuppressionIndexReason::HARDBOUNCE(), // optional
     address: '', // optional
     limit: 1 // optional

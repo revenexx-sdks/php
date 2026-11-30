@@ -19,6 +19,7 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesAdjust(
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     productId: '', // optional
@@ -247,6 +248,7 @@ $result = $inventoriesStock->inventoriesMovementsList(
     orderRef: 'SO-2026-000123', // optional
     reason: 'Delivery note 4711', // optional
     metadata: '{}', // optional
+    externalRef: 'ERP-GR-2026-000481', // optional
     createdAt: '2026-01-01T12:00:00Z' // optional
 );```
 
@@ -291,6 +293,7 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesReceive(
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     productId: '', // optional
@@ -361,6 +364,7 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesRestock(
+    externalRef: 'ERP-GR-2026-000481', // optional
     items: [], // optional
     locationCode: 'main', // optional
     orderRef: 'SO-2026-000123', // optional
@@ -441,6 +445,29 @@ $result = $inventoriesStock->inventoriesStockCreate(
     productId: '', // optional
     reorderPoint: 10, // optional
     sku: 'ACME-4711-BLK' // optional
+);```
+
+## inventories-stock-migrate-products
+
+Link SKU-only records to their catalogue product
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\InventoriesStock;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$inventoriesStock = new InventoriesStock($client);
+
+$result = $inventoriesStock->inventoriesStockMigrateProducts(
+    cursor: '', // optional
+    dryRun: true // optional
 );```
 
 ## inventories-stock-delete

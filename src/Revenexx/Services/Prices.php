@@ -7,11 +7,12 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Lang;
+use Revenexx\Enums\PriceEntryType;
 use Revenexx\Enums\PriceListStatus;
+use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListTaxBasis;
 use Revenexx\Enums\PriceListTrashed;
 use Revenexx\Enums\Parts;
-use Revenexx\Enums\PriceEntryType;
 use Revenexx\Enums\PriceEndingRule;
 use Revenexx\Enums\PriceEntriesBulkMode;
 use Revenexx\Enums\PricesVocabulariesGetName;
@@ -120,6 +121,250 @@ class Prices extends Service
     }
 
     /**
+     * The same add as `POST /prices/lists/{list_id}/entries`, with the list named
+     * in the body instead of the path — the address the Cockpit writes a new
+     * entry through, because a form knows the list as a field it filled in, not
+     * as part of a route. Every rule of the nested add applies unchanged: the
+     * product named for a SKU-only entry, the write rules, the trash check and
+     * the `price_list.entries_changed` event.
+     *
+     * `price_list_id` is required and must name a list of this tenant; a list id
+     * nobody has answers 404 rather than attaching a price to nothing. The
+     * `unit_price` default of 0 warned about on the nested add applies here too.
+     *
+     * @param string $priceListId
+     * @param ?string $description
+     * @param ?float $discountPercent
+     * @param ?array $metadata
+     * @param ?float $priceQuantity
+     * @param ?string $priceQuantityUnit
+     * @param ?PriceEntryType $priceType
+     * @param ?string $productId
+     * @param ?float $quantityMin
+     * @param ?float $referencePrice
+     * @param ?string $sku
+     * @param ?string $unit
+     * @param ?float $unitPrice
+     * @param ?string $validFrom
+     * @param ?string $validUntil
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pricesEntryCreate(string $priceListId, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/prices/entries'
+        );
+
+        $apiParams = [];
+        $apiParams['price_list_id'] = $priceListId;
+        $apiParams['description'] = $description;
+        $apiParams['discount_percent'] = $discountPercent;
+        $apiParams['metadata'] = $metadata;
+        $apiParams['price_quantity'] = $priceQuantity;
+        $apiParams['price_quantity_unit'] = $priceQuantityUnit;
+
+        if (!is_null($priceType)) {
+            $apiParams['price_type'] = $priceType;
+        }
+        $apiParams['product_id'] = $productId;
+
+        if (!is_null($quantityMin)) {
+            $apiParams['quantity_min'] = $quantityMin;
+        }
+        $apiParams['reference_price'] = $referencePrice;
+        $apiParams['sku'] = $sku;
+        $apiParams['unit'] = $unit;
+
+        if (!is_null($unitPrice)) {
+            $apiParams['unit_price'] = $unitPrice;
+        }
+        $apiParams['valid_from'] = $validFrom;
+        $apiParams['valid_until'] = $validUntil;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A one-off, by-hand migration (RAD-387). An entry may name its item by SKU
+     * alone, and such an entry shows no product in any list that labels it by
+     * product. Since 3.4.0 an entry written through this app is linked when it is
+     * written; this route links the entries written before that, across every
+     * list of the tenant.
+     *
+     * It walks the entries that carry a SKU and no `product_id`, in id order, and
+     * asks the products app (`products.batch`) which product carries each SKU —
+     * an exact match. Caller-driven and chunked: one call works for about six
+     * seconds and answers a `cursor`; send it back until `done` is true.
+     *
+     * `dry_run` defaults to TRUE, so a call that forgets it writes nothing and
+     * answers what it would link. A real run (`dry_run: false`) writes each link
+     * with a compare-and-set on `product_id is null`: an entry somebody linked in
+     * the meantime keeps its link, and a second run links nothing twice. A SKU
+     * the catalogue does not know is left as it is and named in
+     * `unresolved_skus`; an entry of a list in the trash is counted under
+     * `in_trash` and not written until the list is restored.
+     *
+     * A real run publishes one `price_list.entries_changed` (operation
+     * `link_products`) per list it linked rungs of: a resolve by product id finds
+     * those rungs from now on.
+     *
+     * @param ?string $cursor
+     * @param ?bool $dryRun
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pricesEntriesMigrateProducts(?string $cursor = null, ?bool $dryRun = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/prices/entries/migrate-products'
+        );
+
+        $apiParams = [];
+        $apiParams['cursor'] = $cursor;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The same delete as `DELETE /prices/lists/{list_id}/entries/{id}`, addressed
+     * by the entry alone — the address the Cockpit removes an entry through.
+     * What removing a tier does to the price a buyer sees is described there:
+     * below the first remaining tier the first one applies, and an item whose
+     * last tier goes falls through to the next list or comes back on request,
+     * never €0.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pricesEntryDelete(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/prices/entries/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The same partial update as `PUT /prices/lists/{list_id}/entries/{id}`,
+     * addressed by the entry alone — the address every Cockpit surface writes
+     * an entry through, a single edited cell as much as the edit form, because a
+     * surface writing one entry always knows its id and not always its list. Send
+     * only what changes; `null` clears an optional field. An entry left without a
+     * product names the catalogue product of its SKU, as on the nested update.
+     *
+     * An entry stays on its list: `price_list_id` may be echoed as stored and is
+     * refused with 400 `entry_list_fixed` when it names another list, because the
+     * amount is quoted in the list's currency and on its basis and a move would
+     * reinterpret it.
+     *
+     * @param string $id
+     * @param ?string $description
+     * @param ?float $discountPercent
+     * @param ?array $metadata
+     * @param ?string $priceListId
+     * @param ?float $priceQuantity
+     * @param ?string $priceQuantityUnit
+     * @param ?PriceEntryType $priceType
+     * @param ?string $productId
+     * @param ?float $quantityMin
+     * @param ?float $referencePrice
+     * @param ?string $sku
+     * @param ?string $unit
+     * @param ?float $unitPrice
+     * @param ?string $validFrom
+     * @param ?string $validUntil
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pricesEntryUpdate(string $id, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?string $priceListId = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/prices/entries/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['description'] = $description;
+        $apiParams['discount_percent'] = $discountPercent;
+        $apiParams['metadata'] = $metadata;
+
+        if (!is_null($priceListId)) {
+            $apiParams['price_list_id'] = $priceListId;
+        }
+        $apiParams['price_quantity'] = $priceQuantity;
+        $apiParams['price_quantity_unit'] = $priceQuantityUnit;
+
+        if (!is_null($priceType)) {
+            $apiParams['price_type'] = $priceType;
+        }
+        $apiParams['product_id'] = $productId;
+
+        if (!is_null($quantityMin)) {
+            $apiParams['quantity_min'] = $quantityMin;
+        }
+        $apiParams['reference_price'] = $referencePrice;
+        $apiParams['sku'] = $sku;
+        $apiParams['unit'] = $unit;
+
+        if (!is_null($unitPrice)) {
+            $apiParams['unit_price'] = $unitPrice;
+        }
+        $apiParams['valid_from'] = $validFrom;
+        $apiParams['valid_until'] = $validUntil;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * One page of the tenant's price list HEADERS — code, currency, tax basis,
      * status, priority, validity window, buyer scope and the default flag. Never
      * the prices themselves: those are a separate page per list (`GET
@@ -142,6 +387,7 @@ class Prices extends Service
      * @param ?string $description
      * @param ?string $currency
      * @param ?PriceListStatus $status
+     * @param ?PriceListKind $kind
      * @param ?int $priority
      * @param ?bool $isDefault
      * @param ?PriceListTaxBasis $taxBasis
@@ -164,7 +410,7 @@ class Prices extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pricesListsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $description = null, ?string $currency = null, ?PriceListStatus $status = null, ?int $priority = null, ?bool $isDefault = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?bool $requiresAuth = null, ?string $contactId = null, ?string $organizationId = null, ?string $segmentCode = null, ?string $channelId = null, ?string $validFrom = null, ?string $validUntil = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?PriceListTrashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function pricesListsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $description = null, ?string $currency = null, ?PriceListStatus $status = null, ?PriceListKind $kind = null, ?int $priority = null, ?bool $isDefault = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?bool $requiresAuth = null, ?string $contactId = null, ?string $organizationId = null, ?string $segmentCode = null, ?string $channelId = null, ?string $validFrom = null, ?string $validUntil = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?PriceListTrashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -196,6 +442,10 @@ class Prices extends Service
 
         if (!is_null($status)) {
             $apiParams['status'] = $status;
+        }
+
+        if (!is_null($kind)) {
+            $apiParams['kind'] = $kind;
         }
 
         if (!is_null($priority)) {
@@ -321,6 +571,7 @@ class Prices extends Service
      * @param ?string $currency
      * @param ?string $description
      * @param ?bool $isDefault
+     * @param ?PriceListKind $kind
      * @param ?array $labels
      * @param ?array $metadata
      * @param ?string $organizationId
@@ -335,7 +586,7 @@ class Prices extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pricesListsCreate(string $code, string $name, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $description = null, ?bool $isDefault = null, ?array $labels = null, ?array $metadata = null, ?string $organizationId = null, ?int $priority = null, ?bool $requiresAuth = null, ?string $segmentCode = null, ?PriceListStatus $status = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?string $validFrom = null, ?string $validUntil = null): array
+    public function pricesListsCreate(string $code, string $name, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $description = null, ?bool $isDefault = null, ?PriceListKind $kind = null, ?array $labels = null, ?array $metadata = null, ?string $organizationId = null, ?int $priority = null, ?bool $requiresAuth = null, ?string $segmentCode = null, ?PriceListStatus $status = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?string $validFrom = null, ?string $validUntil = null): array
     {
         $apiPath = str_replace(
             [],
@@ -356,6 +607,10 @@ class Prices extends Service
 
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
+        }
+
+        if (!is_null($kind)) {
+            $apiParams['kind'] = $kind;
         }
         $apiParams['labels'] = $labels;
         $apiParams['metadata'] = $metadata;
@@ -554,14 +809,16 @@ class Prices extends Service
      * answered with an unchanged row. There is no draft and no publish step —
      * the next resolve call reads what this one wrote.
      *
-     * Three edits do more than their field names suggest. `currency`
-     * re-denominates without converting: entries carry no currency of their own,
-     * so 19.90 EUR becomes 19.90 CHF and the whole book is re-priced by one edit.
-     * `status: "inactive"` takes the list out of every quote immediately while
-     * keeping its prices — the reversible way to stop selling on a list, and
-     * the one to reach for instead of deleting it. `code` is the handle imports
-     * and integrations address the list by, and a code another list already holds
-     * is a 409.
+     * Three edits do more than their field names suggest. `currency` is the
+     * currency of every amount in the list, and entries carry none of their own,
+     * so once the list holds a non-zero amount a change to another currency is
+     * refused with 409 `currency_immutable`, naming the list and the currency it
+     * stays in — nothing converts, and a re-denomination would silently
+     * re-price the whole book. `status: "inactive"` takes the list out of every
+     * quote immediately while keeping its prices — the reversible way to stop
+     * selling on a list, and the one to reach for instead of deleting it. `code`
+     * is the handle imports and integrations address the list by, and a code
+     * another list already holds is a 409.
      *
      * `is_default` may be restated as it stands, never changed: a change that
      * sets or clears it is refused with 400 `default_via_make_default`. `POST
@@ -576,6 +833,7 @@ class Prices extends Service
      * @param ?string $currency
      * @param ?string $description
      * @param ?bool $isDefault
+     * @param ?PriceListKind $kind
      * @param ?array $labels
      * @param ?array $metadata
      * @param ?string $name
@@ -591,7 +849,7 @@ class Prices extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pricesListsUpdate(string $id, ?string $channelId = null, ?string $code = null, ?string $contactId = null, ?string $currency = null, ?string $description = null, ?bool $isDefault = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?int $priority = null, ?bool $requiresAuth = null, ?string $segmentCode = null, ?PriceListStatus $status = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?string $validFrom = null, ?string $validUntil = null): array
+    public function pricesListsUpdate(string $id, ?string $channelId = null, ?string $code = null, ?string $contactId = null, ?string $currency = null, ?string $description = null, ?bool $isDefault = null, ?PriceListKind $kind = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?int $priority = null, ?bool $requiresAuth = null, ?string $segmentCode = null, ?PriceListStatus $status = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?string $validFrom = null, ?string $validUntil = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -615,6 +873,10 @@ class Prices extends Service
 
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
+        }
+
+        if (!is_null($kind)) {
+            $apiParams['kind'] = $kind;
         }
         $apiParams['labels'] = $labels;
         $apiParams['metadata'] = $metadata;
@@ -757,6 +1019,7 @@ class Prices extends Service
      * @param ?string $unit
      * @param ?float $priceQuantity
      * @param ?string $priceQuantityUnit
+     * @param ?float $referencePrice
      * @param ?float $discountPercent
      * @param ?string $description
      * @param ?string $validFrom
@@ -771,7 +1034,7 @@ class Prices extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesList(string $listId, ?string $id = null, ?string $productId = null, ?string $sku = null, ?PriceEntryType $priceType = null, ?float $quantityMin = null, ?float $unitPrice = null, ?string $unit = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?float $discountPercent = null, ?string $description = null, ?string $validFrom = null, ?string $validUntil = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function pricesEntriesList(string $listId, ?string $id = null, ?string $productId = null, ?string $sku = null, ?PriceEntryType $priceType = null, ?float $quantityMin = null, ?float $unitPrice = null, ?string $unit = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?float $referencePrice = null, ?float $discountPercent = null, ?string $description = null, ?string $validFrom = null, ?string $validUntil = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
@@ -816,6 +1079,10 @@ class Prices extends Service
 
         if (!is_null($priceQuantityUnit)) {
             $apiParams['price_quantity_unit'] = $priceQuantityUnit;
+        }
+
+        if (!is_null($referencePrice)) {
+            $apiParams['reference_price'] = $referencePrice;
         }
 
         if (!is_null($discountPercent)) {
@@ -908,6 +1175,7 @@ class Prices extends Service
      * @param ?PriceEntryType $priceType
      * @param ?string $productId
      * @param ?float $quantityMin
+     * @param ?float $referencePrice
      * @param ?string $sku
      * @param ?string $unit
      * @param ?float $unitPrice
@@ -916,7 +1184,7 @@ class Prices extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesCreate(string $listId, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null): array
+    public function pricesEntriesCreate(string $listId, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
@@ -940,6 +1208,7 @@ class Prices extends Service
         if (!is_null($quantityMin)) {
             $apiParams['quantity_min'] = $quantityMin;
         }
+        $apiParams['reference_price'] = $referencePrice;
         $apiParams['sku'] = $sku;
         $apiParams['unit'] = $unit;
 
@@ -1202,14 +1471,15 @@ class Prices extends Service
 
     /**
      * One rung of one ladder, exactly as stored — nothing is rounded, converted
-     * or taxed on the way out. `unit_price` is per ONE unit of `unit`, in the
-     * LIST's currency and on the LIST's tax basis; the entry itself carries
-     * neither, which is why a rung read on its own is not yet a price you can
-     * show a buyer. `POST /prices/resolve` is what turns it into one: it picks
-     * the rung that applies to a quantity, names the basis, and adds the
-     * net/gross pair and the tax rate. The id is checked against the list in the
-     * path, so an entry belonging to another list answers 404 rather than being
-     * read through the wrong parent.
+     * or taxed on the way out. `unit_price` is the price of `price_quantity`
+     * units of `unit` (of ONE where it is null), in the LIST's currency and on
+     * the LIST's tax basis; the entry itself carries neither, which is why a rung
+     * read on its own is not yet a price you can show a buyer. `POST
+     * /prices/resolve` is what turns it into one: it picks the rung that applies
+     * to a quantity, names the basis, and adds the net/gross pair and the tax
+     * rate. The id is checked against the list in the path, so an entry belonging
+     * to another list answers 404 rather than being read through the wrong
+     * parent.
      *
      * @param string $listId
      * @param string $id
@@ -1266,6 +1536,7 @@ class Prices extends Service
      * @param ?PriceEntryType $priceType
      * @param ?string $productId
      * @param ?float $quantityMin
+     * @param ?float $referencePrice
      * @param ?string $sku
      * @param ?string $unit
      * @param ?float $unitPrice
@@ -1274,7 +1545,7 @@ class Prices extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesUpdate(string $listId, string $id, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null): array
+    public function pricesEntriesUpdate(string $listId, string $id, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null): array
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
@@ -1299,6 +1570,7 @@ class Prices extends Service
         if (!is_null($quantityMin)) {
             $apiParams['quantity_min'] = $quantityMin;
         }
+        $apiParams['reference_price'] = $referencePrice;
         $apiParams['sku'] = $sku;
         $apiParams['unit'] = $unit;
 
@@ -1402,16 +1674,18 @@ class Prices extends Service
      * authoritative, and cannot be undercut by a list that happens to sort after
      * it.
      * 7. **Nothing found → `on_request`, never 0**, with a reason
-     * (`not_priced`, `on_request_entry`, `anonymous_denied`, `no_identity`). A
-     * storefront shows "price on request"; it must never show €0.
+     * (`not_priced`, `on_request_entry`, `unit_not_convertible`,
+     * `anonymous_denied`, `no_identity`). A storefront shows "price on request";
+     * it must never show €0.
      *
-     * Amounts: `unit_price` is per ONE unit of the entry’s `unit`, in
-     * `currency`, as a decimal in MAJOR units (19.90) — never minor units/cents
-     * — and on the basis `tax_basis` names. `tax_basis` comes from the list’s
-     * own column, else from a legacy `tax_included: true` on it, else from the
-     * tenant’s `tax_inclusive_default`; `tax_basis_source` says which of the
-     * three. Read `unit_price_net`/`unit_price_gross` where you need an
-     * unambiguous number.
+     * Amounts: `unit_price` is per ONE unit of the entry’s `unit` — a rung
+     * stated per `price_quantity` units is divided by it and rounded to
+     * `basis.price_precision` — in `currency`, as a decimal in MAJOR units
+     * (19.90) — never minor units/cents — and on the basis `tax_basis` names.
+     * `tax_basis` comes from the list’s own column, else from a legacy
+     * `tax_included: true` on it, else from the tenant’s
+     * `tax_inclusive_default`; `tax_basis_source` says which of the three. Read
+     * `unit_price_net`/`unit_price_gross` where you need an unambiguous number.
      *
      * Whose prices: a request acting for a contact (the gateway resolved the
      * principal) is priced for THAT contact and its organization, taken from the
@@ -1444,7 +1718,12 @@ class Prices extends Service
      * own service, while every configuration route here (lists, entries, ladders,
      * bulk changes, vocabularies) stays standard and keeps working. That is why
      * the contract below is smaller than the machinery behind it, and why it
-     * changes reluctantly.
+     * changes reluctantly. A SALES REP (a caller the rep portal asserts) prices
+     * for one of the organizations they cover in sales-reps, named in
+     * `organization_id`, or with none for the prices anyone may see. An
+     * organization the rep does not cover is answered 404
+     * `organization_not_found` and never priced; a rep names no `contact_id` and
+     * no `segment_codes` (400).
      *
      * @param array $items
      * @param ?string $at
@@ -1490,9 +1769,10 @@ class Prices extends Service
      * Discovery for the vocabulary routes: the enums this app enforces, each with
      * its name, its title and its description — and deliberately WITHOUT its
      * values, so a UI can cache this one small answer and then fetch only the
-     * value sets it actually renders. Names: list-statuses, price-types,
-     * tax-bases. Fetch one with GET /prices/vocabularies/{name}; a client holding
-     * the qualified pair 'prices.<name>' builds that URL from the pair alone.
+     * value sets it actually renders. Names: list-kinds, list-statuses,
+     * price-types, tax-bases. Fetch one with GET /prices/vocabularies/{name}; a
+     * client holding the qualified pair 'prices.<name>' builds that URL from the
+     * pair alone.
      *
      * @throws RevenexxException
      * @return array
@@ -1527,8 +1807,8 @@ class Prices extends Service
      * labels it, titled from its own key. Values come back in constraint order,
      * which is the order a select should offer. 'closed' says the set is
      * exhaustive, so a value outside it is stale data rather than a missing
-     * label. Answers 404 for an unknown name. Names: list-statuses, price-types,
-     * tax-bases.
+     * label. Answers 404 for an unknown name. Names: list-kinds, list-statuses,
+     * price-types, tax-bases.
      *
      * @param PricesVocabulariesGetName $name
      * @throws RevenexxException

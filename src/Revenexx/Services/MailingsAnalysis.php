@@ -233,7 +233,9 @@ class MailingsAnalysis extends Service
      * apart, clicks, click rate, click-to-open, unsubscribes, complaints and
      * revenue. Rates are computed from unique clicks and human opens only.
      * `funnel`, `attention` and `outcomes` carry the same figures as rows of
-     * label and value, worded in the caller language.
+     * label and value, worded in the caller language. A mailing with A/B variants
+     * also answers `ab` (rule, state, winner, how and when it was decided) and
+     * `variants` with the figures of each.
      *
      * @param string $id
      * @throws RevenexxException

@@ -7,6 +7,7 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Variant;
+use Revenexx\Enums\PaymentCheckoutMode;
 
 class PaymentsProviders extends Service
 {
@@ -136,16 +137,18 @@ class PaymentsProviders extends Service
      * there is no way to read the current one back.
      *
      * @param string $provider
+     * @param ?PaymentCheckoutMode $checkoutMode
      * @param ?array $credentials
      * @param ?bool $enabled
      * @param ?string $name
      * @param ?array $options
+     * @param ?string $publicKey
      * @param ?bool $testMode
      * @param ?string $webhookSecret
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsProvidersCreate(string $provider, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?bool $testMode = null, ?string $webhookSecret = null): array
+    public function paymentsProvidersCreate(string $provider, ?PaymentCheckoutMode $checkoutMode = null, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?string $publicKey = null, ?bool $testMode = null, ?string $webhookSecret = null): array
     {
         $apiPath = str_replace(
             [],
@@ -155,10 +158,12 @@ class PaymentsProviders extends Service
 
         $apiParams = [];
         $apiParams['provider'] = $provider;
+        $apiParams['checkout_mode'] = $checkoutMode;
         $apiParams['credentials'] = $credentials;
         $apiParams['enabled'] = $enabled;
         $apiParams['name'] = $name;
         $apiParams['options'] = $options;
+        $apiParams['public_key'] = $publicKey;
         $apiParams['test_mode'] = $testMode;
         $apiParams['webhook_secret'] = $webhookSecret;
 
@@ -314,17 +319,19 @@ class PaymentsProviders extends Service
      * one, never a rename.
      *
      * @param string $id
+     * @param ?PaymentCheckoutMode $checkoutMode
      * @param ?array $credentials
      * @param ?bool $enabled
      * @param ?string $name
      * @param ?array $options
      * @param ?string $provider
+     * @param ?string $publicKey
      * @param ?bool $testMode
      * @param ?string $webhookSecret
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsProvidersUpdate(string $id, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?string $provider = null, ?bool $testMode = null, ?string $webhookSecret = null): array
+    public function paymentsProvidersUpdate(string $id, ?PaymentCheckoutMode $checkoutMode = null, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?string $provider = null, ?string $publicKey = null, ?bool $testMode = null, ?string $webhookSecret = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -334,6 +341,7 @@ class PaymentsProviders extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+        $apiParams['checkout_mode'] = $checkoutMode;
         $apiParams['credentials'] = $credentials;
 
         if (!is_null($enabled)) {
@@ -348,6 +356,7 @@ class PaymentsProviders extends Service
         if (!is_null($provider)) {
             $apiParams['provider'] = $provider;
         }
+        $apiParams['public_key'] = $publicKey;
 
         if (!is_null($testMode)) {
             $apiParams['test_mode'] = $testMode;

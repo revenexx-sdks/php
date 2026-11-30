@@ -15,8 +15,8 @@ $client = (new Client())
 $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesCreate(
-    code: '',
     active: true, // optional
+    code: '', // optional
     description: '', // optional
     externalId: '', // optional
     externalRefs: , // optional

@@ -16,11 +16,11 @@ $client = (new Client())
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsCreate(
-    code: '',
     kind: LoyaltyProgramsCreateKind::POINTS(),
     labels: ,
     active: true, // optional
     autoEnroll: true, // optional
+    code: '', // optional
     currency: '', // optional
     description: '', // optional
     externalId: '', // optional

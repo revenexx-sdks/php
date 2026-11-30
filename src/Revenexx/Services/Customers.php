@@ -32,12 +32,14 @@ class Customers extends Service
      * switched off.
      *
      * @param string $handoffKey
+     * @param ?string $actingRep
      * @param ?string $contactId
      * @param ?string $email
+     * @param ?string $impersonationId
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthHandoff(string $handoffKey, ?string $contactId = null, ?string $email = null): array
+    public function customersAuthHandoff(string $handoffKey, ?string $actingRep = null, ?string $contactId = null, ?string $email = null, ?string $impersonationId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -47,8 +49,10 @@ class Customers extends Service
 
         $apiParams = [];
         $apiParams['handoff_key'] = $handoffKey;
+        $apiParams['acting_rep'] = $actingRep;
         $apiParams['contact_id'] = $contactId;
         $apiParams['email'] = $email;
+        $apiParams['impersonation_id'] = $impersonationId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -156,7 +160,11 @@ class Customers extends Service
      * without regard to case or the spaces around it, and the link goes to the
      * address as the contact holds it. The mail is this shop's own template
      * through the messaging service; the secret is not in this response, only in
-     * the link.
+     * the link. A login holds one live link or code at a time: asking for a new
+     * one voids the one before it. A login is sent at most three links and codes
+     * together in ten minutes; a request over that mints nothing and mails
+     * nothing, so the link or code the buyer already holds stays good, and is
+     * answered exactly like any other request.
      *
      * @param string $email
      * @param string $url
@@ -258,19 +266,21 @@ class Customers extends Service
 
     /**
      * Between the password and the finished session: the buyer has proved one
-     * thing and is asked for another. Created by user id, because the account
-     * route that creates challenges hides the code from whoever may call it —
-     * and answered with the half-finished session the sign-in is in the middle
-     * of, through `PUT /customers/auth/mfa/challenge`. Needs a platform build
-     * that returns the challenge code; without one there is no way to read what
-     * to send, and the call answers 502 rather than mailing an empty challenge.
+     * thing and is asked for another. Takes the session the password sign-in
+     * answered, and challenges the user that session belongs to; a user named by
+     * the caller is not read. Until the session checks out nothing is read about
+     * anybody and nothing is mailed. Answered through `PUT
+     * /customers/auth/mfa/challenge` with the same session. Needs a platform
+     * build that returns the challenge code; without one there is no way to read
+     * what to send, and the call answers 502 rather than mailing an empty
+     * challenge.
      *
-     * @param string $userId
+     * @param string $sessionSecret
      * @param ?Factor $factor
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthMfaChallenge(string $userId, ?Factor $factor = null): array
+    public function customersAuthMfaChallenge(string $sessionSecret, ?Factor $factor = null): array
     {
         $apiPath = str_replace(
             [],
@@ -279,7 +289,7 @@ class Customers extends Service
         );
 
         $apiParams = [];
-        $apiParams['user_id'] = $userId;
+        $apiParams['session_secret'] = $sessionSecret;
         $apiParams['factor'] = $factor;
 
         $apiHeaders = [];
@@ -332,10 +342,16 @@ class Customers extends Service
     /**
      * The same token as the sign-in link, delivered as a short code instead —
      * for a buyer on a phone, where leaving for a mail client and coming back
-     * loses the checkout they were in the middle of. Redeemed with `PUT
-     * /customers/auth/otp`. Sent under the same rule as the link: only to a buyer
-     * who may sign in, and for anybody else nothing is created or sent while the
-     * answer looks exactly the same.
+     * loses the checkout they were in the middle of. Six digits by default; six
+     * characters from 0-9 and a-f where the shop's `otp_code_format` setting says
+     * `alphanumeric`, and also while the identity service has not confirmed the
+     * limits that make six digits safe. Redeemed with `PUT /customers/auth/otp`.
+     * Sent under the same rule as the link: only to a buyer who may sign in, and
+     * for anybody else nothing is created or sent while the answer looks exactly
+     * the same. A login is sent at most three links and codes together in ten
+     * minutes; a request over that mints nothing and mails nothing, so the link
+     * or code the buyer already holds stays good, and is answered exactly like
+     * any other request.
      *
      * @param string $email
      * @throws RevenexxException
@@ -364,18 +380,26 @@ class Customers extends Service
     }
 
     /**
-     * The code the buyer typed, plus the `userId` the send answered with. Answers
+     * The code the buyer typed, plus the address it was asked for. Answers
      * exactly what a password login answers — session, contact and effective
      * grants — so a storefront never has to branch on how somebody signed in.
      * The code is spent on first use and expires, so a second attempt with the
-     * same one is a 401 rather than a second session.
+     * same one is a 401 rather than a second session. Spaces in the typed code
+     * and the case of its letters do not matter, and a code mailed before the
+     * shop changed its code format still works until it expires. A code takes
+     * five wrong tries; after them it is void, even when right, until a new one
+     * is asked for, and it is refused in the same words as a wrong code. Ten
+     * wrong tries of a login within an hour, sent through either sign-in route,
+     * have every code of it refused until the hour has passed; a sign-in link
+     * still signs in. Asking for a new code, or a new link, voids the one before
+     * it.
      *
+     * @param string $email
      * @param string $secret
-     * @param string $userId
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthOtpConfirm(string $secret, string $userId): array
+    public function customersAuthOtpConfirm(string $email, string $secret): array
     {
         $apiPath = str_replace(
             [],
@@ -384,8 +408,8 @@ class Customers extends Service
         );
 
         $apiParams = [];
+        $apiParams['email'] = $email;
         $apiParams['secret'] = $secret;
-        $apiParams['user_id'] = $userId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -411,12 +435,11 @@ class Customers extends Service
      * here, because the alternative is telling the one person who cannot help
      * themselves that no account exists, with no other way in. Only a buyer who
      * may sign in is given one: a blocked buyer, an application not yet approved
-     * and a contact in the trash get none. A login the identity service holds for
-     * the address, or under the user a decoy named for it, that no buyer names is
-     * deleted and replaced, never taken over. The address is matched without
-     * regard to case or the spaces around it, and the mail goes to the address as
-     * the contact holds it. Nothing else about the contact moves, and the
-     * password only moves in step two.
+     * and a contact in the trash get none. A login under the user this app mints
+     * for the address that no buyer names is deleted and replaced, never taken
+     * over. The address is matched without regard to case or the spaces around
+     * it, and the mail goes to the address as the contact holds it. Nothing else
+     * about the contact moves, and the password only moves in step two.
      *
      * @param string $email
      * @param string $url
@@ -502,18 +525,23 @@ class Customers extends Service
      *
      * @param string $email
      * @param string $password
+     * @param ?array $billingAddress
+     * @param ?string $customerNumber
      * @param ?string $firstName
+     * @param ?string $jobTitle
      * @param ?string $lastName
      * @param ?string $locale
      * @param ?string $organizationId
      * @param ?string $organizationName
+     * @param ?string $phone
+     * @param ?string $salutation
      * @param ?string $url
      * @param ?string $vatId
      * @param ?string $verificationUrl
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthRegister(string $email, string $password, ?string $firstName = null, ?string $lastName = null, ?string $locale = null, ?string $organizationId = null, ?string $organizationName = null, ?string $url = null, ?string $vatId = null, ?string $verificationUrl = null): array
+    public function customersAuthRegister(string $email, string $password, ?array $billingAddress = null, ?string $customerNumber = null, ?string $firstName = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?string $organizationId = null, ?string $organizationName = null, ?string $phone = null, ?string $salutation = null, ?string $url = null, ?string $vatId = null, ?string $verificationUrl = null): array
     {
         $apiPath = str_replace(
             [],
@@ -524,11 +552,16 @@ class Customers extends Service
         $apiParams = [];
         $apiParams['email'] = $email;
         $apiParams['password'] = $password;
+        $apiParams['billing_address'] = $billingAddress;
+        $apiParams['customer_number'] = $customerNumber;
         $apiParams['first_name'] = $firstName;
+        $apiParams['job_title'] = $jobTitle;
         $apiParams['last_name'] = $lastName;
         $apiParams['locale'] = $locale;
         $apiParams['organization_id'] = $organizationId;
         $apiParams['organization_name'] = $organizationName;
+        $apiParams['phone'] = $phone;
+        $apiParams['salutation'] = $salutation;
         $apiParams['url'] = $url;
         $apiParams['vat_id'] = $vatId;
         $apiParams['verification_url'] = $verificationUrl;
@@ -632,11 +665,12 @@ class Customers extends Service
      * grants), 'catalog_only' or 'deny_all'.
      *
      * @param ?string $contactId
+     * @param ?string $sessionId
      * @param ?string $userId
      * @throws RevenexxException
      * @return array
      */
-    public function customersPrincipalResolve(?string $contactId = null, ?string $userId = null): array
+    public function customersPrincipalResolve(?string $contactId = null, ?string $sessionId = null, ?string $userId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -648,6 +682,10 @@ class Customers extends Service
 
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
+        }
+
+        if (!is_null($sessionId)) {
+            $apiParams['session_id'] = $sessionId;
         }
 
         if (!is_null($userId)) {

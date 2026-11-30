@@ -84,6 +84,57 @@ class ConsentManagerPolicy extends Service
     }
 
     /**
+     * Partial update of one market's draft, named by its own id — for a screen
+     * that lists every market's draft and edits the row it was given. The draft
+     * keeps its market; the rules are those of PUT /consent-manager/banner.
+     * Nothing a visitor sees changes until the next publish.
+     *
+     * @param string $id
+     * @param ?string $createdAt
+     * @param ?string $idBody
+     * @param ?string $imprintUrl
+     * @param ?Layout $layout
+     * @param ?string $market
+     * @param ?string $privacyUrl
+     * @param ?array $texts
+     * @param ?string $updatedAt
+     * @throws RevenexxException
+     * @return array
+     */
+    public function consentManagerBannerUpdateById(string $id, ?string $createdAt = null, ?string $idBody = null, ?string $imprintUrl = null, ?Layout $layout = null, ?string $market = null, ?string $privacyUrl = null, ?array $texts = null, ?string $updatedAt = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/consent-manager/banner/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['created_at'] = $createdAt;
+        $apiParams['id'] = $idBody;
+        $apiParams['imprint_url'] = $imprintUrl;
+        $apiParams['layout'] = $layout;
+        $apiParams['market'] = $market;
+        $apiParams['privacy_url'] = $privacyUrl;
+
+        if (!is_null($texts)) {
+            $apiParams['texts'] = $texts;
+        }
+        $apiParams['updated_at'] = $updatedAt;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Every published version. There is no route that edits or deletes one —
      * both answer 405 — because a version is the evidence of what visitors
      * read.

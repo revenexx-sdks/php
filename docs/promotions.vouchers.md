@@ -11,7 +11,7 @@ GET https://api.revenexx.com/v1/promotions/batches
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -181,7 +181,7 @@ GET https://api.revenexx.com/v1/promotions/voucher-reservations
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |
@@ -251,7 +251,7 @@ GET https://api.revenexx.com/v1/promotions/vouchers
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| limit | integer | Page size (default 50). Values above 200 are treated as 200: the list answers at most 200 records per page and never refuses a larger value. |  |
 | offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. The column has to be one this entity has. |  |
 | id | string | Keep only rows whose `id` equals this. |  |

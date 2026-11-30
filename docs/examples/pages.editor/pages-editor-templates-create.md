@@ -16,6 +16,7 @@ $result = $pagesEditor->pagesEditorTemplatesCreate(
     pageId: '',
     label: 'Hero with two teasers',
     uuids: [],
+    actor: [], // optional
     description: 'Full-width hero followed by a two-column teaser row.', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional

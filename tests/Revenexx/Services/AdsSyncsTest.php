@@ -54,7 +54,9 @@ final class AdsSyncsTest extends TestCase
     public function testMethodAdsSyncsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "",
+            "status" => "deleted");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

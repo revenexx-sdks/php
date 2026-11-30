@@ -5,7 +5,7 @@
 GET https://api.revenexx.com/v1/mailings/mailings
 ```
 
-** Every mailing of this tenant. Filter `?folder=drafts|scheduled|sent|archived` for the four views, `?campaign_ref=` for the mailings a campaign claimed, `?state=` for one state. **
+** Every mailing of this tenant. Filter `?folder=drafts|scheduled|sent|archived` for the four views, `?campaign_ref=` for the mailings a campaign claimed, `?state=` for one state. `?sent_from=`/`?sent_to=` keep the mailings whose send started in a period, `?scheduled_from=`/`?scheduled_to=` those planned for one; a date alone is the whole day (UTC), and a period holding more than 150 mailings is refused with `period_too_wide`. **
 
 ### Parameters
 
@@ -25,6 +25,11 @@ GET https://api.revenexx.com/v1/mailings/mailings
 | starter | string | Keep only rows whose `starter` equals this. |  |
 | timezone_mode | string | Keep only rows whose `timezone_mode` equals this. |  |
 | duplicated_from_id | string | Keep only rows whose `duplicated_from_id` equals this. |  |
+| ab_status | string | Keep only rows whose `ab_status` equals this. |  |
+| sent_from | string | Only mailings whose send started at or after this ISO date or timestamp (`started_at`). |  |
+| sent_to | string | Only mailings whose send started at or before this ISO date (the whole day) or timestamp. |  |
+| scheduled_from | string | Only mailings planned to go out at or after this ISO date or timestamp (`send_at`). |  |
+| scheduled_to | string | Only mailings planned to go out at or before this ISO date (the whole day) or timestamp. |  |
 
 
 ```http request
@@ -37,6 +42,9 @@ POST https://api.revenexx.com/v1/mailings/mailings
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| ab_test_share | integer | Percent of the audience each variant of an A/B test receives, 10 to 50. Default 20. A variant added without a share takes it; changing it moves every variant to it (refused with 400 `share_exceeded` when they would not fit into 100). |  |
+| ab_wait_hours | integer | Hours after the variants went out before the rule decides, 1 to 168. Default 4. |  |
+| ab_winner_rule | string | How the winner of an A/B test is decided: open_rate, click_rate or revenue (per delivery, as the campaigns ledger credits each variant; needs a campaign_ref) after ab_wait_hours, or manual. Default click_rate. |  |
 | audience_id | string | The audiences app audience the mailing goes to. |  |
 | campaign_ref | string | The campaign that claimed this mailing. Written by the campaigns app; filter `?campaign_ref=` to list a campaign mails. |  |
 | currency | string | Three-letter currency code, e.g. EUR. |  |
@@ -107,6 +115,9 @@ PUT https://api.revenexx.com/v1/mailings/mailings/{id}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+| ab_test_share | integer | Percent of the audience each variant of an A/B test receives, 10 to 50. Default 20. A variant added without a share takes it; changing it moves every variant to it (refused with 400 `share_exceeded` when they would not fit into 100). |  |
+| ab_wait_hours | integer | Hours after the variants went out before the rule decides, 1 to 168. Default 4. |  |
+| ab_winner_rule | string | How the winner of an A/B test is decided: open_rate, click_rate or revenue (per delivery, as the campaigns ledger credits each variant; needs a campaign_ref) after ab_wait_hours, or manual. Default click_rate. |  |
 | audience_id | string | The audiences app audience the mailing goes to. |  |
 | campaign_ref | string | The campaign that claimed this mailing. Written by the campaigns app; filter `?campaign_ref=` to list a campaign mails. |  |
 | currency | string | Three-letter currency code, e.g. EUR. |  |
@@ -126,6 +137,33 @@ PUT https://api.revenexx.com/v1/mailings/mailings/{id}
 | template_key | string | The key of the sequencer template of message class marketing the mailing renders. |  |
 | timezone_mode | string | `tenant`: everybody at send_at. `recipient`: send_at read as wall-clock time and applied in each recipient market time zone. |  |
 | voucher_batch_id | string | The promotions voucher batch every recipient draws one code from at send time. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/mailings/mailings/{id}/ab-split
+```
+
+** The counts under the test-group slider: every variant at the given share (two when the mailing has none yet), how many contacts the test group and the rest reach, as one sentence and as two parts. Reads only; the share is saved on the mailing. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| share | integer | The share per variant in percent; default the mailing's own. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/mailings/mailings/{id}/ab-test
+```
+
+** The rule as one sentence with how many contacts each variant and the rest reach, the split of test group and rest, the variants side by side with click rate, orders and revenue so far, and whether the difference can still be chance. Worded in the caller language. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
 
 
 ```http request
@@ -158,7 +196,7 @@ POST https://api.revenexx.com/v1/mailings/mailings/{id}/cancel
 GET https://api.revenexx.com/v1/mailings/mailings/{id}/checklist
 ```
 
-** Every item with ok, severity (error or warning), state (ok, warning or error), its label and the problem as a sentence in the caller language (Accept-Language; German unless English is asked for), and where to put it right (action: route and label); errors first, then warnings: subject, preview text, sender, audience, subscription type, marketing template, footer address, unsubscribe link, links, image descriptions, voucher batch, send time. `ready` is true when no error stands. **
+** Every item with ok, severity (error or warning), state (ok, warning or error), its label and the problem as a sentence in the caller language (Accept-Language; German unless English is asked for), and where to put it right (action: route and label); errors first, then warnings: subject, preview text, sender, audience, subscription type, marketing template, footer address, unsubscribe link, links, image descriptions, voucher batch (only when there is something to check), send time (a warning while none is set), and the A/B variants when the mailing has any. `ready` is true when no error stands; `summary` counts what is done and open. **
 
 ### Parameters
 
@@ -182,6 +220,19 @@ POST https://api.revenexx.com/v1/mailings/mailings/{id}/duplicate
 
 
 ```http request
+GET https://api.revenexx.com/v1/mailings/mailings/{id}/inbox
+```
+
+** Sender name and address (the mailing's own or the default of the settings), subject and preview text as a mail client shows them before the mail is opened, and what is still missing. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/mailings/mailings/{id}/preview
 ```
 
@@ -199,6 +250,7 @@ POST https://api.revenexx.com/v1/mailings/mailings/{id}/preview
 | last_name | string |  |  |
 | locale | string |  |  |
 | market | string | The market code to price and render for. |  |
+| variant_id | string | Render one A/B variant of this mailing. |  |
 
 
 ```http request
@@ -257,6 +309,7 @@ POST https://api.revenexx.com/v1/mailings/mailings/{id}/test
 | locale | string |  |  |
 | market | string |  |  |
 | recipients | array |  |  |
+| variant_id | string | Send one A/B variant of this mailing. |  |
 
 
 ```http request

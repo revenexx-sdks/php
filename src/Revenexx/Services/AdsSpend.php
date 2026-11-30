@@ -7,6 +7,7 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Model;
+use Revenexx\Enums\Lang;
 
 class AdsSpend extends Service
 {
@@ -47,6 +48,46 @@ class AdsSpend extends Service
     }
 
     /**
+     * The same figures for up to 100 campaigns at once, for a list: one item per
+     * requested id in request order, zeros when a campaign has no spend. Reads
+     * only.
+     *
+     * @param string $campaignIds
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function adsSpendCampaigns(string $campaignIds, ?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/ads/campaigns/spend'
+        );
+
+        $apiParams = [];
+        $apiParams['campaign_ids'] = $campaignIds;
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Revenue as campaigns attributes it under the model, divided by the ad spend
      * booked here in the campaign's currency, with spend per platform.
      *
@@ -68,6 +109,48 @@ class AdsSpend extends Service
 
         if (!is_null($model)) {
             $apiParams['model'] = $model;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The ad channel of a campaign: imported spend, impressions and clicks per
+     * platform and currency, largest first, with the days still waiting to be
+     * booked; totals in the currency with the most spend; and whether any ad
+     * account is connected. Reads only, never calls campaigns. An unknown
+     * campaign answers zeros.
+     *
+     * @param string $campaignId
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function adsSpendCampaign(string $campaignId, ?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            ['{campaign_id}'],
+            [$campaignId],
+            '/v1/ads/campaigns/{campaign_id}/spend'
+        );
+
+        $apiParams = [];
+        $apiParams['campaign_id'] = $campaignId;
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
         }
 
         $apiHeaders = [];
@@ -228,6 +311,56 @@ class AdsSpend extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * For the Cockpit's marketing start page „Was steht an?“: the ad
+     * campaigns with spend in the month and that spend (money in the currency
+     * with the most spend days — amounts in different currencies are never
+     * compared — other currencies named in `sub`; a month without spend takes
+     * the currency most ad accounts bill in, and with no account the figure is a
+     * plain 0) as KPIs; ad accounts outside the trash reporting a connection
+     * error, and ad campaigns whose spend (above 0) waits for a campaign mapping,
+     * as something that needs attention. Spend is as fresh as the last daily
+     * import. Reads only. Plain strings in the language of `lang` or
+     * Accept-Language (de unless en).
+     *
+     * @param ?Lang $lang
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function adsSpendSummary(?Lang $lang = null, ?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/ads/summary'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($lang)) {
+            $apiParams['lang'] = $lang;
+        }
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
 
         $apiHeaders = [];
 

@@ -14,5 +14,5 @@ $client = (new Client())
 $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsVocabulariesGet(
-    name: OrderlistsVocabulariesGetName::KINDS()
+    name: OrderlistsVocabulariesGetName::DIGESTSTATUSES()
 );```

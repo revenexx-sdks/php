@@ -10,6 +10,8 @@ use Revenexx\Enums\Trashed;
 use Revenexx\Enums\LoyaltyProgramsCreateKind;
 use Revenexx\Enums\Holder;
 use Revenexx\Enums\Period;
+use Revenexx\Enums\Order;
+use Revenexx\Enums\Lang;
 
 final class LoyaltyProgramsTest extends TestCase
 {
@@ -47,7 +49,6 @@ final class LoyaltyProgramsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsCreate(
-            "",
             LoyaltyProgramsCreateKind::POINTS(),
             null
         );
@@ -73,7 +74,10 @@ final class LoyaltyProgramsTest extends TestCase
     public function testMethodLoyaltyProgramsPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -88,7 +92,8 @@ final class LoyaltyProgramsTest extends TestCase
     public function testMethodLoyaltyProgramsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -133,6 +138,22 @@ final class LoyaltyProgramsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodLoyaltyProgramsChecklist(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->loyaltyPrograms->loyaltyProgramsChecklist(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodLoyaltyProgramsFigures(): void
     {
 
@@ -143,6 +164,22 @@ final class LoyaltyProgramsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsFigures(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodLoyaltyProgramsNearNextTier(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->loyaltyPrograms->loyaltyProgramsNearNextTier(
             ""
         );
 
@@ -165,6 +202,22 @@ final class LoyaltyProgramsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodLoyaltyProgramsPreview(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->loyaltyPrograms->loyaltyProgramsPreview(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodLoyaltyProgramsRestore(): void
     {
 
@@ -176,6 +229,38 @@ final class LoyaltyProgramsTest extends TestCase
 
         $response = $this->loyaltyPrograms->loyaltyProgramsRestore(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodLoyaltyProgramsStart(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->loyaltyPrograms->loyaltyProgramsStart(
+            "",
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodLoyaltyProgramsSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->loyaltyPrograms->loyaltyProgramsSummary(
         );
 
         $this->assertSame($data, $response);

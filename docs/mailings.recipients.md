@@ -22,6 +22,7 @@ GET https://api.revenexx.com/v1/mailings/recipients
 | reason | string | Keep only rows whose `reason` equals this. |  |
 | market | string | Keep only rows whose `market` equals this. |  |
 | message_id | string | Keep only rows whose `message_id` equals this. |  |
+| variant_id | string | Keep only rows whose `variant_id` equals this. |  |
 
 
 ```http request

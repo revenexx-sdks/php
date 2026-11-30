@@ -243,6 +243,27 @@ $result = $tagManagerTags->tagManagerTagsTriggersDetach(
     triggerId: ''
 );```
 
+## tag-manager-theme-events-list
+
+List the theme event names this app supports
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\TagManagerTags;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$tagManagerTags = new TagManagerTags($client);
+
+$result = $tagManagerTags->tagManagerThemeEventsList();
+```
+
 ## tag-manager-triggers-list
 
 List triggers
@@ -505,7 +526,7 @@ $result = $tagManagerTags->tagManagerVariablesUpdate(
 
 ## tag-manager-vocabularies-list
 
-List the theme event vocabulary
+List the value sets this app owns
 
 ```php
 <?php
@@ -523,3 +544,26 @@ $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerVocabulariesList();
 ```
+
+## tag-manager-vocabularies-get
+
+Read one value set in full
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\TagManagerTags;
+use Revenexx\Enums\TagManagerVocabulariesGetName;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$tagManagerTags = new TagManagerTags($client);
+
+$result = $tagManagerTags->tagManagerVocabulariesGet(
+    name: TagManagerVocabulariesGetName::TAGKINDS()
+);```

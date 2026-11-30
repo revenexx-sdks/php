@@ -258,6 +258,29 @@ $result = $markets->marketsUpdate(
     status: MarketStatus::ACTIVE() // optional
 );```
 
+## markets-activate
+
+Activate a market once it is ready to sell
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Markets;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$markets = new Markets($client);
+
+$result = $markets->marketsActivate(
+    id: 'northwind',
+    data: []
+);```
+
 ## markets-backfill
 
 Fill a market's gaps from another market

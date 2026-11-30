@@ -21,7 +21,9 @@ final class JourneysVocabulariesTest extends TestCase
     public function testMethodJourneysVocabulariesList(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "vocabularies" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -36,7 +38,10 @@ final class JourneysVocabulariesTest extends TestCase
     public function testMethodJourneysVocabulariesGet(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "name" => "",
+            "values" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

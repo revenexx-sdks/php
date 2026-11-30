@@ -51,7 +51,7 @@ POST https://api.revenexx.com/v1/loyalty/programs
 | kind | string | `points` (points per order, rewards) or `turnover_bonus` (a yearly bonus agreement per company). Fixed once created. |  |
 | labels | any | What it is called, as `{ de, en }`. A bare string is taken for both. |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
-| period | string | The window tiers are measured over: `calendar_year` or `rolling_12m`. A turnover bonus runs per calendar year. |  |
+| period | string | The window tiers are measured over: `calendar_year` (resets on 1 January), `rolling_12m`, `anniversary` (resets on the day the member joined) or `never` (all points ever earned). Left out on create, a points programme takes the tenant setting `tier_reset`. A turnover bonus runs per calendar year. |  |
 | source_data | any | The source system's own view of the record as the last sync saw it, kept for reconciliation. Nothing in this app reads it. |  |
 | source_synced_at | string | When a sync last wrote this record from its source system. Null for a record only ever kept here. |  |
 
@@ -114,9 +114,22 @@ PUT https://api.revenexx.com/v1/loyalty/programs/{id}
 | kind | string | `points` (points per order, rewards) or `turnover_bonus` (a yearly bonus agreement per company). Fixed once created. |  |
 | labels | any | What it is called, as `{ de, en }`. A bare string is taken for both. |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
-| period | string | The window tiers are measured over: `calendar_year` or `rolling_12m`. A turnover bonus runs per calendar year. |  |
+| period | string | The window tiers are measured over: `calendar_year` (resets on 1 January), `rolling_12m`, `anniversary` (resets on the day the member joined) or `never` (all points ever earned). Left out on create, a points programme takes the tenant setting `tier_reset`. A turnover bonus runs per calendar year. |  |
 | source_data | any | The source system's own view of the record as the last sync saw it, kept for reconciliation. Nothing in this app reads it. |  |
 | source_synced_at | string | When a sync last wrote this record from its source system. Null for a record only ever kept here. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/loyalty/programs/{id}/checklist
+```
+
+** "Startklar?": one item per thing a running programme needs — kind and participants, currency, an active tier, a threshold above the entry tier, a bonus percentage on every turnover tier, rewards for a points programme, members or enrolment by first order, the bonus year. `state` is `ok`, `error` (blocks the start), `warning` (does not block) or `unknown`; an unset value is never `ok`. Every gap carries one `action` `{ label, route }` to the form that fills it. Texts in the caller's language. The start route refuses with the same blocking items. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
 
 
 ```http request
@@ -130,6 +143,24 @@ GET https://api.revenexx.com/v1/loyalty/programs/{id}/figures
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/loyalty/programs/{id}/near-next-tier
+```
+
+** The same reading as the preview, as rows: every holder whose distance to the next tier is within the gap, closest first (`order=gap.asc`, the default); `order=figure.desc` puts the biggest first. The source an audience reads for "just below the next tier" — the company or the person, its figure, the next tier and what is missing. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| period | string | The calendar year whose orders are read, from 2000 to this year (default: this year). Ignored by a points programme measuring over the last twelve months or over all time. |  |
+| gap | number | How far below the next tier counts as near. Default: within 20 % of its threshold. |  |
+| limit | integer | Page size (default 50, max 200). |  |
+| offset | integer | Row offset for pagination (default 0). |  |
+| order | string | Sort by what is missing (`gap`, the default, closest first) or by the figure; `.asc` or `.desc`. |  |
 
 
 ```http request
@@ -147,6 +178,21 @@ POST https://api.revenexx.com/v1/loyalty/programs/{id}/open-period
 
 
 ```http request
+GET https://api.revenexx.com/v1/loyalty/programs/{id}/preview
+```
+
+** Reads the shop's credited orders of the programme's window from the orders app — one calendar year, or for a points programme measuring over the last twelve months or over all time that window — adds them up per holder (the company of a company programme, the person of a person programme) and puts every holder against the tier ladder with the arithmetic the running programme uses. Turnover counts for a turnover bonus, points (per order: net turnover × the tenant's points rate, floored, no multipliers) for a points programme; an order with no net turnover counts for nothing, and every completed return takes back its share of its order. A tier measured against last year takes each company's base as an agreement opened today would: last year's closed agreement, else last year's completed orders; a company without any reaches only the entry tier. Answers in the caller's language: `tiers` as bar rows (holders per tier, the threshold and what customers get in `sub`), `summary` as label → sentence pairs (the programme explained in customer language, the basis, the expected cost, the holders just below the next tier). Writes nothing — no membership, no agreement. `basis.partial` says the read stopped at its page cap and the figures are a lower bound. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| period | string | The calendar year whose orders are read, from 2000 to this year (default: this year, up to today). A points programme measuring over the last twelve months or over all time reads that instead and ignores it. |  |
+| gap | number | How far below the next tier counts as near, in the programme's unit (money or points). Default: within 20 % of the next tier's threshold. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/loyalty/programs/{id}/restore
 ```
 
@@ -157,4 +203,33 @@ POST https://api.revenexx.com/v1/loyalty/programs/{id}/restore
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/loyalty/programs/{id}/start
+```
+
+** Switches the programme on and says in words what happens now (members collect from now on; a turnover bonus needs its year opened). Refused while the checklist has a blocking item. Starting a running programme changes nothing and says so. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| data | object | Request body |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/loyalty/summary
+```
+
+** For the Cockpit's marketing start page „Was steht an?“: the programmes switched on and outside the trash, their active members and — where a points programme exists — the points earned this month (orders and awards) as KPIs; yearly bonuses calculated and waiting for approval as something that needs attention. Reads only; not cut by market. Plain strings in the language of `lang` or Accept-Language (de unless en). **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the texts; Accept-Language otherwise. |  |
+| from | string | Start of the start page's window; its month is the month the points are counted for (default: this month). |  |
+| to | string | End of the start page's window; not used. |  |
 

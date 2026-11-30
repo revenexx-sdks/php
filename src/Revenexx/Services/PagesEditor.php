@@ -70,11 +70,12 @@ class PagesEditor extends Service
      * not translate anything itself; it forwards `items` and hands the answer
      * back.
      *
+     * @param ?array $actor
      * @param ?array $items
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorTranslate(?array $items = null): array
+    public function pagesEditorTranslate(?array $actor = null, ?array $items = null): array
     {
         $apiPath = str_replace(
             [],
@@ -83,6 +84,10 @@ class PagesEditor extends Service
         );
 
         $apiParams = [];
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['items'] = $items;
 
         $apiHeaders = [];
@@ -128,11 +133,12 @@ class PagesEditor extends Service
      * Replaces the caller's preferences wholesale — this is not a merge, so
      * send the whole bag.
      *
+     * @param ?array $actor
      * @param ?array $settings
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorUserSettingsPut(?array $settings = null): array
+    public function pagesEditorUserSettingsPut(?array $actor = null, ?array $settings = null): array
     {
         $apiPath = str_replace(
             [],
@@ -141,6 +147,10 @@ class PagesEditor extends Service
         );
 
         $apiParams = [];
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['settings'] = $settings;
 
         $apiHeaders = [];
@@ -164,11 +174,12 @@ class PagesEditor extends Service
      *
      * @param string $pageId
      * @param int $index
+     * @param ?array $actor
      * @param ?string $langcode
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorHistory(string $pageId, int $index, ?string $langcode = null): array
+    public function pagesEditorHistory(string $pageId, int $index, ?array $actor = null, ?string $langcode = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -179,6 +190,10 @@ class PagesEditor extends Service
         $apiParams = [];
         $apiParams['page_id'] = $pageId;
         $apiParams['index'] = $index;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['langcode'] = $langcode;
 
         $apiHeaders = [];
@@ -231,11 +246,12 @@ class PagesEditor extends Service
      * @param string $pageId
      * @param bool $enabled
      * @param int $index
+     * @param ?array $actor
      * @param ?string $langcode
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorMutationStatus(string $pageId, bool $enabled, int $index, ?string $langcode = null): array
+    public function pagesEditorMutationStatus(string $pageId, bool $enabled, int $index, ?array $actor = null, ?string $langcode = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -247,6 +263,10 @@ class PagesEditor extends Service
         $apiParams['page_id'] = $pageId;
         $apiParams['enabled'] = $enabled;
         $apiParams['index'] = $index;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['langcode'] = $langcode;
 
         $apiHeaders = [];
@@ -272,12 +292,13 @@ class PagesEditor extends Service
      *
      * @param string $pageId
      * @param string $plugin
+     * @param ?array $actor
      * @param ?string $langcode
      * @param ?array $payload
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorMutate(string $pageId, string $plugin, ?string $langcode = null, ?array $payload = null): array
+    public function pagesEditorMutate(string $pageId, string $plugin, ?array $actor = null, ?string $langcode = null, ?array $payload = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -288,6 +309,10 @@ class PagesEditor extends Service
         $apiParams = [];
         $apiParams['page_id'] = $pageId;
         $apiParams['plugin'] = $plugin;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['langcode'] = $langcode;
         $apiParams['payload'] = $payload;
 
@@ -309,11 +334,12 @@ class PagesEditor extends Service
      * one is cheap.
      *
      * @param string $pageId
+     * @param ?array $actor
      * @param ?int $ttlHours
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorPreviewGrant(string $pageId, ?int $ttlHours = null): array
+    public function pagesEditorPreviewGrant(string $pageId, ?array $actor = null, ?int $ttlHours = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -323,6 +349,10 @@ class PagesEditor extends Service
 
         $apiParams = [];
         $apiParams['page_id'] = $pageId;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         if (!is_null($ttlHours)) {
             $apiParams['ttlHours'] = $ttlHours;
@@ -350,12 +380,13 @@ class PagesEditor extends Service
      * publish.
      *
      * @param string $pageId
+     * @param ?array $actor
      * @param ?bool $force
      * @param ?string $label
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorPublish(string $pageId, ?bool $force = null, ?string $label = null): array
+    public function pagesEditorPublish(string $pageId, ?array $actor = null, ?bool $force = null, ?string $label = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -365,6 +396,10 @@ class PagesEditor extends Service
 
         $apiParams = [];
         $apiParams['page_id'] = $pageId;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['force'] = $force;
         $apiParams['label'] = $label;
 
@@ -419,10 +454,11 @@ class PagesEditor extends Service
      *
      * @param string $pageId
      * @param string $scheduledAt
+     * @param ?array $actor
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorSchedule(string $pageId, string $scheduledAt): array
+    public function pagesEditorSchedule(string $pageId, string $scheduledAt, ?array $actor = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -433,6 +469,10 @@ class PagesEditor extends Service
         $apiParams = [];
         $apiParams['page_id'] = $pageId;
         $apiParams['scheduledAt'] = $scheduledAt;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -532,6 +572,7 @@ class PagesEditor extends Service
      * @param string $pageId
      * @param string $label
      * @param array $uuids
+     * @param ?array $actor
      * @param ?string $description
      * @param ?string $fieldName
      * @param ?bool $isDefault
@@ -539,7 +580,7 @@ class PagesEditor extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorTemplatesCreate(string $pageId, string $label, array $uuids, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?string $pageBundle = null): array
+    public function pagesEditorTemplatesCreate(string $pageId, string $label, array $uuids, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?string $pageBundle = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -551,6 +592,10 @@ class PagesEditor extends Service
         $apiParams['page_id'] = $pageId;
         $apiParams['label'] = $label;
         $apiParams['uuids'] = $uuids;
+
+        if (!is_null($actor)) {
+            $apiParams['_actor'] = $actor;
+        }
         $apiParams['description'] = $description;
         $apiParams['fieldName'] = $fieldName;
         $apiParams['isDefault'] = $isDefault;

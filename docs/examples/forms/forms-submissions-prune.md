@@ -16,6 +16,7 @@ $forms = new Forms($client);
 $result = $forms->formsSubmissionsPrune(
     dryRun: true, // optional
     formSlug: 'contact', // optional
+    isPreview: true, // optional
     olderThanDays: 1, // optional
     status: FormsSubmissionsPruneStatus::NEW() // optional
 );```

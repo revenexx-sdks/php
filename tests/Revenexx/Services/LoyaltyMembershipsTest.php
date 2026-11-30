@@ -68,7 +68,9 @@ final class LoyaltyMembershipsTest extends TestCase
     public function testMethodLoyaltyMembershipsDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "",
+            "status" => "deleted");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -116,7 +118,9 @@ final class LoyaltyMembershipsTest extends TestCase
     public function testMethodLoyaltyMembershipsAdjust(): void
     {
 
-        $data = array();
+        $data = array(
+            "balance" => 1,
+            "created" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

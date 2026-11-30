@@ -183,6 +183,53 @@ class Orderlists extends Service
     }
 
     /**
+     * Lists created before 4.1.0 may carry the owner's e-mail address as
+     * `owner_name`, which every list and detail screen shows as the owner. This
+     * walks the tenant's lists one page per call, in creation order, and renames
+     * a list to its owner's first and last name when its stored name is exactly
+     * that contact's address (trimmed, case-insensitive) and the customers app
+     * (customers.contacts.get, once per owner per call) knows a name. Any other
+     * name is left alone, an `@` in it included; a contact without a name keeps
+     * the address; an owner the customers app cannot answer for is counted in
+     * `failed` and left for the next run. Renaming a row does not move it in the
+     * walk, so call again with `next_offset` until it is null; a second pass
+     * renames nothing. Back office only: a call with an acting contact is a 403.
+     * Only `owner_name` is written.
+     *
+     * @param ?int $limit
+     * @param ?int $offset
+     * @throws RevenexxException
+     * @return array
+     */
+    public function orderlistsBackfillOwnerNames(?int $limit = null, ?int $offset = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orderlists/backfill-owner-names'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        if (!is_null($offset)) {
+            $apiParams['offset'] = $offset;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Seeds the two kinds a fresh tenant starts with — `shopping` and `label`
      * — and gives `shopping` the default flag. Idempotent by code: `created`
      * names the kinds this call wrote, `existing` the ones that were already
@@ -209,6 +256,199 @@ class Orderlists extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The add of POST /orderlists/{list_id}/items for a caller that names the
+     * list in the body rather than the path. Everything else is that route: the
+     * owner rule, the tenant's `max_items_per_list`, the article check where
+     * `reject_unknown_articles` is on, the next free position, the touched list.
+     *
+     * @param string $listId
+     * @param string $name
+     * @param ?string $categorySlug
+     * @param ?string $costCenterId
+     * @param ?string $currency
+     * @param ?string $customSku
+     * @param ?string $externalId
+     * @param ?array $externalRefs
+     * @param ?string $image
+     * @param ?array $metadata
+     * @param ?int $position
+     * @param ?array $positionTexts
+     * @param ?float $price
+     * @param ?string $productId
+     * @param ?float $quantity
+     * @param ?string $sku
+     * @param ?array $sourceData
+     * @param ?string $sourceSyncedAt
+     * @param ?string $subcategorySlug
+     * @param ?float $taxRate
+     * @param ?string $unit
+     * @throws RevenexxException
+     * @return array
+     */
+    public function orderlistsItemCreate(string $listId, string $name, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?int $position = null, ?array $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orderlists/items'
+        );
+
+        $apiParams = [];
+        $apiParams['list_id'] = $listId;
+        $apiParams['name'] = $name;
+        $apiParams['category_slug'] = $categorySlug;
+        $apiParams['cost_center_id'] = $costCenterId;
+        $apiParams['currency'] = $currency;
+        $apiParams['custom_sku'] = $customSku;
+        $apiParams['external_id'] = $externalId;
+        $apiParams['external_refs'] = $externalRefs;
+        $apiParams['image'] = $image;
+        $apiParams['metadata'] = $metadata;
+
+        if (!is_null($position)) {
+            $apiParams['position'] = $position;
+        }
+        $apiParams['position_texts'] = $positionTexts;
+        $apiParams['price'] = $price;
+        $apiParams['product_id'] = $productId;
+
+        if (!is_null($quantity)) {
+            $apiParams['quantity'] = $quantity;
+        }
+        $apiParams['sku'] = $sku;
+        $apiParams['source_data'] = $sourceData;
+        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        $apiParams['subcategory_slug'] = $subcategorySlug;
+        $apiParams['tax_rate'] = $taxRate;
+        $apiParams['unit'] = $unit;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The removal of DELETE /orderlists/{list_id}/items/{id}, addressed by the
+     * position alone, for a caller that holds the position and not its list — a
+     * delete dialog, a rollback. The owner rule of the list the position is on
+     * applies exactly as under the list, the list is touched, and nothing else
+     * goes with the position.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function orderlistsItemDelete(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/orderlists/items/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The partial update of PUT /orderlists/{list_id}/items/{id}, addressed by
+     * the position alone. The list is the stored one: `list_id` may be echoed as
+     * stored, and naming another list is a 400 (`item_list_fixed`) — a position
+     * is added to the other list and removed here instead. An edit form's echo of
+     * the row (`id`, the times, the read-only columns) is accepted; only the
+     * columns a position update writes are taken from it.
+     *
+     * @param string $id
+     * @param ?string $categorySlug
+     * @param ?string $costCenterId
+     * @param ?string $currency
+     * @param ?string $customSku
+     * @param ?string $externalId
+     * @param ?array $externalRefs
+     * @param ?string $image
+     * @param ?array $metadata
+     * @param ?string $name
+     * @param ?int $position
+     * @param ?array $positionTexts
+     * @param ?float $price
+     * @param ?string $productId
+     * @param ?float $quantity
+     * @param ?string $sku
+     * @param ?array $sourceData
+     * @param ?string $sourceSyncedAt
+     * @param ?string $subcategorySlug
+     * @param ?float $taxRate
+     * @param ?string $unit
+     * @throws RevenexxException
+     * @return array
+     */
+    public function orderlistsItemUpdate(string $id, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?array $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/orderlists/items/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['category_slug'] = $categorySlug;
+        $apiParams['cost_center_id'] = $costCenterId;
+        $apiParams['currency'] = $currency;
+        $apiParams['custom_sku'] = $customSku;
+        $apiParams['external_id'] = $externalId;
+        $apiParams['external_refs'] = $externalRefs;
+        $apiParams['image'] = $image;
+        $apiParams['metadata'] = $metadata;
+
+        if (!is_null($name)) {
+            $apiParams['name'] = $name;
+        }
+
+        if (!is_null($position)) {
+            $apiParams['position'] = $position;
+        }
+        $apiParams['position_texts'] = $positionTexts;
+        $apiParams['price'] = $price;
+        $apiParams['product_id'] = $productId;
+
+        if (!is_null($quantity)) {
+            $apiParams['quantity'] = $quantity;
+        }
+        $apiParams['sku'] = $sku;
+        $apiParams['source_data'] = $sourceData;
+        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        $apiParams['subcategory_slug'] = $subcategorySlug;
+        $apiParams['tax_rate'] = $taxRate;
+        $apiParams['unit'] = $unit;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -538,21 +778,138 @@ class Orderlists extends Service
     }
 
     /**
+     * Whether this contact wants the daily mail naming the products on their
+     * order lists that went on promotion. A contact who never set it has it off:
+     * nobody is enrolled by default. An acting contact (a storefront buyer)
+     * reaches only their own switch; another contact's answers 404. The mail also
+     * needs the tenant's own switch (`promotion_alerts_enabled`) and a confirmed
+     * marketing subscription, asked when it is sent.
+     *
+     * @param string $contactId
+     * @throws RevenexxException
+     * @return array
+     */
+    public function orderlistsPreferencesGet(string $contactId): array
+    {
+        $apiPath = str_replace(
+            ['{contact_id}'],
+            [$contactId],
+            '/v1/orderlists/preferences/{contact_id}'
+        );
+
+        $apiParams = [];
+        $apiParams['contact_id'] = $contactId;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The buyer's own consent to the promotion notice, set from their account.
+     * On, the daily notice may mail them about products on their own order lists
+     * that went on promotion; off, it never does. Setting the value it already
+     * has changes nothing and keeps `promotion_alerts_changed_at`. An acting
+     * contact reaches only their own switch; the back office may set anyone's.
+     *
+     * @param string $contactId
+     * @param bool $promotionAlerts
+     * @throws RevenexxException
+     * @return array
+     */
+    public function orderlistsPreferencesUpdate(string $contactId, bool $promotionAlerts): array
+    {
+        $apiPath = str_replace(
+            ['{contact_id}'],
+            [$contactId],
+            '/v1/orderlists/preferences/{contact_id}'
+        );
+
+        $apiParams = [];
+        $apiParams['contact_id'] = $contactId;
+        $apiParams['promotion_alerts'] = $promotionAlerts;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * What the `promotion-digest` schedule does every morning at 06:00 UTC,
+     * started by hand from the back office. The promotions recorded since the
+     * last notice (from the promotions app's `promotion.updated` event, for
+     * promotions that run and that every shopper can get, decided only once
+     * promotions has synced them) are matched against the positions on every
+     * list, and promotions is asked again right before sending
+     * (promotions.evaluation.products); what it no longer runs for the product is
+     * withdrawn. Each list owner who switched the notice on gets one marketing
+     * mail through the mail service, under the tenant's
+     * `promotion_alert_template` or, left empty, the notice the app ships
+     * (template `orderlists-promotion-alert`, German and English, declared in the
+     * manifest's `messages`), only when marketing-consents allows a send of
+     * `promotion_alert_subscription_type` to them now. A buyer gets at most one
+     * notice a day and each product of a promotion once; a second run the same
+     * day mails nobody twice. A promotion that ended before the run is not
+     * mailed. Without the tenant's switch nothing happens. A buyer whose mail
+     * could not be handed over (another app unreachable), a wrong subscription
+     * type or template setting (or the shipped notice not yet in the tenant's
+     * templates), and a run that ran out of time (`complete: false`) keep the
+     * products for the next run. Back office only: a call with an acting contact
+     * is a 403.
+     *
+     * @param array $data
+     * @throws RevenexxException
+     * @return array
+     */
+    public function orderlistsPromotionDigestRun(array $data): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orderlists/promotion-digest'
+        );
+
+        $apiParams = [];
+        $apiParams = \array_merge($apiParams, $data);
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Discovery for the vocabulary routes, and nothing more: every enum this app
      * publishes, each as a name plus the words a person reads for it — its
      * title and its description — and never the values, which are one call
      * further down at GET /orderlists/vocabularies/{name}. It exists so that a
      * client holding a qualified pair like 'orderlists.kinds' can build that URL
-     * from the pair alone and keep no copy of an enum of its own. Names: kinds.
-     * The split is deliberate rather than an economy: the set of NAMES is fixed
-     * by a release of this app, so a client may cache this answer for as long as
-     * it caches the contract, while the values under 'kinds' are the tenant's own
-     * rows and change without a release — which is why this route says nothing
-     * about them and why a UI building a select must make the second call rather
-     * than read the values off here. Title and description come back either as a
-     * plain string or as a locale map keyed by language tag, so a client reads
-     * the tag it wants and falls back to `en` — the same shape every localized
-     * field in this app carries.
+     * from the pair alone and keep no copy of an enum of its own. Names:
+     * digest-statuses, kinds. The split is deliberate rather than an economy: the
+     * set of NAMES is fixed by a release of this app, so a client may cache this
+     * answer for as long as it caches the contract, while the values under
+     * 'kinds' are the tenant's own rows and change without a release — which is
+     * why this route says nothing about them and why a UI building a select must
+     * make the second call rather than read the values off here. Title and
+     * description come back either as a plain string or as a locale map keyed by
+     * language tag, so a client reads the tag it wants and falls back to `en` —
+     * the same shape every localized field in this app carries.
      *
      * @throws RevenexxException
      * @return array
@@ -593,7 +950,7 @@ class Orderlists extends Service
      * label — what changed with the move to a table is WHO may extend it, not
      * whether the set is closed. `source` says which: 'schema' where a CHECK
      * constraint owns the values, 'table' where the tenant's rows do. Names:
-     * kinds.
+     * digest-statuses, kinds.
      *
      * @param OrderlistsVocabulariesGetName $name
      * @throws RevenexxException
@@ -667,8 +1024,7 @@ class Orderlists extends Service
      * detail view makes. Reading is wider than writing here — an acting contact
      * sees their own lists and their organization's shared ones, and a list that
      * is neither answers 404 rather than 403, so an outsider learns nothing from
-     * the difference. The row carries the dead `public` column next to `shared`;
-     * read `shared`.
+     * the difference.
      *
      * @param string $id
      * @throws RevenexxException
@@ -699,13 +1055,10 @@ class Orderlists extends Service
      * Rename, share or reclassify — the whole of what a list says about itself,
      * plus `metadata`. Positions go through the items routes. `owner_id` and
      * `organization_id` are fixed at create: sending the value the list has is
-     * accepted as no change, any other value is a 400. `shared` is what the
-     * column `public` was renamed to in June 2026; `public` is still on the wire
-     * because the provisioner is additive, is false on every row written since,
-     * and says nothing about who may see the list. A `kind` this tenant does not
-     * keep is a 400, as on the create and the collection filter. An empty body, a
-     * field of the wrong type, and a body that names no field this route changes
-     * are all 400s rather than a no-op that only moves `updated_at`.
+     * accepted as no change, any other value is a 400. A `kind` this tenant does
+     * not keep is a 400, as on the create and the collection filter. An empty
+     * body, a field of the wrong type, and a body that names no field this route
+     * changes are all 400s rather than a no-op that only moves `updated_at`.
      *
      * @param string $id
      * @param ?string $externalId
@@ -1262,12 +1615,14 @@ class Orderlists extends Service
     /**
      * A partial update: omitted fields keep the value they have, and an explicit
      * null is the only way to clear one. `quantity` is re-checked (> 0), and
-     * where `reject_unknown_articles` is on the article is re-checked against the
-     * MERGED row rather than the payload — so changing only the name cannot
-     * smuggle an unknown article past the guard that the create applied.
-     * `position` is set, not shifted: writing 3 puts this row at 3 and moves
-     * nothing else, which is the other way two positions come to share a number.
-     * The list's `updated_at` is touched.
+     * where `reject_unknown_articles` is on the article is checked only when the
+     * change names another one — a new `sku` or `product_id` — against the
+     * row as it will stand. A change that keeps the article (a quantity, a note)
+     * passes even when the catalogue no longer knows it, so a discontinued line
+     * can still be corrected; the create, the replace and an import check every
+     * position they write. `position` is set, not shifted: writing 3 puts this
+     * row at 3 and moves nothing else, which is the other way two positions come
+     * to share a number. The list's `updated_at` is touched.
      *
      * @param string $listId
      * @param string $id

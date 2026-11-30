@@ -14,5 +14,5 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsVocabulariesGet(
-    name: PaymentsVocabulariesGetName::CONNECTIONSTATES()
+    name: PaymentsVocabulariesGetName::CHECKOUTMODES()
 );```

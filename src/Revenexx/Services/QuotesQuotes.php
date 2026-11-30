@@ -74,7 +74,10 @@ class QuotesQuotes extends Service
      * `?owner_id=` for one salesperson's desk; `status` takes several values
      * separated by commas. A call the gateway attributes to a buyer is narrowed
      * to that buyer's organisation whatever it asks for. Newest first unless
-     * `order` says otherwise.
+     * `order` says otherwise. A SALES REP (a caller the rep portal asserts) is
+     * answered only the quotes of the organizations they cover in sales-reps —
+     * any other quote is absent from a list and its total, and a 404 at its
+     * address — and reads the detail as the customer does.
      *
      * @param ?int $limit
      * @param ?int $offset
@@ -254,7 +257,11 @@ class QuotesQuotes extends Service
 
     /**
      * The quote record without its positions. For everything at once —
-     * positions, trail and attachments — read the detail.
+     * positions, trail and attachments — read the detail. A SALES REP (a caller
+     * the rep portal asserts) is answered only the quotes of the organizations
+     * they cover in sales-reps — any other quote is absent from a list and its
+     * total, and a 404 at its address — and reads the detail as the customer
+     * does.
      *
      * @param string $id
      * @throws RevenexxException
@@ -326,7 +333,11 @@ class QuotesQuotes extends Service
      * a storefront both read. A buyer — or any caller asking with
      * `audience=customer` — reads only the entries and files meant for the
      * customer; the merchant's internal notes stay on the merchant's side.
-     * Another organisation's quote does not exist for a buyer.
+     * Another organisation's quote does not exist for a buyer. A SALES REP (a
+     * caller the rep portal asserts) is answered only the quotes of the
+     * organizations they cover in sales-reps — any other quote is absent from a
+     * list and its total, and a 404 at its address — and reads the detail as
+     * the customer does.
      *
      * @param string $id
      * @param ?Audience $audience

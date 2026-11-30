@@ -27,6 +27,7 @@ $result = $prices->pricesEntriesUpdate(
     priceType: PriceEntryType::STANDARD(), // optional
     productId: '', // optional
     quantityMin: 9.99, // optional
+    referencePrice: 9.99, // optional
     sku: 'BOLT-M8-30', // optional
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional

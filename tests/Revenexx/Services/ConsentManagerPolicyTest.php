@@ -49,6 +49,22 @@ final class ConsentManagerPolicyTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodConsentManagerBannerUpdateById(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->consentManagerPolicy->consentManagerBannerUpdateById(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodConsentManagerPolicyVersionsList(): void
     {
 

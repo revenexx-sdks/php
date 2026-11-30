@@ -8,6 +8,7 @@ class PriceOnRequestReason implements JsonSerializable
 {
     private static PriceOnRequestReason $NOTPRICED;
     private static PriceOnRequestReason $ONREQUESTENTRY;
+    private static PriceOnRequestReason $UNITNOTCONVERTIBLE;
     private static PriceOnRequestReason $ANONYMOUSDENIED;
     private static PriceOnRequestReason $NOIDENTITY;
 
@@ -41,6 +42,13 @@ class PriceOnRequestReason implements JsonSerializable
             self::$ONREQUESTENTRY = new PriceOnRequestReason('on_request_entry');
         }
         return self::$ONREQUESTENTRY;
+    }
+    public static function UNITNOTCONVERTIBLE(): PriceOnRequestReason
+    {
+        if (!isset(self::$UNITNOTCONVERTIBLE)) {
+            self::$UNITNOTCONVERTIBLE = new PriceOnRequestReason('unit_not_convertible');
+        }
+        return self::$UNITNOTCONVERTIBLE;
     }
     public static function ANONYMOUSDENIED(): PriceOnRequestReason
     {

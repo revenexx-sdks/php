@@ -102,12 +102,14 @@ class CartsIo extends Service
      * to the lines already there: 'replace' clears them first, 'insert' and
      * 'append' both add. Without a target a new cart is created, and an OWNER is
      * then required — `contact_id` or `session_key` — because a cart with
-     * neither cannot exist. `profile_id` names an IMPORT profile; without one the
-     * payload is read ad hoc, as Excel when `xlsx` is present, as CSV when `csv`
-     * is present and as JSON otherwise. The lines fold into identical product
-     * lines exactly as carts.items.create does, so `imported_lines` counts the
-     * lines READ and the cart may have gained fewer rows than that. A payload
-     * that parses to no line at all is a 400 rather than a quiet no-op.
+     * neither cannot exist; the new cart belongs to the market
+     * `X-Revenexx-Market` names, as carts.create decides it. `profile_id` names
+     * an IMPORT profile; without one the payload is read ad hoc, as Excel when
+     * `xlsx` is present, as CSV when `csv` is present and as JSON otherwise. The
+     * lines fold into identical product lines exactly as carts.items.create does,
+     * so `imported_lines` counts the lines READ and the cart may have gained
+     * fewer rows than that. A payload that parses to no line at all is a 400
+     * rather than a quiet no-op.
      *
      * @param ?string $sessionKey
      * @param ?string $contactId

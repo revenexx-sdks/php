@@ -15,6 +15,7 @@ $pagesEditor = new PagesEditor($client);
 $result = $pagesEditor->pagesEditorMutate(
     pageId: '',
     plugin: 'add',
+    actor: [], // optional
     langcode: 'de', // optional
     payload: [] // optional
 );```

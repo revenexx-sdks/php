@@ -33,6 +33,132 @@ $result = $prices->pricesCheck(
     sku: 'ART-1001' // optional
 );```
 
+## prices-entry-create
+
+Add a price entry to the list it names
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Prices;
+use Revenexx\Enums\PriceEntryType;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$prices = new Prices($client);
+
+$result = $prices->pricesEntryCreate(
+    priceListId: '',
+    description: 'Cable, per 100 m, alloy surcharge included', // optional
+    discountPercent: 9.99, // optional
+    metadata: [
+        'imported_batch' => '2026-02-14',
+        'source_system' => 'erp'
+    ], // optional
+    priceQuantity: 9.99, // optional
+    priceQuantityUnit: 'm', // optional
+    priceType: PriceEntryType::STANDARD(), // optional
+    productId: '', // optional
+    quantityMin: 9.99, // optional
+    referencePrice: 9.99, // optional
+    sku: 'BOLT-M8-30', // optional
+    unit: 'pcs', // optional
+    unitPrice: 9.99, // optional
+    validFrom: '2026-03-01T00:00:00Z', // optional
+    validUntil: '2026-03-31T23:59:59Z' // optional
+);```
+
+## prices-entries-migrate-products
+
+Link SKU-only entries to their product
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Prices;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$prices = new Prices($client);
+
+$result = $prices->pricesEntriesMigrateProducts(
+    cursor: '', // optional
+    dryRun: true // optional
+);```
+
+## prices-entry-delete
+
+Delete a price entry by its own id
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Prices;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$prices = new Prices($client);
+
+$result = $prices->pricesEntryDelete(
+    id: ''
+);```
+
+## prices-entry-update
+
+Update a price entry by its own id
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Prices;
+use Revenexx\Enums\PriceEntryType;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$prices = new Prices($client);
+
+$result = $prices->pricesEntryUpdate(
+    id: '',
+    description: 'Cable, per 100 m, alloy surcharge included', // optional
+    discountPercent: 9.99, // optional
+    metadata: [
+        'imported_batch' => '2026-02-14',
+        'source_system' => 'erp'
+    ], // optional
+    priceListId: '', // optional
+    priceQuantity: 9.99, // optional
+    priceQuantityUnit: 'm', // optional
+    priceType: PriceEntryType::STANDARD(), // optional
+    productId: '', // optional
+    quantityMin: 9.99, // optional
+    referencePrice: 9.99, // optional
+    sku: 'BOLT-M8-30', // optional
+    unit: 'pcs', // optional
+    unitPrice: 9.99, // optional
+    validFrom: '2026-03-01T00:00:00Z', // optional
+    validUntil: '2026-03-31T23:59:59Z' // optional
+);```
+
 ## prices-lists-list
 
 List price lists
@@ -43,6 +169,7 @@ List price lists
 use Revenexx\Client;
 use Revenexx\Services\Prices;
 use Revenexx\Enums\PriceListStatus;
+use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListTaxBasis;
 use Revenexx\Enums\PriceListTrashed;
 
@@ -61,6 +188,7 @@ $result = $prices->pricesListsList(
     description: 'The list every buyer falls back to.', // optional
     currency: 'EUR', // optional
     status: PriceListStatus::ACTIVE(), // optional
+    kind: PriceListKind::STANDARD(), // optional
     priority: 1, // optional
     isDefault: true, // optional
     taxBasis: PriceListTaxBasis::NET(), // optional
@@ -91,6 +219,7 @@ Create a price list
 
 use Revenexx\Client;
 use Revenexx\Services\Prices;
+use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListStatus;
 use Revenexx\Enums\PriceListTaxBasis;
 
@@ -110,6 +239,7 @@ $result = $prices->pricesListsCreate(
     currency: 'EUR', // optional
     description: 'Contract prices for authorised dealers.', // optional
     isDefault: true, // optional
+    kind: PriceListKind::STANDARD(), // optional
     labels: [
         'de' => 'Händlerpreise',
         'en' => 'Dealer prices'
@@ -225,6 +355,7 @@ Update a price list
 
 use Revenexx\Client;
 use Revenexx\Services\Prices;
+use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListStatus;
 use Revenexx\Enums\PriceListTaxBasis;
 
@@ -244,6 +375,7 @@ $result = $prices->pricesListsUpdate(
     currency: 'EUR', // optional
     description: 'Contract prices for authorised dealers.', // optional
     isDefault: true, // optional
+    kind: PriceListKind::STANDARD(), // optional
     labels: [
         'de' => 'Händlerpreise',
         'en' => 'Dealer prices'
@@ -342,6 +474,7 @@ $result = $prices->pricesEntriesList(
     unit: 'pcs', // optional
     priceQuantity: 9.99, // optional
     priceQuantityUnit: 'm', // optional
+    referencePrice: 9.99, // optional
     discountPercent: 9.99, // optional
     description: 'Cable, per 100 m, alloy surcharge included', // optional
     validFrom: '2026-01-01T12:00:00Z', // optional
@@ -387,6 +520,7 @@ $result = $prices->pricesEntriesCreate(
     priceType: PriceEntryType::STANDARD(), // optional
     productId: '', // optional
     quantityMin: 9.99, // optional
+    referencePrice: 9.99, // optional
     sku: 'BOLT-M8-30', // optional
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional
@@ -580,6 +714,7 @@ $result = $prices->pricesEntriesUpdate(
     priceType: PriceEntryType::STANDARD(), // optional
     productId: '', // optional
     quantityMin: 9.99, // optional
+    referencePrice: 9.99, // optional
     sku: 'BOLT-M8-30', // optional
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional
@@ -680,5 +815,5 @@ $client = (new Client())
 $prices = new Prices($client);
 
 $result = $prices->pricesVocabulariesGet(
-    name: PricesVocabulariesGetName::LISTSTATUSES()
+    name: PricesVocabulariesGetName::LISTKINDS()
 );```

@@ -26,6 +26,7 @@ POST https://api.revenexx.com/v1/pages/editor/translate
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | items | array | The strings to translate. This app reads no element of the list — the provider defines the contract, and the blökkli adapter sends the fields below. |  |
 
 
@@ -46,6 +47,7 @@ PUT https://api.revenexx.com/v1/pages/editor/user-settings
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | settings | object | The whole preferences bag — replaced, not merged, so send all of it. Its keys vary by the editor build and this app reads none of them. Null or omitted stores `{}`, which is how a user resets their editor. |  |
 
 
@@ -60,6 +62,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/history
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | index | integer | The position in the mutation log to materialize at. `-1` undoes everything; the last position redoes everything. Values outside the log are clamped rather than refused. |  |
 | langcode | string | Which language the returned state should be resolved for. |  |
 
@@ -88,6 +91,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/mutation-status
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | enabled | boolean | Whether the entry takes part in the replay. |  |
 | index | integer | The position in the mutation log to switch. Unknown positions answer 404. |  |
 | langcode | string | Which language the returned state should be resolved for. |  |
@@ -104,8 +108,9 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/mutations
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | langcode | string | Which language the returned state should be resolved for. Not the language the change is written in — that lives in the payload. |  |
-| payload | object | The arguments of that change; the keys depend on the plugin (`add` takes `{ bundle, hostEntityType, hostEntityUuid, hostField }`, `move` takes `{ uuid, preceedingUuid }`, and so on). Anything non-deterministic in it — new uuids, a library item's tree, a copied subtree — is resolved once here and stored, so replaying the log is deterministic forever. |  |
+| payload | object | The arguments of that change; the keys depend on the plugin (`add` takes `{ bundle, hostEntityType, hostEntityUuid, hostField }`, `move` takes `{ uuid, preceedingUuid }`, and so on). Anything non-deterministic in it — new uuids, a library item's tree, a copied subtree, the block default an `add` without values picks up — is resolved once here and stored, so replaying the log is deterministic forever. |  |
 | plugin | string | Which kind of change this is — `add`, `move`, `delete`, `duplicate`, `update_field_value`, `update_options`, … An id this app does not implement is refused with 400 rather than stored, because the log has to replay. |  |
 
 
@@ -120,6 +125,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/preview-grant
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | ttlHours | integer | Hours until the link expires. Defaults to 72. After that `GET /pages/delivery/preview/{token}` answers 410 rather than 404, so the holder can tell "expired" from "wrong link". |  |
 
 
@@ -134,6 +140,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/publish
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | force | boolean | Publish despite violations. Without it a page with unresolved violations answers 422 and nothing is written. |  |
 | label | string | What to call this publication in the page's history — "Autumn campaign" rather than a timestamp. |  |
 
@@ -162,6 +169,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/schedule
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | scheduledAt | string | The moment to publish at. Stored on the edit state and echoed back normalized to UTC. |  |
 
 
@@ -204,9 +212,10 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/templates
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
+| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
 | description | string | A sentence about when to reach for it. |  |
 | fieldName | string | The field this template should be offered in. Null offers it in every field. |  |
-| isDefault | boolean | Whether a new page of that type should start from this template. |  |
+| isDefault | boolean | blökkli's "use as default": auto-apply this template when a block of its type is added. Only for a single-block template — true with more than one uuid answers 400. It never makes the template a page's starting point; that is `is_page_default`, set with `PATCH /pages/templates/{id}`. |  |
 | label | string | What the template is called in the picker. |  |
 | pageBundle | string | The page type this template should be offered on. Omit to take the current page's own type. |  |
 | uuids | array | The blocks to serialize into the template, each with its whole subtree. They are read from the CURRENT edit state, so unpublished changes are included. |  |

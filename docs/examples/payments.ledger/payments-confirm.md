@@ -13,5 +13,12 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsConfirm(
-    id: ''
+    id: '',
+    returnParams: [
+        'checksum' => '…',
+        'rx_payment' => '…',
+        'status' => 'SUCCESS',
+        'tid' => '14500000000000001',
+        'txn_secret' => '…'
+    ] // optional
 );```

@@ -11,9 +11,11 @@ POST https://api.revenexx.com/v1/customers/auth/handoff
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| acting_rep | string | The code of the sales rep who acts for the buyer, when a rep asked for this session. Sent together with `impersonation_id`, or neither. The session the secret opens then remembers the rep: the current-user call answers it, and the gateway hands it to every app the session calls. A buyer's own sign-in never carries one. |  |
 | contact_id | string | The buyer to sign in, as this app knows them. Exactly one of this and `email` is sent — this one when the caller already resolved the external name to a contact. |  |
 | email | string | The buyer to sign in, by address, when the caller holds no contact id. Exactly one of this and `contact_id` is sent. An address nobody holds is a 404 — this route never registers. |  |
 | handoff_key | string | The operations secret that makes the caller a trusted in-cluster app. Configured on both functions; never a value a browser or a storefront holds. In the body rather than a header because the gateway forwards a fixed header set, the same reason session material travels this way. |  |
+| impersonation_id | string | The sales-reps app's log entry for this act. Sent together with `acting_rep`, or neither. |  |
 
 
 ```http request
@@ -49,7 +51,7 @@ POST https://api.revenexx.com/v1/customers/auth/logout
 POST https://api.revenexx.com/v1/customers/auth/magic-link
 ```
 
-** Sign in without a password: a link goes to the address, and `PUT /customers/auth/magic-link` turns it into a session. Only a buyer this shop holds, with a login of its own, who may sign in is sent one. For anybody else — an address nobody holds, a contact with no login, a blocked buyer or company, an undecided application, a buyer whose company switched sign-in links off — nothing is created and nothing is sent, and the answer is the same 201 in the same shape, so it cannot be used to find out who is a customer. It never founds an account. The address is matched without regard to case or the spaces around it, and the link goes to the address as the contact holds it. The mail is this shop's own template through the messaging service; the secret is not in this response, only in the link. **
+** Sign in without a password: a link goes to the address, and `PUT /customers/auth/magic-link` turns it into a session. Only a buyer this shop holds, with a login of its own, who may sign in is sent one. For anybody else — an address nobody holds, a contact with no login, a blocked buyer or company, an undecided application, a buyer whose company switched sign-in links off — nothing is created and nothing is sent, and the answer is the same 201 in the same shape, so it cannot be used to find out who is a customer. It never founds an account. The address is matched without regard to case or the spaces around it, and the link goes to the address as the contact holds it. The mail is this shop's own template through the messaging service; the secret is not in this response, only in the link. A login holds one live link or code at a time: asking for a new one voids the one before it. A login is sent at most three links and codes together in ten minutes; a request over that mints nothing and mails nothing, so the link or code the buyer already holds stays good, and is answered exactly like any other request. **
 
 ### Parameters
 
@@ -91,14 +93,14 @@ POST https://api.revenexx.com/v1/customers/auth/me
 POST https://api.revenexx.com/v1/customers/auth/mfa/challenge
 ```
 
-** Between the password and the finished session: the buyer has proved one thing and is asked for another. Created by user id, because the account route that creates challenges hides the code from whoever may call it — and answered with the half-finished session the sign-in is in the middle of, through `PUT /customers/auth/mfa/challenge`. Needs a platform build that returns the challenge code; without one there is no way to read what to send, and the call answers 502 rather than mailing an empty challenge. **
+** Between the password and the finished session: the buyer has proved one thing and is asked for another. Takes the session the password sign-in answered, and challenges the user that session belongs to; a user named by the caller is not read. Until the session checks out nothing is read about anybody and nothing is mailed. Answered through `PUT /customers/auth/mfa/challenge` with the same session. Needs a platform build that returns the challenge code; without one there is no way to read what to send, and the call answers 502 rather than mailing an empty challenge. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | factor | string | Which factor to challenge. `email` (the default) is the only one this route sends; any other value is a 400 `factor_not_supported`. |  |
-| user_id | string | The platform user being challenged. |  |
+| session_secret | string | The `session.secret` the password sign-in answered. It is what proves the password; the user challenged is the one it belongs to. |  |
 
 
 ```http request
@@ -114,14 +116,14 @@ PUT https://api.revenexx.com/v1/customers/auth/mfa/challenge
 | challenge_id | string | The `$id` the send answered with. |  |
 | code | string | What the buyer typed. |  |
 | session_secret | string | The same session the challenge was created with. |  |
-| user_id | string | The platform user, for the caller's own bookkeeping. The challenge already knows whose it is. |  |
+| user_id | string | Not read. Whose sign-in this completes comes from the identity service. |  |
 
 
 ```http request
 POST https://api.revenexx.com/v1/customers/auth/otp
 ```
 
-** The same token as the sign-in link, delivered as a short code instead — for a buyer on a phone, where leaving for a mail client and coming back loses the checkout they were in the middle of. Redeemed with `PUT /customers/auth/otp`. Sent under the same rule as the link: only to a buyer who may sign in, and for anybody else nothing is created or sent while the answer looks exactly the same. **
+** The same token as the sign-in link, delivered as a short code instead — for a buyer on a phone, where leaving for a mail client and coming back loses the checkout they were in the middle of. Six digits by default; six characters from 0-9 and a-f where the shop's `otp_code_format` setting says `alphanumeric`, and also while the identity service has not confirmed the limits that make six digits safe. Redeemed with `PUT /customers/auth/otp`. Sent under the same rule as the link: only to a buyer who may sign in, and for anybody else nothing is created or sent while the answer looks exactly the same. A login is sent at most three links and codes together in ten minutes; a request over that mints nothing and mails nothing, so the link or code the buyer already holds stays good, and is answered exactly like any other request. **
 
 ### Parameters
 
@@ -134,21 +136,21 @@ POST https://api.revenexx.com/v1/customers/auth/otp
 PUT https://api.revenexx.com/v1/customers/auth/otp
 ```
 
-** The code the buyer typed, plus the `userId` the send answered with. Answers exactly what a password login answers — session, contact and effective grants — so a storefront never has to branch on how somebody signed in. The code is spent on first use and expires, so a second attempt with the same one is a 401 rather than a second session. **
+** The code the buyer typed, plus the address it was asked for. Answers exactly what a password login answers — session, contact and effective grants — so a storefront never has to branch on how somebody signed in. The code is spent on first use and expires, so a second attempt with the same one is a 401 rather than a second session. Spaces in the typed code and the case of its letters do not matter, and a code mailed before the shop changed its code format still works until it expires. A code takes five wrong tries; after them it is void, even when right, until a new one is asked for, and it is refused in the same words as a wrong code. Ten wrong tries of a login within an hour, sent through either sign-in route, have every code of it refused until the hour has passed; a sign-in link still signs in. Asking for a new code, or a new link, voids the one before it. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| secret | string | The one-time secret the mailed code carried. Spent on first use and expiring, so a second attempt with the same one is a 401 rather than a second session. |  |
-| user_id | string | The `userId` the mailed code carried. |  |
+| email | string | The address the code was asked for. Matched as the request matched it, without regard to case or the spaces around it. |  |
+| secret | string | The code the buyer typed. Spaces and the case of its letters do not matter. Spent on first use and expiring, so a second attempt with the same one is a 401 rather than a second session. |  |
 
 
 ```http request
 POST https://api.revenexx.com/v1/customers/auth/recovery
 ```
 
-** Step one of two: a link goes to the address given, and `PUT /customers/auth/recovery` is what the buyer's browser comes back to. The identity service mints the token; the MAIL is this shop's own — the tenant's template, layout, language and sending domain, through the messaging service. The secret is NOT in this answer: it exists only inside the mailed link, which is the whole point of the two-step shape, and echoing it here would make the mail decorative. One thing about the contact CAN change: a buyer this shop holds who carries no platform login — an address written straight into the record by an import — is given one here, because the alternative is telling the one person who cannot help themselves that no account exists, with no other way in. Only a buyer who may sign in is given one: a blocked buyer, an application not yet approved and a contact in the trash get none. A login the identity service holds for the address, or under the user a decoy named for it, that no buyer names is deleted and replaced, never taken over. The address is matched without regard to case or the spaces around it, and the mail goes to the address as the contact holds it. Nothing else about the contact moves, and the password only moves in step two. **
+** Step one of two: a link goes to the address given, and `PUT /customers/auth/recovery` is what the buyer's browser comes back to. The identity service mints the token; the MAIL is this shop's own — the tenant's template, layout, language and sending domain, through the messaging service. The secret is NOT in this answer: it exists only inside the mailed link, which is the whole point of the two-step shape, and echoing it here would make the mail decorative. One thing about the contact CAN change: a buyer this shop holds who carries no platform login — an address written straight into the record by an import — is given one here, because the alternative is telling the one person who cannot help themselves that no account exists, with no other way in. Only a buyer who may sign in is given one: a blocked buyer, an application not yet approved and a contact in the trash get none. A login under the user this app mints for the address that no buyer names is deleted and replaced, never taken over. The address is matched without regard to case or the spaces around it, and the mail goes to the address as the contact holds it. Nothing else about the contact moves, and the password only moves in step two. **
 
 ### Parameters
 
@@ -183,13 +185,18 @@ POST https://api.revenexx.com/v1/customers/auth/register
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
+| billing_address | object | The billing address from the registration form. Becomes an address of type `billing`, marked default, on the company this registration founds — or, for a standalone buyer, on the contact. Checked as every address is (the address type and its country's rules: a postal code where the country has one, in its format) BEFORE anything is written, so a malformed one is a 400 `address_invalid` and creates nothing. A field it does not know is a 400 `unknown_field`. |  |
+| customer_number | string | The customer number the buyer says they already have, kept on the company this registration founds. Where is the market's `registration_customer_number_target`: `claimed` (the default) keeps it as `claimed_customer_number`, a claim for the merchant to check; `customer_number` writes it to the company's `customer_number` — unless another company, live or in the trash, holds that number, in which case it is kept as the claim and the answer is the same 201, so the route never tells whether a number exists. It never joins an existing company (joining stays an invitation). Only with `organization_name`; without one it is a 400 `customer_number_needs_organization`. |  |
 | email | string | The buyer's address. It becomes the login AND the unique key of the contact, so a second registration with it is a 409 — including while the first one is still waiting for approval. |  |
 | first_name | string | Given name. Optional: an ERP import often has only a mailbox. |  |
+| job_title | string | What this person does at the company — free text on purpose, because it is a title and not a grant. The permission ladder is `role`; overloading a job title with authority silently un-grants everyone the day the ledger is enforced. Stored on the contact. |  |
 | last_name | string | Family name. Optional for the same reason. |  |
 | locale | string | The language this person is written to in — BCP 47, and one of the store's configured locales. Null falls back to the store default. One of the store's own locales, or the call is a 400. |  |
 | organization_id | string | REFUSED when set: joining an existing company is an invitation, not a registration, so a value here answers 403 `join_requires_invitation` (400 `organization_ambiguous` beside `organization_name`). Send null or leave it out. |  |
 | organization_name | string | FOUND a new company, with this contact as its admin. This is what makes the registration a B2B one; leaving it out registers a standalone buyer. |  |
 | password | string | The password the buyer chooses. It is hashed by the identity service at this moment and never travels again: an approval later enables the account, it does not issue a new credential. |  |
+| phone | string | Direct number of this person, as somebody typed it — free text, no format is enforced or normalized. E.164 is what an integration should send. Stored on the contact. A tenant whose duplicate detection watches `phone` answers 409 for a number another contact has. |  |
+| salutation | string | How this person is addressed — free text as the storefront's form offered it (Herr, Frau, Dr., Mx.), not a code. Mail templates print it as given. Stored on the contact. |  |
 | url | string | Where the welcome mail's button points — the buyer's first stop in this shop. Absent, the mail still goes out and simply carries no button. Ignored when the registration is an APPLICATION: there is no account to send anybody to yet. |  |
 | vat_id | string | VAT identification number (USt-IdNr. in Germany) — the closest thing a B2B buyer has to a legal identity. Validated against the EU VIES service when the tenant's `organization_vat_id_required` setting is on, and stored verbatim otherwise, including for buyers outside the EU. Required when the tenant's `organization_vat_id_required` is on, and checked BEFORE the company is created so a bad one leaves no half-founded organization behind. |  |
 | verification_url | string | Where the address-confirmation link points, when the tenant's `email_verification` asks for one on registration. `userId`, `secret` and `expire` are appended, and `PUT /customers/auth/verification` takes the first two. Without it the registration still succeeds and `verification_sent` is false — this app cannot invent a storefront URL, and a link pointing nowhere is worse than none. |  |
@@ -234,5 +241,6 @@ POST https://api.revenexx.com/v1/customers/principal/resolve
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | contact_id | string | The contact the caller asserted it is acting for. |  |
+| session_id | string | Optional, beside either reference: the session the caller holds for this person. When it is a session a trusted hand-off opened for a rep, the answer names that rep in `acting`; for any other session, or one of another person, `acting` is null. Sent without it, the answer has no `acting` at all. |  |
 | user_id | string | The platform login the gateway authenticated, matched against `contacts.external_user_id` — the identity mirror this app maintains when it registers or invites a contact. Not a uuid: it is whatever the identity service issues as a subject. |  |
 

@@ -18,6 +18,21 @@ final class CampaignsTasksTest extends TestCase
         $this->campaignsTasks = new CampaignsTasks($this->client);
     }
 
+    public function testMethodCampaignsTasksAssignees(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->campaignsTasks->campaignsTasksAssignees(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodCampaignsTasksList(): void
     {
 
@@ -53,7 +68,9 @@ final class CampaignsTasksTest extends TestCase
     public function testMethodCampaignsTasksDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "deleted" => true,
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

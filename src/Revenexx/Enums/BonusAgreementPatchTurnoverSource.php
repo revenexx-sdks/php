@@ -8,6 +8,7 @@ class BonusAgreementPatchTurnoverSource implements JsonSerializable
 {
     private static BonusAgreementPatchTurnoverSource $ORDERS;
     private static BonusAgreementPatchTurnoverSource $IMPORT;
+    private static BonusAgreementPatchTurnoverSource $BOTH;
 
     private string $value;
 
@@ -39,5 +40,12 @@ class BonusAgreementPatchTurnoverSource implements JsonSerializable
             self::$IMPORT = new BonusAgreementPatchTurnoverSource('import');
         }
         return self::$IMPORT;
+    }
+    public static function BOTH(): BonusAgreementPatchTurnoverSource
+    {
+        if (!isset(self::$BOTH)) {
+            self::$BOTH = new BonusAgreementPatchTurnoverSource('both');
+        }
+        return self::$BOTH;
     }
 }

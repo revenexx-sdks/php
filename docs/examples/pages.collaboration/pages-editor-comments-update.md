@@ -15,5 +15,6 @@ $pagesCollaboration = new PagesCollaboration($client);
 $result = $pagesCollaboration->pagesEditorCommentsUpdate(
     pageId: '',
     uuid: '',
-    body: '<p>Please shorten this headline.</p>'
+    body: '<p>Please shorten this headline.</p>',
+    actor: [] // optional
 );```

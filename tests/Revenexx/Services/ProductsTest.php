@@ -182,6 +182,21 @@ final class ProductsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsReleaseMigration(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsReleaseMigration(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsSetup(): void
     {
 
@@ -192,6 +207,38 @@ final class ProductsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->products->productsSetup(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsSetupUnmark(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsSetupUnmark(
+            "release"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsSetupMark(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsSetupMark(
+            "release"
         );
 
         $this->assertSame($data, $response);
@@ -208,6 +255,21 @@ final class ProductsTest extends TestCase
 
         $response = $this->products->productsTaxClassesUsage(
             "reduced"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsThumbnailsRefresh(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsThumbnailsRefresh(
         );
 
         $this->assertSame($data, $response);

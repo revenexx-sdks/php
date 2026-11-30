@@ -10,6 +10,8 @@ use Revenexx\Enums\Condition;
 use Revenexx\Enums\Effect;
 use Revenexx\Enums\ApproverType;
 use Revenexx\Enums\ProcurementPurchaseRequestItemsCreateType;
+use Revenexx\Enums\Unmatched;
+use Revenexx\Enums\BudgetBasis;
 use Revenexx\Enums\ProcurementVocabulariesGetName;
 
 final class ProcurementTest extends TestCase
@@ -433,6 +435,38 @@ final class ProcurementTest extends TestCase
             ->andReturn($data);
 
         $response = $this->procurement->procurementPurchaseRequestsList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProcurementPurchaseRequestsImport(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->procurement->procurementPurchaseRequestsImport(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProcurementPurchaseRequestsDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->procurement->procurementPurchaseRequestsDelete(
+            ""
         );
 
         $this->assertSame($data, $response);

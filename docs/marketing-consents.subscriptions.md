@@ -20,6 +20,19 @@ POST https://api.revenexx.com/v1/marketing-consents/confirm/{token}
 
 
 ```http request
+POST https://api.revenexx.com/v1/marketing-consents/contacts/link/run
+```
+
+** Every subscription without a contact whose address exactly one customers contact holds gets that contact — the backfill for consents that came in before their contact existed. An address no contact or several contacts hold is left for a person ("Ohne Kontakt"); no contact is ever created. Idempotent; the hourly `sweep-events` schedule runs the same pass. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| data | object | Request body |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/marketing-consents/eligibility
 ```
 
@@ -32,6 +45,19 @@ POST https://api.revenexx.com/v1/marketing-consents/eligibility
 | channel | string | Defaults to email. |  |
 | recipients | array | Up to 500 recipients. |  |
 | subscription_type | string | The code of the type the send is under. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/marketing-consents/overview
+```
+
+** "Marketing einrichten": the four steps before the first advertising mail — a Verteiler on email, its published consent text, sender and postal address for the mail footer (read from mailings' settings), and consent asked in the shop or a form (done once a sign-up came from there) — each done, open or unknown. With the figures of email subscriptions: how many may receive advertising, new and withdrawn in 30 days, awaiting confirmation, without a contact, and where consents come from (every confirmed email consent counted per source, its share of those who may receive advertising). Labels follow `lang` or Accept-Language (de unless en). **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the panel rows; Accept-Language otherwise. |  |
 
 
 ```http request
@@ -132,6 +158,7 @@ POST https://api.revenexx.com/v1/marketing-consents/subscriptions/request
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | address | string | Alias for `email` or `phone`, whichever the channel takes. |  |
+| attribution | object | Where the latest sign-up came from, as its caller sent it: UTM values, the ad click id and its kind (gclid, fbclid, li_fat_id, msclkid), landing page, referrer and the visitor's consent-banner state { ads, analytics, policy_version, purposes? } — the same object an order carries. Every subscription.* announcement carries it, so an ad platform can be told about a confirmed sign-up when the visitor allowed it. Null for imports, the back office and the existing-customer basis, when none was sent, and after an erasure. Optional. A malformed one is refused with 400 (`invalid_attribution`, `unknown_attribution_field`) naming the field in `details.field`. |  |
 | campaign_ref | string | The campaign the sign-up came from, as the caller named it (a campaigns id). Attribution only. |  |
 | channel | string | Defaults to email, or sms when only `phone` is sent. |  |
 | consent_text_id | string | The published wording the person saw. Without it the newest published version of the type in `locale` is recorded. |  |
@@ -163,6 +190,36 @@ GET https://api.revenexx.com/v1/marketing-consents/subscriptions/{id}
 
 
 ```http request
+POST https://api.revenexx.com/v1/marketing-consents/subscriptions/{id}/create-contact
+```
+
+** "Kontakt anlegen": on a person's request in the back office, for an imported or older consent — imports and the linking run never create a contact (a real sign-up creates its own). Creates a customers contact with the subscription's address at lifecycle stage `subscriber` and links every subscription of that address to it. Refused when a contact already holds the address: that one is linked with `link-contact` instead, so an address never gets a second person. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The subscription. |  |
+| first_name | string | First name, if known. |  |
+| last_name | string | Last name, if known. |  |
+| organization_id | string | The customers organisation the person works for, if any. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/marketing-consents/subscriptions/{id}/link-contact
+```
+
+** "Kontakt zuordnen": the back office names the customers contact an address belongs to. Every subscription of that address and channel without a contact gets it, as do their consent events and preference link without one; a contact already there is never replaced. The proof itself is not touched. Linking the same contact again changes nothing. customers' consent mirror and the audiences follow at their next hourly run. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The subscription. |  |
+| contact_id | string | The customers contact this address belongs to. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/marketing-consents/subscriptions/{id}/withdraw
 ```
 
@@ -177,4 +234,19 @@ POST https://api.revenexx.com/v1/marketing-consents/subscriptions/{id}/withdraw
 | currency | string | ISO 4217 code the amount is stated in. Omit to be read in the cost centre's (or the personal limit's) own currency; a code that differs from it is refused with 409 currency_mismatch. |  |
 | note | string |  |  |
 | purchase_request_id | string |  |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/marketing-consents/summary
+```
+
+** For the Cockpit's marketing start page „Was steht an?“: who may receive advertising by email as a KPI, and confirmed consents that belong to no contact as something that needs attention (audiences cannot count them). Plain strings in the language of `lang` or Accept-Language (de unless en). The `from`/`to` window the start page sends is accepted and has no effect: nothing here is dated. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the texts; Accept-Language otherwise. |  |
+| from | string | Start of the start page's window; not used. |  |
+| to | string | End of the start page's window; not used. |  |
 

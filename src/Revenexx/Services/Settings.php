@@ -48,4 +48,63 @@ class Settings extends Service
             $apiParams
         );
     }
+
+    /**
+     * The shops the tenant runs: its active web domains in Experience Studio,
+     * with the market each is bound to and the page a sign-in link on it lands
+     * on. Sign-in and account links point at these.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function settingsListStorefronts(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/settings/storefronts'
+        );
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The people who sign in to the tenant's Cockpit, for an app that offers one
+     * of them — as the person responsible for a task, say. Read by an app only:
+     * the request carries the platform's app context, and the app's installation
+     * must hold `identity: team` with read access, consented to by the tenant;
+     * otherwise the answer is 403 `identity_team_not_granted`. Each member's
+     * e-mail address takes the separate grant `identity: team_email`.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function settingsListTeam(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/settings/team'
+        );
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
 }

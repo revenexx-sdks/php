@@ -14,6 +14,7 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesSeed(
+    actor: [], // optional
     library: [], // optional
     menus: [], // optional
     mode: PagesSeedMode::FILL(), // optional

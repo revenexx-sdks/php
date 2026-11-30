@@ -16,5 +16,6 @@ $result = $pagesEditor->pagesEditorMutationStatus(
     pageId: '',
     enabled: true,
     index: 1,
+    actor: [], // optional
     langcode: 'de' // optional
 );```

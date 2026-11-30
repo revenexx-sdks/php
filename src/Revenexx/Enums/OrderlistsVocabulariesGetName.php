@@ -6,6 +6,7 @@ use JsonSerializable;
 
 class OrderlistsVocabulariesGetName implements JsonSerializable
 {
+    private static OrderlistsVocabulariesGetName $DIGESTSTATUSES;
     private static OrderlistsVocabulariesGetName $KINDS;
 
     private string $value;
@@ -25,6 +26,13 @@ class OrderlistsVocabulariesGetName implements JsonSerializable
         return $this->value;
     }
 
+    public static function DIGESTSTATUSES(): OrderlistsVocabulariesGetName
+    {
+        if (!isset(self::$DIGESTSTATUSES)) {
+            self::$DIGESTSTATUSES = new OrderlistsVocabulariesGetName('digest-statuses');
+        }
+        return self::$DIGESTSTATUSES;
+    }
     public static function KINDS(): OrderlistsVocabulariesGetName
     {
         if (!isset(self::$KINDS)) {

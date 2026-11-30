@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\FormStatus;
 use Revenexx\Enums\FormSubmissionStatus;
 use Revenexx\Enums\FormsSubmissionsPruneStatus;
+use Revenexx\Enums\Lang;
 use Revenexx\Enums\FormsVocabulariesGetName;
 
 final class FormsTest extends TestCase
@@ -47,8 +48,22 @@ final class FormsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->forms->formsCreate(
-            "Price request",
-            "price-request"
+            "Price request"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsBlocks(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsBlocks(
         );
 
         $this->assertSame($data, $response);
@@ -164,6 +179,21 @@ final class FormsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodFormsSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsSummary(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodFormsVocabulariesList(): void
     {
 
@@ -237,6 +267,119 @@ final class FormsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->forms->formsUpdate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsAfterSubmit(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsAfterSubmit(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsChecklist(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsChecklist(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsFigures(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsFigures(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsPreviewGrant(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsPreviewGrant(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsPreviewGrantsList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsPreviewGrantsList(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsPreviewGrantsRevoke(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsPreviewGrantsRevoke(
+            "",
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodFormsShare(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->forms->formsShare(
             ""
         );
 

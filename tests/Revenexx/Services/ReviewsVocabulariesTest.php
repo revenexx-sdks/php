@@ -21,7 +21,9 @@ final class ReviewsVocabulariesTest extends TestCase
     public function testMethodReviewsVocabulariesList(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "vocabularies" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -36,7 +38,10 @@ final class ReviewsVocabulariesTest extends TestCase
     public function testMethodReviewsVocabulariesGet(): void
     {
 
-        $data = array();
+        $data = array(
+            "app" => "ads",
+            "name" => "",
+            "values" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

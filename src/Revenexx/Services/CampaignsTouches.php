@@ -25,6 +25,7 @@ class CampaignsTouches extends Service
      * @param ?string $campaignId
      * @param ?string $kind
      * @param ?string $ref
+     * @param ?string $variantId
      * @param ?string $contactId
      * @param ?string $sessionKey
      * @param ?string $orderId
@@ -32,7 +33,7 @@ class CampaignsTouches extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsTouchesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $touchKey = null, ?string $campaignId = null, ?string $kind = null, ?string $ref = null, ?string $contactId = null, ?string $sessionKey = null, ?string $orderId = null, ?string $market = null): array
+    public function campaignsTouchesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $touchKey = null, ?string $campaignId = null, ?string $kind = null, ?string $ref = null, ?string $variantId = null, ?string $contactId = null, ?string $sessionKey = null, ?string $orderId = null, ?string $market = null): array
     {
         $apiPath = str_replace(
             [],
@@ -72,6 +73,10 @@ class CampaignsTouches extends Service
 
         if (!is_null($ref)) {
             $apiParams['ref'] = $ref;
+        }
+
+        if (!is_null($variantId)) {
+            $apiParams['variant_id'] = $variantId;
         }
 
         if (!is_null($contactId)) {

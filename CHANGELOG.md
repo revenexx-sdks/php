@@ -1,3 +1,71 @@
+## v0.7.0
+- Breaking: argument order changed on 114 methods (only calls that pass arguments by position break): AudiencesAudiences.audiencesAudiencesCreate, CampaignsAttribution.campaignsAttributionList, CampaignsCampaigns.campaignsCampaignsCreate, CampaignsCampaigns.campaignsCampaignsList, CampaignsCampaigns.campaignsCampaignsUpdate, CampaignsTasks.campaignsTasksCreate, CampaignsTasks.campaignsTasksUpdate, CampaignsTouches.campaignsTouchesList, ConsentManagerRegistry.consentManagerCookiesCreate, ConsentManagerRegistry.consentManagerCookiesUpdate, ConsentManagerRegistry.consentManagerPurposesCreate, ConsentManagerRegistry.consentManagerPurposesUpdate and 102 more
+- Breaking: Customers.customersAuthMfaChallenge, Customers.customersAuthOtpConfirm no longer take userId
+- Breaking: Products.productsCreate, Products.productsUpdate no longer take completeness
+- Breaking: ProductsCategories.productsCategoriesCreate, ProductsCategories.productsCategoriesUpdate no longer take xpath
+- Breaking: QuotesRanges.quotesRangesCreate no longer takes id, tenantId
+- Breaking: QuotesRanges.quotesRangesUpdate no longer takes tenantId
+- Breaking: ReviewsReviews.reviewsReviewsList no longer takes authorFirstName, authorLastName, body, merchantReply, moderatedBy, rejectionReason, repliedBy, title
+- Breaking: Customers.customersAuthMfaChallenge now requires sessionSecret
+- Breaking: Customers.customersAuthOtpConfirm now requires email
+- Breaking: parameter channel type changed on AudiencesRules.audiencesRulesCreate, AudiencesRules.audiencesRulesUpdate, MarketingConsentsEvidence.marketingConsentsConsentEventsList, MarketingConsentsEvidence.marketingConsentsImportsCreate, MarketingConsentsEvidence.marketingConsentsImportsList, MarketingConsentsSubscriptions.marketingConsentsEligibilityCheck, MarketingConsentsSubscriptions.marketingConsentsPreferencesLinks, MarketingConsentsSubscriptions.marketingConsentsSubscriptionsList, MarketingConsentsSubscriptions.marketingConsentsSubscriptionsRequest
+- Breaking: parameter model type changed on CampaignsCampaigns.campaignsCampaignsPerformance
+- Breaking: parameter scope type changed on Messaging.suppressionIndex, Messaging.suppressionStore
+- New methods: AdsSpend.adsSpendCampaign, AdsSpend.adsSpendCampaigns, AdsSpend.adsSpendSummary, AudiencesAudiences.audiencesAudiencesReach, AudiencesAudiences.audiencesAudiencesSummary, AudiencesAudiences.audiencesAudiencesUsage, AudiencesMembers.audiencesMembersReach, CampaignsCampaigns.campaignsCampaignsCollect, CampaignsCampaigns.campaignsCampaignsResults, CampaignsCampaigns.campaignsCampaignsSummary, CampaignsCampaigns.campaignsCampaignsWorkspace, CampaignsTasks.campaignsTasksAssignees, ConsentManagerPolicy.consentManagerBannerUpdateById, CustomersFollowUps.customersContactEventsUpdate, DocumentsRegister.documentsDocumentsEmptyTrash, DocumentsRegister.documentsDocumentsPurge, DocumentsRegister.documentsDocumentsRestore, Forms.formsAfterSubmit, Forms.formsBlocks, Forms.formsChecklist, Forms.formsFigures, Forms.formsPreviewGrant, Forms.formsPreviewGrantsList, Forms.formsPreviewGrantsRevoke, Forms.formsShare, Forms.formsSummary, InventoriesStock.inventoriesStockMigrateProducts, JourneysJourneys.journeysJourneysStory, JourneysJourneys.journeysJourneysSummary, JourneysTemplates.journeysTemplatesDefaults, JourneysTemplates.journeysTemplatesEnsure, LoyaltyPrograms.loyaltyProgramsChecklist, LoyaltyPrograms.loyaltyProgramsNearNextTier, LoyaltyPrograms.loyaltyProgramsPreview, LoyaltyPrograms.loyaltyProgramsStart, LoyaltyPrograms.loyaltyProgramsSummary, MailingsHealth.mailingsHealthSummary, MailingsMailings.mailingsMailingsAbSplit, MailingsMailings.mailingsMailingsAbTest, MailingsMailings.mailingsMailingsInbox, MailingsVariants.mailingsVariantsCreate, MailingsVariants.mailingsVariantsDelete, MailingsVariants.mailingsVariantsUpdate, MailingsVariants.mailingsVariantsWin, MarketingConsentsSubscriptions.marketingConsentsContactsLinkRun, MarketingConsentsSubscriptions.marketingConsentsSetupOverview, MarketingConsentsSubscriptions.marketingConsentsSetupSummary, MarketingConsentsSubscriptions.marketingConsentsSubscriptionsCreateContact, MarketingConsentsSubscriptions.marketingConsentsSubscriptionsLinkContact, MarketingConsentsTypes.marketingConsentsConsentTextsSuggestion, MarketingConsentsTypes.marketingConsentsSetupConsentTexts, Markets.marketsActivate, Orderlists.orderlistsBackfillOwnerNames, Orderlists.orderlistsItemCreate, Orderlists.orderlistsItemDelete, Orderlists.orderlistsItemUpdate, Orderlists.orderlistsPreferencesGet, Orderlists.orderlistsPreferencesUpdate, Orderlists.orderlistsPromotionDigestRun, Orders.ordersImport, Orders.ordersMigrationsLineCount, Orders.ordersMigrationsReturnPositions, Orders.ordersSavings, Pages.pagesPagesBundles, Pages.pagesPagesPublishSourceTranslations, Pages.pagesPagesPurge, Pages.pagesPagesTrashEmpty, Pages.pagesTemplatesPatch, PaymentsMethods.paymentsMethodsCleanup, Prices.pricesEntriesMigrateProducts, Prices.pricesEntryCreate, Prices.pricesEntryDelete, Prices.pricesEntryUpdate, Procurement.procurementPurchaseRequestsDelete, Procurement.procurementPurchaseRequestsImport, Products.productsReleaseMigration, Products.productsSetupMark, Products.productsSetupUnmark, Products.productsThumbnailsRefresh, ProductsAssets.productsAssetsUsage, ProductsCategories.productsCategoriesProducts, ProductsDataModel.productsFamiliesCompleteness, ProductsManufacturers.productsManufacturersMerge, ProductsManufacturers.productsManufacturersResolve, PromotionsEvaluation.promotionsEvaluationProducts, PromotionsPromotions.promotionsPromotionsSummary, PromotionsRedemptions.promotionsRedemptionsRevenue, QuotesPricing.quotesPricingSyncFollowUps, ReviewsModeration.reviewsModerationPublishPending, ReviewsModeration.reviewsModerationSummary, ReviewsReviews.reviewsReviewsBackfillProducts, Settings.settingsListStorefronts, Settings.settingsListTeam, TagManagerTags.tagManagerThemeEventsList, TagManagerTags.tagManagerVocabulariesGet
+- New options isLastTouch, variantId on CampaignsAttribution.campaignsAttributionList
+- New options campaignId, scope on CampaignsCalendar.campaignsCalendarRead
+- New options attributionModel, audienceIds, compareCampaignId on CampaignsCampaigns.campaignsCampaignsCreate, CampaignsCampaigns.campaignsCampaignsUpdate
+- New options attributionModel, audienceId, compareCampaignId, deletedBy, deletedById, firstAudienceId, purgeBlockedReason, startMissed, trashBatch on CampaignsCampaigns.campaignsCampaignsList
+- New option assigneeUserId on CampaignsTasks.campaignsTasksCreate, CampaignsTasks.campaignsTasksList, CampaignsTasks.campaignsTasksUpdate
+- New option variantId on CampaignsTouches.campaignsTouchesList, MailingsMailings.mailingsMailingsPreview, MailingsMailings.mailingsMailingsTest, MailingsRecipients.mailingsRecipientsList
+- New options createdAt, id, updatedAt on ConsentManagerRegistry.consentManagerCookiesCreate, ConsentManagerRegistry.consentManagerPurposesCreate
+- New options createdAt, idBody, updatedAt on ConsentManagerRegistry.consentManagerCookiesUpdate, ConsentManagerRegistry.consentManagerPurposesUpdate
+- New options catalogKey, catalogVersion, createdAt, id, updatedAt on ConsentManagerRegistry.consentManagerVendorsCreate
+- New options catalogKey, catalogVersion, createdAt, idBody, updatedAt on ConsentManagerRegistry.consentManagerVendorsUpdate
+- New options actingRep, impersonationId on Customers.customersAuthHandoff
+- New options billingAddress, customerNumber, jobTitle, phone, salutation on Customers.customersAuthRegister
+- New option sessionId on Customers.customersPrincipalResolve
+- New option salutation on CustomersContacts.customersContactsCreate, CustomersContacts.customersContactsList, CustomersContacts.customersContactsUpdate
+- New options assignee, dueAt on CustomersContacts.customersContactsEventsCreate, CustomersContacts.customersOrganizationsEventsCreate
+- New options allowedPaymentMethods, claimedCustomerNumber on CustomersOrganizations.customersOrganizationsCreate, CustomersOrganizations.customersOrganizationsUpdate
+- New option claimedCustomerNumber on CustomersOrganizations.customersOrganizationsList
+- New option url on CustomersOrganizations.customersOrganizationsOnboard
+- New options deletedAt, deletedBy, deletedById, purgeAt, purgeBlockedReason, trashBatch, trashed on DocumentsRegister.documentsDocumentsList
+- New options attribution, previewToken on Forms.formsSubmissionsCreate
+- New option isPreview on Forms.formsSubmissionsList, Forms.formsSubmissionsPrune
+- New option externalRef on InventoriesStock.inventoriesAdjust, InventoriesStock.inventoriesMovementsList, InventoriesStock.inventoriesReceive, InventoriesStock.inventoriesRestock
+- New options audienceCode, audienceId, createdFrom, createdTo, runningFrom, runningTo on JourneysJourneys.journeysJourneysList
+- New option campaignRef on JourneysTemplates.journeysTemplatesCopy
+- New option availability on JourneysTemplates.journeysTemplatesList
+- New option paidAmount on LoyaltyBonus.loyaltyBonusPay
+- New options abTestShare, abWaitHours, abWinnerRule on MailingsMailings.mailingsMailingsCreate, MailingsMailings.mailingsMailingsUpdate
+- New options abStatus, scheduledFrom, scheduledTo, sentFrom, sentTo on MailingsMailings.mailingsMailingsList
+- New option attribution on MarketingConsentsSubscriptions.marketingConsentsSubscriptionsRequest
+- New option cancelledByOther on Orders.ordersCancel, Orders.ordersItemsCancel
+- New option checkOpen on Orders.ordersComplete
+- Breaking: removed Channel.SMS, Channel.WHATSAPP, Scope.MARKETING, VocabularyDefaultTone, VocabularySource
+- New options importedAt, lineCount, placedByRep, placedByRepExternalId, placedByRepName on Orders.ordersList
+- New options discounts, placedByRep on Orders.ordersPlace
+- New option contactIds on Orders.ordersReportsCustomerRollup
+- New option actor on Pages.pagesLibraryUpdate, Pages.pagesMenusUpsert, Pages.pagesPagesDuplicate, Pages.pagesPopupsCreate, Pages.pagesPopupsUpdate, Pages.pagesSeed, Pages.pagesSettingsSitePut, Pages.pagesTemplateAssignmentsPut, PagesCollaboration.pagesEditorCommentsCreate, PagesCollaboration.pagesEditorCommentsToggleTask, PagesCollaboration.pagesEditorCommentsUpdate, PagesEditor.pagesEditorHistory and 9 more
+- New options actor, createdAt, createdBy, deletedAt, idBody, menuKey, purgeAt, purgeBlockedReason, tenantId, updatedAt on Pages.pagesMenusUpdate
+- New options actor, route on Pages.pagesPagesCreate
+- New options actor, analyzeIgnored, createdAt, createdBy, deletedAt, hostOptions, idBody, publishedRevisionId, purgeAt, purgeBlockedReason, route, searchText, sourceLanguage, tenantId, updatedAt, updatedBy on Pages.pagesPagesUpdate
+- New option isPageDefault on Pages.pagesTemplatesList
+- New options actor, isPageDefault on Pages.pagesTemplatesUpdate
+- New option updatedSince on PagesDelivery.pagesDeliveryPages
+- New option returnParams on PaymentsLedger.paymentsConfirm
+- New options customer, instrument, language, organizationId on PaymentsLedger.paymentsCreate
+- New option receivedAt on PaymentsLedger.paymentsWebhooksIngest
+- New options descriptions, segments on PaymentsMethods.paymentsMethodsCreate, PaymentsMethods.paymentsMethodsUpdate
+- New option organizationId on PaymentsMethods.paymentsMethodsEligible
+- New options checkoutMode, publicKey on PaymentsProviders.paymentsProvidersCreate, PaymentsProviders.paymentsProvidersUpdate
+- New option referencePrice on Prices.pricesEntriesCreate, Prices.pricesEntriesList, Prices.pricesEntriesUpdate
+- New option kind on Prices.pricesListsCreate, Prices.pricesListsList, Prices.pricesListsUpdate
+- New options externalId, externalRefs, sourceData, sourceSyncedAt on Procurement.procurementPurchaseRequestItemsCreate, Procurement.procurementPurchaseRequestItemsUpdate
+- New option externalId on Procurement.procurementPurchaseRequestItemsList, Procurement.procurementPurchaseRequestsList
+- and 189 more changes
+
 ## v0.6.0
 - Breaking: Apps.appsCreateDeployment, Cubes.cubesCreateDeployment, Sites.sitesCreateDeployment take a new releaseMode argument where onProgress was
 - New methods: Apps.appsAcceptRelease, Apps.appsAcceptThemeRelease, Apps.appsListReleases, Apps.appsListThemeReleases, Apps.appsPublishTheme, Apps.appsRebuildRelease, Apps.appsUnpublishTheme, Cubes.cubesAcceptRelease, Cubes.cubesListReleases, Cubes.cubesRebuildRelease

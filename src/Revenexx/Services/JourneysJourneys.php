@@ -8,6 +8,7 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\TriggerKind;
+use Revenexx\Enums\Lang;
 
 class JourneysJourneys extends Service
 {
@@ -19,12 +20,23 @@ class JourneysJourneys extends Service
     /**
      * Every journey of this tenant, without the trash unless `trashed` asks for
      * it. Filter `?status=live`, `?campaign_ref=` for the journeys a campaign
-     * claimed (the calendar reads `live_from`/`live_until`).
+     * claimed (the calendar reads `live_from`/`live_until`),
+     * `running_from`/`running_to` for the journeys live at some moment of a
+     * period, `created_from`/`created_to` for those created in it, `audience_id`
+     * and `audience_code` for those that name an audience. These are read from at
+     * most 1000 candidate rows, newest change first; `capped: true` in the answer
+     * says the read was cut and the oldest may be missing.
      *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
      * @param ?Trashed $trashed
+     * @param ?string $runningFrom
+     * @param ?string $runningTo
+     * @param ?string $createdFrom
+     * @param ?string $createdTo
+     * @param ?string $audienceId
+     * @param ?string $audienceCode
      * @param ?string $id
      * @param ?string $name
      * @param ?string $description
@@ -42,7 +54,7 @@ class JourneysJourneys extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysList(?int $limit = null, ?int $offset = null, ?string $order = null, ?Trashed $trashed = null, ?string $id = null, ?string $name = null, ?string $description = null, ?string $status = null, ?string $triggerKind = null, ?string $reenrol = null, ?string $reenrolGapDays = null, ?string $campaignRef = null, ?string $templateCode = null, ?string $currentVersion = null, ?string $draftVersion = null, ?string $triggerRanOn = null, ?string $enrolledCount = null, ?string $activeCount = null): array
+    public function journeysJourneysList(?int $limit = null, ?int $offset = null, ?string $order = null, ?Trashed $trashed = null, ?string $runningFrom = null, ?string $runningTo = null, ?string $createdFrom = null, ?string $createdTo = null, ?string $audienceId = null, ?string $audienceCode = null, ?string $id = null, ?string $name = null, ?string $description = null, ?string $status = null, ?string $triggerKind = null, ?string $reenrol = null, ?string $reenrolGapDays = null, ?string $campaignRef = null, ?string $templateCode = null, ?string $currentVersion = null, ?string $draftVersion = null, ?string $triggerRanOn = null, ?string $enrolledCount = null, ?string $activeCount = null): array
     {
         $apiPath = str_replace(
             [],
@@ -66,6 +78,30 @@ class JourneysJourneys extends Service
 
         if (!is_null($trashed)) {
             $apiParams['trashed'] = $trashed;
+        }
+
+        if (!is_null($runningFrom)) {
+            $apiParams['running_from'] = $runningFrom;
+        }
+
+        if (!is_null($runningTo)) {
+            $apiParams['running_to'] = $runningTo;
+        }
+
+        if (!is_null($createdFrom)) {
+            $apiParams['created_from'] = $createdFrom;
+        }
+
+        if (!is_null($createdTo)) {
+            $apiParams['created_to'] = $createdTo;
+        }
+
+        if (!is_null($audienceId)) {
+            $apiParams['audience_id'] = $audienceId;
+        }
+
+        if (!is_null($audienceCode)) {
+            $apiParams['audience_code'] = $audienceCode;
         }
 
         if (!is_null($id)) {
@@ -753,6 +789,44 @@ class JourneysJourneys extends Service
     }
 
     /**
+     * The trigger, every step in travel order and the goal as sentences
+     * ("Startet, wenn …", "Dann warten: 90 Tage"), each with the gaps it still
+     * has and the action that fills them; a Startklar checklist (label, state
+     * ok/warning/error, message, action) and a count of what is done and open;
+     * and `lines` for a list without a canvas. Worded in the caller language.
+     * Decides nothing — publishing refuses on the same problems.
+     *
+     * @param string $id
+     * @param ?string $version
+     * @throws RevenexxException
+     * @return array
+     */
+    public function journeysJourneysStory(string $id, ?string $version = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [$id],
+            '/v1/journeys/journeys/{id}/story'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($version)) {
+            $apiParams['version'] = $version;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Entries and reached goals per day over all versions, in the tenant time
      * zone, from the first entry to the last with every day between, at most the
      * latest 60 days.
@@ -771,6 +845,52 @@ class JourneysJourneys extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * For the Cockpit's marketing start page „Was steht an?“: running
+     * automations and the people inside as a KPI, paused automations that still
+     * hold people as something that needs attention, the busiest running
+     * automations as ongoing items. Plain strings in the language of `lang` or
+     * Accept-Language (de unless en). The `from`/`to` window the start page sends
+     * is accepted and has no effect: an automation has no date to plan.
+     *
+     * @param ?Lang $lang
+     * @param ?string $from
+     * @param ?string $to
+     * @throws RevenexxException
+     * @return array
+     */
+    public function journeysJourneysSummary(?Lang $lang = null, ?string $from = null, ?string $to = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/journeys/summary'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($lang)) {
+            $apiParams['lang'] = $lang;
+        }
+
+        if (!is_null($from)) {
+            $apiParams['from'] = $from;
+        }
+
+        if (!is_null($to)) {
+            $apiParams['to'] = $to;
+        }
 
         $apiHeaders = [];
 

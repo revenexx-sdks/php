@@ -6,6 +6,7 @@ use JsonSerializable;
 
 class PriceVocabularyRefName implements JsonSerializable
 {
+    private static PriceVocabularyRefName $LISTKINDS;
     private static PriceVocabularyRefName $LISTSTATUSES;
     private static PriceVocabularyRefName $PRICETYPES;
     private static PriceVocabularyRefName $TAXBASES;
@@ -27,6 +28,13 @@ class PriceVocabularyRefName implements JsonSerializable
         return $this->value;
     }
 
+    public static function LISTKINDS(): PriceVocabularyRefName
+    {
+        if (!isset(self::$LISTKINDS)) {
+            self::$LISTKINDS = new PriceVocabularyRefName('list-kinds');
+        }
+        return self::$LISTKINDS;
+    }
     public static function LISTSTATUSES(): PriceVocabularyRefName
     {
         if (!isset(self::$LISTSTATUSES)) {

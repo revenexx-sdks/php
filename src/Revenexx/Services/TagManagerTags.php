@@ -10,6 +10,7 @@ use Revenexx\Enums\TagManagerTagsCreateKind;
 use Revenexx\Enums\Load;
 use Revenexx\Enums\TagManagerTriggersCreateKind;
 use Revenexx\Enums\TagManagerVariablesCreateKind;
+use Revenexx\Enums\TagManagerVocabulariesGetName;
 
 class TagManagerTags extends Service
 {
@@ -466,6 +467,34 @@ class TagManagerTags extends Service
 
         return $this->client->call(
             Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The theme event contract version this app speaks (theme-events/1), its
+     * event names in the contract's order, which a trigger and an event map may
+     * name, and the page types a page view names.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function tagManagerThemeEventsList(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/tag-manager/theme-events'
+        );
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -943,9 +972,12 @@ class TagManagerTags extends Service
     }
 
     /**
-     * The event names of the theme event contract version this app supports
-     * (theme-events/1), which a trigger and an event map may name, plus the value
-     * sets of tags, triggers and variables.
+     * The value sets this app publishes, without their values: tag-kinds,
+     * load-timings, trigger-kinds, variable-kinds, page-types, check-reasons.
+     * Read one with GET /tag-manager/vocabularies/{name}, and the theme event
+     * names with GET /tag-manager/theme-events. The flat fields after
+     * `vocabularies` are the earlier shape of this answer, kept as deprecated
+     * aliases until 2.0.
      *
      * @throws RevenexxException
      * @return array
@@ -959,6 +991,35 @@ class TagManagerTags extends Service
         );
 
         $apiParams = [];
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * One value set with every value and its German and English label. The sets
+     * are closed: a value outside one is refused by the routes that take it.
+     *
+     * @param TagManagerVocabulariesGetName $name
+     * @throws RevenexxException
+     * @return array
+     */
+    public function tagManagerVocabulariesGet(TagManagerVocabulariesGetName $name): array
+    {
+        $apiPath = str_replace(
+            ['{name}'],
+            [$name],
+            '/v1/tag-manager/vocabularies/{name}'
+        );
+
+        $apiParams = [];
+        $apiParams['name'] = $name;
 
         $apiHeaders = [];
 

@@ -8,6 +8,7 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\TriggerKind;
+use Revenexx\Enums\Lang;
 
 final class JourneysJourneysTest extends TestCase
 {
@@ -69,7 +70,10 @@ final class JourneysJourneysTest extends TestCase
     public function testMethodJourneysJourneysPurge(): void
     {
 
-        $data = array();
+        $data = array(
+            "blocked" => array(),
+            "purged" => array(),
+            "skipped" => true);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -84,7 +88,8 @@ final class JourneysJourneysTest extends TestCase
     public function testMethodJourneysJourneysDelete(): void
     {
 
-        $data = array();
+        $data = array(
+            "id" => "");
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -232,7 +237,12 @@ final class JourneysJourneysTest extends TestCase
     public function testMethodJourneysJourneysReport(): void
     {
 
-        $data = array();
+        $data = array(
+            "exit_bars" => array(),
+            "journey_id" => "",
+            "step_bars" => array(),
+            "steps" => array(),
+            "totals" => array());
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -281,7 +291,9 @@ final class JourneysJourneysTest extends TestCase
     public function testMethodJourneysJourneysRun(): void
     {
 
-        $data = array();
+        $data = array(
+            "done" => true,
+            "processed" => 1);
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -295,7 +307,7 @@ final class JourneysJourneysTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodJourneysJourneysTimeline(): void
+    public function testMethodJourneysJourneysStory(): void
     {
 
         $data = array();
@@ -304,8 +316,41 @@ final class JourneysJourneysTest extends TestCase
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
             ->andReturn($data);
 
+        $response = $this->journeysJourneys->journeysJourneysStory(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodJourneysJourneysTimeline(): void
+    {
+
+        $data = array(
+            "days" => array(),
+            "journey_id" => "");
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
         $response = $this->journeysJourneys->journeysJourneysTimeline(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodJourneysJourneysSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->journeysJourneys->journeysJourneysSummary(
         );
 
         $this->assertSame($data, $response);

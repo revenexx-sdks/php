@@ -15,6 +15,19 @@ POST https://api.revenexx.com/v1/quotes/expire
 
 
 ```http request
+POST https://api.revenexx.com/v1/quotes/follow-ups/sync
+```
+
+** The follow-up backfill. Closes the open task of every decided or expired quote that still names one, and logs a task on the contact for every open quote whose follow-up customers does not know yet — one set before 1.2.0, or one whose task customers could not take at the time. An open task of the quote for that day is reused. Bounded (`limit`, default 25, at most 100 quotes of each kind per call) and idempotent: a settled quote is not selected again, so repeated calls work through the rest. It also closes the task an open quote still holds as a pending close — a follow-up cleared while customers could not close its task. One quote whose task keeps failing holds up no other; a customers app that does not answer, or a run past its time budget (8 s), stops it (`stopped`). The hourly expiry sweep runs it too. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| limit | integer | How many quotes of each kind this call settles at most. Default 25. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/quotes/items/{id}/remove
 ```
 
@@ -32,13 +45,14 @@ POST https://api.revenexx.com/v1/quotes/items/{id}/remove
 POST https://api.revenexx.com/v1/quotes/quotes/{id}/follow-up
 ```
 
-** Sets or clears `follow_up_at` on an open quote and writes it to the internal trail. The buyer is not told; nothing happens on the day by itself. **
+** Sets or clears `follow_up_at` on an open quote and writes it to the internal trail. The buyer is not told; nothing happens on the day by itself. Where the quote names a contact, the follow-up is also a task with that due date on the contact in customers (`follow_up_event_id`), so the desk works one list of follow-ups and marks each done there. A task of this quote still open for the same day (and the same assignee, when one is named) is reused, so a retry logs nothing new; every other open task of the quote is closed, and a close that fails is named in the trail (`close_failed_event_ids`). Moving the day without an assignee keeps the one the task had. A new task is logged first: when customers refuses or cannot be reached, the quote is left as it was. A contact customers no longer knows keeps the day on the quote alone. Accepting the whole quote, declining, rejecting or expiring it closes the task. **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The quote. |  |
+| assignee | string | Who does the follow-up — a name or a sales-rep code. Carried onto the task in customers. |  |
 | follow_up_at | string | The day, YYYY-MM-DD. `null` clears it. |  |
 
 
@@ -77,7 +91,7 @@ POST https://api.revenexx.com/v1/quotes/quotes/{id}/items
 PATCH https://api.revenexx.com/v1/quotes/quotes/{id}/items/{item_id}
 ```
 
-** The desk calculating line by line. Sets the quantity, the negotiated price (or the discount on the list price, which moves it), its reason and the lead time of one position, re-totals the line and the quote, and tells nobody: no event, no trail entry, no status change. Allowed while the quote is `requested`, `in_review` or `quoted`; the buyer learns of it when the quote is sent through `POST /quotes/quotes/{id}/price`. A key left out keeps what it has; `null` clears it, and a position without a negotiated price counts at its list price. **
+** The desk calculating line by line. Sets the quantity, the negotiated price (or the discount on the list price, which moves it), its reason and the lead time of one position, re-totals the line and the quote, and tells nobody: no event, no trail entry, no status change. Allowed while the quote is `requested` or `in_review`; the buyer learns of it when the quote is sent through `POST /quotes/quotes/{id}/price`. A sent quote keeps the figures the buyer holds: it is priced again through that route, which leaves a revision. A key left out keeps what it has; `null` clears it, and a position without a negotiated price counts at its list price. **
 
 ### Parameters
 
@@ -86,10 +100,12 @@ PATCH https://api.revenexx.com/v1/quotes/quotes/{id}/items/{item_id}
 | id | string | **Required** The quote. |  |
 | item_id | string | **Required** The position. |  |
 | discount_percent | number | The discount on the list price, in percent. Sets the negotiated price to the list price less this share; ignored when `quoted_price` is sent too. `null` clears both. |  |
+| effective_discount_percent | number | The same as `discount_percent`, under the name of the discount the position counts at; ignored when `discount_percent` is sent too. |  |
 | lead_time_days | integer | Quoted delivery time in days. |  |
 | price_reason | string | Why that price. |  |
 | quantity | number | How many units the position is for. |  |
 | quoted_price | number | The negotiated price per unit, net. `null` falls back to the list price. |  |
+| unit_price | number | The same as `quoted_price`, under the name of the price the position counts at; ignored when `quoted_price` is sent too. |  |
 
 
 ```http request
@@ -138,7 +154,7 @@ POST https://api.revenexx.com/v1/quotes/quotes/{id}/review
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
 | order_id | string | The order, as the orders app knows it. |  |
 | order_number | string | The order number, copied for display. |  |
-| organization_id | string | The company of the order, as customers knows it. |  |
+| organization_id | string | The company the review speaks for: the company of the order when the order is the contact's own, else the contact's company, as customers knows it. |  |
 | product_ids | any | The products of the order the link asks to review. |  |
 | reviewed_count | integer | How many of the products are reviewed. |  |
 | state | string | `issued` (open), `used` (every product reviewed) or `expired`. |  |

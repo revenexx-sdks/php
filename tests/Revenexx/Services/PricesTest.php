@@ -7,11 +7,12 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Lang;
+use Revenexx\Enums\PriceEntryType;
 use Revenexx\Enums\PriceListStatus;
+use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListTaxBasis;
 use Revenexx\Enums\PriceListTrashed;
 use Revenexx\Enums\Parts;
-use Revenexx\Enums\PriceEntryType;
 use Revenexx\Enums\PriceEndingRule;
 use Revenexx\Enums\PriceEntriesBulkMode;
 use Revenexx\Enums\PricesVocabulariesGetName;
@@ -37,6 +38,69 @@ final class PricesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->prices->pricesCheck(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPricesEntryCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->prices->pricesEntryCreate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPricesEntriesMigrateProducts(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->prices->pricesEntriesMigrateProducts(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPricesEntryDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->prices->pricesEntryDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPricesEntryUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->prices->pricesEntryUpdate(
+            ""
         );
 
         $this->assertSame($data, $response);
@@ -395,7 +459,7 @@ final class PricesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->prices->pricesVocabulariesGet(
-            PricesVocabulariesGetName::LISTSTATUSES()
+            PricesVocabulariesGetName::LISTKINDS()
         );
 
         $this->assertSame($data, $response);

@@ -67,6 +67,22 @@ final class ProductsManufacturersTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsManufacturersResolve(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsManufacturers->productsManufacturersResolve(
+            "Paul Horn GmbH"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsManufacturersEmptyTrash(): void
     {
 
@@ -173,6 +189,23 @@ final class ProductsManufacturersTest extends TestCase
 
         $response = $this->productsManufacturers->productsManufacturersLogoSet(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsManufacturersMerge(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsManufacturers->productsManufacturersMerge(
+            "",
+            array()
         );
 
         $this->assertSame($data, $response);

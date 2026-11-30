@@ -322,3 +322,27 @@ $audiencesMembers = new AudiencesMembers($client);
 $result = $audiencesMembers->audiencesMembersMemberships(
     contactId: ''
 );```
+
+## audiences-members-reach
+
+Count how many people a set of audiences reaches by email
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AudiencesMembers;
+use Revenexx\Enums\Channel;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$audiencesMembers = new AudiencesMembers($client);
+
+$result = $audiencesMembers->audiencesMembersReach(
+    audienceIds: [],
+    channel: Channel::EMAIL() // optional
+);```

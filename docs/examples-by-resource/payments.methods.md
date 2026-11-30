@@ -54,6 +54,10 @@ $result = $paymentsMethods->paymentsMethodsCreate(
     name: 'Invoice',
     countries: ["DE","AT"], // optional
     description: 'Pay within 14 days of the invoice date.', // optional
+    descriptions: [
+        'de' => 'Zahlung innerhalb von 14 Tagen nach Rechnungsdatum.',
+        'en' => 'Pay within 14 days of the invoice date.'
+    ], // optional
     enabled: true, // optional
     feeAmount: 2.5, // optional
     feeCurrency: 'EUR', // optional
@@ -70,7 +74,32 @@ $result = $paymentsMethods->paymentsMethodsCreate(
     minOrderValue: 10, // optional
     position: 0, // optional
     provider: 'stripe', // optional
-    providerMethod: 'card' // optional
+    providerMethod: 'card', // optional
+    segments: ["rechnungskauf"] // optional
+);```
+
+## payments-methods-cleanup
+
+Remove copied description languages
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\PaymentsMethods;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$paymentsMethods = new PaymentsMethods($client);
+
+$result = $paymentsMethods->paymentsMethodsCleanup(
+    after: '', // optional
+    apply: true, // optional
+    limit: 200 // optional
 );```
 
 ## payments-methods-defaults
@@ -115,7 +144,8 @@ $paymentsMethods = new PaymentsMethods($client);
 $result = $paymentsMethods->paymentsMethodsEligible(
     amount: 49.9, // optional
     country: 'DE', // optional
-    currency: 'EUR' // optional
+    currency: 'EUR', // optional
+    organizationId: '' // optional
 );```
 
 ## payments-methods-delete
@@ -187,14 +217,16 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     code: 'invoice', // optional
     countries: ["DE","AT"], // optional
     description: 'Pay within 14 days of the invoice date.', // optional
+    descriptions: [
+        'en' => 'Pay within 30 days of the invoice date.'
+    ], // optional
     enabled: true, // optional
     feeAmount: 2.5, // optional
     feeCurrency: 'EUR', // optional
     feeType: PaymentFeeType::NONE(), // optional
     kind: PaymentMethodKind::SELFMANAGED(), // optional
     labels: [
-        'de' => 'Rechnung',
-        'en' => 'Invoice'
+        'en' => 'Invoice (30 days)'
     ], // optional
     maxOrderValue: 2500, // optional
     metadata: [
@@ -204,7 +236,8 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     name: 'Invoice', // optional
     position: 0, // optional
     provider: 'stripe', // optional
-    providerMethod: 'card' // optional
+    providerMethod: 'card', // optional
+    segments: ["rechnungskauf"] // optional
 );```
 
 ## payments-tax-classes-usage

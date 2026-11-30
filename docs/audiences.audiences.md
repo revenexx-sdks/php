@@ -38,7 +38,7 @@ POST https://api.revenexx.com/v1/audiences/audiences
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | active | boolean | An inactive audience is not recomputed and is left out of a person's memberships; its members stay as they are. |  |
-| code | string | The stable identifier other apps and the storefront refer to the audience by. Unique per tenant, and fixed once created. |  |
+| code | string | The stable identifier other apps and the storefront refer to the audience by. Unique per tenant, and fixed once created. Left out, it is made from the name (labels.de, else another language): lower-case with dashes, a number appended when taken. |  |
 | description | string | What the audience is for, in the merchant's own words. |  |
 | external_id | string | The key of this record in the system that leads it — a marketing tool, an ERP, an ad platform. Unique per tenant when set; an import matches on it. |  |
 | external_refs | any | Every OTHER system that knows this record, keyed by system name. `external_id` is the leading system; this is the rest. Not a query parameter: a jsonb column is compared as a whole document. |  |
@@ -150,6 +150,19 @@ POST https://api.revenexx.com/v1/audiences/audiences/{id}/preview
 
 
 ```http request
+GET https://api.revenexx.com/v1/audiences/audiences/{id}/reach
+```
+
+** The reach of one audience in the shape of `audiences.members.reach`, plus what its page shows: `kpis` (Erreichbar per Mail first, then members and the ones not yet reachable), `rule_sentence` (the rule as one sentence), `rows` for a panel and `checks` (a warning with a link when nobody is reachable). Texts follow Accept-Language (de or en). An audience in the trash answers too. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/audiences/audiences/{id}/recompute
 ```
 
@@ -174,6 +187,34 @@ POST https://api.revenexx.com/v1/audiences/audiences/{id}/restore
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/audiences/audiences/{id}/usage
+```
+
+** „Verwendet in“: campaigns naming the audience in `audience_ids` (or `audience_id`), mails addressed to it, and journeys entering people by it or adding them to it — read from those apps with the caller's identity. An app that is not installed contributes nothing; one that did not answer is named in `unverifiable`, so the list may be incomplete. `rows` are ready for a panel, in the language of Accept-Language. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/audiences/summary
+```
+
+** For the Cockpit's marketing start page „Was steht an?“: the switched-on audiences outside the trash as a KPI (how many update themselves, how many are fixed lists), and as something that needs attention the audiences whose last recompute failed and those with members of whom nobody may get marketing mail — named up to three, counted beyond. Read from the counts of the last recompute. Plain strings in the language of `lang` or Accept-Language (de unless en). The `from`/`to` window the start page sends is accepted and has no effect: an audience has no date to plan. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| lang | string | Language of the texts; Accept-Language otherwise. |  |
+| from | string | Start of the start page's window; not used. |  |
+| to | string | End of the start page's window; not used. |  |
 
 
 ```http request

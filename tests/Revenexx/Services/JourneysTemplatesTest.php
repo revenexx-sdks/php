@@ -33,6 +33,38 @@ final class JourneysTemplatesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodJourneysTemplatesDefaults(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->journeysTemplates->journeysTemplatesDefaults(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodJourneysTemplatesEnsure(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->journeysTemplates->journeysTemplatesEnsure(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodJourneysTemplatesCopy(): void
     {
 

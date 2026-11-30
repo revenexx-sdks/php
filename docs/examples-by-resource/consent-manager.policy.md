@@ -47,6 +47,37 @@ $result = $consentManagerPolicy->consentManagerBannerUpdate(
     texts: [] // optional
 );```
 
+## consent-manager-banner-update-by-id
+
+Save one banner draft by its id
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\ConsentManagerPolicy;
+use Revenexx\Enums\Layout;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$consentManagerPolicy = new ConsentManagerPolicy($client);
+
+$result = $consentManagerPolicy->consentManagerBannerUpdateById(
+    id: '',
+    createdAt: '', // optional
+    idBody: '', // optional
+    imprintUrl: '/impressum', // optional
+    layout: Layout::BOX(), // optional
+    market: 'de', // optional
+    privacyUrl: '/datenschutz', // optional
+    texts: [], // optional
+    updatedAt: '' // optional
+);```
+
 ## consent-manager-policy-versions-list
 
 List the published versions

@@ -8,6 +8,8 @@ class LoyaltyProgramPeriod implements JsonSerializable
 {
     private static LoyaltyProgramPeriod $CALENDARYEAR;
     private static LoyaltyProgramPeriod $ROLLING12M;
+    private static LoyaltyProgramPeriod $ANNIVERSARY;
+    private static LoyaltyProgramPeriod $NEVER;
 
     private string $value;
 
@@ -39,5 +41,19 @@ class LoyaltyProgramPeriod implements JsonSerializable
             self::$ROLLING12M = new LoyaltyProgramPeriod('rolling_12m');
         }
         return self::$ROLLING12M;
+    }
+    public static function ANNIVERSARY(): LoyaltyProgramPeriod
+    {
+        if (!isset(self::$ANNIVERSARY)) {
+            self::$ANNIVERSARY = new LoyaltyProgramPeriod('anniversary');
+        }
+        return self::$ANNIVERSARY;
+    }
+    public static function NEVER(): LoyaltyProgramPeriod
+    {
+        if (!isset(self::$NEVER)) {
+            self::$NEVER = new LoyaltyProgramPeriod('never');
+        }
+        return self::$NEVER;
     }
 }
