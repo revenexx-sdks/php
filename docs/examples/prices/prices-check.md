@@ -23,6 +23,8 @@ $result = $prices->pricesCheck(
     organizationId: '', // optional
     productId: '', // optional
     quantity: 10, // optional
-    segmentCodes: ["dealer"], // optional
+    segmentCodes: [
+        'dealer'
+    ], // optional
     sku: 'ART-1001' // optional
 );```

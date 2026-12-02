@@ -13,8 +13,8 @@ $client = (new Client())
 $io = new Io($client);
 
 $result = $io->listBulkJobs(
-    type: , // optional
-    status: , // optional
+    type: null, // optional
+    status: null, // optional
     vendor: '', // optional
     app: '', // optional
     entity: '', // optional

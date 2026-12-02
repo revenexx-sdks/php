@@ -18,7 +18,14 @@ $result = $carts->cartsUpdate(
     attribution: [], // optional
     channelId: '', // optional
     currency: 'EUR', // optional
-    discountLines: [{"amount":1.2,"detail":"Gutschein FRUEHJAHR25 · 10 %","label":"Frühjahrsaktion","voucher_code":"FRUEHJAHR25"}], // optional
+    discountLines: [
+        [
+            'amount' => 1.2,
+            'detail' => 'Gutschein FRUEHJAHR25 · 10 %',
+            'label' => 'Frühjahrsaktion',
+            'voucher_code' => 'FRUEHJAHR25'
+        ]
+    ], // optional
     metadata: [
         'campaign' => 'spring-catalogue',
         'locale' => 'de-DE',
@@ -28,5 +35,8 @@ $result = $carts->cartsUpdate(
     organizationId: '', // optional
     shippingMethod: 'Standard', // optional
     shippingTotal: 4.9, // optional
-    voucherCodes: ["FRUEHJAHR25","B2B-10"] // optional
+    voucherCodes: [
+        'FRUEHJAHR25',
+        'B2B-10'
+    ] // optional
 );```

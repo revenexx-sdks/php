@@ -18,7 +18,7 @@ $result = $productsManufacturers->productsManufacturersCreate(
     name: 'Paul Horn',
     active: true, // optional
     aliases: [
-        '0' => 'F-tronic GmbH'
+        'F-tronic GmbH'
     ], // optional
     city: 'Tübingen', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
@@ -32,10 +32,10 @@ $result = $productsManufacturers->productsManufacturersCreate(
         'address_line1' => 'Keizersgracht 1',
         'country_code' => 'NL',
         'formatted' => [
-            '0' => 'Acme Europe B.V.',
-            '1' => 'Keizersgracht 1',
-            '2' => '1015 CJ AMSTERDAM',
-            '3' => 'NETHERLANDS'
+            'Acme Europe B.V.',
+            'Keizersgracht 1',
+            '1015 CJ AMSTERDAM',
+            'NETHERLANDS'
         ],
         'locality' => 'Amsterdam',
         'organization_name' => 'Acme Europe B.V.',
@@ -63,10 +63,10 @@ $result = $productsManufacturers->productsManufacturersCreate(
         'address_line1' => 'Unter dem Holz 33-35',
         'country_code' => 'DE',
         'formatted' => [
-            '0' => 'Paul Horn GmbH',
-            '1' => 'Unter dem Holz 33-35',
-            '2' => '72072 TÜBINGEN',
-            '3' => 'GERMANY'
+            'Paul Horn GmbH',
+            'Unter dem Holz 33-35',
+            '72072 TÜBINGEN',
+            'GERMANY'
         ],
         'locality' => 'Tübingen',
         'organization_name' => 'Paul Horn GmbH',
@@ -74,7 +74,7 @@ $result = $productsManufacturers->productsManufacturersCreate(
     ], // optional
     postalCode: '72072', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     sourceData: [
         'etag' => 'W/"JzQ0O0c2"',
         'raw' => [

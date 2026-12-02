@@ -16,7 +16,11 @@ $shippingCarriers = new ShippingCarriers($client);
 $result = $shippingCarriers->shippingCarriersUpdate(
     id: '',
     code: 'acme-parcel', // optional
-    countries: ["DE","AT","CH"], // optional
+    countries: [
+        'DE',
+        'AT',
+        'CH'
+    ], // optional
     cutoffTime: '16:00', // optional
     etaDaysMax: 1, // optional
     etaDaysMin: 1, // optional

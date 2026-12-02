@@ -17,8 +17,8 @@ $result = $productsDataModel->productsFamilyVariantsCreate(
     familyId: '',
     active: true, // optional
     axes: [
-        '0' => 'colour',
-        '1' => 'size'
+        'colour',
+        'size'
     ], // optional
     externalId: 'EC001234-VAR1', // optional
     externalRefs: [

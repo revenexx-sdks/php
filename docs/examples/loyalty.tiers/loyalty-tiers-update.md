@@ -19,14 +19,14 @@ $result = $loyaltyTiers->loyaltyTiersUpdate(
     bonusPercent: 9.99, // optional
     code: '', // optional
     externalId: '', // optional
-    externalRefs: , // optional
-    labels: , // optional
-    metadata: , // optional
-    perks: , // optional
+    externalRefs: null, // optional
+    labels: null, // optional
+    metadata: null, // optional
+    perks: null, // optional
     pointsMultiplier: 9.99, // optional
     position: 1, // optional
     programId: '', // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     thresholdKind: ThresholdKind::ABSOLUTE(), // optional
     thresholdValue: 9.99 // optional

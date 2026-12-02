@@ -19,5 +19,5 @@ $result = $adsSyncs->adsSyncsCreate(
     active: true, // optional
     audienceCode: '', // optional
     externalAudienceId: '', // optional
-    metadata:  // optional
+    metadata: null // optional
 );```

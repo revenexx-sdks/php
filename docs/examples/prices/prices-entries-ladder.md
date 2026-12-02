@@ -18,7 +18,11 @@ $result = $prices->pricesEntriesLadder(
     basePrice: 9.99,
     discountPercent: 9.99, // optional
     productId: '', // optional
-    quantities: [1,10,50], // optional
+    quantities: [
+        1,
+        10,
+        50
+    ], // optional
     replace: true, // optional
     rounding: PriceEndingRule::EXACT(), // optional
     sku: 'BOLT-M8-30', // optional

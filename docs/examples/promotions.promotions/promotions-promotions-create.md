@@ -19,9 +19,9 @@ $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsCreate(
     name: '',
-    audienceChannels: , // optional
-    audienceRoles: , // optional
-    audienceSegments: , // optional
+    audienceChannels: null, // optional
+    audienceRoles: null, // optional
+    audienceSegments: null, // optional
     budgetDiscount: 9.99, // optional
     budgetRedemptions: 1, // optional
     campaignRef: '', // optional
@@ -37,27 +37,27 @@ $result = $promotionsPromotions->promotionsPromotionsCreate(
     exclusive: true, // optional
     groupId: '', // optional
     labelId: '', // optional
-    labels: , // optional
+    labels: null, // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
-    metadata: , // optional
+    metadata: null, // optional
     priority: 1, // optional
-    productIds: , // optional
-    productSkus: , // optional
-    productSync: , // optional
+    productIds: null, // optional
+    productSkus: null, // optional
+    productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: Reach::AUTOMATIC(), // optional
-    recurrenceDays: , // optional
+    recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
     recurrenceKind: RecurrenceKind::NONE(), // optional
     recurrenceUntil: '', // optional
-    recurrenceWeekdays: , // optional
+    recurrenceWeekdays: null, // optional
     returnBehaviour: ReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: PromotionsPromotionsCreateStatus::DRAFT(), // optional
-    tags: , // optional
+    tags: null, // optional
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional

@@ -19,6 +19,6 @@ $result = $promotionsPromotions->promotionsBundlesUpdate(
     maxPerCart: 1, // optional
     name: '', // optional
     promotionId: '', // optional
-    selectors: , // optional
+    selectors: null, // optional
     unitsRequired: 1 // optional
 );```

@@ -17,7 +17,10 @@ $paymentsMethods = new PaymentsMethods($client);
 $result = $paymentsMethods->paymentsMethodsUpdate(
     id: '',
     code: 'invoice', // optional
-    countries: ["DE","AT"], // optional
+    countries: [
+        'DE',
+        'AT'
+    ], // optional
     description: 'Pay within 14 days of the invoice date.', // optional
     descriptions: [
         'en' => 'Pay within 30 days of the invoice date.'
@@ -39,5 +42,7 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     position: 0, // optional
     provider: 'stripe', // optional
     providerMethod: 'card', // optional
-    segments: ["rechnungskauf"] // optional
+    segments: [
+        'rechnungskauf'
+    ] // optional
 );```

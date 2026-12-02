@@ -63,7 +63,7 @@ $result = $adsSyncs->adsSyncsCreate(
     active: true, // optional
     audienceCode: '', // optional
     externalAudienceId: '', // optional
-    metadata:  // optional
+    metadata: null // optional
 );```
 
 ## ads-syncs-delete
@@ -135,7 +135,7 @@ $result = $adsSyncs->adsSyncsUpdate(
     audienceCode: '', // optional
     audienceId: '', // optional
     externalAudienceId: '', // optional
-    metadata: , // optional
+    metadata: null, // optional
     subscriptionType: '' // optional
 );```
 

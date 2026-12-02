@@ -12,8 +12,7 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsRebuildRelease(
-    integrationId: '',
-    version: '',
-    commit: '' // optional
+$result = $integrations->integrationsTestCredential(
+    id: '',
+    config: [] // optional
 );```

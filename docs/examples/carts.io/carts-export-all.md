@@ -22,5 +22,5 @@ $result = $cartsIo->cartsExportAll(
     limit: 1, // optional
     market: 'de', // optional
     profileId: '', // optional
-    status:  // optional
+    status: null // optional
 );```

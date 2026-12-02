@@ -17,12 +17,12 @@ $result = $loyaltyMemberships->loyaltyMembershipsUpdate(
     id: '',
     contactId: '', // optional
     externalId: '', // optional
-    externalRefs: , // optional
+    externalRefs: null, // optional
     market: '', // optional
-    metadata: , // optional
+    metadata: null, // optional
     organizationId: '', // optional
     programId: '', // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: LoyaltyMembershipsCreateStatus::ACTIVE() // optional
 );```

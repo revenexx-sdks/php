@@ -58,8 +58,8 @@ $result = $productsDataModel->productsAssetFamiliesCreate(
     ], // optional
     namingConvention: [
         'allowed_extensions' => [
-            '0' => 'jpg',
-            '1' => 'png'
+            'jpg',
+            'png'
         ],
         'pattern' => '{sku}_{index}',
         'source' => 'sku',
@@ -139,8 +139,8 @@ $result = $productsDataModel->productsAssetFamiliesUpdate(
     ], // optional
     namingConvention: [
         'allowed_extensions' => [
-            '0' => 'jpg',
-            '1' => 'png'
+            'jpg',
+            'png'
         ],
         'pattern' => '{sku}_{index}',
         'source' => 'sku',
@@ -1157,8 +1157,8 @@ $result = $productsDataModel->productsFamilyAttributesCreate(
     isRequired: true, // optional
     position: 1, // optional
     requiredChannels: [
-        '0' => 'shop',
-        '1' => 'b2b'
+        'shop',
+        'b2b'
     ] // optional
 );```
 
@@ -1231,8 +1231,8 @@ $result = $productsDataModel->productsFamilyAttributesUpdate(
     isRequired: true, // optional
     position: 1, // optional
     requiredChannels: [
-        '0' => 'shop',
-        '1' => 'b2b'
+        'shop',
+        'b2b'
     ] // optional
 );```
 
@@ -1296,8 +1296,8 @@ $result = $productsDataModel->productsFamilyVariantsCreate(
     familyId: '',
     active: true, // optional
     axes: [
-        '0' => 'colour',
-        '1' => 'size'
+        'colour',
+        'size'
     ], // optional
     externalId: 'EC001234-VAR1', // optional
     externalRefs: [
@@ -1388,8 +1388,8 @@ $result = $productsDataModel->productsFamilyVariantsUpdate(
     id: '',
     active: true, // optional
     axes: [
-        '0' => 'colour',
-        '1' => 'size'
+        'colour',
+        'size'
     ], // optional
     code: 'clothing_by_colour_size', // optional
     externalId: 'EC001234-VAR1', // optional
@@ -1475,12 +1475,12 @@ $result = $productsDataModel->productsMeasurementFamiliesCreate(
         'en' => 'Weight'
     ], // optional
     units: [
-        '0' => [
+        [
             'code' => 'kilogram',
             'convert_factor' => 1,
             'symbol' => 'kg'
         ],
-        '1' => [
+        [
             'code' => 'gram',
             'convert_factor' => 0.001,
             'symbol' => 'g'
@@ -1560,12 +1560,12 @@ $result = $productsDataModel->productsMeasurementFamiliesUpdate(
     ], // optional
     standardUnit: 'kilogram', // optional
     units: [
-        '0' => [
+        [
             'code' => 'kilogram',
             'convert_factor' => 1,
             'symbol' => 'kg'
         ],
-        '1' => [
+        [
             'code' => 'gram',
             'convert_factor' => 0.001,
             'symbol' => 'g'

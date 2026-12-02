@@ -17,17 +17,17 @@ $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsCreate(
     kind: LoyaltyProgramsCreateKind::POINTS(),
-    labels: ,
+    labels: null,
     active: true, // optional
     autoEnroll: true, // optional
     code: '', // optional
     currency: '', // optional
     description: '', // optional
     externalId: '', // optional
-    externalRefs: , // optional
+    externalRefs: null, // optional
     holder: Holder::CONTACT(), // optional
-    metadata: , // optional
+    metadata: null, // optional
     period: Period::CALENDARYEAR(), // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
 );```

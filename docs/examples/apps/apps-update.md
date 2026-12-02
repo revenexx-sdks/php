@@ -22,7 +22,9 @@ $result = $apps->appsUpdate(
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional
     events: [], // optional
-    execute: ["any"], // optional
+    execute: [
+        'any'
+    ], // optional
     installationId: '', // optional
     logging: true, // optional
     providerBranch: 'main', // optional

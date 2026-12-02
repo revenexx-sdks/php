@@ -3,7 +3,6 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -13,9 +12,7 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsCreateVcsDeployment(
-    integrationId: '',
-    reference: '',
-    type: CubesCreateVcsDeploymentType::BRANCH(),
-    activate: true // optional
+$result = $integrations->integrationsGetPackageDeployment(
+    packageId: '',
+    deploymentId: ''
 );```

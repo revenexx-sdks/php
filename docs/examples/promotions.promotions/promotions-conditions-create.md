@@ -17,8 +17,8 @@ $promotionsPromotions = new PromotionsPromotions($client);
 $result = $promotionsPromotions->promotionsConditionsCreate(
     promotionId: '',
     addend: 9.99, // optional
-    compareValue: , // optional
-    compareValueTo: , // optional
+    compareValue: null, // optional
+    compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
     kind: AudiencesRulesCreateKind::GROUP(), // optional

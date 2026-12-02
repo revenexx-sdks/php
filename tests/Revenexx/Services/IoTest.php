@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Format;
 use Revenexx\Enums\Mode;
 use Revenexx\Enums\CreateImportTarget;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\ApplyMode;
 
 final class IoTest extends TestCase
@@ -148,7 +148,7 @@ final class IoTest extends TestCase
 
         $response = $this->io->createProfile(
             "",
-            Direction::IMPORT(),
+            CreateProfileDirection::IMPORT(),
             "",
             "",
             "",
@@ -202,7 +202,7 @@ final class IoTest extends TestCase
         $response = $this->io->updateProfile(
             "",
             "",
-            Direction::IMPORT(),
+            CreateProfileDirection::IMPORT(),
             "",
             "",
             "",

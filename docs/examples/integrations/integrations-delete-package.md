@@ -12,8 +12,6 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsAcceptRelease(
-    integrationId: '',
-    rc: 1, // optional
-    version: '' // optional
+$result = $integrations->integrationsDeletePackage(
+    packageId: ''
 );```

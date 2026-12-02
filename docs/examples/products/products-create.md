@@ -57,7 +57,10 @@ $result = $products->productsCreate(
         'marketplace' => 'in_review',
         'webshop-de' => 'released'
     ], // optional
-    channels: ["webshop-de","punchout"], // optional
+    channels: [
+        'webshop-de',
+        'punchout'
+    ], // optional
     copyFrom: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
@@ -75,12 +78,12 @@ $result = $products->productsCreate(
     name: 'Akku-Bohrschrauber 18V', // optional
     parentId: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     quantifiedAssociations: [
         'PRODUCT_SET' => [
             'product_models' => [],
             'products' => [
-                '0' => [
+                [
                     'identifier' => 'ACME-4711-CASTER',
                     'quantity' => 4
                 ]

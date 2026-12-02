@@ -12,7 +12,7 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsGetDeployment(
-    integrationId: '',
-    deploymentId: ''
+$result = $integrations->integrationsRetryRun(
+    workflowId: '',
+    runId: ''
 );```

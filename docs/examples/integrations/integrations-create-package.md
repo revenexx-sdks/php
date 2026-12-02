@@ -13,7 +13,7 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsUpdate(
+$result = $integrations->integrationsCreatePackage(
     integrationId: '',
     name: '',
     enabled: true, // optional

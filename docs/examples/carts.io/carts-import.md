@@ -27,7 +27,7 @@ NUT-M8,Hex nut M8,100,0.04
             'name' => 'Weekly order'
         ],
         'items' => [
-            '0' => [
+            [
                 'name' => 'Hex bolt M8',
                 'quantity' => 100,
                 'sku' => 'BOLT-M8-30',

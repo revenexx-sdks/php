@@ -14,6 +14,8 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerCatalogAdopt(
     key: 'etracker',
-    purposes: ["statistics"], // optional
+    purposes: [
+        'statistics'
+    ], // optional
     refresh: true // optional
 );```

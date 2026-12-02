@@ -21,12 +21,12 @@ $result = $productsDataModel->productsMeasurementFamiliesCreate(
         'en' => 'Weight'
     ], // optional
     units: [
-        '0' => [
+        [
             'code' => 'kilogram',
             'convert_factor' => 1,
             'symbol' => 'kg'
         ],
-        '1' => [
+        [
             'code' => 'gram',
             'convert_factor' => 0.001,
             'symbol' => 'g'

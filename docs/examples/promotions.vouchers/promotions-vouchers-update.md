@@ -20,7 +20,7 @@ $result = $promotionsVouchers->promotionsVouchersUpdate(
     contactId: '', // optional
     currency: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional
-    metadata: , // optional
+    metadata: null, // optional
     organizationId: '', // optional
     promotionId: '', // optional
     reservationLimit: 1, // optional

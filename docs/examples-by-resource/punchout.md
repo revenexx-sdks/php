@@ -968,7 +968,16 @@ $result = $punchout->punchoutTransfersCreate(
     matchedOrderId: '', // optional
     organizationId: '', // optional
     payload: [], // optional
-    problems: [{"kind":"dropped","line":1,"reason":"not a GTIN-8, -12 or -13, and not a GTIN-14 with indicator 0","scope":"line","target":"EAN","value":"14012345678908"}], // optional
+    problems: [
+        [
+            'kind' => 'dropped',
+            'line' => 1,
+            'reason' => 'not a GTIN-8, -12 or -13, and not a GTIN-14 with indicator 0',
+            'scope' => 'line',
+            'target' => 'EAN',
+            'value' => '14012345678908'
+        ]
+    ], // optional
     sourceData: [
         'etag' => 'W/"JzQ0O0c2"',
         'raw' => [
@@ -1040,7 +1049,16 @@ $result = $punchout->punchoutTransfersUpdate(
     matchedOrderId: '', // optional
     organizationId: '', // optional
     payload: [], // optional
-    problems: [{"kind":"dropped","line":1,"reason":"not a GTIN-8, -12 or -13, and not a GTIN-14 with indicator 0","scope":"line","target":"EAN","value":"14012345678908"}], // optional
+    problems: [
+        [
+            'kind' => 'dropped',
+            'line' => 1,
+            'reason' => 'not a GTIN-8, -12 or -13, and not a GTIN-14 with indicator 0',
+            'scope' => 'line',
+            'target' => 'EAN',
+            'value' => '14012345678908'
+        ]
+    ], // optional
     protocol: '', // optional
     sessionId: '', // optional
     sourceData: [

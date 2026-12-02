@@ -12,6 +12,6 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsListReleases(
-    integrationId: ''
+$result = $integrations->integrationsDeleteSecret(
+    key: ''
 );```

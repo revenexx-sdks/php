@@ -117,7 +117,7 @@ $result = $loyaltyBonus->loyaltyBonusUpdate(
     id: '',
     baseTurnover: 9.99, // optional
     documentRef: '', // optional
-    metadata: , // optional
+    metadata: null, // optional
     turnoverSource: TurnoverSource::ORDERS() // optional
 );```
 

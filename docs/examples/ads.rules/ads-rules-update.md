@@ -22,7 +22,7 @@ $result = $adsRules->adsRulesUpdate(
     event: Event::ORDERPLACED(), // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
-    metadata: , // optional
+    metadata: null, // optional
     name: '', // optional
     valueSource: ValueSource::ORDERNET() // optional
 );```

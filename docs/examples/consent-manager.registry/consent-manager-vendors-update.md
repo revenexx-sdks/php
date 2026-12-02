@@ -19,14 +19,18 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
     catalogKey: '', // optional
     catalogVersion: '', // optional
     category: 'analytics', // optional
-    chains: ["google-analytics"], // optional
+    chains: [
+        'google-analytics'
+    ], // optional
     code: 'google-analytics', // optional
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
     description: [], // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
-    hosts: ["www.google-analytics.com"], // optional
+    hosts: [
+        'www.google-analytics.com'
+    ], // optional
     idBody: '', // optional
     isActive: true, // optional
     legalBasisOverride: LegalBasisOverride::LEGITIMATEINTEREST(), // optional
@@ -34,7 +38,9 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
     name: 'Google Analytics 4', // optional
     position: 1, // optional
     privacyPolicyUrl: 'https://policies.google.com/privacy', // optional
-    purposes: ["statistics"], // optional
+    purposes: [
+        'statistics'
+    ], // optional
     registryKey: 'googleAnalytics', // optional
     retentionNote: [], // optional
     thirdCountryTransfer: true, // optional

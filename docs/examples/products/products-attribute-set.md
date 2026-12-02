@@ -15,6 +15,6 @@ $products = new Products($client);
 $result = $products->productsAttributeSet(
     id: '',
     attribute: 'material',
-    value: ,
+    value: 'Edelstahl',
     locale: 'de' // optional
 );```

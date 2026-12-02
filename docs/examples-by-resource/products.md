@@ -57,7 +57,7 @@ $result = $products->productsList(
     deletedById: '283746592837465012', // optional
     trashBatch: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)' // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)' // optional
 );```
 
 ## products-create
@@ -123,7 +123,10 @@ $result = $products->productsCreate(
         'marketplace' => 'in_review',
         'webshop-de' => 'released'
     ], // optional
-    channels: ["webshop-de","punchout"], // optional
+    channels: [
+        'webshop-de',
+        'punchout'
+    ], // optional
     copyFrom: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
@@ -141,12 +144,12 @@ $result = $products->productsCreate(
     name: 'Akku-Bohrschrauber 18V', // optional
     parentId: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     quantifiedAssociations: [
         'PRODUCT_SET' => [
             'product_models' => [],
             'products' => [
-                '0' => [
+                [
                     'identifier' => 'ACME-4711-CASTER',
                     'quantity' => 4
                 ]
@@ -676,7 +679,10 @@ $result = $products->productsUpdate(
         'marketplace' => 'in_review',
         'webshop-de' => 'released'
     ], // optional
-    channels: ["webshop-de","punchout"], // optional
+    channels: [
+        'webshop-de',
+        'punchout'
+    ], // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: 'merchant@example.com', // optional
     deletedById: '283746592837465012', // optional
@@ -692,12 +698,12 @@ $result = $products->productsUpdate(
     manufacturerId: '', // optional
     parentId: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     quantifiedAssociations: [
         'PRODUCT_SET' => [
             'product_models' => [],
             'products' => [
-                '0' => [
+                [
                     'identifier' => 'ACME-4711-CASTER',
                     'quantity' => 4
                 ]
@@ -739,7 +745,7 @@ $products = new Products($client);
 $result = $products->productsAttributeSet(
     id: '',
     attribute: 'material',
-    value: ,
+    value: 'Edelstahl',
     locale: 'de' // optional
 );```
 
@@ -764,7 +770,10 @@ $products = new Products($client);
 
 $result = $products->productsChannelsAssign(
     id: '',
-    channels: ["webshop-de","punchout"],
+    channels: [
+        'webshop-de',
+        'punchout'
+    ],
     mode: ProductsChannelsAssignMode::ADD() // optional
 );```
 

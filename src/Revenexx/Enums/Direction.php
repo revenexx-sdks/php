@@ -6,8 +6,8 @@ use JsonSerializable;
 
 class Direction implements JsonSerializable
 {
-    private static Direction $IMPORT;
-    private static Direction $EXPORT;
+    private static Direction $ASC;
+    private static Direction $DESC;
 
     private string $value;
 
@@ -26,18 +26,18 @@ class Direction implements JsonSerializable
         return $this->value;
     }
 
-    public static function IMPORT(): Direction
+    public static function ASC(): Direction
     {
-        if (!isset(self::$IMPORT)) {
-            self::$IMPORT = new Direction('import');
+        if (!isset(self::$ASC)) {
+            self::$ASC = new Direction('asc');
         }
-        return self::$IMPORT;
+        return self::$ASC;
     }
-    public static function EXPORT(): Direction
+    public static function DESC(): Direction
     {
-        if (!isset(self::$EXPORT)) {
-            self::$EXPORT = new Direction('export');
+        if (!isset(self::$DESC)) {
+            self::$DESC = new Direction('desc');
         }
-        return self::$EXPORT;
+        return self::$DESC;
     }
 }

@@ -52,7 +52,7 @@ $result = $productsCategories->productsCategoriesList(
     deletedById: '283746592837465012', // optional
     trashBatch: '', // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)' // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)' // optional
 );```
 
 ## products-categories-create
@@ -96,19 +96,19 @@ $result = $productsCategories->productsCategoriesCreate(
     parentId: '', // optional
     position: 1, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     ruleMatch: CategoriesRuleMatch::ALL(), // optional
     rules: [
         'conditions' => [
-            '0' => [
+            [
                 'field' => 'attribute:brand',
                 'operator' => 'in',
                 'value' => [
-                    '0' => 'acme',
-                    '1' => 'globex'
+                    'acme',
+                    'globex'
                 ]
             ],
-            '1' => [
+            [
                 'field' => 'enabled',
                 'operator' => 'eq',
                 'value' => true
@@ -333,19 +333,19 @@ $result = $productsCategories->productsCategoriesUpdate(
     parentId: '', // optional
     position: 1, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
-    purgeBlockedReason: ''S1230020C1TI25' still has stock at 2 location(s)', // optional
+    purgeBlockedReason: '\'S1230020C1TI25\' still has stock at 2 location(s)', // optional
     ruleMatch: CategoriesRuleMatch::ALL(), // optional
     rules: [
         'conditions' => [
-            '0' => [
+            [
                 'field' => 'attribute:brand',
                 'operator' => 'in',
                 'value' => [
-                    '0' => 'acme',
-                    '1' => 'globex'
+                    'acme',
+                    'globex'
                 ]
             ],
-            '1' => [
+            [
                 'field' => 'enabled',
                 'operator' => 'eq',
                 'value' => true

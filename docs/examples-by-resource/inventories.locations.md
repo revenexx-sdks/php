@@ -66,8 +66,8 @@ $result = $inventoriesLocations->inventoriesLocationsCreate(
         'address_line1' => 'Industriering 4',
         'country_code' => 'DE',
         'formatted' => [
-            '0' => 'Industriering 4',
-            '1' => '90402 Nuremberg'
+            'Industriering 4',
+            '90402 Nuremberg'
         ],
         'locality' => 'Nuremberg',
         'postal_code' => '90402'
@@ -174,8 +174,8 @@ $result = $inventoriesLocations->inventoriesLocationsUpdate(
         'address_line1' => 'Industriering 4',
         'country_code' => 'DE',
         'formatted' => [
-            '0' => 'Industriering 4',
-            '1' => '90402 Nuremberg'
+            'Industriering 4',
+            '90402 Nuremberg'
         ],
         'locality' => 'Nuremberg',
         'postal_code' => '90402'

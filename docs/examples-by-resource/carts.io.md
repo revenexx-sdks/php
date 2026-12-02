@@ -28,7 +28,7 @@ $result = $cartsIo->cartsExportAll(
     limit: 1, // optional
     market: 'de', // optional
     profileId: '', // optional
-    status:  // optional
+    status: null // optional
 );```
 
 ## carts-import
@@ -64,7 +64,7 @@ NUT-M8,Hex nut M8,100,0.04
             'name' => 'Weekly order'
         ],
         'items' => [
-            '0' => [
+            [
                 'name' => 'Hex bolt M8',
                 'quantity' => 100,
                 'sku' => 'BOLT-M8-30',

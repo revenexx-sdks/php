@@ -446,7 +446,7 @@ $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerVariablesCreate(
     code: '', // optional
-    constantValue: , // optional
+    constantValue: null, // optional
     kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
     name: '', // optional
     path: '' // optional
@@ -518,7 +518,7 @@ $tagManagerTags = new TagManagerTags($client);
 $result = $tagManagerTags->tagManagerVariablesUpdate(
     id: '',
     code: '', // optional
-    constantValue: , // optional
+    constantValue: null, // optional
     kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
     name: '', // optional
     path: '' // optional

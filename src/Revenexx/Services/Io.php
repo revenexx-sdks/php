@@ -9,7 +9,7 @@ use Revenexx\InputFile;
 use Revenexx\Enums\Format;
 use Revenexx\Enums\Mode;
 use Revenexx\Enums\CreateImportTarget;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\ApplyMode;
 
 class Io extends Service
@@ -336,7 +336,7 @@ class Io extends Service
      *
      *
      * @param string $app
-     * @param Direction $direction
+     * @param CreateProfileDirection $direction
      * @param string $entity
      * @param string $format
      * @param string $name
@@ -348,7 +348,7 @@ class Io extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function createProfile(string $app, Direction $direction, string $entity, string $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
+    public function createProfile(string $app, CreateProfileDirection $direction, string $entity, string $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
     {
         $apiPath = str_replace(
             [],
@@ -455,7 +455,7 @@ class Io extends Service
      *
      * @param string $id
      * @param string $app
-     * @param Direction $direction
+     * @param CreateProfileDirection $direction
      * @param string $entity
      * @param string $format
      * @param string $name
@@ -467,7 +467,7 @@ class Io extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function updateProfile(string $id, string $app, Direction $direction, string $entity, string $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
+    public function updateProfile(string $id, string $app, CreateProfileDirection $direction, string $entity, string $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

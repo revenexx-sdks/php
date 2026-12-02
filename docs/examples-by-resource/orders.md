@@ -380,11 +380,11 @@ $result = $orders->ordersPlace(
         'address_line1' => 'Musterstraße 12',
         'country_code' => 'DE',
         'formatted' => [
-            '0' => 'Anna Berger',
-            '1' => 'Beispiel Industrietechnik GmbH',
-            '2' => 'Musterstraße 12',
-            '3' => '10115 Berlin',
-            '4' => 'GERMANY'
+            'Anna Berger',
+            'Beispiel Industrietechnik GmbH',
+            'Musterstraße 12',
+            '10115 Berlin',
+            'GERMANY'
         ],
         'locality' => 'Berlin',
         'organization_name' => 'Beispiel Industrietechnik GmbH',
@@ -429,11 +429,11 @@ $result = $orders->ordersPlace(
         'address_line1' => 'Musterstraße 12',
         'country_code' => 'DE',
         'formatted' => [
-            '0' => 'Anna Berger',
-            '1' => 'Beispiel Industrietechnik GmbH',
-            '2' => 'Musterstraße 12',
-            '3' => '10115 Berlin',
-            '4' => 'GERMANY'
+            'Anna Berger',
+            'Beispiel Industrietechnik GmbH',
+            'Musterstraße 12',
+            '10115 Berlin',
+            'GERMANY'
         ],
         'locality' => 'Berlin',
         'organization_name' => 'Beispiel Industrietechnik GmbH',
@@ -727,11 +727,11 @@ $result = $orders->ordersUpdate(
         'address_line1' => 'Musterstraße 12',
         'country_code' => 'DE',
         'formatted' => [
-            '0' => 'Anna Berger',
-            '1' => 'Beispiel Industrietechnik GmbH',
-            '2' => 'Musterstraße 12',
-            '3' => '10115 Berlin',
-            '4' => 'GERMANY'
+            'Anna Berger',
+            'Beispiel Industrietechnik GmbH',
+            'Musterstraße 12',
+            '10115 Berlin',
+            'GERMANY'
         ],
         'locality' => 'Berlin',
         'organization_name' => 'Beispiel Industrietechnik GmbH',
@@ -759,11 +759,11 @@ $result = $orders->ordersUpdate(
         'address_line1' => 'Musterstraße 12',
         'country_code' => 'DE',
         'formatted' => [
-            '0' => 'Anna Berger',
-            '1' => 'Beispiel Industrietechnik GmbH',
-            '2' => 'Musterstraße 12',
-            '3' => '10115 Berlin',
-            '4' => 'GERMANY'
+            'Anna Berger',
+            'Beispiel Industrietechnik GmbH',
+            'Musterstraße 12',
+            '10115 Berlin',
+            'GERMANY'
         ],
         'locality' => 'Berlin',
         'organization_name' => 'Beispiel Industrietechnik GmbH',

@@ -9,7 +9,7 @@ Read the published reviews and figures of a product
 
 use Revenexx\Client;
 use Revenexx\Services\ReviewsProducts;
-use Revenexx\Enums\Sort;
+use Revenexx\Enums\ReviewsProductsGetSort;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -22,7 +22,7 @@ $reviewsProducts = new ReviewsProducts($client);
 $result = $reviewsProducts->reviewsProductsGet(
     productId: '',
     market: '', // optional
-    sort: Sort::NEWEST(), // optional
+    sort: ReviewsProductsGetSort::NEWEST(), // optional
     limit: 1, // optional
     offset: 1 // optional
 );```

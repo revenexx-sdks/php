@@ -68,11 +68,11 @@ $result = $adsAccounts->adsAccountsCreate(
     conversionValueTotal: 9.99, // optional
     conversionsTotal: 1, // optional
     currency: '', // optional
-    externalRefs: , // optional
+    externalRefs: null, // optional
     figuresAt: '2026-01-01T12:00:00Z', // optional
-    metadata: , // optional
+    metadata: null, // optional
     roas: 9.99, // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     spendTotal: 9.99 // optional
 );```
@@ -190,13 +190,13 @@ $result = $adsAccounts->adsAccountsUpdate(
     conversionsTotal: 1, // optional
     currency: '', // optional
     externalAccountId: '', // optional
-    externalRefs: , // optional
+    externalRefs: null, // optional
     figuresAt: '2026-01-01T12:00:00Z', // optional
-    metadata: , // optional
+    metadata: null, // optional
     name: '', // optional
     platform: Platform::META(), // optional
     roas: 9.99, // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     spendTotal: 9.99 // optional
 );```

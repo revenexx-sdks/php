@@ -54,7 +54,7 @@ $result = $promotionsPromotions->promotionsBundlesCreate(
     promotionId: '',
     allocation: Allocation::BESTFORBUYER(), // optional
     maxPerCart: 1, // optional
-    selectors: , // optional
+    selectors: null, // optional
     unitsRequired: 1 // optional
 );```
 
@@ -127,7 +127,7 @@ $result = $promotionsPromotions->promotionsBundlesUpdate(
     maxPerCart: 1, // optional
     name: '', // optional
     promotionId: '', // optional
-    selectors: , // optional
+    selectors: null, // optional
     unitsRequired: 1 // optional
 );```
 
@@ -189,8 +189,8 @@ $promotionsPromotions = new PromotionsPromotions($client);
 $result = $promotionsPromotions->promotionsConditionsCreate(
     promotionId: '',
     addend: 9.99, // optional
-    compareValue: , // optional
-    compareValueTo: , // optional
+    compareValue: null, // optional
+    compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
     kind: AudiencesRulesCreateKind::GROUP(), // optional
@@ -290,8 +290,8 @@ $promotionsPromotions = new PromotionsPromotions($client);
 $result = $promotionsPromotions->promotionsConditionsUpdate(
     id: '',
     addend: 9.99, // optional
-    compareValue: , // optional
-    compareValueTo: , // optional
+    compareValue: null, // optional
+    compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
     kind: AudiencesRulesCreateKind::GROUP(), // optional
@@ -355,10 +355,10 @@ $result = $promotionsPromotions->promotionsCustomEffectTypesCreate(
     name: '',
     active: true, // optional
     carriesAmount: true, // optional
-    description: , // optional
-    metadata: , // optional
-    payloadShape: , // optional
-    title:  // optional
+    description: null, // optional
+    metadata: null, // optional
+    payloadShape: null, // optional
+    title: null // optional
 );```
 
 ## promotions-custom-effect-types-delete
@@ -427,11 +427,11 @@ $result = $promotionsPromotions->promotionsCustomEffectTypesUpdate(
     id: '',
     active: true, // optional
     carriesAmount: true, // optional
-    description: , // optional
-    metadata: , // optional
+    description: null, // optional
+    metadata: null, // optional
     name: '', // optional
-    payloadShape: , // optional
-    title:  // optional
+    payloadShape: null, // optional
+    title: null // optional
 );```
 
 ## promotions-effects-list
@@ -495,17 +495,17 @@ $promotionsPromotions = new PromotionsPromotions($client);
 $result = $promotionsPromotions->promotionsEffectsCreate(
     promotionId: '',
     amount: 9.99, // optional
-    appliesTo: , // optional
+    appliesTo: null, // optional
     bundleId: '', // optional
-    customPayload: , // optional
+    customPayload: null, // optional
     customShapeVersion: 1, // optional
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
-    freeItems: , // optional
+    freeItems: null, // optional
     kind: PromotionsEffectsCreateKind::DISCOUNT(), // optional
     maxDiscount: 9.99, // optional
-    message: , // optional
-    metadata: , // optional
+    message: null, // optional
+    metadata: null, // optional
     position: 1, // optional
     requiresChoice: true, // optional
     spread: true, // optional
@@ -584,17 +584,17 @@ $promotionsPromotions = new PromotionsPromotions($client);
 $result = $promotionsPromotions->promotionsEffectsUpdate(
     id: '',
     amount: 9.99, // optional
-    appliesTo: , // optional
+    appliesTo: null, // optional
     bundleId: '', // optional
-    customPayload: , // optional
+    customPayload: null, // optional
     customShapeVersion: 1, // optional
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
-    freeItems: , // optional
+    freeItems: null, // optional
     kind: PromotionsEffectsCreateKind::DISCOUNT(), // optional
     maxDiscount: 9.99, // optional
-    message: , // optional
-    metadata: , // optional
+    message: null, // optional
+    metadata: null, // optional
     position: 1, // optional
     promotionId: '', // optional
     requiresChoice: true, // optional
@@ -659,8 +659,8 @@ $result = $promotionsPromotions->promotionsGroupsCreate(
     code: '',
     name: '',
     active: true, // optional
-    labels: , // optional
-    metadata: , // optional
+    labels: null, // optional
+    metadata: null, // optional
     mode: PromotionsGroupsCreateMode::STACK(), // optional
     parentId: '', // optional
     position: 1 // optional
@@ -733,8 +733,8 @@ $result = $promotionsPromotions->promotionsGroupsUpdate(
     id: '',
     active: true, // optional
     code: '', // optional
-    labels: , // optional
-    metadata: , // optional
+    labels: null, // optional
+    metadata: null, // optional
     mode: PromotionsGroupsCreateMode::STACK(), // optional
     name: '', // optional
     parentId: '', // optional
@@ -807,9 +807,9 @@ $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsCreate(
     name: '',
-    audienceChannels: , // optional
-    audienceRoles: , // optional
-    audienceSegments: , // optional
+    audienceChannels: null, // optional
+    audienceRoles: null, // optional
+    audienceSegments: null, // optional
     budgetDiscount: 9.99, // optional
     budgetRedemptions: 1, // optional
     campaignRef: '', // optional
@@ -825,27 +825,27 @@ $result = $promotionsPromotions->promotionsPromotionsCreate(
     exclusive: true, // optional
     groupId: '', // optional
     labelId: '', // optional
-    labels: , // optional
+    labels: null, // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
-    metadata: , // optional
+    metadata: null, // optional
     priority: 1, // optional
-    productIds: , // optional
-    productSkus: , // optional
-    productSync: , // optional
+    productIds: null, // optional
+    productSkus: null, // optional
+    productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: Reach::AUTOMATIC(), // optional
-    recurrenceDays: , // optional
+    recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
     recurrenceKind: RecurrenceKind::NONE(), // optional
     recurrenceUntil: '', // optional
-    recurrenceWeekdays: , // optional
+    recurrenceWeekdays: null, // optional
     returnBehaviour: ReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: PromotionsPromotionsCreateStatus::DRAFT(), // optional
-    tags: , // optional
+    tags: null, // optional
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional
@@ -984,9 +984,9 @@ $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsUpdate(
     id: '',
-    audienceChannels: , // optional
-    audienceRoles: , // optional
-    audienceSegments: , // optional
+    audienceChannels: null, // optional
+    audienceRoles: null, // optional
+    audienceSegments: null, // optional
     budgetDiscount: 9.99, // optional
     budgetRedemptions: 1, // optional
     campaignRef: '', // optional
@@ -1002,28 +1002,28 @@ $result = $promotionsPromotions->promotionsPromotionsUpdate(
     exclusive: true, // optional
     groupId: '', // optional
     labelId: '', // optional
-    labels: , // optional
+    labels: null, // optional
     limitPerContact: 1, // optional
     limitPerOrganization: 1, // optional
-    metadata: , // optional
+    metadata: null, // optional
     name: '', // optional
     priority: 1, // optional
-    productIds: , // optional
-    productSkus: , // optional
-    productSync: , // optional
+    productIds: null, // optional
+    productSkus: null, // optional
+    productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
     reach: Reach::AUTOMATIC(), // optional
-    recurrenceDays: , // optional
+    recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
     recurrenceKind: RecurrenceKind::NONE(), // optional
     recurrenceUntil: '', // optional
-    recurrenceWeekdays: , // optional
+    recurrenceWeekdays: null, // optional
     returnBehaviour: ReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: PromotionsPromotionsCreateStatus::DRAFT(), // optional
-    tags: , // optional
+    tags: null, // optional
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional

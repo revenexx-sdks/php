@@ -16,9 +16,9 @@ $result = $promotionsPromotions->promotionsCustomEffectTypesUpdate(
     id: '',
     active: true, // optional
     carriesAmount: true, // optional
-    description: , // optional
-    metadata: , // optional
+    description: null, // optional
+    metadata: null, // optional
     name: '', // optional
-    payloadShape: , // optional
-    title:  // optional
+    payloadShape: null, // optional
+    title: null // optional
 );```

@@ -26,7 +26,7 @@ $result = $audiencesRules->audiencesRulesCreate(
     parentId: '', // optional
     position: 1, // optional
     subject: '', // optional
-    value: , // optional
-    valueTo: , // optional
+    value: null, // optional
+    valueTo: null, // optional
     windowDays: 1 // optional
 );```

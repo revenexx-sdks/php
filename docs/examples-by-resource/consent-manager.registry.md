@@ -42,7 +42,9 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerCatalogAdopt(
     key: 'etracker',
-    purposes: ["statistics"], // optional
+    purposes: [
+        'statistics'
+    ], // optional
     refresh: true // optional
 );```
 
@@ -437,20 +439,26 @@ $result = $consentManagerRegistry->consentManagerVendorsCreate(
     catalogKey: '', // optional
     catalogVersion: '', // optional
     category: 'analytics', // optional
-    chains: ["google-analytics"], // optional
+    chains: [
+        'google-analytics'
+    ], // optional
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
     description: [], // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
-    hosts: ["www.google-analytics.com"], // optional
+    hosts: [
+        'www.google-analytics.com'
+    ], // optional
     id: '', // optional
     isActive: true, // optional
     legalBasisOverride: LegalBasisOverride::LEGITIMATEINTEREST(), // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
     position: 1, // optional
     privacyPolicyUrl: 'https://policies.google.com/privacy', // optional
-    purposes: ["statistics"], // optional
+    purposes: [
+        'statistics'
+    ], // optional
     registryKey: 'googleAnalytics', // optional
     retentionNote: [], // optional
     thirdCountryTransfer: true, // optional
@@ -527,14 +535,18 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
     catalogKey: '', // optional
     catalogVersion: '', // optional
     category: 'analytics', // optional
-    chains: ["google-analytics"], // optional
+    chains: [
+        'google-analytics'
+    ], // optional
     code: 'google-analytics', // optional
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
     description: [], // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
-    hosts: ["www.google-analytics.com"], // optional
+    hosts: [
+        'www.google-analytics.com'
+    ], // optional
     idBody: '', // optional
     isActive: true, // optional
     legalBasisOverride: LegalBasisOverride::LEGITIMATEINTEREST(), // optional
@@ -542,7 +554,9 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
     name: 'Google Analytics 4', // optional
     position: 1, // optional
     privacyPolicyUrl: 'https://policies.google.com/privacy', // optional
-    purposes: ["statistics"], // optional
+    purposes: [
+        'statistics'
+    ], // optional
     registryKey: 'googleAnalytics', // optional
     retentionNote: [], // optional
     thirdCountryTransfer: true, // optional

@@ -19,7 +19,7 @@ $result = $productsDataModel->productsFamilyAttributesUpdate(
     isRequired: true, // optional
     position: 1, // optional
     requiredChannels: [
-        '0' => 'shop',
-        '1' => 'b2b'
+        'shop',
+        'b2b'
     ] // optional
 );```

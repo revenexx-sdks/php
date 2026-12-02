@@ -12,9 +12,8 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsListDeployments(
-    integrationId: '',
-    queries: [], // optional
-    search: '', // optional
-    total: true // optional
+$result = $integrations->integrationsListSchedules(
+    active: true, // optional
+    timezone: '', // optional
+    nextFireCount: 1 // optional
 );```

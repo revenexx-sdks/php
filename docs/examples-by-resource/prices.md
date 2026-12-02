@@ -29,7 +29,9 @@ $result = $prices->pricesCheck(
     organizationId: '', // optional
     productId: '', // optional
     quantity: 10, // optional
-    segmentCodes: ["dealer"], // optional
+    segmentCodes: [
+        'dealer'
+    ], // optional
     sku: 'ART-1001' // optional
 );```
 
@@ -628,7 +630,11 @@ $result = $prices->pricesEntriesLadder(
     basePrice: 9.99,
     discountPercent: 9.99, // optional
     productId: '', // optional
-    quantities: [1,10,50], // optional
+    quantities: [
+        1,
+        10,
+        50
+    ], // optional
     replace: true, // optional
     rounding: PriceEndingRule::EXACT(), // optional
     sku: 'BOLT-M8-30', // optional
@@ -771,7 +777,9 @@ $result = $prices->pricesResolve(
     currency: 'EUR', // optional
     marketId: '', // optional
     organizationId: '', // optional
-    segmentCodes: ["wholesale"] // optional
+    segmentCodes: [
+        'wholesale'
+    ] // optional
 );```
 
 ## prices-vocabularies-list

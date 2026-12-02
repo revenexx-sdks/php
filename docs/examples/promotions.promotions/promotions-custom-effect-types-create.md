@@ -16,8 +16,8 @@ $result = $promotionsPromotions->promotionsCustomEffectTypesCreate(
     name: '',
     active: true, // optional
     carriesAmount: true, // optional
-    description: , // optional
-    metadata: , // optional
-    payloadShape: , // optional
-    title:  // optional
+    description: null, // optional
+    metadata: null, // optional
+    payloadShape: null, // optional
+    title: null // optional
 );```

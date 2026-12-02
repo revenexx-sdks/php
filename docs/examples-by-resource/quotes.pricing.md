@@ -239,15 +239,15 @@ $result = $quotesPricing->quotesPricingReview(
     expiresAt: '2026-01-01T12:00:00Z', // optional
     idBody: '', // optional
     issuedCount: 1, // optional
-    items: , // optional
+    items: null, // optional
     journeyRef: '', // optional
     locale: '', // optional
     market: '', // optional
-    metadata: , // optional
+    metadata: null, // optional
     orderId: '', // optional
     orderNumber: '', // optional
     organizationId: '', // optional
-    productIds: , // optional
+    productIds: null, // optional
     reviewedCount: 1, // optional
     state: QuotesPricingReviewState::ISSUED(), // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional

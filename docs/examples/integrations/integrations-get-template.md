@@ -2,9 +2,7 @@
 <?php
 
 use Revenexx\Client;
-use Revenexx\InputFile;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\ReleaseMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,9 +12,6 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsCreateDeployment(
-    integrationId: '',
-    code: InputFile::withPath('file.png'),
-    activate: true, // optional
-    releaseMode: ReleaseMode::DEPLOY() // optional
+$result = $integrations->integrationsGetTemplate(
+    slug: ''
 );```

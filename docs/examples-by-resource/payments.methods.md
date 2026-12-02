@@ -52,7 +52,10 @@ $paymentsMethods = new PaymentsMethods($client);
 $result = $paymentsMethods->paymentsMethodsCreate(
     code: 'invoice',
     name: 'Invoice',
-    countries: ["DE","AT"], // optional
+    countries: [
+        'DE',
+        'AT'
+    ], // optional
     description: 'Pay within 14 days of the invoice date.', // optional
     descriptions: [
         'de' => 'Zahlung innerhalb von 14 Tagen nach Rechnungsdatum.',
@@ -75,7 +78,9 @@ $result = $paymentsMethods->paymentsMethodsCreate(
     position: 0, // optional
     provider: 'stripe', // optional
     providerMethod: 'card', // optional
-    segments: ["rechnungskauf"] // optional
+    segments: [
+        'rechnungskauf'
+    ] // optional
 );```
 
 ## payments-methods-cleanup
@@ -215,7 +220,10 @@ $paymentsMethods = new PaymentsMethods($client);
 $result = $paymentsMethods->paymentsMethodsUpdate(
     id: '',
     code: 'invoice', // optional
-    countries: ["DE","AT"], // optional
+    countries: [
+        'DE',
+        'AT'
+    ], // optional
     description: 'Pay within 14 days of the invoice date.', // optional
     descriptions: [
         'en' => 'Pay within 30 days of the invoice date.'
@@ -237,7 +245,9 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     position: 0, // optional
     provider: 'stripe', // optional
     providerMethod: 'card', // optional
-    segments: ["rechnungskauf"] // optional
+    segments: [
+        'rechnungskauf'
+    ] // optional
 );```
 
 ## payments-tax-classes-usage

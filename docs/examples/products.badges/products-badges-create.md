@@ -35,12 +35,12 @@ $result = $productsBadges->productsBadgesCreate(
     ruleMatch: BadgesRuleMatch::ALL(), // optional
     rules: [
         'conditions' => [
-            '0' => [
+            [
                 'field' => 'attribute:sale_flag',
                 'operator' => 'eq',
                 'value' => true
             ],
-            '1' => [
+            [
                 'field' => 'in_stock',
                 'operator' => 'eq',
                 'value' => true

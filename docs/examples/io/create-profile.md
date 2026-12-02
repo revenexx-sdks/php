@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\ApplyMode;
 
 $client = (new Client())
@@ -16,7 +16,7 @@ $io = new Io($client);
 
 $result = $io->createProfile(
     app: '',
-    direction: Direction::IMPORT(),
+    direction: CreateProfileDirection::IMPORT(),
     entity: '',
     format: '',
     name: '',

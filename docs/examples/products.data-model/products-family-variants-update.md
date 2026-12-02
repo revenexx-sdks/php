@@ -16,8 +16,8 @@ $result = $productsDataModel->productsFamilyVariantsUpdate(
     id: '',
     active: true, // optional
     axes: [
-        '0' => 'colour',
-        '1' => 'size'
+        'colour',
+        'size'
     ], // optional
     code: 'clothing_by_colour_size', // optional
     externalId: 'EC001234-VAR1', // optional

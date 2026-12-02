@@ -19,8 +19,8 @@ $client = (new Client())
 $io = new Io($client);
 
 $result = $io->listBulkJobs(
-    type: , // optional
-    status: , // optional
+    type: null, // optional
+    status: null, // optional
     vendor: '', // optional
     app: '', // optional
     entity: '', // optional
@@ -183,7 +183,7 @@ Create an import/export profile
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\ApplyMode;
 
 $client = (new Client())
@@ -196,7 +196,7 @@ $io = new Io($client);
 
 $result = $io->createProfile(
     app: '',
-    direction: Direction::IMPORT(),
+    direction: CreateProfileDirection::IMPORT(),
     entity: '',
     format: '',
     name: '',
@@ -260,7 +260,7 @@ Update an import/export profile
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\ApplyMode;
 
 $client = (new Client())
@@ -274,7 +274,7 @@ $io = new Io($client);
 $result = $io->updateProfile(
     id: '',
     app: '',
-    direction: Direction::IMPORT(),
+    direction: CreateProfileDirection::IMPORT(),
     entity: '',
     format: '',
     name: '',

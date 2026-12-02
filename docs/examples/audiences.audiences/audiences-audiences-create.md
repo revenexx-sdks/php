@@ -19,11 +19,11 @@ $result = $audiencesAudiences->audiencesAudiencesCreate(
     code: '', // optional
     description: '', // optional
     externalId: '', // optional
-    externalRefs: , // optional
+    externalRefs: null, // optional
     kind: Kind::ACTIVE(), // optional
-    labels: , // optional
-    metadata: , // optional
+    labels: null, // optional
+    metadata: null, // optional
     ruleMatch: RuleMatch::ALL(), // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
 );```

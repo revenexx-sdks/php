@@ -22,8 +22,8 @@ $result = $productsDataModel->productsAssetFamiliesUpdate(
     ], // optional
     namingConvention: [
         'allowed_extensions' => [
-            '0' => 'jpg',
-            '1' => 'png'
+            'jpg',
+            'png'
         ],
         'pattern' => '{sku}_{index}',
         'source' => 'sku',

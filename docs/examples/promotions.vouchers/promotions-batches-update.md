@@ -16,7 +16,7 @@ $promotionsVouchers = new PromotionsVouchers($client);
 $result = $promotionsVouchers->promotionsBatchesUpdate(
     id: '',
     alphabet: '', // optional
-    metadata: , // optional
+    metadata: null, // optional
     name: '', // optional
     pattern: '', // optional
     promotionId: '', // optional

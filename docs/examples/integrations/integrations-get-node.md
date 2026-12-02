@@ -12,6 +12,7 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsDelete(
-    integrationId: ''
+$result = $integrations->integrationsGetNode(
+    slug: '',
+    version: ''
 );```

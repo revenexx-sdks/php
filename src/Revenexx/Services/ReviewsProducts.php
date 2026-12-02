@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Sort;
+use Revenexx\Enums\ReviewsProductsGetSort;
 
 class ReviewsProducts extends Service
 {
@@ -18,13 +18,13 @@ class ReviewsProducts extends Service
     /**
      * @param string $productId
      * @param ?string $market
-     * @param ?Sort $sort
+     * @param ?ReviewsProductsGetSort $sort
      * @param ?int $limit
      * @param ?int $offset
      * @throws RevenexxException
      * @return array
      */
-    public function reviewsProductsGet(string $productId, ?string $market = null, ?Sort $sort = null, ?int $limit = null, ?int $offset = null): array
+    public function reviewsProductsGet(string $productId, ?string $market = null, ?ReviewsProductsGetSort $sort = null, ?int $limit = null, ?int $offset = null): array
     {
         $apiPath = str_replace(
             ['{product_id}'],

@@ -19,11 +19,11 @@ $result = $journeysJourneys->journeysJourneysCreate(
     currency: '', // optional
     description: '', // optional
     entry: '', // optional
-    goalConfig: , // optional
-    metadata: , // optional
+    goalConfig: null, // optional
+    metadata: null, // optional
     reenrol: true, // optional
     reenrolGapDays: 1, // optional
     steps: [], // optional
-    triggerConfig: , // optional
+    triggerConfig: null, // optional
     triggerKind: TriggerKind::EVENT() // optional
 );```

@@ -18,11 +18,11 @@ $result = $journeysJourneys->journeysJourneysUpdate(
     campaignRef: '', // optional
     currency: '', // optional
     description: '', // optional
-    goalConfig: , // optional
-    metadata: , // optional
+    goalConfig: null, // optional
+    metadata: null, // optional
     name: '', // optional
     reenrol: true, // optional
     reenrolGapDays: 1, // optional
-    triggerConfig: , // optional
+    triggerConfig: null, // optional
     triggerKind: TriggerKind::EVENT() // optional
 );```

@@ -14,17 +14,17 @@ $loyaltyRewards = new LoyaltyRewards($client);
 
 $result = $loyaltyRewards->loyaltyRewardsCreate(
     code: '',
-    labels: ,
+    labels: null,
     pointsCost: 1,
     programId: '',
     promotionId: '',
     active: true, // optional
     description: '', // optional
     externalId: '', // optional
-    externalRefs: , // optional
-    metadata: , // optional
+    externalRefs: null, // optional
+    metadata: null, // optional
     minTierId: '', // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     voucherBatchId: '' // optional
 );```

@@ -17,7 +17,10 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsCreate(
     name: 'Beispiel Industrietechnik GmbH',
-    allowedPaymentMethods: ["novalnet","invoice"], // optional
+    allowedPaymentMethods: [
+        'novalnet',
+        'invoice'
+    ], // optional
     balance: 12450.75, // optional
     balanceDue: 320, // optional
     branche: 'Maschinenbau', // optional

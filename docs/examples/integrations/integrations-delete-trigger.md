@@ -12,8 +12,7 @@ $client = (new Client())
 
 $integrations = new Integrations($client);
 
-$result = $integrations->integrationsList(
-    queries: [], // optional
-    search: '', // optional
-    total: true // optional
+$result = $integrations->integrationsDeleteTrigger(
+    workflowId: '',
+    triggerId: ''
 );```

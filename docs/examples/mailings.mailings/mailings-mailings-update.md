@@ -26,7 +26,7 @@ $result = $mailingsMailings->mailingsMailingsUpdate(
     excludeAudienceIds: [], // optional
     graymail: true, // optional
     graymailSends: 1, // optional
-    metadata: , // optional
+    metadata: null, // optional
     name: '', // optional
     previewText: '', // optional
     replyTo: '', // optional

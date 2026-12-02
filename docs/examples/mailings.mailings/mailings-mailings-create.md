@@ -26,7 +26,7 @@ $result = $mailingsMailings->mailingsMailingsCreate(
     excludeAudienceIds: [], // optional
     graymail: true, // optional
     graymailSends: 1, // optional
-    metadata: , // optional
+    metadata: null, // optional
     previewText: '', // optional
     replyTo: '', // optional
     sendAt: '2026-01-01T12:00:00Z', // optional

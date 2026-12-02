@@ -19,6 +19,6 @@ $result = $adsSyncs->adsSyncsUpdate(
     audienceCode: '', // optional
     audienceId: '', // optional
     externalAudienceId: '', // optional
-    metadata: , // optional
+    metadata: null, // optional
     subscriptionType: '' // optional
 );```

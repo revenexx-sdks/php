@@ -57,7 +57,7 @@ $result = $adsFeeds->adsFeedsCreate(
     feedId: '', // optional
     feedUrl: '', // optional
     label: '', // optional
-    metadata:  // optional
+    metadata: null // optional
 );```
 
 ## ads-feeds-delete
@@ -131,5 +131,5 @@ $result = $adsFeeds->adsFeedsUpdate(
     feedUrl: '', // optional
     label: '', // optional
     market: '', // optional
-    metadata:  // optional
+    metadata: null // optional
 );```

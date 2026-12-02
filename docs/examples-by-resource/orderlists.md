@@ -151,7 +151,10 @@ $result = $orderlists->orderlistsItemCreate(
         'erp_line_ref' => '4711-01'
     ], // optional
     position: 0, // optional
-    positionTexts: ["Deliver to bay 3","Engraving: Team A"], // optional
+    positionTexts: [
+        'Deliver to bay 3',
+        'Engraving: Team A'
+    ], // optional
     price: 3.49, // optional
     productId: '', // optional
     quantity: 12, // optional
@@ -225,7 +228,10 @@ $result = $orderlists->orderlistsItemUpdate(
     ], // optional
     name: 'Copy paper A4, 80 g/m², white', // optional
     position: 0, // optional
-    positionTexts: ["Deliver to bay 3","Engraving: Team A"], // optional
+    positionTexts: [
+        'Deliver to bay 3',
+        'Engraving: Team A'
+    ], // optional
     price: 3.49, // optional
     productId: '', // optional
     quantity: 12, // optional
@@ -739,7 +745,10 @@ $result = $orderlists->orderlistsItemsCreate(
         'erp_line_ref' => '4711-01'
     ], // optional
     position: 0, // optional
-    positionTexts: ["Deliver to bay 3","Engraving: Team A"], // optional
+    positionTexts: [
+        'Deliver to bay 3',
+        'Engraving: Team A'
+    ], // optional
     price: 3.49, // optional
     productId: '', // optional
     quantity: 12, // optional
@@ -861,7 +870,10 @@ $result = $orderlists->orderlistsItemsUpdate(
     ], // optional
     name: 'Copy paper A4, 80 g/m², white', // optional
     position: 0, // optional
-    positionTexts: ["Deliver to bay 3","Engraving: Team A"], // optional
+    positionTexts: [
+        'Deliver to bay 3',
+        'Engraving: Team A'
+    ], // optional
     price: 3.49, // optional
     productId: '', // optional
     quantity: 12, // optional

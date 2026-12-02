@@ -17,8 +17,8 @@ $result = $promotionsPromotions->promotionsGroupsUpdate(
     id: '',
     active: true, // optional
     code: '', // optional
-    labels: , // optional
-    metadata: , // optional
+    labels: null, // optional
+    metadata: null, // optional
     mode: PromotionsGroupsCreateMode::STACK(), // optional
     name: '', // optional
     parentId: '', // optional

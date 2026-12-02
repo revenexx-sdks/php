@@ -15,6 +15,9 @@ $products = new Products($client);
 
 $result = $products->productsChannelsAssign(
     id: '',
-    channels: ["webshop-de","punchout"],
+    channels: [
+        'webshop-de',
+        'punchout'
+    ],
     mode: ProductsChannelsAssignMode::ADD() // optional
 );```

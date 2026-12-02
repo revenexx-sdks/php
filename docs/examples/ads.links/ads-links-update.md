@@ -18,8 +18,8 @@ $result = $adsLinks->adsLinksUpdate(
     campaignId: '', // optional
     externalCampaignId: '', // optional
     externalName: '', // optional
-    externalRefs: , // optional
-    metadata: , // optional
-    sourceData: , // optional
+    externalRefs: null, // optional
+    metadata: null, // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
 );```

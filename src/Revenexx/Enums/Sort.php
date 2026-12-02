@@ -6,10 +6,9 @@ use JsonSerializable;
 
 class Sort implements JsonSerializable
 {
-    private static Sort $NEWEST;
-    private static Sort $OLDEST;
-    private static Sort $RATINGDESC;
-    private static Sort $RATINGASC;
+    private static Sort $CREATEDAT;
+    private static Sort $STARTEDAT;
+    private static Sort $DURATION;
 
     private string $value;
 
@@ -28,32 +27,25 @@ class Sort implements JsonSerializable
         return $this->value;
     }
 
-    public static function NEWEST(): Sort
+    public static function CREATEDAT(): Sort
     {
-        if (!isset(self::$NEWEST)) {
-            self::$NEWEST = new Sort('newest');
+        if (!isset(self::$CREATEDAT)) {
+            self::$CREATEDAT = new Sort('created_at');
         }
-        return self::$NEWEST;
+        return self::$CREATEDAT;
     }
-    public static function OLDEST(): Sort
+    public static function STARTEDAT(): Sort
     {
-        if (!isset(self::$OLDEST)) {
-            self::$OLDEST = new Sort('oldest');
+        if (!isset(self::$STARTEDAT)) {
+            self::$STARTEDAT = new Sort('started_at');
         }
-        return self::$OLDEST;
+        return self::$STARTEDAT;
     }
-    public static function RATINGDESC(): Sort
+    public static function DURATION(): Sort
     {
-        if (!isset(self::$RATINGDESC)) {
-            self::$RATINGDESC = new Sort('rating_desc');
+        if (!isset(self::$DURATION)) {
+            self::$DURATION = new Sort('duration');
         }
-        return self::$RATINGDESC;
-    }
-    public static function RATINGASC(): Sort
-    {
-        if (!isset(self::$RATINGASC)) {
-            self::$RATINGASC = new Sort('rating_asc');
-        }
-        return self::$RATINGASC;
+        return self::$DURATION;
     }
 }

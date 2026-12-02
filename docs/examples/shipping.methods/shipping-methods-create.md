@@ -23,7 +23,11 @@ $result = $shippingMethods->shippingMethodsCreate(
         'de' => 'Lieferung nur werktags.',
         'en' => 'Delivered on working days only.'
     ], // optional
-    countries: ["DE","AT","CH"], // optional
+    countries: [
+        'DE',
+        'AT',
+        'CH'
+    ], // optional
     currency: 'EUR', // optional
     description: 'Delivered by the next working day when ordered before the cut-off.', // optional
     enabled: true, // optional

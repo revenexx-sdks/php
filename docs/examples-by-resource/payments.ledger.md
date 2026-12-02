@@ -247,10 +247,10 @@ $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsWebhooksIngest(
     provider: 'stripe',
-    id: , // optional
-    receivedAt: , // optional
+    id: null, // optional
+    receivedAt: null, // optional
     request: [], // optional
-    verified:  // optional
+    verified: null // optional
 );```
 
 ## payments-get

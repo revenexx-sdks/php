@@ -23,12 +23,12 @@ $result = $loyaltyPrograms->loyaltyProgramsUpdate(
     currency: '', // optional
     description: '', // optional
     externalId: '', // optional
-    externalRefs: , // optional
+    externalRefs: null, // optional
     holder: Holder::CONTACT(), // optional
     kind: LoyaltyProgramsCreateKind::POINTS(), // optional
-    labels: , // optional
-    metadata: , // optional
+    labels: null, // optional
+    metadata: null, // optional
     period: Period::CALENDARYEAR(), // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
 );```

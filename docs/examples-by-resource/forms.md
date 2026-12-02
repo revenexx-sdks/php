@@ -55,7 +55,30 @@ $forms = new Forms($client);
 $result = $forms->formsCreate(
     name: 'Price request',
     campaignRef: '', // optional
-    definition: [{"$formkit":"text","label":"Company","name":"company","validation":"required"},{"$formkit":"email","label":"Email","name":"email","validation":"required|email"},{"$formkit":"textarea","label":"What do you need a price for?","name":"message","rows":4},{"$el":"p","children":"We answer price requests within one working day."}], // optional
+    definition: [
+        [
+            '$formkit' => 'text',
+            'label' => 'Company',
+            'name' => 'company',
+            'validation' => 'required'
+        ],
+        [
+            '$formkit' => 'email',
+            'label' => 'Email',
+            'name' => 'email',
+            'validation' => 'required|email'
+        ],
+        [
+            '$formkit' => 'textarea',
+            'label' => 'What do you need a price for?',
+            'name' => 'message',
+            'rows' => 4
+        ],
+        [
+            '$el' => 'p',
+            'children' => 'We answer price requests within one working day.'
+        ]
+    ], // optional
     leadStage: 'lead', // optional
     metadata: [], // optional
     settings: [], // optional
@@ -418,7 +441,30 @@ $forms = new Forms($client);
 $result = $forms->formsUpdate(
     id: '',
     campaignRef: '', // optional
-    definition: [{"$formkit":"text","label":"Company","name":"company","validation":"required"},{"$formkit":"email","label":"Email","name":"email","validation":"required|email"},{"$formkit":"textarea","label":"What do you need a price for?","name":"message","rows":4},{"$el":"p","children":"We answer price requests within one working day."}], // optional
+    definition: [
+        [
+            '$formkit' => 'text',
+            'label' => 'Company',
+            'name' => 'company',
+            'validation' => 'required'
+        ],
+        [
+            '$formkit' => 'email',
+            'label' => 'Email',
+            'name' => 'email',
+            'validation' => 'required|email'
+        ],
+        [
+            '$formkit' => 'textarea',
+            'label' => 'What do you need a price for?',
+            'name' => 'message',
+            'rows' => 4
+        ],
+        [
+            '$el' => 'p',
+            'children' => 'We answer price requests within one working day.'
+        ]
+    ], // optional
     leadStage: 'lead', // optional
     metadata: [], // optional
     name: 'Price request', // optional

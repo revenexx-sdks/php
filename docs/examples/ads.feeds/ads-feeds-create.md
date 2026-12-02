@@ -20,5 +20,5 @@ $result = $adsFeeds->adsFeedsCreate(
     feedId: '', // optional
     feedUrl: '', // optional
     label: '', // optional
-    metadata:  // optional
+    metadata: null // optional
 );```

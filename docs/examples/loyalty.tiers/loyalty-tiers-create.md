@@ -14,18 +14,18 @@ $client = (new Client())
 $loyaltyTiers = new LoyaltyTiers($client);
 
 $result = $loyaltyTiers->loyaltyTiersCreate(
-    labels: ,
+    labels: null,
     programId: '',
     active: true, // optional
     bonusPercent: 9.99, // optional
     code: '', // optional
     externalId: '', // optional
-    externalRefs: , // optional
-    metadata: , // optional
-    perks: , // optional
+    externalRefs: null, // optional
+    metadata: null, // optional
+    perks: null, // optional
     pointsMultiplier: 9.99, // optional
     position: 1, // optional
-    sourceData: , // optional
+    sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     thresholdKind: ThresholdKind::ABSOLUTE(), // optional
     thresholdValue: 9.99 // optional
