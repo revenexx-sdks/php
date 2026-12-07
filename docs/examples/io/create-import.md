@@ -20,6 +20,7 @@ $result = $io->createImport(
     entity: '',
     objectKey: '',
     vendor: '',
+    dryRun: true, // optional
     format: Format::CSV(), // optional
     keys: [], // optional
     maxRejects: 1, // optional

@@ -141,13 +141,14 @@ $result = $salesRepsSignIn->salesRepsAuthMe(
 
 ## sales-reps-auth-mfa-challenge-request
 
-Mail the second-factor code again
+Mail the second-factor code again, or ask for the authenticator's
 
 ```php
 <?php
 
 use Revenexx\Client;
 use Revenexx\Services\SalesRepsSignIn;
+use Revenexx\Enums\RepMfaFactor;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -158,7 +159,8 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaChallengeRequest(
-    sessionSecret: ''
+    sessionSecret: '',
+    factor: RepMfaFactor::EMAIL() // optional
 );```
 
 ## sales-reps-auth-mfa-challenge-confirm

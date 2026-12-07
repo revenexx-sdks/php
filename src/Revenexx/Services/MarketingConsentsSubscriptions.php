@@ -39,7 +39,7 @@ class MarketingConsentsSubscriptions extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/marketing-consents/confirm/{token}'
         );
 
@@ -229,7 +229,7 @@ class MarketingConsentsSubscriptions extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/marketing-consents/preferences/{token}'
         );
 
@@ -270,7 +270,7 @@ class MarketingConsentsSubscriptions extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/marketing-consents/preferences/{token}'
         );
 
@@ -603,7 +603,7 @@ class MarketingConsentsSubscriptions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscriptions/{id}'
         );
 
@@ -640,7 +640,7 @@ class MarketingConsentsSubscriptions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscriptions/{id}/create-contact'
         );
 
@@ -687,7 +687,7 @@ class MarketingConsentsSubscriptions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscriptions/{id}/link-contact'
         );
 
@@ -723,7 +723,7 @@ class MarketingConsentsSubscriptions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscriptions/{id}/withdraw'
         );
 

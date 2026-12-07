@@ -582,7 +582,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/submissions/{id}'
         );
 
@@ -629,7 +629,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/submissions/{id}'
         );
 
@@ -679,7 +679,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/submissions/{id}'
         );
 
@@ -832,7 +832,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/forms/vocabularies/{name}'
         );
 
@@ -892,7 +892,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}'
         );
 
@@ -937,7 +937,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}'
         );
 
@@ -998,7 +998,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}'
         );
 
@@ -1065,7 +1065,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}/after-submit'
         );
 
@@ -1102,7 +1102,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}/checklist'
         );
 
@@ -1137,7 +1137,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}/figures'
         );
 
@@ -1181,7 +1181,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}/preview-grant'
         );
 
@@ -1218,7 +1218,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}/preview-grants'
         );
 
@@ -1253,7 +1253,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{grant_id}'],
-            [$id, $grantId],
+            [(string) $id, (string) $grantId],
             '/v1/forms/{id}/preview-grants/{grant_id}'
         );
 
@@ -1290,7 +1290,7 @@ class Forms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/forms/{id}/share'
         );
 

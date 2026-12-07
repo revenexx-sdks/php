@@ -25,6 +25,7 @@ POST https://api.revenexx.com/v1/punchout/accounts
 | --- | --- | --- | --- |
 | auth_strategy | string | Null is ignored: a new account takes the default, a corrected one keeps its value. |  |
 | channel_code | string |  |  |
+| classification_target | object | The classification system and release this account's procurement system files lines under, `{system, release}` — a system code and a release version as the classifications app offers them (GET /v1/classifications/standards). A mapping reading the `classification` source sends each article's class in that target: exactly where the article carries it, translated where a mapping exists, empty where nothing fits. Null — the ordinary case — means the tenant's delivery default, and with none either the shipped cXML rows send the `unspsc` attribute as before. One half without the other is refused. |  |
 | code | string |  |  |
 | credential_domain | string |  |  |
 | credential_identity | string |  |  |
@@ -85,6 +86,7 @@ PUT https://api.revenexx.com/v1/punchout/accounts/{id}
 | id | string | **Required**  |  |
 | auth_strategy | string | Null is ignored: a new account takes the default, a corrected one keeps its value. |  |
 | channel_code | string |  |  |
+| classification_target | object | The classification system and release this account's procurement system files lines under, `{system, release}` — a system code and a release version as the classifications app offers them (GET /v1/classifications/standards). A mapping reading the `classification` source sends each article's class in that target: exactly where the article carries it, translated where a mapping exists, empty where nothing fits. Null — the ordinary case — means the tenant's delivery default, and with none either the shipped cXML rows send the `unspsc` attribute as before. One half without the other is refused. |  |
 | code | string |  |  |
 | credential_domain | string |  |  |
 | credential_identity | string |  |  |
@@ -649,7 +651,7 @@ GET https://api.revenexx.com/v1/punchout/vocabularies
 GET https://api.revenexx.com/v1/punchout/vocabularies/{name}
 ```
 
-** One vocabulary in full: every permitted value with its title, its description and the badge tone a UI colours it with. The values are read out of the column's CHECK constraint, so the served set IS the set the database accepts and the set the mapping engine understands — a mapping editor offering anything else would produce silently empty fields. `mapping-sources` carries the 25 sources of ADR-0003 (three of them namespaced `cxml.*`, offered only for a cXML account) and `mapping-mutators` the 20 chainable mutators; each value's description names the config keys it reads and which of them are required. Answers 404 for an unknown name. **
+** One vocabulary in full: every permitted value with its title, its description and the badge tone a UI colours it with. The values are read out of the column's CHECK constraint, so the served set IS the set the database accepts and the set the mapping engine understands — a mapping editor offering anything else would produce silently empty fields. `mapping-sources` carries the 26 sources of ADR-0003 (three of them namespaced `cxml.*`, offered only for a cXML account) and `mapping-mutators` the 20 chainable mutators; each value's description names the config keys it reads and which of them are required. Answers 404 for an unknown name. **
 
 ### Parameters
 

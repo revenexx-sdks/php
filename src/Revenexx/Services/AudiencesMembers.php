@@ -29,7 +29,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/composition'
         );
 
@@ -62,7 +62,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/import'
         );
 
@@ -107,7 +107,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/members'
         );
 
@@ -147,7 +147,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/members'
         );
 
@@ -183,7 +183,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{contact_id}'],
-            [$id, $contactId],
+            [(string) $id, (string) $contactId],
             '/v1/audiences/audiences/{id}/members/{contact_id}'
         );
 
@@ -215,7 +215,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/timeline'
         );
 
@@ -317,7 +317,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/imports/{id}'
         );
 
@@ -414,7 +414,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/member-events/{id}'
         );
 
@@ -532,7 +532,7 @@ class AudiencesMembers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/members/{id}'
         );
 

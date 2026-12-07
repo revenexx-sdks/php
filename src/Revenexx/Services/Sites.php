@@ -242,7 +242,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}'
         );
 
@@ -270,7 +270,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}'
         );
 
@@ -317,7 +317,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}'
         );
 
@@ -418,7 +418,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/deployment'
         );
 
@@ -452,7 +452,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/deployments'
         );
 
@@ -500,7 +500,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/deployments'
         );
 
@@ -579,7 +579,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/deployments/duplicate'
         );
 
@@ -620,7 +620,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/deployments/template'
         );
 
@@ -663,7 +663,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/deployments/vcs'
         );
 
@@ -699,7 +699,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [$siteId, $deploymentId],
+            [(string) $siteId, (string) $deploymentId],
             '/v1/sites/{siteId}/deployments/{deploymentId}'
         );
 
@@ -729,7 +729,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [$siteId, $deploymentId],
+            [(string) $siteId, (string) $deploymentId],
             '/v1/sites/{siteId}/deployments/{deploymentId}'
         );
 
@@ -762,7 +762,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [$siteId, $deploymentId],
+            [(string) $siteId, (string) $deploymentId],
             '/v1/sites/{siteId}/deployments/{deploymentId}/download'
         );
 
@@ -800,7 +800,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [$siteId, $deploymentId],
+            [(string) $siteId, (string) $deploymentId],
             '/v1/sites/{siteId}/deployments/{deploymentId}/status'
         );
 
@@ -832,7 +832,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/logs'
         );
 
@@ -869,7 +869,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{logId}'],
-            [$siteId, $logId],
+            [(string) $siteId, (string) $logId],
             '/v1/sites/{siteId}/logs/{logId}'
         );
 
@@ -899,7 +899,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{logId}'],
-            [$siteId, $logId],
+            [(string) $siteId, (string) $logId],
             '/v1/sites/{siteId}/logs/{logId}'
         );
 
@@ -928,7 +928,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/variables'
         );
 
@@ -960,7 +960,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/variables'
         );
 
@@ -996,7 +996,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{variableId}'],
-            [$siteId, $variableId],
+            [(string) $siteId, (string) $variableId],
             '/v1/sites/{siteId}/variables/{variableId}'
         );
 
@@ -1026,7 +1026,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{variableId}'],
-            [$siteId, $variableId],
+            [(string) $siteId, (string) $variableId],
             '/v1/sites/{siteId}/variables/{variableId}'
         );
 
@@ -1059,7 +1059,7 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{variableId}'],
-            [$siteId, $variableId],
+            [(string) $siteId, (string) $variableId],
             '/v1/sites/{siteId}/variables/{variableId}'
         );
 

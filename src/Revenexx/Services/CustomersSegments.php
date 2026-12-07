@@ -167,7 +167,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/segment_members/{id}'
         );
 
@@ -199,7 +199,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/segment_members/{id}'
         );
 
@@ -238,7 +238,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/segment_members/{id}'
         );
 
@@ -556,7 +556,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/segments/{id}'
         );
 
@@ -588,7 +588,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/segments/{id}'
         );
 
@@ -629,7 +629,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/segments/{id}'
         );
 
@@ -679,7 +679,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/segments/{id}/restore'
         );
 
@@ -716,7 +716,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{segment_id}'],
-            [$segmentId],
+            [(string) $segmentId],
             '/v1/customers/segments/{segment_id}/rules/preview'
         );
 
@@ -757,7 +757,7 @@ class CustomersSegments extends Service
     {
         $apiPath = str_replace(
             ['{segment_id}'],
-            [$segmentId],
+            [(string) $segmentId],
             '/v1/customers/segments/{segment_id}/rules/recompute'
         );
 

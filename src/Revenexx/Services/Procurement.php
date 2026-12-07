@@ -132,7 +132,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/approval-rules/{id}'
         );
 
@@ -158,7 +158,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/approval-rules/{id}'
         );
 
@@ -197,7 +197,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/approval-rules/{id}'
         );
 
@@ -297,7 +297,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/budget-releases/{id}'
         );
 
@@ -323,7 +323,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/budget-releases/{id}/retry'
         );
 
@@ -350,7 +350,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/budget-releases/{id}/settle'
         );
 
@@ -417,7 +417,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/direct-orders/{id}'
         );
 
@@ -443,7 +443,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/direct-orders/{id}/commit'
         );
 
@@ -470,7 +470,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/direct-orders/{id}/settle'
         );
 
@@ -586,7 +586,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/pending-approvals/{id}'
         );
 
@@ -613,7 +613,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/pending-approvals/{id}/approve'
         );
 
@@ -642,7 +642,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/pending-approvals/{id}/decline'
         );
 
@@ -709,7 +709,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-request-events/{id}'
         );
 
@@ -866,7 +866,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-request-items/{id}'
         );
 
@@ -892,7 +892,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-request-items/{id}'
         );
 
@@ -940,7 +940,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-request-items/{id}'
         );
 
@@ -1120,7 +1120,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-requests/{id}'
         );
 
@@ -1146,7 +1146,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-requests/{id}'
         );
 
@@ -1201,7 +1201,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-requests/{id}'
         );
 
@@ -1279,7 +1279,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-requests/{id}/approve'
         );
 
@@ -1308,7 +1308,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-requests/{id}/cancel'
         );
 
@@ -1336,7 +1336,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/procurement/purchase-requests/{id}/order'
         );
 
@@ -1507,7 +1507,7 @@ class Procurement extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/procurement/vocabularies/{name}'
         );
 

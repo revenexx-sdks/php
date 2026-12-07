@@ -31,7 +31,7 @@ POST https://api.revenexx.com/v1/quotes/follow-ups/sync
 POST https://api.revenexx.com/v1/quotes/items/{id}/remove
 ```
 
-** Removes one position while its quote is `requested` or `in_review`, and re-totals the quote. The last position stays: a quote with nothing on it is declined or rejected instead. **
+** Removes one position while its quote is `requested` or `in_review`, and re-totals the quote. The last position stays: a quote with nothing on it is declined or rejected instead. A SALES USER needs `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404, and a quote they open names a customer in that scope. They act as the seller, and the trail records them as `rep:<code>`. **
 
 ### Parameters
 
@@ -45,7 +45,7 @@ POST https://api.revenexx.com/v1/quotes/items/{id}/remove
 POST https://api.revenexx.com/v1/quotes/quotes/{id}/follow-up
 ```
 
-** Sets or clears `follow_up_at` on an open quote and writes it to the internal trail. The buyer is not told; nothing happens on the day by itself. Where the quote names a contact, the follow-up is also a task with that due date on the contact in customers (`follow_up_event_id`), so the desk works one list of follow-ups and marks each done there. A task of this quote still open for the same day (and the same assignee, when one is named) is reused, so a retry logs nothing new; every other open task of the quote is closed, and a close that fails is named in the trail (`close_failed_event_ids`). Moving the day without an assignee keeps the one the task had. A new task is logged first: when customers refuses or cannot be reached, the quote is left as it was. A contact customers no longer knows keeps the day on the quote alone. Accepting the whole quote, declining, rejecting or expiring it closes the task. **
+** Sets or clears `follow_up_at` on an open quote and writes it to the internal trail. The buyer is not told; nothing happens on the day by itself. Where the quote names a contact, the follow-up is also a task with that due date on the contact in customers (`follow_up_event_id`), so the desk works one list of follow-ups and marks each done there. A task of this quote still open for the same day (and the same assignee, when one is named) is reused, so a retry logs nothing new; every other open task of the quote is closed, and a close that fails is named in the trail (`close_failed_event_ids`). Moving the day without an assignee keeps the one the task had. A new task is logged first: when customers refuses or cannot be reached, the quote is left as it was. A contact customers no longer knows keeps the day on the quote alone. Accepting the whole quote, declining, rejecting or expiring it closes the task. A SALES USER needs `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404, and a quote they open names a customer in that scope. They act as the seller, and the trail records them as `rep:<code>`. **
 
 ### Parameters
 
@@ -60,7 +60,7 @@ POST https://api.revenexx.com/v1/quotes/quotes/{id}/follow-up
 POST https://api.revenexx.com/v1/quotes/quotes/{id}/items
 ```
 
-** Adds one position while the quote is `requested` or `in_review`. The line is the shape a quote's lines always take — the caller names the article (`name`, else `sku`, is required); this app does not read the catalogue. It goes in after the last position and the quote re-totals. A sent quote takes no new position: it changes by pricing it again, which leaves a revision. **
+** Adds one position while the quote is `requested` or `in_review`. The line is the shape a quote's lines always take — the caller names the article (`name`, else `sku`, is required); this app does not read the catalogue. It goes in after the last position and the quote re-totals. A sent quote takes no new position: it changes by pricing it again, which leaves a revision. A SALES USER needs `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404, and a quote they open names a customer in that scope. They act as the seller, and the trail records them as `rep:<code>`. **
 
 ### Parameters
 
@@ -91,7 +91,7 @@ POST https://api.revenexx.com/v1/quotes/quotes/{id}/items
 PATCH https://api.revenexx.com/v1/quotes/quotes/{id}/items/{item_id}
 ```
 
-** The desk calculating line by line. Sets the quantity, the negotiated price (or the discount on the list price, which moves it), its reason and the lead time of one position, re-totals the line and the quote, and tells nobody: no event, no trail entry, no status change. Allowed while the quote is `requested` or `in_review`; the buyer learns of it when the quote is sent through `POST /quotes/quotes/{id}/price`. A sent quote keeps the figures the buyer holds: it is priced again through that route, which leaves a revision. A key left out keeps what it has; `null` clears it, and a position without a negotiated price counts at its list price. **
+** The desk calculating line by line. Sets the quantity, the negotiated price (or the discount on the list price, which moves it), its reason and the lead time of one position, re-totals the line and the quote, and tells nobody: no event, no trail entry, no status change. Allowed while the quote is `requested` or `in_review`; the buyer learns of it when the quote is sent through `POST /quotes/quotes/{id}/price`. A sent quote keeps the figures the buyer holds: it is priced again through that route, which leaves a revision. A key left out keeps what it has; `null` clears it, and a position without a negotiated price counts at its list price. A SALES USER needs `revenexx.quotes.price` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404. **
 
 ### Parameters
 
@@ -112,7 +112,7 @@ PATCH https://api.revenexx.com/v1/quotes/quotes/{id}/items/{item_id}
 POST https://api.revenexx.com/v1/quotes/quotes/{id}/price
 ```
 
-** The merchant's side of the desk, and THE designated override point of this app: a tenant whose prices come out of an ERP replaces this one capability at the gateway and keeps everything else. Sets a negotiated price per position, a validity, and the note the customer reads. Re-pricing a quote the buyer has already seen writes a new revision by default, so every round of a negotiation stays readable. **
+** The merchant's side of the desk, and THE designated override point of this app: a tenant whose prices come out of an ERP replaces this one capability at the gateway and keeps everything else. Sets a negotiated price per position, a validity, and the note the customer reads. Re-pricing a quote the buyer has already seen writes a new revision by default, so every round of a negotiation stays readable. A SALES USER needs `revenexx.quotes.price` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404. Sending binds the discount limits: no position may be discounted above the tenant's central limit (setting `max_discount_percent`, 422 `discount_above_limit`), whoever sends it. A sales user is held to their own limit from their roles (`discount_percent`, never above the central one; the central one when they have none); above it they need `revenexx.quotes.release`, or a release granted for exactly the positions they send (`POST /quotes/quotes/{id}/release-request`), else 403 `discount_release_required` with the open release in `details.release`. A refused round writes nothing. Sending closes the quote's open releases: the one it went out under is `used`, any other `lapsed`. **
 
 ### Parameters
 
@@ -135,7 +135,7 @@ POST https://api.revenexx.com/v1/quotes/quotes/{id}/price
 POST https://api.revenexx.com/v1/quotes/quotes/{id}/review
 ```
 
-** Claims a request: it moves out of the unattended queue and gets an owner, which is what a sales worklist filters by. **
+** Claims a request: it moves out of the unattended queue and gets an owner, which is what a sales worklist filters by. A SALES USER needs `revenexx.quotes.price` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404. **
 
 ### Parameters
 
@@ -166,7 +166,7 @@ POST https://api.revenexx.com/v1/quotes/quotes/{id}/review
 POST https://api.revenexx.com/v1/quotes/quotes/{id}/send-reminder
 ```
 
-** Announces `quote.expiring` now, with `manual: true`, instead of waiting for the sweep — so whatever mails the expiry warning mails this too — and writes it to the trail the buyer reads. Only for a quote the buyer holds (`quoted`, `partially_accepted`). **
+** Announces `quote.expiring` now, with `manual: true`, instead of waiting for the sweep — so whatever mails the expiry warning mails this too — and writes it to the trail the buyer reads. Only for a quote the buyer holds (`quoted`, `partially_accepted`). A SALES USER needs `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches only the quotes of the organizations in the data scope the gateway states for that key; any other quote is a 404, and a quote they open names a customer in that scope. They act as the seller, and the trail records them as `rep:<code>`. **
 
 ### Parameters
 

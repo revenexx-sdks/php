@@ -15,6 +15,7 @@ $productsDataModel = new ProductsDataModel($client);
 $result = $productsDataModel->productsFamilyAttributesCreate(
     attributeId: '',
     familyId: '',
+    groupId: '', // optional
     isRequired: true, // optional
     position: 1, // optional
     requiredChannels: [

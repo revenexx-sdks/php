@@ -40,7 +40,7 @@ class PaymentsProviders extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [$slug],
+            [(string) $slug],
             '/v1/payments/logos/{slug}'
         );
 
@@ -253,7 +253,7 @@ class PaymentsProviders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/providers/{id}'
         );
 
@@ -285,7 +285,7 @@ class PaymentsProviders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/providers/{id}'
         );
 
@@ -335,7 +335,7 @@ class PaymentsProviders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/providers/{id}'
         );
 
@@ -394,7 +394,7 @@ class PaymentsProviders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/providers/{id}/check'
         );
 

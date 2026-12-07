@@ -122,7 +122,7 @@ class ReviewsAggregates extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/reviews/reviews/{id}/stars'
         );
 

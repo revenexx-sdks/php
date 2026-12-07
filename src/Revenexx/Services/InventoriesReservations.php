@@ -253,7 +253,7 @@ class InventoriesReservations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/reservations/{id}'
         );
 

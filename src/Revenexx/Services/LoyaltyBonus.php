@@ -224,7 +224,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}'
         );
 
@@ -257,7 +257,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}'
         );
 
@@ -299,7 +299,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}/approve'
         );
 
@@ -339,7 +339,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}/calculate'
         );
 
@@ -368,7 +368,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}/forfeit'
         );
 
@@ -402,7 +402,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}/pay'
         );
 
@@ -441,7 +441,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}/progress'
         );
 
@@ -471,7 +471,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/bonus-agreements/{id}/rebuild'
         );
 
@@ -614,7 +614,7 @@ class LoyaltyBonus extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/turnover-entries/{id}'
         );
 

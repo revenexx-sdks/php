@@ -105,7 +105,7 @@ class CampaignsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/assets/{id}'
         );
 
@@ -135,7 +135,7 @@ class CampaignsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/assets/{id}/detach'
         );
 

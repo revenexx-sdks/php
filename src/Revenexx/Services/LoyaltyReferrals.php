@@ -94,7 +94,7 @@ class LoyaltyReferrals extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/referral-codes/{id}'
         );
 
@@ -121,7 +121,7 @@ class LoyaltyReferrals extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/referral-codes/{id}/deactivate'
         );
 
@@ -273,7 +273,7 @@ class LoyaltyReferrals extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/referrals/{id}'
         );
 
@@ -300,7 +300,7 @@ class LoyaltyReferrals extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/referrals/{id}/reject'
         );
 
@@ -331,7 +331,7 @@ class LoyaltyReferrals extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/referrals/{id}/reward'
         );
 

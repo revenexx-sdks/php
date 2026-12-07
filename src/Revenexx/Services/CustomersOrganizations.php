@@ -77,7 +77,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{country}'],
-            [$country],
+            [(string) $country],
             '/v1/customers/address-format/{country}'
         );
 
@@ -104,10 +104,11 @@ class CustomersOrganizations extends Service
      * address this tenant holds, filterable by owner (`organization_id`,
      * `contact_id`), by `type` and by any other column. It is how the addresses
      * tab of a company or a person is filled; the page is
-     * `limit`/`offset`/`order`. A SALES REP is answered only the addresses of the
-     * organizations they cover (`organization_id`): an address held by a contact
-     * alone, or by an uncovered organization, is absent from a list and a 404 at
-     * its address.
+     * `limit`/`offset`/`order`. A SALES USER is answered only the addresses of
+     * the organizations in their data scope for
+     * `revenexx.customers.organizations.read` (`organization_id`): an address
+     * held by a contact alone, or by an organization out of scope, is absent from
+     * a list and a 404 at its address.
      *
      * @param ?string $id
      * @param ?string $organizationId
@@ -475,7 +476,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/addresses/{id}'
         );
 
@@ -499,10 +500,11 @@ class CustomersOrganizations extends Service
      * owner columns are nullable and at least one is set. Sending neither is
      * refused (`address_owner_required`), and so is sending both when the contact
      * belongs to another organization (`contact_not_in_organization`). One
-     * address by id, whichever of the two owners it hangs off. A SALES REP is
-     * answered only the addresses of the organizations they cover
-     * (`organization_id`): an address held by a contact alone, or by an uncovered
-     * organization, is absent from a list and a 404 at its address.
+     * address by id, whichever of the two owners it hangs off. A SALES USER is
+     * answered only the addresses of the organizations in their data scope for
+     * `revenexx.customers.organizations.read` (`organization_id`): an address
+     * held by a contact alone, or by an organization out of scope, is absent from
+     * a list and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -512,7 +514,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/addresses/{id}'
         );
 
@@ -590,7 +592,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/addresses/{id}'
         );
 
@@ -867,7 +869,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact_points/{id}'
         );
 
@@ -902,7 +904,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact_points/{id}'
         );
 
@@ -952,7 +954,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact_points/{id}'
         );
 
@@ -1267,7 +1269,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organization_metrics/{id}'
         );
 
@@ -1296,10 +1298,13 @@ class CustomersOrganizations extends Service
      * `limit`/`offset`/`order` — including the two that are constantly
      * confused: `status` is ACCESS (active or blocked) and `lifecycle_stage` is
      * the sales PIPELINE, so filtering the wrong one answers with the wrong
-     * companies rather than with an error. A SALES REP (a caller the rep portal
-     * asserts) is answered only the organizations they cover in sales-reps: an
-     * uncovered one is absent from a list and its total, and a 404 at its
-     * address.
+     * companies rather than with an error. A SALES USER is answered only the
+     * organizations in their data scope for
+     * `revenexx.customers.organizations.read` (own customers, the team's, or all,
+     * as their roles say): any other one is absent from a list and its total, and
+     * a 404 at its address. Without `revenexx.customers.credit.read` the payment
+     * terms, credit limit and mode, balances, credit figures and blocks are left
+     * out of each organization.
      *
      * @param ?string $id
      * @param ?string $name
@@ -1788,7 +1793,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}'
         );
 
@@ -1814,9 +1819,12 @@ class CustomersOrganizations extends Service
      * written here is the name storefront authentication shows. One company by
      * id, with its commercial terms as stored. What it has BOUGHT is not in here
      * — that is the `organization_metrics` row for the same id, refreshed on
-     * its own schedule. A SALES REP (a caller the rep portal asserts) is answered
-     * only the organizations they cover in sales-reps: an uncovered one is absent
-     * from a list and its total, and a 404 at its address.
+     * its own schedule. A SALES USER is answered only the organizations in their
+     * data scope for `revenexx.customers.organizations.read` (own customers, the
+     * team's, or all, as their roles say): any other one is absent from a list
+     * and its total, and a 404 at its address. Without
+     * `revenexx.customers.credit.read` the payment terms, credit limit and mode,
+     * balances, credit figures and blocks are left out of each organization.
      *
      * @param string $id
      * @throws RevenexxException
@@ -1826,7 +1834,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}'
         );
 
@@ -1883,7 +1891,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}'
         );
 
@@ -1955,7 +1963,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/block'
         );
 
@@ -1994,7 +2002,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/care'
         );
 
@@ -2028,7 +2036,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/change-credit'
         );
 
@@ -2068,7 +2076,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/restore'
         );
 
@@ -2101,7 +2109,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/set-account-manager'
         );
 
@@ -2135,7 +2143,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/set-primary-contact'
         );
 
@@ -2168,7 +2176,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/unblock-delivery'
         );
 
@@ -2201,7 +2209,7 @@ class CustomersOrganizations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/organizations/{id}/unblock-order'
         );
 

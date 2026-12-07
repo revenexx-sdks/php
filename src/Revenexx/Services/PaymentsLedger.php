@@ -377,7 +377,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{order_ref}'],
-            [$orderRef],
+            [(string) $orderRef],
             '/v1/payments/orders/{order_ref}/capture'
         );
 
@@ -445,7 +445,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/payments/vocabularies/{name}'
         );
 
@@ -496,7 +496,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{provider}'],
-            [$provider],
+            [(string) $provider],
             '/v1/payments/webhooks/{provider}'
         );
 
@@ -552,7 +552,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/{id}'
         );
 
@@ -593,7 +593,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/{id}/cancel'
         );
 
@@ -636,7 +636,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/{id}/capture'
         );
 
@@ -678,7 +678,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/{id}/confirm'
         );
 
@@ -722,7 +722,7 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/{id}/refund'
         );
 

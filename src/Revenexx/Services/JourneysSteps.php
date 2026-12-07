@@ -119,7 +119,7 @@ class JourneysSteps extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/steps/{id}'
         );
 

@@ -280,7 +280,7 @@ class LoyaltyTiers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/tiers/{id}'
         );
 
@@ -306,7 +306,7 @@ class LoyaltyTiers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/tiers/{id}'
         );
 
@@ -347,7 +347,7 @@ class LoyaltyTiers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/tiers/{id}'
         );
 
@@ -431,7 +431,7 @@ class LoyaltyTiers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/tiers/{id}/restore'
         );
 

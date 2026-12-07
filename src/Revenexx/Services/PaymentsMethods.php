@@ -348,7 +348,7 @@ class PaymentsMethods extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/methods/{id}'
         );
 
@@ -384,7 +384,7 @@ class PaymentsMethods extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/methods/{id}'
         );
 
@@ -454,7 +454,7 @@ class PaymentsMethods extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/payments/methods/{id}'
         );
 
@@ -538,7 +538,7 @@ class PaymentsMethods extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [$code],
+            [(string) $code],
             '/v1/payments/tax-classes/{code}/usage'
         );
 

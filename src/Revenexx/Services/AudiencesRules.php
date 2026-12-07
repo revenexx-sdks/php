@@ -194,7 +194,7 @@ class AudiencesRules extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/rules/{id}'
         );
 
@@ -220,7 +220,7 @@ class AudiencesRules extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/rules/{id}'
         );
 
@@ -259,7 +259,7 @@ class AudiencesRules extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/rules/{id}'
         );
 

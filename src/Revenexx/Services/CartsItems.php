@@ -47,7 +47,7 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [$cartId],
+            [(string) $cartId],
             '/v1/carts/{cart_id}/items'
         );
 
@@ -171,7 +171,7 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [$cartId],
+            [(string) $cartId],
             '/v1/carts/{cart_id}/items'
         );
 
@@ -233,7 +233,7 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [$cartId],
+            [(string) $cartId],
             '/v1/carts/{cart_id}/items'
         );
 
@@ -286,7 +286,7 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [$cartId],
+            [(string) $cartId],
             '/v1/carts/{cart_id}/items/priced'
         );
 
@@ -333,7 +333,7 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}', '{id}'],
-            [$cartId, $id],
+            [(string) $cartId, (string) $id],
             '/v1/carts/{cart_id}/items/{id}'
         );
 
@@ -377,7 +377,7 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}', '{id}'],
-            [$cartId, $id],
+            [(string) $cartId, (string) $id],
             '/v1/carts/{cart_id}/items/{id}'
         );
 
@@ -435,7 +435,7 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}', '{id}'],
-            [$cartId, $id],
+            [(string) $cartId, (string) $id],
             '/v1/carts/{cart_id}/items/{id}'
         );
 

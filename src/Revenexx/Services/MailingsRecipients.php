@@ -110,7 +110,7 @@ class MailingsRecipients extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/recipients/{id}'
         );
 

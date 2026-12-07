@@ -62,7 +62,7 @@ class ReviewsModeration extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/reviews/reviews/{id}/publish'
         );
 
@@ -91,7 +91,7 @@ class ReviewsModeration extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/reviews/reviews/{id}/reject'
         );
 
@@ -120,7 +120,7 @@ class ReviewsModeration extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/reviews/reviews/{id}/reply'
         );
 

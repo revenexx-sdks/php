@@ -232,7 +232,7 @@ class LoyaltyMemberships extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/memberships/{id}'
         );
 
@@ -258,7 +258,7 @@ class LoyaltyMemberships extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/memberships/{id}'
         );
 
@@ -294,7 +294,7 @@ class LoyaltyMemberships extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/memberships/{id}'
         );
 
@@ -352,7 +352,7 @@ class LoyaltyMemberships extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/memberships/{id}/adjust'
         );
 
@@ -391,7 +391,7 @@ class LoyaltyMemberships extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/memberships/{id}/progress'
         );
 
@@ -421,7 +421,7 @@ class LoyaltyMemberships extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/memberships/{id}/referral-code'
         );
 

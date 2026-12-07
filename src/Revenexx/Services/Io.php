@@ -94,7 +94,7 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/io/bulk-jobs/{id}'
         );
 
@@ -211,7 +211,7 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/io/exports/{id}/url'
         );
 
@@ -239,6 +239,7 @@ class Io extends Service
      * @param string $entity
      * @param string $objectKey
      * @param string $vendor
+     * @param ?bool $dryRun
      * @param ?Format $format
      * @param ?array $keys
      * @param ?int $maxRejects
@@ -248,7 +249,7 @@ class Io extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function createImport(string $app, string $entity, string $objectKey, string $vendor, ?Format $format = null, ?array $keys = null, ?int $maxRejects = null, ?Mode $mode = null, ?string $profileId = null, ?CreateImportTarget $target = null): array
+    public function createImport(string $app, string $entity, string $objectKey, string $vendor, ?bool $dryRun = null, ?Format $format = null, ?array $keys = null, ?int $maxRejects = null, ?Mode $mode = null, ?string $profileId = null, ?CreateImportTarget $target = null): array
     {
         $apiPath = str_replace(
             [],
@@ -261,6 +262,10 @@ class Io extends Service
         $apiParams['entity'] = $entity;
         $apiParams['object_key'] = $objectKey;
         $apiParams['vendor'] = $vendor;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
 
         if (!is_null($format)) {
             $apiParams['format'] = $format;
@@ -291,6 +296,46 @@ class Io extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Deletes the file an import read from storage. The job stays as
+     * history: its `progress` keeps `object_key` and gains
+     * `source_removed_at` and `source_removed_by`.
+     *
+     * Tenant-scoped: an id belonging to another tenant, or to a job that is
+     * not an import, answers `404`. While the job is `pending` or `running`
+     * the engine may still read the file, so the call answers `409`. Only a
+     * key under the tenant's own `io/<tenant>/` prefix is deleted.
+     *
+     * Repeating the call is harmless and answers the first removal; a file
+     * that is already gone counts as removed. Imports registered before the
+     * job recorded its `object_key` answer `422 no_object`.
+     *
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function deleteImportSource(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/io/imports/{id}/source'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -403,7 +448,7 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/io/profiles/{id}'
         );
 
@@ -433,7 +478,7 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/io/profiles/{id}'
         );
 
@@ -471,7 +516,7 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/io/profiles/{id}'
         );
 
@@ -514,21 +559,26 @@ class Io extends Service
      *
      *
      * @param string $id
+     * @param ?bool $dryRun
      * @param ?array $markets
      * @param ?string $objectKey
      * @throws RevenexxException
      * @return array
      */
-    public function runProfile(string $id, ?array $markets = null, ?string $objectKey = null): array
+    public function runProfile(string $id, ?bool $dryRun = null, ?array $markets = null, ?string $objectKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/io/profiles/{id}/run'
         );
 
         $apiParams = [];
         $apiParams['id'] = $id;
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
 
         if (!is_null($markets)) {
             $apiParams['markets'] = $markets;

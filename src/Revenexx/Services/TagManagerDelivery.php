@@ -55,7 +55,7 @@ class TagManagerDelivery extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/tag-manager/delivery/preview/{token}'
         );
 

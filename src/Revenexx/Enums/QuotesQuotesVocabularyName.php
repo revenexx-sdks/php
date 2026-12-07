@@ -13,6 +13,7 @@ class QuotesQuotesVocabularyName implements JsonSerializable
     private static QuotesQuotesVocabularyName $PRICEREASON;
     private static QuotesQuotesVocabularyName $QUOTEORIGIN;
     private static QuotesQuotesVocabularyName $QUOTESTATUS;
+    private static QuotesQuotesVocabularyName $RELEASESTATUS;
     private static QuotesQuotesVocabularyName $VISIBILITY;
 
     private string $value;
@@ -80,6 +81,13 @@ class QuotesQuotesVocabularyName implements JsonSerializable
             self::$QUOTESTATUS = new QuotesQuotesVocabularyName('quote-status');
         }
         return self::$QUOTESTATUS;
+    }
+    public static function RELEASESTATUS(): QuotesQuotesVocabularyName
+    {
+        if (!isset(self::$RELEASESTATUS)) {
+            self::$RELEASESTATUS = new QuotesQuotesVocabularyName('release-status');
+        }
+        return self::$RELEASESTATUS;
     }
     public static function VISIBILITY(): QuotesQuotesVocabularyName
     {

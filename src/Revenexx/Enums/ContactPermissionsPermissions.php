@@ -6,16 +6,17 @@ use JsonSerializable;
 
 class ContactPermissionsPermissions implements JsonSerializable
 {
-    private static ContactPermissionsPermissions $CATALOGREAD;
-    private static ContactPermissionsPermissions $CARTSMANAGE;
-    private static ContactPermissionsPermissions $ORDERSCREATE;
-    private static ContactPermissionsPermissions $ORDERSREQUEST;
-    private static ContactPermissionsPermissions $ORDERSAPPROVE;
-    private static ContactPermissionsPermissions $ORDERSREAD;
-    private static ContactPermissionsPermissions $ADDRESSESMANAGE;
-    private static ContactPermissionsPermissions $CONTACTSREAD;
-    private static ContactPermissionsPermissions $CONTACTSMANAGE;
-    private static ContactPermissionsPermissions $ORGANIZATIONMANAGE;
+    private static ContactPermissionsPermissions $REVENEXXPRICESREAD;
+    private static ContactPermissionsPermissions $REVENEXXCARTSMANAGE;
+    private static ContactPermissionsPermissions $REVENEXXORDERLISTSMANAGE;
+    private static ContactPermissionsPermissions $REVENEXXORDERSCREATE;
+    private static ContactPermissionsPermissions $REVENEXXORDERSREQUEST;
+    private static ContactPermissionsPermissions $REVENEXXORDERSAPPROVE;
+    private static ContactPermissionsPermissions $REVENEXXORDERSREAD;
+    private static ContactPermissionsPermissions $REVENEXXCUSTOMERSADDRESSESMANAGE;
+    private static ContactPermissionsPermissions $REVENEXXCUSTOMERSCONTACTSREAD;
+    private static ContactPermissionsPermissions $REVENEXXCUSTOMERSCONTACTSMANAGE;
+    private static ContactPermissionsPermissions $REVENEXXCUSTOMERSORGANIZATIONSMANAGE;
 
     private string $value;
 
@@ -34,74 +35,81 @@ class ContactPermissionsPermissions implements JsonSerializable
         return $this->value;
     }
 
-    public static function CATALOGREAD(): ContactPermissionsPermissions
+    public static function REVENEXXPRICESREAD(): ContactPermissionsPermissions
     {
-        if (!isset(self::$CATALOGREAD)) {
-            self::$CATALOGREAD = new ContactPermissionsPermissions('catalog.read');
+        if (!isset(self::$REVENEXXPRICESREAD)) {
+            self::$REVENEXXPRICESREAD = new ContactPermissionsPermissions('revenexx.prices.read');
         }
-        return self::$CATALOGREAD;
+        return self::$REVENEXXPRICESREAD;
     }
-    public static function CARTSMANAGE(): ContactPermissionsPermissions
+    public static function REVENEXXCARTSMANAGE(): ContactPermissionsPermissions
     {
-        if (!isset(self::$CARTSMANAGE)) {
-            self::$CARTSMANAGE = new ContactPermissionsPermissions('carts.manage');
+        if (!isset(self::$REVENEXXCARTSMANAGE)) {
+            self::$REVENEXXCARTSMANAGE = new ContactPermissionsPermissions('revenexx.carts.manage');
         }
-        return self::$CARTSMANAGE;
+        return self::$REVENEXXCARTSMANAGE;
     }
-    public static function ORDERSCREATE(): ContactPermissionsPermissions
+    public static function REVENEXXORDERLISTSMANAGE(): ContactPermissionsPermissions
     {
-        if (!isset(self::$ORDERSCREATE)) {
-            self::$ORDERSCREATE = new ContactPermissionsPermissions('orders.create');
+        if (!isset(self::$REVENEXXORDERLISTSMANAGE)) {
+            self::$REVENEXXORDERLISTSMANAGE = new ContactPermissionsPermissions('revenexx.orderlists.manage');
         }
-        return self::$ORDERSCREATE;
+        return self::$REVENEXXORDERLISTSMANAGE;
     }
-    public static function ORDERSREQUEST(): ContactPermissionsPermissions
+    public static function REVENEXXORDERSCREATE(): ContactPermissionsPermissions
     {
-        if (!isset(self::$ORDERSREQUEST)) {
-            self::$ORDERSREQUEST = new ContactPermissionsPermissions('orders.request');
+        if (!isset(self::$REVENEXXORDERSCREATE)) {
+            self::$REVENEXXORDERSCREATE = new ContactPermissionsPermissions('revenexx.orders.create');
         }
-        return self::$ORDERSREQUEST;
+        return self::$REVENEXXORDERSCREATE;
     }
-    public static function ORDERSAPPROVE(): ContactPermissionsPermissions
+    public static function REVENEXXORDERSREQUEST(): ContactPermissionsPermissions
     {
-        if (!isset(self::$ORDERSAPPROVE)) {
-            self::$ORDERSAPPROVE = new ContactPermissionsPermissions('orders.approve');
+        if (!isset(self::$REVENEXXORDERSREQUEST)) {
+            self::$REVENEXXORDERSREQUEST = new ContactPermissionsPermissions('revenexx.orders.request');
         }
-        return self::$ORDERSAPPROVE;
+        return self::$REVENEXXORDERSREQUEST;
     }
-    public static function ORDERSREAD(): ContactPermissionsPermissions
+    public static function REVENEXXORDERSAPPROVE(): ContactPermissionsPermissions
     {
-        if (!isset(self::$ORDERSREAD)) {
-            self::$ORDERSREAD = new ContactPermissionsPermissions('orders.read');
+        if (!isset(self::$REVENEXXORDERSAPPROVE)) {
+            self::$REVENEXXORDERSAPPROVE = new ContactPermissionsPermissions('revenexx.orders.approve');
         }
-        return self::$ORDERSREAD;
+        return self::$REVENEXXORDERSAPPROVE;
     }
-    public static function ADDRESSESMANAGE(): ContactPermissionsPermissions
+    public static function REVENEXXORDERSREAD(): ContactPermissionsPermissions
     {
-        if (!isset(self::$ADDRESSESMANAGE)) {
-            self::$ADDRESSESMANAGE = new ContactPermissionsPermissions('addresses.manage');
+        if (!isset(self::$REVENEXXORDERSREAD)) {
+            self::$REVENEXXORDERSREAD = new ContactPermissionsPermissions('revenexx.orders.read');
         }
-        return self::$ADDRESSESMANAGE;
+        return self::$REVENEXXORDERSREAD;
     }
-    public static function CONTACTSREAD(): ContactPermissionsPermissions
+    public static function REVENEXXCUSTOMERSADDRESSESMANAGE(): ContactPermissionsPermissions
     {
-        if (!isset(self::$CONTACTSREAD)) {
-            self::$CONTACTSREAD = new ContactPermissionsPermissions('contacts.read');
+        if (!isset(self::$REVENEXXCUSTOMERSADDRESSESMANAGE)) {
+            self::$REVENEXXCUSTOMERSADDRESSESMANAGE = new ContactPermissionsPermissions('revenexx.customers.addresses.manage');
         }
-        return self::$CONTACTSREAD;
+        return self::$REVENEXXCUSTOMERSADDRESSESMANAGE;
     }
-    public static function CONTACTSMANAGE(): ContactPermissionsPermissions
+    public static function REVENEXXCUSTOMERSCONTACTSREAD(): ContactPermissionsPermissions
     {
-        if (!isset(self::$CONTACTSMANAGE)) {
-            self::$CONTACTSMANAGE = new ContactPermissionsPermissions('contacts.manage');
+        if (!isset(self::$REVENEXXCUSTOMERSCONTACTSREAD)) {
+            self::$REVENEXXCUSTOMERSCONTACTSREAD = new ContactPermissionsPermissions('revenexx.customers.contacts.read');
         }
-        return self::$CONTACTSMANAGE;
+        return self::$REVENEXXCUSTOMERSCONTACTSREAD;
     }
-    public static function ORGANIZATIONMANAGE(): ContactPermissionsPermissions
+    public static function REVENEXXCUSTOMERSCONTACTSMANAGE(): ContactPermissionsPermissions
     {
-        if (!isset(self::$ORGANIZATIONMANAGE)) {
-            self::$ORGANIZATIONMANAGE = new ContactPermissionsPermissions('organization.manage');
+        if (!isset(self::$REVENEXXCUSTOMERSCONTACTSMANAGE)) {
+            self::$REVENEXXCUSTOMERSCONTACTSMANAGE = new ContactPermissionsPermissions('revenexx.customers.contacts.manage');
         }
-        return self::$ORGANIZATIONMANAGE;
+        return self::$REVENEXXCUSTOMERSCONTACTSMANAGE;
+    }
+    public static function REVENEXXCUSTOMERSORGANIZATIONSMANAGE(): ContactPermissionsPermissions
+    {
+        if (!isset(self::$REVENEXXCUSTOMERSORGANIZATIONSMANAGE)) {
+            self::$REVENEXXCUSTOMERSORGANIZATIONSMANAGE = new ContactPermissionsPermissions('revenexx.customers.organizations.manage');
+        }
+        return self::$REVENEXXCUSTOMERSORGANIZATIONSMANAGE;
     }
 }

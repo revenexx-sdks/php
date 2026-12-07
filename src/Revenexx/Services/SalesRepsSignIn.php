@@ -6,6 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
+use Revenexx\Enums\RepMfaFactor;
 
 class SalesRepsSignIn extends Service
 {
@@ -63,7 +64,10 @@ class SalesRepsSignIn extends Service
      * a shop buyer's, a deactivated rep's — all get the same 401. With the
      * tenant's second factor on, the code is mailed here and the answer is
      * `mfa_required: true` with a session `me` refuses until the code is
-     * confirmed.
+     * confirmed. Where the tenant allows only the authenticator and the rep has
+     * none, the mailed code opens a sign-in for the authenticator's setup only,
+     * which the answer says with `authenticator_setup_required: true`; an app is
+     * refused with 403 instead and nothing is mailed.
      *
      * @param string $email
      * @param string $password
@@ -171,7 +175,12 @@ class SalesRepsSignIn extends Service
      * The rep portal's server calls this with the tenant API key; a rep is a
      * platform user of this tenant, and every sign-in asks for an ACTIVE rep
      * linked to the login. Redeems the link once. The link proves the mailbox, so
-     * it satisfies the second factor too.
+     * it satisfies the second factor too. Where the tenant allows only the
+     * authenticator (`mfa_methods: ["totp"]`), the mailbox completes nothing: a
+     * rep with an authenticator is answered `mfa_required: true` and owes its
+     * code or the phone, and a rep without one gets a sign-in for the
+     * authenticator's setup only (`authenticator_setup_required: true`, no `rep`;
+     * an app is refused with 403).
      *
      * @param string $secret
      * @param string $userId
@@ -241,15 +250,18 @@ class SalesRepsSignIn extends Service
     /**
      * The rep portal's server calls this with the tenant API key; a rep is a
      * platform user of this tenant, and every sign-in asks for an ACTIVE rep
-     * linked to the login. The password sign-in already mails the first code;
-     * this sends another for the same half-finished sign-in. Needs that sign-in's
-     * session secret.
+     * linked to the login. With `factor: email` (the default) a code is mailed
+     * for the half-finished sign-in — again, or for the first time where the
+     * sign-in mailed none because the rep has an authenticator. With `factor:
+     * totp` nothing is mailed: the challenge names what the authenticator's code
+     * answers. Needs that sign-in's session secret.
      *
      * @param string $sessionSecret
+     * @param ?RepMfaFactor $factor
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaChallengeRequest(string $sessionSecret): array
+    public function salesRepsAuthMfaChallengeRequest(string $sessionSecret, ?RepMfaFactor $factor = null): array
     {
         $apiPath = str_replace(
             [],
@@ -259,6 +271,10 @@ class SalesRepsSignIn extends Service
 
         $apiParams = [];
         $apiParams['session_secret'] = $sessionSecret;
+
+        if (!is_null($factor)) {
+            $apiParams['factor'] = $factor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -276,7 +292,10 @@ class SalesRepsSignIn extends Service
      * platform user of this tenant, and every sign-in asks for an ACTIVE rep
      * linked to the login. Completes the sign-in the password started: from here
      * `me` accepts the session. Does not answer the secret again — the portal's
-     * server already holds it.
+     * server already holds it. Where the tenant allows only the authenticator and
+     * the rep has none, the mailed code completes a sign-in for the
+     * authenticator's setup only: `authenticator_setup_required: true` and no
+     * `rep` (an app is refused with 403 and the sign-in ended).
      *
      * @param string $challengeId
      * @param string $code
@@ -355,7 +374,12 @@ class SalesRepsSignIn extends Service
      * hour have every code of the login refused until the hour has passed; a
      * sign-in link still works. A login holds one live link or code: asking for a
      * new one voids the one before it. A void code is refused in the same words
-     * as a wrong one.
+     * as a wrong one. Where the tenant allows only the authenticator
+     * (`mfa_methods: ["totp"]`), the mailbox completes nothing: a rep with an
+     * authenticator is answered `mfa_required: true` and owes its code or the
+     * phone, and a rep without one gets a sign-in for the authenticator's setup
+     * only (`authenticator_setup_required: true`, no `rep`; an app is refused
+     * with 403).
      *
      * @param string $code
      * @param string $email
@@ -473,7 +497,7 @@ class SalesRepsSignIn extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/reps/{id}/identity'
         );
 
@@ -509,7 +533,7 @@ class SalesRepsSignIn extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/reps/{id}/invite'
         );
 

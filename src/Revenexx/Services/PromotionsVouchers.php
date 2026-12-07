@@ -166,7 +166,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}'
         );
 
@@ -192,7 +192,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}'
         );
 
@@ -226,7 +226,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}'
         );
 
@@ -281,7 +281,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}/disable'
         );
 
@@ -310,7 +310,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}/export'
         );
 
@@ -340,7 +340,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}/export'
         );
 
@@ -377,7 +377,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}/generate'
         );
 
@@ -425,7 +425,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}/generate-for'
         );
 
@@ -461,7 +461,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/batches/{id}/import'
         );
 
@@ -589,7 +589,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/voucher-reservations/{id}'
         );
 
@@ -615,7 +615,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/voucher-reservations/{id}'
         );
 
@@ -645,7 +645,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/voucher-reservations/{id}'
         );
 
@@ -848,7 +848,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/vouchers/{id}'
         );
 
@@ -874,7 +874,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/vouchers/{id}'
         );
 
@@ -914,7 +914,7 @@ class PromotionsVouchers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/vouchers/{id}'
         );
 

@@ -241,7 +241,7 @@ class PagesDelivery extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/pages/delivery/preview/{token}'
         );
 
@@ -322,6 +322,37 @@ class PagesDelivery extends Service
         if (!is_null($id)) {
             $apiParams['id'] = $id;
         }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * One value that changes after every write that could change what the other
+     * delivery reads answer: a publish, a page hidden or deleted, a menu, a
+     * library item, a site setting or a template assignment written. A storefront
+     * that keeps delivery answers in its own memory polls this every few seconds
+     * and drops them when the value changes. Editor steps short of publishing
+     * leave it as it was. `"0"` until the tenant first wrote anything.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function pagesDeliveryVersion(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/pages/delivery/version'
+        );
+
+        $apiParams = [];
 
         $apiHeaders = [];
 

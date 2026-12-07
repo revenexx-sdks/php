@@ -141,7 +141,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}'
         );
 
@@ -169,7 +169,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}'
         );
 
@@ -206,7 +206,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}'
         );
 
@@ -272,7 +272,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}/deployments'
         );
 
@@ -319,7 +319,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}/deployments'
         );
 
@@ -389,7 +389,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}/deployments/vcs'
         );
 
@@ -425,7 +425,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}', '{deploymentId}'],
-            [$cubeId, $deploymentId],
+            [(string) $cubeId, (string) $deploymentId],
             '/v1/cubes/{cubeId}/deployments/{deploymentId}'
         );
 
@@ -457,7 +457,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}/releases'
         );
 
@@ -491,7 +491,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}/releases/accept'
         );
 
@@ -534,7 +534,7 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [$cubeId],
+            [(string) $cubeId],
             '/v1/cubes/{cubeId}/releases/rebuild'
         );
 

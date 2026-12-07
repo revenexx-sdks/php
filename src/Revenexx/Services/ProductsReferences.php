@@ -212,7 +212,7 @@ class ProductsReferences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/reference_entities/{id}'
         );
 
@@ -257,7 +257,7 @@ class ProductsReferences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/reference_entities/{id}'
         );
 
@@ -308,7 +308,7 @@ class ProductsReferences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/reference_entities/{id}'
         );
 
@@ -543,7 +543,7 @@ class ProductsReferences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/reference_entity_records/{id}'
         );
 
@@ -588,7 +588,7 @@ class ProductsReferences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/reference_entity_records/{id}'
         );
 
@@ -639,7 +639,7 @@ class ProductsReferences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/reference_entity_records/{id}'
         );
 

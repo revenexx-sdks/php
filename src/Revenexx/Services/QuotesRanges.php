@@ -206,7 +206,7 @@ class QuotesRanges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/number-ranges/{id}'
         );
 
@@ -234,7 +234,7 @@ class QuotesRanges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/number-ranges/{id}'
         );
 
@@ -280,7 +280,7 @@ class QuotesRanges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/number-ranges/{id}'
         );
 

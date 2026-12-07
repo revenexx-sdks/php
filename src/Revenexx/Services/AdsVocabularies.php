@@ -47,7 +47,7 @@ class AdsVocabularies extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/ads/vocabularies/{name}'
         );
 

@@ -124,4 +124,19 @@ final class PagesDeliveryTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodPagesDeliveryVersion(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->pagesDelivery->pagesDeliveryVersion(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
 }

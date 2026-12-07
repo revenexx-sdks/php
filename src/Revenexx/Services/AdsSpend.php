@@ -30,7 +30,7 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/accounts/{id}/figures'
         );
 
@@ -100,7 +100,7 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{campaign_id}'],
-            [$campaignId],
+            [(string) $campaignId],
             '/v1/ads/campaigns/{campaign_id}/roas'
         );
 
@@ -138,7 +138,7 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{campaign_id}'],
-            [$campaignId],
+            [(string) $campaignId],
             '/v1/ads/campaigns/{campaign_id}/spend'
         );
 
@@ -305,7 +305,7 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/spend/{id}'
         );
 

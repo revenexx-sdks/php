@@ -44,7 +44,7 @@ class Avatars extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [$code],
+            [(string) $code],
             '/v1/avatars/browsers/{code}'
         );
 
@@ -95,7 +95,7 @@ class Avatars extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [$code],
+            [(string) $code],
             '/v1/avatars/credit-cards/{code}'
         );
 
@@ -147,7 +147,7 @@ class Avatars extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [$code],
+            [(string) $code],
             '/v1/avatars/flags/{code}'
         );
 

@@ -105,7 +105,7 @@ class ConsentManagerPolicy extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/banner/{id}'
         );
 
@@ -238,7 +238,7 @@ class ConsentManagerPolicy extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/policy-versions/{id}'
         );
 

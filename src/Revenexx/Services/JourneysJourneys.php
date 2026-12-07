@@ -319,7 +319,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}'
         );
 
@@ -345,7 +345,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}'
         );
 
@@ -385,7 +385,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}'
         );
 
@@ -447,7 +447,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/archive'
         );
 
@@ -483,7 +483,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/enrol'
         );
 
@@ -534,7 +534,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/graph'
         );
 
@@ -571,7 +571,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/graph'
         );
 
@@ -608,7 +608,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/pause'
         );
 
@@ -641,7 +641,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/publish'
         );
 
@@ -677,7 +677,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/report'
         );
 
@@ -710,7 +710,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/restore'
         );
 
@@ -737,7 +737,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/resume'
         );
 
@@ -769,7 +769,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/run'
         );
 
@@ -805,7 +805,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/story'
         );
 
@@ -839,7 +839,7 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/journeys/{id}/timeline'
         );
 

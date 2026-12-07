@@ -266,7 +266,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/prices/entries/{id}'
         );
 
@@ -319,7 +319,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/prices/entries/{id}'
         );
 
@@ -751,7 +751,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/prices/lists/{id}'
         );
 
@@ -786,7 +786,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/prices/lists/{id}'
         );
 
@@ -853,7 +853,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/prices/lists/{id}'
         );
 
@@ -937,7 +937,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/prices/lists/{id}/copy'
         );
 
@@ -975,7 +975,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/prices/lists/{id}/restore'
         );
 
@@ -1038,7 +1038,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/prices/lists/{list_id}/entries'
         );
 
@@ -1188,7 +1188,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/prices/lists/{list_id}/entries'
         );
 
@@ -1258,7 +1258,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/prices/lists/{list_id}/entries'
         );
 
@@ -1306,7 +1306,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/prices/lists/{list_id}/entries/adjust'
         );
 
@@ -1354,7 +1354,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/prices/lists/{list_id}/entries/bulk'
         );
 
@@ -1398,7 +1398,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/prices/lists/{list_id}/entries/ladder'
         );
 
@@ -1451,7 +1451,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [$listId, $id],
+            [(string) $listId, (string) $id],
             '/v1/prices/lists/{list_id}/entries/{id}'
         );
 
@@ -1490,7 +1490,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [$listId, $id],
+            [(string) $listId, (string) $id],
             '/v1/prices/lists/{list_id}/entries/{id}'
         );
 
@@ -1549,7 +1549,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [$listId, $id],
+            [(string) $listId, (string) $id],
             '/v1/prices/lists/{list_id}/entries/{id}'
         );
 
@@ -1613,7 +1613,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/prices/lists/{list_id}/make-default'
         );
 
@@ -1718,12 +1718,13 @@ class Prices extends Service
      * own service, while every configuration route here (lists, entries, ladders,
      * bulk changes, vocabularies) stays standard and keeps working. That is why
      * the contract below is smaller than the machinery behind it, and why it
-     * changes reluctantly. A SALES REP (a caller the rep portal asserts) prices
-     * for one of the organizations they cover in sales-reps, named in
-     * `organization_id`, or with none for the prices anyone may see. An
-     * organization the rep does not cover is answered 404
-     * `organization_not_found` and never priced; a rep names no `contact_id` and
-     * no `segment_codes` (400).
+     * changes reluctantly. A SALES USER (subject `sales_user`) needs
+     * `revenexx.prices.read` (403 `permission_missing` without it) and prices for
+     * one of the organizations in the scope the gateway states for that key,
+     * named in `organization_id`, or with none for the prices anyone may see. An
+     * organization outside the scope is answered 404 `organization_not_found` and
+     * never priced; a sales user names no `contact_id` and no `segment_codes`
+     * (400). A buyer is not asked for the key.
      *
      * @param array $items
      * @param ?string $at
@@ -1818,7 +1819,7 @@ class Prices extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/prices/vocabularies/{name}'
         );
 

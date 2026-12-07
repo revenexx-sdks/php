@@ -559,7 +559,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/carts/vocabularies/{name}'
         );
 
@@ -607,7 +607,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}'
         );
 
@@ -650,7 +650,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}'
         );
 
@@ -711,7 +711,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}'
         );
 
@@ -776,7 +776,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}/abandon'
         );
 
@@ -816,7 +816,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}/activate'
         );
 
@@ -859,7 +859,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}/merge-into'
         );
 
@@ -909,7 +909,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}/order'
         );
 
@@ -953,7 +953,7 @@ class Carts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}/reopen'
         );
 

@@ -66,7 +66,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [$slug],
+            [(string) $slug],
             '/v1/integrations/credential-types/{slug}'
         );
 
@@ -204,7 +204,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/credentials/{id}'
         );
 
@@ -232,7 +232,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/credentials/{id}'
         );
 
@@ -270,7 +270,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/credentials/{id}'
         );
 
@@ -338,7 +338,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/credentials/{id}/test'
         );
 
@@ -479,7 +479,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/dead-letters/{id}/discard'
         );
 
@@ -508,7 +508,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/dead-letters/{id}/replay'
         );
 
@@ -585,7 +585,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [$slug],
+            [(string) $slug],
             '/v1/integrations/nodes/{slug}/versions'
         );
 
@@ -618,7 +618,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}', '{version}'],
-            [$slug, $version],
+            [(string) $slug, (string) $version],
             '/v1/integrations/nodes/{slug}/{version}'
         );
 
@@ -650,7 +650,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}', '{version}'],
-            [$slug, $version],
+            [(string) $slug, (string) $version],
             '/v1/integrations/nodes/{slug}/{version}/usage'
         );
 
@@ -797,7 +797,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}'
         );
 
@@ -825,7 +825,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}'
         );
 
@@ -863,7 +863,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}'
         );
 
@@ -933,7 +933,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}/deployments'
         );
 
@@ -978,7 +978,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}/deployments'
         );
 
@@ -1048,7 +1048,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}/deployments/vcs'
         );
 
@@ -1084,7 +1084,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}', '{deploymentId}'],
-            [$packageId, $deploymentId],
+            [(string) $packageId, (string) $deploymentId],
             '/v1/integrations/packages/{packageId}/deployments/{deploymentId}'
         );
 
@@ -1116,7 +1116,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}/releases'
         );
 
@@ -1150,7 +1150,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}/releases/accept'
         );
 
@@ -1192,7 +1192,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [$packageId],
+            [(string) $packageId],
             '/v1/integrations/packages/{packageId}/releases/rebuild'
         );
 
@@ -1492,7 +1492,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/integrations/secrets/{key}'
         );
 
@@ -1523,7 +1523,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/integrations/secrets/{key}'
         );
 
@@ -1609,7 +1609,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [$slug],
+            [(string) $slug],
             '/v1/integrations/templates/{slug}'
         );
 
@@ -1642,7 +1642,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [$slug],
+            [(string) $slug],
             '/v1/integrations/templates/{slug}/instantiate'
         );
 
@@ -1682,7 +1682,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [$slug],
+            [(string) $slug],
             '/v1/integrations/templates/{slug}/requirements'
         );
 
@@ -1792,7 +1792,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/workflows/{id}'
         );
 
@@ -1820,7 +1820,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/workflows/{id}'
         );
 
@@ -1858,7 +1858,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/integrations/workflows/{id}'
         );
 
@@ -1903,7 +1903,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [$workflowId],
+            [(string) $workflowId],
             '/v1/integrations/workflows/{workflowId}/dead-letters'
         );
 
@@ -1949,7 +1949,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [$workflowId],
+            [(string) $workflowId],
             '/v1/integrations/workflows/{workflowId}/runs'
         );
 
@@ -2012,7 +2012,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [$workflowId],
+            [(string) $workflowId],
             '/v1/integrations/workflows/{workflowId}/runs'
         );
 
@@ -2055,7 +2055,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}'
         );
 
@@ -2089,7 +2089,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/cancel'
         );
 
@@ -2126,7 +2126,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/details'
         );
 
@@ -2164,7 +2164,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/history'
         );
 
@@ -2200,7 +2200,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/resume'
         );
 
@@ -2236,7 +2236,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/retry'
         );
 
@@ -2272,7 +2272,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/stack-trace'
         );
 
@@ -2330,7 +2330,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/steps'
         );
 
@@ -2363,7 +2363,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [$workflowId, $runId],
+            [(string) $workflowId, (string) $runId],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/terminate'
         );
 
@@ -2395,7 +2395,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [$workflowId],
+            [(string) $workflowId],
             '/v1/integrations/workflows/{workflowId}/triggers'
         );
 
@@ -2432,7 +2432,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [$workflowId],
+            [(string) $workflowId],
             '/v1/integrations/workflows/{workflowId}/triggers'
         );
 
@@ -2472,7 +2472,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{triggerHandle}'],
-            [$workflowId, $triggerHandle],
+            [(string) $workflowId, (string) $triggerHandle],
             '/v1/integrations/workflows/{workflowId}/triggers/{triggerHandle}/rotate-secret'
         );
 
@@ -2502,7 +2502,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{triggerId}'],
-            [$workflowId, $triggerId],
+            [(string) $workflowId, (string) $triggerId],
             '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'
         );
 
@@ -2536,7 +2536,7 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{triggerId}'],
-            [$workflowId, $triggerId],
+            [(string) $workflowId, (string) $triggerId],
             '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'
         );
 

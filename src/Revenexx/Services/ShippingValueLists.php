@@ -147,7 +147,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/service-levels/{id}'
         );
 
@@ -185,7 +185,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/service-levels/{id}'
         );
 
@@ -232,7 +232,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/service-levels/{id}'
         );
 
@@ -290,7 +290,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/service-levels/{id}/make-default'
         );
 
@@ -374,7 +374,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/shipping/vocabularies/{name}'
         );
 
@@ -519,7 +519,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/weight-units/{id}'
         );
 
@@ -558,7 +558,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/weight-units/{id}'
         );
 
@@ -600,7 +600,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/weight-units/{id}'
         );
 
@@ -662,7 +662,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/weight-units/{id}/make-base'
         );
 
@@ -698,7 +698,7 @@ class ShippingValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/weight-units/{id}/make-default'
         );
 

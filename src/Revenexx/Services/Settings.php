@@ -28,7 +28,7 @@ class Settings extends Service
     {
         $apiPath = str_replace(
             ['{app}'],
-            [$app],
+            [(string) $app],
             '/v1/settings/apps/{app}'
         );
 

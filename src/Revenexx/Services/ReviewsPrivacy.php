@@ -29,7 +29,7 @@ class ReviewsPrivacy extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/reviews/contacts/{contact_id}/anonymise'
         );
 

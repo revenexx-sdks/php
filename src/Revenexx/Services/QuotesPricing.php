@@ -94,7 +94,11 @@ class QuotesPricing extends Service
     /**
      * Removes one position while its quote is `requested` or `in_review`, and
      * re-totals the quote. The last position stays: a quote with nothing on it is
-     * declined or rejected instead.
+     * declined or rejected instead. A SALES USER needs `revenexx.quotes.manage`
+     * (403 `permission_missing` without it) and reaches only the quotes of the
+     * organizations in the data scope the gateway states for that key; any other
+     * quote is a 404, and a quote they open names a customer in that scope. They
+     * act as the seller, and the trail records them as `rep:<code>`.
      *
      * @param string $id
      * @param array $data
@@ -105,7 +109,7 @@ class QuotesPricing extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/items/{id}/remove'
         );
 
@@ -137,7 +141,12 @@ class QuotesPricing extends Service
      * one the task had. A new task is logged first: when customers refuses or
      * cannot be reached, the quote is left as it was. A contact customers no
      * longer knows keeps the day on the quote alone. Accepting the whole quote,
-     * declining, rejecting or expiring it closes the task.
+     * declining, rejecting or expiring it closes the task. A SALES USER needs
+     * `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches
+     * only the quotes of the organizations in the data scope the gateway states
+     * for that key; any other quote is a 404, and a quote they open names a
+     * customer in that scope. They act as the seller, and the trail records them
+     * as `rep:<code>`.
      *
      * @param string $id
      * @param ?string $assignee
@@ -149,7 +158,7 @@ class QuotesPricing extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/follow-up'
         );
 
@@ -174,7 +183,12 @@ class QuotesPricing extends Service
      * is the shape a quote's lines always take — the caller names the article
      * (`name`, else `sku`, is required); this app does not read the catalogue. It
      * goes in after the last position and the quote re-totals. A sent quote takes
-     * no new position: it changes by pricing it again, which leaves a revision.
+     * no new position: it changes by pricing it again, which leaves a revision. A
+     * SALES USER needs `revenexx.quotes.manage` (403 `permission_missing` without
+     * it) and reaches only the quotes of the organizations in the data scope the
+     * gateway states for that key; any other quote is a 404, and a quote they
+     * open names a customer in that scope. They act as the seller, and the trail
+     * records them as `rep:<code>`.
      *
      * @param string $id
      * @param ?array $configuration
@@ -202,7 +216,7 @@ class QuotesPricing extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/items'
         );
 
@@ -301,7 +315,10 @@ class QuotesPricing extends Service
      * sent through `POST /quotes/quotes/{id}/price`. A sent quote keeps the
      * figures the buyer holds: it is priced again through that route, which
      * leaves a revision. A key left out keeps what it has; `null` clears it, and
-     * a position without a negotiated price counts at its list price.
+     * a position without a negotiated price counts at its list price. A SALES
+     * USER needs `revenexx.quotes.price` (403 `permission_missing` without it)
+     * and reaches only the quotes of the organizations in the data scope the
+     * gateway states for that key; any other quote is a 404.
      *
      * @param string $id
      * @param string $itemId
@@ -319,7 +336,7 @@ class QuotesPricing extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{item_id}'],
-            [$id, $itemId],
+            [(string) $id, (string) $itemId],
             '/v1/quotes/quotes/{id}/items/{item_id}'
         );
 
@@ -354,7 +371,19 @@ class QuotesPricing extends Service
      * at the gateway and keeps everything else. Sets a negotiated price per
      * position, a validity, and the note the customer reads. Re-pricing a quote
      * the buyer has already seen writes a new revision by default, so every round
-     * of a negotiation stays readable.
+     * of a negotiation stays readable. A SALES USER needs `revenexx.quotes.price`
+     * (403 `permission_missing` without it) and reaches only the quotes of the
+     * organizations in the data scope the gateway states for that key; any other
+     * quote is a 404. Sending binds the discount limits: no position may be
+     * discounted above the tenant's central limit (setting
+     * `max_discount_percent`, 422 `discount_above_limit`), whoever sends it. A
+     * sales user is held to their own limit from their roles (`discount_percent`,
+     * never above the central one; the central one when they have none); above it
+     * they need `revenexx.quotes.release`, or a release granted for exactly the
+     * positions they send (`POST /quotes/quotes/{id}/release-request`), else 403
+     * `discount_release_required` with the open release in `details.release`. A
+     * refused round writes nothing. Sending closes the quote's open releases: the
+     * one it went out under is `used`, any other `lapsed`.
      *
      * @param string $id
      * @param ?string $externalId
@@ -374,7 +403,7 @@ class QuotesPricing extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/price'
         );
 
@@ -434,7 +463,10 @@ class QuotesPricing extends Service
 
     /**
      * Claims a request: it moves out of the unattended queue and gets an owner,
-     * which is what a sales worklist filters by.
+     * which is what a sales worklist filters by. A SALES USER needs
+     * `revenexx.quotes.price` (403 `permission_missing` without it) and reaches
+     * only the quotes of the organizations in the data scope the gateway states
+     * for that key; any other quote is a 404.
      *
      * @param string $id
      * @param ?string $contactId
@@ -462,7 +494,7 @@ class QuotesPricing extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/review'
         );
 
@@ -535,7 +567,12 @@ class QuotesPricing extends Service
      * Announces `quote.expiring` now, with `manual: true`, instead of waiting for
      * the sweep — so whatever mails the expiry warning mails this too — and
      * writes it to the trail the buyer reads. Only for a quote the buyer holds
-     * (`quoted`, `partially_accepted`).
+     * (`quoted`, `partially_accepted`). A SALES USER needs
+     * `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches
+     * only the quotes of the organizations in the data scope the gateway states
+     * for that key; any other quote is a 404, and a quote they open names a
+     * customer in that scope. They act as the seller, and the trail records them
+     * as `rep:<code>`.
      *
      * @param string $id
      * @param array $data
@@ -546,7 +583,7 @@ class QuotesPricing extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/send-reminder'
         );
 

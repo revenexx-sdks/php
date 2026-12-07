@@ -238,7 +238,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/cookies/{id}'
         );
 
@@ -266,7 +266,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/cookies/{id}'
         );
 
@@ -305,7 +305,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/cookies/{id}'
         );
 
@@ -518,7 +518,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/purposes/{id}'
         );
 
@@ -546,7 +546,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/purposes/{id}'
         );
 
@@ -586,7 +586,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/purposes/{id}'
         );
 
@@ -851,7 +851,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/vendors/{id}'
         );
 
@@ -880,7 +880,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/vendors/{id}'
         );
 
@@ -936,7 +936,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/vendors/{id}'
         );
 
@@ -1025,7 +1025,7 @@ class ConsentManagerRegistry extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/consent-manager/vocabularies/{name}'
         );
 

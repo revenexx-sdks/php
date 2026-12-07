@@ -39,10 +39,11 @@ class Orders extends Service
      * the 'filter' echo against what you sent) — and the jsonb columns buyer,
      * billing_address, shipping_address, payment, shipping, user_data and
      * metadata reach the database as a text comparison and answer 400
-     * invalid_value for anything that is not a whole JSON document. A SALES REP
-     * (a caller the rep portal asserts) is answered only the orders of the
-     * organizations they cover in sales-reps: any other order is absent from a
-     * list and its total, and a 404 at its address.
+     * invalid_value for anything that is not a whole JSON document. A SALES USER
+     * (a caller the rep portal or the Sales Companion asserts) is answered only
+     * the orders of the organizations in the data scope of revenexx.orders.read,
+     * as the gateway states it — their own customers, their team's or all: any
+     * other order is absent from a list and its total, and a 404 at its address.
      *
      * @param ?string $id
      * @param ?string $number
@@ -752,7 +753,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/number-ranges/{id}'
         );
 
@@ -787,7 +788,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/number-ranges/{id}'
         );
 
@@ -839,7 +840,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/number-ranges/{id}'
         );
 
@@ -906,16 +907,16 @@ class Orders extends Service
      * capabilities, and this route's job ends when the event is on the bus. Two
      * things can turn a placement into a REQUEST awaiting approval, and both
      * still answer 201 — with status='pending' and no placed_at: a principal
-     * holding only orders.request, and an order worth more than the tenant's
-     * require_approval_above_value (a principal holding orders.approve is exempt
-     * from the threshold). The order.requested event says which, in
-     * 'approval_reason'. The currency defaults to the market's default_currency
-     * setting and the position cap is the tenant's max_items_per_order. PRICES
-     * ARE THE CALLER'S: this app reads no price list, so the unit price, the tax
-     * rate, the shipping charge and the promotions a caller evaluated are taken
-     * as sent — refused only when they cannot be money (a negative price or
-     * shipping charge, a tax rate outside 0–100). Totals, tax amounts and the
-     * discount split are computed here.
+     * holding only revenexx.orders.request, and an order worth more than the
+     * tenant's require_approval_above_value (a principal holding
+     * revenexx.orders.approve is exempt from the threshold). The order.requested
+     * event says which, in 'approval_reason'. The currency defaults to the
+     * market's default_currency setting and the position cap is the tenant's
+     * max_items_per_order. PRICES ARE THE CALLER'S: this app reads no price list,
+     * so the unit price, the tax rate, the shipping charge and the promotions a
+     * caller evaluated are taken as sent — refused only when they cannot be
+     * money (a negative price or shipping charge, a tax rate outside 0–100).
+     * Totals, tax amounts and the discount split are computed here.
      *
      * @param array $items
      * @param ?array $attribution
@@ -1174,7 +1175,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/return-reasons/{id}'
         );
 
@@ -1358,10 +1359,10 @@ class Orders extends Service
      * moment < to. Nothing is converted: one row per currency. organization_id,
      * contact_id or both name whose orders count. On a buyer's own call the reach
      * is the order list's: a buyer reads the savings on their own orders, an
-     * approver (orders.approve) the organization's or a colleague's; a contact_id
-     * or organization_id that names somebody else is 400 buyer_mismatch.
-     * `complete` is false when the scan stopped at its time budget — the
-     * figures are then a lower bound.
+     * approver (revenexx.orders.approve) the organization's or a colleague's; a
+     * contact_id or organization_id that names somebody else is 400
+     * buyer_mismatch. `complete` is false when the scan stopped at its time
+     * budget — the figures are then a lower bound.
      *
      * @param ?string $organizationId
      * @param ?string $contactId
@@ -1429,7 +1430,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/shipments/{id}/mark-delivered'
         );
 
@@ -1533,7 +1534,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/orders/vocabularies/{name}'
         );
 
@@ -1561,10 +1562,11 @@ class Orders extends Service
      * bound. Addressed by uuid — an order number goes through GET
      * /orders?number=… first. The fields currency, grand_total, contact_id and
      * status and the five statuses are read by other apps (payments checks a
-     * payment against them) and are stable from 1.0. A SALES REP (a caller the
-     * rep portal asserts) is answered only the orders of the organizations they
-     * cover in sales-reps: any other order is absent from a list and its total,
-     * and a 404 at its address.
+     * payment against them) and are stable from 1.0. A SALES USER (a caller the
+     * rep portal or the Sales Companion asserts) is answered only the orders of
+     * the organizations in the data scope of revenexx.orders.read, as the gateway
+     * states it — their own customers, their team's or all: any other order is
+     * absent from a list and its total, and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -1574,7 +1576,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}'
         );
 
@@ -1632,7 +1634,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}'
         );
 
@@ -1690,7 +1692,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/acknowledge'
         );
 
@@ -1729,10 +1731,10 @@ class Orders extends Service
      * and answers 200 rather than 422 — the event id is derived from the order,
      * so a second publish is absorbed. Rejecting is POST /orders/{id}/reject. A
      * hold survives approval: it stops fulfilment, not placement. The back office
-     * approves any pending order. A buyer's own call needs orders.approve,
-     * reaches only orders of the buyer's own organization, and never the buyer's
-     * own order. There is no amount limit per approver — tiered sign-off is
-     * procurement's.
+     * approves any pending order. A buyer's own call needs
+     * revenexx.orders.approve, reaches only orders of the buyer's own
+     * organization, and never the buyer's own order. There is no amount limit per
+     * approver — tiered sign-off is procurement's.
      *
      * @param string $id
      * @throws RevenexxException
@@ -1742,7 +1744,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/approve'
         );
 
@@ -1786,7 +1788,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/cancel'
         );
 
@@ -1842,7 +1844,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/comments'
         );
 
@@ -1904,7 +1906,15 @@ class Orders extends Service
      * stores a comment, it does not email the customer. On a buyer's own call the
      * note is always 'customer' — a buyer writes to the merchant, not into the
      * desk's internal notes, and asking for 'internal' is 403
-     * buyer_not_permitted.
+     * buyer_not_permitted. A SALES USER (a caller the rep portal or the Sales
+     * Companion asserts) may write a comment when they hold
+     * revenexx.orders.comments.create, and only on an order of a customer in the
+     * data scope of that key, as the gateway states it: any other order is a 404,
+     * as an unknown one is. The note is the merchant's side, so either visibility
+     * may be chosen. The author is recorded as rep:<code> — the platform's word
+     * — and an `author` in the body that names anybody else is 400
+     * server_owned_field. The order.comment.added history row names the same
+     * reference as its actor.
      *
      * @param string $id
      * @param string $body
@@ -1917,7 +1927,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/comments'
         );
 
@@ -1968,7 +1978,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/complete'
         );
 
@@ -2028,7 +2038,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/events'
         );
 
@@ -2099,7 +2109,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/hold'
         );
 
@@ -2148,7 +2158,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/items/cancel'
         );
 
@@ -2202,7 +2212,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/payment-status'
         );
 
@@ -2240,19 +2250,19 @@ class Orders extends Service
      * the buyer's contact, or the operator the gateway names, or null for a
      * system calling as itself — and is never read from the body. The same
      * people may reject as may approve: the back office any pending order; a
-     * buyer's own call needs orders.approve, reaches only orders of the buyer's
-     * own organization, and never the buyer's own order (that one they cancel). A
-     * hold does not stop it, and it freezes the addresses as an approval does. A
-     * retry is safe: one that died after the order was cancelled but before it
-     * was announced finishes the announcement and answers 200, naming whoever
-     * rejected it; any caller allowed to reject finishes such an order from what
-     * it says, and only its rejecter is then answered 200 — anybody else gets
-     * 422 order_not_pending. A second click by the same rejecter while the first
-     * is still finishing is answered 200; once finished, rejecting again is 422
-     * order_not_pending. Only an order this route cancelled is finished that way
-     * — the order's cancellation_kind says so, written in the same step as the
-     * status — and one withdrawn through /cancel or cut down position by
-     * position is 422 order_not_pending.
+     * buyer's own call needs revenexx.orders.approve, reaches only orders of the
+     * buyer's own organization, and never the buyer's own order (that one they
+     * cancel). A hold does not stop it, and it freezes the addresses as an
+     * approval does. A retry is safe: one that died after the order was cancelled
+     * but before it was announced finishes the announcement and answers 200,
+     * naming whoever rejected it; any caller allowed to reject finishes such an
+     * order from what it says, and only its rejecter is then answered 200 —
+     * anybody else gets 422 order_not_pending. A second click by the same
+     * rejecter while the first is still finishing is answered 200; once finished,
+     * rejecting again is 422 order_not_pending. Only an order this route
+     * cancelled is finished that way — the order's cancellation_kind says so,
+     * written in the same step as the status — and one withdrawn through
+     * /cancel or cut down position by position is 422 order_not_pending.
      *
      * @param string $id
      * @param string $reason
@@ -2263,7 +2273,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/reject'
         );
 
@@ -2313,7 +2323,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/return'
         );
 
@@ -2375,7 +2385,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/returnable'
         );
 
@@ -2424,7 +2434,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{rid}'],
-            [$id, $rid],
+            [(string) $id, (string) $rid],
             '/v1/orders/{id}/returns/{rid}/complete'
         );
 
@@ -2466,7 +2476,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{rid}'],
-            [$id, $rid],
+            [(string) $id, (string) $rid],
             '/v1/orders/{id}/returns/{rid}/receive'
         );
 
@@ -2511,7 +2521,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{rid}'],
-            [$id, $rid],
+            [(string) $id, (string) $rid],
             '/v1/orders/{id}/returns/{rid}/reject'
         );
 
@@ -2571,7 +2581,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/ship'
         );
 
@@ -2649,7 +2659,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/shippable'
         );
 
@@ -2686,7 +2696,7 @@ class Orders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orders/{id}/unhold'
         );
 

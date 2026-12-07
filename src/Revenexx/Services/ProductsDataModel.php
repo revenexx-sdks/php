@@ -176,7 +176,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/asset_families/{id}'
         );
 
@@ -220,7 +220,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/asset_families/{id}'
         );
 
@@ -265,7 +265,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/asset_families/{id}'
         );
 
@@ -467,7 +467,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/association_types/{id}'
         );
 
@@ -511,7 +511,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/association_types/{id}'
         );
 
@@ -557,7 +557,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/association_types/{id}'
         );
 
@@ -614,10 +614,13 @@ class ProductsDataModel extends Service
      * @param ?string $locale
      * @param ?string $channel
      * @param ?ProductsListKind $kind
+     * @param ?string $system
+     * @param ?string $classCode
+     * @param ?string $release
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeSchema(?string $familyId = null, ?string $familyCode = null, ?EntityType $entityType = null, ?string $entityRef = null, ?string $locale = null, ?string $channel = null, ?ProductsListKind $kind = null): array
+    public function productsAttributeSchema(?string $familyId = null, ?string $familyCode = null, ?EntityType $entityType = null, ?string $entityRef = null, ?string $locale = null, ?string $channel = null, ?ProductsListKind $kind = null, ?string $system = null, ?string $classCode = null, ?string $release = null): array
     {
         $apiPath = str_replace(
             [],
@@ -654,6 +657,47 @@ class ProductsDataModel extends Service
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
+
+        if (!is_null($system)) {
+            $apiParams['system'] = $system;
+        }
+
+        if (!is_null($classCode)) {
+            $apiParams['class_code'] = $classCode;
+        }
+
+        if (!is_null($release)) {
+            $apiParams['release'] = $release;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The attribute types a merchant may choose for a new attribute, with their
+     * names: the types the Cockpit offers, and `classification` beside them while
+     * the classifications app is installed for the tenant and answers. Without
+     * that app the type is not offered, and every other type is.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsAttributeTypesList(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/attribute-types'
+        );
+
+        $apiParams = [];
 
         $apiHeaders = [];
 
@@ -853,8 +897,9 @@ class ProductsDataModel extends Service
      * Deletes one attribute group by id. It is a hard delete — the row is gone,
      * and the answer is a confirmation rather than a result to branch on.
      *
-     * `attributes.group_id` is set to null instead, so the rows that pointed at
-     * it survive the delete rather than going with it.
+     * `attributes.group_id` and `family_attributes.group_id` are set to null
+     * instead, so the rows that pointed at it survive the delete rather than
+     * going with it.
      *
      * An id no attribute group of this tenant carries answers 404; there is no
      * 409, because every foreign key pointing at this entity resolves itself on
@@ -868,7 +913,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attribute_groups/{id}'
         );
 
@@ -914,7 +959,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attribute_groups/{id}'
         );
 
@@ -966,7 +1011,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attribute_groups/{id}'
         );
 
@@ -1216,7 +1261,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attribute_options/{id}'
         );
 
@@ -1261,7 +1306,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attribute_options/{id}'
         );
 
@@ -1314,7 +1359,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attribute_options/{id}'
         );
 
@@ -1665,7 +1710,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attributes/{id}'
         );
 
@@ -1712,7 +1757,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attributes/{id}'
         );
 
@@ -1777,7 +1822,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/attributes/{id}'
         );
 
@@ -1917,6 +1962,7 @@ class ProductsDataModel extends Service
      * @param ?string $labelAttribute
      * @param ?string $imageAttribute
      * @param ?string $labels
+     * @param ?string $highlightAttributes
      * @param ?bool $active
      * @param ?string $externalId
      * @param ?string $externalRefs
@@ -1928,7 +1974,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamiliesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $labelAttribute = null, ?string $imageAttribute = null, ?string $labels = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function productsFamiliesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $labelAttribute = null, ?string $imageAttribute = null, ?string $labels = null, ?string $highlightAttributes = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1968,6 +2014,10 @@ class ProductsDataModel extends Service
 
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
+        }
+
+        if (!is_null($highlightAttributes)) {
+            $apiParams['highlight_attributes'] = $highlightAttributes;
         }
 
         if (!is_null($active)) {
@@ -2033,6 +2083,7 @@ class ProductsDataModel extends Service
      * @param ?bool $active
      * @param ?string $externalId
      * @param ?array $externalRefs
+     * @param ?array $highlightAttributes
      * @param ?string $imageAttribute
      * @param ?string $labelAttribute
      * @param ?array $labels
@@ -2042,7 +2093,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamiliesCreate(string $code, ?bool $active = null, ?string $externalId = null, ?array $externalRefs = null, ?string $imageAttribute = null, ?string $labelAttribute = null, ?array $labels = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function productsFamiliesCreate(string $code, ?bool $active = null, ?string $externalId = null, ?array $externalRefs = null, ?array $highlightAttributes = null, ?string $imageAttribute = null, ?string $labelAttribute = null, ?array $labels = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2058,6 +2109,7 @@ class ProductsDataModel extends Service
         }
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
+        $apiParams['highlight_attributes'] = $highlightAttributes;
         $apiParams['image_attribute'] = $imageAttribute;
         $apiParams['label_attribute'] = $labelAttribute;
         $apiParams['labels'] = $labels;
@@ -2081,9 +2133,9 @@ class ProductsDataModel extends Service
      * answer is a confirmation rather than a result to branch on.
      *
      * It takes what hangs off it: family attributes (`family_id`), family
-     * variants (`family_id`) are deleted with it. `products.family_id` is set to
-     * null instead, so the rows that pointed at it survive the delete rather than
-     * going with it.
+     * variants (`family_id`), class family rules (`family_id`) are deleted with
+     * it. `products.family_id` is set to null instead, so the rows that pointed
+     * at it survive the delete rather than going with it.
      *
      * An id no family of this tenant carries answers 404; there is no 409,
      * because every foreign key pointing at this entity resolves itself on delete
@@ -2097,7 +2149,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/families/{id}'
         );
 
@@ -2143,7 +2195,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/families/{id}'
         );
 
@@ -2182,6 +2234,7 @@ class ProductsDataModel extends Service
      * @param ?string $code
      * @param ?string $externalId
      * @param ?array $externalRefs
+     * @param ?array $highlightAttributes
      * @param ?string $imageAttribute
      * @param ?string $labelAttribute
      * @param ?array $labels
@@ -2191,11 +2244,11 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $externalId = null, ?array $externalRefs = null, ?string $imageAttribute = null, ?string $labelAttribute = null, ?array $labels = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function productsFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $externalId = null, ?array $externalRefs = null, ?array $highlightAttributes = null, ?string $imageAttribute = null, ?string $labelAttribute = null, ?array $labels = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/families/{id}'
         );
 
@@ -2211,6 +2264,7 @@ class ProductsDataModel extends Service
         }
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
+        $apiParams['highlight_attributes'] = $highlightAttributes;
         $apiParams['image_attribute'] = $imageAttribute;
         $apiParams['label_attribute'] = $labelAttribute;
         $apiParams['labels'] = $labels;
@@ -2250,7 +2304,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/families/{id}/completeness'
         );
 
@@ -2298,12 +2352,13 @@ class ProductsDataModel extends Service
      * @param ?int $position
      * @param ?bool $isRequired
      * @param ?string $requiredChannels
+     * @param ?string $groupId
      * @param ?string $createdAt
      * @param ?string $updatedAt
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamilyAttributesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $familyId = null, ?string $attributeId = null, ?int $position = null, ?bool $isRequired = null, ?string $requiredChannels = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function productsFamilyAttributesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $familyId = null, ?string $attributeId = null, ?int $position = null, ?bool $isRequired = null, ?string $requiredChannels = null, ?string $groupId = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2349,6 +2404,10 @@ class ProductsDataModel extends Service
             $apiParams['required_channels'] = $requiredChannels;
         }
 
+        if (!is_null($groupId)) {
+            $apiParams['group_id'] = $groupId;
+        }
+
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
@@ -2385,13 +2444,14 @@ class ProductsDataModel extends Service
      *
      * @param string $attributeId
      * @param string $familyId
+     * @param ?string $groupId
      * @param ?bool $isRequired
      * @param ?int $position
      * @param ?array $requiredChannels
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamilyAttributesCreate(string $attributeId, string $familyId, ?bool $isRequired = null, ?int $position = null, ?array $requiredChannels = null): array
+    public function productsFamilyAttributesCreate(string $attributeId, string $familyId, ?string $groupId = null, ?bool $isRequired = null, ?int $position = null, ?array $requiredChannels = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2402,6 +2462,7 @@ class ProductsDataModel extends Service
         $apiParams = [];
         $apiParams['attribute_id'] = $attributeId;
         $apiParams['family_id'] = $familyId;
+        $apiParams['group_id'] = $groupId;
 
         if (!is_null($isRequired)) {
             $apiParams['is_required'] = $isRequired;
@@ -2441,7 +2502,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/family_attributes/{id}'
         );
 
@@ -2486,7 +2547,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/family_attributes/{id}'
         );
 
@@ -2523,17 +2584,18 @@ class ProductsDataModel extends Service
      * @param string $id
      * @param ?string $attributeId
      * @param ?string $familyId
+     * @param ?string $groupId
      * @param ?bool $isRequired
      * @param ?int $position
      * @param ?array $requiredChannels
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamilyAttributesUpdate(string $id, ?string $attributeId = null, ?string $familyId = null, ?bool $isRequired = null, ?int $position = null, ?array $requiredChannels = null): array
+    public function productsFamilyAttributesUpdate(string $id, ?string $attributeId = null, ?string $familyId = null, ?string $groupId = null, ?bool $isRequired = null, ?int $position = null, ?array $requiredChannels = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/family_attributes/{id}'
         );
 
@@ -2547,6 +2609,7 @@ class ProductsDataModel extends Service
         if (!is_null($familyId)) {
             $apiParams['family_id'] = $familyId;
         }
+        $apiParams['group_id'] = $groupId;
 
         if (!is_null($isRequired)) {
             $apiParams['is_required'] = $isRequired;
@@ -2775,7 +2838,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/family_variants/{id}'
         );
 
@@ -2821,7 +2884,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/family_variants/{id}'
         );
 
@@ -2874,7 +2937,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/family_variants/{id}'
         );
 
@@ -3077,7 +3140,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/measurement_families/{id}'
         );
 
@@ -3120,7 +3183,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/measurement_families/{id}'
         );
 
@@ -3165,7 +3228,7 @@ class ProductsDataModel extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/measurement_families/{id}'
         );
 

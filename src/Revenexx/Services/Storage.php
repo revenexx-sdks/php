@@ -204,7 +204,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}'
         );
 
@@ -236,7 +236,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}'
         );
 
@@ -278,7 +278,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}'
         );
 
@@ -320,7 +320,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}/download'
         );
 
@@ -353,7 +353,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}/permanent'
         );
 
@@ -389,7 +389,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}/reprocess'
         );
 
@@ -422,7 +422,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}/restore'
         );
 
@@ -459,7 +459,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}/sign'
         );
 
@@ -503,7 +503,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/assets/{id}/unpack'
         );
 
@@ -611,7 +611,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/folders/{id}'
         );
 
@@ -648,7 +648,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/folders/{id}'
         );
 
@@ -687,7 +687,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/folders/{id}'
         );
 
@@ -810,7 +810,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/sftp/rules/{id}'
         );
 
@@ -844,7 +844,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/sftp/rules/{id}'
         );
 
@@ -885,7 +885,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/sftp/rules/{id}'
         );
 
@@ -933,7 +933,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/storage/sftp/rules/{id}/run'
         );
 
@@ -971,7 +971,7 @@ class Storage extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{runId}'],
-            [$id, $runId],
+            [(string) $id, (string) $runId],
             '/v1/storage/sftp/rules/{id}/runs/{runId}'
         );
 

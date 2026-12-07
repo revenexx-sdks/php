@@ -179,7 +179,7 @@ class AdsSyncs extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/audience-syncs/{id}'
         );
 
@@ -205,7 +205,7 @@ class AdsSyncs extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/audience-syncs/{id}'
         );
 
@@ -238,7 +238,7 @@ class AdsSyncs extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/audience-syncs/{id}'
         );
 
@@ -294,7 +294,7 @@ class AdsSyncs extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/audience-syncs/{id}/members'
         );
 
@@ -331,7 +331,7 @@ class AdsSyncs extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/audience-syncs/{id}/request'
         );
 
@@ -366,7 +366,7 @@ class AdsSyncs extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/audience-syncs/{id}/result'
         );
 

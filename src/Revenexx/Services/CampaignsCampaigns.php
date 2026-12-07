@@ -342,7 +342,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}'
         );
 
@@ -368,7 +368,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}'
         );
 
@@ -414,7 +414,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}'
         );
 
@@ -504,7 +504,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/attach'
         );
 
@@ -584,7 +584,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/collect'
         );
 
@@ -626,7 +626,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/detach'
         );
 
@@ -707,7 +707,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/links'
         );
 
@@ -761,7 +761,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/performance'
         );
 
@@ -794,7 +794,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/restore'
         );
 
@@ -837,7 +837,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/results'
         );
 
@@ -888,7 +888,7 @@ class CampaignsCampaigns extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/campaigns/{id}/workspace'
         );
 

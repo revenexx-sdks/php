@@ -46,6 +46,8 @@ $result = $products->productsList(
     completeness: '{}', // optional
     manufacturerGpsrComplete: true, // optional
     thumbnail: 'acme/products/S1230020C1TI25_front.jpg', // optional
+    classificationPending: true, // optional
+    highlightAttributes: '[]', // optional
     externalId: 'ART-4711', // optional
     externalRefs: '{}', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -139,6 +141,10 @@ $result = $products->productsCreate(
     ], // optional
     familyId: '', // optional
     familyVariantId: '', // optional
+    highlightAttributes: [
+        'etim_ef000227',
+        'etim_ef000008'
+    ], // optional
     kind: ProductsKind::SIMPLE(), // optional
     manufacturerId: '', // optional
     name: 'Akku-Bohrschrauber 18V', // optional
@@ -192,6 +198,55 @@ $result = $products->productsBatch(
     full: true, // optional
     ids: [], // optional
     skus: [] // optional
+);```
+
+## products-classification-values-resolve
+
+Resolve classification values for an import
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsClassificationValuesResolve(
+    items: [],
+    correlationId: 'job-7f3c:4', // optional
+    createAttributes: true, // optional
+    createOwnFeatures: true, // optional
+    language: 'deu', // optional
+    languages: [] // optional
+);```
+
+## products-classification-values-settle
+
+Settle classification values stored unverified
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsClassificationValuesSettle(
+    cursor: '' // optional
 );```
 
 ## products-grid
@@ -374,6 +429,144 @@ $result = $products->productsProductAssociationsUpdate(
     productId: '', // optional
     quantity: 4, // optional
     targetProductId: '' // optional
+);```
+
+## products-product-classifications-list
+
+List product classifications
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+use Revenexx\Enums\ProductsProductClassificationsListSource;
+use Revenexx\Enums\CheckState;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsProductClassificationsList(
+    limit: 1, // optional
+    offset: 1, // optional
+    order: 'created_at.desc', // optional
+    id: '', // optional
+    productId: '', // optional
+    system: 'ETIM', // optional
+    release: '10.0', // optional
+    classCode: 'EC000062', // optional
+    source: ProductsProductClassificationsListSource::IMPORT(), // optional
+    checkState: CheckState::VERIFIED(), // optional
+    completeness: '{}', // optional
+    position: 1, // optional
+    createdAt: '2026-01-01T12:00:00Z', // optional
+    updatedAt: '2026-01-01T12:00:00Z' // optional
+);```
+
+## products-product-classifications-create
+
+Create product classification
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+use Revenexx\Enums\ProductClassificationsSource;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsProductClassificationsCreate(
+    classCode: 'EC000062',
+    productId: '',
+    system: 'ETIM',
+    position: 1, // optional
+    release: '10.0', // optional
+    source: ProductClassificationsSource::IMPORT() // optional
+);```
+
+## products-product-classifications-delete
+
+Delete product classification
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsProductClassificationsDelete(
+    id: ''
+);```
+
+## products-product-classifications-get
+
+Get product classification
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsProductClassificationsGet(
+    id: ''
+);```
+
+## products-product-classifications-update
+
+Update product classification
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+use Revenexx\Enums\ProductClassificationsSource;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsProductClassificationsUpdate(
+    id: '',
+    classCode: 'EC000062', // optional
+    position: 1, // optional
+    productId: '', // optional
+    release: '10.0', // optional
+    source: ProductClassificationsSource::IMPORT(), // optional
+    system: 'ETIM' // optional
 );```
 
 ## products-release-migration
@@ -694,6 +887,10 @@ $result = $products->productsUpdate(
     ], // optional
     familyId: '', // optional
     familyVariantId: '', // optional
+    highlightAttributes: [
+        'etim_ef000227',
+        'etim_ef000008'
+    ], // optional
     kind: ProductsKind::SIMPLE(), // optional
     manufacturerId: '', // optional
     parentId: '', // optional

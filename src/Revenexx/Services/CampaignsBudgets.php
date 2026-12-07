@@ -145,7 +145,7 @@ class CampaignsBudgets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/budgets/{id}'
         );
 
@@ -171,7 +171,7 @@ class CampaignsBudgets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/budgets/{id}'
         );
 
@@ -203,7 +203,7 @@ class CampaignsBudgets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/budgets/{id}'
         );
 

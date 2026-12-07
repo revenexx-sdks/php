@@ -74,10 +74,12 @@ class QuotesQuotes extends Service
      * `?owner_id=` for one salesperson's desk; `status` takes several values
      * separated by commas. A call the gateway attributes to a buyer is narrowed
      * to that buyer's organisation whatever it asks for. Newest first unless
-     * `order` says otherwise. A SALES REP (a caller the rep portal asserts) is
-     * answered only the quotes of the organizations they cover in sales-reps —
-     * any other quote is absent from a list and its total, and a 404 at its
-     * address — and reads the detail as the customer does.
+     * `order` says otherwise. A SALES USER needs `revenexx.quotes.read` (403
+     * `permission_missing` without it) and is answered only the quotes of the
+     * organizations in the data scope the gateway states for that key: any other
+     * quote is absent from a list and its total, and a 404 at its address. A
+     * sales user reads the detail as the customer does. A buyer is not asked for
+     * the key.
      *
      * @param ?int $limit
      * @param ?int $offset
@@ -160,7 +162,12 @@ class QuotesQuotes extends Service
     /**
      * Sales opens a quote for a customer who never sent a cart — the normal
      * case when a salesperson quotes over the phone. It starts on the desk rather
-     * than in the queue, because the person opening it IS the desk.
+     * than in the queue, because the person opening it IS the desk. A SALES USER
+     * needs `revenexx.quotes.manage` (403 `permission_missing` without it) and
+     * reaches only the quotes of the organizations in the data scope the gateway
+     * states for that key; any other quote is a 404, and a quote they open names
+     * a customer in that scope. They act as the seller, and the trail records
+     * them as `rep:<code>`.
      *
      * @param string $currency
      * @param array $items
@@ -257,11 +264,12 @@ class QuotesQuotes extends Service
 
     /**
      * The quote record without its positions. For everything at once —
-     * positions, trail and attachments — read the detail. A SALES REP (a caller
-     * the rep portal asserts) is answered only the quotes of the organizations
-     * they cover in sales-reps — any other quote is absent from a list and its
-     * total, and a 404 at its address — and reads the detail as the customer
-     * does.
+     * positions, trail and attachments — read the detail. A SALES USER needs
+     * `revenexx.quotes.read` (403 `permission_missing` without it) and is
+     * answered only the quotes of the organizations in the data scope the gateway
+     * states for that key: any other quote is absent from a list and its total,
+     * and a 404 at its address. A sales user reads the detail as the customer
+     * does. A buyer is not asked for the key.
      *
      * @param string $id
      * @throws RevenexxException
@@ -271,7 +279,7 @@ class QuotesQuotes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}'
         );
 
@@ -294,7 +302,12 @@ class QuotesQuotes extends Service
      * keeps the customer, the addresses, the carriage and the notes, and carries
      * none of the original's decisions, deadline, cart or source keys. `parts:
      * ["items"]` (the default) copies the positions with their prices and
-     * discounts, every decision open again.
+     * discounts, every decision open again. A SALES USER needs
+     * `revenexx.quotes.manage` (403 `permission_missing` without it) and reaches
+     * only the quotes of the organizations in the data scope the gateway states
+     * for that key; any other quote is a 404, and a quote they open names a
+     * customer in that scope. They act as the seller, and the trail records them
+     * as `rep:<code>`.
      *
      * @param string $id
      * @param ?array $parts
@@ -305,7 +318,7 @@ class QuotesQuotes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/copy'
         );
 
@@ -333,11 +346,12 @@ class QuotesQuotes extends Service
      * a storefront both read. A buyer — or any caller asking with
      * `audience=customer` — reads only the entries and files meant for the
      * customer; the merchant's internal notes stay on the merchant's side.
-     * Another organisation's quote does not exist for a buyer. A SALES REP (a
-     * caller the rep portal asserts) is answered only the quotes of the
-     * organizations they cover in sales-reps — any other quote is absent from a
-     * list and its total, and a 404 at its address — and reads the detail as
-     * the customer does.
+     * Another organisation's quote does not exist for a buyer. A SALES USER needs
+     * `revenexx.quotes.read` (403 `permission_missing` without it) and is
+     * answered only the quotes of the organizations in the data scope the gateway
+     * states for that key: any other quote is absent from a list and its total,
+     * and a 404 at its address. A sales user reads the detail as the customer
+     * does. A buyer is not asked for the key.
      *
      * @param string $id
      * @param ?Audience $audience
@@ -348,7 +362,7 @@ class QuotesQuotes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/detail'
         );
 
@@ -381,7 +395,7 @@ class QuotesQuotes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/quotes/quotes/{id}/items'
         );
 
@@ -541,7 +555,7 @@ class QuotesQuotes extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/quotes/vocabularies/{name}'
         );
 

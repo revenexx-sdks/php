@@ -299,7 +299,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}'
         );
 
@@ -325,7 +325,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}'
         );
 
@@ -362,7 +362,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}'
         );
 
@@ -433,7 +433,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/freeze'
         );
 
@@ -483,7 +483,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/preview'
         );
 
@@ -525,7 +525,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/reach'
         );
 
@@ -557,7 +557,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/recompute'
         );
 
@@ -591,7 +591,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/restore'
         );
 
@@ -624,7 +624,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/audiences/audiences/{id}/usage'
         );
 
@@ -722,7 +722,7 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/audiences/vocabularies/{name}'
         );
 

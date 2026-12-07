@@ -69,7 +69,7 @@ class CustomersLeads extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/handover'
         );
 
@@ -115,7 +115,7 @@ class CustomersLeads extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/lifecycle'
         );
 

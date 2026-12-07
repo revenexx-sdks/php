@@ -93,7 +93,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/library/{id}'
         );
 
@@ -125,7 +125,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/library/{id}'
         );
 
@@ -166,7 +166,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/library/{id}'
         );
 
@@ -314,7 +314,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/menus/{id}'
         );
 
@@ -346,7 +346,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/menus/{id}'
         );
 
@@ -397,7 +397,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/menus/{id}'
         );
 
@@ -715,7 +715,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/pages/{id}'
         );
 
@@ -748,7 +748,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/pages/{id}'
         );
 
@@ -817,7 +817,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/pages/{id}'
         );
 
@@ -894,7 +894,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/pages/{id}/duplicate'
         );
 
@@ -938,7 +938,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/pages/{id}/purge'
         );
 
@@ -978,7 +978,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/pages/{id}/restore'
         );
 
@@ -1017,7 +1017,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/pages/{id}/revisions'
         );
 
@@ -1183,7 +1183,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/popups/{id}'
         );
 
@@ -1325,7 +1325,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/pages/settings/site/{key}'
         );
 
@@ -1355,7 +1355,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/pages/settings/site/{key}'
         );
 
@@ -1393,7 +1393,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/pages/settings/site/{key}'
         );
 
@@ -1485,7 +1485,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{resource_type}', '{resource_id}'],
-            [$resourceType, $resourceId],
+            [(string) $resourceType, (string) $resourceId],
             '/v1/pages/template-assignments/{resource_type}/{resource_id}'
         );
 
@@ -1522,7 +1522,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{resource_type}', '{resource_id}'],
-            [$resourceType, $resourceId],
+            [(string) $resourceType, (string) $resourceId],
             '/v1/pages/template-assignments/{resource_type}/{resource_id}'
         );
 
@@ -1658,7 +1658,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/templates/{id}'
         );
 
@@ -1689,7 +1689,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/templates/{id}'
         );
 
@@ -1734,7 +1734,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/templates/{id}'
         );
 
@@ -1800,7 +1800,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/pages/templates/{id}'
         );
 
@@ -1891,7 +1891,7 @@ class Pages extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/pages/vocabularies/{name}'
         );
 

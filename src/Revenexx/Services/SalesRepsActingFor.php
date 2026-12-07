@@ -181,7 +181,7 @@ class SalesRepsActingFor extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/impersonations/{id}'
         );
 
@@ -215,7 +215,7 @@ class SalesRepsActingFor extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/impersonations/{id}'
         );
 

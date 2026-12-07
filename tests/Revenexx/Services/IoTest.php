@@ -122,6 +122,22 @@ final class IoTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodDeleteImportSource(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->io->deleteImportSource(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodListProfiles(): void
     {
 

@@ -529,7 +529,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}'
         );
 
@@ -578,7 +578,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}'
         );
 
@@ -656,7 +656,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}'
         );
 
@@ -735,7 +735,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}/gpsr'
         );
 
@@ -767,7 +767,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}/logo'
         );
 
@@ -803,7 +803,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}/logo'
         );
 
@@ -874,7 +874,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}/merge'
         );
 
@@ -917,7 +917,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}/products'
         );
 
@@ -962,7 +962,7 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/manufacturers/{id}/restore'
         );
 

@@ -145,7 +145,7 @@ class CampaignsTouches extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/touches/{id}'
         );
 

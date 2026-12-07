@@ -163,7 +163,7 @@ class CampaignsTasks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/tasks/{id}'
         );
 
@@ -189,7 +189,7 @@ class CampaignsTasks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/tasks/{id}'
         );
 
@@ -222,7 +222,7 @@ class CampaignsTasks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/tasks/{id}'
         );
 
@@ -264,7 +264,7 @@ class CampaignsTasks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/tasks/{id}/complete'
         );
 
@@ -290,7 +290,7 @@ class CampaignsTasks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/tasks/{id}/reopen'
         );
 

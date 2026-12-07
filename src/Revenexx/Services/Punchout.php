@@ -66,6 +66,7 @@ class Punchout extends Service
      * @param string $name
      * @param string $protocol
      * @param ?string $authStrategy
+     * @param ?array $classificationTarget
      * @param ?string $credentialDomain
      * @param ?string $credentialIdentity
      * @param ?string $credentialSecret
@@ -91,7 +92,7 @@ class Punchout extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, ?string $authStrategy = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $organizationId = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
+    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, ?string $authStrategy = null, ?array $classificationTarget = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $organizationId = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
     {
         $apiPath = str_replace(
             [],
@@ -105,6 +106,7 @@ class Punchout extends Service
         $apiParams['name'] = $name;
         $apiParams['protocol'] = $protocol;
         $apiParams['auth_strategy'] = $authStrategy;
+        $apiParams['classification_target'] = $classificationTarget;
         $apiParams['credential_domain'] = $credentialDomain;
         $apiParams['credential_identity'] = $credentialIdentity;
         $apiParams['credential_secret'] = $credentialSecret;
@@ -148,7 +150,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/accounts/{id}'
         );
 
@@ -174,7 +176,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/accounts/{id}'
         );
 
@@ -195,6 +197,7 @@ class Punchout extends Service
      * @param string $id
      * @param ?string $authStrategy
      * @param ?string $channelCode
+     * @param ?array $classificationTarget
      * @param ?string $code
      * @param ?string $credentialDomain
      * @param ?string $credentialIdentity
@@ -223,11 +226,11 @@ class Punchout extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsUpdate(string $id, ?string $authStrategy = null, ?string $channelCode = null, ?string $code = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $protocol = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
+    public function punchoutAccountsUpdate(string $id, ?string $authStrategy = null, ?string $channelCode = null, ?array $classificationTarget = null, ?string $code = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $protocol = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/accounts/{id}'
         );
 
@@ -238,6 +241,7 @@ class Punchout extends Service
         if (!is_null($channelCode)) {
             $apiParams['channel_code'] = $channelCode;
         }
+        $apiParams['classification_target'] = $classificationTarget;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
@@ -302,7 +306,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/accounts/{id}/preview'
         );
 
@@ -343,7 +347,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/accounts/{id}/probe'
         );
 
@@ -383,7 +387,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/accounts/{id}/test'
         );
 
@@ -496,7 +500,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{account_code}'],
-            [$accountCode],
+            [(string) $accountCode],
             '/v1/punchout/entry/cxml/{account_code}'
         );
 
@@ -632,7 +636,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{account_code}'],
-            [$accountCode],
+            [(string) $accountCode],
             '/v1/punchout/entry/oci/{account_code}'
         );
 
@@ -866,7 +870,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/field-mappings/{id}'
         );
 
@@ -892,7 +896,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/field-mappings/{id}'
         );
 
@@ -930,7 +934,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/field-mappings/{id}'
         );
 
@@ -1194,7 +1198,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/sessions/{id}'
         );
 
@@ -1220,7 +1224,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/sessions/{id}'
         );
 
@@ -1274,7 +1278,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/sessions/{id}'
         );
 
@@ -1428,7 +1432,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{psid}'],
-            [$psid],
+            [(string) $psid],
             '/v1/punchout/sessions/{psid}/claim'
         );
 
@@ -1468,7 +1472,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{psid}'],
-            [$psid],
+            [(string) $psid],
             '/v1/punchout/sessions/{psid}/ordered'
         );
 
@@ -1515,7 +1519,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{psid}'],
-            [$psid],
+            [(string) $psid],
             '/v1/punchout/sessions/{psid}/return'
         );
 
@@ -1696,7 +1700,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/transfer-items/{id}'
         );
 
@@ -1879,7 +1883,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/transfers/{id}'
         );
 
@@ -1926,7 +1930,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/punchout/transfers/{id}'
         );
 
@@ -2068,7 +2072,7 @@ class Punchout extends Service
      * out of the column's CHECK constraint, so the served set IS the set the
      * database accepts and the set the mapping engine understands — a mapping
      * editor offering anything else would produce silently empty fields.
-     * `mapping-sources` carries the 25 sources of ADR-0003 (three of them
+     * `mapping-sources` carries the 26 sources of ADR-0003 (three of them
      * namespaced `cxml.*`, offered only for a cXML account) and
      * `mapping-mutators` the 20 chainable mutators; each value's description
      * names the config keys it reads and which of them are required. Answers 404
@@ -2082,7 +2086,7 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/punchout/vocabularies/{name}'
         );
 

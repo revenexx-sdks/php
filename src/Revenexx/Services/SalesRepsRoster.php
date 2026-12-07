@@ -34,7 +34,7 @@ class SalesRepsRoster extends Service
      * @param ?string $phone
      * @param ?string $territory
      * @param ?bool $active
-     * @param ?bool $mayActForBuyers
+     * @param ?string $teamCode
      * @param ?bool $showsEmail
      * @param ?bool $showsPhone
      * @param ?string $platformUserId
@@ -51,7 +51,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?bool $mayActForBuyers = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function salesRepsRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?string $teamCode = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -89,8 +89,8 @@ class SalesRepsRoster extends Service
             $apiParams['active'] = $active;
         }
 
-        if (!is_null($mayActForBuyers)) {
-            $apiParams['may_act_for_buyers'] = $mayActForBuyers;
+        if (!is_null($teamCode)) {
+            $apiParams['team_code'] = $teamCode;
         }
 
         if (!is_null($showsEmail)) {
@@ -177,19 +177,20 @@ class SalesRepsRoster extends Service
      * @param ?string $email
      * @param ?string $externalId
      * @param ?array $externalRefs
-     * @param ?bool $mayActForBuyers
      * @param ?array $metadata
      * @param ?string $phone
      * @param ?string $platformUserId
+     * @param ?array $roles
      * @param ?bool $showsEmail
      * @param ?bool $showsPhone
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $teamCode
      * @param ?string $territory
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?bool $mayActForBuyers = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $territory = null): array
+    public function salesRepsRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null): array
     {
         $apiPath = str_replace(
             [],
@@ -207,13 +208,13 @@ class SalesRepsRoster extends Service
         $apiParams['email'] = $email;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
-
-        if (!is_null($mayActForBuyers)) {
-            $apiParams['may_act_for_buyers'] = $mayActForBuyers;
-        }
         $apiParams['metadata'] = $metadata;
         $apiParams['phone'] = $phone;
         $apiParams['platform_user_id'] = $platformUserId;
+
+        if (!is_null($roles)) {
+            $apiParams['roles'] = $roles;
+        }
 
         if (!is_null($showsEmail)) {
             $apiParams['shows_email'] = $showsEmail;
@@ -224,6 +225,7 @@ class SalesRepsRoster extends Service
         }
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
+        $apiParams['team_code'] = $teamCode;
         $apiParams['territory'] = $territory;
 
         $apiHeaders = [];
@@ -300,7 +302,7 @@ class SalesRepsRoster extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/reps/{id}'
         );
 
@@ -336,7 +338,7 @@ class SalesRepsRoster extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/reps/{id}'
         );
 
@@ -380,24 +382,25 @@ class SalesRepsRoster extends Service
      * @param ?string $email
      * @param ?string $externalId
      * @param ?array $externalRefs
-     * @param ?bool $mayActForBuyers
      * @param ?array $metadata
      * @param ?string $name
      * @param ?string $phone
      * @param ?string $platformUserId
+     * @param ?array $roles
      * @param ?bool $showsEmail
      * @param ?bool $showsPhone
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $teamCode
      * @param ?string $territory
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?bool $mayActForBuyers = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $territory = null): array
+    public function salesRepsRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/reps/{id}'
         );
 
@@ -414,10 +417,6 @@ class SalesRepsRoster extends Service
         $apiParams['email'] = $email;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
-
-        if (!is_null($mayActForBuyers)) {
-            $apiParams['may_act_for_buyers'] = $mayActForBuyers;
-        }
         $apiParams['metadata'] = $metadata;
 
         if (!is_null($name)) {
@@ -425,6 +424,10 @@ class SalesRepsRoster extends Service
         }
         $apiParams['phone'] = $phone;
         $apiParams['platform_user_id'] = $platformUserId;
+
+        if (!is_null($roles)) {
+            $apiParams['roles'] = $roles;
+        }
 
         if (!is_null($showsEmail)) {
             $apiParams['shows_email'] = $showsEmail;
@@ -435,6 +438,7 @@ class SalesRepsRoster extends Service
         }
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
+        $apiParams['team_code'] = $teamCode;
         $apiParams['territory'] = $territory;
 
         $apiHeaders = [];

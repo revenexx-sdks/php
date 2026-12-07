@@ -378,7 +378,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/availability-states/{id}'
         );
 
@@ -419,7 +419,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/availability-states/{id}'
         );
 
@@ -476,7 +476,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/availability-states/{id}'
         );
 
@@ -656,7 +656,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/movements/{id}'
         );
 
@@ -1157,7 +1157,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/stock/{id}'
         );
 
@@ -1199,7 +1199,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/stock/{id}'
         );
 
@@ -1242,7 +1242,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/stock/{id}'
         );
 
@@ -1291,7 +1291,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/stock/{id}/adjust'
         );
 
@@ -1370,7 +1370,7 @@ class InventoriesStock extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/inventories/vocabularies/{name}'
         );
 

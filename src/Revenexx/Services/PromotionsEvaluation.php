@@ -334,7 +334,7 @@ class PromotionsEvaluation extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/promotions/vocabularies/{name}'
         );
 

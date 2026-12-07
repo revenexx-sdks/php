@@ -310,8 +310,32 @@ $result = $productsDataModel->productsAttributeSchema(
     entityRef: 'brand', // optional
     locale: 'de', // optional
     channel: 'b2b', // optional
-    kind: ProductsListKind::SIMPLE() // optional
+    kind: ProductsListKind::SIMPLE(), // optional
+    system: 'ETIM', // optional
+    classCode: 'EC000062', // optional
+    release: '10.0' // optional
 );```
+
+## products-attribute-types-list
+
+List the attribute types
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\ProductsDataModel;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$productsDataModel = new ProductsDataModel($client);
+
+$result = $productsDataModel->productsAttributeTypesList();
+```
 
 ## products-attribute-groups-list
 
@@ -931,6 +955,7 @@ $result = $productsDataModel->productsFamiliesList(
     labelAttribute: 'name', // optional
     imageAttribute: 'main_image', // optional
     labels: '{}', // optional
+    highlightAttributes: '[]', // optional
     active: true, // optional
     externalId: 'EC001234', // optional
     externalRefs: '{}', // optional
@@ -966,6 +991,11 @@ $result = $productsDataModel->productsFamiliesCreate(
     externalRefs: [
         'entitys' => '4711',
         'gtin' => '4012345000009'
+    ], // optional
+    highlightAttributes: [
+        'etim_ef000227',
+        'etim_ef000008',
+        'ip_rating'
     ], // optional
     imageAttribute: 'main_image', // optional
     labelAttribute: 'name', // optional
@@ -1058,6 +1088,11 @@ $result = $productsDataModel->productsFamiliesUpdate(
         'entitys' => '4711',
         'gtin' => '4012345000009'
     ], // optional
+    highlightAttributes: [
+        'etim_ef000227',
+        'etim_ef000008',
+        'ip_rating'
+    ], // optional
     imageAttribute: 'main_image', // optional
     labelAttribute: 'name', // optional
     labels: [
@@ -1129,6 +1164,7 @@ $result = $productsDataModel->productsFamilyAttributesList(
     position: 1, // optional
     isRequired: true, // optional
     requiredChannels: '[]', // optional
+    groupId: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     updatedAt: '2026-01-01T12:00:00Z' // optional
 );```
@@ -1154,6 +1190,7 @@ $productsDataModel = new ProductsDataModel($client);
 $result = $productsDataModel->productsFamilyAttributesCreate(
     attributeId: '',
     familyId: '',
+    groupId: '', // optional
     isRequired: true, // optional
     position: 1, // optional
     requiredChannels: [
@@ -1228,6 +1265,7 @@ $result = $productsDataModel->productsFamilyAttributesUpdate(
     id: '',
     attributeId: '', // optional
     familyId: '', // optional
+    groupId: '', // optional
     isRequired: true, // optional
     position: 1, // optional
     requiredChannels: [

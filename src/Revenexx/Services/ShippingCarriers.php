@@ -253,7 +253,7 @@ class ShippingCarriers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/carriers/{id}'
         );
 
@@ -291,7 +291,7 @@ class ShippingCarriers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/carriers/{id}'
         );
 
@@ -356,7 +356,7 @@ class ShippingCarriers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/carriers/{id}'
         );
 

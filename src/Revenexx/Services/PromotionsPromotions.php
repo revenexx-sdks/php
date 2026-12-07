@@ -156,7 +156,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/bundles/{id}'
         );
 
@@ -182,7 +182,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/bundles/{id}'
         );
 
@@ -214,7 +214,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/bundles/{id}'
         );
 
@@ -452,7 +452,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/conditions/{id}'
         );
 
@@ -478,7 +478,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/conditions/{id}'
         );
 
@@ -517,7 +517,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/conditions/{id}'
         );
 
@@ -700,7 +700,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/custom-effect-types/{id}'
         );
 
@@ -726,7 +726,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/custom-effect-types/{id}'
         );
 
@@ -759,7 +759,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/custom-effect-types/{id}'
         );
 
@@ -1010,7 +1010,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/effects/{id}'
         );
 
@@ -1036,7 +1036,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/effects/{id}'
         );
 
@@ -1082,7 +1082,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/effects/{id}'
         );
 
@@ -1294,7 +1294,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/groups/{id}'
         );
 
@@ -1320,7 +1320,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/groups/{id}'
         );
 
@@ -1354,7 +1354,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/groups/{id}'
         );
 
@@ -1801,7 +1801,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}'
         );
 
@@ -1827,7 +1827,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}'
         );
 
@@ -1897,7 +1897,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}'
         );
 
@@ -2035,7 +2035,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/conditions'
         );
 
@@ -2065,7 +2065,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/conditions/check'
         );
 
@@ -2099,7 +2099,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/copy'
         );
 
@@ -2139,7 +2139,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/end'
         );
 
@@ -2183,7 +2183,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/overlaps'
         );
 
@@ -2218,7 +2218,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/overview'
         );
 
@@ -2249,7 +2249,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/restore'
         );
 
@@ -2280,7 +2280,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/state'
         );
 
@@ -2311,7 +2311,7 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/promotions/promotions/{id}/timeline'
         );
 

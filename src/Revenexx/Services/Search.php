@@ -57,7 +57,7 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}'],
-            [$collection],
+            [(string) $collection],
             '/v1/search/collections/{collection}'
         );
 
@@ -101,7 +101,7 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}'],
-            [$collection],
+            [(string) $collection],
             '/v1/search/collections/{collection}/documents/search'
         );
 
@@ -200,7 +200,7 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}'],
-            [$collection],
+            [(string) $collection],
             '/v1/search/collections/{collection}/documents/search'
         );
 
@@ -288,7 +288,7 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}', '{documentId}'],
-            [$collection, $documentId],
+            [(string) $collection, (string) $documentId],
             '/v1/search/collections/{collection}/documents/{documentId}'
         );
 

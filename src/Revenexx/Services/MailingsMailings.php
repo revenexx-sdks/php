@@ -317,7 +317,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}'
         );
 
@@ -343,7 +343,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}'
         );
 
@@ -395,7 +395,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}'
         );
 
@@ -477,7 +477,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/ab-split'
         );
 
@@ -512,7 +512,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/ab-test'
         );
 
@@ -539,7 +539,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/archive'
         );
 
@@ -571,7 +571,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/cancel'
         );
 
@@ -609,7 +609,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/checklist'
         );
 
@@ -639,7 +639,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/duplicate'
         );
 
@@ -671,7 +671,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/inbox'
         );
 
@@ -708,7 +708,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/preview'
         );
 
@@ -771,7 +771,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/reach'
         );
 
@@ -800,7 +800,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/restore'
         );
 
@@ -833,7 +833,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/schedule'
         );
 
@@ -876,7 +876,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/test'
         );
 
@@ -920,7 +920,7 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/unarchive'
         );
 

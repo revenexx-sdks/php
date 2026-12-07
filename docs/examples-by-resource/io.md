@@ -145,12 +145,35 @@ $result = $io->createImport(
     entity: '',
     objectKey: '',
     vendor: '',
+    dryRun: true, // optional
     format: Format::CSV(), // optional
     keys: [], // optional
     maxRejects: 1, // optional
     mode: Mode::UPSERT(), // optional
     profileId: '', // optional
     target: CreateImportTarget::LIVE() // optional
+);```
+
+## delete-import-source
+
+Remove the uploaded file of an import
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Io;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$io = new Io($client);
+
+$result = $io->deleteImportSource(
+    id: ''
 );```
 
 ## list-profiles
@@ -305,6 +328,7 @@ $io = new Io($client);
 
 $result = $io->runProfile(
     id: '',
+    dryRun: true, // optional
     markets: [], // optional
     objectKey: '' // optional
 );```

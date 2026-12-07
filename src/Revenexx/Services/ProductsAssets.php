@@ -403,7 +403,7 @@ class ProductsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/assets/{id}'
         );
 
@@ -447,7 +447,7 @@ class ProductsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/assets/{id}'
         );
 
@@ -515,7 +515,7 @@ class ProductsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/assets/{id}'
         );
 
@@ -588,7 +588,7 @@ class ProductsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/assets/{id}/restore'
         );
 
@@ -619,7 +619,7 @@ class ProductsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/assets/{id}/usage'
         );
 

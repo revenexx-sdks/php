@@ -169,7 +169,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/bindings/{id}'
         );
 
@@ -198,7 +198,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/bindings/{id}'
         );
 
@@ -238,7 +238,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/bindings/{id}'
         );
 
@@ -304,7 +304,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/bindings/{id}'
         );
 
@@ -412,7 +412,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [$channel],
+            [(string) $channel],
             '/v1/messaging/channel-credentials/{channel}'
         );
 
@@ -466,7 +466,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [$channel],
+            [(string) $channel],
             '/v1/messaging/channel-credentials/{channel}'
         );
 
@@ -522,7 +522,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [$channel],
+            [(string) $channel],
             '/v1/messaging/channel-credentials/{channel}'
         );
 
@@ -568,7 +568,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [$channel],
+            [(string) $channel],
             '/v1/messaging/channel-credentials/{channel}/verify'
         );
 
@@ -845,7 +845,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/layouts/{id}'
         );
 
@@ -875,7 +875,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/layouts/{id}'
         );
 
@@ -919,7 +919,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/layouts/{id}'
         );
 
@@ -1029,7 +1029,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/messages/{id}'
         );
 
@@ -1497,7 +1497,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/suppressions/{id}'
         );
 
@@ -1527,7 +1527,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/suppressions/{id}'
         );
 
@@ -1690,7 +1690,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/templates/{id}'
         );
 
@@ -1723,7 +1723,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/templates/{id}'
         );
 
@@ -1780,7 +1780,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/templates/{id}'
         );
 
@@ -1866,7 +1866,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/messaging/templates/{id}'
         );
 
@@ -1926,7 +1926,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{templateId}'],
-            [$templateId],
+            [(string) $templateId],
             '/v1/messaging/templates/{templateId}/publish'
         );
 
@@ -1966,7 +1966,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{templateId}'],
-            [$templateId],
+            [(string) $templateId],
             '/v1/messaging/templates/{templateId}/versions'
         );
 
@@ -2001,7 +2001,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{templateId}', '{version}'],
-            [$templateId, $version],
+            [(string) $templateId, (string) $version],
             '/v1/messaging/templates/{templateId}/versions/{version}'
         );
 
@@ -2034,7 +2034,7 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{templateId}', '{version}'],
-            [$templateId, $version],
+            [(string) $templateId, (string) $version],
             '/v1/messaging/templates/{templateId}/versions/{version}/restore'
         );
 

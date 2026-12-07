@@ -271,7 +271,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/assignment-roles/{id}'
         );
 
@@ -310,7 +310,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/assignment-roles/{id}'
         );
 
@@ -366,7 +366,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/assignment-roles/{id}'
         );
 
@@ -570,7 +570,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/assignments/{id}'
         );
 
@@ -607,7 +607,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/assignments/{id}'
         );
 
@@ -655,7 +655,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/assignments/{id}'
         );
 
@@ -715,7 +715,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/sales-reps/assignments/{id}/make-primary'
         );
 
@@ -790,7 +790,7 @@ class SalesRepsCoverage extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/sales-reps/vocabularies/{name}'
         );
 

@@ -136,7 +136,7 @@ class MailingsVariants extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/variants/{id}'
         );
 
@@ -162,7 +162,7 @@ class MailingsVariants extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/variants/{id}'
         );
 
@@ -197,7 +197,7 @@ class MailingsVariants extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/variants/{id}'
         );
 
@@ -244,7 +244,7 @@ class MailingsVariants extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/variants/{id}/win'
         );
 

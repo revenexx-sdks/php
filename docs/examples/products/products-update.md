@@ -71,6 +71,10 @@ $result = $products->productsUpdate(
     ], // optional
     familyId: '', // optional
     familyVariantId: '', // optional
+    highlightAttributes: [
+        'etim_ef000227',
+        'etim_ef000008'
+    ], // optional
     kind: ProductsKind::SIMPLE(), // optional
     manufacturerId: '', // optional
     parentId: '', // optional

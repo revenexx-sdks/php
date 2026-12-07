@@ -209,7 +209,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badge_assignments/{id}'
         );
 
@@ -254,7 +254,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badge_assignments/{id}'
         );
 
@@ -303,7 +303,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badge_assignments/{id}'
         );
 
@@ -646,7 +646,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badges/{id}'
         );
 
@@ -691,7 +691,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badges/{id}'
         );
 
@@ -744,7 +744,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badges/{id}'
         );
 
@@ -819,7 +819,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badges/{id}/assign'
         );
 
@@ -880,7 +880,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badges/{id}/rules/preview'
         );
 
@@ -918,7 +918,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/badges/{id}/unassign'
         );
 
@@ -1078,7 +1078,7 @@ class ProductsBadges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/product_badges/{id}'
         );
 

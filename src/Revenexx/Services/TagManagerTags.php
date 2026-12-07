@@ -253,7 +253,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/tags/{id}'
         );
 
@@ -281,7 +281,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/tags/{id}'
         );
 
@@ -322,7 +322,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/tags/{id}'
         );
 
@@ -395,7 +395,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/tags/{id}/triggers'
         );
 
@@ -424,7 +424,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/tags/{id}/triggers'
         );
 
@@ -455,7 +455,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}', '{trigger_id}'],
-            [$id, $triggerId],
+            [(string) $id, (string) $triggerId],
             '/v1/tag-manager/tags/{id}/triggers/{trigger_id}'
         );
 
@@ -640,7 +640,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/triggers/{id}'
         );
 
@@ -668,7 +668,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/triggers/{id}'
         );
 
@@ -701,7 +701,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/triggers/{id}'
         );
 
@@ -875,7 +875,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/variables/{id}'
         );
 
@@ -903,7 +903,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/variables/{id}'
         );
 
@@ -936,7 +936,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/variables/{id}'
         );
 
@@ -1014,7 +1014,7 @@ class TagManagerTags extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/tag-manager/vocabularies/{name}'
         );
 

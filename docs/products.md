@@ -39,6 +39,8 @@ Records in the trash are left out: `trashed=only` reads the trash itself, `trash
 | completeness | string | Exact match on `completeness`. How much of what this product's family REQUIRES it actually carries — the number a merchandiser works down. `required` counts the attributes the family marks `is_required`, `filled` how many of those carry a value in ANY bucket, `ratio` is filled/required between 0 and 1 (a family that requires nothing is 1, not undefined), `missing` lists the codes with no value anywhere, sorted, `channels` holds the same figures per channel, `basis` fingerprints the requirements measured against, and `computed_at` is when it was measured. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
 | manufacturer_gpsr_complete | boolean | Exact match on `manufacturer_gpsr_complete`. Whether the product's manufacturer carries complete GPSR data — the manufacturer's own `gpsr_complete`, copied onto the product so a list can filter the products whose offer lacks it. Null without a manufacturer. Kept by this app: on every write through it that names a manufacturer, and on all of a manufacturer's products when that manufacturer's GPSR state changes. Read-only: a write that names it has it dropped. |  |
 | thumbnail | string | Exact match on `thumbnail`. The address of the product's picture: the value of the attribute its family names as its image, in the common values — the first item of a list, a collection item's path, an asset code resolved to that asset's delivery key or external URL, a key or URL as it is. Null without a family, an image attribute, a value, or a live asset for a code. Kept by this app so a list can show it: on every product write through it, on all of a family's products when the family's image attribute changes, on the products showing an asset whose address changes or that goes to the trash, and nightly for the products written past this app in the last day. A product read answers it worked out fresh. Read-only: a write that names it has it dropped. |  |
+| classification_pending | boolean | Exact match on `classification_pending`. True while something of this product still waits for the classification standards (RAD-574): a value of a `classification` attribute stored as not verified (it carries `unverified: true`), or a classification whose class could not be checked. Kept by this app on every write that touches classification values or classifications, and cleared by `POST /products/classification-values/settle` and its nightly schedule once the standards answer. A value sent in a write is dropped. |  |
+| highlight_attributes | string | Exact match on `highlight_attributes`. The features this product shows at the top of its page instead of its family's (RAD-587, E44), as attribute codes in the order shown. Null or an empty list takes the family's list. Each code must be a product attribute; at most 20. A read answers the resolved `highlights`. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
 | external_id | string | Exact match on `external_id`. The key this article has in the system that OWNS it — for a catalog fed by BMEcat, the PIM's own id for the row. It is NOT the `sku`: the SKU is the merchant's article number, typed by people and printed on paper, while this is whatever the feeding system calls the same article, often a number nobody outside it sees. Unique per tenant where set, so a repeated import upserts on it instead of matching on SKU and founding a second product. Null for a product created here. |  |
 | external_refs | string | Exact match on `external_refs`. Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
 | source_synced_at | string | Exact match on `source_synced_at`. When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns. |  |
@@ -100,6 +102,7 @@ Defaults to `{}`, and an empty object is a normal state — a record nobody has 
 | external_refs | object | Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer. |  |
 | family_id | string | The family that decides which attributes this product HAS. Without one nothing is required, completeness cannot be computed and the display name never resolves — `POST /products/{id}/family` is the call that sets it and computes completeness in the same step. |  |
 | family_variant_id | string | Which variant structure of the family this product follows — the axes it splits on. Null on a simple product. |  |
+| highlight_attributes | object | The features this product shows at the top of its page instead of its family's (RAD-587, E44), as attribute codes in the order shown. Null or an empty list takes the family's list. Each code must be a product attribute; at most 20. A read answers the resolved `highlights`. |  |
 | kind | string | Where the product sits in the variant hierarchy. 'simple' stands on its own. 'model' carries the values its variants share and is never sold itself. 'variant' carries the axis values and points at its model through `parent_id`. |  |
 | manufacturer_id | string | The manufacturer record this product is made by — the one that carries the GPSR data a product offer has to show. Null when no manufacturer is linked; the older free text `attribute_values.common.manufacturer` stays readable while catalogs move over (`POST /products/manufacturers/migrate` links them). Deleting the manufacturer leaves the product unlinked, not deleted. |  |
 | name | string | The product's name, stored as the `name` value under the first of the `label_locales` (German when none is set). A shortcut for writing that one value of `attribute_values`. |  |
@@ -135,6 +138,37 @@ Either way it answers what it FOUND: an id or SKU that names nothing is simply a
 | full | boolean | True answers each product as its whole row (`ProductBatchRow`) instead of the four-field reference (`ProductTaxRef`). For a caller that must hand a whole product on — every column and attribute value — without a read per line. |  |
 | ids | array | Product ids, when the caller already holds them. At most 500. |  |
 | skus | array | Product SKUs — the identifier a foreign system carries, which is why this route exists at all. At most 500. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/products/classification-values/resolve
+```
+
+** The one resolution path a product write takes, for up to 200 products at once and WITHOUT writing a product — what a bulk import (baseline-io) calls before it writes through its own channel. Each item names its classifications and its values, by attribute code (`attributes`) or by the feature as the import knows it (`features`: `{system, feature, value | values, unit}`; ETIM's BMEcat id `EF000008EU570448` carries the unit). Answered per item: the values to store under the attribute codes, whether the product waits for the standards, each classification checked with its release and completeness, and the report. An attribute missing for a feature is created (unless `create_attributes` is false), and a feature the class does not foresee is added to it as the merchant's own (unless `create_own_features` is false). Nothing is refused for a value. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| correlation_id | string | The import's id for this chunk (job and chunk index; the halves of a split chunk append `/1` and `/2`). What a call creates is recorded under it, and a call with the same id, or a half's id, answers those attributes and own features as created again — so a chunk asked again after a call ended without an answer still reports what the first attempt created. Optional: without it nothing is recorded. |  |
+| create_attributes | boolean | Create the classification attribute of a feature that has none. | 1 |
+| create_own_features | boolean | Add a feature the class does not foresee to it as the merchant's own. | 1 |
+| items | array | The products to resolve, at most 200. |  |
+| language | string | The language the file is written in (BMEcat's LANGUAGE): an option label matched in another language is stored as its code and counted as a hint (`other_language`). Left out, the languages of the tenant's markets. `languages` takes several. |  |
+| languages | array | Several languages the file is written in; see `language`. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/products/classification-values/settle
+```
+
+** Resolves again every product waiting for the classification standards (`classification_pending`), a page at a time while the budget lasts: values stored while the standards could not be reached are resolved, classifications that could not be checked are checked. Caller-driven: send the answered `cursor` back until `done`. Changes nothing, and says so, while the classifications app is not installed (`installed: false`) or cannot be reached (`standards_reachable: false`). The nightly `settle-classification-values` schedule runs the same pass. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| cursor | string | Where the last call stopped; leave out to start. |  |
 
 
 ```http request
@@ -281,6 +315,119 @@ A body that names nothing writable is refused with 400 rather than answered as a
 | product_id | string | The product the relation starts at — the one whose detail page shows it. |  |
 | quantity | number | How many of the target belong to the source — the 4 in "this bundle contains 4 casters". Only meaningful when the association type carries `is_quantified`; null on an ordinary cross-sell. |  |
 | target_product_id | string | The product the relation points at — the accessory, the spare part, the cross-sell. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/products/product_classifications
+```
+
+** One classification of one product: a class of a standard (ETIM, ECLASS, UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any number of them — several standards side by side, next to its own categories and attributes (RAD-574). Every write that changes the class asks the classifications app and keeps the answer in `check_state` instead of refusing; giving a product a class resolves the values it already holds in that standard; `completeness` says how many of the class's features it fills. The classification values themselves are attributes of type `classification` in `attribute_values`.
+
+Every column of `product_classifications` is an exact-match query parameter, `order` sorts by one column, and `limit`/`offset` page through `page.total`. A query key that is NOT a column is dropped rather than refused, and the `filter` object echoes the ones that were understood — that echo is the only way to tell an unfiltered answer from an empty one. It reads rows exactly as they are stored: no join is resolved, no jsonb value is unpacked.
+
+The classifications of products in the trash are left out, and `page.total` does not count them: a product in the trash keeps its classifications for a restore, but acts nowhere. Read by its id, such a classification still answers.
+
+Answered from the gateway's tenant cache for up to 30 minutes and dropped the moment this entity is written, because the data model changes weekly at most and every product page asks the same question. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
+| order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. A bare column sorts ascending. Anything else is refused with 400. |  |
+| id | string | Exact match on `id`. The row's own id, generated by the database. A client never sends one; it reads one back and uses it in the path of every later call. |  |
+| product_id | string | Exact match on `product_id`. The product that carries the classification. Deleting the product deletes its classifications with it. |  |
+| system | string | Exact match on `system`. The classification standard, by its code in capitals: `ETIM`, `ECLASS`, `UNSPSC`, `GS1_GPC`, a revenexx standard or the tenant's own. A lower-case code is stored in capitals. |  |
+| release | string | Exact match on `release`. The release of the standard the class was given in. Filled with the release the tenant uses when a write leaves it out and the standards answer; empty while that could not be asked. One classification per product, standard and release. |  |
+| class_code | string | Exact match on `class_code`. The class, by the standard's own code. Checked against the standard on every write that changes it, and never refused for what the answer was: `check_state` says it. |  |
+| source | string | Exact match on `source`. How the product came to carry it: 'import' (brought by an import), 'manual' (given by a person, the default) or 'derived' (translated from another classification by a mapping). `GET /products/vocabularies/classification-sources` serves the words. |  |
+| check_state | string | Exact match on `check_state`. What the standard said about the class when it was last asked: 'verified' (the release holds it), 'unverified' (the standards could not be reached; the settle pass asks again) or 'missing' (the release does not hold it — kept, so no import loses it). Kept by this app; a value sent in a write is dropped. `GET /products/vocabularies/classification-check-states` serves the words. |  |
+| completeness | string | Exact match on `completeness`. How many of the class's features the product fills: `filled` of `total`, `ratio` between 0 and 1, the feature codes `missing`, the `release` measured against and `measured_at`. A feature counts as filled when its classification attribute holds a value in any scope that is not marked `invalid`; features the tenant hid are not counted. Kept by this app on every write of the product's classification values and of the classification itself; null until the class could be read. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
+| position | integer | Exact match on `position`. Sort order of this classification among the product's classifications. |  |
+| created_at | string | Exact match on `created_at`. When the row was created. Server-set — it is not part of any request body. |  |
+| updated_at | string | Exact match on `updated_at`. When the row was last written. Server-set — it is not part of any request body. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/products/product_classifications
+```
+
+** Creates one product classification and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
+
+One classification of one product: a class of a standard (ETIM, ECLASS, UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any number of them — several standards side by side, next to its own categories and attributes (RAD-574). Every write that changes the class asks the classifications app and keeps the answer in `check_state` instead of refusing; giving a product a class resolves the values it already holds in that standard; `completeness` says how many of the class's features it fills. The classification values themselves are attributes of type `classification` in `attribute_values`.
+
+`product_id`, `system`, `class_code` are the only columns the database refuses the row without; everything else has a default or is nullable. A second row with the same `product_id`, `system`, `release` answers 409. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| class_code | string | The class, by the standard's own code. Checked against the standard on every write that changes it, and never refused for what the answer was: `check_state` says it. |  |
+| position | integer | Sort order of this classification among the product's classifications. |  |
+| product_id | string | The product that carries the classification. Deleting the product deletes its classifications with it. |  |
+| release | string | The release of the standard the class was given in. Filled with the release the tenant uses when a write leaves it out and the standards answer; empty while that could not be asked. One classification per product, standard and release. |  |
+| source | string | How the product came to carry it: 'import' (brought by an import), 'manual' (given by a person, the default) or 'derived' (translated from another classification by a mapping). `GET /products/vocabularies/classification-sources` serves the words. |  |
+| system | string | The classification standard, by its code in capitals: `ETIM`, `ECLASS`, `UNSPSC`, `GS1_GPC`, a revenexx standard or the tenant's own. A lower-case code is stored in capitals. |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/products/product_classifications/{id}
+```
+
+** Deletes one product classification by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
+
+Nothing in this schema references it, so nothing else changes.
+
+An id no product classification of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `product_classifications` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/product_classifications`. An id no product classification of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/products/product_classifications/{id}
+```
+
+** Reads one product classification by its id — the whole row, every column, as it is stored.
+
+One classification of one product: a class of a standard (ETIM, ECLASS, UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any number of them — several standards side by side, next to its own categories and attributes (RAD-574). Every write that changes the class asks the classifications app and keeps the answer in `check_state` instead of refusing; giving a product a class resolves the values it already holds in that standard; `completeness` says how many of the class's features it fills. The classification values themselves are attributes of type `classification` in `attribute_values`.
+
+An id no product classification of this tenant carries answers 404, and so does one belonging to another tenant: row-level security makes that row invisible rather than forbidden. A malformed id answers 400 before the route is reached.
+
+Answered from the gateway's tenant cache for up to 30 minutes and dropped the moment this entity is written, because the data model changes weekly at most and every product page asks the same question. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `product_classifications` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/product_classifications`. An id no product classification of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/products/product_classifications/{id}
+```
+
+** Updates one product classification by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
+
+One classification of one product: a class of a standard (ETIM, ECLASS, UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any number of them — several standards side by side, next to its own categories and attributes (RAD-574). Every write that changes the class asks the classifications app and keeps the answer in `check_state` instead of refusing; giving a product a class resolves the values it already holds in that standard; `completeness` says how many of the class's features it fills. The classification values themselves are attributes of type `classification` in `attribute_values`.
+
+A body that names nothing writable is refused with 400 rather than answered as a no-op, an id nobody carries answers 404, and a value that collides on `product_id`, `system`, `release` answers 409. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `product_classifications` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/product_classifications`. An id no product classification of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+| class_code | string | The class, by the standard's own code. Checked against the standard on every write that changes it, and never refused for what the answer was: `check_state` says it. |  |
+| position | integer | Sort order of this classification among the product's classifications. |  |
+| product_id | string | The product that carries the classification. Deleting the product deletes its classifications with it. |  |
+| release | string | The release of the standard the class was given in. Filled with the release the tenant uses when a write leaves it out and the standards answer; empty while that could not be asked. One classification per product, standard and release. |  |
+| source | string | How the product came to carry it: 'import' (brought by an import), 'manual' (given by a person, the default) or 'derived' (translated from another classification by a mapping). `GET /products/vocabularies/classification-sources` serves the words. |  |
+| system | string | The classification standard, by its code in capitals: `ETIM`, `ECLASS`, `UNSPSC`, `GS1_GPC`, a revenexx standard or the tenant's own. A lower-case code is stored in capitals. |  |
 
 
 ```http request
@@ -478,6 +625,7 @@ Defaults to `{}`, and an empty object is a normal state — a record nobody has 
 | external_refs | object | Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer. |  |
 | family_id | string | The family that decides which attributes this product HAS. Without one nothing is required, completeness cannot be computed and the display name never resolves — `POST /products/{id}/family` is the call that sets it and computes completeness in the same step. |  |
 | family_variant_id | string | Which variant structure of the family this product follows — the axes it splits on. Null on a simple product. |  |
+| highlight_attributes | object | The features this product shows at the top of its page instead of its family's (RAD-587, E44), as attribute codes in the order shown. Null or an empty list takes the family's list. Each code must be a product attribute; at most 20. A read answers the resolved `highlights`. |  |
 | kind | string | Where the product sits in the variant hierarchy. 'simple' stands on its own. 'model' carries the values its variants share and is never sold itself. 'variant' carries the axis values and points at its model through `parent_id`. |  |
 | manufacturer_id | string | The manufacturer record this product is made by — the one that carries the GPSR data a product offer has to show. Null when no manufacturer is linked; the older free text `attribute_values.common.manufacturer` stays readable while catalogs move over (`POST /products/manufacturers/migrate` links them). Deleting the manufacturer leaves the product unlinked, not deleted. |  |
 | parent_id | string | The product MODEL this variant belongs to. Only a `variant` carries one. Deleting the model leaves its variants behind with a null parent rather than deleting them. |  |

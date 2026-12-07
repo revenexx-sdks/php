@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\SalesRepsSignIn;
+use Revenexx\Enums\RepMfaFactor;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -13,5 +14,6 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaChallengeRequest(
-    sessionSecret: ''
+    sessionSecret: '',
+    factor: RepMfaFactor::EMAIL() // optional
 );```

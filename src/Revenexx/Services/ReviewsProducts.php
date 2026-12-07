@@ -28,7 +28,7 @@ class ReviewsProducts extends Service
     {
         $apiPath = str_replace(
             ['{product_id}'],
-            [$productId],
+            [(string) $productId],
             '/v1/reviews/products/{product_id}'
         );
 

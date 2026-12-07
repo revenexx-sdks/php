@@ -110,7 +110,7 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/reward-redemptions/{id}'
         );
 
@@ -387,7 +387,7 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/rewards/{id}'
         );
 
@@ -413,7 +413,7 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/rewards/{id}'
         );
 
@@ -453,7 +453,7 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/rewards/{id}'
         );
 
@@ -529,7 +529,7 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/rewards/{id}/redeem'
         );
 
@@ -575,7 +575,7 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/rewards/{id}/restore'
         );
 

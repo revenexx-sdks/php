@@ -62,7 +62,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{host}'],
-            [$host],
+            [(string) $host],
             '/v1/links/hosts/{host}'
         );
 
@@ -232,7 +232,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [$link],
+            [(string) $link],
             '/v1/links/links/{link}'
         );
 
@@ -260,7 +260,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [$link],
+            [(string) $link],
             '/v1/links/links/{link}'
         );
 
@@ -300,7 +300,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [$link],
+            [(string) $link],
             '/v1/links/links/{link}'
         );
 
@@ -371,7 +371,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [$link],
+            [(string) $link],
             '/v1/links/links/{link}/qr'
         );
 
@@ -413,7 +413,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [$link],
+            [(string) $link],
             '/v1/links/links/{link}/qr/check'
         );
 
@@ -452,7 +452,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [$link],
+            [(string) $link],
             '/v1/links/links/{link}/stats'
         );
 
@@ -572,7 +572,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{color}'],
-            [$color],
+            [(string) $color],
             '/v1/links/qr/colors/{color}'
         );
 
@@ -601,7 +601,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{color}'],
-            [$color],
+            [(string) $color],
             '/v1/links/qr/colors/{color}'
         );
 
@@ -692,7 +692,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [$design],
+            [(string) $design],
             '/v1/links/qr/designs/{design}'
         );
 
@@ -721,7 +721,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [$design],
+            [(string) $design],
             '/v1/links/qr/designs/{design}'
         );
 
@@ -754,7 +754,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [$design],
+            [(string) $design],
             '/v1/links/qr/designs/{design}/logo'
         );
 
@@ -783,7 +783,7 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [$design],
+            [(string) $design],
             '/v1/links/qr/designs/{design}/logo'
         );
 

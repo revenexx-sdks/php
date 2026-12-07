@@ -176,7 +176,7 @@ class ReviewsRequests extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/reviews/requests/{token}'
         );
 
@@ -208,7 +208,7 @@ class ReviewsRequests extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/reviews/submit/{token}'
         );
 

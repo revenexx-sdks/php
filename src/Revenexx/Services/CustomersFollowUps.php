@@ -38,7 +38,7 @@ class CustomersFollowUps extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact_events/{id}'
         );
 
@@ -72,7 +72,7 @@ class CustomersFollowUps extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact_events/{id}/done'
         );
 

@@ -56,7 +56,7 @@ class ConsentManagerDelivery extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [$token],
+            [(string) $token],
             '/v1/consent-manager/delivery/preview/{token}'
         );
 

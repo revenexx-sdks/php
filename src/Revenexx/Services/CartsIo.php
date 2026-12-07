@@ -435,7 +435,7 @@ class CartsIo extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/io/profiles/{id}'
         );
 
@@ -471,7 +471,7 @@ class CartsIo extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/io/profiles/{id}'
         );
 
@@ -518,7 +518,7 @@ class CartsIo extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/io/profiles/{id}'
         );
 
@@ -589,7 +589,7 @@ class CartsIo extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/io/profiles/{id}/copy'
         );
 
@@ -636,7 +636,7 @@ class CartsIo extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/carts/{id}/export'
         );
 

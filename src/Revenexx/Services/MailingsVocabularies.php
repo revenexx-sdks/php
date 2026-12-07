@@ -47,7 +47,7 @@ class MailingsVocabularies extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/mailings/vocabularies/{name}'
         );
 

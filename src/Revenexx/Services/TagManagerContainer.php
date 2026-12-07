@@ -103,7 +103,7 @@ class TagManagerContainer extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/container-checks/{id}'
         );
 
@@ -224,7 +224,7 @@ class TagManagerContainer extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/tag-manager/container-versions/{id}'
         );
 

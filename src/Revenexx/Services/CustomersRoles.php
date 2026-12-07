@@ -207,7 +207,7 @@ class CustomersRoles extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/customers/roles/{key}'
         );
 
@@ -266,7 +266,7 @@ class CustomersRoles extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/customers/roles/{key}/copy'
         );
 
@@ -307,7 +307,7 @@ class CustomersRoles extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/customers/roles/{key}/permissions'
         );
 

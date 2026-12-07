@@ -343,7 +343,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/markets/vocabularies/{name}'
         );
 
@@ -374,7 +374,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}'
         );
 
@@ -403,7 +403,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}'
         );
 
@@ -440,7 +440,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}'
         );
 
@@ -507,7 +507,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}/activate'
         );
 
@@ -547,7 +547,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}/backfill'
         );
 
@@ -602,7 +602,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}/clone'
         );
 
@@ -664,7 +664,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}/confirm-ship-from'
         );
 
@@ -703,7 +703,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}/context'
         );
 
@@ -739,7 +739,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}/make-default'
         );
 
@@ -777,7 +777,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/markets/{id}/readiness'
         );
 
@@ -823,7 +823,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [$marketId],
+            [(string) $marketId],
             '/v1/markets/{market_id}/currencies'
         );
 
@@ -895,7 +895,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [$marketId],
+            [(string) $marketId],
             '/v1/markets/{market_id}/currencies'
         );
 
@@ -939,7 +939,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/currencies/{id}'
         );
 
@@ -970,7 +970,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/currencies/{id}'
         );
 
@@ -1004,7 +1004,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/currencies/{id}'
         );
 
@@ -1070,7 +1070,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [$marketId],
+            [(string) $marketId],
             '/v1/markets/{market_id}/locales'
         );
 
@@ -1152,7 +1152,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [$marketId],
+            [(string) $marketId],
             '/v1/markets/{market_id}/locales'
         );
 
@@ -1204,7 +1204,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/locales/{id}'
         );
 
@@ -1235,7 +1235,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/locales/{id}'
         );
 
@@ -1271,7 +1271,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/locales/{id}'
         );
 
@@ -1346,7 +1346,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [$marketId],
+            [(string) $marketId],
             '/v1/markets/{market_id}/tax_classes'
         );
 
@@ -1433,7 +1433,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [$marketId],
+            [(string) $marketId],
             '/v1/markets/{market_id}/tax_classes'
         );
 
@@ -1492,7 +1492,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/tax_classes/{id}'
         );
 
@@ -1523,7 +1523,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/tax_classes/{id}'
         );
 
@@ -1560,7 +1560,7 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [$marketId, $id],
+            [(string) $marketId, (string) $id],
             '/v1/markets/{market_id}/tax_classes/{id}'
         );
 

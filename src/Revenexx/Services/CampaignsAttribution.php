@@ -135,7 +135,7 @@ class CampaignsAttribution extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/campaigns/attribution-facts/{id}'
         );
 

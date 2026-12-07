@@ -203,7 +203,7 @@ class ConsentManagerRecords extends Service
     {
         $apiPath = str_replace(
             ['{consent_id}'],
-            [$consentId],
+            [(string) $consentId],
             '/v1/consent-manager/records/by-consent/{consent_id}'
         );
 
@@ -397,7 +397,7 @@ class ConsentManagerRecords extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/consent-manager/records/{id}'
         );
 

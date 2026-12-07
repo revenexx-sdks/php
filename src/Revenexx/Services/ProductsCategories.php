@@ -401,7 +401,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{category_id}'],
-            [$categoryId],
+            [(string) $categoryId],
             '/v1/products/categories/{category_id}/products'
         );
 
@@ -452,7 +452,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{category_id}'],
-            [$categoryId],
+            [(string) $categoryId],
             '/v1/products/categories/{category_id}/rules/preview'
         );
 
@@ -492,7 +492,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{category_id}'],
-            [$categoryId],
+            [(string) $categoryId],
             '/v1/products/categories/{category_id}/rules/recompute'
         );
 
@@ -537,7 +537,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/categories/{id}'
         );
 
@@ -583,7 +583,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/categories/{id}'
         );
 
@@ -646,7 +646,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/categories/{id}'
         );
 
@@ -709,7 +709,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/categories/{id}/restore'
         );
 
@@ -895,7 +895,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/product_categories/{id}'
         );
 
@@ -941,7 +941,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/product_categories/{id}'
         );
 
@@ -988,7 +988,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/product_categories/{id}'
         );
 
@@ -1041,7 +1041,7 @@ class ProductsCategories extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/categories'
         );
 

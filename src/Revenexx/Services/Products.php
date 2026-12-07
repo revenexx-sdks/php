@@ -11,6 +11,9 @@ use Revenexx\Enums\ProductsListKind;
 use Revenexx\Enums\ProductsListStatus;
 use Revenexx\Enums\ProductsKind;
 use Revenexx\Enums\ProductsStatus;
+use Revenexx\Enums\ProductsProductClassificationsListSource;
+use Revenexx\Enums\CheckState;
+use Revenexx\Enums\ProductClassificationsSource;
 use Revenexx\Enums\ProductsChannelsAssignMode;
 use Revenexx\Enums\ProductsCopyParts;
 
@@ -65,6 +68,8 @@ class Products extends Service
      * @param ?string $completeness
      * @param ?bool $manufacturerGpsrComplete
      * @param ?string $thumbnail
+     * @param ?bool $classificationPending
+     * @param ?string $highlightAttributes
      * @param ?string $externalId
      * @param ?string $externalRefs
      * @param ?string $sourceSyncedAt
@@ -80,7 +85,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $sku = null, ?ProductsListKind $kind = null, ?string $parentId = null, ?string $familyId = null, ?string $familyVariantId = null, ?string $manufacturerId = null, ?bool $enabled = null, ?ProductsListStatus $status = null, ?string $statusChangedAt = null, ?string $channelRelease = null, ?string $channels = null, ?string $taxClass = null, ?string $baseValues = null, ?string $attributeValues = null, ?string $label = null, ?string $quantifiedAssociations = null, ?string $completeness = null, ?bool $manufacturerGpsrComplete = null, ?string $thumbnail = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
+    public function productsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $sku = null, ?ProductsListKind $kind = null, ?string $parentId = null, ?string $familyId = null, ?string $familyVariantId = null, ?string $manufacturerId = null, ?bool $enabled = null, ?ProductsListStatus $status = null, ?string $statusChangedAt = null, ?string $channelRelease = null, ?string $channels = null, ?string $taxClass = null, ?string $baseValues = null, ?string $attributeValues = null, ?string $label = null, ?string $quantifiedAssociations = null, ?string $completeness = null, ?bool $manufacturerGpsrComplete = null, ?string $thumbnail = null, ?bool $classificationPending = null, ?string $highlightAttributes = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
     {
         $apiPath = str_replace(
             [],
@@ -186,6 +191,14 @@ class Products extends Service
             $apiParams['thumbnail'] = $thumbnail;
         }
 
+        if (!is_null($classificationPending)) {
+            $apiParams['classification_pending'] = $classificationPending;
+        }
+
+        if (!is_null($highlightAttributes)) {
+            $apiParams['highlight_attributes'] = $highlightAttributes;
+        }
+
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
@@ -284,6 +297,7 @@ class Products extends Service
      * @param ?array $externalRefs
      * @param ?string $familyId
      * @param ?string $familyVariantId
+     * @param ?array $highlightAttributes
      * @param ?ProductsKind $kind
      * @param ?string $manufacturerId
      * @param ?string $name
@@ -299,7 +313,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsCreate(string $sku, ?array $attributeValues = null, ?array $baseValues = null, ?string $categoryId = null, ?array $channelRelease = null, ?array $channels = null, ?string $copyFrom = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $name = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
+    public function productsCreate(string $sku, ?array $attributeValues = null, ?array $baseValues = null, ?string $categoryId = null, ?array $channelRelease = null, ?array $channels = null, ?string $copyFrom = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?array $highlightAttributes = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $name = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
     {
         $apiPath = str_replace(
             [],
@@ -341,6 +355,7 @@ class Products extends Service
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['family_id'] = $familyId;
         $apiParams['family_variant_id'] = $familyVariantId;
+        $apiParams['highlight_attributes'] = $highlightAttributes;
 
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
@@ -430,6 +445,107 @@ class Products extends Service
         if (!is_null($skus)) {
             $apiParams['skus'] = $skus;
         }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The one resolution path a product write takes, for up to 200 products at
+     * once and WITHOUT writing a product — what a bulk import (baseline-io)
+     * calls before it writes through its own channel. Each item names its
+     * classifications and its values, by attribute code (`attributes`) or by the
+     * feature as the import knows it (`features`: `{system, feature, value |
+     * values, unit}`; ETIM's BMEcat id `EF000008EU570448` carries the unit).
+     * Answered per item: the values to store under the attribute codes, whether
+     * the product waits for the standards, each classification checked with its
+     * release and completeness, and the report. An attribute missing for a
+     * feature is created (unless `create_attributes` is false), and a feature the
+     * class does not foresee is added to it as the merchant's own (unless
+     * `create_own_features` is false). Nothing is refused for a value.
+     *
+     * @param array $items
+     * @param ?string $correlationId
+     * @param ?bool $createAttributes
+     * @param ?bool $createOwnFeatures
+     * @param ?string $language
+     * @param ?array $languages
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassificationValuesResolve(array $items, ?string $correlationId = null, ?bool $createAttributes = null, ?bool $createOwnFeatures = null, ?string $language = null, ?array $languages = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/classification-values/resolve'
+        );
+
+        $apiParams = [];
+        $apiParams['items'] = $items;
+
+        if (!is_null($correlationId)) {
+            $apiParams['correlation_id'] = $correlationId;
+        }
+
+        if (!is_null($createAttributes)) {
+            $apiParams['create_attributes'] = $createAttributes;
+        }
+
+        if (!is_null($createOwnFeatures)) {
+            $apiParams['create_own_features'] = $createOwnFeatures;
+        }
+
+        if (!is_null($language)) {
+            $apiParams['language'] = $language;
+        }
+
+        if (!is_null($languages)) {
+            $apiParams['languages'] = $languages;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Resolves again every product waiting for the classification standards
+     * (`classification_pending`), a page at a time while the budget lasts: values
+     * stored while the standards could not be reached are resolved,
+     * classifications that could not be checked are checked. Caller-driven: send
+     * the answered `cursor` back until `done`. Changes nothing, and says so,
+     * while the classifications app is not installed (`installed: false`) or
+     * cannot be reached (`standards_reachable: false`). The nightly
+     * `settle-classification-values` schedule runs the same pass.
+     *
+     * @param ?string $cursor
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassificationValuesSettle(?string $cursor = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/classification-values/settle'
+        );
+
+        $apiParams = [];
+        $apiParams['cursor'] = $cursor;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -749,7 +865,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/product_associations/{id}'
         );
 
@@ -794,7 +910,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/product_associations/{id}'
         );
 
@@ -841,7 +957,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/product_associations/{id}'
         );
 
@@ -863,6 +979,352 @@ class Products extends Service
 
         if (!is_null($targetProductId)) {
             $apiParams['target_product_id'] = $targetProductId;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * One classification of one product: a class of a standard (ETIM, ECLASS,
+     * UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any
+     * number of them — several standards side by side, next to its own
+     * categories and attributes (RAD-574). Every write that changes the class
+     * asks the classifications app and keeps the answer in `check_state` instead
+     * of refusing; giving a product a class resolves the values it already holds
+     * in that standard; `completeness` says how many of the class's features it
+     * fills. The classification values themselves are attributes of type
+     * `classification` in `attribute_values`.
+     *
+     * Every column of `product_classifications` is an exact-match query
+     * parameter, `order` sorts by one column, and `limit`/`offset` page through
+     * `page.total`. A query key that is NOT a column is dropped rather than
+     * refused, and the `filter` object echoes the ones that were understood —
+     * that echo is the only way to tell an unfiltered answer from an empty one.
+     * It reads rows exactly as they are stored: no join is resolved, no jsonb
+     * value is unpacked.
+     *
+     * The classifications of products in the trash are left out, and `page.total`
+     * does not count them: a product in the trash keeps its classifications for a
+     * restore, but acts nowhere. Read by its id, such a classification still
+     * answers.
+     *
+     * Answered from the gateway's tenant cache for up to 30 minutes and dropped
+     * the moment this entity is written, because the data model changes weekly at
+     * most and every product page asks the same question.
+     *
+     * @param ?int $limit
+     * @param ?int $offset
+     * @param ?string $order
+     * @param ?string $id
+     * @param ?string $productId
+     * @param ?string $system
+     * @param ?string $release
+     * @param ?string $classCode
+     * @param ?ProductsProductClassificationsListSource $source
+     * @param ?CheckState $checkState
+     * @param ?string $completeness
+     * @param ?int $position
+     * @param ?string $createdAt
+     * @param ?string $updatedAt
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsProductClassificationsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $productId = null, ?string $system = null, ?string $release = null, ?string $classCode = null, ?ProductsProductClassificationsListSource $source = null, ?CheckState $checkState = null, ?string $completeness = null, ?int $position = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/product_classifications'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        if (!is_null($offset)) {
+            $apiParams['offset'] = $offset;
+        }
+
+        if (!is_null($order)) {
+            $apiParams['order'] = $order;
+        }
+
+        if (!is_null($id)) {
+            $apiParams['id'] = $id;
+        }
+
+        if (!is_null($productId)) {
+            $apiParams['product_id'] = $productId;
+        }
+
+        if (!is_null($system)) {
+            $apiParams['system'] = $system;
+        }
+
+        if (!is_null($release)) {
+            $apiParams['release'] = $release;
+        }
+
+        if (!is_null($classCode)) {
+            $apiParams['class_code'] = $classCode;
+        }
+
+        if (!is_null($source)) {
+            $apiParams['source'] = $source;
+        }
+
+        if (!is_null($checkState)) {
+            $apiParams['check_state'] = $checkState;
+        }
+
+        if (!is_null($completeness)) {
+            $apiParams['completeness'] = $completeness;
+        }
+
+        if (!is_null($position)) {
+            $apiParams['position'] = $position;
+        }
+
+        if (!is_null($createdAt)) {
+            $apiParams['created_at'] = $createdAt;
+        }
+
+        if (!is_null($updatedAt)) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Creates one product classification and answers 201 with the stored row,
+     * including the id and the timestamps the database filled in — a client
+     * never sends an id, it reads one back and uses it in the path of every later
+     * call.
+     *
+     * One classification of one product: a class of a standard (ETIM, ECLASS,
+     * UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any
+     * number of them — several standards side by side, next to its own
+     * categories and attributes (RAD-574). Every write that changes the class
+     * asks the classifications app and keeps the answer in `check_state` instead
+     * of refusing; giving a product a class resolves the values it already holds
+     * in that standard; `completeness` says how many of the class's features it
+     * fills. The classification values themselves are attributes of type
+     * `classification` in `attribute_values`.
+     *
+     * `product_id`, `system`, `class_code` are the only columns the database
+     * refuses the row without; everything else has a default or is nullable. A
+     * second row with the same `product_id`, `system`, `release` answers 409.
+     *
+     * @param string $classCode
+     * @param string $productId
+     * @param string $system
+     * @param ?int $position
+     * @param ?string $release
+     * @param ?ProductClassificationsSource $source
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsProductClassificationsCreate(string $classCode, string $productId, string $system, ?int $position = null, ?string $release = null, ?ProductClassificationsSource $source = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/product_classifications'
+        );
+
+        $apiParams = [];
+        $apiParams['class_code'] = $classCode;
+        $apiParams['product_id'] = $productId;
+        $apiParams['system'] = $system;
+
+        if (!is_null($position)) {
+            $apiParams['position'] = $position;
+        }
+
+        if (!is_null($release)) {
+            $apiParams['release'] = $release;
+        }
+
+        if (!is_null($source)) {
+            $apiParams['source'] = $source;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Deletes one product classification by id. It is a hard delete — the row
+     * is gone, and the answer is a confirmation rather than a result to branch
+     * on.
+     *
+     * Nothing in this schema references it, so nothing else changes.
+     *
+     * An id no product classification of this tenant carries answers 404; there
+     * is no 409, because every foreign key pointing at this entity resolves
+     * itself on delete rather than blocking one.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsProductClassificationsDelete(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/product_classifications/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Reads one product classification by its id — the whole row, every column,
+     * as it is stored.
+     *
+     * One classification of one product: a class of a standard (ETIM, ECLASS,
+     * UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any
+     * number of them — several standards side by side, next to its own
+     * categories and attributes (RAD-574). Every write that changes the class
+     * asks the classifications app and keeps the answer in `check_state` instead
+     * of refusing; giving a product a class resolves the values it already holds
+     * in that standard; `completeness` says how many of the class's features it
+     * fills. The classification values themselves are attributes of type
+     * `classification` in `attribute_values`.
+     *
+     * An id no product classification of this tenant carries answers 404, and so
+     * does one belonging to another tenant: row-level security makes that row
+     * invisible rather than forbidden. A malformed id answers 400 before the
+     * route is reached.
+     *
+     * Answered from the gateway's tenant cache for up to 30 minutes and dropped
+     * the moment this entity is written, because the data model changes weekly at
+     * most and every product page asks the same question.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsProductClassificationsGet(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/product_classifications/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Updates one product classification by id. A partial patch: the body names
+     * only the columns to change and every column it leaves out keeps its current
+     * value, so there is no read-modify-write and no way to blank a field by
+     * forgetting it.
+     *
+     * One classification of one product: a class of a standard (ETIM, ECLASS,
+     * UNSPSC, GS1 GPC, the tenant's own) in a release. A product carries any
+     * number of them — several standards side by side, next to its own
+     * categories and attributes (RAD-574). Every write that changes the class
+     * asks the classifications app and keeps the answer in `check_state` instead
+     * of refusing; giving a product a class resolves the values it already holds
+     * in that standard; `completeness` says how many of the class's features it
+     * fills. The classification values themselves are attributes of type
+     * `classification` in `attribute_values`.
+     *
+     * A body that names nothing writable is refused with 400 rather than answered
+     * as a no-op, an id nobody carries answers 404, and a value that collides on
+     * `product_id`, `system`, `release` answers 409.
+     *
+     * @param string $id
+     * @param ?string $classCode
+     * @param ?int $position
+     * @param ?string $productId
+     * @param ?string $release
+     * @param ?ProductClassificationsSource $source
+     * @param ?string $system
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsProductClassificationsUpdate(string $id, ?string $classCode = null, ?int $position = null, ?string $productId = null, ?string $release = null, ?ProductClassificationsSource $source = null, ?string $system = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/product_classifications/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($classCode)) {
+            $apiParams['class_code'] = $classCode;
+        }
+
+        if (!is_null($position)) {
+            $apiParams['position'] = $position;
+        }
+
+        if (!is_null($productId)) {
+            $apiParams['product_id'] = $productId;
+        }
+
+        if (!is_null($release)) {
+            $apiParams['release'] = $release;
+        }
+
+        if (!is_null($source)) {
+            $apiParams['source'] = $source;
+        }
+
+        if (!is_null($system)) {
+            $apiParams['system'] = $system;
         }
 
         $apiHeaders = [];
@@ -974,7 +1436,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/products/setup/{key}'
         );
 
@@ -1006,7 +1468,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [$key],
+            [(string) $key],
             '/v1/products/setup/{key}'
         );
 
@@ -1048,7 +1510,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [$code],
+            [(string) $code],
             '/v1/products/tax-classes/{code}/usage'
         );
 
@@ -1193,7 +1655,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/products/vocabularies/{name}'
         );
 
@@ -1239,7 +1701,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}'
         );
 
@@ -1284,7 +1746,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}'
         );
 
@@ -1334,6 +1796,7 @@ class Products extends Service
      * @param ?array $externalRefs
      * @param ?string $familyId
      * @param ?string $familyVariantId
+     * @param ?array $highlightAttributes
      * @param ?ProductsKind $kind
      * @param ?string $manufacturerId
      * @param ?string $parentId
@@ -1349,11 +1812,11 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsUpdate(string $id, ?array $attributeValues = null, ?array $baseValues = null, ?array $channelRelease = null, ?array $channels = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
+    public function productsUpdate(string $id, ?array $attributeValues = null, ?array $baseValues = null, ?array $channelRelease = null, ?array $channels = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, ?array $highlightAttributes = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $quantifiedAssociations = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}'
         );
 
@@ -1383,6 +1846,7 @@ class Products extends Service
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['family_id'] = $familyId;
         $apiParams['family_variant_id'] = $familyVariantId;
+        $apiParams['highlight_attributes'] = $highlightAttributes;
 
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
@@ -1434,7 +1898,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/attribute-value'
         );
 
@@ -1474,7 +1938,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/channels'
         );
 
@@ -1514,7 +1978,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/completeness'
         );
 
@@ -1554,7 +2018,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/copy'
         );
 
@@ -1596,7 +2060,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/family'
         );
 
@@ -1639,7 +2103,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/manufacturer'
         );
 
@@ -1674,7 +2138,7 @@ class Products extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/products/{id}/restore'
         );
 

@@ -133,7 +133,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/address-types/{id}'
         );
 
@@ -167,7 +167,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/address-types/{id}'
         );
 
@@ -209,7 +209,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/address-types/{id}'
         );
 
@@ -367,7 +367,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-event-kinds/{id}'
         );
 
@@ -401,7 +401,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-event-kinds/{id}'
         );
 
@@ -443,7 +443,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-event-kinds/{id}'
         );
 
@@ -603,7 +603,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-lifecycle-stages/{id}'
         );
 
@@ -638,7 +638,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-lifecycle-stages/{id}'
         );
 
@@ -680,7 +680,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-lifecycle-stages/{id}'
         );
 
@@ -838,7 +838,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-point-kinds/{id}'
         );
 
@@ -872,7 +872,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-point-kinds/{id}'
         );
 
@@ -914,7 +914,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact-point-kinds/{id}'
         );
 
@@ -1107,7 +1107,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/lifecycle-stages/{id}'
         );
 
@@ -1140,7 +1140,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/lifecycle-stages/{id}'
         );
 
@@ -1182,7 +1182,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/lifecycle-stages/{id}'
         );
 
@@ -1340,7 +1340,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/payment-terms/{id}'
         );
 
@@ -1373,7 +1373,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/payment-terms/{id}'
         );
 
@@ -1415,7 +1415,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/payment-terms/{id}'
         );
 
@@ -1526,7 +1526,7 @@ class CustomersValueLists extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/customers/vocabularies/{name}'
         );
 

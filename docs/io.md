@@ -112,6 +112,7 @@ sibling before a merge / content-hash delta into the target.
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | app | string |  |  |
+| dry_run | boolean | Parse and merge as for real, then roll back (PE-886). |  |
 | entity | string |  |  |
 | format | string |  | csv |
 | keys | array | Natural-key columns for upsert / delta. |  |
@@ -125,6 +126,31 @@ unlimited (reject-and-continue); `0` = fail-fast.
 sibling for diff + switch-over instead of writing live.
  | live |
 | vendor | string |  |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/io/imports/{id}/source
+```
+
+** Deletes the file an import read from storage. The job stays as
+history: its `progress` keeps `object_key` and gains
+`source_removed_at` and `source_removed_by`.
+
+Tenant-scoped: an id belonging to another tenant, or to a job that is
+not an import, answers `404`. While the job is `pending` or `running`
+the engine may still read the file, so the call answers `409`. Only a
+key under the tenant's own `io/<tenant>/` prefix is deleted.
+
+Repeating the call is harmless and answers the first removal; a file
+that is already gone counts as removed. Imports registered before the
+job recorded its `object_key` answer `422 no_object`.
+ **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The import job's id. |  |
 
 
 ```http request
@@ -245,6 +271,11 @@ POST https://api.revenexx.com/v1/io/profiles/{id}/run
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required**  |  |
+| dry_run | boolean | Import only (PE-886): parse, resolve and merge as for real,
+then roll back. The job reports its counts with
+`progress.dry_run: true`; `progress.warnings` lists what the
+profile should know without the job failing.
+ |  |
 | markets | array | Target market(s) the imported rows are assigned to (n:m).
 Overrides the profile's own `markets` for this run; an
 empty array means global (no assignment).

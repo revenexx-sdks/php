@@ -246,7 +246,7 @@ class DocumentsKinds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/documents/kinds/{id}'
         );
 
@@ -281,7 +281,7 @@ class DocumentsKinds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/documents/kinds/{id}'
         );
 
@@ -328,7 +328,7 @@ class DocumentsKinds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/documents/kinds/{id}'
         );
 
@@ -387,7 +387,7 @@ class DocumentsKinds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/documents/kinds/{id}/make-default'
         );
 
@@ -457,7 +457,7 @@ class DocumentsKinds extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/documents/vocabularies/{name}'
         );
 

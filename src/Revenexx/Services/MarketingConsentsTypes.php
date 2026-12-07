@@ -289,7 +289,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/consent-texts/{id}'
         );
 
@@ -317,7 +317,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/consent-texts/{id}'
         );
 
@@ -347,7 +347,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/consent-texts/{id}'
         );
 
@@ -380,7 +380,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/consent-texts/{id}/publish'
         );
 
@@ -412,7 +412,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/consent-texts/{id}/restore'
         );
 
@@ -732,7 +732,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscription-types/{id}'
         );
 
@@ -760,7 +760,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscription-types/{id}'
         );
 
@@ -797,7 +797,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscription-types/{id}'
         );
 
@@ -852,7 +852,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscription-types/{id}/archive'
         );
 
@@ -884,7 +884,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscription-types/{id}/restore'
         );
 
@@ -914,7 +914,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/subscription-types/{id}/unarchive'
         );
 
@@ -973,7 +973,7 @@ class MarketingConsentsTypes extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/marketing-consents/vocabularies/{name}'
         );
 

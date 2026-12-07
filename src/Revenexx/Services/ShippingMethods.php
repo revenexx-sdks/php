@@ -255,7 +255,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/methods/{id}'
         );
 
@@ -294,7 +294,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/methods/{id}'
         );
 
@@ -362,7 +362,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/shipping/methods/{id}'
         );
 
@@ -448,7 +448,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [$methodId],
+            [(string) $methodId],
             '/v1/shipping/methods/{method_id}/tiers'
         );
 
@@ -509,7 +509,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [$methodId],
+            [(string) $methodId],
             '/v1/shipping/methods/{method_id}/tiers'
         );
 
@@ -557,7 +557,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [$methodId],
+            [(string) $methodId],
             '/v1/shipping/methods/{method_id}/tiers'
         );
 
@@ -595,7 +595,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [$methodId],
+            [(string) $methodId],
             '/v1/shipping/methods/{method_id}/tiers/ladder'
         );
 
@@ -646,7 +646,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}', '{id}'],
-            [$methodId, $id],
+            [(string) $methodId, (string) $id],
             '/v1/shipping/methods/{method_id}/tiers/{id}'
         );
 
@@ -689,7 +689,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}', '{id}'],
-            [$methodId, $id],
+            [(string) $methodId, (string) $id],
             '/v1/shipping/methods/{method_id}/tiers/{id}'
         );
 
@@ -724,7 +724,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}', '{id}'],
-            [$methodId, $id],
+            [(string) $methodId, (string) $id],
             '/v1/shipping/methods/{method_id}/tiers/{id}'
         );
 
@@ -837,7 +837,7 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [$code],
+            [(string) $code],
             '/v1/shipping/tax-classes/{code}/usage'
         );
 

@@ -419,7 +419,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{templateId}'],
-            [$templateId],
+            [(string) $templateId],
             '/v1/apps/templates/{templateId}'
         );
 
@@ -480,7 +480,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}'
         );
 
@@ -508,7 +508,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}'
         );
 
@@ -556,7 +556,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}'
         );
 
@@ -660,7 +660,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/deployment'
         );
 
@@ -693,7 +693,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/deployments'
         );
 
@@ -741,7 +741,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/deployments'
         );
 
@@ -814,7 +814,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/deployments/duplicate'
         );
 
@@ -854,7 +854,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/deployments/template'
         );
 
@@ -895,7 +895,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/deployments/vcs'
         );
 
@@ -932,7 +932,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{deploymentId}'],
-            [$functionId, $deploymentId],
+            [(string) $functionId, (string) $deploymentId],
             '/v1/apps/{functionId}/deployments/{deploymentId}'
         );
 
@@ -962,7 +962,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{deploymentId}'],
-            [$functionId, $deploymentId],
+            [(string) $functionId, (string) $deploymentId],
             '/v1/apps/{functionId}/deployments/{deploymentId}'
         );
 
@@ -994,7 +994,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{deploymentId}'],
-            [$functionId, $deploymentId],
+            [(string) $functionId, (string) $deploymentId],
             '/v1/apps/{functionId}/deployments/{deploymentId}/download'
         );
 
@@ -1029,7 +1029,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{deploymentId}'],
-            [$functionId, $deploymentId],
+            [(string) $functionId, (string) $deploymentId],
             '/v1/apps/{functionId}/deployments/{deploymentId}/status'
         );
 
@@ -1060,7 +1060,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/executions'
         );
 
@@ -1103,7 +1103,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/executions'
         );
 
@@ -1157,7 +1157,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{executionId}'],
-            [$functionId, $executionId],
+            [(string) $functionId, (string) $executionId],
             '/v1/apps/{functionId}/executions/{executionId}'
         );
 
@@ -1187,7 +1187,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{executionId}'],
-            [$functionId, $executionId],
+            [(string) $functionId, (string) $executionId],
             '/v1/apps/{functionId}/executions/{executionId}'
         );
 
@@ -1218,7 +1218,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/marketplace-status'
         );
 
@@ -1247,7 +1247,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/publish'
         );
 
@@ -1278,7 +1278,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/publish'
         );
 
@@ -1309,7 +1309,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/releases'
         );
 
@@ -1343,7 +1343,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/releases/accept'
         );
 
@@ -1381,7 +1381,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/usage'
         );
 
@@ -1413,7 +1413,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/variables'
         );
 
@@ -1445,7 +1445,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}'],
-            [$functionId],
+            [(string) $functionId],
             '/v1/apps/{functionId}/variables'
         );
 
@@ -1481,7 +1481,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{variableId}'],
-            [$functionId, $variableId],
+            [(string) $functionId, (string) $variableId],
             '/v1/apps/{functionId}/variables/{variableId}'
         );
 
@@ -1511,7 +1511,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{variableId}'],
-            [$functionId, $variableId],
+            [(string) $functionId, (string) $variableId],
             '/v1/apps/{functionId}/variables/{variableId}'
         );
 
@@ -1544,7 +1544,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{functionId}', '{variableId}'],
-            [$functionId, $variableId],
+            [(string) $functionId, (string) $variableId],
             '/v1/apps/{functionId}/variables/{variableId}'
         );
 
@@ -1585,7 +1585,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/publish'
         );
 
@@ -1616,7 +1616,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/publish'
         );
 
@@ -1647,7 +1647,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/releases'
         );
 
@@ -1681,7 +1681,7 @@ class Apps extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [$siteId],
+            [(string) $siteId],
             '/v1/sites/{siteId}/releases/accept'
         );
 

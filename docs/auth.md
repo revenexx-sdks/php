@@ -47,7 +47,7 @@ POST https://api.revenexx.com/v1/auth/logout
 GET https://api.revenexx.com/v1/auth/session
 ```
 
-** The person behind the access token, as the role provider answers them now, with the tenant, client, subject type, principal and when the sign-in ends. **
+** The person behind the access token, as the role provider answers them now, with the tenant, client, subject type, principal and when the sign-in ends (`expires_at`; null for a client without an absolute lifetime, whose sign-in ends only unused, signed out or revoked). **
 
 
 ```http request
@@ -67,7 +67,7 @@ GET https://api.revenexx.com/v1/auth/tenants/{slug}
 POST https://api.revenexx.com/v1/auth/token
 ```
 
-** Rotates the refresh token and answers a new pair, after the role provider confirms the session still stands. A refresh token presented a second time revokes the whole sign-in (`refresh_token_reused`); an ended session (the role provider answers 401) answers 401 `session_invalid`; any other refusal of the session check answers 503 `session_check_failed` and keeps the sign-in, so try again later; a client the tenant blocked answers 403 `client_not_active`. Rate-limited per IP, apart from sign-in. **
+** Rotates the refresh token and answers a new pair, after the role provider confirms the session still stands. A refresh token presented a second time revokes the whole sign-in (`refresh_token_reused`); an ended session (the role provider answers 401) answers 401 `session_invalid`; any other refusal of the session check answers 503 `session_check_failed` and keeps the sign-in, so try again later; a client the tenant blocked answers 403 `client_not_active`. Every refresh renews the sign-in for the client's idle lifetime; it ends at the client's absolute lifetime (90 days unless its register entry sets another, or none), or earlier when the role provider's session ends. Rate-limited per IP, apart from sign-in. **
 
 ### Parameters
 

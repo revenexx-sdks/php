@@ -168,7 +168,7 @@ class JourneysTemplates extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [$code],
+            [(string) $code],
             '/v1/journeys/templates/{code}/copy'
         );
 
@@ -200,7 +200,7 @@ class JourneysTemplates extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/templates/{id}'
         );
 

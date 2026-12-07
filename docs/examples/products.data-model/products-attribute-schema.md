@@ -21,5 +21,8 @@ $result = $productsDataModel->productsAttributeSchema(
     entityRef: 'brand', // optional
     locale: 'de', // optional
     channel: 'b2b', // optional
-    kind: ProductsListKind::SIMPLE() // optional
+    kind: ProductsListKind::SIMPLE(), // optional
+    system: 'ETIM', // optional
+    classCode: 'EC000062', // optional
+    release: '10.0' // optional
 );```

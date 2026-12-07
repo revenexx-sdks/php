@@ -114,7 +114,7 @@ class LoyaltyPoints extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/point-ledger/{id}'
         );
 

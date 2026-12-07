@@ -161,7 +161,7 @@ class AdsRules extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/conversion-rules/{id}'
         );
 
@@ -187,7 +187,7 @@ class AdsRules extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/conversion-rules/{id}'
         );
 
@@ -222,7 +222,7 @@ class AdsRules extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/conversion-rules/{id}'
         );
 

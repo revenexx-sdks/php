@@ -158,7 +158,7 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/comments'
         );
 
@@ -194,7 +194,7 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/comments'
         );
 
@@ -234,7 +234,7 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [$pageId, $uuid],
+            [(string) $pageId, (string) $uuid],
             '/v1/pages/editor/{page_id}/comments/{uuid}'
         );
 
@@ -272,7 +272,7 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [$pageId, $uuid],
+            [(string) $pageId, (string) $uuid],
             '/v1/pages/editor/{page_id}/comments/{uuid}'
         );
 
@@ -313,7 +313,7 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [$pageId, $uuid],
+            [(string) $pageId, (string) $uuid],
             '/v1/pages/editor/{page_id}/comments/{uuid}/resolve'
         );
 
@@ -349,7 +349,7 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [$pageId, $uuid],
+            [(string) $pageId, (string) $uuid],
             '/v1/pages/editor/{page_id}/comments/{uuid}/toggle-task'
         );
 
@@ -389,7 +389,7 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [$pageId, $uuid],
+            [(string) $pageId, (string) $uuid],
             '/v1/pages/editor/{page_id}/comments/{uuid}/unresolve'
         );
 

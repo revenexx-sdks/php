@@ -25,7 +25,7 @@ POST https://api.revenexx.com/v1/sales-reps/my/acting/leave
 GET https://api.revenexx.com/v1/sales-reps/my/customers
 ```
 
-** Every customer the signed-in rep carries, in the order the coverage was recorded, each with the role the rep has there, whether they are the responsible rep, and who the customer is as the customers app answers it. Exactly the rep's own coverage: a customer the rep does not carry is absent rather than refused, and another rep's worklist cannot be read here at all. Paged 50 at a time at most. **
+** Every customer in the signed-in sales user's reach for `revenexx.customers.organizations.read` (the narrowest scope of their roles when they do not hold it): with `own` the customers they carry, in the order the coverage was recorded; with `team` the customers every member of their team carries (only their own without a team); with `all` every customer, as the customers app lists them. Each item says whether the person carries it themselves, the role they have there, whether they are the responsible rep, and who the customer is as the customers app answers it. A customer out of reach is absent rather than refused. `scope` says which reach this page was read with. Paged 50 at a time at most. **
 
 ### Parameters
 
@@ -39,7 +39,7 @@ GET https://api.revenexx.com/v1/sales-reps/my/customers
 GET https://api.revenexx.com/v1/sales-reps/my/customers/{organization_id}/contacts
 ```
 
-** The contacts of one customer the rep carries, as the customers app answers them — the list a rep picks whom to act as from. A customer the rep does not carry is a 404, whether it exists or not. **
+** The contacts of one customer in the sales user's reach for `revenexx.customers.contacts.read`, as the customers app answers them — the list a sales user picks whom to act as from. A customer out of reach is a 404, whether it exists or not. **
 
 ### Parameters
 
@@ -54,7 +54,7 @@ GET https://api.revenexx.com/v1/sales-reps/my/customers/{organization_id}/contac
 POST https://api.revenexx.com/v1/sales-reps/my/customers/{organization_id}/contacts/{contact_id}/act
 ```
 
-** Hand the signed-in rep a buyer session for one person of a customer they carry, and answer the shop address that opens it. In this order: the rep has to be allowed to act (`may_act_for_buyers`), carry the customer, and the person has to belong to it; then the log entry is recorded (rep, customer, person, start, reason), and only then is the buyer session minted through the customers app's hand-off — so a session nobody can attribute never exists. A refused mint closes the entry at once. One handover per rep is open at a time: a new one ends the one before. The answer's `url` is the sign-in link page of the storefront serving the buyer's market (the tenant's storefronts in Experience Studio, at the page their theme declares; the setting `act_link_url` overrides it) carrying the sign-in secret, the landing the tenant chose (`act_landing`: `home` or `quick_order`), the entry's id as `acting`, and the market, locale and currency matching the buyer's language and country. ⚠ `url` is a credential for one hour and one use: hand it to the rep's browser, never log it. **
+** Hand the signed-in rep a buyer session for one person of a customer they carry, and answer the shop address that opens it. In this order: one of the sales user's roles has to grant `revenexx.sales_reps.act_for_buyer`, the customer has to be within that key's reach (the customers they carry, their team's, or all), and the person has to belong to it; then the log entry is recorded (rep, customer, person, start, reason), and only then is the buyer session minted through the customers app's hand-off — so a session nobody can attribute never exists. A refused mint closes the entry at once. One handover per rep is open at a time: a new one ends the one before. The answer's `url` is the sign-in link page of the storefront serving the buyer's market (the tenant's storefronts in Experience Studio, at the page their theme declares; the setting `act_link_url` overrides it) carrying the sign-in secret, the landing the tenant chose (`act_landing`: `home` or `quick_order`), the entry's id as `acting`, and the market, locale and currency matching the buyer's language and country. ⚠ `url` is a credential for one hour and one use: hand it to the rep's browser, never log it. **
 
 ### Parameters
 
@@ -90,7 +90,7 @@ GET https://api.revenexx.com/v1/sales-reps/my/reps
 POST https://api.revenexx.com/v1/sales-reps/principal/resolve
 ```
 
-** The capability the API gateway calls to turn `X-Revenexx-Principal: rep:<code>` into the caller it forwards (this app is the role provider for subject `sales_rep`). Sent `{rep_code}`, it answers the rep: `active` is true only for a rep the merchant has not deactivated, and the gateway refuses an inactive one before any app runs. `permissions` is empty — a rep holds no permission of the ledger yet — and `see_all_customers` is false: which customers a rep covers is this app's lookup, never a header. The code is composed (Unicode NFC) before it is compared, as the stored code is. **
+** The capability the API gateway calls to turn `X-Revenexx-Principal: rep:<code>` into the caller it forwards (this app is the role provider for subject `sales_user`). Sent `{rep_code}`, it answers the person in the shape every role provider answers (ADR-0148 §22): `active` is true only for a sales user the merchant has not deactivated, and the gateway refuses an inactive one before any app runs. `permissions` is the union of the keys of the person's active roles; `roles` names those roles; `scope` maps each key to how far it reaches (`own`, `team`, `all` — the widest among the roles granting it), with `default` the narrowest of the person's roles and `team` their team code; `limits` holds each limit at the highest value a role states. The gateway asks on every call (30 seconds cached), so a change takes effect within half a minute. An inactive sales user holds nothing. The code is composed (Unicode NFC) before it is compared, as the stored code is. **
 
 ### Parameters
 

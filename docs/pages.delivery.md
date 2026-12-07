@@ -99,3 +99,10 @@ GET https://api.revenexx.com/v1/pages/delivery/template
 | type | string | The kind of record: `product`, `category`, … |  |
 | id | string | The record's id in the app that owns it. |  |
 
+
+```http request
+GET https://api.revenexx.com/v1/pages/delivery/version
+```
+
+** One value that changes after every write that could change what the other delivery reads answer: a publish, a page hidden or deleted, a menu, a library item, a site setting or a template assignment written. A storefront that keeps delivery answers in its own memory polls this every few seconds and drops them when the value changes. Editor steps short of publishing leave it as it was. `"0"` until the tenant first wrote anything. **
+

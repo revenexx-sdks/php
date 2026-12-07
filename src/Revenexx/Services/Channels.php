@@ -486,7 +486,7 @@ class Channels extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/channels/types/{id}'
         );
 
@@ -528,7 +528,7 @@ class Channels extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/channels/types/{id}'
         );
 
@@ -580,7 +580,7 @@ class Channels extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/channels/types/{id}'
         );
 
@@ -729,7 +729,7 @@ class Channels extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/channels/vocabularies/{name}'
         );
 
@@ -776,7 +776,7 @@ class Channels extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/channels/{id}'
         );
 
@@ -814,7 +814,7 @@ class Channels extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/channels/{id}'
         );
 
@@ -866,7 +866,7 @@ class Channels extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/channels/{id}'
         );
 

@@ -164,7 +164,7 @@ class MarketingConsentsEvidence extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/consent-events/{id}'
         );
 
@@ -193,7 +193,7 @@ class MarketingConsentsEvidence extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/marketing-consents/contacts/{contact_id}'
         );
 
@@ -226,7 +226,7 @@ class MarketingConsentsEvidence extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/marketing-consents/contacts/{contact_id}/erase'
         );
 
@@ -258,7 +258,7 @@ class MarketingConsentsEvidence extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/marketing-consents/contacts/{contact_id}/export'
         );
 
@@ -442,7 +442,7 @@ class MarketingConsentsEvidence extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/marketing-consents/imports/{id}'
         );
 

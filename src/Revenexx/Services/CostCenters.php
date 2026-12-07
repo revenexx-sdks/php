@@ -67,7 +67,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/budget-changes/{id}'
         );
 
@@ -221,7 +221,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/budgets/{id}'
         );
 
@@ -257,7 +257,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/budgets/{id}'
         );
 
@@ -317,7 +317,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/budgets/{id}/adjust'
         );
 
@@ -351,7 +351,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/budgets/{id}/discard'
         );
 
@@ -536,7 +536,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/contact-limits/{id}'
         );
 
@@ -562,7 +562,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/contact-limits/{id}'
         );
 
@@ -592,7 +592,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/contact-limits/{id}'
         );
 
@@ -739,7 +739,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/cost-centers/{id}'
         );
 
@@ -765,7 +765,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/cost-centers/{id}'
         );
 
@@ -803,7 +803,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/cost-centers/{id}'
         );
 
@@ -860,7 +860,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/cost-centers/{id}/archive'
         );
 
@@ -892,7 +892,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/cost-centers/{id}/consume'
         );
 
@@ -1158,7 +1158,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/restrictions/{id}'
         );
 
@@ -1184,7 +1184,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/restrictions/{id}'
         );
 
@@ -1214,7 +1214,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/cost-centers/restrictions/{id}'
         );
 
@@ -1319,7 +1319,7 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/cost-centers/vocabularies/{name}'
         );
 

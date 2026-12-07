@@ -134,7 +134,7 @@ class JourneysEnrollments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/enrollments/{id}'
         );
 
@@ -161,7 +161,7 @@ class JourneysEnrollments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/enrollments/{id}/exit'
         );
 

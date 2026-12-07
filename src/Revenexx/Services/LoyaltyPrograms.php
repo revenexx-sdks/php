@@ -297,7 +297,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}'
         );
 
@@ -323,7 +323,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}'
         );
 
@@ -363,7 +363,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}'
         );
 
@@ -446,7 +446,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}/checklist'
         );
 
@@ -476,7 +476,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}/figures'
         );
 
@@ -513,7 +513,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}/near-next-tier'
         );
 
@@ -564,7 +564,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}/open-period'
         );
 
@@ -616,7 +616,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}/preview'
         );
 
@@ -653,7 +653,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}/restore'
         );
 
@@ -685,7 +685,7 @@ class LoyaltyPrograms extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/loyalty/programs/{id}/start'
         );
 

@@ -291,7 +291,7 @@ class AdsAccounts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/accounts/{id}'
         );
 
@@ -317,7 +317,7 @@ class AdsAccounts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/accounts/{id}'
         );
 
@@ -358,7 +358,7 @@ class AdsAccounts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/accounts/{id}'
         );
 
@@ -436,7 +436,7 @@ class AdsAccounts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/accounts/{id}/restore'
         );
 
@@ -466,7 +466,7 @@ class AdsAccounts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/accounts/{id}/status'
         );
 

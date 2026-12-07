@@ -286,7 +286,7 @@ class InventoriesLocations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/locations/{id}'
         );
 
@@ -325,7 +325,7 @@ class InventoriesLocations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/locations/{id}'
         );
 
@@ -372,7 +372,7 @@ class InventoriesLocations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/inventories/locations/{id}'
         );
 

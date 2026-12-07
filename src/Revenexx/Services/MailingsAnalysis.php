@@ -79,7 +79,7 @@ class MailingsAnalysis extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/clicks/{id}'
         );
 
@@ -181,7 +181,7 @@ class MailingsAnalysis extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/engagements/{id}'
         );
 
@@ -211,7 +211,7 @@ class MailingsAnalysis extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/clicks'
         );
 
@@ -245,7 +245,7 @@ class MailingsAnalysis extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/stats'
         );
 
@@ -275,7 +275,7 @@ class MailingsAnalysis extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/mailings/{id}/timeline'
         );
 
@@ -383,7 +383,7 @@ class MailingsAnalysis extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/mailings/stats/{id}'
         );
 

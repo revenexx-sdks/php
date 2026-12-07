@@ -6,6 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
+use Revenexx\Enums\RepMfaFactor;
 
 final class SalesRepsSignInTest extends TestCase
 {

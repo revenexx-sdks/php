@@ -157,7 +157,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contact_events/{id}'
         );
 
@@ -183,9 +183,9 @@ class CustomersContacts extends Service
      * is every application waiting for a decision. Every column is a filter —
      * `external_user_id` in particular is how a storefront turns a platform auth
      * id back into a customer — and the page is `limit`/`offset`/`order`. A
-     * SALES REP is answered only the contacts of the organizations they cover:
-     * any other contact is absent from a list and its total, and a 404 at its
-     * address.
+     * SALES USER is answered only the contacts of the organizations in their data
+     * scope for `revenexx.customers.contacts.read`: any other contact is absent
+     * from a list and its total, and a 404 at its address.
      *
      * @param ?string $id
      * @param ?string $organizationId
@@ -575,7 +575,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/events'
         );
 
@@ -630,7 +630,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/identity'
         );
 
@@ -669,7 +669,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/invite'
         );
 
@@ -704,7 +704,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/permissions'
         );
 
@@ -740,7 +740,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/registration/approve'
         );
 
@@ -778,7 +778,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/registration/reject'
         );
 
@@ -812,7 +812,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/reinvite'
         );
 
@@ -848,7 +848,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/restore-access'
         );
 
@@ -884,7 +884,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/customers/contacts/{contact_id}/revoke-access'
         );
 
@@ -930,7 +930,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contacts/{id}'
         );
 
@@ -954,9 +954,10 @@ class CustomersContacts extends Service
      * the same company are two contacts sharing an `organization_id`. One person
      * by id. What they are ALLOWED to do is not in here: permissions are derived
      * from `role` at read time and answered by `GET
-     * /customers/contacts/{contact_id}/permissions`. A SALES REP is answered only
-     * the contacts of the organizations they cover: any other contact is absent
-     * from a list and its total, and a 404 at its address.
+     * /customers/contacts/{contact_id}/permissions`. A SALES USER is answered
+     * only the contacts of the organizations in their data scope for
+     * `revenexx.customers.contacts.read`: any other contact is absent from a list
+     * and its total, and a 404 at its address.
      *
      * @param string $id
      * @throws RevenexxException
@@ -966,7 +967,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contacts/{id}'
         );
 
@@ -1018,7 +1019,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contacts/{id}'
         );
 
@@ -1083,7 +1084,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contacts/{id}/erase'
         );
 
@@ -1114,7 +1115,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/customers/contacts/{id}/restore'
         );
 
@@ -1153,7 +1154,7 @@ class CustomersContacts extends Service
     {
         $apiPath = str_replace(
             ['{organization_id}'],
-            [$organizationId],
+            [(string) $organizationId],
             '/v1/customers/organizations/{organization_id}/events'
         );
 

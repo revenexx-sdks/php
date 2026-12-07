@@ -49,6 +49,10 @@ $result = $punchout->punchoutAccountsCreate(
     name: '',
     protocol: '',
     authStrategy: '', // optional
+    classificationTarget: [
+        'release' => '9.0',
+        'system' => 'ETIM'
+    ], // optional
     credentialDomain: '', // optional
     credentialIdentity: '', // optional
     credentialSecret: '', // optional
@@ -151,6 +155,10 @@ $result = $punchout->punchoutAccountsUpdate(
     id: '',
     authStrategy: '', // optional
     channelCode: '', // optional
+    classificationTarget: [
+        'release' => '9.0',
+        'system' => 'ETIM'
+    ], // optional
     code: '', // optional
     credentialDomain: '', // optional
     credentialIdentity: '', // optional

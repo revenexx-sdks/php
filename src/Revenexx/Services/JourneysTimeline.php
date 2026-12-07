@@ -104,7 +104,7 @@ class JourneysTimeline extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/journeys/enrollment-events/{id}'
         );
 

@@ -141,7 +141,7 @@ class AdsLinks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/campaign-links/{id}'
         );
 
@@ -167,7 +167,7 @@ class AdsLinks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/campaign-links/{id}'
         );
 
@@ -201,7 +201,7 @@ class AdsLinks extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/campaign-links/{id}'
         );
 

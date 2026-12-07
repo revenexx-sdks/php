@@ -6,16 +6,17 @@ use JsonSerializable;
 
 class PrincipalResolutionPermissions implements JsonSerializable
 {
-    private static PrincipalResolutionPermissions $CATALOGREAD;
-    private static PrincipalResolutionPermissions $CARTSMANAGE;
-    private static PrincipalResolutionPermissions $ORDERSCREATE;
-    private static PrincipalResolutionPermissions $ORDERSREQUEST;
-    private static PrincipalResolutionPermissions $ORDERSAPPROVE;
-    private static PrincipalResolutionPermissions $ORDERSREAD;
-    private static PrincipalResolutionPermissions $ADDRESSESMANAGE;
-    private static PrincipalResolutionPermissions $CONTACTSREAD;
-    private static PrincipalResolutionPermissions $CONTACTSMANAGE;
-    private static PrincipalResolutionPermissions $ORGANIZATIONMANAGE;
+    private static PrincipalResolutionPermissions $REVENEXXPRICESREAD;
+    private static PrincipalResolutionPermissions $REVENEXXCARTSMANAGE;
+    private static PrincipalResolutionPermissions $REVENEXXORDERLISTSMANAGE;
+    private static PrincipalResolutionPermissions $REVENEXXORDERSCREATE;
+    private static PrincipalResolutionPermissions $REVENEXXORDERSREQUEST;
+    private static PrincipalResolutionPermissions $REVENEXXORDERSAPPROVE;
+    private static PrincipalResolutionPermissions $REVENEXXORDERSREAD;
+    private static PrincipalResolutionPermissions $REVENEXXCUSTOMERSADDRESSESMANAGE;
+    private static PrincipalResolutionPermissions $REVENEXXCUSTOMERSCONTACTSREAD;
+    private static PrincipalResolutionPermissions $REVENEXXCUSTOMERSCONTACTSMANAGE;
+    private static PrincipalResolutionPermissions $REVENEXXCUSTOMERSORGANIZATIONSMANAGE;
 
     private string $value;
 
@@ -34,74 +35,81 @@ class PrincipalResolutionPermissions implements JsonSerializable
         return $this->value;
     }
 
-    public static function CATALOGREAD(): PrincipalResolutionPermissions
+    public static function REVENEXXPRICESREAD(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$CATALOGREAD)) {
-            self::$CATALOGREAD = new PrincipalResolutionPermissions('catalog.read');
+        if (!isset(self::$REVENEXXPRICESREAD)) {
+            self::$REVENEXXPRICESREAD = new PrincipalResolutionPermissions('revenexx.prices.read');
         }
-        return self::$CATALOGREAD;
+        return self::$REVENEXXPRICESREAD;
     }
-    public static function CARTSMANAGE(): PrincipalResolutionPermissions
+    public static function REVENEXXCARTSMANAGE(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$CARTSMANAGE)) {
-            self::$CARTSMANAGE = new PrincipalResolutionPermissions('carts.manage');
+        if (!isset(self::$REVENEXXCARTSMANAGE)) {
+            self::$REVENEXXCARTSMANAGE = new PrincipalResolutionPermissions('revenexx.carts.manage');
         }
-        return self::$CARTSMANAGE;
+        return self::$REVENEXXCARTSMANAGE;
     }
-    public static function ORDERSCREATE(): PrincipalResolutionPermissions
+    public static function REVENEXXORDERLISTSMANAGE(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$ORDERSCREATE)) {
-            self::$ORDERSCREATE = new PrincipalResolutionPermissions('orders.create');
+        if (!isset(self::$REVENEXXORDERLISTSMANAGE)) {
+            self::$REVENEXXORDERLISTSMANAGE = new PrincipalResolutionPermissions('revenexx.orderlists.manage');
         }
-        return self::$ORDERSCREATE;
+        return self::$REVENEXXORDERLISTSMANAGE;
     }
-    public static function ORDERSREQUEST(): PrincipalResolutionPermissions
+    public static function REVENEXXORDERSCREATE(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$ORDERSREQUEST)) {
-            self::$ORDERSREQUEST = new PrincipalResolutionPermissions('orders.request');
+        if (!isset(self::$REVENEXXORDERSCREATE)) {
+            self::$REVENEXXORDERSCREATE = new PrincipalResolutionPermissions('revenexx.orders.create');
         }
-        return self::$ORDERSREQUEST;
+        return self::$REVENEXXORDERSCREATE;
     }
-    public static function ORDERSAPPROVE(): PrincipalResolutionPermissions
+    public static function REVENEXXORDERSREQUEST(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$ORDERSAPPROVE)) {
-            self::$ORDERSAPPROVE = new PrincipalResolutionPermissions('orders.approve');
+        if (!isset(self::$REVENEXXORDERSREQUEST)) {
+            self::$REVENEXXORDERSREQUEST = new PrincipalResolutionPermissions('revenexx.orders.request');
         }
-        return self::$ORDERSAPPROVE;
+        return self::$REVENEXXORDERSREQUEST;
     }
-    public static function ORDERSREAD(): PrincipalResolutionPermissions
+    public static function REVENEXXORDERSAPPROVE(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$ORDERSREAD)) {
-            self::$ORDERSREAD = new PrincipalResolutionPermissions('orders.read');
+        if (!isset(self::$REVENEXXORDERSAPPROVE)) {
+            self::$REVENEXXORDERSAPPROVE = new PrincipalResolutionPermissions('revenexx.orders.approve');
         }
-        return self::$ORDERSREAD;
+        return self::$REVENEXXORDERSAPPROVE;
     }
-    public static function ADDRESSESMANAGE(): PrincipalResolutionPermissions
+    public static function REVENEXXORDERSREAD(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$ADDRESSESMANAGE)) {
-            self::$ADDRESSESMANAGE = new PrincipalResolutionPermissions('addresses.manage');
+        if (!isset(self::$REVENEXXORDERSREAD)) {
+            self::$REVENEXXORDERSREAD = new PrincipalResolutionPermissions('revenexx.orders.read');
         }
-        return self::$ADDRESSESMANAGE;
+        return self::$REVENEXXORDERSREAD;
     }
-    public static function CONTACTSREAD(): PrincipalResolutionPermissions
+    public static function REVENEXXCUSTOMERSADDRESSESMANAGE(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$CONTACTSREAD)) {
-            self::$CONTACTSREAD = new PrincipalResolutionPermissions('contacts.read');
+        if (!isset(self::$REVENEXXCUSTOMERSADDRESSESMANAGE)) {
+            self::$REVENEXXCUSTOMERSADDRESSESMANAGE = new PrincipalResolutionPermissions('revenexx.customers.addresses.manage');
         }
-        return self::$CONTACTSREAD;
+        return self::$REVENEXXCUSTOMERSADDRESSESMANAGE;
     }
-    public static function CONTACTSMANAGE(): PrincipalResolutionPermissions
+    public static function REVENEXXCUSTOMERSCONTACTSREAD(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$CONTACTSMANAGE)) {
-            self::$CONTACTSMANAGE = new PrincipalResolutionPermissions('contacts.manage');
+        if (!isset(self::$REVENEXXCUSTOMERSCONTACTSREAD)) {
+            self::$REVENEXXCUSTOMERSCONTACTSREAD = new PrincipalResolutionPermissions('revenexx.customers.contacts.read');
         }
-        return self::$CONTACTSMANAGE;
+        return self::$REVENEXXCUSTOMERSCONTACTSREAD;
     }
-    public static function ORGANIZATIONMANAGE(): PrincipalResolutionPermissions
+    public static function REVENEXXCUSTOMERSCONTACTSMANAGE(): PrincipalResolutionPermissions
     {
-        if (!isset(self::$ORGANIZATIONMANAGE)) {
-            self::$ORGANIZATIONMANAGE = new PrincipalResolutionPermissions('organization.manage');
+        if (!isset(self::$REVENEXXCUSTOMERSCONTACTSMANAGE)) {
+            self::$REVENEXXCUSTOMERSCONTACTSMANAGE = new PrincipalResolutionPermissions('revenexx.customers.contacts.manage');
         }
-        return self::$ORGANIZATIONMANAGE;
+        return self::$REVENEXXCUSTOMERSCONTACTSMANAGE;
+    }
+    public static function REVENEXXCUSTOMERSORGANIZATIONSMANAGE(): PrincipalResolutionPermissions
+    {
+        if (!isset(self::$REVENEXXCUSTOMERSORGANIZATIONSMANAGE)) {
+            self::$REVENEXXCUSTOMERSORGANIZATIONSMANAGE = new PrincipalResolutionPermissions('revenexx.customers.organizations.manage');
+        }
+        return self::$REVENEXXCUSTOMERSORGANIZATIONSMANAGE;
     }
 }

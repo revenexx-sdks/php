@@ -183,7 +183,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/history'
         );
 
@@ -221,7 +221,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/last-changed'
         );
 
@@ -255,7 +255,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/mutation-status'
         );
 
@@ -302,7 +302,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/mutations'
         );
 
@@ -343,7 +343,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/preview-grant'
         );
 
@@ -390,7 +390,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/publish'
         );
 
@@ -428,7 +428,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/revert'
         );
 
@@ -462,7 +462,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/schedule'
         );
 
@@ -508,7 +508,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/state'
         );
 
@@ -545,7 +545,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/take-ownership'
         );
 
@@ -584,7 +584,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/templates'
         );
 
@@ -629,7 +629,7 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [$pageId],
+            [(string) $pageId],
             '/v1/pages/editor/{page_id}/unschedule'
         );
 

@@ -355,7 +355,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/items/{id}'
         );
 
@@ -408,7 +408,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/items/{id}'
         );
 
@@ -605,7 +605,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/kinds/{id}'
         );
 
@@ -641,7 +641,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/kinds/{id}'
         );
 
@@ -689,7 +689,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/kinds/{id}'
         );
 
@@ -758,7 +758,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/kinds/{id}/make-default'
         );
 
@@ -793,7 +793,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/orderlists/preferences/{contact_id}'
         );
 
@@ -826,7 +826,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [$contactId],
+            [(string) $contactId],
             '/v1/orderlists/preferences/{contact_id}'
         );
 
@@ -960,7 +960,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [$name],
+            [(string) $name],
             '/v1/orderlists/vocabularies/{name}'
         );
 
@@ -1000,7 +1000,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/{id}'
         );
 
@@ -1034,7 +1034,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/{id}'
         );
 
@@ -1078,7 +1078,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/{id}'
         );
 
@@ -1170,7 +1170,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/{id}/cart'
         );
 
@@ -1219,7 +1219,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/orderlists/{id}/transfer-owner'
         );
 
@@ -1285,7 +1285,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/orderlists/{list_id}/items'
         );
 
@@ -1446,7 +1446,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/orderlists/{list_id}/items'
         );
 
@@ -1519,7 +1519,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [$listId],
+            [(string) $listId],
             '/v1/orderlists/{list_id}/items'
         );
 
@@ -1558,7 +1558,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [$listId, $id],
+            [(string) $listId, (string) $id],
             '/v1/orderlists/{list_id}/items/{id}'
         );
 
@@ -1594,7 +1594,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [$listId, $id],
+            [(string) $listId, (string) $id],
             '/v1/orderlists/{list_id}/items/{id}'
         );
 
@@ -1653,7 +1653,7 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [$listId, $id],
+            [(string) $listId, (string) $id],
             '/v1/orderlists/{list_id}/items/{id}'
         );
 

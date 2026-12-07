@@ -145,7 +145,7 @@ class AdsConversions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/conversions/{id}'
         );
 
@@ -174,7 +174,7 @@ class AdsConversions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/conversions/{id}/result'
         );
 
@@ -214,7 +214,7 @@ class AdsConversions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/conversions/{id}/retry'
         );
 

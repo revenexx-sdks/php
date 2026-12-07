@@ -146,7 +146,7 @@ class AdsFeeds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/feed-refs/{id}'
         );
 
@@ -172,7 +172,7 @@ class AdsFeeds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/feed-refs/{id}'
         );
 
@@ -205,7 +205,7 @@ class AdsFeeds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [$id],
+            [(string) $id],
             '/v1/ads/feed-refs/{id}'
         );
 
