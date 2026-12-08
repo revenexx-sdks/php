@@ -343,7 +343,6 @@ final class CustomersContactsTest extends TestCase
 
         $response = $this->customersContacts->customersOrganizationsEventsCreate(
             "",
-            "",
             "Called about the annual requirement"
         );
 

@@ -37,11 +37,11 @@ class Client
      */
     protected array $headers = [
         'content-type' => '',
-        'user-agent' => 'RevenexxPHPSDK/0.9.0 ()',
+        'user-agent' => 'RevenexxPHPSDK/0.10.0 ()',
         'x-sdk-name' => 'Revenexx PHP',
         'x-sdk-platform' => '',
         'x-sdk-language' => 'php',
-        'x-sdk-version' => '0.9.0',
+        'x-sdk-version' => '0.10.0',
     ];
 
     /**
@@ -388,7 +388,7 @@ class Client
     {
         return [
             'name' => 'Revenexx PHP',
-            'version' => '0.9.0',
+            'version' => '0.10.0',
             'language' => 'php',
             'generator' => 'revenexx/sdk-generator',
             'generatorUrl' => 'https://github.com/revenexx/sdk-generator',

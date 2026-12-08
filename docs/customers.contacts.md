@@ -351,16 +351,16 @@ POST https://api.revenexx.com/v1/customers/contacts/{id}/restore
 POST https://api.revenexx.com/v1/customers/organizations/{organization_id}/events
 ```
 
-** Same row as the contact route, reached from the organization. 'contact_id' is required and must belong to THIS organization — the picker offering the contacts is not filtered, so the membership check here is what stops a call with one company being filed under someone else's person. **
+** Same row as the contact route, reached from the organization. With 'contact_id' the entry is filed under that person, who must belong to THIS organization — the picker offering the contacts is not filtered, so the membership check here is what stops a call with one company being filed under someone else's person. Without 'contact_id' the entry is on the company alone and names no person: a message to a whole company, for instance (7.1.0). **
 
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| organization_id | string | **Required** The company the entry is filed under. The `contact_id` in the body has to belong to it. |  |
+| organization_id | string | **Required** The company the entry is filed under. A `contact_id` in the body has to belong to it. |  |
 | actor | string | Who logged it (operator id or email). Free text; this app does not resolve it. |  |
 | assignee | string | Who does the follow-up — a name or a sales-rep code, as the caller names them. Free text; this app does not resolve it. |  |
-| contact_id | string | The person dealt with. Must be a contact of this organization. |  |
+| contact_id | string | The person dealt with. Must be a contact of this organization. Absent or null: an entry on the company alone. |  |
 | due_at | string | When the follow-up is due. Makes the entry a follow-up: it is listed under Follow-ups until POST /customers/contact_events/{id}/done. Null or absent: a plain entry. |  |
 | kind | string | What happened. 'system' is deliberately NOT accepted — those rows are the registration decision trail and are written by the approve/reject routes. Default 'note'. |  |
 | note | string | The long form. Stored inside the event payload as `note`, not as a column of its own. |  |

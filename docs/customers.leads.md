@@ -12,7 +12,7 @@ POST https://api.revenexx.com/v1/customers/consent-mirror/run
 POST https://api.revenexx.com/v1/customers/contacts/{contact_id}/handover
 ```
 
-** Names the sales rep who owns the person (`owner_id`, a rep CODE of the sales-reps app) and files a task for that rep on the person's timeline — the Cockpit's "An Vertrieb übergeben". The stage is left alone: accepting the lead is the rep's own step (sql). A code the sales-reps app does not know is refused; where that app is not installed, the code is taken as given. **
+** Names the sales rep who owns the person (`owner_id`, a rep CODE of the sales-reps app) and files a task for that rep on the person's timeline — the Cockpit's "An Vertrieb übergeben". The stage is left alone: accepting the lead is the rep's own step (sql). Publishes `contact.handed_over` on the person's channel with the new and the previous owner and the task. A code the sales-reps app does not know is refused; where that app is not installed, the code is taken as given. **
 
 ### Parameters
 

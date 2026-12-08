@@ -24,8 +24,10 @@ class CustomersFollowUps extends Service
      * store's `id` and `created_at` — are accepted when sent back exactly as
      * stored (a form echoing the whole entry) and refused when they differ. Only
      * a follow-up — a task, or an entry that has a due date once this write
-     * lands — can carry `done_at`. A write that changes nothing answers the
-     * entry as it is.
+     * lands — can carry `done_at`. A write that changes something publishes
+     * `contact_event.updated` with the entry as it stands, the fields that
+     * changed and their values before; a write that changes nothing answers the
+     * entry as it is and publishes nothing.
      *
      * @param string $id
      * @param ?string $assignee
@@ -62,7 +64,9 @@ class CustomersFollowUps extends Service
     /**
      * A follow-up — a task, or any entry with a due date — is done: `done_at`
      * is set and it leaves every list of open tasks. The entry stays on the
-     * timeline as it was filed. Done twice answers the entry as it is.
+     * timeline as it was filed, and `contact_event.updated` is published with the
+     * entry, `changed: ["done_at"]` and the value before. Done twice answers the
+     * entry as it is and publishes nothing.
      *
      * @param string $id
      * @throws RevenexxException

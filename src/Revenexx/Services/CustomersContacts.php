@@ -1133,16 +1133,19 @@ class CustomersContacts extends Service
     }
 
     /**
-     * Same row as the contact route, reached from the organization. 'contact_id'
-     * is required and must belong to THIS organization — the picker offering
-     * the contacts is not filtered, so the membership check here is what stops a
-     * call with one company being filed under someone else's person.
+     * Same row as the contact route, reached from the organization. With
+     * 'contact_id' the entry is filed under that person, who must belong to THIS
+     * organization — the picker offering the contacts is not filtered, so the
+     * membership check here is what stops a call with one company being filed
+     * under someone else's person. Without 'contact_id' the entry is on the
+     * company alone and names no person: a message to a whole company, for
+     * instance (7.1.0).
      *
      * @param string $organizationId
-     * @param string $contactId
      * @param string $subject
      * @param ?string $actor
      * @param ?string $assignee
+     * @param ?string $contactId
      * @param ?string $dueAt
      * @param ?ContactActivityKind $kind
      * @param ?string $note
@@ -1150,7 +1153,7 @@ class CustomersContacts extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsEventsCreate(string $organizationId, string $contactId, string $subject, ?string $actor = null, ?string $assignee = null, ?string $dueAt = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null): array
+    public function customersOrganizationsEventsCreate(string $organizationId, string $subject, ?string $actor = null, ?string $assignee = null, ?string $contactId = null, ?string $dueAt = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null): array
     {
         $apiPath = str_replace(
             ['{organization_id}'],
@@ -1160,10 +1163,10 @@ class CustomersContacts extends Service
 
         $apiParams = [];
         $apiParams['organization_id'] = $organizationId;
-        $apiParams['contact_id'] = $contactId;
         $apiParams['subject'] = $subject;
         $apiParams['actor'] = $actor;
         $apiParams['assignee'] = $assignee;
+        $apiParams['contact_id'] = $contactId;
         $apiParams['due_at'] = $dueAt;
 
         if (!is_null($kind)) {
