@@ -34,7 +34,6 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->marketingConsentsSubscriptions->marketingConsentsSubscriptionsConfirm(
-            "",
             ""
         );
 
@@ -227,7 +226,6 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->marketingConsentsSubscriptions->marketingConsentsSubscriptionsWithdraw(
-            "",
             ""
         );
 

@@ -738,6 +738,7 @@ class ProductsDataModel extends Service
      * @param ?int $position
      * @param ?string $labels
      * @param ?bool $active
+     * @param ?bool $storefrontVisible
      * @param ?string $externalId
      * @param ?string $externalRefs
      * @param ?string $sourceSyncedAt
@@ -748,7 +749,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeGroupsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?int $position = null, ?string $labels = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function productsAttributeGroupsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?int $position = null, ?string $labels = null, ?bool $active = null, ?bool $storefrontVisible = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -788,6 +789,10 @@ class ProductsDataModel extends Service
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
+        }
+
+        if (!is_null($storefrontVisible)) {
+            $apiParams['storefront_visible'] = $storefrontVisible;
         }
 
         if (!is_null($externalId)) {
@@ -854,10 +859,11 @@ class ProductsDataModel extends Service
      * @param ?int $position
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?bool $storefrontVisible
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeGroupsCreate(string $code, ?bool $active = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?int $position = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function productsAttributeGroupsCreate(string $code, ?bool $active = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?int $position = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null): array
     {
         $apiPath = str_replace(
             [],
@@ -881,6 +887,10 @@ class ProductsDataModel extends Service
         }
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
+
+        if (!is_null($storefrontVisible)) {
+            $apiParams['storefront_visible'] = $storefrontVisible;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1004,10 +1014,11 @@ class ProductsDataModel extends Service
      * @param ?int $position
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?bool $storefrontVisible
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?int $position = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function productsAttributeGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $externalId = null, ?array $externalRefs = null, ?array $labels = null, ?array $metadata = null, ?int $position = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1035,6 +1046,10 @@ class ProductsDataModel extends Service
         }
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
+
+        if (!is_null($storefrontVisible)) {
+            $apiParams['storefront_visible'] = $storefrontVisible;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1442,6 +1457,7 @@ class ProductsDataModel extends Service
      * @param ?string $labels
      * @param ?int $position
      * @param ?bool $active
+     * @param ?bool $storefrontVisible
      * @param ?string $externalId
      * @param ?string $externalRefs
      * @param ?string $sourceSyncedAt
@@ -1452,7 +1468,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $entityType = null, ?string $entityRef = null, ?string $type = null, ?string $groupId = null, ?bool $localizable = null, ?bool $scopable = null, ?bool $isUnique = null, ?bool $isRequired = null, ?bool $isFilterable = null, ?bool $usableInGrid = null, ?string $validation = null, ?string $config = null, ?string $labels = null, ?int $position = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function productsAttributesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $entityType = null, ?string $entityRef = null, ?string $type = null, ?string $groupId = null, ?bool $localizable = null, ?bool $scopable = null, ?bool $isUnique = null, ?bool $isRequired = null, ?bool $isFilterable = null, ?bool $usableInGrid = null, ?string $validation = null, ?string $config = null, ?string $labels = null, ?int $position = null, ?bool $active = null, ?bool $storefrontVisible = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1542,6 +1558,10 @@ class ProductsDataModel extends Service
             $apiParams['active'] = $active;
         }
 
+        if (!is_null($storefrontVisible)) {
+            $apiParams['storefront_visible'] = $storefrontVisible;
+        }
+
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
@@ -1617,12 +1637,13 @@ class ProductsDataModel extends Service
      * @param ?bool $scopable
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?bool $storefrontVisible
      * @param ?bool $usableInGrid
      * @param ?array $validation
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesCreate(string $code, string $type, ?bool $active = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?bool $usableInGrid = null, ?array $validation = null): array
+    public function productsAttributesCreate(string $code, string $type, ?bool $active = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null, ?bool $usableInGrid = null, ?array $validation = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1674,6 +1695,10 @@ class ProductsDataModel extends Service
         }
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
+
+        if (!is_null($storefrontVisible)) {
+            $apiParams['storefront_visible'] = $storefrontVisible;
+        }
 
         if (!is_null($usableInGrid)) {
             $apiParams['usable_in_grid'] = $usableInGrid;
@@ -1812,13 +1837,14 @@ class ProductsDataModel extends Service
      * @param ?bool $scopable
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?bool $storefrontVisible
      * @param ?string $type
      * @param ?bool $usableInGrid
      * @param ?array $validation
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesUpdate(string $id, ?bool $active = null, ?string $code = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $type = null, ?bool $usableInGrid = null, ?array $validation = null): array
+    public function productsAttributesUpdate(string $id, ?bool $active = null, ?string $code = null, ?array $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, ?array $labels = null, ?bool $localizable = null, ?array $metadata = null, ?int $position = null, ?bool $scopable = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null, ?string $type = null, ?bool $usableInGrid = null, ?array $validation = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1874,6 +1900,10 @@ class ProductsDataModel extends Service
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
 
+        if (!is_null($storefrontVisible)) {
+            $apiParams['storefront_visible'] = $storefrontVisible;
+        }
+
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
@@ -1882,6 +1912,292 @@ class ProductsDataModel extends Service
             $apiParams['usable_in_grid'] = $usableInGrid;
         }
         $apiParams['validation'] = $validation;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A catalogue rule: a product without a family that is given this class gets
+     * this family (decision E3 — class and family are separate, and a family
+     * MAY follow from a class). It applies on every door a class comes in by: a
+     * product classification written, which is also what an import writes, and
+     * the class change of the editor and the bulk action. A product that has a
+     * family keeps it; without a rule nothing happens. While the source system
+     * leads the identity, a person's class change leaves the family to the
+     * import.
+     *
+     * Every column of `class_family_rules` is an exact-match query parameter,
+     * `order` sorts by one column, and `limit`/`offset` page through
+     * `page.total`. A query key that is NOT a column is dropped rather than
+     * refused, and the `filter` object echoes the ones that were understood —
+     * that echo is the only way to tell an unfiltered answer from an empty one.
+     * It reads rows exactly as they are stored: no join is resolved, no jsonb
+     * value is unpacked.
+     *
+     * Answered from the gateway's tenant cache for up to 30 minutes and dropped
+     * the moment this entity is written, because the data model changes weekly at
+     * most and every product page asks the same question.
+     *
+     * @param ?int $limit
+     * @param ?int $offset
+     * @param ?string $order
+     * @param ?string $id
+     * @param ?string $system
+     * @param ?string $classCode
+     * @param ?string $classLabel
+     * @param ?string $familyId
+     * @param ?string $createdAt
+     * @param ?string $updatedAt
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassFamilyRulesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $system = null, ?string $classCode = null, ?string $classLabel = null, ?string $familyId = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/class_family_rules'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        if (!is_null($offset)) {
+            $apiParams['offset'] = $offset;
+        }
+
+        if (!is_null($order)) {
+            $apiParams['order'] = $order;
+        }
+
+        if (!is_null($id)) {
+            $apiParams['id'] = $id;
+        }
+
+        if (!is_null($system)) {
+            $apiParams['system'] = $system;
+        }
+
+        if (!is_null($classCode)) {
+            $apiParams['class_code'] = $classCode;
+        }
+
+        if (!is_null($classLabel)) {
+            $apiParams['class_label'] = $classLabel;
+        }
+
+        if (!is_null($familyId)) {
+            $apiParams['family_id'] = $familyId;
+        }
+
+        if (!is_null($createdAt)) {
+            $apiParams['created_at'] = $createdAt;
+        }
+
+        if (!is_null($updatedAt)) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Creates one class family rule and answers 201 with the stored row,
+     * including the id and the timestamps the database filled in — a client
+     * never sends an id, it reads one back and uses it in the path of every later
+     * call.
+     *
+     * A catalogue rule: a product without a family that is given this class gets
+     * this family (decision E3 — class and family are separate, and a family
+     * MAY follow from a class). It applies on every door a class comes in by: a
+     * product classification written, which is also what an import writes, and
+     * the class change of the editor and the bulk action. A product that has a
+     * family keeps it; without a rule nothing happens. While the source system
+     * leads the identity, a person's class change leaves the family to the
+     * import.
+     *
+     * `system`, `class_code`, `family_id` are the only columns the database
+     * refuses the row without; everything else has a default or is nullable. A
+     * second row with the same `system` and `class_code` answers 409.
+     *
+     * @param string $classCode
+     * @param string $familyId
+     * @param string $system
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassFamilyRulesCreate(string $classCode, string $familyId, string $system): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/class_family_rules'
+        );
+
+        $apiParams = [];
+        $apiParams['class_code'] = $classCode;
+        $apiParams['family_id'] = $familyId;
+        $apiParams['system'] = $system;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Deletes one class family rule by id. It is a hard delete — the row is
+     * gone, and the answer is a confirmation rather than a result to branch on.
+     *
+     * Nothing in this schema references it, so nothing else changes.
+     *
+     * An id no class family rule of this tenant carries answers 404; there is no
+     * 409, because every foreign key pointing at this entity resolves itself on
+     * delete rather than blocking one.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassFamilyRulesDelete(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/class_family_rules/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Reads one class family rule by its id — the whole row, every column, as
+     * it is stored.
+     *
+     * A catalogue rule: a product without a family that is given this class gets
+     * this family (decision E3 — class and family are separate, and a family
+     * MAY follow from a class). It applies on every door a class comes in by: a
+     * product classification written, which is also what an import writes, and
+     * the class change of the editor and the bulk action. A product that has a
+     * family keeps it; without a rule nothing happens. While the source system
+     * leads the identity, a person's class change leaves the family to the
+     * import.
+     *
+     * An id no class family rule of this tenant carries answers 404, and so does
+     * one belonging to another tenant: row-level security makes that row
+     * invisible rather than forbidden. A malformed id answers 400 before the
+     * route is reached.
+     *
+     * Answered from the gateway's tenant cache for up to 30 minutes and dropped
+     * the moment this entity is written, because the data model changes weekly at
+     * most and every product page asks the same question.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassFamilyRulesGet(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/class_family_rules/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Updates one class family rule by id. A partial patch: the body names only
+     * the columns to change and every column it leaves out keeps its current
+     * value, so there is no read-modify-write and no way to blank a field by
+     * forgetting it.
+     *
+     * A catalogue rule: a product without a family that is given this class gets
+     * this family (decision E3 — class and family are separate, and a family
+     * MAY follow from a class). It applies on every door a class comes in by: a
+     * product classification written, which is also what an import writes, and
+     * the class change of the editor and the bulk action. A product that has a
+     * family keeps it; without a rule nothing happens. While the source system
+     * leads the identity, a person's class change leaves the family to the
+     * import.
+     *
+     * A body that names nothing writable is refused with 400 rather than answered
+     * as a no-op, an id nobody carries answers 404, and a value that collides on
+     * `system` and `class_code` answers 409.
+     *
+     * @param string $id
+     * @param ?string $classCode
+     * @param ?string $familyId
+     * @param ?string $system
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassFamilyRulesUpdate(string $id, ?string $classCode = null, ?string $familyId = null, ?string $system = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/class_family_rules/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($classCode)) {
+            $apiParams['class_code'] = $classCode;
+        }
+
+        if (!is_null($familyId)) {
+            $apiParams['family_id'] = $familyId;
+        }
+
+        if (!is_null($system)) {
+            $apiParams['system'] = $system;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2317,6 +2633,121 @@ class ProductsDataModel extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * For every classification feature the family lists without a group of its
+     * own, the display group it most likely belongs in — by its unit (V, A, W:
+     * „Elektrische Daten“; mm, kg: „Abmessungen“; lm, lx:
+     * „Lichttechnik“; °C: „Umgebungsbedingungen“; N, Nm, bar:
+     * „Mechanische Daten“), else by a word of its name. Each suggestion says
+     * why in its label. A yes/no feature is suggested only by a word of its name.
+     * The table is the app's data, read top to bottom: the first group listing
+     * the unit wins. A group is the tenant's when it has one with that code or
+     * label; a retired one is not suggested, and neither is the group the feature
+     * already shows in. Writes nothing: `POST
+     * /products/families/{id}/group-suggestions/apply` files what the merchant
+     * accepts.
+     *
+     * @param string $id
+     * @param ?string $locale
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsFamiliesGroupSuggestions(string $id, ?string $locale = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/families/{id}/group-suggestions'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($locale)) {
+            $apiParams['locale'] = $locale;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Files the suggestions the merchant accepted: each named family attribute
+     * that is still suggested gets the suggested group as its family group. A
+     * group the tenant does not have is created first, once, after its last
+     * group, with the table's code and German and English labels. A family
+     * attribute no longer suggested (filed meanwhile) is answered in
+     * `not_suggested` and left alone. Both writes are the record writes, so a
+     * data model the source leads refuses a person with 403.
+     *
+     * @param string $id
+     * @param ?array $familyAttributes
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsFamiliesGroupSuggestionsApply(string $id, ?array $familyAttributes = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/families/{id}/group-suggestions/apply'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($familyAttributes)) {
+            $apiParams['family_attributes'] = $familyAttributes;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The classification features the family lists, in the family's order, then
+     * what its stored highlight list names besides — the picker of a family's
+     * highlights. Writes nothing; the list itself is `highlight_attributes` on
+     * the family.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsFamiliesHighlightOptions(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/families/{id}/highlight-options'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams

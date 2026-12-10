@@ -22,7 +22,7 @@ final class LoyaltyVocabulariesTest extends TestCase
     {
 
         $data = array(
-            "app" => "ads",
+            "app" => "loyalty",
             "vocabularies" => array());
 
         $this->client
@@ -39,7 +39,7 @@ final class LoyaltyVocabulariesTest extends TestCase
     {
 
         $data = array(
-            "app" => "ads",
+            "app" => "loyalty",
             "name" => "",
             "values" => array());
 

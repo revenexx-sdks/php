@@ -2,6 +2,42 @@
 
 
 ```http request
+GET https://api.revenexx.com/v1/sales-reps/auth/approvals
+```
+
+** The authenticator app reads the rep's open requests, newest first: when a push arrives, and when it is opened. Called with the rep's person token of the client `authenticator`. **
+
+
+```http request
+POST https://api.revenexx.com/v1/sales-reps/auth/approvals/{id}
+```
+
+** The authenticator app answers one request. `approve` takes the number the rep tapped and the authenticator's current code: the right number and a valid code approve the sign-in; a wrong number ends the request. `deny` ends it, mails the rep, and records the attempt (the event `approval.denied`). **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The request. |  |
+| code | string | With `approve`: the authenticator's current code. |  |
+| decision | string | What the rep decided. |  |
+| number | integer | With `approve`: the number the rep tapped. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/sales-reps/auth/enrol
+```
+
+** A sign-in route for the client `authenticator` only (the gateway refuses it to every other client): the phone that scanned the setup QR code redeems `rx_enrol` and is signed in as the rep, for the approval routes and its push device. Valid ten minutes, once. The session it opens has no maximum age here (the gateway ends it after 90 days without use) and ends when the authenticator is removed. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| enrolment | string | `rx_enrol` from the QR code. Single use. |  |
+
+
+```http request
 PUT https://api.revenexx.com/v1/sales-reps/auth/invitation
 ```
 
@@ -84,6 +120,78 @@ POST https://api.revenexx.com/v1/sales-reps/auth/me
 | --- | --- | --- | --- |
 | session_id | string | The session id, as the sign-in answered it. |  |
 | user_id | string | The platform user of the session, as the sign-in answered it. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/sales-reps/auth/mfa/approval
+```
+
+** The rep portal's server calls this with the tenant API key; a rep is a platform user of this tenant, and every sign-in asks for an ACTIVE rep linked to the login. For a password sign-in that owes a second factor, by a rep whose authenticator app is signed in (`methods` holds `approve`): creates a request valid 90 seconds with three numbers, pushes it to the rep's phone, and answers the number the surface shows. Poll with PUT. The waiting session's secret is not stored. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| ip | string | The visitor's address, for the phone and the mail. Read only from the rep portal's server (an API key caller); for any other caller the address is the gateway's `X-Revenexx-Client-Ip`. |  |
+| session_secret | string | `session.secret` from the password sign-in's answer, the proof of the half-finished sign-in. A public client sends `mfa_token` instead, and the gateway puts the secret in. |  |
+| user_agent | string | The visitor's user agent, for the phone to show what is signing in. Read only from the rep portal's server (an API key caller); ignored from any other caller. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/sales-reps/auth/mfa/approval
+```
+
+** The rep portal's server calls this with the tenant API key; a rep is a platform user of this tenant, and every sign-in asks for an ACTIVE rep linked to the login. The surface polls this every few seconds. `approved` completes the sign-in as a confirmed code does: the answer carries the rep and the session, without its secret, and `me` accepts the session from now on. `denied` shows "Sign-in rejected"; `wrong_number` and `expired` end the request, and the rep can ask again or type a code. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| request_id | string | From POST. |  |
+| session_secret | string | `session.secret` from the password sign-in's answer, the proof of the half-finished sign-in. A public client sends `mfa_token` instead, and the gateway puts the secret in. |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/sales-reps/auth/mfa/authenticator
+```
+
+** A signed-in rep sets up their own authenticator: the rep portal's server asserts the rep, or the Sales Companion calls with the rep's person token. The authenticator is the identity service's TOTP factor of the rep's login. A confirmed authenticator goes only with fresh proof (`code`, see 202), and the rep is mailed. Removes the authenticator from the rep's login, ends every phone that signed in with its QR code — their next refresh is refused, and their push device goes with the sign-in — and ends any request still waiting for the phone. Removing none is not an error. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| challenge_id | string | The challenge of the mailed code, from the 202 answer. |  |
+| code | string | Fresh proof, for a confirmed authenticator: the code it shows now, or, with `challenge_id`, the code just mailed. Without it a code is mailed and the answer is 202. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/sales-reps/auth/mfa/authenticator
+```
+
+** A signed-in rep sets up their own authenticator: the rep portal's server asserts the rep, or the Sales Companion calls with the rep's person token. The authenticator is the identity service's TOTP factor of the rep's login. A rep who already has a confirmed authenticator replaces it only with fresh proof (`code`, see 202); the old one is removed, its phone signed out, and the rep mailed. Answers the `otpauth://` link the surface shows as a QR code: the standard parameters under the tenant's name, plus `rx_kind=gateway`, `rx_push` (the gateway's base URL), `rx_enrol` (a one-time enrolment token, ten minutes), `rx_tenant` (the tenant) and `rx_tenant_name`. The rep portal's server may instead send `session_secret` without asserting a rep: that is the way for a sign-in that opens only the setup. Any authenticator app reads the code; the revenexx Authenticator also signs in with `rx_enrol` (POST /sales-reps/auth/enrol) to receive sign-in requests. The authenticator counts only once it is confirmed with a code (PUT). A new setup replaces one never confirmed, and signs out a phone that enrolled with it. ⚠ The link carries the secret: show it, never log it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| challenge_id | string | The challenge of the mailed code, from the 202 answer. |  |
+| code | string | Fresh proof, for a confirmed authenticator: the code it shows now, or, with `challenge_id`, the code just mailed. Without it a code is mailed and the answer is 202. |  |
+| session_secret | string | Instead of asserting the rep: `session.secret` of a sign-in the rep portal's server holds. The rep is the session's, and the session has to stand as `me` asks it, full or for the setup only. This is how a sign-in marked `authenticator_setup_required` (the tenant allows only the authenticator, the rep has none) reaches the setup, the one thing it opens. Ignored when the gateway names a rep. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/sales-reps/auth/mfa/authenticator
+```
+
+** A signed-in rep sets up their own authenticator: the rep portal's server asserts the rep, or the Sales Companion calls with the rep's person token. The authenticator is the identity service's TOTP factor of the rep's login. Confirms the authenticator set up by POST with a code it shows; from here it is a second factor the rep may give, and the rep is mailed that it was added. Wrong codes count toward the limit. The rep portal's server may instead send `session_secret` without asserting a rep: that is the way for a sign-in that opens only the setup. Confirming does not make such a sign-in whole: where only the authenticator is allowed it then owes the authenticator's code like any sign-in of a rep who has one (`mfa_required: true` in the answer; POST and PUT /sales-reps/auth/mfa/challenge with `factor: totp`). **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| code | string | The code the authenticator shows now. Spaces do not matter. |  |
+| session_secret | string | Instead of asserting the rep: `session.secret` of a sign-in the rep portal's server holds. The rep is the session's, and the session has to stand as `me` asks it, full or for the setup only. This is how a sign-in marked `authenticator_setup_required` (the tenant allows only the authenticator, the rep has none) reaches the setup, the one thing it opens. Ignored when the gateway names a rep. |  |
 
 
 ```http request

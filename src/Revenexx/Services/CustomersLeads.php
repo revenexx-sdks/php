@@ -55,7 +55,11 @@ class CustomersLeads extends Service
      * the lead is the rep's own step (sql). Publishes `contact.handed_over` on
      * the person's channel with the new and the previous owner and the task. A
      * code the sales-reps app does not know is refused; where that app is not
-     * installed, the code is taken as given.
+     * installed, the code is taken as given. A SALES USER needs
+     * `revenexx.customers.leads.manage` and reaches only the people of the
+     * organizations in their data scope for that key, and the people they own
+     * (`owner_id` is their code), with or without a company: any other person is
+     * a 404, and nothing is written.
      *
      * @param string $contactId
      * @param string $ownerId
@@ -101,7 +105,11 @@ class CustomersLeads extends Service
      * `changed: false`. A person without a lead source yet takes `lead_source` /
      * `lead_source_ref` from the body; one that has a source keeps it. The
      * journeys step `set_lifecycle_stage`, the Cockpit's Qualifizieren action and
-     * a form listener all call this.
+     * a form listener all call this. A SALES USER needs
+     * `revenexx.customers.leads.manage` and reaches only the people of the
+     * organizations in their data scope for that key, and the people they own
+     * (`owner_id` is their code), with or without a company: any other person is
+     * a 404, and nothing is written.
      *
      * @param string $contactId
      * @param string $stage

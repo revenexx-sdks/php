@@ -59,6 +59,7 @@ class ProductsCategories extends Service
      * @param ?RuleMatch $ruleMatch
      * @param ?string $rulesComputedAt
      * @param ?string $pathLabel
+     * @param ?string $earlierCodes
      * @param ?int $membersDirect
      * @param ?int $membersTotal
      * @param ?string $countsComputedAt
@@ -79,7 +80,7 @@ class ProductsCategories extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsCategoriesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $code = null, ?string $parentId = null, ?string $xpath = null, ?int $position = null, ?string $labels = null, ?string $values = null, ?string $rules = null, ?RuleMatch $ruleMatch = null, ?string $rulesComputedAt = null, ?string $pathLabel = null, ?int $membersDirect = null, ?int $membersTotal = null, ?string $countsComputedAt = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
+    public function productsCategoriesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $code = null, ?string $parentId = null, ?string $xpath = null, ?int $position = null, ?string $labels = null, ?string $values = null, ?string $rules = null, ?RuleMatch $ruleMatch = null, ?string $rulesComputedAt = null, ?string $pathLabel = null, ?string $earlierCodes = null, ?int $membersDirect = null, ?int $membersTotal = null, ?string $countsComputedAt = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
     {
         $apiPath = str_replace(
             [],
@@ -147,6 +148,10 @@ class ProductsCategories extends Service
 
         if (!is_null($pathLabel)) {
             $apiParams['path_label'] = $pathLabel;
+        }
+
+        if (!is_null($earlierCodes)) {
+            $apiParams['earlier_codes'] = $earlierCodes;
         }
 
         if (!is_null($membersDirect)) {

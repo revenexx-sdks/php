@@ -14,6 +14,7 @@ use Revenexx\Enums\ProductsStatus;
 use Revenexx\Enums\ProductsProductClassificationsListSource;
 use Revenexx\Enums\CheckState;
 use Revenexx\Enums\ProductClassificationsSource;
+use Revenexx\Enums\ApplyState;
 use Revenexx\Enums\ProductsChannelsAssignMode;
 use Revenexx\Enums\ProductsCopyParts;
 
@@ -458,6 +459,64 @@ class Products extends Service
     }
 
     /**
+     * One read for the classifications app's overview page. Coverage: products in
+     * total, with a classification, without one, and with a class the standard
+     * does not know (`check_state: missing`); per standard the products and the
+     * check states; the completeness average over every measured classification
+     * and how many fall below `below`; the `top` classes by products with their
+     * completeness. The work list: every value kept marked — free text in a
+     * choice (`unresolved`, with its most frequent texts), the wrong kind
+     * (`invalid` with its reason), a code outside the class (`outside_class`),
+     * not verified (`unverified`) — per attribute, with how many values and
+     * products and up to five product ids. Filter suggestions: for the five
+     * classes with the most products, the classification attributes of that
+     * standard whose value type can be filtered on (select, number, range,
+     * boolean) that at least half of the class's products hold with at least two
+     * distinct values (an `invalid` value does not count), up to eight per class,
+     * best share first, with `is_filterable` as it stands. Nothing is switched
+     * here: making an attribute filterable is `PUT /products/attributes/{id}`
+     * with `{"is_filterable": true}`, on a person's click (E37). Products in the
+     * trash do not count. The coverage and the completeness are counted by the
+     * data store over every classification (a completeness without a numeric
+     * ratio is not measured); the work list and the filter suggestions are drawn
+     * from the values of up to 200 live products of each of the five most-used
+     * classes, and `scanned.truncated` is true when that sample is smaller than
+     * the classified products.
+     *
+     * @param ?float $below
+     * @param ?int $top
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassificationSummary(?float $below = null, ?int $top = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/classification-summary'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($below)) {
+            $apiParams['below'] = $below;
+        }
+
+        if (!is_null($top)) {
+            $apiParams['top'] = $top;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * The one resolution path a product write takes, for up to 200 products at
      * once and WITHOUT writing a product — what a bulk import (baseline-io)
      * calls before it writes through its own channel. Each item names its
@@ -629,6 +688,78 @@ class Products extends Service
 
         return $this->client->call(
             Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Sets the own highlight list (`highlight_attributes`) of up to 200 products
+     * per call, from their SKUs and the labels of the features a product page
+     * shows first — what a supplier's file names. A file is sent in batches.
+     * Each label maps to a product attribute whose German label equals it, case
+     * and whitespace aside, and that the product holds a value for; `codes` name
+     * attributes directly. The list keeps the row's order, each attribute once,
+     * at most 20. A row whose labels and codes none map leaves the product's list
+     * as it is and is counted skipped; a row naming no highlight is skipped too,
+     * unless `clear_empty` is true: then the list is stored as null, so the
+     * family's highlights apply. A product whose list is already so is not
+     * written, so a repeat changes nothing. A write the store refuses is counted
+     * with its SKU; the other writes and the report go on.
+     *
+     * When several attributes match a label, the first step that decides wins: 1
+     * `class_feature`, a feature of the product's class (with the classifications
+     * app and a classified product); 2 `family_order`, the attribute the
+     * product's family lists, the one higher in its order; 3
+     * `classification_first`, a classification attribute before an own one; 4
+     * `majority`, the attribute `prefer` names for the label, else the one chosen
+     * most often for it in the rest of the call; 5 `alphabetical`, the first
+     * code. A label without an attribute or without a value is left out and
+     * reported; nothing aborts the call. When the classifications app cannot be
+     * read, step 1 is skipped and `class_features` says `unavailable`.
+     *
+     * `dry_run: true` answers the same report and writes nothing. Its `tally`
+     * counts, per label, the attributes chosen without steps 4 and 5: summed over
+     * a file's dry-run batches, the most chosen code per label is what `prefer`
+     * sends with the writing calls, so the whole file's majority decides. The
+     * field is no source-led one: a product an import leads is written too.
+     *
+     * @param array $rows
+     * @param ?bool $clearEmpty
+     * @param ?bool $dryRun
+     * @param ?array $prefer
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsHighlightsAssign(array $rows, ?bool $clearEmpty = null, ?bool $dryRun = null, ?array $prefer = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/highlights/assign'
+        );
+
+        $apiParams = [];
+        $apiParams['rows'] = $rows;
+
+        if (!is_null($clearEmpty)) {
+            $apiParams['clear_empty'] = $clearEmpty;
+        }
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+
+        if (!is_null($prefer)) {
+            $apiParams['prefer'] = $prefer;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
             $apiParams
@@ -1528,6 +1659,406 @@ class Products extends Service
     }
 
     /**
+     * A free text mapped to a value of a classification standard, once, for every
+     * product (E46): an import kept "Anthrazit" as free text in the colour
+     * feature, and this says it means the standard's value for anthracite — in
+     * every class, per language or for every language. Every write resolves the
+     * text through it from then on, and creating one rewrites the products that
+     * already hold the text at once (`apply_state`; what a request's budget does
+     * not finish, the `apply-text-mappings` schedule does). A value it placed
+     * keeps the original text beside its code (`mapped_from`). Deleting one stops
+     * it resolving and gives the text back to every value that still holds the
+     * code with that text — at once while the request's budget lasts, the same
+     * schedule finishes the rest; a value changed since keeps what it holds.
+     *
+     * Every column of `text_mappings` is an exact-match query parameter, `order`
+     * sorts by one column, and `limit`/`offset` page through `page.total`. A
+     * query key that is NOT a column is dropped rather than refused, and the
+     * `filter` object echoes the ones that were understood — that echo is the
+     * only way to tell an unfiltered answer from an empty one. It reads rows
+     * exactly as they are stored: no join is resolved, no jsonb value is
+     * unpacked.
+     *
+     * Answered from the gateway's tenant cache for up to 30 minutes and dropped
+     * the moment this entity is written, because the data model changes weekly at
+     * most and every product page asks the same question.
+     *
+     * @param ?int $limit
+     * @param ?int $offset
+     * @param ?string $order
+     * @param ?string $id
+     * @param ?string $system
+     * @param ?string $feature
+     * @param ?string $attributeCode
+     * @param ?string $locale
+     * @param ?string $text
+     * @param ?string $textKey
+     * @param ?string $valueCode
+     * @param ?string $featureLabel
+     * @param ?string $valueLabel
+     * @param ?ApplyState $applyState
+     * @param ?string $applyCursor
+     * @param ?int $appliedProducts
+     * @param ?string $appliedAt
+     * @param ?string $createdAt
+     * @param ?string $updatedAt
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsTextMappingsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $system = null, ?string $feature = null, ?string $attributeCode = null, ?string $locale = null, ?string $text = null, ?string $textKey = null, ?string $valueCode = null, ?string $featureLabel = null, ?string $valueLabel = null, ?ApplyState $applyState = null, ?string $applyCursor = null, ?int $appliedProducts = null, ?string $appliedAt = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/text_mappings'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        if (!is_null($offset)) {
+            $apiParams['offset'] = $offset;
+        }
+
+        if (!is_null($order)) {
+            $apiParams['order'] = $order;
+        }
+
+        if (!is_null($id)) {
+            $apiParams['id'] = $id;
+        }
+
+        if (!is_null($system)) {
+            $apiParams['system'] = $system;
+        }
+
+        if (!is_null($feature)) {
+            $apiParams['feature'] = $feature;
+        }
+
+        if (!is_null($attributeCode)) {
+            $apiParams['attribute_code'] = $attributeCode;
+        }
+
+        if (!is_null($locale)) {
+            $apiParams['locale'] = $locale;
+        }
+
+        if (!is_null($text)) {
+            $apiParams['text'] = $text;
+        }
+
+        if (!is_null($textKey)) {
+            $apiParams['text_key'] = $textKey;
+        }
+
+        if (!is_null($valueCode)) {
+            $apiParams['value_code'] = $valueCode;
+        }
+
+        if (!is_null($featureLabel)) {
+            $apiParams['feature_label'] = $featureLabel;
+        }
+
+        if (!is_null($valueLabel)) {
+            $apiParams['value_label'] = $valueLabel;
+        }
+
+        if (!is_null($applyState)) {
+            $apiParams['apply_state'] = $applyState;
+        }
+
+        if (!is_null($applyCursor)) {
+            $apiParams['apply_cursor'] = $applyCursor;
+        }
+
+        if (!is_null($appliedProducts)) {
+            $apiParams['applied_products'] = $appliedProducts;
+        }
+
+        if (!is_null($appliedAt)) {
+            $apiParams['applied_at'] = $appliedAt;
+        }
+
+        if (!is_null($createdAt)) {
+            $apiParams['created_at'] = $createdAt;
+        }
+
+        if (!is_null($updatedAt)) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Creates one text mapping and answers 201 with the stored row, including the
+     * id and the timestamps the database filled in — a client never sends an
+     * id, it reads one back and uses it in the path of every later call.
+     *
+     * A free text mapped to a value of a classification standard, once, for every
+     * product (E46): an import kept "Anthrazit" as free text in the colour
+     * feature, and this says it means the standard's value for anthracite — in
+     * every class, per language or for every language. Every write resolves the
+     * text through it from then on, and creating one rewrites the products that
+     * already hold the text at once (`apply_state`; what a request's budget does
+     * not finish, the `apply-text-mappings` schedule does). A value it placed
+     * keeps the original text beside its code (`mapped_from`). Deleting one stops
+     * it resolving and gives the text back to every value that still holds the
+     * code with that text — at once while the request's budget lasts, the same
+     * schedule finishes the rest; a value changed since keeps what it holds.
+     *
+     * `system`, `feature`, `text`, `value_code` are the only columns the database
+     * refuses the row without; everything else has a default or is nullable. A
+     * second row with the same `system`, `feature`, `locale`, `text_key` answers
+     * 409.
+     *
+     * @param string $feature
+     * @param string $system
+     * @param string $text
+     * @param string $valueCode
+     * @param ?string $locale
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsTextMappingsCreate(string $feature, string $system, string $text, string $valueCode, ?string $locale = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/text_mappings'
+        );
+
+        $apiParams = [];
+        $apiParams['feature'] = $feature;
+        $apiParams['system'] = $system;
+        $apiParams['text'] = $text;
+        $apiParams['value_code'] = $valueCode;
+
+        if (!is_null($locale)) {
+            $apiParams['locale'] = $locale;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Deletes one text mapping by id. It is a hard delete — the row is gone,
+     * and the answer is a confirmation rather than a result to branch on.
+     *
+     * Nothing in this schema references it, so nothing else changes.
+     *
+     * An id no text mapping of this tenant carries answers 404; there is no 409,
+     * because every foreign key pointing at this entity resolves itself on delete
+     * rather than blocking one.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsTextMappingsDelete(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/text_mappings/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Reads one text mapping by its id — the whole row, every column, as it is
+     * stored.
+     *
+     * A free text mapped to a value of a classification standard, once, for every
+     * product (E46): an import kept "Anthrazit" as free text in the colour
+     * feature, and this says it means the standard's value for anthracite — in
+     * every class, per language or for every language. Every write resolves the
+     * text through it from then on, and creating one rewrites the products that
+     * already hold the text at once (`apply_state`; what a request's budget does
+     * not finish, the `apply-text-mappings` schedule does). A value it placed
+     * keeps the original text beside its code (`mapped_from`). Deleting one stops
+     * it resolving and gives the text back to every value that still holds the
+     * code with that text — at once while the request's budget lasts, the same
+     * schedule finishes the rest; a value changed since keeps what it holds.
+     *
+     * An id no text mapping of this tenant carries answers 404, and so does one
+     * belonging to another tenant: row-level security makes that row invisible
+     * rather than forbidden. A malformed id answers 400 before the route is
+     * reached.
+     *
+     * Answered from the gateway's tenant cache for up to 30 minutes and dropped
+     * the moment this entity is written, because the data model changes weekly at
+     * most and every product page asks the same question.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsTextMappingsGet(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/text_mappings/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Updates one text mapping by id. A partial patch: the body names only the
+     * columns to change and every column it leaves out keeps its current value,
+     * so there is no read-modify-write and no way to blank a field by forgetting
+     * it.
+     *
+     * A free text mapped to a value of a classification standard, once, for every
+     * product (E46): an import kept "Anthrazit" as free text in the colour
+     * feature, and this says it means the standard's value for anthracite — in
+     * every class, per language or for every language. Every write resolves the
+     * text through it from then on, and creating one rewrites the products that
+     * already hold the text at once (`apply_state`; what a request's budget does
+     * not finish, the `apply-text-mappings` schedule does). A value it placed
+     * keeps the original text beside its code (`mapped_from`). Deleting one stops
+     * it resolving and gives the text back to every value that still holds the
+     * code with that text — at once while the request's budget lasts, the same
+     * schedule finishes the rest; a value changed since keeps what it holds.
+     *
+     * A body that names nothing writable is refused with 400 rather than answered
+     * as a no-op, an id nobody carries answers 404, and a value that collides on
+     * `system`, `feature`, `locale`, `text_key` answers 409.
+     *
+     * @param string $id
+     * @param ?string $feature
+     * @param ?string $locale
+     * @param ?string $system
+     * @param ?string $text
+     * @param ?string $valueCode
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsTextMappingsUpdate(string $id, ?string $feature = null, ?string $locale = null, ?string $system = null, ?string $text = null, ?string $valueCode = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/text_mappings/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($feature)) {
+            $apiParams['feature'] = $feature;
+        }
+
+        if (!is_null($locale)) {
+            $apiParams['locale'] = $locale;
+        }
+
+        if (!is_null($system)) {
+            $apiParams['system'] = $system;
+        }
+
+        if (!is_null($text)) {
+            $apiParams['text'] = $text;
+        }
+
+        if (!is_null($valueCode)) {
+            $apiParams['value_code'] = $valueCode;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Rewrites, page by page in id order, the products that hold a mapping's free
+     * text in the mapping's feature, so the text becomes the mapped code the way
+     * any write places it (E46). Goes on from where the last pass stopped, or
+     * from the start with `restart: true` (also when the mapping is done). Runs
+     * while the request's budget lasts and answers the mapping: loop until
+     * `apply_state` is `done`. The `apply-text-mappings` schedule does the same
+     * every ten minutes for every mapping not done.
+     *
+     * @param string $id
+     * @param ?bool $restart
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsTextMappingsApply(string $id, ?bool $restart = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/text_mappings/{id}/apply'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        if (!is_null($restart)) {
+            $apiParams['restart'] = $restart;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * Works out every product's thumbnail from its family's image attribute and
      * stores it wherever the stored one differs: the fill for products from
      * before the thumbnail was stored, and the way to finish what a write's own
@@ -1962,6 +2493,199 @@ class Products extends Service
     }
 
     /**
+     * Gives one product a class in one standard, or changes the class it has
+     * there — what the classification editor's class picker and the bulk
+     * „Klasse wechseln“ call once per product (decision E47). The values of
+     * that standard are placed again against the new class: a value of a feature
+     * the new class does not list is kept and marked `outside_class` (a plain
+     * yes-or-no or text value, which has nowhere to carry the mark, is reported
+     * as outside the class), and no such feature is added to the class. Nothing
+     * is deleted, so changing back to the earlier class places every value as it
+     * was. The release is the one in use unless `release` names one. A class the
+     * release does not hold is kept and marked missing, as any classification is.
+     * Changing to the class the product holds answers `changed: false`.
+     *
+     * @param string $id
+     * @param string $classCode
+     * @param string $system
+     * @param ?string $release
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassificationChange(string $id, string $classCode, string $system, ?string $release = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/{id}/classification'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['class_code'] = $classCode;
+        $apiParams['system'] = $system;
+        $apiParams['release'] = $release;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The product's class in one standard with every feature of the class as a
+     * form field (decision E45): data type, unit and symbol, the values a select
+     * offers (the tenant's adaptations laid over), the attribute that stands for
+     * the feature (or null while none does), the product's value in the common
+     * scope and its marks, and values stored per language or channel beside it.
+     * Values of that standard the product holds for features its class does not
+     * list are answered apart (`outside_class`), so a value kept after a class
+     * change stays visible. A product without a class in the standard answers no
+     * classification and no features.
+     *
+     * @param string $id
+     * @param string $system
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassificationForm(string $id, string $system): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/{id}/classification-form'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['system'] = $system;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Up to five classes of one standard for one product, each with its reasons
+     * (decision E45). First the classes most frequent among the product's
+     * neighbours — the products filed in the same shop categories and of the
+     * same family, not in the trash — counted by product, with the category or
+     * family and how many of its products hold the class; a class the standard
+     * does not know is not suggested. Then the standard's weighted class search
+     * over the words of the product's name (three letters or more, no numbers or
+     * dimensions, the four longest), ranked by how many words found a class and
+     * how high, with the words as the reason. The class the product holds already
+     * is not suggested. No model is asked. Up to a thousand neighbours are read
+     * per category (four thousand over all the categories); the family is counted
+     * whole, and a neighbour in a category and in the family counts once for the
+     * rank.
+     *
+     * @param string $id
+     * @param string $system
+     * @param ?int $limit
+     * @param ?string $lang
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassificationSuggestions(string $id, string $system, ?int $limit = null, ?string $lang = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/{id}/classification-suggestions'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['system'] = $system;
+
+        if (!is_null($limit)) {
+            $apiParams['limit'] = $limit;
+        }
+
+        if (!is_null($lang)) {
+            $apiParams['lang'] = $lang;
+        }
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * Writes values of one standard's features to one product, keyed by feature
+     * code — what the classification editor saves. Each value goes into the
+     * common scope under the feature's attribute and takes the one resolution
+     * path every write takes: an option's text becomes its code, a unit its code,
+     * and what does not fit is kept and marked, never refused. A feature without
+     * its attribute gets one, checked against the standard as an import's would
+     * be (`attributes_created`); a feature the standard does not know gets none
+     * and its value is not stored (`attributes_failed`). `null` clears a value.
+     * Answers the report and the form as it stands now.
+     *
+     * @param string $id
+     * @param string $system
+     * @param ?string $classCode
+     * @param ?string $feature
+     * @param ?mixed $value
+     * @param ?string $valueCode
+     * @param ?array $values
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsClassificationValuesWrite(string $id, string $system, ?string $classCode = null, ?string $feature = null, mixed $value = null, ?string $valueCode = null, ?array $values = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/{id}/classification-values'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['system'] = $system;
+        $apiParams['class_code'] = $classCode;
+
+        if (!is_null($feature)) {
+            $apiParams['feature'] = $feature;
+        }
+
+        if (!is_null($value)) {
+            $apiParams['value'] = $value;
+        }
+        $apiParams['value_code'] = $valueCode;
+
+        if (!is_null($values)) {
+            $apiParams['values'] = $values;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
      * How much of what its family REQUIRES does this product actually carry —
      * the number a merchandiser works down. products.completeness is jsonb that
      * nothing had ever written. This computes it from family_attributes
@@ -2080,6 +2804,38 @@ class Products extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The classification features of the product's family, in the family's order,
+     * then the classification features the product holds a value for besides,
+     * then what its stored highlight list names besides — the picker of a
+     * product's own highlights. Writes nothing; the list itself is
+     * `highlight_attributes` on the product.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsHighlightOptions(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/products/{id}/highlight-options'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams

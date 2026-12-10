@@ -6,7 +6,6 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\PagesSeedMode;
 
 class QuotesRanges extends Service
 {
@@ -150,16 +149,11 @@ class QuotesRanges extends Service
      * marketplace install. A range that exists is left as it is, so one a
      * merchant switched off stays off.
      *
-     * @param ?array $actor
-     * @param ?array $library
-     * @param ?array $menus
-     * @param ?PagesSeedMode $mode
-     * @param ?array $pages
-     * @param ?array $settings
+     * @param array $data
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesDefaults(?array $actor = null, ?array $library = null, ?array $menus = null, ?PagesSeedMode $mode = null, ?array $pages = null, ?array $settings = null): array
+    public function quotesRangesDefaults(array $data): array
     {
         $apiPath = str_replace(
             [],
@@ -168,18 +162,7 @@ class QuotesRanges extends Service
         );
 
         $apiParams = [];
-
-        if (!is_null($actor)) {
-            $apiParams['_actor'] = $actor;
-        }
-        $apiParams['library'] = $library;
-        $apiParams['menus'] = $menus;
-
-        if (!is_null($mode)) {
-            $apiParams['mode'] = $mode;
-        }
-        $apiParams['pages'] = $pages;
-        $apiParams['settings'] = $settings;
+        $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

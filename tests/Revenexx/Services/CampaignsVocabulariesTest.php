@@ -22,7 +22,7 @@ final class CampaignsVocabulariesTest extends TestCase
     {
 
         $data = array(
-            "app" => "ads",
+            "app" => "campaigns",
             "vocabularies" => array());
 
         $this->client
@@ -39,7 +39,7 @@ final class CampaignsVocabulariesTest extends TestCase
     {
 
         $data = array(
-            "app" => "ads",
+            "app" => "campaigns",
             "name" => "",
             "values" => array());
 

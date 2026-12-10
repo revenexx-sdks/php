@@ -27,7 +27,11 @@ class CustomersFollowUps extends Service
      * lands — can carry `done_at`. A write that changes something publishes
      * `contact_event.updated` with the entry as it stands, the fields that
      * changed and their values before; a write that changes nothing answers the
-     * entry as it is and publishes nothing.
+     * entry as it is and publishes nothing. A SALES USER needs
+     * `revenexx.customers.activities.manage` and reaches only the people,
+     * companies and entries of the organizations in their data scope for that
+     * key, and the people they own (`owner_id` is their code) with their entries:
+     * any other one is a 404, and nothing is written.
      *
      * @param string $id
      * @param ?string $assignee
@@ -66,7 +70,11 @@ class CustomersFollowUps extends Service
      * is set and it leaves every list of open tasks. The entry stays on the
      * timeline as it was filed, and `contact_event.updated` is published with the
      * entry, `changed: ["done_at"]` and the value before. Done twice answers the
-     * entry as it is and publishes nothing.
+     * entry as it is and publishes nothing. A SALES USER needs
+     * `revenexx.customers.activities.manage` and reaches only the people,
+     * companies and entries of the organizations in their data scope for that
+     * key, and the people they own (`owner_id` is their code) with their entries:
+     * any other one is a 404, and nothing is written.
      *
      * @param string $id
      * @throws RevenexxException

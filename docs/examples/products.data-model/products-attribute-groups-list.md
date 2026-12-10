@@ -21,6 +21,7 @@ $result = $productsDataModel->productsAttributeGroupsList(
     position: 1, // optional
     labels: '{}', // optional
     active: true, // optional
+    storefrontVisible: true, // optional
     externalId: 'GRP-TECHNICAL', // optional
     externalRefs: '{}', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional

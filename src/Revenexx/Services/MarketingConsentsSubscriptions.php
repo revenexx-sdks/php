@@ -27,15 +27,13 @@ class MarketingConsentsSubscriptions extends Service
      * the same without writing anything. An expired link lapses the sign-up.
      *
      * @param string $token
-     * @param string $purchaseRequestId
-     * @param ?array $allocations
-     * @param ?string $currency
-     * @param ?string $note
-     * @param ?string $orderId
+     * @param ?string $ip
+     * @param ?string $pageUrl
+     * @param ?string $userAgent
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsSubscriptionsConfirm(string $token, string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null, ?string $orderId = null): array
+    public function marketingConsentsSubscriptionsConfirm(string $token, ?string $ip = null, ?string $pageUrl = null, ?string $userAgent = null): array
     {
         $apiPath = str_replace(
             ['{token}'],
@@ -45,14 +43,18 @@ class MarketingConsentsSubscriptions extends Service
 
         $apiParams = [];
         $apiParams['token'] = $token;
-        $apiParams['purchase_request_id'] = $purchaseRequestId;
 
-        if (!is_null($allocations)) {
-            $apiParams['allocations'] = $allocations;
+        if (!is_null($ip)) {
+            $apiParams['ip'] = $ip;
         }
-        $apiParams['currency'] = $currency;
-        $apiParams['note'] = $note;
-        $apiParams['order_id'] = $orderId;
+
+        if (!is_null($pageUrl)) {
+            $apiParams['page_url'] = $pageUrl;
+        }
+
+        if (!is_null($userAgent)) {
+            $apiParams['user_agent'] = $userAgent;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -712,14 +714,11 @@ class MarketingConsentsSubscriptions extends Service
      * Withdrawing twice changes nothing.
      *
      * @param string $id
-     * @param string $purchaseRequestId
-     * @param ?array $allocations
-     * @param ?string $currency
-     * @param ?string $note
+     * @param ?string $reason
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsSubscriptionsWithdraw(string $id, string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null): array
+    public function marketingConsentsSubscriptionsWithdraw(string $id, ?string $reason = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -729,13 +728,10 @@ class MarketingConsentsSubscriptions extends Service
 
         $apiParams = [];
         $apiParams['id'] = $id;
-        $apiParams['purchase_request_id'] = $purchaseRequestId;
 
-        if (!is_null($allocations)) {
-            $apiParams['allocations'] = $allocations;
+        if (!is_null($reason)) {
+            $apiParams['reason'] = $reason;
         }
-        $apiParams['currency'] = $currency;
-        $apiParams['note'] = $note;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -52,12 +52,7 @@ POST https://api.revenexx.com/v1/quotes/number-ranges/defaults
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
-| library | array | The reusable blocks to create. Idempotent by label among live items. One without a label or without a block tree is reported under `skipped`. |  |
-| menus | array | The menus to create. One with no key or no label is reported under `skipped`. |  |
-| mode | string | `fill` (the default) adds what is missing and keeps everything that exists. `reset` replaces every section that is sent — pages, menus and library items go to the trash first, site settings are removed — and must be asked for by name. |  |
-| pages | array | The pages to create. One that has no `slug` or no `title` is reported under `skipped` rather than refused, so one bad entry never loses the rest. |  |
-| settings | object | Site settings by key — the same values `PUT /pages/settings/site/{key}` stores. In fill only keys the tenant has not set are written; in reset every existing key is removed first. A key that is not a valid setting name, an empty value or one over 128 KiB is reported under `skipped`. |  |
+| data | object | Request body |  |
 
 
 ```http request

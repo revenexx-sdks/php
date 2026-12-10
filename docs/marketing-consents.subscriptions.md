@@ -12,11 +12,9 @@ POST https://api.revenexx.com/v1/marketing-consents/confirm/{token}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | token | string | **Required** The token from the confirmation message. |  |
-| allocations | array | Optional: the request's allocations (the reserve's shape; an empty array is the same as none, and only cost_center_id is read), used only to classify its cost centres by budget type. A request holding no reservation whose every centre is tracking-only is then settled with nothing written; one naming a monetary centre, or naming none, is refused with 409 as before. Amounts are read from the ledger, never from here. |  |
-| currency | string | ISO 4217 code the amount is stated in. Omit to be read in the cost centre's (or the personal limit's) own currency; a code that differs from it is refused with 409 currency_mismatch. |  |
-| note | string |  |  |
-| order_id | string |  |  |
-| purchase_request_id | string |  |  |
+| ip | string | The person's IP address. |  |
+| page_url | string | The confirmation page. |  |
+| user_agent | string | The person's browser. |  |
 
 
 ```http request
@@ -230,10 +228,7 @@ POST https://api.revenexx.com/v1/marketing-consents/subscriptions/{id}/withdraw
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The subscription. |  |
-| allocations | array | Optional: the request's allocations (the reserve's shape; an empty array is the same as none, and only cost_center_id is read), used only to classify its cost centres by budget type. A request holding no reservation whose every centre is tracking-only is then settled with nothing written; one naming a monetary centre, or naming none, is refused with 409 as before. Amounts are read from the ledger, never from here. |  |
-| currency | string | ISO 4217 code the amount is stated in. Omit to be read in the cost centre's (or the personal limit's) own currency; a code that differs from it is refused with 409 currency_mismatch. |  |
-| note | string |  |  |
-| purchase_request_id | string |  |  |
+| reason | string | Why, in the operator's words — kept as the proof's source reference. |  |
 
 
 ```http request

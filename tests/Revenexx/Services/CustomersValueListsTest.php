@@ -519,9 +519,7 @@ final class CustomersValueListsTest extends TestCase
     public function testMethodCustomersVocabulariesList(): void
     {
 
-        $data = array(
-            "app" => "ads",
-            "vocabularies" => array());
+        $data = array();
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -536,10 +534,7 @@ final class CustomersValueListsTest extends TestCase
     public function testMethodCustomersVocabulariesGet(): void
     {
 
-        $data = array(
-            "app" => "ads",
-            "name" => "",
-            "values" => array());
+        $data = array();
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

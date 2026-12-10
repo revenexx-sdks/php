@@ -20,11 +20,9 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsConfirm(
     token: '',
-    purchaseRequestId: '',
-    allocations: [], // optional
-    currency: '', // optional
-    note: '', // optional
-    orderId: '' // optional
+    ip: '203.0.113.7', // optional
+    pageUrl: '', // optional
+    userAgent: '' // optional
 );```
 
 ## marketing-consents-contacts-link-run
@@ -365,10 +363,7 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsWithdraw(
     id: '',
-    purchaseRequestId: '',
-    allocations: [], // optional
-    currency: '', // optional
-    note: '' // optional
+    reason: 'Telefonischer Widerruf am 18.10.' // optional
 );```
 
 ## marketing-consents-setup-summary

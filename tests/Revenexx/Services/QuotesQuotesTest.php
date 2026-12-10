@@ -169,10 +169,7 @@ final class QuotesQuotesTest extends TestCase
     public function testMethodQuotesQuotesVocabulary(): void
     {
 
-        $data = array(
-            "app" => "ads",
-            "name" => "",
-            "values" => array());
+        $data = array();
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

@@ -369,9 +369,7 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsVocabulariesList(): void
     {
 
-        $data = array(
-            "app" => "ads",
-            "vocabularies" => array());
+        $data = array();
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
@@ -386,10 +384,7 @@ final class MarketingConsentsTypesTest extends TestCase
     public function testMethodMarketingConsentsVocabulariesGet(): void
     {
 
-        $data = array(
-            "app" => "ads",
-            "name" => "",
-            "values" => array());
+        $data = array();
 
         $this->client
             ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())

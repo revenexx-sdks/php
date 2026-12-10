@@ -4,11 +4,11 @@ namespace Revenexx\Enums;
 
 use JsonSerializable;
 
-class QuotesPricingReviewState implements JsonSerializable
+class ReviewsReviewRequestState implements JsonSerializable
 {
-    private static QuotesPricingReviewState $ISSUED;
-    private static QuotesPricingReviewState $USED;
-    private static QuotesPricingReviewState $EXPIRED;
+    private static ReviewsReviewRequestState $ISSUED;
+    private static ReviewsReviewRequestState $USED;
+    private static ReviewsReviewRequestState $EXPIRED;
 
     private string $value;
 
@@ -27,24 +27,24 @@ class QuotesPricingReviewState implements JsonSerializable
         return $this->value;
     }
 
-    public static function ISSUED(): QuotesPricingReviewState
+    public static function ISSUED(): ReviewsReviewRequestState
     {
         if (!isset(self::$ISSUED)) {
-            self::$ISSUED = new QuotesPricingReviewState('issued');
+            self::$ISSUED = new ReviewsReviewRequestState('issued');
         }
         return self::$ISSUED;
     }
-    public static function USED(): QuotesPricingReviewState
+    public static function USED(): ReviewsReviewRequestState
     {
         if (!isset(self::$USED)) {
-            self::$USED = new QuotesPricingReviewState('used');
+            self::$USED = new ReviewsReviewRequestState('used');
         }
         return self::$USED;
     }
-    public static function EXPIRED(): QuotesPricingReviewState
+    public static function EXPIRED(): ReviewsReviewRequestState
     {
         if (!isset(self::$EXPIRED)) {
-            self::$EXPIRED = new QuotesPricingReviewState('expired');
+            self::$EXPIRED = new ReviewsReviewRequestState('expired');
         }
         return self::$EXPIRED;
     }

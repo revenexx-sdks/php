@@ -37,7 +37,13 @@ class CustomersContacts extends Service
      * for a whole company, `kind` for one type of activity. `kind: "system"` is
      * this app's own registration decision trail (`registration.submitted` /
      * `.approved` / `.rejected`), and no caller may file one of those. Paged with
-     * `limit`/`offset`/`order`; newest first is `order=occurred_at.desc`.
+     * `limit`/`offset`/`order`; newest first is `order=occurred_at.desc`. A SALES
+     * USER is answered only the entries of the organizations in their data scope
+     * for `revenexx.customers.activities.read`, and the entries of a person whose
+     * `owner_id` is their own code: any other entry is absent from a list and its
+     * total, and a 404 at its address. A list reaches an owned person's entries
+     * outside that scope only by `contact_id=<that person>`; an unfiltered list
+     * is narrowed by company.
      *
      * @param ?string $id
      * @param ?string $contactId
@@ -147,7 +153,12 @@ class CustomersContacts extends Service
      * half — due date, assignee, done — changes, through PUT
      * /customers/contact_events/{id}. One timeline entry by id. What was filed is
      * what was recorded at the time; the due date, the assignee and the done date
-     * are as they stand now.
+     * are as they stand now. A SALES USER is answered only the entries of the
+     * organizations in their data scope for `revenexx.customers.activities.read`,
+     * and the entries of a person whose `owner_id` is their own code: any other
+     * entry is absent from a list and its total, and a 404 at its address. A list
+     * reaches an owned person's entries outside that scope only by
+     * `contact_id=<that person>`; an unfiltered list is narrowed by company.
      *
      * @param string $id
      * @throws RevenexxException
@@ -184,8 +195,11 @@ class CustomersContacts extends Service
      * `external_user_id` in particular is how a storefront turns a platform auth
      * id back into a customer — and the page is `limit`/`offset`/`order`. A
      * SALES USER is answered only the contacts of the organizations in their data
-     * scope for `revenexx.customers.contacts.read`: any other contact is absent
-     * from a list and its total, and a 404 at its address.
+     * scope for `revenexx.customers.contacts.read`, and the contacts whose
+     * `owner_id` is their own code, with or without a company: any other contact
+     * is absent from a list and its total, and a 404 at its address. A list
+     * reaches the owned contacts outside that scope only by `owner_id=<own
+     * code>`; an unfiltered list is narrowed by company.
      *
      * @param ?string $id
      * @param ?string $organizationId
@@ -559,6 +573,10 @@ class CustomersContacts extends Service
      * a registration decision and a timeline is one query rather than a union.
      * organization_id is DERIVED from the contact, never taken from the body —
      * an activity cannot be filed under a company the person does not belong to.
+     * A SALES USER needs `revenexx.customers.activities.manage` and reaches only
+     * the people, companies and entries of the organizations in their data scope
+     * for that key, and the people they own (`owner_id` is their code) with their
+     * entries: any other one is a 404, and nothing is written.
      *
      * @param string $contactId
      * @param string $subject
@@ -956,8 +974,11 @@ class CustomersContacts extends Service
      * from `role` at read time and answered by `GET
      * /customers/contacts/{contact_id}/permissions`. A SALES USER is answered
      * only the contacts of the organizations in their data scope for
-     * `revenexx.customers.contacts.read`: any other contact is absent from a list
-     * and its total, and a 404 at its address.
+     * `revenexx.customers.contacts.read`, and the contacts whose `owner_id` is
+     * their own code, with or without a company: any other contact is absent from
+     * a list and its total, and a 404 at its address. A list reaches the owned
+     * contacts outside that scope only by `owner_id=<own code>`; an unfiltered
+     * list is narrowed by company.
      *
      * @param string $id
      * @throws RevenexxException
@@ -995,7 +1016,10 @@ class CustomersContacts extends Service
      * and reject routes, which record why. Two rows of this tenant may not share
      * `email`, `external_user_id` (while external_user_id IS NOT NULL),
      * `external_id` (while external_id IS NOT NULL) or `username` (while username
-     * IS NOT NULL).
+     * IS NOT NULL). A SALES USER reaches only the people of the organizations in
+     * their data scope for `revenexx.customers.contacts.manage`, and the people
+     * they own (`owner_id` is their code): any other person is a 404. Without
+     * that key the edit is a 403 `permission_missing`, and nothing is written.
      *
      * @param string $id
      * @param ?string $email
@@ -1139,7 +1163,10 @@ class CustomersContacts extends Service
      * membership check here is what stops a call with one company being filed
      * under someone else's person. Without 'contact_id' the entry is on the
      * company alone and names no person: a message to a whole company, for
-     * instance (7.1.0).
+     * instance (7.1.0). A SALES USER needs `revenexx.customers.activities.manage`
+     * and reaches only the people, companies and entries of the organizations in
+     * their data scope for that key, and the people they own (`owner_id` is their
+     * code) with their entries: any other one is a 404, and nothing is written.
      *
      * @param string $organizationId
      * @param string $subject

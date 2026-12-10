@@ -22,7 +22,7 @@ final class MailingsVocabulariesTest extends TestCase
     {
 
         $data = array(
-            "app" => "ads",
+            "app" => "mailings",
             "vocabularies" => array());
 
         $this->client
@@ -39,7 +39,7 @@ final class MailingsVocabulariesTest extends TestCase
     {
 
         $data = array(
-            "app" => "ads",
+            "app" => "mailings",
             "name" => "",
             "values" => array());
 

@@ -6,6 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
+use Revenexx\Enums\RepSignInDecision;
 use Revenexx\Enums\RepMfaFactor;
 
 class SalesRepsSignIn extends Service
@@ -13,6 +14,113 @@ class SalesRepsSignIn extends Service
     public function __construct(Client $client)
     {
         parent::__construct($client);
+    }
+
+    /**
+     * The authenticator app reads the rep's open requests, newest first: when a
+     * push arrives, and when it is opened. Called with the rep's person token of
+     * the client `authenticator`.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthApprovalsRead(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/auth/approvals'
+        );
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+
+        return $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The authenticator app answers one request. `approve` takes the number the
+     * rep tapped and the authenticator's current code: the right number and a
+     * valid code approve the sign-in; a wrong number ends the request. `deny`
+     * ends it, mails the rep, and records the attempt (the event
+     * `approval.denied`).
+     *
+     * @param string $id
+     * @param RepSignInDecision $decision
+     * @param ?string $code
+     * @param ?int $number
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthApprovalsAnswer(string $id, RepSignInDecision $decision, ?string $code = null, ?int $number = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [(string) $id],
+            '/v1/sales-reps/auth/approvals/{id}'
+        );
+
+        $apiParams = [];
+        $apiParams['id'] = $id;
+        $apiParams['decision'] = $decision;
+
+        if (!is_null($code)) {
+            $apiParams['code'] = $code;
+        }
+
+        if (!is_null($number)) {
+            $apiParams['number'] = $number;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A sign-in route for the client `authenticator` only (the gateway refuses it
+     * to every other client): the phone that scanned the setup QR code redeems
+     * `rx_enrol` and is signed in as the rep, for the approval routes and its
+     * push device. Valid ten minutes, once. The session it opens has no maximum
+     * age here (the gateway ends it after 90 days without use) and ends when the
+     * authenticator is removed.
+     *
+     * @param string $enrolment
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthEnrol(string $enrolment): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/auth/enrol'
+        );
+
+        $apiParams = [];
+        $apiParams['enrolment'] = $enrolment;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
     }
 
     /**
@@ -241,6 +349,235 @@ class SalesRepsSignIn extends Service
 
         return $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The rep portal's server calls this with the tenant API key; a rep is a
+     * platform user of this tenant, and every sign-in asks for an ACTIVE rep
+     * linked to the login. For a password sign-in that owes a second factor, by a
+     * rep whose authenticator app is signed in (`methods` holds `approve`):
+     * creates a request valid 90 seconds with three numbers, pushes it to the
+     * rep's phone, and answers the number the surface shows. Poll with PUT. The
+     * waiting session's secret is not stored.
+     *
+     * @param string $sessionSecret
+     * @param ?string $ip
+     * @param ?string $userAgent
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthMfaApprovalRequest(string $sessionSecret, ?string $ip = null, ?string $userAgent = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/auth/mfa/approval'
+        );
+
+        $apiParams = [];
+        $apiParams['session_secret'] = $sessionSecret;
+
+        if (!is_null($ip)) {
+            $apiParams['ip'] = $ip;
+        }
+
+        if (!is_null($userAgent)) {
+            $apiParams['user_agent'] = $userAgent;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * The rep portal's server calls this with the tenant API key; a rep is a
+     * platform user of this tenant, and every sign-in asks for an ACTIVE rep
+     * linked to the login. The surface polls this every few seconds. `approved`
+     * completes the sign-in as a confirmed code does: the answer carries the rep
+     * and the session, without its secret, and `me` accepts the session from now
+     * on. `denied` shows "Sign-in rejected"; `wrong_number` and `expired` end the
+     * request, and the rep can ask again or type a code.
+     *
+     * @param string $requestId
+     * @param string $sessionSecret
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthMfaApprovalConfirm(string $requestId, string $sessionSecret): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/auth/mfa/approval'
+        );
+
+        $apiParams = [];
+        $apiParams['request_id'] = $requestId;
+        $apiParams['session_secret'] = $sessionSecret;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A signed-in rep sets up their own authenticator: the rep portal's server
+     * asserts the rep, or the Sales Companion calls with the rep's person token.
+     * The authenticator is the identity service's TOTP factor of the rep's login.
+     * A confirmed authenticator goes only with fresh proof (`code`, see 202), and
+     * the rep is mailed. Removes the authenticator from the rep's login, ends
+     * every phone that signed in with its QR code — their next refresh is
+     * refused, and their push device goes with the sign-in — and ends any
+     * request still waiting for the phone. Removing none is not an error.
+     *
+     * @param ?string $challengeId
+     * @param ?string $code
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthMfaAuthenticatorDelete(?string $challengeId = null, ?string $code = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/auth/mfa/authenticator'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($challengeId)) {
+            $apiParams['challenge_id'] = $challengeId;
+        }
+
+        if (!is_null($code)) {
+            $apiParams['code'] = $code;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A signed-in rep sets up their own authenticator: the rep portal's server
+     * asserts the rep, or the Sales Companion calls with the rep's person token.
+     * The authenticator is the identity service's TOTP factor of the rep's login.
+     * A rep who already has a confirmed authenticator replaces it only with fresh
+     * proof (`code`, see 202); the old one is removed, its phone signed out, and
+     * the rep mailed. Answers the `otpauth://` link the surface shows as a QR
+     * code: the standard parameters under the tenant's name, plus
+     * `rx_kind=gateway`, `rx_push` (the gateway's base URL), `rx_enrol` (a
+     * one-time enrolment token, ten minutes), `rx_tenant` (the tenant) and
+     * `rx_tenant_name`. The rep portal's server may instead send `session_secret`
+     * without asserting a rep: that is the way for a sign-in that opens only the
+     * setup. Any authenticator app reads the code; the revenexx Authenticator
+     * also signs in with `rx_enrol` (POST /sales-reps/auth/enrol) to receive
+     * sign-in requests. The authenticator counts only once it is confirmed with a
+     * code (PUT). A new setup replaces one never confirmed, and signs out a phone
+     * that enrolled with it. ⚠ The link carries the secret: show it, never log
+     * it.
+     *
+     * @param ?string $challengeId
+     * @param ?string $code
+     * @param ?string $sessionSecret
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthMfaAuthenticatorCreate(?string $challengeId = null, ?string $code = null, ?string $sessionSecret = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/auth/mfa/authenticator'
+        );
+
+        $apiParams = [];
+
+        if (!is_null($challengeId)) {
+            $apiParams['challenge_id'] = $challengeId;
+        }
+
+        if (!is_null($code)) {
+            $apiParams['code'] = $code;
+        }
+
+        if (!is_null($sessionSecret)) {
+            $apiParams['session_secret'] = $sessionSecret;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams
+        );
+    }
+
+    /**
+     * A signed-in rep sets up their own authenticator: the rep portal's server
+     * asserts the rep, or the Sales Companion calls with the rep's person token.
+     * The authenticator is the identity service's TOTP factor of the rep's login.
+     * Confirms the authenticator set up by POST with a code it shows; from here
+     * it is a second factor the rep may give, and the rep is mailed that it was
+     * added. Wrong codes count toward the limit. The rep portal's server may
+     * instead send `session_secret` without asserting a rep: that is the way for
+     * a sign-in that opens only the setup. Confirming does not make such a
+     * sign-in whole: where only the authenticator is allowed it then owes the
+     * authenticator's code like any sign-in of a rep who has one (`mfa_required:
+     * true` in the answer; POST and PUT /sales-reps/auth/mfa/challenge with
+     * `factor: totp`).
+     *
+     * @param string $code
+     * @param ?string $sessionSecret
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsAuthMfaAuthenticatorConfirm(string $code, ?string $sessionSecret = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/auth/mfa/authenticator'
+        );
+
+        $apiParams = [];
+        $apiParams['code'] = $code;
+
+        if (!is_null($sessionSecret)) {
+            $apiParams['session_secret'] = $sessionSecret;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+
+        return $this->client->call(
+            Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
             $apiParams

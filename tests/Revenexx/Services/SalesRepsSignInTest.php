@@ -6,6 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
+use Revenexx\Enums\RepSignInDecision;
 use Revenexx\Enums\RepMfaFactor;
 
 final class SalesRepsSignInTest extends TestCase
@@ -17,6 +18,54 @@ final class SalesRepsSignInTest extends TestCase
     {
         $this->client = Mockery::mock(Client::class);
         $this->salesRepsSignIn = new SalesRepsSignIn($this->client);
+    }
+
+    public function testMethodSalesRepsAuthApprovalsRead(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthApprovalsRead(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsAuthApprovalsAnswer(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthApprovalsAnswer(
+            "",
+            RepSignInDecision::APPROVE()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsAuthEnrol(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthEnrol(
+            ""
+        );
+
+        $this->assertSame($data, $response);
     }
 
     public function testMethodSalesRepsAuthInvitationAccept(): void
@@ -115,6 +164,85 @@ final class SalesRepsSignInTest extends TestCase
         $response = $this->salesRepsSignIn->salesRepsAuthMe(
             "ses_5f2a91c3d7",
             "usr_7c19f4a2e0"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsAuthMfaApprovalRequest(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthMfaApprovalRequest(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsAuthMfaApprovalConfirm(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthMfaApprovalConfirm(
+            "",
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsAuthMfaAuthenticatorDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthMfaAuthenticatorDelete(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsAuthMfaAuthenticatorCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthMfaAuthenticatorCreate(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsAuthMfaAuthenticatorConfirm(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->salesRepsSignIn->salesRepsAuthMfaAuthenticatorConfirm(
+            "492 018"
         );
 
         $this->assertSame($data, $response);

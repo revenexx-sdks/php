@@ -261,6 +261,7 @@ Answered from the gateway's tenant cache for up to 30 minutes and dropped the mo
 | position | integer | Exact match on `position`. Where this section sits in a form, ascending. Sections that tie keep the order the database returns them in. |  |
 | labels | string | Exact match on `labels`. The section heading a person sees, keyed by language tag. The code is never shown to an operator; a tag nobody translated falls back to the next filled one, then to English. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
 | active | boolean | Exact match on `active`. False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true. |  |
+| storefront_visible | boolean | Exact match on `storefront_visible`. Whether a storefront shows the attributes shown under this group (PE-1898). False for a section of control data — conversion factors, price calculation types, packaging — that administration needs and a shop must not display. Independent of `active`, which is about assignment only. `GET /products/attribute-schema` answers the resolved value per field. A person may change it while the source system leads `catalog_structure`. |  |
 | external_id | string | Exact match on `external_id`. The key this section has in the system that owns the property model — the block a supplier's data sheet groups its fields under. Unique per tenant where set, and null for a section somebody created here to tidy up a form, which is most of them. |  |
 | external_refs | string | Exact match on `external_refs`. Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
 | source_synced_at | string | Exact match on `source_synced_at`. When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns. |  |
@@ -293,6 +294,7 @@ An attribute group is a SECTION of a product form — "Technical attributes", "L
 | position | integer | Where this section sits in a form, ascending. Sections that tie keep the order the database returns them in. |  |
 | source_data | object | What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it. |  |
 | source_synced_at | string | When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns. |  |
+| storefront_visible | boolean | Whether a storefront shows the attributes shown under this group (PE-1898). False for a section of control data — conversion factors, price calculation types, packaging — that administration needs and a shop must not display. Independent of `active`, which is about assignment only. `GET /products/attribute-schema` answers the resolved value per field. A person may change it while the source system leads `catalog_structure`. |  |
 
 
 ```http request
@@ -355,6 +357,7 @@ A body that names nothing writable is refused with 400 rather than answered as a
 | position | integer | Where this section sits in a form, ascending. Sections that tie keep the order the database returns them in. |  |
 | source_data | object | What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it. |  |
 | source_synced_at | string | When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns. |  |
+| storefront_visible | boolean | Whether a storefront shows the attributes shown under this group (PE-1898). False for a section of control data — conversion factors, price calculation types, packaging — that administration needs and a shop must not display. Independent of `active`, which is about assignment only. `GET /products/attribute-schema` answers the resolved value per field. A person may change it while the source system leads `catalog_structure`. |  |
 
 
 ```http request
@@ -515,6 +518,7 @@ Answered from the gateway's tenant cache for up to 30 minutes and dropped the mo
 | labels | string | Exact match on `labels`. The field label a person sees, keyed by language tag. Resolution falls back to English and then to the code, so an untranslated attribute is still renderable. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
 | position | integer | Exact match on `position`. Where the field sits inside its group. A family may override it for its own form through `family_attributes.position`; this is the attribute's default. |  |
 | active | boolean | Exact match on `active`. False when the merchant retired this entry. Records that already carry it keep it and every read still answers it, so a stored reference keeps resolving. It is no longer assigned anew: a write that newly names it answers 409 `entry_inactive`, and choice lists leave it out — filter a list with `?active=true` to build a picker. Default true. |  |
+| storefront_visible | boolean | Exact match on `storefront_visible`. Whether a storefront shows this attribute (PE-1898). It is shown only when this flag and that of the group it is shown under are both true — `GET /products/attribute-schema` answers that resolved value per field. Independent of `active`, which is about assignment only. A person may change it while the source system leads `catalog_structure`. |  |
 | external_id | string | Exact match on `external_id`. The key this attribute has in the system that owns the property model — an ETIM feature, an eCl@ss property, a column of a supplier's data sheet. Unique per tenant where set. It is the half that survives a rename of `code`, so an import maps a source property onto an attribute once rather than on every run. |  |
 | external_refs | string | Exact match on `external_refs`. Every OTHER system that knows this row, keyed by system name — a second PIM, a supplier's feed, a GTIN register. `external_id` is the system that OWNS the row; this is the rest, so the next identifier standard costs a key in here rather than a column and a migration. It filters the way every jsonb column of this app filters: the WHOLE document is compared, so there is no asking for one key — read the row by `external_id` and take this off the answer. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
 | source_synced_at | string | Exact match on `source_synced_at`. When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns. |  |
@@ -556,6 +560,7 @@ An attribute is one property a record can carry, and in an attribute-driven PIM 
 | scopable | boolean | True → one value PER CHANNEL, under `attribute_values.channel_specific.<channel>.<code>`. Set together with `localizable` it means one value per channel AND locale, in `channel_locale_specific`. |  |
 | source_data | object | What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it. |  |
 | source_synced_at | string | When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns. |  |
+| storefront_visible | boolean | Whether a storefront shows this attribute (PE-1898). It is shown only when this flag and that of the group it is shown under are both true — `GET /products/attribute-schema` answers that resolved value per field. Independent of `active`, which is about assignment only. A person may change it while the source system leads `catalog_structure`. |  |
 | type | string | Which editor the value asks for — 'text', 'select', 'metric', 'price', 'asset_collection', 'reference_entity'. Carries no CHECK on purpose: an integrator adds a type, and `GET /products/attribute-schema` maps an unknown one onto a text field rather than refusing to answer. |  |
 | usable_in_grid | boolean | Show this attribute as a COLUMN in the product grid. `GET /products/grid` returns a column definition and a per-row value for exactly these. |  |
 | validation | object | Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched. |  |
@@ -630,9 +635,111 @@ A body that names nothing writable is refused with 400 rather than answered as a
 | scopable | boolean | True → one value PER CHANNEL, under `attribute_values.channel_specific.<channel>.<code>`. Set together with `localizable` it means one value per channel AND locale, in `channel_locale_specific`. |  |
 | source_data | object | What the source said about this row, kept as it said it: `{"system": …, "etag": …, "raw": {…}}`. The `etag` is what a write-back has to hand back in `If-Match`, and between two runs there is nowhere else to keep it. `raw` carries the source fields this app does not model, so they survive a round trip instead of being lost the first time somebody edits here. Written by whatever imports the row; nothing in this app reads or maintains it. |  |
 | source_synced_at | string | When this row was last CONFIRMED against its source — not when it last changed. A delta run asks for everything it has not seen since its last pass, and over 25 000 products that is the difference between an index scan and reading the whole catalog, which is the reason the column is indexed. An edit made here leaves it alone, so a value that has stopped moving says the feed has gone quiet, not that nobody works the record. Null for a row no source owns. |  |
+| storefront_visible | boolean | Whether a storefront shows this attribute (PE-1898). It is shown only when this flag and that of the group it is shown under are both true — `GET /products/attribute-schema` answers that resolved value per field. Independent of `active`, which is about assignment only. A person may change it while the source system leads `catalog_structure`. |  |
 | type | string | Which editor the value asks for — 'text', 'select', 'metric', 'price', 'asset_collection', 'reference_entity'. Carries no CHECK on purpose: an integrator adds a type, and `GET /products/attribute-schema` maps an unknown one onto a text field rather than refusing to answer. |  |
 | usable_in_grid | boolean | Show this attribute as a COLUMN in the product grid. `GET /products/grid` returns a column definition and a per-row value for exactly these. |  |
 | validation | object | Limits a value has to satisfy, as a flat object. The seven keys a client can act on are `min`, `max`, `min_length`, `max_length`, `pattern`, `min_items`, `max_items` — `GET /products/attribute-schema` republishes those and leaves anything else the tenant stored untouched. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/products/class_family_rules
+```
+
+** A catalogue rule: a product without a family that is given this class gets this family (decision E3 — class and family are separate, and a family MAY follow from a class). It applies on every door a class comes in by: a product classification written, which is also what an import writes, and the class change of the editor and the bulk action. A product that has a family keeps it; without a rule nothing happens. While the source system leads the identity, a person's class change leaves the family to the import.
+
+Every column of `class_family_rules` is an exact-match query parameter, `order` sorts by one column, and `limit`/`offset` page through `page.total`. A query key that is NOT a column is dropped rather than refused, and the `filter` object echoes the ones that were understood — that echo is the only way to tell an unfiltered answer from an empty one. It reads rows exactly as they are stored: no join is resolved, no jsonb value is unpacked.
+
+Answered from the gateway's tenant cache for up to 30 minutes and dropped the moment this entity is written, because the data model changes weekly at most and every product page asks the same question. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| limit | integer | Page size (default 50, max 200). A larger value is clamped rather than refused. |  |
+| offset | integer | Row offset for pagination (default 0). Page with `page.total` and `page.hasMore`. |  |
+| order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. A bare column sorts ascending. Anything else is refused with 400. |  |
+| id | string | Exact match on `id`. The row's own id, generated by the database. A client never sends one; it reads one back and uses it in the path of every later call. |  |
+| system | string | Exact match on `system`. The standard of the class, by its code in capitals. |  |
+| class_code | string | Exact match on `class_code`. The class, by the standard's code. One rule per class and standard. Not checked against the standard: a rule for a class no product gets never applies. |  |
+| class_label | string | Exact match on `class_label`. The name the standard gives the class, per language, read when the rule is written; null when the standards could not be read then, until the apply-text-mappings schedule names it. Kept by this app; a value sent in a write is dropped. The whole jsonb document is compared, serialized as JSON — this is equality, not a path or containment query, and `null` cannot be matched this way. A value that does not parse as JSON is refused with 400 `invalid_value`, naming this filter, before the request reaches the data plane. |  |
+| family_id | string | Exact match on `family_id`. The family a product WITHOUT a family gets when it is given the class. A product that has a family keeps it. A retired family is refused with 409 `entry_inactive`; deleting the family deletes the rule. |  |
+| created_at | string | Exact match on `created_at`. When the row was created. Server-set — it is not part of any request body. |  |
+| updated_at | string | Exact match on `updated_at`. When the row was last written. Server-set — it is not part of any request body. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/products/class_family_rules
+```
+
+** Creates one class family rule and answers 201 with the stored row, including the id and the timestamps the database filled in — a client never sends an id, it reads one back and uses it in the path of every later call.
+
+A catalogue rule: a product without a family that is given this class gets this family (decision E3 — class and family are separate, and a family MAY follow from a class). It applies on every door a class comes in by: a product classification written, which is also what an import writes, and the class change of the editor and the bulk action. A product that has a family keeps it; without a rule nothing happens. While the source system leads the identity, a person's class change leaves the family to the import.
+
+`system`, `class_code`, `family_id` are the only columns the database refuses the row without; everything else has a default or is nullable. A second row with the same `system` and `class_code` answers 409. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| class_code | string | The class, by the standard's code. One rule per class and standard. Not checked against the standard: a rule for a class no product gets never applies. |  |
+| family_id | string | The family a product WITHOUT a family gets when it is given the class. A product that has a family keeps it. A retired family is refused with 409 `entry_inactive`; deleting the family deletes the rule. |  |
+| system | string | The standard of the class, by its code in capitals. |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/products/class_family_rules/{id}
+```
+
+** Deletes one class family rule by id. It is a hard delete — the row is gone, and the answer is a confirmation rather than a result to branch on.
+
+Nothing in this schema references it, so nothing else changes.
+
+An id no class family rule of this tenant carries answers 404; there is no 409, because every foreign key pointing at this entity resolves itself on delete rather than blocking one. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `class_family_rules` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/class_family_rules`. An id no class family rule of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/products/class_family_rules/{id}
+```
+
+** Reads one class family rule by its id — the whole row, every column, as it is stored.
+
+A catalogue rule: a product without a family that is given this class gets this family (decision E3 — class and family are separate, and a family MAY follow from a class). It applies on every door a class comes in by: a product classification written, which is also what an import writes, and the class change of the editor and the bulk action. A product that has a family keeps it; without a rule nothing happens. While the source system leads the identity, a person's class change leaves the family to the import.
+
+An id no class family rule of this tenant carries answers 404, and so does one belonging to another tenant: row-level security makes that row invisible rather than forbidden. A malformed id answers 400 before the route is reached.
+
+Answered from the gateway's tenant cache for up to 30 minutes and dropped the moment this entity is written, because the data model changes weekly at most and every product page asks the same question. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `class_family_rules` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/class_family_rules`. An id no class family rule of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/products/class_family_rules/{id}
+```
+
+** Updates one class family rule by id. A partial patch: the body names only the columns to change and every column it leaves out keeps its current value, so there is no read-modify-write and no way to blank a field by forgetting it.
+
+A catalogue rule: a product without a family that is given this class gets this family (decision E3 — class and family are separate, and a family MAY follow from a class). It applies on every door a class comes in by: a product classification written, which is also what an import writes, and the class change of the editor and the bulk action. A product that has a family keeps it; without a rule nothing happens. While the source system leads the identity, a person's class change leaves the family to the import.
+
+A body that names nothing writable is refused with 400 rather than answered as a no-op, an id nobody carries answers 404, and a value that collides on `system` and `class_code` answers 409. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `class_family_rules` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/class_family_rules`. An id no class family rule of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+| class_code | string | The class, by the standard's code. One rule per class and standard. Not checked against the standard: a rule for a class no product gets never applies. |  |
+| family_id | string | The family a product WITHOUT a family gets when it is given the class. A product that has a family keeps it. A retired family is refused with 409 `entry_inactive`; deleting the family deletes the rule. |  |
+| system | string | The standard of the class, by its code in capitals. |  |
 
 
 ```http request
@@ -786,6 +893,47 @@ A large family does NOT finish in one call: the run stops when its wall-clock bu
 | --- | --- | --- | --- |
 | id | string | **Required** The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
 | cursor | string | The `cursor` a previous call returned, to continue that pass. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/products/families/{id}/group-suggestions
+```
+
+** For every classification feature the family lists without a group of its own, the display group it most likely belongs in — by its unit (V, A, W: „Elektrische Daten“; mm, kg: „Abmessungen“; lm, lx: „Lichttechnik“; °C: „Umgebungsbedingungen“; N, Nm, bar: „Mechanische Daten“), else by a word of its name. Each suggestion says why in its label. A yes/no feature is suggested only by a word of its name. The table is the app's data, read top to bottom: the first group listing the unit wins. A group is the tenant's when it has one with that code or label; a retired one is not suggested, and neither is the group the feature already shows in. Writes nothing: `POST /products/families/{id}/group-suggestions/apply` files what the merchant accepts. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+| locale | string | The language of the labels answered; German, then English, when the label has none in it. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/products/families/{id}/group-suggestions/apply
+```
+
+** Files the suggestions the merchant accepted: each named family attribute that is still suggested gets the suggested group as its family group. A group the tenant does not have is created first, once, after its last group, with the table's code and German and English labels. A family attribute no longer suggested (filed meanwhile) is answered in `not_suggested` and left alone. Both writes are the record writes, so a data model the source leads refuses a person with 403. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+| family_attributes | array | The family attributes whose suggestion is accepted. Left out: every suggestion. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/products/families/{id}/highlight-options
+```
+
+** The classification features the family lists, in the family's order, then what its stored highlight list names besides — the picker of a family's highlights. Writes nothing; the list itself is `highlight_attributes` on the family. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `families` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products/families`. An id no familie of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
 
 
 ```http request

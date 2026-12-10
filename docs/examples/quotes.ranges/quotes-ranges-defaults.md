@@ -3,7 +3,6 @@
 
 use Revenexx\Client;
 use Revenexx\Services\QuotesRanges;
-use Revenexx\Enums\PagesSeedMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,10 +13,5 @@ $client = (new Client())
 $quotesRanges = new QuotesRanges($client);
 
 $result = $quotesRanges->quotesRangesDefaults(
-    actor: [], // optional
-    library: [], // optional
-    menus: [], // optional
-    mode: PagesSeedMode::FILL(), // optional
-    pages: [], // optional
-    settings: [] // optional
+    data: []
 );```

@@ -1,5 +1,74 @@
 # sales-reps.sign-in
 
+## sales-reps-auth-approvals-read
+
+The sign-ins waiting for the rep's phone
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthApprovalsRead();
+```
+
+## sales-reps-auth-approvals-answer
+
+Approve or deny a sign-in on the phone
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+use Revenexx\Enums\RepSignInDecision;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthApprovalsAnswer(
+    id: '',
+    decision: RepSignInDecision::APPROVE(),
+    code: '492018', // optional
+    number: 47 // optional
+);```
+
+## sales-reps-auth-enrol
+
+Sign the authenticator app in with the QR code
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthEnrol(
+    enrolment: ''
+);```
+
 ## sales-reps-auth-invitation-accept
 
 Take an invitation up and set the password
@@ -137,6 +206,123 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthMe(
     sessionId: 'ses_5f2a91c3d7',
     userId: 'usr_7c19f4a2e0'
+);```
+
+## sales-reps-auth-mfa-approval-request
+
+Ask the phone to confirm a sign-in
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthMfaApprovalRequest(
+    sessionSecret: '',
+    ip: '', // optional
+    userAgent: '' // optional
+);```
+
+## sales-reps-auth-mfa-approval-confirm
+
+Ask how the phone answered
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthMfaApprovalConfirm(
+    requestId: '',
+    sessionSecret: ''
+);```
+
+## sales-reps-auth-mfa-authenticator-delete
+
+Remove the authenticator and sign out its phone
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorDelete(
+    challengeId: 'chl_19e0c4b7aa', // optional
+    code: '492018' // optional
+);```
+
+## sales-reps-auth-mfa-authenticator-create
+
+Set up an authenticator and answer its QR link
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorCreate(
+    challengeId: 'chl_19e0c4b7aa', // optional
+    code: '492018', // optional
+    sessionSecret: '' // optional
+);```
+
+## sales-reps-auth-mfa-authenticator-confirm
+
+Confirm the authenticator with a code it shows
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsSignIn;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsSignIn = new SalesRepsSignIn($client);
+
+$result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorConfirm(
+    code: '492 018',
+    sessionSecret: '' // optional
 );```
 
 ## sales-reps-auth-mfa-challenge-request

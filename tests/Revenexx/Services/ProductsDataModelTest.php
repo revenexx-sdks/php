@@ -447,6 +447,87 @@ final class ProductsDataModelTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsClassFamilyRulesList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsClassFamilyRulesList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsClassFamilyRulesCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsClassFamilyRulesCreate(
+            "EC000062",
+            "",
+            "ETIM"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsClassFamilyRulesDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsClassFamilyRulesDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsClassFamilyRulesGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsClassFamilyRulesGet(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsClassFamilyRulesUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsClassFamilyRulesUpdate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsDefaultsRun(): void
     {
 
@@ -552,6 +633,54 @@ final class ProductsDataModelTest extends TestCase
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesCompleteness(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsFamiliesGroupSuggestions(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsFamiliesGroupSuggestions(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsFamiliesGroupSuggestionsApply(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsFamiliesGroupSuggestionsApply(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsFamiliesHighlightOptions(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsFamiliesHighlightOptions(
             ""
         );
 

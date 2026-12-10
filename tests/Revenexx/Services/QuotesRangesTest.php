@@ -6,7 +6,6 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\PagesSeedMode;
 
 final class QuotesRangesTest extends TestCase
 {
@@ -60,6 +59,7 @@ final class QuotesRangesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->quotesRanges->quotesRangesDefaults(
+            array()
         );
 
         $this->assertSame($data, $response);

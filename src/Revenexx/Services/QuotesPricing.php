@@ -7,7 +7,6 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\PriceReason;
-use Revenexx\Enums\QuotesPricingReviewState;
 
 class QuotesPricing extends Service
 {
@@ -469,28 +468,11 @@ class QuotesPricing extends Service
      * for that key; any other quote is a 404.
      *
      * @param string $id
-     * @param ?string $contactId
-     * @param ?string $createdAt
-     * @param ?string $expiresAt
-     * @param ?string $idBody
-     * @param ?int $issuedCount
-     * @param ?mixed $items
-     * @param ?string $journeyRef
-     * @param ?string $locale
-     * @param ?string $market
-     * @param ?mixed $metadata
-     * @param ?string $orderId
-     * @param ?string $orderNumber
-     * @param ?string $organizationId
-     * @param ?mixed $productIds
-     * @param ?int $reviewedCount
-     * @param ?QuotesPricingReviewState $state
-     * @param ?string $updatedAt
-     * @param ?string $usedAt
+     * @param ?string $ownerId
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingReview(string $id, ?string $contactId = null, ?string $createdAt = null, ?string $expiresAt = null, ?string $idBody = null, ?int $issuedCount = null, mixed $items = null, ?string $journeyRef = null, ?string $locale = null, ?string $market = null, mixed $metadata = null, ?string $orderId = null, ?string $orderNumber = null, ?string $organizationId = null, mixed $productIds = null, ?int $reviewedCount = null, ?QuotesPricingReviewState $state = null, ?string $updatedAt = null, ?string $usedAt = null): array
+    public function quotesPricingReview(string $id, ?string $ownerId = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -501,56 +483,9 @@ class QuotesPricing extends Service
         $apiParams = [];
         $apiParams['id'] = $id;
 
-        if (!is_null($contactId)) {
-            $apiParams['contact_id'] = $contactId;
+        if (!is_null($ownerId)) {
+            $apiParams['owner_id'] = $ownerId;
         }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($expiresAt)) {
-            $apiParams['expires_at'] = $expiresAt;
-        }
-        $apiParams['id'] = $idBody;
-
-        if (!is_null($issuedCount)) {
-            $apiParams['issued_count'] = $issuedCount;
-        }
-
-        if (!is_null($items)) {
-            $apiParams['items'] = $items;
-        }
-        $apiParams['journey_ref'] = $journeyRef;
-        $apiParams['locale'] = $locale;
-        $apiParams['market'] = $market;
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
-
-        if (!is_null($orderId)) {
-            $apiParams['order_id'] = $orderId;
-        }
-        $apiParams['order_number'] = $orderNumber;
-        $apiParams['organization_id'] = $organizationId;
-
-        if (!is_null($productIds)) {
-            $apiParams['product_ids'] = $productIds;
-        }
-
-        if (!is_null($reviewedCount)) {
-            $apiParams['reviewed_count'] = $reviewedCount;
-        }
-
-        if (!is_null($state)) {
-            $apiParams['state'] = $state;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-        $apiParams['used_at'] = $usedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

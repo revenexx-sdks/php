@@ -66,6 +66,9 @@ $result = $productsCategories->productsCategoriesCreate(
     trashBatch: '', // optional
     values: [
         'image' => 'categories/cordless-drills.jpg',
+        'intro' => [
+            'de' => 'Akku-Bohrschrauber für Werkstatt und Baustelle.'
+        ],
         'seo_title' => 'Cordless drills'
     ] // optional
 );```

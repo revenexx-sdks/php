@@ -14,6 +14,7 @@ use Revenexx\Enums\ProductsStatus;
 use Revenexx\Enums\ProductsProductClassificationsListSource;
 use Revenexx\Enums\CheckState;
 use Revenexx\Enums\ProductClassificationsSource;
+use Revenexx\Enums\ApplyState;
 use Revenexx\Enums\ProductsChannelsAssignMode;
 use Revenexx\Enums\ProductsCopyParts;
 
@@ -74,6 +75,21 @@ final class ProductsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsClassificationSummary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsClassificationSummary(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsClassificationValuesResolve(): void
     {
 
@@ -115,6 +131,22 @@ final class ProductsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->products->productsGrid(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsHighlightsAssign(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsHighlightsAssign(
+            array()
         );
 
         $this->assertSame($data, $response);
@@ -375,6 +407,104 @@ final class ProductsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsTextMappingsList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsTextMappingsList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsTextMappingsCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsTextMappingsCreate(
+            "EF000007",
+            "ETIM",
+            "Anthrazit",
+            "EV000154"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsTextMappingsDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsTextMappingsDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsTextMappingsGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsTextMappingsGet(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsTextMappingsUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsTextMappingsUpdate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsTextMappingsApply(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsTextMappingsApply(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsThumbnailsRefresh(): void
     {
 
@@ -519,6 +649,75 @@ final class ProductsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsClassificationChange(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsClassificationChange(
+            "",
+            "EC000062",
+            "ETIM"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsClassificationForm(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsClassificationForm(
+            "",
+            "ETIM"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsClassificationSuggestions(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsClassificationSuggestions(
+            "",
+            "ETIM"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsClassificationValuesWrite(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsClassificationValuesWrite(
+            "",
+            "ETIM"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsCompleteness(): void
     {
 
@@ -563,6 +762,22 @@ final class ProductsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->products->productsFamilyAssign(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodProductsHighlightOptions(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->andReturn($data);
+
+        $response = $this->products->productsHighlightOptions(
             ""
         );
 

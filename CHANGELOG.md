@@ -1,3 +1,8 @@
+## v0.11.0
+- Breaking: the request bodies of marketing-consents confirm and withdraw, quotes review and quotes number-range defaults now list only the fields those endpoints accept; quotesRangesDefaults() takes a required $data
+- Breaking: the Collection, ReviewRequestState and QuotesPricingReviewState enums are removed
+- Regenerated from the latest API specification
+
 ## v0.10.0
 - Breaking: argument order changed on 1 method (only calls that pass arguments by position break): CustomersContacts.customersOrganizationsEventsCreate
 - Breaking: parameter origin type changed on QuotesQuotes.quotesQuotesList
