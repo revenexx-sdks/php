@@ -15,5 +15,6 @@ $productsDataModel = new ProductsDataModel($client);
 $result = $productsDataModel->productsClassFamilyRulesCreate(
     classCode: 'EC000062',
     familyId: '',
-    system: 'ETIM'
+    system: 'ETIM',
+    idempotencyKey: '' // optional
 );```

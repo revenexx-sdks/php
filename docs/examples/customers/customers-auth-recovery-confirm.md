@@ -15,5 +15,6 @@ $customers = new Customers($client);
 $result = $customers->customersAuthRecoveryConfirm(
     password: '',
     secret: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```

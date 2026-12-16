@@ -29,7 +29,8 @@ $result = $promotionsRedemptions->promotionsRedemptionsCommit(
     organizationId: '', // optional
     promotions: [], // optional
     redeemedBy: '', // optional
-    terms: [] // optional
+    terms: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-redemptions-sweep
@@ -50,8 +51,9 @@ $client = (new Client())
 
 $promotionsRedemptions = new PromotionsRedemptions($client);
 
-$result = $promotionsRedemptions->promotionsRedemptionsSweep();
-```
+$result = $promotionsRedemptions->promotionsRedemptionsSweep(
+    idempotencyKey: '' // optional
+);```
 
 ## promotions-redemptions-list
 
@@ -133,7 +135,8 @@ $promotionsRedemptions = new PromotionsRedemptions($client);
 $result = $promotionsRedemptions->promotionsRedemptionsRelease(
     cartId: '', // optional
     orderId: '', // optional
-    reason: PromotionsRedemptionsReleaseReason::CARTRELEASED() // optional
+    reason: PromotionsRedemptionsReleaseReason::CARTRELEASED(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-redemptions-reserve
@@ -161,7 +164,8 @@ $result = $promotionsRedemptions->promotionsRedemptionsReserve(
     fromCartId: '', // optional
     organizationId: '', // optional
     promotions: [], // optional
-    redeemedBy: '' // optional
+    redeemedBy: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-redemptions-returns
@@ -188,7 +192,8 @@ $result = $promotionsRedemptions->promotionsRedemptionsReturns(
     lines: [], // optional
     remainingAmounts: [], // optional
     remainingLines: [], // optional
-    returnRef: '' // optional
+    returnRef: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-redemptions-revenue

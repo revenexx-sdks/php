@@ -16,7 +16,7 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 $result = $consentManagerRegistry->consentManagerCookiesUpdate(
     id: '',
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     duration: [
         'de' => '2 Jahre',
         'en' => '2 years'
@@ -27,5 +27,6 @@ $result = $consentManagerRegistry->consentManagerCookiesUpdate(
     name: '_ga', // optional
     position: 1, // optional
     updatedAt: '', // optional
-    vendorId: '' // optional
+    vendorId: '', // optional
+    idempotencyKey: '' // optional
 );```

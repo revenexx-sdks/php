@@ -14,5 +14,6 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorTranslate(
     actor: [], // optional
-    items: [] // optional
+    items: [], // optional
+    idempotencyKey: '' // optional
 );```

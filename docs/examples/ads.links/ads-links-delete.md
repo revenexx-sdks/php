@@ -13,5 +13,6 @@ $client = (new Client())
 $adsLinks = new AdsLinks($client);
 
 $result = $adsLinks->adsLinksDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

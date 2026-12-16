@@ -42,18 +42,27 @@ class SalesRepsRights extends Service
             '/v1/sales-reps/principal/holders'
         );
 
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'permission', $permission, 'form', true, false);
+        Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+
         $apiParams = [];
-        $apiParams['permission'] = $permission;
-        $apiParams['organization_id'] = $organizationId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -68,16 +77,19 @@ class SalesRepsRights extends Service
      * @param string $dimension
      * @param string $repCode
      * @param SalesUserMembershipScope $scope
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsPrincipalMembership(string $dimension, string $repCode, SalesUserMembershipScope $scope): array
+    public function salesRepsPrincipalMembership(string $dimension, string $repCode, SalesUserMembershipScope $scope, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/principal/membership'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['dimension'] = $dimension;
@@ -86,13 +98,23 @@ class SalesRepsRights extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -129,68 +151,64 @@ class SalesRepsRights extends Service
             '/v1/sales-reps/roles'
         );
 
+        $apiQuery = [];
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($key)) {
+            Client::appendQuery($apiQuery, 'key', $key, 'form', true, false);
+        }
+        if (!is_null($title)) {
+            Client::appendQuery($apiQuery, 'title', $title, 'form', true, false);
+        }
+        if (!is_null($description)) {
+            Client::appendQuery($apiQuery, 'description', $description, 'form', true, false);
+        }
+        if (!is_null($scope)) {
+            Client::appendQuery($apiQuery, 'scope', $scope, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+        if (!is_null($isSystem)) {
+            Client::appendQuery($apiQuery, 'is_system', $isSystem, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($key)) {
-            $apiParams['key'] = $key;
-        }
-
-        if (!is_null($title)) {
-            $apiParams['title'] = $title;
-        }
-
-        if (!is_null($description)) {
-            $apiParams['description'] = $description;
-        }
-
-        if (!is_null($scope)) {
-            $apiParams['scope'] = $scope;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
-        if (!is_null($isSystem)) {
-            $apiParams['is_system'] = $isSystem;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -213,10 +231,11 @@ class SalesRepsRights extends Service
      * @param ?array $permissions
      * @param ?int $position
      * @param ?SalesRepsRolesListScope $scope
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesCreate(string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?string $key = null, ?array $labels = null, ?array $limits = null, ?array $permissions = null, ?int $position = null, ?SalesRepsRolesListScope $scope = null): array
+    public function salesRepsRolesCreate(string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?string $key = null, ?array $labels = null, ?array $limits = null, ?array $permissions = null, ?int $position = null, ?SalesRepsRolesListScope $scope = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -224,8 +243,9 @@ class SalesRepsRights extends Service
             '/v1/sales-reps/roles'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['title'] = $title;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -250,16 +270,27 @@ class SalesRepsRights extends Service
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
         }
+        $apiParams['title'] = $title;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -274,10 +305,11 @@ class SalesRepsRights extends Service
      * tenant's own role. The install and upgrade announcements run the same.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesDefaults(array $data): array
+    public function salesRepsRolesDefaults(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -285,18 +317,30 @@ class SalesRepsRights extends Service
             '/v1/sales-reps/roles/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -310,28 +354,40 @@ class SalesRepsRights extends Service
      * then name nothing.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesDelete(string $id): array
+    public function salesRepsRolesDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/roles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -350,21 +406,29 @@ class SalesRepsRights extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/roles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -390,19 +454,21 @@ class SalesRepsRights extends Service
      * @param ?int $position
      * @param ?SalesRepsRolesListScope $scope
      * @param ?string $title
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?string $key = null, ?array $labels = null, ?array $limits = null, ?array $permissions = null, ?int $position = null, ?SalesRepsRolesListScope $scope = null, ?string $title = null): array
+    public function salesRepsRolesUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?string $key = null, ?array $labels = null, ?array $limits = null, ?array $permissions = null, ?int $position = null, ?SalesRepsRolesListScope $scope = null, ?string $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/roles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -434,13 +500,23 @@ class SalesRepsRights extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -455,34 +531,46 @@ class SalesRepsRights extends Service
      * @param string $id
      * @param string $title
      * @param ?string $key
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesCopy(string $id, string $title, ?string $key = null): array
+    public function salesRepsRolesCopy(string $id, string $title, ?string $key = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/roles/{id}/copy'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['title'] = $title;
 
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
+        $apiParams['title'] = $title;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -498,30 +586,42 @@ class SalesRepsRights extends Service
      *
      * @param string $id
      * @param array $permissions
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesPermissions(string $id, array $permissions): array
+    public function salesRepsRolesPermissions(string $id, array $permissions, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/roles/{id}/permissions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['permissions'] = $permissions;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -550,52 +650,52 @@ class SalesRepsRights extends Service
             '/v1/sales-reps/teams'
         );
 
+        $apiQuery = [];
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($description)) {
+            Client::appendQuery($apiQuery, 'description', $description, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($description)) {
-            $apiParams['description'] = $description;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -606,10 +706,11 @@ class SalesRepsRights extends Service
      * @param string $code
      * @param string $name
      * @param ?string $description
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsTeamsCreate(string $code, string $name, ?string $description = null): array
+    public function salesRepsTeamsCreate(string $code, string $name, ?string $description = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -617,20 +718,32 @@ class SalesRepsRights extends Service
             '/v1/sales-reps/teams'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
         $apiParams['description'] = $description;
+        $apiParams['name'] = $name;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -640,28 +753,40 @@ class SalesRepsRights extends Service
      * another team, or to none, first.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsTeamsDelete(string $id): array
+    public function salesRepsTeamsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/teams/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -677,21 +802,29 @@ class SalesRepsRights extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/teams/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -703,19 +836,21 @@ class SalesRepsRights extends Service
      * @param ?string $code
      * @param ?string $description
      * @param ?string $name
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsTeamsUpdate(string $id, ?string $code = null, ?string $description = null, ?string $name = null): array
+    public function salesRepsTeamsUpdate(string $id, ?string $code = null, ?string $description = null, ?string $name = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/teams/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
@@ -728,12 +863,22 @@ class SalesRepsRights extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

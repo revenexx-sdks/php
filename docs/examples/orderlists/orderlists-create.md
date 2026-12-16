@@ -36,5 +36,6 @@ $result = $orderlists->orderlistsCreate(
         ],
         'system' => 'legacy_shop'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```

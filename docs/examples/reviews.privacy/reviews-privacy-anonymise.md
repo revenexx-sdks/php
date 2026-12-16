@@ -14,5 +14,6 @@ $reviewsPrivacy = new ReviewsPrivacy($client);
 
 $result = $reviewsPrivacy->reviewsPrivacyAnonymise(
     contactId: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

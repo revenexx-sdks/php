@@ -21,6 +21,10 @@ final class ProductsBadgesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->productsBadges = new ProductsBadges($this->client);
     }
 
@@ -30,7 +34,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgeAssignmentsList(
@@ -45,7 +49,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgeAssignmentsCreate(
@@ -62,7 +66,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgeAssignmentsDelete(
@@ -78,7 +82,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgeAssignmentsGet(
@@ -94,7 +98,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgeAssignmentsUpdate(
@@ -110,7 +114,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesList(
@@ -125,7 +129,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesCreate(
@@ -141,7 +145,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesRecompute(
@@ -156,7 +160,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesResolve(
@@ -171,7 +175,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesDelete(
@@ -187,7 +191,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesGet(
@@ -203,7 +207,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesUpdate(
@@ -219,7 +223,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesAssign(
@@ -235,7 +239,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesRulesPreview(
@@ -252,7 +256,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsBadgesUnassign(
@@ -268,7 +272,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsProductBadgesList(
@@ -283,7 +287,7 @@ final class ProductsBadgesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsBadges->productsProductBadgesGet(

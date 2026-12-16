@@ -21,6 +21,10 @@ final class ProductsCategoriesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->productsCategories = new ProductsCategories($this->client);
     }
 
@@ -30,7 +34,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesList(
@@ -45,7 +49,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesCreate(
@@ -61,7 +65,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesRulesRecomputeAll(
@@ -77,7 +81,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesEmptyTrash(
@@ -92,7 +96,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesProducts(
@@ -108,7 +112,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesRulesPreview(
@@ -125,7 +129,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesRulesRecompute(
@@ -141,7 +145,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesDelete(
@@ -157,7 +161,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesGet(
@@ -173,7 +177,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesUpdate(
@@ -189,7 +193,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesRestore(
@@ -205,7 +209,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsProductCategoriesList(
@@ -220,7 +224,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsProductCategoriesCreate(
@@ -237,7 +241,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsProductCategoriesDelete(
@@ -253,7 +257,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsProductCategoriesGet(
@@ -269,7 +273,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsProductCategoriesUpdate(
@@ -285,7 +289,7 @@ final class ProductsCategoriesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsCategories->productsCategoriesAssign(

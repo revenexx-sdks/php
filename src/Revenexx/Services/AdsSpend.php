@@ -30,21 +30,29 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/accounts/{id}/figures'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -66,25 +74,32 @@ class AdsSpend extends Service
             '/v1/ads/campaigns/spend'
         );
 
-        $apiParams = [];
-        $apiParams['campaign_ids'] = $campaignIds;
-
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'campaign_ids', $campaignIds, 'form', true, false);
         if (!is_null($from)) {
-            $apiParams['from'] = $from;
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
         }
 
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -100,25 +115,32 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{campaign_id}'],
-            [(string) $campaignId],
+            [\rawurlencode(Client::simpleValue($campaignId, false, false))],
             '/v1/ads/campaigns/{campaign_id}/roas'
         );
 
-        $apiParams = [];
-        $apiParams['campaign_id'] = $campaignId;
-
+        $apiQuery = [];
         if (!is_null($model)) {
-            $apiParams['model'] = $model;
+            Client::appendQuery($apiQuery, 'model', $model, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -138,29 +160,35 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{campaign_id}'],
-            [(string) $campaignId],
+            [\rawurlencode(Client::simpleValue($campaignId, false, false))],
             '/v1/ads/campaigns/{campaign_id}/spend'
         );
 
-        $apiParams = [];
-        $apiParams['campaign_id'] = $campaignId;
-
+        $apiQuery = [];
         if (!is_null($from)) {
-            $apiParams['from'] = $from;
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
         }
 
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -193,76 +221,70 @@ class AdsSpend extends Service
             '/v1/ads/spend'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($adAccountId)) {
+            Client::appendQuery($apiQuery, 'ad_account_id', $adAccountId, 'form', true, false);
+        }
+        if (!is_null($externalCampaignId)) {
+            Client::appendQuery($apiQuery, 'external_campaign_id', $externalCampaignId, 'form', true, false);
+        }
+        if (!is_null($linkId)) {
+            Client::appendQuery($apiQuery, 'link_id', $linkId, 'form', true, false);
+        }
+        if (!is_null($campaignId)) {
+            Client::appendQuery($apiQuery, 'campaign_id', $campaignId, 'form', true, false);
+        }
+        if (!is_null($platform)) {
+            Client::appendQuery($apiQuery, 'platform', $platform, 'form', true, false);
+        }
+        if (!is_null($spendDate)) {
+            Client::appendQuery($apiQuery, 'spend_date', $spendDate, 'form', true, false);
+        }
+        if (!is_null($currency)) {
+            Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
+        }
+        if (!is_null($impressions)) {
+            Client::appendQuery($apiQuery, 'impressions', $impressions, 'form', true, false);
+        }
+        if (!is_null($clicks)) {
+            Client::appendQuery($apiQuery, 'clicks', $clicks, 'form', true, false);
+        }
+        if (!is_null($bookingState)) {
+            Client::appendQuery($apiQuery, 'booking_state', $bookingState, 'form', true, false);
+        }
+        if (!is_null($bookingError)) {
+            Client::appendQuery($apiQuery, 'booking_error', $bookingError, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($adAccountId)) {
-            $apiParams['ad_account_id'] = $adAccountId;
-        }
-
-        if (!is_null($externalCampaignId)) {
-            $apiParams['external_campaign_id'] = $externalCampaignId;
-        }
-
-        if (!is_null($linkId)) {
-            $apiParams['link_id'] = $linkId;
-        }
-
-        if (!is_null($campaignId)) {
-            $apiParams['campaign_id'] = $campaignId;
-        }
-
-        if (!is_null($platform)) {
-            $apiParams['platform'] = $platform;
-        }
-
-        if (!is_null($spendDate)) {
-            $apiParams['spend_date'] = $spendDate;
-        }
-
-        if (!is_null($currency)) {
-            $apiParams['currency'] = $currency;
-        }
-
-        if (!is_null($impressions)) {
-            $apiParams['impressions'] = $impressions;
-        }
-
-        if (!is_null($clicks)) {
-            $apiParams['clicks'] = $clicks;
-        }
-
-        if (!is_null($bookingState)) {
-            $apiParams['booking_state'] = $bookingState;
-        }
-
-        if (!is_null($bookingError)) {
-            $apiParams['booking_error'] = $bookingError;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -271,10 +293,11 @@ class AdsSpend extends Service
      * booked into the campaign budget, summed per campaign, platform and day.
      *
      * @param array $rows
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsSpendImport(array $rows): array
+    public function adsSpendImport(array $rows, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -282,18 +305,30 @@ class AdsSpend extends Service
             '/v1/ads/spend'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['rows'] = $rows;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -305,21 +340,29 @@ class AdsSpend extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/spend/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -348,27 +391,33 @@ class AdsSpend extends Service
             '/v1/ads/summary'
         );
 
+        $apiQuery = [];
+        if (!is_null($lang)) {
+            Client::appendQuery($apiQuery, 'lang', $lang, 'form', true, false);
+        }
+        if (!is_null($from)) {
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($lang)) {
-            $apiParams['lang'] = $lang;
-        }
-
-        if (!is_null($from)) {
-            $apiParams['from'] = $from;
-        }
-
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

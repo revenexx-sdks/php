@@ -14,5 +14,6 @@ $mailingsVariants = new MailingsVariants($client);
 
 $result = $mailingsVariants->mailingsVariantsWin(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -37,5 +37,6 @@ $result = $cartsItems->cartsItemsCreate(
     taxRate: 19, // optional
     type: CartItemType::PRODUCT(), // optional
     unit: 'pcs', // optional
-    unitPrice: 9.99 // optional
+    unitPrice: 9.99, // optional
+    idempotencyKey: '' // optional
 );```

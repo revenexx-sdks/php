@@ -132,6 +132,19 @@ POST https://api.revenexx.com/v1/promotions/conditions/validate
 
 ** What an editor calls while a merchant is still typing, so an unknown subject or a comparison that needs a second value is caught in the form rather than on save. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| compare_value | any | What the subject is compared against. |  |
+| compare_value_to | any | The upper end of a `between` comparison. |  |
+| comparison | string | How the subject is compared: eq, neq, gt, gte, lt, lte, between, in, not_in, is_true, is_false. |  |
+| depth | integer | The level the condition would sit at, 1 for the outermost. Deeper than the tenant allows is refused. Default 1. |  |
+| kind | string | Whether this row is a `group` (which holds others) or a `question` (which asks one thing). |  |
+| match_mode | string | For a group: whether `all` of it must hold, or `any` of it. |  |
+| right_subject | string | Compare against another subject instead of a literal — "a fifth more than they usually spend", which no fixed threshold can express for a thousand buyers. |  |
+| subject | string | What a question asks about — one of a closed vocabulary. A subject accepted at write time and unrecognised at checkout is a promotion that silently never fires, so an unknown one is refused here. |  |
+
 
 ```http request
 DELETE https://api.revenexx.com/v1/promotions/conditions/{id}
@@ -545,12 +558,22 @@ POST https://api.revenexx.com/v1/promotions/promotions/trash/empty
 
 ** Every promotion in the trash is deleted for good on its own terms. One that something still blocks stays in the trash and is named with its reason, so a partial success says exactly what remained. A right of its own, apart from deleting. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 POST https://api.revenexx.com/v1/promotions/promotions/trash/purge
 ```
 
 ** What the daily purge does, callable by hand: every promotion in the trash for longer than the tenant trash retention (90 days unless the tenant set another) is deleted for good through the same rules as a second delete. A blocked one stays and carries its reason. When the retention cannot be read, nothing is deleted. Also the cron schedule. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
 
 
 ```http request

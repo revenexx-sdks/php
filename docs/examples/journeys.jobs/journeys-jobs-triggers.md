@@ -13,5 +13,6 @@ $client = (new Client())
 $journeysJobs = new JourneysJobs($client);
 
 $result = $journeysJobs->journeysJobsTriggers(
-    force: true // optional
+    force: true, // optional
+    idempotencyKey: '' // optional
 );```

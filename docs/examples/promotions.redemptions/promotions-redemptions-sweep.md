@@ -12,5 +12,6 @@ $client = (new Client())
 
 $promotionsRedemptions = new PromotionsRedemptions($client);
 
-$result = $promotionsRedemptions->promotionsRedemptionsSweep();
-```
+$result = $promotionsRedemptions->promotionsRedemptionsSweep(
+    idempotencyKey: '' // optional
+);```

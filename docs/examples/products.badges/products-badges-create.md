@@ -47,5 +47,6 @@ $result = $productsBadges->productsBadgesCreate(
             ]
         ]
     ], // optional
-    tone: BadgesTone::SALE() // optional
+    tone: BadgesTone::SALE(), // optional
+    idempotencyKey: '' // optional
 );```

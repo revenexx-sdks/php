@@ -20,5 +20,6 @@ $result = $products->productsProductClassificationsUpdate(
     productId: '', // optional
     release: '10.0', // optional
     source: ProductClassificationsSource::IMPORT(), // optional
-    system: 'ETIM' // optional
+    system: 'ETIM', // optional
+    idempotencyKey: '' // optional
 );```

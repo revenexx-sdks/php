@@ -28,5 +28,6 @@ $result = $promotionsVouchers->promotionsVouchersUpdate(
     residualValue: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
-    usageLimit: 1 // optional
+    usageLimit: 1, // optional
+    idempotencyKey: '' // optional
 );```

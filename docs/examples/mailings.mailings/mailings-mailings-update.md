@@ -38,5 +38,6 @@ $result = $mailingsMailings->mailingsMailingsUpdate(
     subscriptionType: '', // optional
     templateKey: '', // optional
     timezoneMode: TimezoneMode::TENANT(), // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 );```

@@ -57,7 +57,7 @@ POST https://api.revenexx.com/v1/reviews/reviews
 | product_id | string |  |  |
 | product_name | string |  |  |
 | published_at | string |  |  |
-| rating | integer | Stars, a whole number from 1 to 5. A form may send it as text ("4"). |  |
+| rating | any | Stars, a whole number from 1 to 5. A form may send it as text ("4"). |  |
 | sku | string |  |  |
 | source | string | Empty is `admin`. |  |
 | source_data | object | The source system's own view of the record as the last sync saw it, kept for reconciliation. Nothing in this app reads it. |  |
@@ -86,12 +86,22 @@ POST https://api.revenexx.com/v1/reviews/reviews/trash/empty
 
 ** Every review in the trash is deleted for good on its own terms. One that something still blocks stays in the trash and is named with its reason, so a partial success says exactly what remained. Not for a storefront contact. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 POST https://api.revenexx.com/v1/reviews/reviews/trash/purge
 ```
 
 ** What the nightly purge does, callable by hand: every review in the trash for longer than the tenant trash retention (90 days unless the tenant set another) is deleted for good through the same rules as a second delete. A blocked one stays and carries its reason. When the retention cannot be read, nothing is deleted. Also the cron schedule. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
 
 
 ```http request

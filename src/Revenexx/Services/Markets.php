@@ -41,10 +41,11 @@ class Markets extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?string $seller
      * @throws RevenexxException
      * @return array
      */
-    public function marketsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $labels = null, ?string $currency = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketsListStatus $status = null, ?bool $isDefault = null, ?int $position = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function marketsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $labels = null, ?string $currency = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketsListStatus $status = null, ?bool $isDefault = null, ?int $position = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $seller = null): array
     {
         $apiPath = str_replace(
             [],
@@ -52,76 +53,73 @@ class Markets extends Service
             '/v1/markets'
         );
 
+        $apiQuery = [];
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($labels)) {
+            Client::appendQuery($apiQuery, 'labels', $labels, 'form', true, false);
+        }
+        if (!is_null($currency)) {
+            Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
+        }
+        if (!is_null($shipFromCountry)) {
+            Client::appendQuery($apiQuery, 'ship_from_country', $shipFromCountry, 'form', true, false);
+        }
+        if (!is_null($shipFromCountryReview)) {
+            Client::appendQuery($apiQuery, 'ship_from_country_review', $shipFromCountryReview, 'form', true, false);
+        }
+        if (!is_null($seller)) {
+            Client::appendQuery($apiQuery, 'seller', $seller, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($isDefault)) {
+            Client::appendQuery($apiQuery, 'is_default', $isDefault, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($labels)) {
-            $apiParams['labels'] = $labels;
-        }
-
-        if (!is_null($currency)) {
-            $apiParams['currency'] = $currency;
-        }
-
-        if (!is_null($shipFromCountry)) {
-            $apiParams['ship_from_country'] = $shipFromCountry;
-        }
-
-        if (!is_null($shipFromCountryReview)) {
-            $apiParams['ship_from_country_review'] = $shipFromCountryReview;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($isDefault)) {
-            $apiParams['is_default'] = $isDefault;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -143,10 +141,12 @@ class Markets extends Service
      * @param ?string $shipFromCountry
      * @param ?bool $shipFromCountryReview
      * @param ?MarketStatus $status
+     * @param ?string $seller
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsCreate(string $code, string $name, ?string $currency = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null): array
+    public function marketsCreate(string $code, string $name, ?string $currency = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null, ?string $seller = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -154,9 +154,10 @@ class Markets extends Service
             '/v1/markets'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
 
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
@@ -166,10 +167,12 @@ class Markets extends Service
             $apiParams['is_default'] = $isDefault;
         }
         $apiParams['labels'] = $labels;
+        $apiParams['name'] = $name;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
+        $apiParams['seller'] = $seller;
         $apiParams['ship_from_country'] = $shipFromCountry;
 
         if (!is_null($shipFromCountryReview)) {
@@ -182,13 +185,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -202,10 +215,11 @@ class Markets extends Service
      * was.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsDefaults(array $data): array
+    public function marketsDefaults(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -213,18 +227,30 @@ class Markets extends Service
             '/v1/markets/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -250,16 +276,25 @@ class Markets extends Service
             '/v1/markets/locale-policy'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -282,16 +317,25 @@ class Markets extends Service
             '/v1/markets/setup'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -313,16 +357,25 @@ class Markets extends Service
             '/v1/markets/vocabularies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -343,21 +396,29 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [(string) $name],
+            [\rawurlencode(Client::simpleValue($name, false, false))],
             '/v1/markets/vocabularies/{name}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -367,28 +428,40 @@ class Markets extends Service
      * (409 `default_market`) — move the flag first.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsDelete(string $id): array
+    public function marketsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -403,21 +476,29 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -433,19 +514,22 @@ class Markets extends Service
      * @param ?string $shipFromCountry
      * @param ?bool $shipFromCountryReview
      * @param ?MarketStatus $status
+     * @param ?string $seller
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsUpdate(string $id, ?string $code = null, ?string $currency = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null): array
+    public function marketsUpdate(string $id, ?string $code = null, ?string $currency = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null, ?string $seller = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
@@ -467,6 +551,7 @@ class Markets extends Service
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
+        $apiParams['seller'] = $seller;
         $apiParams['ship_from_country'] = $shipFromCountry;
 
         if (!is_null($shipFromCountryReview)) {
@@ -479,13 +564,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -500,30 +595,42 @@ class Markets extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsActivate(string $id, array $data): array
+    public function marketsActivate(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}/activate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -540,20 +647,21 @@ class Markets extends Service
      * @param ?bool $currencies
      * @param ?bool $locales
      * @param ?bool $taxClasses
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsBackfill(string $id, string $source, ?bool $currencies = null, ?bool $locales = null, ?bool $taxClasses = null): array
+    public function marketsBackfill(string $id, string $source, ?bool $currencies = null, ?bool $locales = null, ?bool $taxClasses = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}/backfill'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['source'] = $source;
 
         if (!is_null($currencies)) {
             $apiParams['currencies'] = $currencies;
@@ -562,6 +670,7 @@ class Markets extends Service
         if (!is_null($locales)) {
             $apiParams['locales'] = $locales;
         }
+        $apiParams['source'] = $source;
 
         if (!is_null($taxClasses)) {
             $apiParams['tax_classes'] = $taxClasses;
@@ -569,21 +678,31 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * Creates a NEW market out of an existing one, taking its locales, its traded
-     * currencies and its tax classes with it in a single call. That is the
-     * difference between this and POST /markets: a plain create leaves a row that
-     * cannot serve anybody, while what comes back here is a market with a
-     * language to render in, a currency to price in and a rate to tax with. The
+     * currencies, its tax classes and its seller with it in a single call. That
+     * is the difference between this and POST /markets: a plain create leaves a
+     * row that cannot serve anybody, while what comes back here is a market with
+     * a language to render in, a currency to price in and a rate to tax with. The
      * path id is the SOURCE market, resolved by uuid OR by market code.
      *
      * @param string $id
@@ -595,19 +714,21 @@ class Markets extends Service
      * @param ?string $name
      * @param ?string $shipFromCountry
      * @param ?MarketStatus $status
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsClone(string $id, string $code, ?bool $copyCurrencies = null, ?bool $copyLocales = null, ?bool $copyTaxClasses = null, ?string $currency = null, ?string $name = null, ?string $shipFromCountry = null, ?MarketStatus $status = null): array
+    public function marketsClone(string $id, string $code, ?bool $copyCurrencies = null, ?bool $copyLocales = null, ?bool $copyTaxClasses = null, ?string $currency = null, ?string $name = null, ?string $shipFromCountry = null, ?MarketStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}/clone'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['code'] = $code;
 
         if (!is_null($copyCurrencies)) {
@@ -637,13 +758,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -657,30 +788,42 @@ class Markets extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsConfirmShipFrom(string $id, array $data): array
+    public function marketsConfirmShipFrom(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}/confirm-ship-from'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -703,21 +846,29 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}/context'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -732,30 +883,42 @@ class Markets extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsMakeDefault(string $id, array $data): array
+    public function marketsMakeDefault(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}/make-default'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -777,21 +940,29 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{id}/readiness'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -823,61 +994,59 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [(string) $marketId],
+            [\rawurlencode(Client::simpleValue($marketId, false, false))],
             '/v1/markets/{market_id}/currencies'
         );
 
-        $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-
+        $apiQuery = [];
         if (!is_null($id)) {
-            $apiParams['id'] = $id;
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
         }
-
         if (!is_null($code)) {
-            $apiParams['code'] = $code;
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
         }
-
         if (!is_null($isDefault)) {
-            $apiParams['is_default'] = $isDefault;
+            Client::appendQuery($apiQuery, 'is_default', $isDefault, 'form', true, false);
         }
-
         if (!is_null($active)) {
-            $apiParams['active'] = $active;
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
         }
-
         if (!is_null($position)) {
-            $apiParams['position'] = $position;
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
         }
-
         if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
         }
-
         if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
         }
-
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
         }
-
         if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
         }
 
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -888,24 +1057,26 @@ class Markets extends Service
      * @param ?bool $active
      * @param ?bool $isDefault
      * @param ?int $position
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsCurrenciesCreate(string $marketId, string $code, ?bool $active = null, ?bool $isDefault = null, ?int $position = null): array
+    public function marketsCurrenciesCreate(string $marketId, string $code, ?bool $active = null, ?bool $isDefault = null, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [(string) $marketId],
+            [\rawurlencode(Client::simpleValue($marketId, false, false))],
             '/v1/markets/{market_id}/currencies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['code'] = $code;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
@@ -917,13 +1088,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -932,29 +1113,40 @@ class Markets extends Service
      *
      * @param string $marketId
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsCurrenciesDelete(string $marketId, string $id): array
+    public function marketsCurrenciesDelete(string $marketId, string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/currencies/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -970,22 +1162,29 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/currencies/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -997,20 +1196,21 @@ class Markets extends Service
      * @param ?string $code
      * @param ?bool $isDefault
      * @param ?int $position
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsCurrenciesUpdate(string $marketId, string $id, ?bool $active = null, ?string $code = null, ?bool $isDefault = null, ?int $position = null): array
+    public function marketsCurrenciesUpdate(string $marketId, string $id, ?bool $active = null, ?string $code = null, ?bool $isDefault = null, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/currencies/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -1030,13 +1230,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1070,69 +1280,65 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [(string) $marketId],
+            [\rawurlencode(Client::simpleValue($marketId, false, false))],
             '/v1/markets/{market_id}/locales'
         );
 
-        $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-
+        $apiQuery = [];
         if (!is_null($id)) {
-            $apiParams['id'] = $id;
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
         }
-
         if (!is_null($code)) {
-            $apiParams['code'] = $code;
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
         }
-
         if (!is_null($language)) {
-            $apiParams['language'] = $language;
+            Client::appendQuery($apiQuery, 'language', $language, 'form', true, false);
         }
-
         if (!is_null($country)) {
-            $apiParams['country'] = $country;
+            Client::appendQuery($apiQuery, 'country', $country, 'form', true, false);
         }
-
         if (!is_null($isDefault)) {
-            $apiParams['is_default'] = $isDefault;
+            Client::appendQuery($apiQuery, 'is_default', $isDefault, 'form', true, false);
         }
-
         if (!is_null($position)) {
-            $apiParams['position'] = $position;
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
         }
-
         if (!is_null($status)) {
-            $apiParams['status'] = $status;
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
         }
-
         if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
         }
-
         if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
         }
-
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
         }
-
         if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
         }
 
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1145,19 +1351,21 @@ class Markets extends Service
      * @param ?string $language
      * @param ?int $position
      * @param ?MarketsLocalesCreateStatus $status
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsLocalesCreate(string $marketId, string $code, ?string $country = null, ?bool $isDefault = null, ?string $language = null, ?int $position = null, ?MarketsLocalesCreateStatus $status = null): array
+    public function marketsLocalesCreate(string $marketId, string $code, ?string $country = null, ?bool $isDefault = null, ?string $language = null, ?int $position = null, ?MarketsLocalesCreateStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [(string) $marketId],
+            [\rawurlencode(Client::simpleValue($marketId, false, false))],
             '/v1/markets/{market_id}/locales'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
         $apiParams['code'] = $code;
 
         if (!is_null($country)) {
@@ -1182,13 +1390,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1197,29 +1415,40 @@ class Markets extends Service
      *
      * @param string $marketId
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsLocalesDelete(string $marketId, string $id): array
+    public function marketsLocalesDelete(string $marketId, string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/locales/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1235,22 +1464,29 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/locales/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1264,20 +1500,21 @@ class Markets extends Service
      * @param ?string $language
      * @param ?int $position
      * @param ?string $status
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsLocalesUpdate(string $marketId, string $id, ?string $code = null, ?string $country = null, ?bool $isDefault = null, ?string $language = null, ?int $position = null, ?string $status = null): array
+    public function marketsLocalesUpdate(string $marketId, string $id, ?string $code = null, ?string $country = null, ?bool $isDefault = null, ?string $language = null, ?int $position = null, ?string $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/locales/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
@@ -1305,13 +1542,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1346,73 +1593,68 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [(string) $marketId],
+            [\rawurlencode(Client::simpleValue($marketId, false, false))],
             '/v1/markets/{market_id}/tax_classes'
         );
 
-        $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-
+        $apiQuery = [];
         if (!is_null($id)) {
-            $apiParams['id'] = $id;
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
         }
-
         if (!is_null($code)) {
-            $apiParams['code'] = $code;
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
         }
-
         if (!is_null($name)) {
-            $apiParams['name'] = $name;
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
         }
-
         if (!is_null($labels)) {
-            $apiParams['labels'] = $labels;
+            Client::appendQuery($apiQuery, 'labels', $labels, 'form', true, false);
         }
-
         if (!is_null($rate)) {
-            $apiParams['rate'] = $rate;
+            Client::appendQuery($apiQuery, 'rate', $rate, 'form', true, false);
         }
-
         if (!is_null($isDefault)) {
-            $apiParams['is_default'] = $isDefault;
+            Client::appendQuery($apiQuery, 'is_default', $isDefault, 'form', true, false);
         }
-
         if (!is_null($active)) {
-            $apiParams['active'] = $active;
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
         }
-
         if (!is_null($position)) {
-            $apiParams['position'] = $position;
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
         }
-
         if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
         }
-
         if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
         }
-
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
         }
-
         if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
         }
 
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1426,30 +1668,32 @@ class Markets extends Service
      * @param ?array $labels
      * @param ?int $position
      * @param ?float $rate
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsTaxClassesCreate(string $marketId, string $code, string $name, ?bool $active = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?float $rate = null): array
+    public function marketsTaxClassesCreate(string $marketId, string $code, string $name, ?bool $active = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?float $rate = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}'],
-            [(string) $marketId],
+            [\rawurlencode(Client::simpleValue($marketId, false, false))],
             '/v1/markets/{market_id}/tax_classes'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
         $apiParams['labels'] = $labels;
+        $apiParams['name'] = $name;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
@@ -1461,13 +1705,23 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1485,29 +1739,40 @@ class Markets extends Service
      *
      * @param string $marketId
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsTaxClassesDelete(string $marketId, string $id): array
+    public function marketsTaxClassesDelete(string $marketId, string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/tax_classes/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1523,22 +1788,29 @@ class Markets extends Service
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/tax_classes/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1553,20 +1825,21 @@ class Markets extends Service
      * @param ?string $name
      * @param ?int $position
      * @param ?float $rate
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsTaxClassesUpdate(string $marketId, string $id, ?bool $active = null, ?string $code = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?float $rate = null): array
+    public function marketsTaxClassesUpdate(string $marketId, string $id, ?bool $active = null, ?string $code = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?float $rate = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
-            [(string) $marketId, (string) $id],
+            [\rawurlencode(Client::simpleValue($marketId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/markets/{market_id}/tax_classes/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['market_id'] = $marketId;
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -1595,12 +1868,22 @@ class Markets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

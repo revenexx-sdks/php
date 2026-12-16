@@ -4,6 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\Deleted;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,5 +17,6 @@ $pages = new Pages($client);
 $result = $pages->pagesPagesBundles(
     limit: 1, // optional
     offset: 1, // optional
-    deleted: Deleted::ONLY() // optional
+    deleted: Deleted::ONLY(), // optional
+    site: PageSite::SHOP() // optional
 );```

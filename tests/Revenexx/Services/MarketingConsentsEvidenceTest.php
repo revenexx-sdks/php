@@ -21,6 +21,10 @@ final class MarketingConsentsEvidenceTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->marketingConsentsEvidence = new MarketingConsentsEvidence($this->client);
     }
 
@@ -30,7 +34,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsConsentEventsList(
@@ -45,7 +49,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsConsentEventsGet(
@@ -61,7 +65,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsContactsGet(
@@ -77,7 +81,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsContactsErase(
@@ -94,7 +98,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsContactsExport(
@@ -110,7 +114,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsImportsList(
@@ -125,7 +129,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsImportsCreate(
@@ -144,7 +148,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsImportsGet(
@@ -160,7 +164,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsIpRetentionRun(
@@ -176,7 +180,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsLapseRun(
@@ -192,7 +196,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsSweepRun(

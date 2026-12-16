@@ -13,5 +13,6 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsBatchesExportFile(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

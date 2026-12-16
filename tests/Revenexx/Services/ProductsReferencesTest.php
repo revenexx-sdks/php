@@ -15,6 +15,10 @@ final class ProductsReferencesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->productsReferences = new ProductsReferences($this->client);
     }
 
@@ -24,7 +28,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntitiesList(
@@ -39,7 +43,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntitiesCreate(
@@ -55,7 +59,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntitiesDelete(
@@ -71,7 +75,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntitiesGet(
@@ -87,7 +91,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntitiesUpdate(
@@ -103,7 +107,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntityRecordsList(
@@ -118,7 +122,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntityRecordsCreate(
@@ -135,7 +139,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntityRecordsDelete(
@@ -151,7 +155,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntityRecordsGet(
@@ -167,7 +171,7 @@ final class ProductsReferencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsReferences->productsReferenceEntityRecordsUpdate(

@@ -23,5 +23,6 @@ $result = $costCenters->costCentersBudgetsUpdate(
     periodStart: '2026-01-01', // optional
     recurring: true, // optional
     sequence: 1, // optional
-    takeover: [] // optional
+    takeover: [], // optional
+    idempotencyKey: '' // optional
 );```

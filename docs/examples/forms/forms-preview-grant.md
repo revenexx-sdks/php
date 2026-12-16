@@ -14,5 +14,6 @@ $forms = new Forms($client);
 
 $result = $forms->formsPreviewGrant(
     id: '',
-    ttlHours: 72 // optional
+    ttlHours: 72, // optional
+    idempotencyKey: '' // optional
 );```

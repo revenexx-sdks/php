@@ -18,5 +18,6 @@ $result = $promotionsRedemptions->promotionsRedemptionsReturns(
     lines: [], // optional
     remainingAmounts: [], // optional
     remainingLines: [], // optional
-    returnRef: '' // optional
+    returnRef: '', // optional
+    idempotencyKey: '' // optional
 );```

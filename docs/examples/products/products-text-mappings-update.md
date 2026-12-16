@@ -18,5 +18,6 @@ $result = $products->productsTextMappingsUpdate(
     locale: 'de', // optional
     system: 'ETIM', // optional
     text: 'Anthrazit', // optional
-    valueCode: 'EV000154' // optional
+    valueCode: 'EV000154', // optional
+    idempotencyKey: '' // optional
 );```

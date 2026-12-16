@@ -15,5 +15,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthRecoveryConfirm(
     password: '',
     secret: '',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 );```

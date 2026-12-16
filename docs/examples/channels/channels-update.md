@@ -26,5 +26,6 @@ $result = $channels->channelsUpdate(
     position: 1, // optional
     status: ChannelStatus::ACTIVE(), // optional
     type: 'storefront', // optional
-    unassignedVisibility: ChannelUnassignedVisibility::INHERIT() // optional
+    unassignedVisibility: ChannelUnassignedVisibility::INHERIT(), // optional
+    idempotencyKey: '' // optional
 );```

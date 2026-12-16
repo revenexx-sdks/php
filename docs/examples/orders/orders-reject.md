@@ -14,5 +14,6 @@ $orders = new Orders($client);
 
 $result = $orders->ordersReject(
     id: '',
-    reason: 'Over the quarterly budget for this cost centre'
+    reason: 'Over the quarterly budget for this cost centre',
+    idempotencyKey: '' // optional
 );```

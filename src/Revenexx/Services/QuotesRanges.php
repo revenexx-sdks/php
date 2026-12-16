@@ -34,32 +34,37 @@ class QuotesRanges extends Service
             '/v1/quotes/number-ranges'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -79,10 +84,11 @@ class QuotesRanges extends Service
      * @param ?string $suffix
      * @param ?string $title
      * @param ?string $updatedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesCreate(string $code, ?bool $active = null, ?int $counter = null, ?string $createdAt = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null): array
+    public function quotesRangesCreate(string $code, ?bool $active = null, ?int $counter = null, ?string $createdAt = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -90,12 +96,14 @@ class QuotesRanges extends Service
             '/v1/quotes/number-ranges'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($counter)) {
             $apiParams['counter'] = $counter;
@@ -134,13 +142,23 @@ class QuotesRanges extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -150,10 +168,11 @@ class QuotesRanges extends Service
      * merchant switched off stays off.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesDefaults(array $data): array
+    public function quotesRangesDefaults(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -161,18 +180,30 @@ class QuotesRanges extends Service
             '/v1/quotes/number-ranges/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -182,28 +213,40 @@ class QuotesRanges extends Service
      * range off (`active: false`) instead.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesDelete(string $id): array
+    public function quotesRangesDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/number-ranges/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -217,21 +260,29 @@ class QuotesRanges extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/number-ranges/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -256,19 +307,21 @@ class QuotesRanges extends Service
      * @param ?string $suffix
      * @param ?string $title
      * @param ?string $updatedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesUpdate(string $id, ?bool $active = null, ?string $code = null, ?int $counter = null, ?string $createdAt = null, ?string $idBody = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null): array
+    public function quotesRangesUpdate(string $id, ?bool $active = null, ?string $code = null, ?int $counter = null, ?string $createdAt = null, ?string $idBody = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/number-ranges/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -319,12 +372,22 @@ class QuotesRanges extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

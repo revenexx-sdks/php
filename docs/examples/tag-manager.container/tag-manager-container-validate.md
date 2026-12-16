@@ -13,5 +13,6 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerContainerValidate(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

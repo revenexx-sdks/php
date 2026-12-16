@@ -39,28 +39,34 @@ class Sites extends Service
             '/v1/sites'
         );
 
+        $apiQuery = [];
+        if (!is_null($queries)) {
+            Client::appendQuery($apiQuery, 'queries', $queries, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($total)) {
+            Client::appendQuery($apiQuery, 'total', $total, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($queries)) {
-            $apiParams['queries'] = $queries;
-        }
-
-        if (!is_null($search)) {
-            $apiParams['search'] = $search;
-        }
-
-        if (!is_null($total)) {
-            $apiParams['total'] = $total;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -97,11 +103,9 @@ class Sites extends Service
             '/v1/sites'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['buildRuntime'] = $buildRuntime;
-        $apiParams['framework'] = $framework;
-        $apiParams['name'] = $name;
-        $apiParams['siteId'] = $siteId;
 
         if (!is_null($adapter)) {
             $apiParams['adapter'] = $adapter;
@@ -110,6 +114,7 @@ class Sites extends Service
         if (!is_null($buildCommand)) {
             $apiParams['buildCommand'] = $buildCommand;
         }
+        $apiParams['buildRuntime'] = $buildRuntime;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -118,6 +123,7 @@ class Sites extends Service
         if (!is_null($fallbackFile)) {
             $apiParams['fallbackFile'] = $fallbackFile;
         }
+        $apiParams['framework'] = $framework;
 
         if (!is_null($installCommand)) {
             $apiParams['installCommand'] = $installCommand;
@@ -130,6 +136,7 @@ class Sites extends Service
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($outputDirectory)) {
             $apiParams['outputDirectory'] = $outputDirectory;
@@ -150,6 +157,7 @@ class Sites extends Service
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
+        $apiParams['siteId'] = $siteId;
 
         if (!is_null($specification)) {
             $apiParams['specification'] = $specification;
@@ -169,13 +177,20 @@ class Sites extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -193,16 +208,25 @@ class Sites extends Service
             '/v1/sites/frameworks'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -219,16 +243,25 @@ class Sites extends Service
             '/v1/sites/specifications'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -242,21 +275,28 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -270,21 +310,29 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -317,14 +365,13 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['framework'] = $framework;
-        $apiParams['name'] = $name;
 
         if (!is_null($adapter)) {
             $apiParams['adapter'] = $adapter;
@@ -345,6 +392,7 @@ class Sites extends Service
         if (!is_null($fallbackFile)) {
             $apiParams['fallbackFile'] = $fallbackFile;
         }
+        $apiParams['framework'] = $framework;
 
         if (!is_null($installCommand)) {
             $apiParams['installCommand'] = $installCommand;
@@ -357,6 +405,7 @@ class Sites extends Service
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($outputDirectory)) {
             $apiParams['outputDirectory'] = $outputDirectory;
@@ -396,13 +445,20 @@ class Sites extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -418,23 +474,31 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/deployment'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
         $apiParams['deploymentId'] = $deploymentId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -452,33 +516,38 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/deployments'
         );
 
-        $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-
+        $apiQuery = [];
         if (!is_null($queries)) {
-            $apiParams['queries'] = $queries;
+            Client::appendQuery($apiQuery, 'queries', $queries, 'form', true, false);
         }
-
         if (!is_null($search)) {
-            $apiParams['search'] = $search;
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($total)) {
+            Client::appendQuery($apiQuery, 'total', $total, 'form', true, false);
         }
 
-        if (!is_null($total)) {
-            $apiParams['total'] = $total;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -500,18 +569,19 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/deployments'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
         $apiParams['activate'] = $activate;
-        $apiParams['code'] = $code;
 
         if (!is_null($buildCommand)) {
             $apiParams['buildCommand'] = $buildCommand;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($installCommand)) {
             $apiParams['installCommand'] = $installCommand;
@@ -527,39 +597,29 @@ class Sites extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'multipart/form-data';
-        // The API takes one multipart body per upload. It has no chunked or
-        // resumable protocol — no content-range, no upload id, no per-chunk
-        // endpoint — so the whole file always goes in a single request.
-        $size = 0;
-        $mimeType = null;
-        $postedName = null;
-        if (empty($code->getPath() ?? null)) {
-            $size = strlen($code->getData());
-            $mimeType = $code->getMimeType();
-            $postedName = $code->getFilename();
-            $apiParams['code'] = new \CURLFile('data://' . $mimeType . ';base64,' . base64_encode($code->getData()), $mimeType, $postedName);
-        } else {
-            $size = filesize($code->getPath());
-            $mimeType = $code->getMimeType() ?? mime_content_type($code->getPath());
-            $postedName = $code->getFilename() ?? basename($code->getPath());
-            $apiParams['code'] = new \CURLFile($code->getPath(), $mimeType, $postedName);
-        }
+        $apiHeaders['accept'] = 'application/json';
 
-        $response = $this->client->call(Client::METHOD_POST, $apiPath, [
-            'content-type' => 'multipart/form-data',
-            ], $apiParams);
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
 
         if ($onProgress !== null) {
             $onProgress([
-                '$id' => $response['$id'] ?? null,
+                '$id' => \is_array($apiResponse) ? ($apiResponse['$id'] ?? null) : null,
                 'progress' => 100,
-                'sizeUploaded' => $size,
+                'sizeUploaded' => Client::payloadSize($apiParams),
                 'chunksTotal' => 1,
                 'chunksUploaded' => 1,
             ]);
         }
 
-        return $response;
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
 
     }
 
@@ -579,23 +639,31 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/deployments/duplicate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
         $apiParams['deploymentId'] = $deploymentId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -620,31 +688,39 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/deployments/template'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
+
+        if (!is_null($activate)) {
+            $apiParams['activate'] = $activate;
+        }
         $apiParams['owner'] = $owner;
         $apiParams['reference'] = $reference;
         $apiParams['repository'] = $repository;
         $apiParams['rootDirectory'] = $rootDirectory;
         $apiParams['type'] = $type;
 
-        if (!is_null($activate)) {
-            $apiParams['activate'] = $activate;
-        }
-
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -663,28 +739,36 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/deployments/vcs'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['reference'] = $reference;
-        $apiParams['type'] = $type;
 
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
+        $apiParams['reference'] = $reference;
+        $apiParams['type'] = $type;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -699,22 +783,28 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [(string) $siteId, (string) $deploymentId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($deploymentId, false, false))],
             '/v1/sites/{siteId}/deployments/{deploymentId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['deploymentId'] = $deploymentId;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -729,22 +819,29 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [(string) $siteId, (string) $deploymentId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($deploymentId, false, false))],
             '/v1/sites/{siteId}/deployments/{deploymentId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['deploymentId'] = $deploymentId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -756,32 +853,37 @@ class Sites extends Service
      * @param string $deploymentId
      * @param ?AppsGetDeploymentDownloadType $type
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function sitesGetDeploymentDownload(string $siteId, string $deploymentId, ?AppsGetDeploymentDownloadType $type = null): array
+    public function sitesGetDeploymentDownload(string $siteId, string $deploymentId, ?AppsGetDeploymentDownloadType $type = null): string
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [(string) $siteId, (string) $deploymentId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($deploymentId, false, false))],
             '/v1/sites/{siteId}/deployments/{deploymentId}/download'
         );
 
-        $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['deploymentId'] = $deploymentId;
-
+        $apiQuery = [];
         if (!is_null($type)) {
-            $apiParams['type'] = $type;
+            Client::appendQuery($apiQuery, 'type', $type, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = '*/*';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -800,22 +902,29 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
-            [(string) $siteId, (string) $deploymentId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($deploymentId, false, false))],
             '/v1/sites/{siteId}/deployments/{deploymentId}/status'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['deploymentId'] = $deploymentId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -832,29 +941,35 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/logs'
         );
 
-        $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-
+        $apiQuery = [];
         if (!is_null($queries)) {
-            $apiParams['queries'] = $queries;
+            Client::appendQuery($apiQuery, 'queries', $queries, 'form', true, false);
+        }
+        if (!is_null($total)) {
+            Client::appendQuery($apiQuery, 'total', $total, 'form', true, false);
         }
 
-        if (!is_null($total)) {
-            $apiParams['total'] = $total;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -869,22 +984,28 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{logId}'],
-            [(string) $siteId, (string) $logId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($logId, false, false))],
             '/v1/sites/{siteId}/logs/{logId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['logId'] = $logId;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -899,22 +1020,29 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{logId}'],
-            [(string) $siteId, (string) $logId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($logId, false, false))],
             '/v1/sites/{siteId}/logs/{logId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['logId'] = $logId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -928,21 +1056,29 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/variables'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -960,28 +1096,36 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}'],
-            [(string) $siteId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false))],
             '/v1/sites/{siteId}/variables'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
         $apiParams['key'] = $key;
-        $apiParams['value'] = $value;
 
         if (!is_null($secret)) {
             $apiParams['secret'] = $secret;
         }
+        $apiParams['value'] = $value;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -996,22 +1140,28 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{variableId}'],
-            [(string) $siteId, (string) $variableId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($variableId, false, false))],
             '/v1/sites/{siteId}/variables/{variableId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['variableId'] = $variableId;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1026,22 +1176,29 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{variableId}'],
-            [(string) $siteId, (string) $variableId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($variableId, false, false))],
             '/v1/sites/{siteId}/variables/{variableId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['variableId'] = $variableId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1059,13 +1216,13 @@ class Sites extends Service
     {
         $apiPath = str_replace(
             ['{siteId}', '{variableId}'],
-            [(string) $siteId, (string) $variableId],
+            [\rawurlencode(Client::simpleValue($siteId, false, false)), \rawurlencode(Client::simpleValue($variableId, false, false))],
             '/v1/sites/{siteId}/variables/{variableId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['siteId'] = $siteId;
-        $apiParams['variableId'] = $variableId;
         $apiParams['key'] = $key;
 
         if (!is_null($secret)) {
@@ -1078,12 +1235,19 @@ class Sites extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

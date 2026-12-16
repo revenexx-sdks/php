@@ -39,60 +39,58 @@ class JourneysTimeline extends Service
             '/v1/journeys/enrollment-events'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($enrollmentId)) {
+            Client::appendQuery($apiQuery, 'enrollment_id', $enrollmentId, 'form', true, false);
+        }
+        if (!is_null($journeyId)) {
+            Client::appendQuery($apiQuery, 'journey_id', $journeyId, 'form', true, false);
+        }
+        if (!is_null($version)) {
+            Client::appendQuery($apiQuery, 'version', $version, 'form', true, false);
+        }
+        if (!is_null($stepKey)) {
+            Client::appendQuery($apiQuery, 'step_key', $stepKey, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($outcome)) {
+            Client::appendQuery($apiQuery, 'outcome', $outcome, 'form', true, false);
+        }
+        if (!is_null($eventKey)) {
+            Client::appendQuery($apiQuery, 'event_key', $eventKey, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($enrollmentId)) {
-            $apiParams['enrollment_id'] = $enrollmentId;
-        }
-
-        if (!is_null($journeyId)) {
-            $apiParams['journey_id'] = $journeyId;
-        }
-
-        if (!is_null($version)) {
-            $apiParams['version'] = $version;
-        }
-
-        if (!is_null($stepKey)) {
-            $apiParams['step_key'] = $stepKey;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($outcome)) {
-            $apiParams['outcome'] = $outcome;
-        }
-
-        if (!is_null($eventKey)) {
-            $apiParams['event_key'] = $eventKey;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -104,20 +102,28 @@ class JourneysTimeline extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/enrollment-events/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

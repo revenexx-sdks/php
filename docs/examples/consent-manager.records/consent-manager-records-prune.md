@@ -13,5 +13,6 @@ $client = (new Client())
 $consentManagerRecords = new ConsentManagerRecords($client);
 
 $result = $consentManagerRecords->consentManagerRecordsPrune(
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

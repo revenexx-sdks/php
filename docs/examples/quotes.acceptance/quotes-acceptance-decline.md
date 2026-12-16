@@ -14,5 +14,6 @@ $quotesAcceptance = new QuotesAcceptance($client);
 
 $result = $quotesAcceptance->quotesAcceptanceDecline(
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 );```

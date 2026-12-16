@@ -16,5 +16,6 @@ $result = $customers->customersAuthMfaChallengeConfirm(
     challengeId: '',
     code: '',
     sessionSecret: '',
-    userId: '' // optional
+    userId: '', // optional
+    idempotencyKey: '' // optional
 );```

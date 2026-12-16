@@ -14,5 +14,6 @@ $products = new Products($client);
 
 $result = $products->productsThumbnailsRefresh(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

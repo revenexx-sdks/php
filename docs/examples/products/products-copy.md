@@ -16,5 +16,6 @@ $products = new Products($client);
 $result = $products->productsCopy(
     id: '',
     sku: 'ACME-4712-BLK',
-    parts: [ProductsCopyParts::ATTRIBUTES(), ProductsCopyParts::IMAGES()] // optional
+    parts: [ProductsCopyParts::ATTRIBUTES(), ProductsCopyParts::IMAGES()], // optional
+    idempotencyKey: '' // optional
 );```

@@ -14,5 +14,6 @@ $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsCategoriesRulesRecompute(
     categoryId: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```

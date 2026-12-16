@@ -18,5 +18,6 @@ $result = $orders->ordersReportsCustomerRollup(
     contactIds: [], // optional
     cursor: '', // optional
     organizationIds: [], // optional
-    statuses: [OrderStatus::PENDING()] // optional
+    statuses: [OrderStatus::PENDING()], // optional
+    idempotencyKey: '' // optional
 );```

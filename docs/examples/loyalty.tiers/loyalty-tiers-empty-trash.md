@@ -12,5 +12,6 @@ $client = (new Client())
 
 $loyaltyTiers = new LoyaltyTiers($client);
 
-$result = $loyaltyTiers->loyaltyTiersEmptyTrash();
-```
+$result = $loyaltyTiers->loyaltyTiersEmptyTrash(
+    idempotencyKey: '' // optional
+);```

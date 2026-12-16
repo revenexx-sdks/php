@@ -40,56 +40,55 @@ class AdsFeeds extends Service
             '/v1/ads/feed-refs'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($market)) {
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
+        }
+        if (!is_null($destination)) {
+            Client::appendQuery($apiQuery, 'destination', $destination, 'form', true, false);
+        }
+        if (!is_null($feedId)) {
+            Client::appendQuery($apiQuery, 'feed_id', $feedId, 'form', true, false);
+        }
+        if (!is_null($feedUrl)) {
+            Client::appendQuery($apiQuery, 'feed_url', $feedUrl, 'form', true, false);
+        }
+        if (!is_null($label)) {
+            Client::appendQuery($apiQuery, 'label', $label, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($market)) {
-            $apiParams['market'] = $market;
-        }
-
-        if (!is_null($destination)) {
-            $apiParams['destination'] = $destination;
-        }
-
-        if (!is_null($feedId)) {
-            $apiParams['feed_id'] = $feedId;
-        }
-
-        if (!is_null($feedUrl)) {
-            $apiParams['feed_url'] = $feedUrl;
-        }
-
-        if (!is_null($label)) {
-            $apiParams['label'] = $label;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -100,10 +99,11 @@ class AdsFeeds extends Service
      * @param ?string $feedUrl
      * @param ?string $label
      * @param ?mixed $metadata
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsFeedsCreate(Destination $destination, string $market, ?bool $active = null, ?string $feedId = null, ?string $feedUrl = null, ?string $label = null, mixed $metadata = null): array
+    public function adsFeedsCreate(Destination $destination, string $market, ?bool $active = null, ?string $feedId = null, ?string $feedUrl = null, ?string $label = null, mixed $metadata = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -111,16 +111,18 @@ class AdsFeeds extends Service
             '/v1/ads/feed-refs'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['destination'] = $destination;
-        $apiParams['market'] = $market;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['destination'] = $destination;
         $apiParams['feed_id'] = $feedId;
         $apiParams['feed_url'] = $feedUrl;
         $apiParams['label'] = $label;
+        $apiParams['market'] = $market;
 
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
@@ -128,39 +130,61 @@ class AdsFeeds extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsFeedsDelete(string $id): array
+    public function adsFeedsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/feed-refs/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -172,21 +196,29 @@ class AdsFeeds extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/feed-refs/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -198,19 +230,21 @@ class AdsFeeds extends Service
      * @param ?string $label
      * @param ?string $market
      * @param ?mixed $metadata
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsFeedsUpdate(string $id, ?bool $active = null, ?Destination $destination = null, ?string $feedId = null, ?string $feedUrl = null, ?string $label = null, ?string $market = null, mixed $metadata = null): array
+    public function adsFeedsUpdate(string $id, ?bool $active = null, ?Destination $destination = null, ?string $feedId = null, ?string $feedUrl = null, ?string $label = null, ?string $market = null, mixed $metadata = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/feed-refs/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -233,12 +267,22 @@ class AdsFeeds extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

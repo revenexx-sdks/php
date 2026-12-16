@@ -19,5 +19,6 @@ $result = $prices->pricesEntriesAdjust(
     dryRun: true, // optional
     percent: 9.99, // optional
     rounding: PriceEndingRule::EXACT(), // optional
-    skuPrefix: 'BOLT-' // optional
+    skuPrefix: 'BOLT-', // optional
+    idempotencyKey: '' // optional
 );```

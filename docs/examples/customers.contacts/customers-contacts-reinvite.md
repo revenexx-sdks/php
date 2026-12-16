@@ -14,5 +14,6 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsReinvite(
     contactId: '',
-    url: 'https://example.com' // optional
+    url: 'https://example.com', // optional
+    idempotencyKey: '' // optional
 );```

@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -13,5 +14,7 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesSettingsSiteDelete(
-    key: ''
+    key: '',
+    site: PageSite::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```

@@ -41,5 +41,6 @@ $result = $punchout->punchoutSessionsUpdate(
     secureSessionUsedAt: '2026-01-01T12:00:00Z', // optional
     secureTransmissionId: '', // optional
     status: '', // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```

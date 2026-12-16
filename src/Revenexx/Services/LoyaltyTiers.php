@@ -46,76 +46,70 @@ class LoyaltyTiers extends Service
             '/v1/loyalty/tiers'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($programId)) {
+            Client::appendQuery($apiQuery, 'program_id', $programId, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+        if (!is_null($thresholdKind)) {
+            Client::appendQuery($apiQuery, 'threshold_kind', $thresholdKind, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($deletedBy)) {
+            Client::appendQuery($apiQuery, 'deleted_by', $deletedBy, 'form', true, false);
+        }
+        if (!is_null($deletedById)) {
+            Client::appendQuery($apiQuery, 'deleted_by_id', $deletedById, 'form', true, false);
+        }
+        if (!is_null($trashBatch)) {
+            Client::appendQuery($apiQuery, 'trash_batch', $trashBatch, 'form', true, false);
+        }
+        if (!is_null($purgeBlockedReason)) {
+            Client::appendQuery($apiQuery, 'purge_blocked_reason', $purgeBlockedReason, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($programId)) {
-            $apiParams['program_id'] = $programId;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
-        if (!is_null($thresholdKind)) {
-            $apiParams['threshold_kind'] = $thresholdKind;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($deletedBy)) {
-            $apiParams['deleted_by'] = $deletedBy;
-        }
-
-        if (!is_null($deletedById)) {
-            $apiParams['deleted_by_id'] = $deletedById;
-        }
-
-        if (!is_null($trashBatch)) {
-            $apiParams['trash_batch'] = $trashBatch;
-        }
-
-        if (!is_null($purgeBlockedReason)) {
-            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -134,10 +128,11 @@ class LoyaltyTiers extends Service
      * @param ?string $sourceSyncedAt
      * @param ?ThresholdKind $thresholdKind
      * @param ?float $thresholdValue
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersCreate(mixed $labels, string $programId, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null): array
+    public function loyaltyTiersCreate(mixed $labels, string $programId, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -145,9 +140,9 @@ class LoyaltyTiers extends Service
             '/v1/loyalty/tiers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['labels'] = $labels;
-        $apiParams['program_id'] = $programId;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -165,6 +160,7 @@ class LoyaltyTiers extends Service
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
+        $apiParams['labels'] = $labels;
 
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
@@ -181,6 +177,7 @@ class LoyaltyTiers extends Service
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
+        $apiParams['program_id'] = $programId;
 
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
@@ -197,13 +194,23 @@ class LoyaltyTiers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -211,10 +218,11 @@ class LoyaltyTiers extends Service
      * something still blocks stays in the trash and is named with its reason, so
      * a partial success says exactly what remained. Not for a storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersEmptyTrash(): array
+    public function loyaltyTiersEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -222,16 +230,28 @@ class LoyaltyTiers extends Service
             '/v1/loyalty/tiers/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -241,10 +261,11 @@ class LoyaltyTiers extends Service
      * blocked one stays and carries its reason. When the retention cannot be
      * read, nothing is deleted. Also the cron schedule.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersPurge(): array
+    public function loyaltyTiersPurge(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -252,16 +273,28 @@ class LoyaltyTiers extends Service
             '/v1/loyalty/tiers/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -273,28 +306,40 @@ class LoyaltyTiers extends Service
      * still needs it, and not for a storefront contact.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersDelete(string $id): array
+    public function loyaltyTiersDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/tiers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -306,21 +351,29 @@ class LoyaltyTiers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/tiers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -340,19 +393,21 @@ class LoyaltyTiers extends Service
      * @param ?string $sourceSyncedAt
      * @param ?ThresholdKind $thresholdKind
      * @param ?float $thresholdValue
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersUpdate(string $id, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, ?string $programId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null): array
+    public function loyaltyTiersUpdate(string $id, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, ?string $programId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/tiers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -410,13 +465,23 @@ class LoyaltyTiers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -424,27 +489,39 @@ class LoyaltyTiers extends Service
      * come back with it, in the state it was in. The same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersRestore(string $id): array
+    public function loyaltyTiersRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/tiers/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

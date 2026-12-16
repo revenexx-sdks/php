@@ -16,5 +16,6 @@ $promotionsRedemptions = new PromotionsRedemptions($client);
 $result = $promotionsRedemptions->promotionsRedemptionsRelease(
     cartId: '', // optional
     orderId: '', // optional
-    reason: PromotionsRedemptionsReleaseReason::CARTRELEASED() // optional
+    reason: PromotionsRedemptionsReleaseReason::CARTRELEASED(), // optional
+    idempotencyKey: '' // optional
 );```

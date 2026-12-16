@@ -16,5 +16,6 @@ $promotionsPromotions = new PromotionsPromotions($client);
 $result = $promotionsPromotions->promotionsPromotionsCopy(
     id: '',
     code: '',
-    parts: [PromotionsPromotionsCopyParts::CONDITIONS()] // optional
+    parts: [PromotionsPromotionsCopyParts::CONDITIONS()], // optional
+    idempotencyKey: '' // optional
 );```

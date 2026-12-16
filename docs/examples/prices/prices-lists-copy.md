@@ -16,5 +16,6 @@ $prices = new Prices($client);
 $result = $prices->pricesListsCopy(
     id: '',
     code: 'dealer-de-2027',
-    parts: [Parts::PRICES()] // optional
+    parts: [Parts::PRICES()], // optional
+    idempotencyKey: '' // optional
 );```

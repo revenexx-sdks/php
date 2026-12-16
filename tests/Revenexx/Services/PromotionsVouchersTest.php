@@ -16,6 +16,10 @@ final class PromotionsVouchersTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->promotionsVouchers = new PromotionsVouchers($this->client);
     }
 
@@ -25,7 +29,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesList(
@@ -40,7 +44,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesCreate(
@@ -59,7 +63,7 @@ final class PromotionsVouchersTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesDelete(
@@ -75,7 +79,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesGet(
@@ -91,7 +95,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesUpdate(
@@ -107,7 +111,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesDisable(
@@ -123,7 +127,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesExport(
@@ -143,7 +147,7 @@ final class PromotionsVouchersTest extends TestCase
             "filename" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesExportFile(
@@ -159,7 +163,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesGenerate(
@@ -176,7 +180,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesGenerateFor(
@@ -193,7 +197,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsBatchesImport(
@@ -210,7 +214,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVoucherReservationsList(
@@ -225,7 +229,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVoucherReservationsCreate(
@@ -243,7 +247,7 @@ final class PromotionsVouchersTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVoucherReservationsDelete(
@@ -259,7 +263,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVoucherReservationsGet(
@@ -275,7 +279,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVoucherReservationsUpdate(
@@ -291,7 +295,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVouchersList(
@@ -306,7 +310,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVouchersCreate(
@@ -324,7 +328,7 @@ final class PromotionsVouchersTest extends TestCase
             "deleted" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVouchersDelete(
@@ -340,7 +344,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVouchersGet(
@@ -356,7 +360,7 @@ final class PromotionsVouchersTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsVouchers->promotionsVouchersUpdate(

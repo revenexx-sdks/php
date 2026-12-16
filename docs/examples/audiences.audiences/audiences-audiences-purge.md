@@ -12,5 +12,6 @@ $client = (new Client())
 
 $audiencesAudiences = new AudiencesAudiences($client);
 
-$result = $audiencesAudiences->audiencesAudiencesPurge();
-```
+$result = $audiencesAudiences->audiencesAudiencesPurge(
+    idempotencyKey: '' // optional
+);```

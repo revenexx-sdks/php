@@ -18,5 +18,6 @@ $result = $productsCategories->productsProductCategoriesUpdate(
     categoryId: '', // optional
     position: 1, // optional
     productId: '', // optional
-    source: ProductCategoriesSource::MANUAL() // optional
+    source: ProductCategoriesSource::MANUAL(), // optional
+    idempotencyKey: '' // optional
 );```

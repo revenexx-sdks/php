@@ -12,5 +12,6 @@ $client = (new Client())
 
 $products = new Products($client);
 
-$result = $products->productsEmptyTrash();
-```
+$result = $products->productsEmptyTrash(
+    idempotencyKey: '' // optional
+);```

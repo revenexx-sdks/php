@@ -14,5 +14,6 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPagesPublishSourceTranslations(
     actor: [], // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

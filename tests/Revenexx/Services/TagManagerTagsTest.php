@@ -20,6 +20,10 @@ final class TagManagerTagsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->tagManagerTags = new TagManagerTags($this->client);
     }
 
@@ -29,7 +33,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerRegistryList(
@@ -44,7 +48,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsList(
@@ -59,7 +63,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsCreate(
@@ -74,7 +78,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsDelete(
@@ -90,7 +94,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsGet(
@@ -106,7 +110,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsUpdate(
@@ -122,7 +126,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsTriggersList(
@@ -138,7 +142,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsTriggersAttach(
@@ -155,7 +159,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTagsTriggersDetach(
@@ -172,7 +176,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerThemeEventsList(
@@ -187,7 +191,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTriggersList(
@@ -202,7 +206,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTriggersCreate(
@@ -217,7 +221,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTriggersDelete(
@@ -233,7 +237,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTriggersGet(
@@ -249,7 +253,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerTriggersUpdate(
@@ -265,7 +269,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVariablesList(
@@ -280,7 +284,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVariablesCreate(
@@ -295,7 +299,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVariablesDelete(
@@ -311,7 +315,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVariablesGet(
@@ -327,7 +331,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVariablesUpdate(
@@ -343,7 +347,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVocabulariesList(
@@ -358,7 +362,7 @@ final class TagManagerTagsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->tagManagerTags->tagManagerVocabulariesGet(

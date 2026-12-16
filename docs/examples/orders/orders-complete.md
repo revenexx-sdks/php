@@ -15,5 +15,6 @@ $orders = new Orders($client);
 $result = $orders->ordersComplete(
     id: '',
     checkOpen: true, // optional
-    completedBy: 'service-desk' // optional
+    completedBy: 'service-desk', // optional
+    idempotencyKey: '' // optional
 );```

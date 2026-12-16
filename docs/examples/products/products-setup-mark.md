@@ -13,5 +13,6 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsSetupMark(
-    key: 'release'
+    key: 'release',
+    idempotencyKey: '' // optional
 );```

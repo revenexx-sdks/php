@@ -69,7 +69,8 @@ $result = $loyaltyBonus->loyaltyBonusCreate(
     baseTurnover: 9.99, // optional
     contactId: '', // optional
     documentRef: '', // optional
-    period: '' // optional
+    period: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-get
@@ -118,7 +119,8 @@ $result = $loyaltyBonus->loyaltyBonusUpdate(
     baseTurnover: 9.99, // optional
     documentRef: '', // optional
     metadata: null, // optional
-    turnoverSource: TurnoverSource::ORDERS() // optional
+    turnoverSource: TurnoverSource::ORDERS(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-approve
@@ -142,7 +144,8 @@ $loyaltyBonus = new LoyaltyBonus($client);
 $result = $loyaltyBonus->loyaltyBonusApprove(
     id: '',
     checkedBy: '', // optional
-    receivablesCleared: true // optional
+    receivablesCleared: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-calculate
@@ -165,7 +168,8 @@ $loyaltyBonus = new LoyaltyBonus($client);
 
 $result = $loyaltyBonus->loyaltyBonusCalculate(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-forfeit
@@ -188,7 +192,8 @@ $loyaltyBonus = new LoyaltyBonus($client);
 
 $result = $loyaltyBonus->loyaltyBonusForfeit(
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-pay
@@ -212,7 +217,8 @@ $loyaltyBonus = new LoyaltyBonus($client);
 $result = $loyaltyBonus->loyaltyBonusPay(
     id: '',
     paidAmount: 9.99, // optional
-    payoutRef: '' // optional
+    payoutRef: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-progress
@@ -257,7 +263,8 @@ $loyaltyBonus = new LoyaltyBonus($client);
 
 $result = $loyaltyBonus->loyaltyBonusRebuild(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-entries-list
@@ -313,7 +320,8 @@ $result = $loyaltyBonus->loyaltyBonusEntriesCorrect(
     amount: 9.99,
     ref: '',
     at: '2026-01-01T12:00:00Z', // optional
-    key: '' // optional
+    key: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-bonus-entries-get
@@ -357,5 +365,6 @@ $client = (new Client())
 $loyaltyBonus = new LoyaltyBonus($client);
 
 $result = $loyaltyBonus->loyaltyBonusImport(
-    rows: []
+    rows: [],
+    idempotencyKey: '' // optional
 );```

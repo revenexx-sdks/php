@@ -12,5 +12,6 @@ $client = (new Client())
 
 $salesRepsPortal = new SalesRepsPortal($client);
 
-$result = $salesRepsPortal->salesRepsMyActingLeave();
-```
+$result = $salesRepsPortal->salesRepsMyActingLeave(
+    idempotencyKey: '' // optional
+);```

@@ -14,5 +14,6 @@ $adsConversions = new AdsConversions($client);
 
 $result = $adsConversions->adsConversionsRetry(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

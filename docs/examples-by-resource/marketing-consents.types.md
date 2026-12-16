@@ -62,7 +62,8 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsCreate(
     locale: 'de',
     subscriptionTypeId: '',
-    wording: 'Ja, ich möchte den Newsletter mit Neuheiten und Aktionen erhalten. Abmeldung jederzeit über den Link in jeder Mail.'
+    wording: 'Ja, ich möchte den Newsletter mit Neuheiten und Aktionen erhalten. Abmeldung jederzeit über den Link in jeder Mail.',
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-consent-texts-suggestion
@@ -106,8 +107,9 @@ $client = (new Client())
 
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
-$result = $marketingConsentsTypes->marketingConsentsConsentTextsEmptyTrash();
-```
+$result = $marketingConsentsTypes->marketingConsentsConsentTextsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## marketing-consents-consent-texts-purge
 
@@ -127,8 +129,9 @@ $client = (new Client())
 
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
-$result = $marketingConsentsTypes->marketingConsentsConsentTextsPurge();
-```
+$result = $marketingConsentsTypes->marketingConsentsConsentTextsPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## marketing-consents-consent-texts-delete
 
@@ -149,7 +152,8 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-consent-texts-get
@@ -194,7 +198,8 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsUpdate(
     id: '',
-    wording: 'Ja, ich möchte den Newsletter mit Neuheiten und Aktionen erhalten. Abmeldung jederzeit über den Link in jeder Mail.'
+    wording: 'Ja, ich möchte den Newsletter mit Neuheiten und Aktionen erhalten. Abmeldung jederzeit über den Link in jeder Mail.',
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-consent-texts-publish
@@ -217,7 +222,8 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsPublish(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-consent-texts-restore
@@ -239,7 +245,8 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-setup-consent-texts
@@ -263,7 +270,8 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSetupConsentTexts(
     locales: [Locales::DE()], // optional
-    subscriptionTypeId: '' // optional
+    subscriptionTypeId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscription-types-list
@@ -341,7 +349,8 @@ $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesCreate(
     similarGoodsNote: [
         'de' => 'Ersatzteile und Zubehör zu gekauften Geräten.',
         'en' => 'Spare parts and accessories for purchased devices.'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscription-types-empty-trash
@@ -362,8 +371,9 @@ $client = (new Client())
 
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
-$result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesEmptyTrash();
-```
+$result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## marketing-consents-subscription-types-purge
 
@@ -383,8 +393,9 @@ $client = (new Client())
 
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
-$result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesPurge();
-```
+$result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## marketing-consents-subscription-types-delete
 
@@ -405,7 +416,8 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscription-types-get
@@ -464,7 +476,8 @@ $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesUpdate(
     similarGoodsNote: [
         'de' => 'Ersatzteile und Zubehör zu gekauften Geräten.',
         'en' => 'Spare parts and accessories for purchased devices.'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscription-types-archive
@@ -487,7 +500,8 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesArchive(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscription-types-restore
@@ -509,7 +523,8 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscription-types-unarchive
@@ -532,7 +547,8 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesUnarchive(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-vocabularies-list

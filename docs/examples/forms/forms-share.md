@@ -13,5 +13,6 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsShare(
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 );```

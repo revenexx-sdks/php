@@ -17,7 +17,7 @@ $result = $consentManagerRegistry->consentManagerCookiesCreate(
     name: '_ga',
     vendorId: '',
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     duration: [
         'de' => '2 Jahre',
         'en' => '2 years'
@@ -26,5 +26,6 @@ $result = $consentManagerRegistry->consentManagerCookiesCreate(
     id: '', // optional
     kind: ConsentManagerCookiesListKind::COOKIE(), // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```

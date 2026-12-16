@@ -24,5 +24,6 @@ $result = $adsRules->adsRulesUpdate(
     fixedValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
-    valueSource: ValueSource::ORDERNET() // optional
+    valueSource: ValueSource::ORDERNET(), // optional
+    idempotencyKey: '' // optional
 );```

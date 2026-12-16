@@ -15,5 +15,6 @@ $orders = new Orders($client);
 $result = $orders->ordersShipmentsMarkDelivered(
     id: '',
     deliveredAt: '2026-01-01T12:00:00Z', // optional
-    note: 'Signed for by M. Weber at goods-in' // optional
+    note: 'Signed for by M. Weber at goods-in', // optional
+    idempotencyKey: '' // optional
 );```

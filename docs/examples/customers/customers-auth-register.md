@@ -27,5 +27,8 @@ $result = $customers->customersAuthRegister(
     salutation: 'Frau', // optional
     url: 'https://shop.example.com/account', // optional
     vatId: 'DE123456789', // optional
-    verificationUrl: 'https://shop.example.com/bestaetigen' // optional
+    verificationUrl: 'https://shop.example.com/bestaetigen', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 );```

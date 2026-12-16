@@ -13,5 +13,6 @@ $client = (new Client())
 $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerPurposesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -17,5 +17,6 @@ $result = $loyaltyRewards->loyaltyRewardsRedeem(
     contactId: '', // optional
     key: '', // optional
     membershipId: '', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```

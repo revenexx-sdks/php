@@ -14,5 +14,6 @@ $promotionsEvaluation = new PromotionsEvaluation($client);
 
 $result = $promotionsEvaluation->promotionsEvaluationCheckCode(
     code: '',
-    contactId: '' // optional
+    contactId: '', // optional
+    idempotencyKey: '' // optional
 );```

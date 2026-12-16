@@ -13,5 +13,6 @@ $client = (new Client())
 $productsManufacturers = new ProductsManufacturers($client);
 
 $result = $productsManufacturers->productsManufacturersLogoRemove(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

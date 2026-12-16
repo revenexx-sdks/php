@@ -22,6 +22,10 @@ final class SitesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->sites = new Sites($this->client);
     }
 
@@ -33,7 +37,7 @@ final class SitesTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesList(
@@ -79,7 +83,7 @@ final class SitesTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesCreate(
@@ -100,7 +104,7 @@ final class SitesTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesListFrameworks(
@@ -117,7 +121,7 @@ final class SitesTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesListSpecifications(
@@ -132,7 +136,7 @@ final class SitesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesDelete(
@@ -179,7 +183,7 @@ final class SitesTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesGet(
@@ -226,7 +230,7 @@ final class SitesTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesUpdate(
@@ -275,7 +279,7 @@ final class SitesTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesUpdateSiteDeployment(
@@ -294,7 +298,7 @@ final class SitesTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesListDeployments(
@@ -342,7 +346,7 @@ final class SitesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesCreateDeployment(
@@ -392,7 +396,7 @@ final class SitesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesCreateDuplicateDeployment(
@@ -441,7 +445,7 @@ final class SitesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesCreateTemplateDeployment(
@@ -494,7 +498,7 @@ final class SitesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesCreateVcsDeployment(
@@ -512,7 +516,7 @@ final class SitesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesDeleteDeployment(
@@ -561,7 +565,7 @@ final class SitesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesGetDeployment(
@@ -575,10 +579,10 @@ final class SitesTest extends TestCase
     public function testMethodSitesGetDeploymentDownload(): void
     {
 
-        $data = array();
+        $data = '';
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesGetDeploymentDownload(
@@ -627,7 +631,7 @@ final class SitesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesUpdateDeploymentStatus(
@@ -646,7 +650,7 @@ final class SitesTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesListLogs(
@@ -662,7 +666,7 @@ final class SitesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesDeleteLog(
@@ -696,7 +700,7 @@ final class SitesTest extends TestCase
             "trigger" => "http");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesGetLog(
@@ -715,7 +719,7 @@ final class SitesTest extends TestCase
             "variables" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesListVariables(
@@ -739,7 +743,7 @@ final class SitesTest extends TestCase
             "value" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesCreateVariable(
@@ -757,7 +761,7 @@ final class SitesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesDeleteVariable(
@@ -782,7 +786,7 @@ final class SitesTest extends TestCase
             "value" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesGetVariable(
@@ -807,7 +811,7 @@ final class SitesTest extends TestCase
             "value" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->sites->sitesUpdateVariable(

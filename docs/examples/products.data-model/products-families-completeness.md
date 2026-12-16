@@ -14,5 +14,6 @@ $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsFamiliesCompleteness(
     id: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```

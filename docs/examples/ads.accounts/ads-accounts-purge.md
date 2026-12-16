@@ -12,5 +12,6 @@ $client = (new Client())
 
 $adsAccounts = new AdsAccounts($client);
 
-$result = $adsAccounts->adsAccountsPurge();
-```
+$result = $adsAccounts->adsAccountsPurge(
+    idempotencyKey: '' // optional
+);```

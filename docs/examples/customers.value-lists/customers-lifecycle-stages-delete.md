@@ -13,5 +13,6 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersLifecycleStagesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

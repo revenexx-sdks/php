@@ -16,6 +16,10 @@ final class AuthTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->auth = new Auth($this->client);
     }
 
@@ -25,7 +29,7 @@ final class AuthTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->auth->authRegisterDevice(
@@ -42,7 +46,7 @@ final class AuthTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->auth->authRemoveDevice(
@@ -58,11 +62,42 @@ final class AuthTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->auth->authLogout(
             "rvxr_q8Xh2v0Lk9wY3dZ7rT1mB5nC4pF6sJ8eA0uG2iK4oM6"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAuthListSalesUserConnections(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->auth->authListSalesUserConnections(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAuthEndSalesUserConnection(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->auth->authEndSalesUserConnection(
+            "Zt3m0Qx9hV2kL8pRa1cB4w"
         );
 
         $this->assertSame($data, $response);
@@ -74,7 +109,7 @@ final class AuthTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->auth->authGetSession(
@@ -89,7 +124,7 @@ final class AuthTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->auth->authGetTenant(
@@ -105,7 +140,7 @@ final class AuthTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->auth->authRefreshToken(

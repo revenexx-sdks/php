@@ -19,6 +19,10 @@ final class InventoriesStockTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->inventoriesStock = new InventoriesStock($this->client);
     }
 
@@ -28,7 +32,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesAdjust(
@@ -43,7 +47,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesAvailability(
@@ -58,7 +62,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesAvailabilityStatesList(
@@ -73,7 +77,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesAvailabilityStatesCreate(
@@ -90,7 +94,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesAvailabilityStatesDelete(
@@ -106,7 +110,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesAvailabilityStatesGet(
@@ -122,7 +126,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesAvailabilityStatesUpdate(
@@ -138,7 +142,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesMovementsList(
@@ -153,7 +157,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesMovementsGet(
@@ -169,7 +173,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesReceive(
@@ -184,7 +188,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesReorderAlerts(
@@ -202,7 +206,7 @@ final class InventoriesStockTest extends TestCase
             "scanned" => 2);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesReorderScan(
@@ -218,7 +222,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesRestock(
@@ -233,7 +237,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesStockList(
@@ -248,7 +252,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesStockCreate(
@@ -264,7 +268,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesStockMigrateProducts(
@@ -279,7 +283,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesStockDelete(
@@ -295,7 +299,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesStockGet(
@@ -311,7 +315,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesStockUpdate(
@@ -327,7 +331,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesStockAdjust(
@@ -344,7 +348,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesVocabulariesList(
@@ -359,7 +363,7 @@ final class InventoriesStockTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesStock->inventoriesVocabulariesGet(

@@ -29,6 +29,10 @@ final class IntegrationsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->integrations = new Integrations($this->client);
     }
 
@@ -38,7 +42,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListCredentialTypes(
@@ -53,7 +57,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetCredentialType(
@@ -69,7 +73,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListCredentials(
@@ -84,7 +88,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreateCredential(
@@ -102,7 +106,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsTestCredentialDraft(
@@ -116,10 +120,10 @@ final class IntegrationsTest extends TestCase
     public function testMethodIntegrationsDeleteCredential(): void
     {
 
-        $data = array();
+        $data = '';
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsDeleteCredential(
@@ -135,7 +139,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetCredential(
@@ -151,7 +155,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsUpdateCredential(
@@ -167,7 +171,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsTestCredential(
@@ -183,7 +187,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListDeadLetters(
@@ -198,7 +202,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetDeadLettersSummary(
@@ -213,7 +217,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsDiscardDeadLetter(
@@ -229,7 +233,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsReplayDeadLetter(
@@ -245,7 +249,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListNodes(
@@ -260,7 +264,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListNodeVersions(
@@ -276,7 +280,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetNode(
@@ -293,7 +297,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetNodeUsage(
@@ -312,7 +316,7 @@ final class IntegrationsTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListPackages(
@@ -350,7 +354,7 @@ final class IntegrationsTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreatePackage(
@@ -367,7 +371,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsDeletePackage(
@@ -406,7 +410,7 @@ final class IntegrationsTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetPackage(
@@ -445,7 +449,7 @@ final class IntegrationsTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsUpdatePackage(
@@ -464,7 +468,7 @@ final class IntegrationsTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListPackageDeployments(
@@ -512,7 +516,7 @@ final class IntegrationsTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreatePackageDeployment(
@@ -561,7 +565,7 @@ final class IntegrationsTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreatePackageVcsDeployment(
@@ -611,7 +615,7 @@ final class IntegrationsTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetPackageDeployment(
@@ -628,7 +632,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListPackageReleases(
@@ -644,7 +648,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsAcceptPackageRelease(
@@ -692,7 +696,7 @@ final class IntegrationsTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsRebuildPackageRelease(
@@ -709,7 +713,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListTenantRuns(
@@ -724,7 +728,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListLatestRuns(
@@ -739,7 +743,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetRunsSummary(
@@ -754,7 +758,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListSchedules(
@@ -769,7 +773,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListSecrets(
@@ -784,7 +788,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreateSecret(
@@ -798,10 +802,10 @@ final class IntegrationsTest extends TestCase
     public function testMethodIntegrationsDeleteSecret(): void
     {
 
-        $data = array();
+        $data = '';
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsDeleteSecret(
@@ -817,7 +821,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsUpdateSecret(
@@ -834,7 +838,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListTemplates(
@@ -849,7 +853,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetTemplate(
@@ -865,7 +869,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsInstantiateTemplate(
@@ -881,7 +885,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetTemplateRequirements(
@@ -897,7 +901,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListWorkflows(
@@ -912,7 +916,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreateWorkflow(
@@ -926,10 +930,10 @@ final class IntegrationsTest extends TestCase
     public function testMethodIntegrationsDeleteWorkflow(): void
     {
 
-        $data = array();
+        $data = '';
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsDeleteWorkflow(
@@ -945,7 +949,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetWorkflow(
@@ -961,7 +965,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsUpdateWorkflow(
@@ -981,7 +985,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListWorkflowDeadLetters(
@@ -997,7 +1001,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListRuns(
@@ -1013,7 +1017,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreateRun(
@@ -1029,7 +1033,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetRun(
@@ -1046,7 +1050,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCancelRun(
@@ -1063,7 +1067,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetRunDetails(
@@ -1080,7 +1084,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetRunHistory(
@@ -1097,7 +1101,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsResumeRun(
@@ -1114,7 +1118,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsRetryRun(
@@ -1131,7 +1135,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsGetRunStackTrace(
@@ -1148,7 +1152,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListRunSteps(
@@ -1165,7 +1169,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsTerminateRun(
@@ -1182,7 +1186,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsListTriggers(
@@ -1198,7 +1202,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreateTrigger(
@@ -1216,7 +1220,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsRotateTriggerSecret(
@@ -1230,10 +1234,10 @@ final class IntegrationsTest extends TestCase
     public function testMethodIntegrationsDeleteTrigger(): void
     {
 
-        $data = array();
+        $data = '';
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsDeleteTrigger(
@@ -1250,7 +1254,7 @@ final class IntegrationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->integrations->integrationsUpdateTrigger(

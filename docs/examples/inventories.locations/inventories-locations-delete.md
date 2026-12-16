@@ -13,5 +13,6 @@ $client = (new Client())
 $inventoriesLocations = new InventoriesLocations($client);
 
 $result = $inventoriesLocations->inventoriesLocationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

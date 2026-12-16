@@ -13,5 +13,6 @@ $client = (new Client())
 $paymentsMethods = new PaymentsMethods($client);
 
 $result = $paymentsMethods->paymentsMethodsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

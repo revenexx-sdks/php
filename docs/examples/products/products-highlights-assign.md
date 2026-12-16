@@ -18,5 +18,6 @@ $result = $products->productsHighlightsAssign(
     dryRun: true, // optional
     prefer: [
         'farbe' => 'etim_ef000007'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

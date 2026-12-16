@@ -83,7 +83,8 @@ $result = $paymentsProviders->paymentsProvidersCreate(
     ], // optional
     publicKey: '', // optional
     testMode: true, // optional
-    webhookSecret: '' // optional
+    webhookSecret: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-providers-catalog
@@ -126,7 +127,8 @@ $client = (new Client())
 $paymentsProviders = new PaymentsProviders($client);
 
 $result = $paymentsProviders->paymentsProvidersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## payments-providers-get
@@ -184,7 +186,8 @@ $result = $paymentsProviders->paymentsProvidersUpdate(
     provider: 'stripe', // optional
     publicKey: '', // optional
     testMode: true, // optional
-    webhookSecret: '' // optional
+    webhookSecret: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-providers-check
@@ -206,5 +209,6 @@ $client = (new Client())
 $paymentsProviders = new PaymentsProviders($client);
 
 $result = $paymentsProviders->paymentsProvidersCheck(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

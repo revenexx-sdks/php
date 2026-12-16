@@ -19,5 +19,6 @@ $result = $inventoriesStock->inventoriesReceive(
     productId: '', // optional
     quantity: 12, // optional
     reason: 'Delivery note 4711', // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```

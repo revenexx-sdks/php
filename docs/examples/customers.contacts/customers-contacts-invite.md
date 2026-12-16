@@ -15,5 +15,6 @@ $customersContacts = new CustomersContacts($client);
 $result = $customersContacts->customersContactsInvite(
     contactId: '',
     invitedBy: '', // optional
-    url: 'https://shop.example.com/anmelden' // optional
+    url: 'https://shop.example.com/anmelden', // optional
+    idempotencyKey: '' // optional
 );```

@@ -16,5 +16,6 @@ $punchout = new Punchout($client);
 $result = $punchout->punchoutFieldMappingsImport(
     accountId: '',
     configuration: [],
-    protocol: Protocol::OCI() // optional
+    protocol: Protocol::OCI(), // optional
+    idempotencyKey: '' // optional
 );```

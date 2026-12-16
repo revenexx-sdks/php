@@ -15,5 +15,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthMfaApprovalRequest(
     sessionSecret: '',
     ip: '', // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```

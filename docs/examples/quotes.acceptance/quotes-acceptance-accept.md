@@ -14,5 +14,6 @@ $quotesAcceptance = new QuotesAcceptance($client);
 
 $result = $quotesAcceptance->quotesAcceptanceAccept(
     id: '',
-    items: [] // optional
+    items: [], // optional
+    idempotencyKey: '' // optional
 );```

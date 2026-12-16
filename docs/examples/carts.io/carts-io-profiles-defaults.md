@@ -12,5 +12,6 @@ $client = (new Client())
 
 $cartsIo = new CartsIo($client);
 
-$result = $cartsIo->cartsIoProfilesDefaults();
-```
+$result = $cartsIo->cartsIoProfilesDefaults(
+    idempotencyKey: '' // optional
+);```

@@ -84,7 +84,8 @@ $result = $mailingsMailings->mailingsMailingsCreate(
     subscriptionType: '', // optional
     templateKey: '', // optional
     timezoneMode: TimezoneMode::TENANT(), // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-empty-trash
@@ -105,8 +106,9 @@ $client = (new Client())
 
 $mailingsMailings = new MailingsMailings($client);
 
-$result = $mailingsMailings->mailingsMailingsEmptyTrash();
-```
+$result = $mailingsMailings->mailingsMailingsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## mailings-mailings-purge
 
@@ -126,8 +128,9 @@ $client = (new Client())
 
 $mailingsMailings = new MailingsMailings($client);
 
-$result = $mailingsMailings->mailingsMailingsPurge();
-```
+$result = $mailingsMailings->mailingsMailingsPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## mailings-mailings-delete
 
@@ -148,7 +151,8 @@ $client = (new Client())
 $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-get
@@ -217,7 +221,8 @@ $result = $mailingsMailings->mailingsMailingsUpdate(
     subscriptionType: '', // optional
     templateKey: '', // optional
     timezoneMode: TimezoneMode::TENANT(), // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-ab-split
@@ -285,7 +290,8 @@ $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsArchive(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-cancel
@@ -308,7 +314,8 @@ $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsCancel(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-checklist
@@ -353,7 +360,8 @@ $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsDuplicate(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-inbox
@@ -406,7 +414,8 @@ $result = $mailingsMailings->mailingsMailingsPreview(
     lastName: '', // optional
     locale: '', // optional
     market: '', // optional
-    variantId: '' // optional
+    variantId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-reach
@@ -450,7 +459,8 @@ $client = (new Client())
 $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-schedule
@@ -476,7 +486,8 @@ $result = $mailingsMailings->mailingsMailingsSchedule(
     id: '',
     sendAt: '', // optional
     start: true, // optional
-    timezoneMode: TimezoneMode::TENANT() // optional
+    timezoneMode: TimezoneMode::TENANT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-test
@@ -502,7 +513,8 @@ $result = $mailingsMailings->mailingsMailingsTest(
     locale: '', // optional
     market: '', // optional
     recipients: [], // optional
-    variantId: '' // optional
+    variantId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-mailings-unarchive
@@ -525,5 +537,6 @@ $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsUnarchive(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

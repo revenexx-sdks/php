@@ -14,5 +14,6 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsReject(
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 );```

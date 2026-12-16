@@ -32,5 +32,6 @@ $result = $salesRepsRights->salesRepsRolesUpdate(
     permissions: [], // optional
     position: 1, // optional
     scope: SalesRepsRolesListScope::OWN(), // optional
-    title: 'Field sales' // optional
+    title: 'Field sales', // optional
+    idempotencyKey: '' // optional
 );```

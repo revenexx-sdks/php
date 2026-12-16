@@ -153,7 +153,8 @@ $result = $productsManufacturers->productsManufacturersCreate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     street: 'Unter dem Holz 33-35', // optional
     trashBatch: '', // optional
-    website: 'https://www.phorn.de' // optional
+    website: 'https://www.phorn.de', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-migrate
@@ -176,7 +177,8 @@ $productsManufacturers = new ProductsManufacturers($client);
 
 $result = $productsManufacturers->productsManufacturersMigrate(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-resolve
@@ -205,7 +207,8 @@ $result = $productsManufacturers->productsManufacturersResolve(
         'locality' => 'Tübingen',
         'organization_name' => 'Paul Horn GmbH',
         'postal_code' => '72072'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-empty-trash
@@ -226,8 +229,9 @@ $client = (new Client())
 
 $productsManufacturers = new ProductsManufacturers($client);
 
-$result = $productsManufacturers->productsManufacturersEmptyTrash();
-```
+$result = $productsManufacturers->productsManufacturersEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## products-manufacturers-delete
 
@@ -248,7 +252,8 @@ $client = (new Client())
 $productsManufacturers = new ProductsManufacturers($client);
 
 $result = $productsManufacturers->productsManufacturersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-get
@@ -365,7 +370,8 @@ $result = $productsManufacturers->productsManufacturersUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     street: 'Unter dem Holz 33-35', // optional
     trashBatch: '', // optional
-    website: 'https://www.phorn.de' // optional
+    website: 'https://www.phorn.de', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-gpsr
@@ -409,7 +415,8 @@ $client = (new Client())
 $productsManufacturers = new ProductsManufacturers($client);
 
 $result = $productsManufacturers->productsManufacturersLogoRemove(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-logo-set
@@ -433,7 +440,8 @@ $productsManufacturers = new ProductsManufacturers($client);
 $result = $productsManufacturers->productsManufacturersLogoSet(
     id: '',
     assetId: '', // optional
-    path: 'manufacturers/paul_horn.svg' // optional
+    path: 'manufacturers/paul_horn.svg', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-merge
@@ -457,7 +465,8 @@ $productsManufacturers = new ProductsManufacturers($client);
 $result = $productsManufacturers->productsManufacturersMerge(
     id: '',
     from: [],
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-manufacturers-products
@@ -504,5 +513,6 @@ $client = (new Client())
 $productsManufacturers = new ProductsManufacturers($client);
 
 $result = $productsManufacturers->productsManufacturersRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

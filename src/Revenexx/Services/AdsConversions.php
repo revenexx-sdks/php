@@ -48,92 +48,82 @@ class AdsConversions extends Service
             '/v1/ads/conversions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($ruleId)) {
+            Client::appendQuery($apiQuery, 'rule_id', $ruleId, 'form', true, false);
+        }
+        if (!is_null($adAccountId)) {
+            Client::appendQuery($apiQuery, 'ad_account_id', $adAccountId, 'form', true, false);
+        }
+        if (!is_null($eventKey)) {
+            Client::appendQuery($apiQuery, 'event_key', $eventKey, 'form', true, false);
+        }
+        if (!is_null($event)) {
+            Client::appendQuery($apiQuery, 'event', $event, 'form', true, false);
+        }
+        if (!is_null($platform)) {
+            Client::appendQuery($apiQuery, 'platform', $platform, 'form', true, false);
+        }
+        if (!is_null($sourceRef)) {
+            Client::appendQuery($apiQuery, 'source_ref', $sourceRef, 'form', true, false);
+        }
+        if (!is_null($orderId)) {
+            Client::appendQuery($apiQuery, 'order_id', $orderId, 'form', true, false);
+        }
+        if (!is_null($clickId)) {
+            Client::appendQuery($apiQuery, 'click_id', $clickId, 'form', true, false);
+        }
+        if (!is_null($clickIdKind)) {
+            Client::appendQuery($apiQuery, 'click_id_kind', $clickIdKind, 'form', true, false);
+        }
+        if (!is_null($hashedEmail)) {
+            Client::appendQuery($apiQuery, 'hashed_email', $hashedEmail, 'form', true, false);
+        }
+        if (!is_null($currency)) {
+            Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
+        }
+        if (!is_null($state)) {
+            Client::appendQuery($apiQuery, 'state', $state, 'form', true, false);
+        }
+        if (!is_null($attempts)) {
+            Client::appendQuery($apiQuery, 'attempts', $attempts, 'form', true, false);
+        }
+        if (!is_null($externalRef)) {
+            Client::appendQuery($apiQuery, 'external_ref', $externalRef, 'form', true, false);
+        }
+        if (!is_null($lastError)) {
+            Client::appendQuery($apiQuery, 'last_error', $lastError, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($ruleId)) {
-            $apiParams['rule_id'] = $ruleId;
-        }
-
-        if (!is_null($adAccountId)) {
-            $apiParams['ad_account_id'] = $adAccountId;
-        }
-
-        if (!is_null($eventKey)) {
-            $apiParams['event_key'] = $eventKey;
-        }
-
-        if (!is_null($event)) {
-            $apiParams['event'] = $event;
-        }
-
-        if (!is_null($platform)) {
-            $apiParams['platform'] = $platform;
-        }
-
-        if (!is_null($sourceRef)) {
-            $apiParams['source_ref'] = $sourceRef;
-        }
-
-        if (!is_null($orderId)) {
-            $apiParams['order_id'] = $orderId;
-        }
-
-        if (!is_null($clickId)) {
-            $apiParams['click_id'] = $clickId;
-        }
-
-        if (!is_null($clickIdKind)) {
-            $apiParams['click_id_kind'] = $clickIdKind;
-        }
-
-        if (!is_null($hashedEmail)) {
-            $apiParams['hashed_email'] = $hashedEmail;
-        }
-
-        if (!is_null($currency)) {
-            $apiParams['currency'] = $currency;
-        }
-
-        if (!is_null($state)) {
-            $apiParams['state'] = $state;
-        }
-
-        if (!is_null($attempts)) {
-            $apiParams['attempts'] = $attempts;
-        }
-
-        if (!is_null($externalRef)) {
-            $apiParams['external_ref'] = $externalRef;
-        }
-
-        if (!is_null($lastError)) {
-            $apiParams['last_error'] = $lastError;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -145,21 +135,29 @@ class AdsConversions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/conversions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -167,19 +165,21 @@ class AdsConversions extends Service
      * @param ?string $error
      * @param ?string $externalRef
      * @param ?bool $ok
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsConversionsResult(string $id, ?string $error = null, ?string $externalRef = null, ?bool $ok = null): array
+    public function adsConversionsResult(string $id, ?string $error = null, ?string $externalRef = null, ?bool $ok = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/conversions/{id}/result'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($error)) {
             $apiParams['error'] = $error;
@@ -195,41 +195,63 @@ class AdsConversions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsConversionsRetry(string $id, array $data): array
+    public function adsConversionsRetry(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/conversions/{id}/retry'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

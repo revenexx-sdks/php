@@ -12,5 +12,6 @@ $client = (new Client())
 
 $customersContacts = new CustomersContacts($client);
 
-$result = $customersContacts->customersContactsTrashEmpty();
-```
+$result = $customersContacts->customersContactsTrashEmpty(
+    idempotencyKey: '' // optional
+);```

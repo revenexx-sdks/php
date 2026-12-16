@@ -15,5 +15,6 @@ $customers = new Customers($client);
 $result = $customers->customersAuthLogin(
     password: '',
     email: 'einkauf@example.com', // optional
-    identifier: 'einkauf@example.com' // optional
+    identifier: 'einkauf@example.com', // optional
+    idempotencyKey: '' // optional
 );```

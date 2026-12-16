@@ -56,7 +56,8 @@ $result = $quotesRanges->quotesRangesCreate(
     step: 1, // optional
     suffix: '', // optional
     title: '', // optional
-    updatedAt: '2026-01-01T12:00:00Z' // optional
+    updatedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-ranges-defaults
@@ -78,7 +79,8 @@ $client = (new Client())
 $quotesRanges = new QuotesRanges($client);
 
 $result = $quotesRanges->quotesRangesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-ranges-delete
@@ -100,7 +102,8 @@ $client = (new Client())
 $quotesRanges = new QuotesRanges($client);
 
 $result = $quotesRanges->quotesRangesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-ranges-get
@@ -158,5 +161,6 @@ $result = $quotesRanges->quotesRangesUpdate(
     step: 1, // optional
     suffix: '', // optional
     title: '', // optional
-    updatedAt: '2026-01-01T12:00:00Z' // optional
+    updatedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```

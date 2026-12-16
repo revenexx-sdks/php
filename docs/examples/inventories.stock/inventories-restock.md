@@ -21,5 +21,6 @@ $result = $inventoriesStock->inventoriesRestock(
     quantity: 1, // optional
     reason: 'Return: wrong size', // optional
     restock: true, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```

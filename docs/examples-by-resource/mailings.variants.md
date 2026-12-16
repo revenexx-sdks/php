@@ -52,7 +52,8 @@ $result = $mailingsVariants->mailingsVariantsCreate(
     previewText: '', // optional
     share: 1, // optional
     subject: '', // optional
-    templateKey: '' // optional
+    templateKey: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-variants-delete
@@ -74,7 +75,8 @@ $client = (new Client())
 $mailingsVariants = new MailingsVariants($client);
 
 $result = $mailingsVariants->mailingsVariantsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-variants-get
@@ -124,7 +126,8 @@ $result = $mailingsVariants->mailingsVariantsUpdate(
     previewText: '', // optional
     share: 1, // optional
     subject: '', // optional
-    templateKey: '' // optional
+    templateKey: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## mailings-variants-win
@@ -147,5 +150,6 @@ $mailingsVariants = new MailingsVariants($client);
 
 $result = $mailingsVariants->mailingsVariantsWin(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

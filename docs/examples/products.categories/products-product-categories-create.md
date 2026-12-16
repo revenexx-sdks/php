@@ -17,5 +17,6 @@ $result = $productsCategories->productsProductCategoriesCreate(
     categoryId: '',
     productId: '',
     position: 1, // optional
-    source: ProductCategoriesSource::MANUAL() // optional
+    source: ProductCategoriesSource::MANUAL(), // optional
+    idempotencyKey: '' // optional
 );```

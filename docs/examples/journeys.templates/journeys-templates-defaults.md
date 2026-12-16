@@ -13,5 +13,6 @@ $client = (new Client())
 $journeysTemplates = new JourneysTemplates($client);
 
 $result = $journeysTemplates->journeysTemplatesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -38,56 +38,55 @@ class JourneysTemplates extends Service
             '/v1/journeys/templates'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($tier)) {
+            Client::appendQuery($apiQuery, 'tier', $tier, 'form', true, false);
+        }
+        if (!is_null($availability)) {
+            Client::appendQuery($apiQuery, 'availability', $availability, 'form', true, false);
+        }
+        if (!is_null($triggerKind)) {
+            Client::appendQuery($apiQuery, 'trigger_kind', $triggerKind, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($tier)) {
-            $apiParams['tier'] = $tier;
-        }
-
-        if (!is_null($availability)) {
-            $apiParams['availability'] = $availability;
-        }
-
-        if (!is_null($triggerKind)) {
-            $apiParams['trigger_kind'] = $triggerKind;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -99,10 +98,11 @@ class JourneysTemplates extends Service
      * backdated.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysTemplatesDefaults(array $data): array
+    public function journeysTemplatesDefaults(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -110,18 +110,30 @@ class JourneysTemplates extends Service
             '/v1/journeys/templates/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -132,10 +144,11 @@ class JourneysTemplates extends Service
      * Always runs on real time, never backdated.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysTemplatesEnsure(array $data): array
+    public function journeysTemplatesEnsure(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -143,37 +156,51 @@ class JourneysTemplates extends Service
             '/v1/journeys/templates/ensure'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $code
      * @param ?string $campaignRef
      * @param ?string $name
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysTemplatesCopy(string $code, ?string $campaignRef = null, ?string $name = null): array
+    public function journeysTemplatesCopy(string $code, ?string $campaignRef = null, ?string $name = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{code}'],
-            [(string) $code],
+            [\rawurlencode(Client::simpleValue($code, false, false))],
             '/v1/journeys/templates/{code}/copy'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
         $apiParams['campaign_ref'] = $campaignRef;
 
         if (!is_null($name)) {
@@ -182,13 +209,23 @@ class JourneysTemplates extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -200,20 +237,28 @@ class JourneysTemplates extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/templates/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

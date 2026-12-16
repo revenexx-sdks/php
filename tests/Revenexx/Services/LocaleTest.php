@@ -15,6 +15,10 @@ final class LocaleTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->locale = new Locale($this->client);
     }
 
@@ -31,7 +35,7 @@ final class LocaleTest extends TestCase
             "ip" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeGet(
@@ -48,7 +52,7 @@ final class LocaleTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeListCodes(
@@ -65,7 +69,7 @@ final class LocaleTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeListContinents(
@@ -82,7 +86,7 @@ final class LocaleTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeListCountries(
@@ -99,7 +103,7 @@ final class LocaleTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeListCountriesEU(
@@ -116,7 +120,7 @@ final class LocaleTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeListCountriesPhones(
@@ -133,7 +137,7 @@ final class LocaleTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeListCurrencies(
@@ -150,7 +154,7 @@ final class LocaleTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->locale->localeListLanguages(

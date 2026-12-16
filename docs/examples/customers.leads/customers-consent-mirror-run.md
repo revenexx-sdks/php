@@ -12,5 +12,6 @@ $client = (new Client())
 
 $customersLeads = new CustomersLeads($client);
 
-$result = $customersLeads->customersConsentMirrorRun();
-```
+$result = $customersLeads->customersConsentMirrorRun(
+    idempotencyKey: '' // optional
+);```

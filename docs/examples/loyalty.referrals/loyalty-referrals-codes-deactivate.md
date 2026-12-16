@@ -14,5 +14,6 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsCodesDeactivate(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

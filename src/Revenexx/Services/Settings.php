@@ -28,25 +28,69 @@ class Settings extends Service
     {
         $apiPath = str_replace(
             ['{app}'],
-            [(string) $app],
+            [\rawurlencode(Client::simpleValue($app, false, false))],
             '/v1/settings/apps/{app}'
         );
 
-        $apiParams = [];
-        $apiParams['app'] = $app;
-
+        $apiQuery = [];
         if (!is_null($market)) {
-            $apiParams['market'] = $market;
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The domains the tenant bound to a Sales Portal theme in Experience Studio,
+     * with the pages a sign-in, new-password and invitation link on each opens. A
+     * sales rep's mailed links point at these. Never among the storefronts.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function settingsListPortals(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/settings/portals'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -65,16 +109,25 @@ class Settings extends Service
             '/v1/settings/storefronts'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -96,15 +149,24 @@ class Settings extends Service
             '/v1/settings/team'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -23,5 +23,6 @@ $result = $promotionsRedemptions->promotionsRedemptionsCommit(
     organizationId: '', // optional
     promotions: [], // optional
     redeemedBy: '', // optional
-    terms: [] // optional
+    terms: [], // optional
+    idempotencyKey: '' // optional
 );```

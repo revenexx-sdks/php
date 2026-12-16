@@ -17,5 +17,6 @@ $result = $products->productsTextMappingsCreate(
     system: 'ETIM',
     text: 'Anthrazit',
     valueCode: 'EV000154',
-    locale: 'de' // optional
+    locale: 'de', // optional
+    idempotencyKey: '' // optional
 );```

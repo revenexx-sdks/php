@@ -13,5 +13,6 @@ $client = (new Client())
 $loyaltyMemberships = new LoyaltyMemberships($client);
 
 $result = $loyaltyMemberships->loyaltyMembershipsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

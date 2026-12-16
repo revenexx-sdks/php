@@ -16,5 +16,6 @@ $orders = new Orders($client);
 $result = $orders->ordersReturnsComplete(
     id: '',
     rid: '',
-    resolution: OrderReturnSettlement::REFUND() // optional
+    resolution: OrderReturnSettlement::REFUND(), // optional
+    idempotencyKey: '' // optional
 );```

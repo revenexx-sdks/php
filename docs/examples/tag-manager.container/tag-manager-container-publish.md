@@ -13,5 +13,6 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerContainerPublish(
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```

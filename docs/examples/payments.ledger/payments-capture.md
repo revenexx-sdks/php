@@ -13,5 +13,6 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsCapture(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

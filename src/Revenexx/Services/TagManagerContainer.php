@@ -40,56 +40,55 @@ class TagManagerContainer extends Service
             '/v1/tag-manager/container-checks'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($containerVersionId)) {
+            Client::appendQuery($apiQuery, 'container_version_id', $containerVersionId, 'form', true, false);
+        }
+        if (!is_null($containerVersionNumber)) {
+            Client::appendQuery($apiQuery, 'container_version_number', $containerVersionNumber, 'form', true, false);
+        }
+        if (!is_null($policyVersionNumber)) {
+            Client::appendQuery($apiQuery, 'policy_version_number', $policyVersionNumber, 'form', true, false);
+        }
+        if (!is_null($reason)) {
+            Client::appendQuery($apiQuery, 'reason', $reason, 'form', true, false);
+        }
+        if (!is_null($ok)) {
+            Client::appendQuery($apiQuery, 'ok', $ok, 'form', true, false);
+        }
+        if (!is_null($checkedAt)) {
+            Client::appendQuery($apiQuery, 'checked_at', $checkedAt, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($containerVersionId)) {
-            $apiParams['container_version_id'] = $containerVersionId;
-        }
-
-        if (!is_null($containerVersionNumber)) {
-            $apiParams['container_version_number'] = $containerVersionNumber;
-        }
-
-        if (!is_null($policyVersionNumber)) {
-            $apiParams['policy_version_number'] = $policyVersionNumber;
-        }
-
-        if (!is_null($reason)) {
-            $apiParams['reason'] = $reason;
-        }
-
-        if (!is_null($ok)) {
-            $apiParams['ok'] = $ok;
-        }
-
-        if (!is_null($checkedAt)) {
-            $apiParams['checked_at'] = $checkedAt;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -103,21 +102,29 @@ class TagManagerContainer extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/tag-manager/container-checks/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -149,68 +156,64 @@ class TagManagerContainer extends Service
             '/v1/tag-manager/container-versions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($number)) {
+            Client::appendQuery($apiQuery, 'number', $number, 'form', true, false);
+        }
+        if (!is_null($market)) {
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
+        }
+        if (!is_null($sha256)) {
+            Client::appendQuery($apiQuery, 'sha256', $sha256, 'form', true, false);
+        }
+        if (!is_null($policyVersionNumber)) {
+            Client::appendQuery($apiQuery, 'policy_version_number', $policyVersionNumber, 'form', true, false);
+        }
+        if (!is_null($policySha256)) {
+            Client::appendQuery($apiQuery, 'policy_sha256', $policySha256, 'form', true, false);
+        }
+        if (!is_null($rolledBackFrom)) {
+            Client::appendQuery($apiQuery, 'rolled_back_from', $rolledBackFrom, 'form', true, false);
+        }
+        if (!is_null($note)) {
+            Client::appendQuery($apiQuery, 'note', $note, 'form', true, false);
+        }
+        if (!is_null($publishedBy)) {
+            Client::appendQuery($apiQuery, 'published_by', $publishedBy, 'form', true, false);
+        }
+        if (!is_null($publishedAt)) {
+            Client::appendQuery($apiQuery, 'published_at', $publishedAt, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($number)) {
-            $apiParams['number'] = $number;
-        }
-
-        if (!is_null($market)) {
-            $apiParams['market'] = $market;
-        }
-
-        if (!is_null($sha256)) {
-            $apiParams['sha256'] = $sha256;
-        }
-
-        if (!is_null($policyVersionNumber)) {
-            $apiParams['policy_version_number'] = $policyVersionNumber;
-        }
-
-        if (!is_null($policySha256)) {
-            $apiParams['policy_sha256'] = $policySha256;
-        }
-
-        if (!is_null($rolledBackFrom)) {
-            $apiParams['rolled_back_from'] = $rolledBackFrom;
-        }
-
-        if (!is_null($note)) {
-            $apiParams['note'] = $note;
-        }
-
-        if (!is_null($publishedBy)) {
-            $apiParams['published_by'] = $publishedBy;
-        }
-
-        if (!is_null($publishedAt)) {
-            $apiParams['published_at'] = $publishedAt;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -224,21 +227,29 @@ class TagManagerContainer extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/tag-manager/container-versions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -247,16 +258,19 @@ class TagManagerContainer extends Service
      * consent manager's published policy. Every violation is answered at once.
      *
      * @param ?string $note
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerContainerPublish(?string $note = null): array
+    public function tagManagerContainerPublish(?string $note = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/tag-manager/container/publish'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -266,13 +280,23 @@ class TagManagerContainer extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -281,10 +305,11 @@ class TagManagerContainer extends Service
      * policy_version.published event. Changes no tag.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerContainerRecheck(array $data): array
+    public function tagManagerContainerRecheck(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -292,18 +317,30 @@ class TagManagerContainer extends Service
             '/v1/tag-manager/container/recheck'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -311,10 +348,11 @@ class TagManagerContainer extends Service
      * checks against the policy published now. The old version is not touched.
      *
      * @param int $version
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerContainerRollback(int $version): array
+    public function tagManagerContainerRollback(int $version, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -322,18 +360,30 @@ class TagManagerContainer extends Service
             '/v1/tag-manager/container/rollback'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['version'] = $version;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -352,16 +402,25 @@ class TagManagerContainer extends Service
             '/v1/tag-manager/container/status'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -370,10 +429,11 @@ class TagManagerContainer extends Service
      * Writes nothing.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerContainerValidate(array $data): array
+    public function tagManagerContainerValidate(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -381,18 +441,30 @@ class TagManagerContainer extends Service
             '/v1/tag-manager/container/validate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -401,16 +473,19 @@ class TagManagerContainer extends Service
      * its hash.
      *
      * @param ?int $ttlMinutes
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerPreviewCreate(?int $ttlMinutes = null): array
+    public function tagManagerPreviewCreate(?int $ttlMinutes = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/tag-manager/preview'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -420,12 +495,22 @@ class TagManagerContainer extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

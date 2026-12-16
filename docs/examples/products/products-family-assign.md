@@ -15,5 +15,6 @@ $products = new Products($client);
 $result = $products->productsFamilyAssign(
     id: '',
     familyCode: '', // optional
-    familyId: '' // optional
+    familyId: '', // optional
+    idempotencyKey: '' // optional
 );```

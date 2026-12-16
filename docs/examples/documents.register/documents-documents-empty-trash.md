@@ -13,5 +13,6 @@ $client = (new Client())
 $documentsRegister = new DocumentsRegister($client);
 
 $result = $documentsRegister->documentsDocumentsEmptyTrash(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

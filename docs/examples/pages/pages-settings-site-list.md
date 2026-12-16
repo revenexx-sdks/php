@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -12,5 +13,6 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesSettingsSiteList();
-```
+$result = $pages->pagesSettingsSiteList(
+    site: PageSite::SHOP() // optional
+);```

@@ -22,5 +22,6 @@ $result = $promotionsPromotions->promotionsGroupsUpdate(
     mode: PromotionsGroupsCreateMode::STACK(), // optional
     name: '', // optional
     parentId: '', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```

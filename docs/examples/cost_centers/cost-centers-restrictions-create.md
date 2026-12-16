@@ -17,5 +17,6 @@ $result = $costCenters->costCentersRestrictionsCreate(
     costCenterId: '',
     parameters: [],
     type: CostCentersRestrictionsCreateType::CONTACT(),
-    active: true // optional
+    active: true, // optional
+    idempotencyKey: '' // optional
 );```

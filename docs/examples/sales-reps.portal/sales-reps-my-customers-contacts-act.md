@@ -15,5 +15,6 @@ $salesRepsPortal = new SalesRepsPortal($client);
 $result = $salesRepsPortal->salesRepsMyCustomersContactsAct(
     organizationId: '',
     contactId: '',
-    reason: 'placed a telephone order' // optional
+    reason: 'placed a telephone order', // optional
+    idempotencyKey: '' // optional
 );```

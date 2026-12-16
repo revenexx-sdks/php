@@ -14,5 +14,6 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutAccountsPreview(
     id: '',
-    cartId: ''
+    cartId: '',
+    idempotencyKey: '' // optional
 );```

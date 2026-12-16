@@ -22,10 +22,11 @@ class QuotesPricing extends Service
      * `valid_until` is refused either way.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingExpire(array $data): array
+    public function quotesPricingExpire(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -33,18 +34,30 @@ class QuotesPricing extends Service
             '/v1/quotes/expire'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -62,16 +75,19 @@ class QuotesPricing extends Service
      * runs it too.
      *
      * @param ?int $limit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingSyncFollowUps(?int $limit = null): array
+    public function quotesPricingSyncFollowUps(?int $limit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/quotes/follow-ups/sync'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -81,13 +97,23 @@ class QuotesPricing extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -101,30 +127,42 @@ class QuotesPricing extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingRemoveItem(string $id, array $data): array
+    public function quotesPricingRemoveItem(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/items/{id}/remove'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -150,31 +188,43 @@ class QuotesPricing extends Service
      * @param string $id
      * @param ?string $assignee
      * @param ?string $followUpAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingFollowUp(string $id, ?string $assignee = null, ?string $followUpAt = null): array
+    public function quotesPricingFollowUp(string $id, ?string $assignee = null, ?string $followUpAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/quotes/{id}/follow-up'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['assignee'] = $assignee;
         $apiParams['follow_up_at'] = $followUpAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -208,19 +258,21 @@ class QuotesPricing extends Service
      * @param ?string $sourceSyncedAt
      * @param ?float $taxRate
      * @param ?string $unit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingAddItem(string $id, ?array $configuration = null, ?float $discountPercent = null, ?string $externalId = null, ?array $externalRefs = null, ?int $leadTimeDays = null, ?float $listPrice = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?PriceReason $priceReason = null, ?string $productId = null, ?float $quantity = null, ?float $quotedPrice = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxRate = null, ?string $unit = null): array
+    public function quotesPricingAddItem(string $id, ?array $configuration = null, ?float $discountPercent = null, ?string $externalId = null, ?array $externalRefs = null, ?int $leadTimeDays = null, ?float $listPrice = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?PriceReason $priceReason = null, ?string $productId = null, ?float $quantity = null, ?float $quotedPrice = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/quotes/{id}/items'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($configuration)) {
             $apiParams['configuration'] = $configuration;
@@ -296,13 +348,23 @@ class QuotesPricing extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -328,20 +390,21 @@ class QuotesPricing extends Service
      * @param ?float $quantity
      * @param ?float $quotedPrice
      * @param ?float $unitPrice
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingItem(string $id, string $itemId, ?float $discountPercent = null, ?float $effectiveDiscountPercent = null, ?int $leadTimeDays = null, ?PriceReason $priceReason = null, ?float $quantity = null, ?float $quotedPrice = null, ?float $unitPrice = null): array
+    public function quotesPricingItem(string $id, string $itemId, ?float $discountPercent = null, ?float $effectiveDiscountPercent = null, ?int $leadTimeDays = null, ?PriceReason $priceReason = null, ?float $quantity = null, ?float $quotedPrice = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}', '{item_id}'],
-            [(string) $id, (string) $itemId],
+            [\rawurlencode(Client::simpleValue($id, false, false)), \rawurlencode(Client::simpleValue($itemId, false, false))],
             '/v1/quotes/quotes/{id}/items/{item_id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['item_id'] = $itemId;
         $apiParams['discount_percent'] = $discountPercent;
         $apiParams['effective_discount_percent'] = $effectiveDiscountPercent;
         $apiParams['lead_time_days'] = $leadTimeDays;
@@ -355,13 +418,23 @@ class QuotesPricing extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -395,19 +468,21 @@ class QuotesPricing extends Service
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $validUntil
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingPrice(string $id, ?string $externalId = null, ?array $externalRefs = null, ?array $items = null, ?string $sellerNote = null, ?string $senderCountry = null, ?float $shippingAmount = null, ?float $shippingTaxRate = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $validUntil = null): array
+    public function quotesPricingPrice(string $id, ?string $externalId = null, ?array $externalRefs = null, ?array $items = null, ?string $sellerNote = null, ?string $senderCountry = null, ?float $shippingAmount = null, ?float $shippingTaxRate = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/quotes/{id}/price'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
@@ -451,13 +526,23 @@ class QuotesPricing extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -469,19 +554,21 @@ class QuotesPricing extends Service
      *
      * @param string $id
      * @param ?string $ownerId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingReview(string $id, ?string $ownerId = null): array
+    public function quotesPricingReview(string $id, ?string $ownerId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/quotes/{id}/review'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($ownerId)) {
             $apiParams['owner_id'] = $ownerId;
@@ -489,13 +576,23 @@ class QuotesPricing extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -511,29 +608,41 @@ class QuotesPricing extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingRemind(string $id, array $data): array
+    public function quotesPricingRemind(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/quotes/{id}/send-reminder'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -15,5 +15,6 @@ $cartsIo = new CartsIo($client);
 $result = $cartsIo->cartsIoProfilesCopy(
     id: '',
     name: 'my-cart-import',
-    parts: [] // optional
+    parts: [], // optional
+    idempotencyKey: '' // optional
 );```

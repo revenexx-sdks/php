@@ -34,28 +34,34 @@ class CostCenters extends Service
             '/v1/cost-centers/budget-changes'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -67,21 +73,29 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/budget-changes/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -100,32 +114,37 @@ class CostCenters extends Service
             '/v1/cost-centers/budgets'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($discarded)) {
+            Client::appendQuery($apiQuery, 'discarded', $discarded, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($discarded)) {
-            $apiParams['discarded'] = $discarded;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -139,10 +158,11 @@ class CostCenters extends Service
      * @param ?bool $recurring
      * @param ?int $sequence
      * @param ?array $takeover
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsCreate(string $costCenterId, string $name, ?bool $active = null, ?float $initialValue = null, ?array $metadata = null, ?int $periodLength = null, ?string $periodStart = null, ?bool $recurring = null, ?int $sequence = null, ?array $takeover = null): array
+    public function costCentersBudgetsCreate(string $costCenterId, string $name, ?bool $active = null, ?float $initialValue = null, ?array $metadata = null, ?int $periodLength = null, ?string $periodStart = null, ?bool $recurring = null, ?int $sequence = null, ?array $takeover = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -150,18 +170,20 @@ class CostCenters extends Service
             '/v1/cost-centers/budgets'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cost_center_id'] = $costCenterId;
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['cost_center_id'] = $costCenterId;
 
         if (!is_null($initialValue)) {
             $apiParams['initial_value'] = $initialValue;
         }
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
         $apiParams['period_length'] = $periodLength;
         $apiParams['period_start'] = $periodStart;
 
@@ -176,21 +198,32 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param ?string $today
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsRollover(?string $today = null): array
+    public function costCentersBudgetsRollover(?string $today = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -198,18 +231,30 @@ class CostCenters extends Service
             '/v1/cost-centers/budgets/rollover/run'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['today'] = $today;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -221,21 +266,29 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/budgets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -250,19 +303,21 @@ class CostCenters extends Service
      * @param ?bool $recurring
      * @param ?int $sequence
      * @param ?array $takeover
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?float $initialValue = null, ?array $metadata = null, ?string $name = null, ?int $periodLength = null, ?string $periodStart = null, ?bool $recurring = null, ?int $sequence = null, ?array $takeover = null): array
+    public function costCentersBudgetsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?float $initialValue = null, ?array $metadata = null, ?string $name = null, ?int $periodLength = null, ?string $periodStart = null, ?bool $recurring = null, ?int $sequence = null, ?array $takeover = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/budgets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -294,13 +349,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -310,19 +375,21 @@ class CostCenters extends Service
      * @param ?string $currency
      * @param ?string $note
      * @param ?float $target
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsAdjust(string $id, string $actor, ?float $amount = null, ?string $currency = null, ?string $note = null, ?float $target = null): array
+    public function costCentersBudgetsAdjust(string $id, string $actor, ?float $amount = null, ?string $currency = null, ?string $note = null, ?float $target = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/budgets/{id}/adjust'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['actor'] = $actor;
         $apiParams['amount'] = $amount;
         $apiParams['currency'] = $currency;
@@ -331,44 +398,66 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
      * @param ?string $actor
      * @param ?string $note
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsDiscard(string $id, ?string $actor = null, ?string $note = null): array
+    public function costCentersBudgetsDiscard(string $id, ?string $actor = null, ?string $note = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/budgets/{id}/discard'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['actor'] = $actor;
         $apiParams['note'] = $note;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -378,16 +467,19 @@ class CostCenters extends Service
      * @param ?bool $dryRun
      * @param ?string $note
      * @param ?string $orderId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCommit(array $allocations, ?string $contactId = null, ?string $currency = null, ?bool $dryRun = null, ?string $note = null, ?string $orderId = null): array
+    public function costCentersCommit(array $allocations, ?string $contactId = null, ?string $currency = null, ?bool $dryRun = null, ?string $note = null, ?string $orderId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/cost-centers/commit'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['allocations'] = $allocations;
@@ -402,13 +494,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -417,10 +519,11 @@ class CostCenters extends Service
      * @param ?string $currency
      * @param ?string $note
      * @param ?string $orderId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersConfirm(string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null, ?string $orderId = null): array
+    public function costCentersConfirm(string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null, ?string $orderId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -428,8 +531,9 @@ class CostCenters extends Service
             '/v1/cost-centers/confirm'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         if (!is_null($allocations)) {
             $apiParams['allocations'] = $allocations;
@@ -437,16 +541,27 @@ class CostCenters extends Service
         $apiParams['currency'] = $currency;
         $apiParams['note'] = $note;
         $apiParams['order_id'] = $orderId;
+        $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -464,28 +579,34 @@ class CostCenters extends Service
             '/v1/cost-centers/contact-limits'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -493,16 +614,19 @@ class CostCenters extends Service
      * @param ?string $currency
      * @param ?array $metadata
      * @param ?float $monetaryLimit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersContactLimitsCreate(string $contactId, ?string $currency = null, ?array $metadata = null, ?float $monetaryLimit = null): array
+    public function costCentersContactLimitsCreate(string $contactId, ?string $currency = null, ?array $metadata = null, ?float $monetaryLimit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/cost-centers/contact-limits'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['contact_id'] = $contactId;
@@ -518,39 +642,61 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersContactLimitsDelete(string $id): array
+    public function costCentersContactLimitsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/contact-limits/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -562,21 +708,29 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/contact-limits/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -585,19 +739,21 @@ class CostCenters extends Service
      * @param ?string $currency
      * @param ?array $metadata
      * @param ?float $monetaryLimit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersContactLimitsUpdate(string $id, ?string $contactId = null, ?string $currency = null, ?array $metadata = null, ?float $monetaryLimit = null): array
+    public function costCentersContactLimitsUpdate(string $id, ?string $contactId = null, ?string $currency = null, ?array $metadata = null, ?float $monetaryLimit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/contact-limits/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
@@ -614,13 +770,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -640,36 +806,40 @@ class CostCenters extends Service
             '/v1/cost-centers/cost-centers'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($punchoutAccountCode)) {
+            Client::appendQuery($apiQuery, 'punchout_account_code', $punchoutAccountCode, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($punchoutAccountCode)) {
-            $apiParams['punchout_account_code'] = $punchoutAccountCode;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -685,10 +855,11 @@ class CostCenters extends Service
      * @param ?array $metadata
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersCreate(string $code, string $name, string $organizationId, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function costCentersCostCentersCreate(string $code, string $name, string $organizationId, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -696,10 +867,9 @@ class CostCenters extends Service
             '/v1/cost-centers/cost-centers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
-        $apiParams['organization_id'] = $organizationId;
         $apiParams['accountable_contact_id'] = $accountableContactId;
 
         if (!is_null($active)) {
@@ -709,6 +879,7 @@ class CostCenters extends Service
         if (!is_null($budgetType)) {
             $apiParams['budget_type'] = $budgetType;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
@@ -716,44 +887,68 @@ class CostCenters extends Service
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
+        $apiParams['organization_id'] = $organizationId;
         $apiParams['source_data'] = $sourceData;
         $apiParams['source_synced_at'] = $sourceSyncedAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersDelete(string $id): array
+    public function costCentersCostCentersDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/cost-centers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -765,21 +960,29 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/cost-centers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -796,19 +999,21 @@ class CostCenters extends Service
      * @param ?string $organizationId
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersUpdate(string $id, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $code = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function costCentersCostCentersUpdate(string $id, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $code = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/cost-centers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['accountable_contact_id'] = $accountableContactId;
 
         if (!is_null($active)) {
@@ -842,39 +1047,61 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersArchive(string $id): array
+    public function costCentersCostCentersArchive(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/cost-centers/{id}/archive'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -885,21 +1112,23 @@ class CostCenters extends Service
      * @param ?string $note
      * @param ?string $orderId
      * @param ?string $purchaseRequestId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersConsume(string $id, float $amount, ?string $actor = null, ?string $currency = null, ?string $note = null, ?string $orderId = null, ?string $purchaseRequestId = null): array
+    public function costCentersCostCentersConsume(string $id, float $amount, ?string $actor = null, ?string $currency = null, ?string $note = null, ?string $orderId = null, ?string $purchaseRequestId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/cost-centers/{id}/consume'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['amount'] = $amount;
         $apiParams['actor'] = $actor;
+        $apiParams['amount'] = $amount;
         $apiParams['currency'] = $currency;
         $apiParams['note'] = $note;
         $apiParams['order_id'] = $orderId;
@@ -907,13 +1136,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -923,16 +1162,19 @@ class CostCenters extends Service
      * @param ?string $costCenterId
      * @param ?string $currency
      * @param ?string $punchoutAccountCode
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersEvaluate(float $amount, ?array $conditions = null, ?string $contactId = null, ?string $costCenterId = null, ?string $currency = null, ?string $punchoutAccountCode = null): array
+    public function costCentersEvaluate(float $amount, ?array $conditions = null, ?string $contactId = null, ?string $costCenterId = null, ?string $currency = null, ?string $punchoutAccountCode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/cost-centers/evaluate'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['amount'] = $amount;
@@ -950,13 +1192,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -966,10 +1218,11 @@ class CostCenters extends Service
      * @param ?string $contactId
      * @param ?string $currency
      * @param ?string $note
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersRelease(string $key, string $orderId, ?array $allocations = null, ?string $contactId = null, ?string $currency = null, ?string $note = null): array
+    public function costCentersRelease(string $key, string $orderId, ?array $allocations = null, ?string $contactId = null, ?string $currency = null, ?string $note = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -977,26 +1230,38 @@ class CostCenters extends Service
             '/v1/cost-centers/release'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['key'] = $key;
-        $apiParams['order_id'] = $orderId;
 
         if (!is_null($allocations)) {
             $apiParams['allocations'] = $allocations;
         }
         $apiParams['contact_id'] = $contactId;
         $apiParams['currency'] = $currency;
+        $apiParams['key'] = $key;
         $apiParams['note'] = $note;
+        $apiParams['order_id'] = $orderId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1006,16 +1271,19 @@ class CostCenters extends Service
      * @param ?bool $dryRun
      * @param ?string $note
      * @param ?string $purchaseRequestId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersReserve(array $allocations, ?string $contactId = null, ?string $currency = null, ?bool $dryRun = null, ?string $note = null, ?string $purchaseRequestId = null): array
+    public function costCentersReserve(array $allocations, ?string $contactId = null, ?string $currency = null, ?bool $dryRun = null, ?string $note = null, ?string $purchaseRequestId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/cost-centers/reserve'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['allocations'] = $allocations;
@@ -1030,13 +1298,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1045,10 +1323,11 @@ class CostCenters extends Service
      * @param ?string $contactId
      * @param ?string $currency
      * @param ?string $note
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersReserveAdjust(array $allocations, string $purchaseRequestId, ?string $contactId = null, ?string $currency = null, ?string $note = null): array
+    public function costCentersReserveAdjust(array $allocations, string $purchaseRequestId, ?string $contactId = null, ?string $currency = null, ?string $note = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1056,22 +1335,34 @@ class CostCenters extends Service
             '/v1/cost-centers/reserve/adjust'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['allocations'] = $allocations;
-        $apiParams['purchase_request_id'] = $purchaseRequestId;
         $apiParams['contact_id'] = $contactId;
         $apiParams['currency'] = $currency;
         $apiParams['note'] = $note;
+        $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1089,28 +1380,34 @@ class CostCenters extends Service
             '/v1/cost-centers/restrictions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1118,10 +1415,11 @@ class CostCenters extends Service
      * @param array $parameters
      * @param CostCentersRestrictionsCreateType $type
      * @param ?bool $active
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersRestrictionsCreate(string $costCenterId, array $parameters, CostCentersRestrictionsCreateType $type, ?bool $active = null): array
+    public function costCentersRestrictionsCreate(string $costCenterId, array $parameters, CostCentersRestrictionsCreateType $type, ?bool $active = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1129,50 +1427,74 @@ class CostCenters extends Service
             '/v1/cost-centers/restrictions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cost_center_id'] = $costCenterId;
-        $apiParams['parameters'] = $parameters;
-        $apiParams['type'] = $type;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['cost_center_id'] = $costCenterId;
+        $apiParams['parameters'] = $parameters;
+        $apiParams['type'] = $type;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersRestrictionsDelete(string $id): array
+    public function costCentersRestrictionsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/restrictions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1184,21 +1506,29 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/restrictions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1207,19 +1537,21 @@ class CostCenters extends Service
      * @param ?string $costCenterId
      * @param ?array $parameters
      * @param ?CostCentersRestrictionsCreateType $type
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersRestrictionsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?array $parameters = null, ?CostCentersRestrictionsCreateType $type = null): array
+    public function costCentersRestrictionsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?array $parameters = null, ?CostCentersRestrictionsCreateType $type = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/cost-centers/restrictions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -1239,13 +1571,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1254,10 +1596,11 @@ class CostCenters extends Service
      * @param ?string $contactId
      * @param ?string $punchoutAccountCode
      * @param ?array $roles
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersUsable(array $lines, string $organizationId, ?string $contactId = null, ?string $punchoutAccountCode = null, ?array $roles = null): array
+    public function costCentersUsable(array $lines, string $organizationId, ?string $contactId = null, ?string $punchoutAccountCode = null, ?array $roles = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1265,10 +1608,12 @@ class CostCenters extends Service
             '/v1/cost-centers/usable'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
+        $apiParams['contact_id'] = $contactId;
         $apiParams['lines'] = $lines;
         $apiParams['organization_id'] = $organizationId;
-        $apiParams['contact_id'] = $contactId;
         $apiParams['punchout_account_code'] = $punchoutAccountCode;
 
         if (!is_null($roles)) {
@@ -1277,13 +1622,23 @@ class CostCenters extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1298,16 +1653,25 @@ class CostCenters extends Service
             '/v1/cost-centers/vocabularies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1319,21 +1683,29 @@ class CostCenters extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [(string) $name],
+            [\rawurlencode(Client::simpleValue($name, false, false))],
             '/v1/cost-centers/vocabularies/{name}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1341,10 +1713,11 @@ class CostCenters extends Service
      * @param ?array $allocations
      * @param ?string $currency
      * @param ?string $note
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersWithdraw(string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null): array
+    public function costCentersWithdraw(string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1352,23 +1725,35 @@ class CostCenters extends Service
             '/v1/cost-centers/withdraw'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         if (!is_null($allocations)) {
             $apiParams['allocations'] = $allocations;
         }
         $apiParams['currency'] = $currency;
         $apiParams['note'] = $note;
+        $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsRights = new SalesRepsRights($client);
 
 $result = $salesRepsRights->salesRepsRolesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

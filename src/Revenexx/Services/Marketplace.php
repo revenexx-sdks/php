@@ -33,19 +33,27 @@ class Marketplace extends Service
             '/v1/marketplace/installed'
         );
 
-        $apiParams = [];
-
+        $apiQuery = [];
         if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

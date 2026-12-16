@@ -13,5 +13,6 @@ $client = (new Client())
 $customersFollowUps = new CustomersFollowUps($client);
 
 $result = $customersFollowUps->customersContactEventsDone(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -57,7 +57,8 @@ $result = $adsFeeds->adsFeedsCreate(
     feedId: '', // optional
     feedUrl: '', // optional
     label: '', // optional
-    metadata: null // optional
+    metadata: null, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## ads-feeds-delete
@@ -79,7 +80,8 @@ $client = (new Client())
 $adsFeeds = new AdsFeeds($client);
 
 $result = $adsFeeds->adsFeedsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## ads-feeds-get
@@ -131,5 +133,6 @@ $result = $adsFeeds->adsFeedsUpdate(
     feedUrl: '', // optional
     label: '', // optional
     market: '', // optional
-    metadata: null // optional
+    metadata: null, // optional
+    idempotencyKey: '' // optional
 );```

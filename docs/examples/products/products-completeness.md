@@ -14,5 +14,6 @@ $products = new Products($client);
 
 $result = $products->productsCompleteness(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

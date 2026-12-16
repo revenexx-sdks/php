@@ -19,7 +19,8 @@ $client = (new Client())
 $journeysJobs = new JourneysJobs($client);
 
 $result = $journeysJobs->journeysJobsSteps(
-    budgetMs: 1 // optional
+    budgetMs: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-jobs-triggers
@@ -41,5 +42,6 @@ $client = (new Client())
 $journeysJobs = new JourneysJobs($client);
 
 $result = $journeysJobs->journeysJobsTriggers(
-    force: true // optional
+    force: true, // optional
+    idempotencyKey: '' // optional
 );```

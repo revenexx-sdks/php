@@ -15,5 +15,7 @@ $search = new Search($client);
 $result = $search->searchSuggest(
     q: '',
     collections: [], // optional
-    perPage: 1 // optional
+    perPage: 1, // optional
+    xRevenexxLocale: '', // optional
+    xRevenexxChannel: '' // optional
 );```

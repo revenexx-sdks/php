@@ -100,7 +100,8 @@ $result = $costCenters->costCentersBudgetsCreate(
     periodStart: '2026-01-01', // optional
     recurring: true, // optional
     sequence: 1, // optional
-    takeover: [] // optional
+    takeover: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-budgets-rollover
@@ -122,7 +123,8 @@ $client = (new Client())
 $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersBudgetsRollover(
-    today: '' // optional
+    today: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-budgets-get
@@ -176,7 +178,8 @@ $result = $costCenters->costCentersBudgetsUpdate(
     periodStart: '2026-01-01', // optional
     recurring: true, // optional
     sequence: 1, // optional
-    takeover: [] // optional
+    takeover: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-budgets-adjust
@@ -203,7 +206,8 @@ $result = $costCenters->costCentersBudgetsAdjust(
     amount: 9.99, // optional
     currency: '', // optional
     note: '', // optional
-    target: 9.99 // optional
+    target: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-budgets-discard
@@ -227,7 +231,8 @@ $costCenters = new CostCenters($client);
 $result = $costCenters->costCentersBudgetsDiscard(
     id: '',
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-commit
@@ -254,7 +259,8 @@ $result = $costCenters->costCentersCommit(
     currency: '', // optional
     dryRun: true, // optional
     note: '', // optional
-    orderId: '' // optional
+    orderId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-confirm
@@ -280,7 +286,8 @@ $result = $costCenters->costCentersConfirm(
     allocations: [], // optional
     currency: '', // optional
     note: '', // optional
-    orderId: '' // optional
+    orderId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-contact-limits-list
@@ -329,7 +336,8 @@ $result = $costCenters->costCentersContactLimitsCreate(
     contactId: '',
     currency: '', // optional
     metadata: [], // optional
-    monetaryLimit: 9.99 // optional
+    monetaryLimit: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-contact-limits-delete
@@ -351,7 +359,8 @@ $client = (new Client())
 $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersContactLimitsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-contact-limits-get
@@ -399,7 +408,8 @@ $result = $costCenters->costCentersContactLimitsUpdate(
     contactId: '', // optional
     currency: '', // optional
     metadata: [], // optional
-    monetaryLimit: 9.99 // optional
+    monetaryLimit: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-cost-centers-list
@@ -469,7 +479,8 @@ $result = $costCenters->costCentersCostCentersCreate(
         ],
         'system' => 'business-central'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-cost-centers-delete
@@ -491,7 +502,8 @@ $client = (new Client())
 $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersCostCentersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-cost-centers-get
@@ -558,7 +570,8 @@ $result = $costCenters->costCentersCostCentersUpdate(
         ],
         'system' => 'business-central'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-cost-centers-archive
@@ -580,7 +593,8 @@ $client = (new Client())
 $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersCostCentersArchive(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-cost-centers-consume
@@ -608,7 +622,8 @@ $result = $costCenters->costCentersCostCentersConsume(
     currency: '', // optional
     note: '', // optional
     orderId: '', // optional
-    purchaseRequestId: '' // optional
+    purchaseRequestId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-evaluate
@@ -636,7 +651,8 @@ $result = $costCenters->costCentersEvaluate(
     contactId: '', // optional
     costCenterId: '', // optional
     currency: '', // optional
-    punchoutAccountCode: '' // optional
+    punchoutAccountCode: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-release
@@ -663,7 +679,8 @@ $result = $costCenters->costCentersRelease(
     allocations: [], // optional
     contactId: '', // optional
     currency: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-reserve
@@ -690,7 +707,8 @@ $result = $costCenters->costCentersReserve(
     currency: '', // optional
     dryRun: true, // optional
     note: '', // optional
-    purchaseRequestId: '' // optional
+    purchaseRequestId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-reserve-adjust
@@ -716,7 +734,8 @@ $result = $costCenters->costCentersReserveAdjust(
     purchaseRequestId: '',
     contactId: '', // optional
     currency: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-restrictions-list
@@ -766,7 +785,8 @@ $result = $costCenters->costCentersRestrictionsCreate(
     costCenterId: '',
     parameters: [],
     type: CostCentersRestrictionsCreateType::CONTACT(),
-    active: true // optional
+    active: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-restrictions-delete
@@ -788,7 +808,8 @@ $client = (new Client())
 $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersRestrictionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-restrictions-get
@@ -837,7 +858,8 @@ $result = $costCenters->costCentersRestrictionsUpdate(
     active: true, // optional
     costCenterId: '', // optional
     parameters: [], // optional
-    type: CostCentersRestrictionsCreateType::CONTACT() // optional
+    type: CostCentersRestrictionsCreateType::CONTACT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-usable
@@ -863,7 +885,8 @@ $result = $costCenters->costCentersUsable(
     organizationId: '',
     contactId: '', // optional
     punchoutAccountCode: '', // optional
-    roles: [] // optional
+    roles: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## cost-centers-vocabularies
@@ -932,5 +955,6 @@ $result = $costCenters->costCentersWithdraw(
     purchaseRequestId: '',
     allocations: [], // optional
     currency: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```

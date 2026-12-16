@@ -37,7 +37,7 @@ POST https://api.revenexx.com/v1/carts/import
 | csv | string | The CSV rows, when that is easier than putting them in `payload`. First line is the header, and its names are the ones the profile's mapping expects (the bundled quick-order template reads sku, name, quantity, unit_price). Numbers are coerced; a JSON column survives as a JSON string. |  |
 | name | string | Name for the cart this import creates. A name in the payload's own `cart` block wins over it; without either the cart is called 'Imported cart'. |  |
 | organization_id | string | The owner's company, stored on the cart this import creates. Ignored when target_cart_id is sent. |  |
-| payload | object | The import itself. As an object: `{ "cart": { name, status, currency, channel_id, metadata }, "items": [ … ] }` — the same document carts.export produces, so an export round-trips. As a string: that document as raw JSON, or CSV rows when the profile is a csv one. A line with neither `name` nor `sku` is dropped, and a payload that leaves no line at all is a 400. |  |
+| payload | any | The import itself. As an object: `{ "cart": { name, status, currency, channel_id, metadata }, "items": [ … ] }` — the same document carts.export produces, so an export round-trips. As a string: that document as raw JSON, or CSV rows when the profile is a csv one. A line with neither `name` nor `sku` is dropped, and a payload that leaves no line at all is a 400. |  |
 | profile_id | string | The import profile to run — one of the ids `GET /carts/io/profiles?direction=import&active=true` lists. Omit it for an ad-hoc import: the payload is then read in the canonical shape, and as CSV if `csv` is what carried it. |  |
 | session_key_body | string | Guest owner of the cart this import creates — the storefront's own session key. Ignored when target_cart_id is sent. |  |
 | target_cart_id | string | An existing ACTIVE cart to import into. The lines are added to it (merging identical product lines), unless the profile says `apply_mode: replace`, which clears it first. Without this a new cart is created and an owner is required. |  |
@@ -109,6 +109,11 @@ POST https://api.revenexx.com/v1/carts/io/profiles/defaults
 ```
 
 ** Seeds the 6 bundled templates and reports which of them it had to create — the call that gives a fresh tenant something to export through before anybody has written a profile. Idempotent and matched by NAME, so a second call answers with everything under 'existing' and writes nothing, and a template a merchant has edited is left exactly as they left it rather than reset. It also runs by itself on app.installed; call it by hand where that event cannot be relied on, and after deleting a template to get it back. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
 
 
 ```http request

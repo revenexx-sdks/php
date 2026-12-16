@@ -15,5 +15,6 @@ $salesRepsCoverage = new SalesRepsCoverage($client);
 $result = $salesRepsCoverage->salesRepsAssignmentsCreate(
     organizationId: '',
     repCode: 'VK-04711',
-    role: 'field_sales' // optional
+    role: 'field_sales', // optional
+    idempotencyKey: '' // optional
 );```

@@ -19,7 +19,8 @@ $client = (new Client())
 $inventoriesReservations = new InventoriesReservations($client);
 
 $result = $inventoriesReservations->inventoriesCommit(
-    orderRef: 'SO-2026-000123'
+    orderRef: 'SO-2026-000123',
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-release
@@ -41,7 +42,8 @@ $client = (new Client())
 $inventoriesReservations = new InventoriesReservations($client);
 
 $result = $inventoriesReservations->inventoriesRelease(
-    orderRef: 'SO-2026-000123'
+    orderRef: 'SO-2026-000123',
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-reservations-list
@@ -99,7 +101,8 @@ $client = (new Client())
 $inventoriesReservations = new InventoriesReservations($client);
 
 $result = $inventoriesReservations->inventoriesReservationsSweep(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-reservations-get
@@ -150,5 +153,6 @@ $result = $inventoriesReservations->inventoriesReserve(
     productId: '', // optional
     quantity: 2, // optional
     shipTo: [], // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```

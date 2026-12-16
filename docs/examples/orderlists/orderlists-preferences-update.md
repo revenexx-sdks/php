@@ -14,5 +14,6 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsPreferencesUpdate(
     contactId: '',
-    promotionAlerts: true
+    promotionAlerts: true,
+    idempotencyKey: '' // optional
 );```

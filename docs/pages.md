@@ -75,6 +75,7 @@ GET https://api.revenexx.com/v1/pages/menus
 | limit | integer | Page size (default 50, max 200). |  |
 | offset | integer | Row offset for pagination (default 0). |  |
 | order | string | Sort by one column: 'column' | 'column.asc' | 'column.desc'. A bare column sorts ascending. A column this entity does not have, or any other shape, is refused with 400. |  |
+| site | string | The site whose menus are listed: `shop` (the default) or `sales-portal`. Any other value is refused with 400. |  |
 
 
 ```http request
@@ -88,9 +89,10 @@ POST https://api.revenexx.com/v1/pages/menus
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
-| items | array | The ordered navigation tree. Replaces the stored one completely. |  |
+| items | array | The ordered navigation tree. Replaces the stored one completely. A menu of the `sales-portal` site takes typed items only: `{ type: "builtin", key, label?, hidden? }` for a screen the portal ships, `{ type: "page", pageId, label?, hidden? }` for a portal page, `{ type: "link", url, label, hidden? }` for an https address, each with an optional `id`, `icon` and one level of `children`. A label is a text or texts by language (`{ "de": "Heute", "en": "Today" }`). |  |
 | label | string | What this menu is called for the people who edit it. Required on a create; an update keeps the label it had when this is left out. |  |
 | menuKey | string | The stable slot the theme asks for this menu by. Idempotency is keyed on it: sending an existing key replaces that menu instead of creating a second one. |  |
+| site | string | The site the menu belongs to: `shop` (the default) or `sales-portal`. The key is unique per site. |  |
 
 
 ```http request
@@ -141,6 +143,7 @@ PUT https://api.revenexx.com/v1/pages/menus/{id}
 | metadata | object | The menu's own bag, replaced wholesale; `null`, as the read answers a menu without one, clears it. This route is the only way to write it — the upsert reads `menuKey`, `label` and `items` and nothing else — so a caller that seeds a menu by key names its metadata here afterwards. |  |
 | purge_at | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is when a menu in the trash is deleted for good, set by the delete and the nightly purge. |  |
 | purge_blocked_reason | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is why the nightly purge could not delete a menu in the trash. |  |
+| site | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — a menu stays in the site it was created in. |  |
 | tenant_id | string | The tenant. A read no longer answers it; a body that still carries it has it dropped when it is the menu's own, and any other is refused with 400 `store_owned_field`. |  |
 | updated_at | string | When the record last changed, as the read answered it. Always dropped: the change time is stamped by every write, and a cached read carries an older one. |  |
 
@@ -162,6 +165,7 @@ GET https://api.revenexx.com/v1/pages/pages
 | status | string | Exact lifecycle status. |  |
 | q | string | Case-insensitive substring search over the page title and the slug: a page matches when either holds it. `%`, `_` and a backslash match themselves; an asterisk matches any one character, itself included. Runs in the query, so `page.total` counts the matches. Empty means no search. |  |
 | deleted | string | Send `only` for the trash: soft-deleted pages instead of live ones, default order `deleted_at.desc`. Every other filter, the search and `order` apply as on the live list. Any other value is refused with 400. |  |
+| site | string | The site whose pages are listed: `shop` (the default) or `sales-portal`. Any other value is refused with 400. |  |
 
 
 ```http request
@@ -179,6 +183,7 @@ POST https://api.revenexx.com/v1/pages/pages
 | hostOptions | object | Page-level blökkli display options as a flat `option key → value` map. Theme-defined; usually left out and set later from the editor. |  |
 | meta | object | The page's metadata bag (SEO and social fields). Stored and handed back untouched — this app reads no key of it, so the theme decides what goes in. |  |
 | route | string | The storefront route the page is served at, when it is not served at its own slug — `/` for the home. Omit or send null for a page served at its slug. A path starting with `/`, without spaces, `?` or `#`; anything else is refused with 400. |  |
+| site | string | The site the page belongs to: `shop` (the default) or `sales-portal`. Fixed from now on — slug and route are unique within it, and only its own delivery reads answer the page. |  |
 | slug | string | The path segment the storefront routes it under, without a leading slash. Unique per tenant among live pages; omit or send null for a page reached only by id. Nothing here derives one from the title. |  |
 | sourceLanguage | string | The language you are authoring in, and the fallback for every later translation. Omit to take the default_source_language setting for the request market. |  |
 | templateId | string | Start from a template instead of an empty page: its blocks become the page's blocks, with new ids, in the template's `field_name` (or `content` when it has none), and the page takes the template's `page_bundle` as its type. Nothing is published — the page starts at default_page_status like any other. `GET /pages/templates?page_bundle=` lists the templates for a type, and `is_page_default` marks the one to offer first. Omit or send null for an empty page — the starting point of the type is a suggestion for the dialog and is not applied by itself. |  |
@@ -198,6 +203,7 @@ GET https://api.revenexx.com/v1/pages/pages/bundles
 | limit | integer | Page size (default 50, max 200). |  |
 | offset | integer | Row offset for pagination (default 0). |  |
 | deleted | string | Send `only` for the types in the trash instead of the live pages. Any other value is refused with 400. |  |
+| site | string | The site whose page types are counted: `shop` (the default) or `sales-portal`. Any other value is refused with 400. |  |
 
 
 ```http request
@@ -278,6 +284,7 @@ PUT https://api.revenexx.com/v1/pages/pages/{id}
 | purge_blocked_reason | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — it is why the nightly purge could not delete a page in the trash. |  |
 | route | string | The storefront route the page is served at — `/` makes it the home. A route another live page holds answers 409 naming that page; null or an empty string clears it, and the page is served at its slug again. A path starting with `/`, without spaces, `?` or `#`; anything else is refused with 400. |  |
 | search_text | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — the database computes it from the title and the slug. |  |
+| site | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — a page stays in the site it was created in. |  |
 | slug | string | The path segment the storefront routes it under. Sending a slug another live page holds answers 409; sending null makes the page unreachable by path. |  |
 | source_language | string | As the read answered it. Dropped when it repeats the record; any other value is refused with 400 `read_only_field` — the language a page is authored in is chosen when it is created. |  |
 | status | string | The lifecycle status. `draft` and `archived` take a page off the storefront. `published` is refused unless the page already is published — only `POST /pages/editor/{page_id}/publish` makes a page published, because it writes the revision delivery serves. |  |
@@ -419,6 +426,7 @@ POST https://api.revenexx.com/v1/pages/seed
 | mode | string | `fill` (the default) adds what is missing and keeps everything that exists. `reset` replaces every section that is sent — pages, menus and library items go to the trash first, site settings are removed — and must be asked for by name. |  |
 | pages | array | The pages to create. One that has no `slug` or no `title` is reported under `skipped` rather than refused, so one bad entry never loses the rest. |  |
 | settings | object | Site settings by key — the same values `PUT /pages/settings/site/{key}` stores. In fill only keys the tenant has not set are written; in reset every existing key is removed first. A key that is not a valid setting name, an empty value or one over 128 KiB is reported under `skipped`. |  |
+| site | string | The site the pages, menus and settings are seeded into, and the only one a reset takes anything from: `shop` (the default) or `sales-portal`. Idempotency keys are per site. The library is shared and is seeded with the shop only. |  |
 
 
 ```http request
@@ -426,6 +434,12 @@ GET https://api.revenexx.com/v1/pages/settings/site
 ```
 
 ** Every site setting the tenant has set, ordered by key — what a theme styles the whole storefront with: its appearance, its design tokens, its custom CSS. Not paged: a tenant holds a handful of keys, and this is the whole set in one read. A key nobody set is simply absent here; `GET /pages/delivery/site-settings` is the read that answers it as `null`. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| site | string | The site the setting belongs to: `shop` (the default) or `sales-portal`. Any other value is refused with 400. |  |
 
 
 ```http request
@@ -439,6 +453,7 @@ DELETE https://api.revenexx.com/v1/pages/settings/site/{key}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | key | string | **Required** The setting key: a lower-case letter, then letters and digits, 64 characters at most. The storefront themes read `appearance`, `design` and `customCss`. |  |
+| site | string | The site the setting belongs to: `shop` (the default) or `sales-portal`. Any other value is refused with 400. |  |
 
 
 ```http request
@@ -452,6 +467,7 @@ GET https://api.revenexx.com/v1/pages/settings/site/{key}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | key | string | **Required** The setting key: a lower-case letter, then letters and digits, 64 characters at most. The storefront themes read `appearance`, `design` and `customCss`. |  |
+| site | string | The site the setting belongs to: `shop` (the default) or `sales-portal`. Any other value is refused with 400. |  |
 
 
 ```http request
@@ -465,8 +481,9 @@ PUT https://api.revenexx.com/v1/pages/settings/site/{key}
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | key | string | **Required** The setting key: a lower-case letter, then letters and digits, 64 characters at most. The storefront themes read `appearance`, `design` and `customCss`. |  |
+| site | string | The site the setting belongs to: `shop` (the default) or `sales-portal`. Any other value is refused with 400. |  |
 | _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
-| value | object | The value, as JSON. `appearance` and `design` hold objects, `customCss` a string; any other key holds whatever the theme reading it expects. At most 128 KiB serialized. |  |
+| value | any | The value, as JSON. `appearance` and `design` hold objects, `customCss` a string; any other key holds whatever the theme reading it expects. Under `design`, `brand_profile` names a brand profile in Ledger, and `logo`, `favicon`, `primary` and `footer` (`phone`, `email`, `hours`) override it; null or absent follows. At most 128 KiB serialized. |  |
 
 
 ```http request
@@ -613,14 +630,14 @@ PUT https://api.revenexx.com/v1/pages/templates/{id}
 GET https://api.revenexx.com/v1/pages/vocabularies
 ```
 
-** Discovery for the vocabulary routes: the enums this app publishes, each with its name, its title and what it is for, and none of them unpacked — the permitted values are not on this route, only on the one that serves a single vocabulary. Names: edit-state-statuses, page-statuses, translation-statuses. Fetch one with GET /pages/vocabularies/{name}; a client holding the qualified pair 'pages.<name>' builds that URL from the pair alone. **
+** Discovery for the vocabulary routes: the enums this app publishes, each with its name, its title and what it is for, and none of them unpacked — the permitted values are not on this route, only on the one that serves a single vocabulary. Names: edit-state-statuses, page-statuses, sites, translation-statuses. Fetch one with GET /pages/vocabularies/{name}; a client holding the qualified pair 'pages.<name>' builds that URL from the pair alone. **
 
 
 ```http request
 GET https://api.revenexx.com/v1/pages/vocabularies/{name}
 ```
 
-** One vocabulary unpacked: every value the column permits, each with the title to show for it, the sentence explaining it and the badge tone to render it in — everything a select or a status pill needs, so nothing downstream keeps its own copy of the labels. The values are read out of the column's CHECK constraint, so the served set IS the enforced set and the two cannot drift — a value added to the constraint appears here even before anyone labels it, titled from its own key. Values come back in constraint order, which is the order a select should offer. 'closed' says the set is exhaustive, so a value outside it is stale data rather than a missing label. Names: edit-state-statuses, page-statuses, translation-statuses. **
+** One vocabulary unpacked: every value the column permits, each with the title to show for it, the sentence explaining it and the badge tone to render it in — everything a select or a status pill needs, so nothing downstream keeps its own copy of the labels. The values are read out of the column's CHECK constraint, so the served set IS the enforced set and the two cannot drift — a value added to the constraint appears here even before anyone labels it, titled from its own key. Values come back in constraint order, which is the order a select should offer. 'closed' says the set is exhaustive, so a value outside it is stale data rather than a missing label. Names: edit-state-statuses, page-statuses, sites, translation-statuses. **
 
 ### Parameters
 

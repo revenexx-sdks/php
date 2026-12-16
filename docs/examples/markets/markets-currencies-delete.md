@@ -14,5 +14,6 @@ $markets = new Markets($client);
 
 $result = $markets->marketsCurrenciesDelete(
     marketId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

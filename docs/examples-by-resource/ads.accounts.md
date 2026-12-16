@@ -74,7 +74,8 @@ $result = $adsAccounts->adsAccountsCreate(
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    spendTotal: 9.99 // optional
+    spendTotal: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## ads-accounts-empty-trash
@@ -95,8 +96,9 @@ $client = (new Client())
 
 $adsAccounts = new AdsAccounts($client);
 
-$result = $adsAccounts->adsAccountsEmptyTrash();
-```
+$result = $adsAccounts->adsAccountsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## ads-accounts-purge
 
@@ -116,8 +118,9 @@ $client = (new Client())
 
 $adsAccounts = new AdsAccounts($client);
 
-$result = $adsAccounts->adsAccountsPurge();
-```
+$result = $adsAccounts->adsAccountsPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## ads-accounts-delete
 
@@ -138,7 +141,8 @@ $client = (new Client())
 $adsAccounts = new AdsAccounts($client);
 
 $result = $adsAccounts->adsAccountsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## ads-accounts-get
@@ -198,7 +202,8 @@ $result = $adsAccounts->adsAccountsUpdate(
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    spendTotal: 9.99 // optional
+    spendTotal: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## ads-accounts-restore
@@ -220,7 +225,8 @@ $client = (new Client())
 $adsAccounts = new AdsAccounts($client);
 
 $result = $adsAccounts->adsAccountsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## ads-accounts-status
@@ -245,5 +251,6 @@ $adsAccounts = new AdsAccounts($client);
 $result = $adsAccounts->adsAccountsStatus(
     id: '',
     status: Status::CONNECTED(),
-    error: '' // optional
+    error: '', // optional
+    idempotencyKey: '' // optional
 );```

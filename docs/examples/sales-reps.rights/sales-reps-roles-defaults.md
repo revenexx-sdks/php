@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsRights = new SalesRepsRights($client);
 
 $result = $salesRepsRights->salesRepsRolesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

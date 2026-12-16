@@ -167,7 +167,8 @@ $result = $customersContacts->customersContactsCreate(
     registrationStatus: CustomersContactsCreateRegistrationStatus::PENDING(), // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
-    status: ContactStatus::INVITED() // optional
+    status: ContactStatus::INVITED(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-trash-empty
@@ -188,8 +189,9 @@ $client = (new Client())
 
 $customersContacts = new CustomersContacts($client);
 
-$result = $customersContacts->customersContactsTrashEmpty();
-```
+$result = $customersContacts->customersContactsTrashEmpty(
+    idempotencyKey: '' // optional
+);```
 
 ## customers-contacts-events-create
 
@@ -218,7 +220,8 @@ $result = $customersContacts->customersContactsEventsCreate(
     dueAt: '2026-01-01T12:00:00Z', // optional
     kind: ContactActivityKind::NOTE(), // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
-    occurredAt: '2026-01-01T12:00:00Z' // optional
+    occurredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-identity
@@ -241,7 +244,8 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsIdentity(
     contactId: '',
-    createdBy: '' // optional
+    createdBy: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-invite
@@ -265,7 +269,8 @@ $customersContacts = new CustomersContacts($client);
 $result = $customersContacts->customersContactsInvite(
     contactId: '',
     invitedBy: '', // optional
-    url: 'https://shop.example.com/anmelden' // optional
+    url: 'https://shop.example.com/anmelden', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-permissions
@@ -310,7 +315,8 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersRegistrationsApprove(
     contactId: '',
-    decidedBy: 'vertrieb@example.com' // optional
+    decidedBy: 'vertrieb@example.com', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-registrations-reject
@@ -334,7 +340,8 @@ $customersContacts = new CustomersContacts($client);
 $result = $customersContacts->customersRegistrationsReject(
     contactId: '',
     reason: 'Could not be verified as a commercial buyer.',
-    decidedBy: 'vertrieb@example.com' // optional
+    decidedBy: 'vertrieb@example.com', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-reinvite
@@ -357,7 +364,8 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsReinvite(
     contactId: '',
-    url: 'https://example.com' // optional
+    url: 'https://example.com', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-restore-access
@@ -380,7 +388,8 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsRestoreAccess(
     contactId: '',
-    actor: '' // optional
+    actor: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-revoke-access
@@ -406,7 +415,8 @@ $result = $customersContacts->customersContactsRevokeAccess(
     contactId: '',
     reason: Reason::LEFTCOMPANY(),
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-delete
@@ -428,7 +438,8 @@ $client = (new Client())
 $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-get
@@ -488,7 +499,8 @@ $result = $customersContacts->customersContactsUpdate(
     phone: '+49 30 5550123', // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
-    status: ContactStatus::INVITED() // optional
+    status: ContactStatus::INVITED(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-erase
@@ -510,7 +522,8 @@ $client = (new Client())
 $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsErase(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-restore
@@ -532,7 +545,52 @@ $client = (new Client())
 $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
+);```
+
+## customers-my-preferences-get
+
+Read the signed-in buyer's order preferences
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersContacts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersContacts = new CustomersContacts($client);
+
+$result = $customersContacts->customersMyPreferencesGet();
+```
+
+## customers-my-preferences-replace
+
+Replace the signed-in buyer's order preferences
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersContacts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersContacts = new CustomersContacts($client);
+
+$result = $customersContacts->customersMyPreferencesReplace(
+    preferences: [],
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-events-create
@@ -563,5 +621,6 @@ $result = $customersContacts->customersOrganizationsEventsCreate(
     dueAt: '2026-01-01T12:00:00Z', // optional
     kind: ContactActivityKind::NOTE(), // optional
     note: 'Asked for a quote on the annual bolt requirement; call back in week 34.', // optional
-    occurredAt: '2026-01-01T12:00:00Z' // optional
+    occurredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```

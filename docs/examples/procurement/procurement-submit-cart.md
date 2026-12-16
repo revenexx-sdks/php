@@ -15,5 +15,6 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementSubmitCart(
     cartId: '',
     costCenterId: '', // optional
-    customerOrderNumber: '' // optional
+    customerOrderNumber: '', // optional
+    idempotencyKey: '' // optional
 );```

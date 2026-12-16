@@ -44,7 +44,8 @@ $result = $audiencesMembers->audiencesAudiencesImport(
     id: '',
     emails: '', // optional
     filename: '', // optional
-    rows: [] // optional
+    rows: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-members-read
@@ -92,7 +93,8 @@ $audiencesMembers = new AudiencesMembers($client);
 $result = $audiencesMembers->audiencesMembersAdd(
     id: '',
     contactId: '', // optional
-    contactIds: [] // optional
+    contactIds: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-members-remove
@@ -115,7 +117,8 @@ $audiencesMembers = new AudiencesMembers($client);
 
 $result = $audiencesMembers->audiencesMembersRemove(
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-members-timeline
@@ -320,7 +323,8 @@ $client = (new Client())
 $audiencesMembers = new AudiencesMembers($client);
 
 $result = $audiencesMembers->audiencesMembersMemberships(
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-members-reach
@@ -344,5 +348,6 @@ $audiencesMembers = new AudiencesMembers($client);
 
 $result = $audiencesMembers->audiencesMembersReach(
     audienceIds: [],
-    channel: Channel::EMAIL() // optional
+    channel: Channel::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```

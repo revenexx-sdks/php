@@ -14,5 +14,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthVerification(
     url: 'https://example.com',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```

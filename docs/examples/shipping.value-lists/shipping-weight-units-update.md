@@ -29,5 +29,6 @@ $result = $shippingValueLists->shippingWeightUnitsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Tonne', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

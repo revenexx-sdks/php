@@ -28,5 +28,6 @@ $result = $customersValueLists->customersAddressTypesCreate(
         'en' => 'Shipping address'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

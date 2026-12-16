@@ -80,5 +80,6 @@ $journeysEnrollments = new JourneysEnrollments($client);
 
 $result = $journeysEnrollments->journeysEnrollmentsExit(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

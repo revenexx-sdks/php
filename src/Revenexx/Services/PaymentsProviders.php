@@ -34,31 +34,37 @@ class PaymentsProviders extends Service
      * @param string $slug
      * @param ?Variant $variant
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function paymentsLogosGet(string $slug, ?Variant $variant = null): array
+    public function paymentsLogosGet(string $slug, ?Variant $variant = null): string
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [(string) $slug],
+            [\rawurlencode(Client::simpleValue($slug, false, false))],
             '/v1/payments/logos/{slug}'
         );
 
-        $apiParams = [];
-        $apiParams['slug'] = $slug;
-
+        $apiQuery = [];
         if (!is_null($variant)) {
-            $apiParams['variant'] = $variant;
+            Client::appendQuery($apiQuery, 'variant', $variant, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -88,40 +94,43 @@ class PaymentsProviders extends Service
             '/v1/payments/providers'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($provider)) {
+            Client::appendQuery($apiQuery, 'provider', $provider, 'form', true, false);
+        }
+        if (!is_null($enabled)) {
+            Client::appendQuery($apiQuery, 'enabled', $enabled, 'form', true, false);
+        }
+        if (!is_null($testMode)) {
+            Client::appendQuery($apiQuery, 'test_mode', $testMode, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($provider)) {
-            $apiParams['provider'] = $provider;
-        }
-
-        if (!is_null($enabled)) {
-            $apiParams['enabled'] = $enabled;
-        }
-
-        if (!is_null($testMode)) {
-            $apiParams['test_mode'] = $testMode;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -145,10 +154,11 @@ class PaymentsProviders extends Service
      * @param ?string $publicKey
      * @param ?bool $testMode
      * @param ?string $webhookSecret
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsProvidersCreate(string $provider, ?PaymentCheckoutMode $checkoutMode = null, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?string $publicKey = null, ?bool $testMode = null, ?string $webhookSecret = null): array
+    public function paymentsProvidersCreate(string $provider, ?PaymentCheckoutMode $checkoutMode = null, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?string $publicKey = null, ?bool $testMode = null, ?string $webhookSecret = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -156,26 +166,38 @@ class PaymentsProviders extends Service
             '/v1/payments/providers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['provider'] = $provider;
         $apiParams['checkout_mode'] = $checkoutMode;
         $apiParams['credentials'] = $credentials;
         $apiParams['enabled'] = $enabled;
         $apiParams['name'] = $name;
         $apiParams['options'] = $options;
+        $apiParams['provider'] = $provider;
         $apiParams['public_key'] = $publicKey;
         $apiParams['test_mode'] = $testMode;
         $apiParams['webhook_secret'] = $webhookSecret;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -205,16 +227,25 @@ class PaymentsProviders extends Service
             '/v1/payments/providers/catalog'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -246,28 +277,40 @@ class PaymentsProviders extends Service
      * create path asks whether it is enabled.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsProvidersDelete(string $id): array
+    public function paymentsProvidersDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/providers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -285,21 +328,29 @@ class PaymentsProviders extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/providers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -328,19 +379,21 @@ class PaymentsProviders extends Service
      * @param ?string $publicKey
      * @param ?bool $testMode
      * @param ?string $webhookSecret
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsProvidersUpdate(string $id, ?PaymentCheckoutMode $checkoutMode = null, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?string $provider = null, ?string $publicKey = null, ?bool $testMode = null, ?string $webhookSecret = null): array
+    public function paymentsProvidersUpdate(string $id, ?PaymentCheckoutMode $checkoutMode = null, ?array $credentials = null, ?bool $enabled = null, ?string $name = null, ?array $options = null, ?string $provider = null, ?string $publicKey = null, ?bool $testMode = null, ?string $webhookSecret = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/providers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['checkout_mode'] = $checkoutMode;
         $apiParams['credentials'] = $credentials;
 
@@ -365,13 +418,23 @@ class PaymentsProviders extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -387,27 +450,39 @@ class PaymentsProviders extends Service
      * marks `testable` can be checked.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsProvidersCheck(string $id): array
+    public function paymentsProvidersCheck(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/providers/{id}/check'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

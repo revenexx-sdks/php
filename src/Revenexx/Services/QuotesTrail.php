@@ -34,21 +34,21 @@ class QuotesTrail extends Service
      * @param ?QuotesTrailAttachDirection $direction
      * @param ?array $metadata
      * @param ?Visibility $visibility
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesTrailAttach(string $id, string $fileRef, string $filename, ?int $byteSize = null, ?string $contentType = null, ?QuotesTrailAttachDirection $direction = null, ?array $metadata = null, ?Visibility $visibility = null): array
+    public function quotesTrailAttach(string $id, string $fileRef, string $filename, ?int $byteSize = null, ?string $contentType = null, ?QuotesTrailAttachDirection $direction = null, ?array $metadata = null, ?Visibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/quotes/{id}/attachments'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['file_ref'] = $fileRef;
-        $apiParams['filename'] = $filename;
 
         if (!is_null($byteSize)) {
             $apiParams['byte_size'] = $byteSize;
@@ -61,6 +61,8 @@ class QuotesTrail extends Service
         if (!is_null($direction)) {
             $apiParams['direction'] = $direction;
         }
+        $apiParams['file_ref'] = $fileRef;
+        $apiParams['filename'] = $filename;
 
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
@@ -72,13 +74,23 @@ class QuotesTrail extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -94,24 +106,26 @@ class QuotesTrail extends Service
      * @param string $body
      * @param ?string $actor
      * @param ?Visibility $visibility
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesTrailNote(string $id, string $body, ?string $actor = null, ?Visibility $visibility = null): array
+    public function quotesTrailNote(string $id, string $body, ?string $actor = null, ?Visibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/quotes/quotes/{id}/events'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['body'] = $body;
 
         if (!is_null($actor)) {
             $apiParams['actor'] = $actor;
         }
+        $apiParams['body'] = $body;
 
         if (!is_null($visibility)) {
             $apiParams['visibility'] = $visibility;
@@ -119,12 +133,22 @@ class QuotesTrail extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

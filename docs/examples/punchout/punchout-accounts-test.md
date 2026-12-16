@@ -14,5 +14,6 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutAccountsTest(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

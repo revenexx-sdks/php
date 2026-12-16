@@ -15,6 +15,10 @@ final class CampaignsTasksTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->campaignsTasks = new CampaignsTasks($this->client);
     }
 
@@ -24,7 +28,7 @@ final class CampaignsTasksTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksAssignees(
@@ -39,7 +43,7 @@ final class CampaignsTasksTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksList(
@@ -54,7 +58,7 @@ final class CampaignsTasksTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksCreate(
@@ -73,7 +77,7 @@ final class CampaignsTasksTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksDelete(
@@ -89,7 +93,7 @@ final class CampaignsTasksTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksGet(
@@ -105,7 +109,7 @@ final class CampaignsTasksTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksUpdate(
@@ -121,7 +125,7 @@ final class CampaignsTasksTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksComplete(
@@ -137,7 +141,7 @@ final class CampaignsTasksTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsTasks->campaignsTasksReopen(

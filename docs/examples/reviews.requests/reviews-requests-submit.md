@@ -15,5 +15,6 @@ $reviewsRequests = new ReviewsRequests($client);
 $result = $reviewsRequests->reviewsRequestsSubmit(
     token: '',
     locale: '', // optional
-    reviews: [] // optional
+    reviews: [], // optional
+    idempotencyKey: '' // optional
 );```

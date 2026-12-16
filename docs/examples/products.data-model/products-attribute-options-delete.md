@@ -13,5 +13,6 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsAttributeOptionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

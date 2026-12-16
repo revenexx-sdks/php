@@ -16,5 +16,6 @@ $result = $products->productsBatch(
     badges: true, // optional
     full: true, // optional
     ids: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 );```

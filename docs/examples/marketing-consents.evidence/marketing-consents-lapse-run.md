@@ -13,5 +13,6 @@ $client = (new Client())
 $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 
 $result = $marketingConsentsEvidence->marketingConsentsLapseRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

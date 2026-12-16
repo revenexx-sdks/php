@@ -19,5 +19,6 @@ $result = $promotionsPromotions->promotionsBundlesCreate(
     allocation: Allocation::BESTFORBUYER(), // optional
     maxPerCart: 1, // optional
     selectors: null, // optional
-    unitsRequired: 1 // optional
+    unitsRequired: 1, // optional
+    idempotencyKey: '' // optional
 );```

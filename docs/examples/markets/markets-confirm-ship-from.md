@@ -14,5 +14,6 @@ $markets = new Markets($client);
 
 $result = $markets->marketsConfirmShipFrom(
     id: 'northwind',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

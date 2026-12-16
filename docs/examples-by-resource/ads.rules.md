@@ -61,7 +61,8 @@ $result = $adsRules->adsRulesCreate(
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
-    valueSource: ValueSource::ORDERNET() // optional
+    valueSource: ValueSource::ORDERNET(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## ads-rules-delete
@@ -83,7 +84,8 @@ $client = (new Client())
 $adsRules = new AdsRules($client);
 
 $result = $adsRules->adsRulesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## ads-rules-get
@@ -138,5 +140,6 @@ $result = $adsRules->adsRulesUpdate(
     fixedValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
-    valueSource: ValueSource::ORDERNET() // optional
+    valueSource: ValueSource::ORDERNET(), // optional
+    idempotencyKey: '' // optional
 );```

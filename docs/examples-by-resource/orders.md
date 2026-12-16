@@ -70,7 +70,9 @@ $result = $orders->ordersList(
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    surchargeTotal: 1.5, // optional
+    surchargeTaxAmount: 0.285 // optional
 );```
 
 ## orders-import
@@ -93,7 +95,8 @@ $orders = new Orders($client);
 
 $result = $orders->ordersImport(
     rows: [],
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-migrations-line-count
@@ -116,7 +119,8 @@ $orders = new Orders($client);
 
 $result = $orders->ordersMigrationsLineCount(
     cursor: '', // optional
-    limit: 200 // optional
+    limit: 200, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-migrations-requested-delivery-date
@@ -139,7 +143,8 @@ $orders = new Orders($client);
 
 $result = $orders->ordersMigrationsRequestedDeliveryDate(
     cursor: '', // optional
-    limit: 500 // optional
+    limit: 500, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-migrations-return-positions
@@ -162,7 +167,8 @@ $orders = new Orders($client);
 
 $result = $orders->ordersMigrationsReturnPositions(
     cursor: '', // optional
-    limit: 200 // optional
+    limit: 200, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-number-ranges-list
@@ -237,7 +243,8 @@ $result = $orders->ordersNumberRangesCreate(
     prefix: 'ORD-', // optional
     step: 1, // optional
     suffix: '', // optional
-    title: 'Order numbers' // optional
+    title: 'Order numbers', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-number-ranges-defaults
@@ -258,8 +265,9 @@ $client = (new Client())
 
 $orders = new Orders($client);
 
-$result = $orders->ordersNumberRangesDefaults();
-```
+$result = $orders->ordersNumberRangesDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## orders-number-ranges-delete
 
@@ -280,7 +288,8 @@ $client = (new Client())
 $orders = new Orders($client);
 
 $result = $orders->ordersNumberRangesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## orders-number-ranges-get
@@ -341,7 +350,8 @@ $result = $orders->ordersNumberRangesUpdate(
     prefix: 'ORD-', // optional
     step: 1, // optional
     suffix: '', // optional
-    title: 'Order numbers' // optional
+    title: 'Order numbers', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-place
@@ -454,7 +464,9 @@ $result = $orders->ordersPlace(
         'campaign' => 'spring-catalogue',
         'requested_date' => '2026-03-17',
         'source' => 'webshop'
-    ] // optional
+    ], // optional
+    surcharges: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-reports-customer-rollup
@@ -481,7 +493,8 @@ $result = $orders->ordersReportsCustomerRollup(
     contactIds: [], // optional
     cursor: '', // optional
     organizationIds: [], // optional
-    statuses: [OrderStatus::PENDING()] // optional
+    statuses: [OrderStatus::PENDING()], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-return-reasons-list
@@ -634,7 +647,8 @@ $orders = new Orders($client);
 $result = $orders->ordersShipmentsMarkDelivered(
     id: '',
     deliveredAt: '2026-01-01T12:00:00Z', // optional
-    note: 'Signed for by M. Weber at goods-in' // optional
+    note: 'Signed for by M. Weber at goods-in', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-vocabularies-list
@@ -783,7 +797,8 @@ $result = $orders->ordersUpdate(
         'campaign' => 'spring-catalogue',
         'requested_date' => '2026-03-17',
         'source' => 'webshop'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-acknowledge
@@ -820,7 +835,8 @@ $result = $orders->ordersAcknowledge(
         ],
         'system' => 'business-central'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-approve
@@ -842,7 +858,8 @@ $client = (new Client())
 $orders = new Orders($client);
 
 $result = $orders->ordersApprove(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## orders-cancel
@@ -867,7 +884,9 @@ $result = $orders->ordersCancel(
     id: '',
     cancelledBy: 'service-desk', // optional
     cancelledByOther: 'Außendienst Süd', // optional
-    reason: 'Customer withdrew the order' // optional
+    reason: 'Customer withdrew the order', // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-comments-list
@@ -924,7 +943,8 @@ $result = $orders->ordersCommentsCreate(
     id: '',
     body: 'Called the customer, delivery agreed for next week.',
     author: 'service-desk', // optional
-    visibility: OrderCommentVisibility::INTERNAL() // optional
+    visibility: OrderCommentVisibility::INTERNAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-complete
@@ -948,7 +968,8 @@ $orders = new Orders($client);
 $result = $orders->ordersComplete(
     id: '',
     checkOpen: true, // optional
-    completedBy: 'service-desk' // optional
+    completedBy: 'service-desk', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-events-list
@@ -1001,7 +1022,8 @@ $orders = new Orders($client);
 
 $result = $orders->ordersHold(
     id: '',
-    reason: 'Credit check pending' // optional
+    reason: 'Credit check pending', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-items-cancel
@@ -1027,7 +1049,8 @@ $result = $orders->ordersItemsCancel(
     positions: [],
     cancelledBy: 'service-desk', // optional
     cancelledByOther: 'Außendienst Süd', // optional
-    reason: 'Out of stock, customer agreed' // optional
+    reason: 'Out of stock, customer agreed', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-payment-status-update
@@ -1053,7 +1076,8 @@ $result = $orders->ordersPaymentStatusUpdate(
     id: '',
     status: OrderPaymentStatus::OPEN(),
     paymentId: 'pay_000000000001', // optional
-    transactionReference: 'pay_000000000001' // optional
+    transactionReference: 'pay_000000000001', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-reject
@@ -1076,7 +1100,8 @@ $orders = new Orders($client);
 
 $result = $orders->ordersReject(
     id: '',
-    reason: 'Over the quarterly budget for this cost centre'
+    reason: 'Over the quarterly budget for this cost centre',
+    idempotencyKey: '' // optional
 );```
 
 ## orders-return
@@ -1118,7 +1143,8 @@ $result = $orders->ordersReturn(
         ],
         'system' => 'business-central'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-returnable
@@ -1165,7 +1191,8 @@ $orders = new Orders($client);
 $result = $orders->ordersReturnsComplete(
     id: '',
     rid: '',
-    resolution: OrderReturnSettlement::REFUND() // optional
+    resolution: OrderReturnSettlement::REFUND(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-returns-receive
@@ -1189,7 +1216,8 @@ $orders = new Orders($client);
 $result = $orders->ordersReturnsReceive(
     id: '',
     rid: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## orders-returns-reject
@@ -1215,7 +1243,8 @@ $result = $orders->ordersReturnsReject(
     id: '',
     rid: '',
     reason: 'Returned outside the agreed window', // optional
-    resolution: OrderReturnRefusal::WEARANDTEAR() // optional
+    resolution: OrderReturnRefusal::WEARANDTEAR(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-ship
@@ -1260,7 +1289,8 @@ $result = $orders->ordersShip(
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     trackingCode: '00340434161234567890', // optional
-    trackingUrl: 'https://example.com/track/00340434161234567890' // optional
+    trackingUrl: 'https://example.com/track/00340434161234567890', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orders-shippable
@@ -1305,5 +1335,6 @@ $orders = new Orders($client);
 
 $result = $orders->ordersUnhold(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -28,5 +28,6 @@ $result = $channels->channelsTypesCreate(
         'en' => 'Shop'
     ], // optional
     position: 1, // optional
-    tone: ChannelTypeTone::NEUTRAL() // optional
+    tone: ChannelTypeTone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

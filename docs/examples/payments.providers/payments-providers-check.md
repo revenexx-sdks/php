@@ -13,5 +13,6 @@ $client = (new Client())
 $paymentsProviders = new PaymentsProviders($client);
 
 $result = $paymentsProviders->paymentsProvidersCheck(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

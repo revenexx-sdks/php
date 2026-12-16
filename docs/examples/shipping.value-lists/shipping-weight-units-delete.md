@@ -13,5 +13,6 @@ $client = (new Client())
 $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingWeightUnitsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

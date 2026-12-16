@@ -19,5 +19,6 @@ $result = $customersLeads->customersContactsLifecycle(
     actor: '', // optional
     leadSource: LeadSource::FORM(), // optional
     leadSourceRef: '', // optional
-    reason: 'Downloaded the catalogue twice' // optional
+    reason: 'Downloaded the catalogue twice', // optional
+    idempotencyKey: '' // optional
 );```

@@ -23,5 +23,6 @@ $result = $adsRules->adsRulesCreate(
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
-    valueSource: ValueSource::ORDERNET() // optional
+    valueSource: ValueSource::ORDERNET(), // optional
+    idempotencyKey: '' // optional
 );```

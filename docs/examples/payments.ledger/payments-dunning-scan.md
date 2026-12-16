@@ -12,5 +12,6 @@ $client = (new Client())
 
 $paymentsLedger = new PaymentsLedger($client);
 
-$result = $paymentsLedger->paymentsDunningScan();
-```
+$result = $paymentsLedger->paymentsDunningScan(
+    idempotencyKey: '' // optional
+);```

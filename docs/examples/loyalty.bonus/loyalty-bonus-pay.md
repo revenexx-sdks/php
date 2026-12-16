@@ -15,5 +15,6 @@ $loyaltyBonus = new LoyaltyBonus($client);
 $result = $loyaltyBonus->loyaltyBonusPay(
     id: '',
     paidAmount: 9.99, // optional
-    payoutRef: '' // optional
+    payoutRef: '', // optional
+    idempotencyKey: '' // optional
 );```

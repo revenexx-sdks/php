@@ -84,7 +84,8 @@ $result = $adsConversions->adsConversionsResult(
     id: '',
     error: '', // optional
     externalRef: '', // optional
-    ok: true // optional
+    ok: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## ads-conversions-retry
@@ -107,5 +108,6 @@ $adsConversions = new AdsConversions($client);
 
 $result = $adsConversions->adsConversionsRetry(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

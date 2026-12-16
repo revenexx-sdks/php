@@ -13,5 +13,6 @@ $client = (new Client())
 $documentsKinds = new DocumentsKinds($client);
 
 $result = $documentsKinds->documentsKindsMakeDefault(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

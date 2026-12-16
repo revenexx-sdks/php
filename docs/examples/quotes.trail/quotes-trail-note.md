@@ -17,5 +17,6 @@ $result = $quotesTrail->quotesTrailNote(
     id: '',
     body: '',
     actor: '', // optional
-    visibility: Visibility::INTERNAL() // optional
+    visibility: Visibility::INTERNAL(), // optional
+    idempotencyKey: '' // optional
 );```

@@ -25,10 +25,11 @@ class CustomersLeads extends Service
      * subscription event the platform delivers. A person the consent app does not
      * answer for keeps the flag. Only a change is written.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersConsentMirrorRun(): array
+    public function customersConsentMirrorRun(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -36,16 +37,28 @@ class CustomersLeads extends Service
             '/v1/customers/consent-mirror/run'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -67,34 +80,46 @@ class CustomersLeads extends Service
      * @param ?string $dueAt
      * @param ?string $note
      * @param ?string $subject
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsHandover(string $contactId, string $ownerId, ?string $actor = null, ?string $dueAt = null, ?string $note = null, ?string $subject = null): array
+    public function customersContactsHandover(string $contactId, string $ownerId, ?string $actor = null, ?string $dueAt = null, ?string $note = null, ?string $subject = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [(string) $contactId],
+            [\rawurlencode(Client::simpleValue($contactId, false, false))],
             '/v1/customers/contacts/{contact_id}/handover'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['owner_id'] = $ownerId;
         $apiParams['actor'] = $actor;
         $apiParams['due_at'] = $dueAt;
         $apiParams['note'] = $note;
+        $apiParams['owner_id'] = $ownerId;
         $apiParams['subject'] = $subject;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -117,33 +142,45 @@ class CustomersLeads extends Service
      * @param ?LeadSource $leadSource
      * @param ?string $leadSourceRef
      * @param ?string $reason
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsLifecycle(string $contactId, string $stage, ?string $actor = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $reason = null): array
+    public function customersContactsLifecycle(string $contactId, string $stage, ?string $actor = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $reason = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [(string) $contactId],
+            [\rawurlencode(Client::simpleValue($contactId, false, false))],
             '/v1/customers/contacts/{contact_id}/lifecycle'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['stage'] = $stage;
         $apiParams['actor'] = $actor;
         $apiParams['lead_source'] = $leadSource;
         $apiParams['lead_source_ref'] = $leadSourceRef;
         $apiParams['reason'] = $reason;
+        $apiParams['stage'] = $stage;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

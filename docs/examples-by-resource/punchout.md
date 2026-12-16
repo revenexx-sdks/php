@@ -86,7 +86,8 @@ $result = $punchout->punchoutAccountsCreate(
     ], // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     startPageUrl: 'https://shop.example.com/punchout/start', // optional
-    unknownUserPolicy: '' // optional
+    unknownUserPolicy: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-accounts-delete
@@ -108,7 +109,8 @@ $client = (new Client())
 $punchout = new Punchout($client);
 
 $result = $punchout->punchoutAccountsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-accounts-get
@@ -195,7 +197,8 @@ $result = $punchout->punchoutAccountsUpdate(
     ], // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     startPageUrl: 'https://shop.example.com/punchout/start', // optional
-    unknownUserPolicy: '' // optional
+    unknownUserPolicy: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-accounts-preview
@@ -218,7 +221,8 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutAccountsPreview(
     id: '',
-    cartId: ''
+    cartId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-accounts-probe
@@ -241,7 +245,8 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutAccountsProbe(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-accounts-test
@@ -264,7 +269,8 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutAccountsTest(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-defaults
@@ -286,7 +292,8 @@ $client = (new Client())
 $punchout = new Punchout($client);
 
 $result = $punchout->punchoutDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-entry-refusals-list
@@ -338,7 +345,8 @@ $result = $punchout->punchoutEntryCxml(
     clientIp: '', // optional
     contentType: '', // optional
     headers: [], // optional
-    query: [] // optional
+    query: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-entry-ids
@@ -365,7 +373,8 @@ $result = $punchout->punchoutEntryIds(
     clientIp: '', // optional
     contentType: '', // optional
     headers: [], // optional
-    query: [] // optional
+    query: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-entry-oci
@@ -393,7 +402,8 @@ $result = $punchout->punchoutEntryOci(
     clientIp: '', // optional
     contentType: '', // optional
     headers: [], // optional
-    query: [] // optional
+    query: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-field-mappings-list
@@ -450,7 +460,8 @@ $result = $punchout->punchoutFieldMappingsCreate(
     mutators: [], // optional
     position: 1, // optional
     scope: '', // optional
-    sourceConfig: [] // optional
+    sourceConfig: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-field-mappings-export
@@ -497,7 +508,8 @@ $punchout = new Punchout($client);
 $result = $punchout->punchoutFieldMappingsImport(
     accountId: '',
     configuration: [],
-    protocol: Protocol::OCI() // optional
+    protocol: Protocol::OCI(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-field-mappings-delete
@@ -519,7 +531,8 @@ $client = (new Client())
 $punchout = new Punchout($client);
 
 $result = $punchout->punchoutFieldMappingsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-field-mappings-get
@@ -575,7 +588,8 @@ $result = $punchout->punchoutFieldMappingsUpdate(
     source: '', // optional
     sourceConfig: [], // optional
     target: '', // optional
-    targetKind: '' // optional
+    targetKind: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-sessions-list
@@ -648,7 +662,8 @@ $result = $punchout->punchoutSessionsCreate(
     secureSessionUsedAt: '2026-01-01T12:00:00Z', // optional
     secureTransmissionId: '', // optional
     status: '', // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-sessions-delete
@@ -670,7 +685,8 @@ $client = (new Client())
 $punchout = new Punchout($client);
 
 $result = $punchout->punchoutSessionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-sessions-get
@@ -742,7 +758,8 @@ $result = $punchout->punchoutSessionsUpdate(
     secureSessionUsedAt: '2026-01-01T12:00:00Z', // optional
     secureTransmissionId: '', // optional
     status: '', // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-sessions-claim
@@ -765,7 +782,8 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutSessionsClaim(
     psid: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-sessions-ordered
@@ -788,7 +806,8 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutSessionsOrdered(
     psid: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-sessions-return
@@ -811,7 +830,8 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutSessionsReturn(
     psid: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-setup-get
@@ -891,7 +911,8 @@ $result = $punchout->punchoutTransferItemsCreate(
     sku: '', // optional
     taxRate: 9.99, // optional
     unit: '', // optional
-    unitPrice: 9.99 // optional
+    unitPrice: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-transfer-items-get
@@ -997,7 +1018,8 @@ $result = $punchout->punchoutTransfersCreate(
     targetUrl: '', // optional
     totalGross: 9.99, // optional
     totalNet: 9.99, // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-transfers-get
@@ -1080,7 +1102,8 @@ $result = $punchout->punchoutTransfersUpdate(
     targetUrl: '', // optional
     totalGross: 9.99, // optional
     totalNet: 9.99, // optional
-    transferredAt: '2026-01-01T12:00:00Z' // optional
+    transferredAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## punchout-vocabularies-list

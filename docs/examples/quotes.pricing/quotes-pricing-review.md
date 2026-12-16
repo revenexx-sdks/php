@@ -14,5 +14,6 @@ $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingReview(
     id: '',
-    ownerId: '' // optional
+    ownerId: '', // optional
+    idempotencyKey: '' // optional
 );```

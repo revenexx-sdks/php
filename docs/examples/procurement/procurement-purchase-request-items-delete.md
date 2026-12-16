@@ -13,5 +13,6 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementPurchaseRequestItemsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -17,5 +17,6 @@ $result = $salesRepsSignIn->salesRepsAuthApprovalsAnswer(
     id: '',
     decision: RepSignInDecision::APPROVE(),
     code: '492018', // optional
-    number: 47 // optional
+    number: 47, // optional
+    idempotencyKey: '' // optional
 );```

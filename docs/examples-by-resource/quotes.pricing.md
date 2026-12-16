@@ -19,7 +19,8 @@ $client = (new Client())
 $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingExpire(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-sync-follow-ups
@@ -41,7 +42,8 @@ $client = (new Client())
 $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingSyncFollowUps(
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-remove-item
@@ -64,7 +66,8 @@ $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingRemoveItem(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-follow-up
@@ -88,7 +91,8 @@ $quotesPricing = new QuotesPricing($client);
 $result = $quotesPricing->quotesPricingFollowUp(
     id: '',
     assignee: 'VK-04711', // optional
-    followUpAt: '2026-10-25' // optional
+    followUpAt: '2026-10-25', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-add-item
@@ -138,7 +142,8 @@ $result = $quotesPricing->quotesPricingAddItem(
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     taxRate: 19, // optional
-    unit: '' // optional
+    unit: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-item
@@ -169,7 +174,8 @@ $result = $quotesPricing->quotesPricingItem(
     priceReason: PriceReason::VOLUME(), // optional
     quantity: 12, // optional
     quotedPrice: 980, // optional
-    unitPrice: 980 // optional
+    unitPrice: 980, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-price
@@ -210,7 +216,8 @@ $result = $quotesPricing->quotesPricingPrice(
         'system' => 'business-central'
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    validUntil: '2026-01-01T12:00:00Z' // optional
+    validUntil: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-review
@@ -233,7 +240,8 @@ $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingReview(
     id: '',
-    ownerId: '' // optional
+    ownerId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-pricing-remind
@@ -256,5 +264,6 @@ $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingRemind(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

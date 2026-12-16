@@ -28,5 +28,6 @@ $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesUpdate(
     similarGoodsNote: [
         'de' => 'Ersatzteile und Zubehör zu gekauften Geräten.',
         'en' => 'Spare parts and accessories for purchased devices.'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

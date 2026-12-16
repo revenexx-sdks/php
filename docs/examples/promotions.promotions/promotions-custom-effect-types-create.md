@@ -19,5 +19,6 @@ $result = $promotionsPromotions->promotionsCustomEffectTypesCreate(
     description: null, // optional
     metadata: null, // optional
     payloadShape: null, // optional
-    title: null // optional
+    title: null, // optional
+    idempotencyKey: '' // optional
 );```

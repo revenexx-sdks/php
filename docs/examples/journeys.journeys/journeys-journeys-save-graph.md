@@ -16,5 +16,6 @@ $result = $journeysJourneys->journeysJourneysSaveGraph(
     id: '',
     steps: [],
     entry: '', // optional
-    notes: '' // optional
+    notes: '', // optional
+    idempotencyKey: '' // optional
 );```

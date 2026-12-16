@@ -13,5 +13,6 @@ $client = (new Client())
 $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

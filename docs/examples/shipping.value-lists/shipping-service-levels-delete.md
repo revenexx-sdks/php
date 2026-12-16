@@ -13,5 +13,6 @@ $client = (new Client())
 $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingServiceLevelsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

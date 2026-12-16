@@ -13,5 +13,6 @@ $client = (new Client())
 $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorRevert(
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 );```

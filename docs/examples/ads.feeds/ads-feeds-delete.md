@@ -13,5 +13,6 @@ $client = (new Client())
 $adsFeeds = new AdsFeeds($client);
 
 $result = $adsFeeds->adsFeedsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

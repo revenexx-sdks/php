@@ -20,6 +20,10 @@ final class MarketingConsentsTypesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->marketingConsentsTypes = new MarketingConsentsTypes($this->client);
     }
 
@@ -29,7 +33,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsList(
@@ -44,7 +48,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsCreate(
@@ -62,7 +66,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsSuggestion(
@@ -77,7 +81,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsEmptyTrash(
@@ -95,7 +99,7 @@ final class MarketingConsentsTypesTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsPurge(
@@ -111,7 +115,7 @@ final class MarketingConsentsTypesTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsDelete(
@@ -127,7 +131,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsGet(
@@ -143,7 +147,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsUpdate(
@@ -160,7 +164,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsPublish(
@@ -177,7 +181,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsConsentTextsRestore(
@@ -193,7 +197,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSetupConsentTexts(
@@ -208,7 +212,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesList(
@@ -223,7 +227,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesCreate(
@@ -240,7 +244,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesEmptyTrash(
@@ -258,7 +262,7 @@ final class MarketingConsentsTypesTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesPurge(
@@ -274,7 +278,7 @@ final class MarketingConsentsTypesTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesDelete(
@@ -290,7 +294,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesGet(
@@ -306,7 +310,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesUpdate(
@@ -322,7 +326,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesArchive(
@@ -339,7 +343,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesRestore(
@@ -355,7 +359,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsSubscriptionTypesUnarchive(
@@ -372,7 +376,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsVocabulariesList(
@@ -387,7 +391,7 @@ final class MarketingConsentsTypesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->marketingConsentsTypes->marketingConsentsVocabulariesGet(

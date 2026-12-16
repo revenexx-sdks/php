@@ -68,7 +68,8 @@ $result = $channels->channelsCreate(
     position: 1, // optional
     status: ChannelStatus::ACTIVE(), // optional
     type: 'storefront', // optional
-    unassignedVisibility: ChannelUnassignedVisibility::INHERIT() // optional
+    unassignedVisibility: ChannelUnassignedVisibility::INHERIT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## channels-context
@@ -111,8 +112,9 @@ $client = (new Client())
 
 $channels = new Channels($client);
 
-$result = $channels->channelsDefaults();
-```
+$result = $channels->channelsDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## channels-types-list
 
@@ -172,7 +174,8 @@ $result = $channels->channelsTypesCreate(
         'en' => 'Shop'
     ], // optional
     position: 1, // optional
-    tone: ChannelTypeTone::NEUTRAL() // optional
+    tone: ChannelTypeTone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## channels-types-delete
@@ -194,7 +197,8 @@ $client = (new Client())
 $channels = new Channels($client);
 
 $result = $channels->channelsTypesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## channels-types-get
@@ -253,7 +257,8 @@ $result = $channels->channelsTypesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Product feed', // optional
-    tone: ChannelTypeTone::NEUTRAL() // optional
+    tone: ChannelTypeTone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## channels-visibility
@@ -277,7 +282,8 @@ $channels = new Channels($client);
 $result = $channels->channelsVisibility(
     items: [],
     channel: 'shop', // optional
-    channelBody: 'shop' // optional
+    channelBody: 'shop', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## channels-vocabularies-list
@@ -343,7 +349,8 @@ $client = (new Client())
 $channels = new Channels($client);
 
 $result = $channels->channelsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## channels-get
@@ -400,5 +407,6 @@ $result = $channels->channelsUpdate(
     position: 1, // optional
     status: ChannelStatus::ACTIVE(), // optional
     type: 'storefront', // optional
-    unassignedVisibility: ChannelUnassignedVisibility::INHERIT() // optional
+    unassignedVisibility: ChannelUnassignedVisibility::INHERIT(), // optional
+    idempotencyKey: '' // optional
 );```

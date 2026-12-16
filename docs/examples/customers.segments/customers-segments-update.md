@@ -23,5 +23,6 @@ $result = $customersSegments->customersSegmentsUpdate(
     ], // optional
     position: 1, // optional
     ruleMatch: SegmentRuleMatch::ALL(), // optional
-    rules: [] // optional
+    rules: [], // optional
+    idempotencyKey: '' // optional
 );```

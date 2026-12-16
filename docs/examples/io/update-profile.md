@@ -4,6 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\Io;
 use Revenexx\Enums\CreateProfileDirection;
+use Revenexx\Enums\CreateProfileFormat;
 use Revenexx\Enums\ApplyMode;
 
 $client = (new Client())
@@ -19,7 +20,7 @@ $result = $io->updateProfile(
     app: '',
     direction: CreateProfileDirection::IMPORT(),
     entity: '',
-    format: '',
+    format: CreateProfileFormat::CSV(),
     name: '',
     vendor: '',
     applyMode: ApplyMode::UPSERT(), // optional

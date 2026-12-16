@@ -58,7 +58,8 @@ $result = $shippingValueLists->shippingServiceLevelsCreate(
         'en' => 'Night courier'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-service-levels-delete
@@ -80,7 +81,8 @@ $client = (new Client())
 $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingServiceLevelsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-service-levels-get
@@ -139,7 +141,8 @@ $result = $shippingValueLists->shippingServiceLevelsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Night courier', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-service-levels-make-default
@@ -162,7 +165,8 @@ $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingServiceLevelsMakeDefault(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-vocabularies-list
@@ -268,7 +272,8 @@ $result = $shippingValueLists->shippingWeightUnitsCreate(
         'en' => 'Tonne'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-weight-units-delete
@@ -290,7 +295,8 @@ $client = (new Client())
 $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingWeightUnitsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-weight-units-get
@@ -350,7 +356,8 @@ $result = $shippingValueLists->shippingWeightUnitsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Tonne', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-weight-units-make-base
@@ -373,7 +380,8 @@ $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingWeightUnitsMakeBase(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-weight-units-make-default
@@ -396,5 +404,6 @@ $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingWeightUnitsMakeDefault(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -87,144 +87,121 @@ class DocumentsRegister extends Service
             '/v1/documents/documents'
         );
 
+        $apiQuery = [];
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($entityType)) {
+            Client::appendQuery($apiQuery, 'entity_type', $entityType, 'form', true, false);
+        }
+        if (!is_null($entityId)) {
+            Client::appendQuery($apiQuery, 'entity_id', $entityId, 'form', true, false);
+        }
+        if (!is_null($organizationId)) {
+            Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($number)) {
+            Client::appendQuery($apiQuery, 'number', $number, 'form', true, false);
+        }
+        if (!is_null($source)) {
+            Client::appendQuery($apiQuery, 'source', $source, 'form', true, false);
+        }
+        if (!is_null($storageAssetId)) {
+            Client::appendQuery($apiQuery, 'storage_asset_id', $storageAssetId, 'form', true, false);
+        }
+        if (!is_null($deliveryPath)) {
+            Client::appendQuery($apiQuery, 'delivery_path', $deliveryPath, 'form', true, false);
+        }
+        if (!is_null($externalUrl)) {
+            Client::appendQuery($apiQuery, 'external_url', $externalUrl, 'form', true, false);
+        }
+        if (!is_null($filename)) {
+            Client::appendQuery($apiQuery, 'filename', $filename, 'form', true, false);
+        }
+        if (!is_null($contentType)) {
+            Client::appendQuery($apiQuery, 'content_type', $contentType, 'form', true, false);
+        }
+        if (!is_null($byteSize)) {
+            Client::appendQuery($apiQuery, 'byte_size', $byteSize, 'form', true, false);
+        }
+        if (!is_null($issuedAt)) {
+            Client::appendQuery($apiQuery, 'issued_at', $issuedAt, 'form', true, false);
+        }
+        if (!is_null($dueDate)) {
+            Client::appendQuery($apiQuery, 'due_date', $dueDate, 'form', true, false);
+        }
+        if (!is_null($totalAmount)) {
+            Client::appendQuery($apiQuery, 'total_amount', $totalAmount, 'form', true, false);
+        }
+        if (!is_null($currency)) {
+            Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
+        }
+        if (!is_null($visibility)) {
+            Client::appendQuery($apiQuery, 'visibility', $visibility, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($sourceSyncedAt)) {
+            Client::appendQuery($apiQuery, 'source_synced_at', $sourceSyncedAt, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+        if (!is_null($deletedAt)) {
+            Client::appendQuery($apiQuery, 'deleted_at', $deletedAt, 'form', true, false);
+        }
+        if (!is_null($deletedBy)) {
+            Client::appendQuery($apiQuery, 'deleted_by', $deletedBy, 'form', true, false);
+        }
+        if (!is_null($deletedById)) {
+            Client::appendQuery($apiQuery, 'deleted_by_id', $deletedById, 'form', true, false);
+        }
+        if (!is_null($trashBatch)) {
+            Client::appendQuery($apiQuery, 'trash_batch', $trashBatch, 'form', true, false);
+        }
+        if (!is_null($purgeAt)) {
+            Client::appendQuery($apiQuery, 'purge_at', $purgeAt, 'form', true, false);
+        }
+        if (!is_null($purgeBlockedReason)) {
+            Client::appendQuery($apiQuery, 'purge_blocked_reason', $purgeBlockedReason, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($entityType)) {
-            $apiParams['entity_type'] = $entityType;
-        }
-
-        if (!is_null($entityId)) {
-            $apiParams['entity_id'] = $entityId;
-        }
-
-        if (!is_null($organizationId)) {
-            $apiParams['organization_id'] = $organizationId;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($number)) {
-            $apiParams['number'] = $number;
-        }
-
-        if (!is_null($source)) {
-            $apiParams['source'] = $source;
-        }
-
-        if (!is_null($storageAssetId)) {
-            $apiParams['storage_asset_id'] = $storageAssetId;
-        }
-
-        if (!is_null($deliveryPath)) {
-            $apiParams['delivery_path'] = $deliveryPath;
-        }
-
-        if (!is_null($externalUrl)) {
-            $apiParams['external_url'] = $externalUrl;
-        }
-
-        if (!is_null($filename)) {
-            $apiParams['filename'] = $filename;
-        }
-
-        if (!is_null($contentType)) {
-            $apiParams['content_type'] = $contentType;
-        }
-
-        if (!is_null($byteSize)) {
-            $apiParams['byte_size'] = $byteSize;
-        }
-
-        if (!is_null($issuedAt)) {
-            $apiParams['issued_at'] = $issuedAt;
-        }
-
-        if (!is_null($dueDate)) {
-            $apiParams['due_date'] = $dueDate;
-        }
-
-        if (!is_null($totalAmount)) {
-            $apiParams['total_amount'] = $totalAmount;
-        }
-
-        if (!is_null($currency)) {
-            $apiParams['currency'] = $currency;
-        }
-
-        if (!is_null($visibility)) {
-            $apiParams['visibility'] = $visibility;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($sourceSyncedAt)) {
-            $apiParams['source_synced_at'] = $sourceSyncedAt;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
-        if (!is_null($deletedAt)) {
-            $apiParams['deleted_at'] = $deletedAt;
-        }
-
-        if (!is_null($deletedBy)) {
-            $apiParams['deleted_by'] = $deletedBy;
-        }
-
-        if (!is_null($deletedById)) {
-            $apiParams['deleted_by_id'] = $deletedById;
-        }
-
-        if (!is_null($trashBatch)) {
-            $apiParams['trash_batch'] = $trashBatch;
-        }
-
-        if (!is_null($purgeAt)) {
-            $apiParams['purge_at'] = $purgeAt;
-        }
-
-        if (!is_null($purgeBlockedReason)) {
-            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -271,10 +248,11 @@ class DocumentsRegister extends Service
      * @param ?string $storageAssetId
      * @param ?float $totalAmount
      * @param ?DocumentVisibility $visibility
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsCreate(string $entityId, string $entityType, string $filename, string $kind, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $issuedAt = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null): array
+    public function documentsDocumentsCreate(string $entityId, string $entityType, string $filename, string $kind, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $issuedAt = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -282,20 +260,22 @@ class DocumentsRegister extends Service
             '/v1/documents/documents'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['entity_id'] = $entityId;
-        $apiParams['entity_type'] = $entityType;
-        $apiParams['filename'] = $filename;
-        $apiParams['kind'] = $kind;
         $apiParams['byte_size'] = $byteSize;
         $apiParams['content_type'] = $contentType;
         $apiParams['currency'] = $currency;
         $apiParams['delivery_path'] = $deliveryPath;
         $apiParams['due_date'] = $dueDate;
+        $apiParams['entity_id'] = $entityId;
+        $apiParams['entity_type'] = $entityType;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['external_url'] = $externalUrl;
+        $apiParams['filename'] = $filename;
         $apiParams['issued_at'] = $issuedAt;
+        $apiParams['kind'] = $kind;
         $apiParams['metadata'] = $metadata;
         $apiParams['number'] = $number;
         $apiParams['organization_id'] = $organizationId;
@@ -314,13 +294,23 @@ class DocumentsRegister extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -335,10 +325,11 @@ class DocumentsRegister extends Service
      * the reason. The files are not touched.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsEmptyTrash(array $data): array
+    public function documentsDocumentsEmptyTrash(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -346,18 +337,30 @@ class DocumentsRegister extends Service
             '/v1/documents/documents/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -374,10 +377,11 @@ class DocumentsRegister extends Service
      * direction.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsPurge(array $data): array
+    public function documentsDocumentsPurge(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -385,18 +389,30 @@ class DocumentsRegister extends Service
             '/v1/documents/documents/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -418,28 +434,40 @@ class DocumentsRegister extends Service
      * with 409 `in_trash` rather than reviving it.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsDelete(string $id): array
+    public function documentsDocumentsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/documents/documents/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -470,21 +498,29 @@ class DocumentsRegister extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/documents/documents/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -525,19 +561,21 @@ class DocumentsRegister extends Service
      * @param ?string $storageAssetId
      * @param ?float $totalAmount
      * @param ?DocumentVisibility $visibility
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsUpdate(string $id, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $entityId = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $filename = null, ?string $issuedAt = null, ?string $kind = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null): array
+    public function documentsDocumentsUpdate(string $id, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $entityId = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $filename = null, ?string $issuedAt = null, ?string $kind = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/documents/documents/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['byte_size'] = $byteSize;
         $apiParams['content_type'] = $contentType;
         $apiParams['currency'] = $currency;
@@ -581,13 +619,23 @@ class DocumentsRegister extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -619,28 +667,40 @@ class DocumentsRegister extends Service
      * outside the scope is absent from a list and a 404 at its address.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsLink(string $id): array
+    public function documentsDocumentsLink(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/documents/documents/{id}/link'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -654,27 +714,39 @@ class DocumentsRegister extends Service
      * link exactly as it was before it was deleted.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsRestore(string $id): array
+    public function documentsDocumentsRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/documents/documents/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

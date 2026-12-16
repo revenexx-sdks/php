@@ -14,5 +14,6 @@ $pages = new Pages($client);
 
 $result = $pages->pagesTemplateAssignmentsDelete(
     resourceType: '',
-    resourceId: ''
+    resourceId: '',
+    idempotencyKey: '' // optional
 );```

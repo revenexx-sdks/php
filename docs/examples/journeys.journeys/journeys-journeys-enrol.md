@@ -18,5 +18,6 @@ $result = $journeysJourneys->journeysJourneysEnrol(
     data: [], // optional
     email: '', // optional
     key: '', // optional
-    market: '' // optional
+    market: '', // optional
+    idempotencyKey: '' // optional
 );```

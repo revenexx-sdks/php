@@ -13,5 +13,6 @@ $client = (new Client())
 $campaignsAttribution = new CampaignsAttribution($client);
 
 $result = $campaignsAttribution->campaignsAttributionSweep(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

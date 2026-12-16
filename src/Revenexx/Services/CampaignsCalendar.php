@@ -27,7 +27,10 @@ class CampaignsCalendar extends Service
      * automation without an end are `ongoing`. A campaign still in draft inside
      * its window carries `warning: start_missed`; two mails to one audience on
      * one day are a `same_audience_same_day` warning. `sources` says which app
-     * answered.
+     * answered. A SALES USER (a caller the Sales Portal or the Sales Companion
+     * asserts, holding revenexx.campaigns.calendar.read) reads what goes out
+     * only: campaigns, mails, promotions, automations and pages, without drafts,
+     * cancelled or failed mails, tasks, assignees, audience ids and warnings.
      *
      * @param ?string $from
      * @param ?string $to
@@ -48,47 +51,48 @@ class CampaignsCalendar extends Service
             '/v1/campaigns/calendar'
         );
 
+        $apiQuery = [];
+        if (!is_null($from)) {
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
+        }
+        if (!is_null($type)) {
+            Client::appendQuery($apiQuery, 'type', $type, 'form', true, false);
+        }
+        if (!is_null($market)) {
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($ownerId)) {
+            Client::appendQuery($apiQuery, 'owner_id', $ownerId, 'form', true, false);
+        }
+        if (!is_null($campaignId)) {
+            Client::appendQuery($apiQuery, 'campaign_id', $campaignId, 'form', true, false);
+        }
+        if (!is_null($scope)) {
+            Client::appendQuery($apiQuery, 'scope', $scope, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($from)) {
-            $apiParams['from'] = $from;
-        }
-
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
-
-        if (!is_null($type)) {
-            $apiParams['type'] = $type;
-        }
-
-        if (!is_null($market)) {
-            $apiParams['market'] = $market;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($ownerId)) {
-            $apiParams['owner_id'] = $ownerId;
-        }
-
-        if (!is_null($campaignId)) {
-            $apiParams['campaign_id'] = $campaignId;
-        }
-
-        if (!is_null($scope)) {
-            $apiParams['scope'] = $scope;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

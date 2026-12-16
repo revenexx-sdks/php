@@ -18,5 +18,6 @@ $result = $pages->pagesPopupsCreate(
     campaignRef: '', // optional
     metadata: [], // optional
     popup: [], // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 );```

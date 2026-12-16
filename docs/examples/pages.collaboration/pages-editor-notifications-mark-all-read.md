@@ -12,5 +12,6 @@ $client = (new Client())
 
 $pagesCollaboration = new PagesCollaboration($client);
 
-$result = $pagesCollaboration->pagesEditorNotificationsMarkAllRead();
-```
+$result = $pagesCollaboration->pagesEditorNotificationsMarkAllRead(
+    idempotencyKey: '' // optional
+);```

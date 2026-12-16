@@ -17,5 +17,6 @@ $result = $costCenters->costCentersContactLimitsUpdate(
     contactId: '', // optional
     currency: '', // optional
     metadata: [], // optional
-    monetaryLimit: 9.99 // optional
+    monetaryLimit: 9.99, // optional
+    idempotencyKey: '' // optional
 );```

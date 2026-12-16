@@ -26,6 +26,10 @@ final class CustomersOrganizationsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->customersOrganizations = new CustomersOrganizations($this->client);
     }
 
@@ -35,7 +39,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressFormatList(
@@ -50,7 +54,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressFormatGet(
@@ -66,7 +70,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressesList(
@@ -81,7 +85,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressesCreate(
@@ -96,7 +100,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressesDelete(
@@ -112,7 +116,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressesGet(
@@ -128,7 +132,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressesUpdate(
@@ -144,7 +148,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersContactPointsList(
@@ -159,7 +163,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersContactPointsCreate(
@@ -176,7 +180,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersContactPointsDelete(
@@ -192,7 +196,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersContactPointsGet(
@@ -208,7 +212,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersContactPointsUpdate(
@@ -224,7 +228,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersDerivedRefresh(
@@ -239,7 +243,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationMetricsList(
@@ -254,7 +258,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationMetricsFreshness(
@@ -269,7 +273,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationMetricsRefresh(
@@ -284,7 +288,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationMetricsGet(
@@ -300,7 +304,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsList(
@@ -315,7 +319,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsCreate(
@@ -331,7 +335,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsOnboard(
@@ -347,7 +351,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsTrashEmpty(
@@ -362,7 +366,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsDelete(
@@ -378,7 +382,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsGet(
@@ -394,7 +398,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsUpdate(
@@ -410,7 +414,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsBlock(
@@ -427,7 +431,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsCare(
@@ -443,7 +447,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsChangeCredit(
@@ -460,7 +464,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsRestore(
@@ -476,7 +480,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsSetAccountManager(
@@ -493,7 +497,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsSetPrimaryContact(
@@ -510,7 +514,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsUnblockDelivery(
@@ -527,7 +531,7 @@ final class CustomersOrganizationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersOrganizationsUnblockOrder(

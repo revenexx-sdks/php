@@ -13,5 +13,6 @@ $client = (new Client())
 $punchout = new Punchout($client);
 
 $result = $punchout->punchoutSessionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

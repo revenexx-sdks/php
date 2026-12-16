@@ -15,6 +15,10 @@ final class CampaignsBudgetsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->campaignsBudgets = new CampaignsBudgets($this->client);
     }
 
@@ -24,7 +28,7 @@ final class CampaignsBudgetsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsBudgets->campaignsBudgetsList(
@@ -39,7 +43,7 @@ final class CampaignsBudgetsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsBudgets->campaignsBudgetsCreate(
@@ -58,7 +62,7 @@ final class CampaignsBudgetsTest extends TestCase
             "status" => "deleted");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsBudgets->campaignsBudgetsDelete(
@@ -74,7 +78,7 @@ final class CampaignsBudgetsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsBudgets->campaignsBudgetsGet(
@@ -90,7 +94,7 @@ final class CampaignsBudgetsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsBudgets->campaignsBudgetsUpdate(

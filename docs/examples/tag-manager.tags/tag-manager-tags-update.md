@@ -28,5 +28,6 @@ $result = $tagManagerTags->tagManagerTagsUpdate(
     purposeCode: '', // optional
     registryKey: '', // optional
     scriptUrl: '', // optional
-    vendorCode: '' // optional
+    vendorCode: '', // optional
+    idempotencyKey: '' // optional
 );```

@@ -74,5 +74,6 @@ $campaignsAssets = new CampaignsAssets($client);
 
 $result = $campaignsAssets->campaignsAssetsDetach(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

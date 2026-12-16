@@ -12,5 +12,6 @@ $client = (new Client())
 
 $channels = new Channels($client);
 
-$result = $channels->channelsDefaults();
-```
+$result = $channels->channelsDefaults(
+    idempotencyKey: '' // optional
+);```

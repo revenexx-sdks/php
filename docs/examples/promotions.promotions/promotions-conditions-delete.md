@@ -13,5 +13,6 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsConditionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

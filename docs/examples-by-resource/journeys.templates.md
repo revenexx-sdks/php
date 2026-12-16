@@ -50,7 +50,8 @@ $client = (new Client())
 $journeysTemplates = new JourneysTemplates($client);
 
 $result = $journeysTemplates->journeysTemplatesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-templates-ensure
@@ -72,7 +73,8 @@ $client = (new Client())
 $journeysTemplates = new JourneysTemplates($client);
 
 $result = $journeysTemplates->journeysTemplatesEnsure(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-templates-copy
@@ -96,7 +98,8 @@ $journeysTemplates = new JourneysTemplates($client);
 $result = $journeysTemplates->journeysTemplatesCopy(
     code: '',
     campaignRef: '', // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-templates-get

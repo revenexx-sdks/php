@@ -14,5 +14,6 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementPendingApprovalsApprove(
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 );```

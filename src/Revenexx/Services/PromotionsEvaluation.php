@@ -34,10 +34,11 @@ class PromotionsEvaluation extends Service
      * @param ?float $shipping
      * @param ?float $subtotal
      * @param ?bool $taxIncluded
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEvaluationAvailable(string $currency, ?string $channel = null, ?string $contactId = null, ?int $itemCount = null, ?array $lines = null, ?string $market = null, ?string $organizationId = null, ?float $paymentFee = null, ?int $precision = null, ?string $rounding = null, ?float $shipping = null, ?float $subtotal = null, ?bool $taxIncluded = null): array
+    public function promotionsEvaluationAvailable(string $currency, ?string $channel = null, ?string $contactId = null, ?int $itemCount = null, ?array $lines = null, ?string $market = null, ?string $organizationId = null, ?float $paymentFee = null, ?int $precision = null, ?string $rounding = null, ?float $shipping = null, ?float $subtotal = null, ?bool $taxIncluded = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -45,8 +46,9 @@ class PromotionsEvaluation extends Service
             '/v1/promotions/available'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['currency'] = $currency;
 
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
@@ -55,6 +57,7 @@ class PromotionsEvaluation extends Service
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
+        $apiParams['currency'] = $currency;
 
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
@@ -98,13 +101,23 @@ class PromotionsEvaluation extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -116,16 +129,19 @@ class PromotionsEvaluation extends Service
      *
      * @param string $code
      * @param ?string $contactId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEvaluationCheckCode(string $code, ?string $contactId = null): array
+    public function promotionsEvaluationCheckCode(string $code, ?string $contactId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/promotions/codes/check'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['code'] = $code;
@@ -136,13 +152,23 @@ class PromotionsEvaluation extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -170,10 +196,11 @@ class PromotionsEvaluation extends Service
      * @param ?float $shipping
      * @param ?float $subtotal
      * @param ?bool $taxIncluded
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEvaluationEvaluate(string $currency, ?string $channel = null, ?array $codes = null, ?string $contactId = null, ?int $itemCount = null, ?array $lines = null, ?string $market = null, ?string $organizationId = null, ?float $paymentFee = null, ?int $precision = null, ?array $previewPromotionIds = null, ?string $rounding = null, ?float $shipping = null, ?float $subtotal = null, ?bool $taxIncluded = null): array
+    public function promotionsEvaluationEvaluate(string $currency, ?string $channel = null, ?array $codes = null, ?string $contactId = null, ?int $itemCount = null, ?array $lines = null, ?string $market = null, ?string $organizationId = null, ?float $paymentFee = null, ?int $precision = null, ?array $previewPromotionIds = null, ?string $rounding = null, ?float $shipping = null, ?float $subtotal = null, ?bool $taxIncluded = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -181,8 +208,9 @@ class PromotionsEvaluation extends Service
             '/v1/promotions/evaluate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['currency'] = $currency;
 
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
@@ -195,6 +223,7 @@ class PromotionsEvaluation extends Service
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
+        $apiParams['currency'] = $currency;
 
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
@@ -242,13 +271,23 @@ class PromotionsEvaluation extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -276,24 +315,31 @@ class PromotionsEvaluation extends Service
             '/v1/promotions/products'
         );
 
+        $apiQuery = [];
+        if (!is_null($skus)) {
+            Client::appendQuery($apiQuery, 'skus', $skus, 'form', true, false);
+        }
+        if (!is_null($productIds)) {
+            Client::appendQuery($apiQuery, 'product_ids', $productIds, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($skus)) {
-            $apiParams['skus'] = $skus;
-        }
-
-        if (!is_null($productIds)) {
-            $apiParams['product_ids'] = $productIds;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -313,16 +359,25 @@ class PromotionsEvaluation extends Service
             '/v1/promotions/vocabularies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -334,20 +389,28 @@ class PromotionsEvaluation extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [(string) $name],
+            [\rawurlencode(Client::simpleValue($name, false, false))],
             '/v1/promotions/vocabularies/{name}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

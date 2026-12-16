@@ -132,7 +132,8 @@ $result = $productsCategories->productsCategoriesCreate(
             'de' => 'Akku-Bohrschrauber für Werkstatt und Baustelle.'
         ],
         'seo_title' => 'Cordless drills'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-categories-rules-recompute-all
@@ -154,7 +155,8 @@ $client = (new Client())
 $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsCategoriesRulesRecomputeAll(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## products-categories-empty-trash
@@ -175,8 +177,9 @@ $client = (new Client())
 
 $productsCategories = new ProductsCategories($client);
 
-$result = $productsCategories->productsCategoriesEmptyTrash();
-```
+$result = $productsCategories->productsCategoriesEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## products-categories-products
 
@@ -225,7 +228,8 @@ $productsCategories = new ProductsCategories($client);
 $result = $productsCategories->productsCategoriesRulesPreview(
     categoryId: '',
     conditions: [],
-    ruleMatch: CategoryRuleMatch::ALL() // optional
+    ruleMatch: CategoryRuleMatch::ALL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-categories-rules-recompute
@@ -248,7 +252,8 @@ $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsCategoriesRulesRecompute(
     categoryId: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-categories-delete
@@ -270,7 +275,8 @@ $client = (new Client())
 $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsCategoriesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-categories-get
@@ -372,7 +378,8 @@ $result = $productsCategories->productsCategoriesUpdate(
             'de' => 'Akku-Bohrschrauber für Werkstatt und Baustelle.'
         ],
         'seo_title' => 'Cordless drills'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-categories-restore
@@ -394,7 +401,8 @@ $client = (new Client())
 $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsCategoriesRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-categories-list
@@ -452,7 +460,8 @@ $result = $productsCategories->productsProductCategoriesCreate(
     categoryId: '',
     productId: '',
     position: 1, // optional
-    source: ProductCategoriesSource::MANUAL() // optional
+    source: ProductCategoriesSource::MANUAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-categories-delete
@@ -474,7 +483,8 @@ $client = (new Client())
 $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsProductCategoriesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-categories-get
@@ -523,7 +533,8 @@ $result = $productsCategories->productsProductCategoriesUpdate(
     categoryId: '', // optional
     position: 1, // optional
     productId: '', // optional
-    source: ProductCategoriesSource::MANUAL() // optional
+    source: ProductCategoriesSource::MANUAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-categories-assign
@@ -547,5 +558,6 @@ $productsCategories = new ProductsCategories($client);
 $result = $productsCategories->productsCategoriesAssign(
     id: '',
     categoryId: '',
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```

@@ -39,60 +39,58 @@ class CampaignsSpend extends Service
             '/v1/campaigns/spend'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($campaignId)) {
+            Client::appendQuery($apiQuery, 'campaign_id', $campaignId, 'form', true, false);
+        }
+        if (!is_null($budgetId)) {
+            Client::appendQuery($apiQuery, 'budget_id', $budgetId, 'form', true, false);
+        }
+        if (!is_null($platform)) {
+            Client::appendQuery($apiQuery, 'platform', $platform, 'form', true, false);
+        }
+        if (!is_null($spendDate)) {
+            Client::appendQuery($apiQuery, 'spend_date', $spendDate, 'form', true, false);
+        }
+        if (!is_null($currency)) {
+            Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
+        }
+        if (!is_null($impressions)) {
+            Client::appendQuery($apiQuery, 'impressions', $impressions, 'form', true, false);
+        }
+        if (!is_null($clicks)) {
+            Client::appendQuery($apiQuery, 'clicks', $clicks, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($campaignId)) {
-            $apiParams['campaign_id'] = $campaignId;
-        }
-
-        if (!is_null($budgetId)) {
-            $apiParams['budget_id'] = $budgetId;
-        }
-
-        if (!is_null($platform)) {
-            $apiParams['platform'] = $platform;
-        }
-
-        if (!is_null($spendDate)) {
-            $apiParams['spend_date'] = $spendDate;
-        }
-
-        if (!is_null($currency)) {
-            $apiParams['currency'] = $currency;
-        }
-
-        if (!is_null($impressions)) {
-            $apiParams['impressions'] = $impressions;
-        }
-
-        if (!is_null($clicks)) {
-            $apiParams['clicks'] = $clicks;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -100,10 +98,11 @@ class CampaignsSpend extends Service
      * budget line, created on first use; booking a day again replaces it.
      *
      * @param array $rows
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsSpendImport(array $rows): array
+    public function campaignsSpendImport(array $rows, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -111,18 +110,30 @@ class CampaignsSpend extends Service
             '/v1/campaigns/spend'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['rows'] = $rows;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -134,20 +145,28 @@ class CampaignsSpend extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/campaigns/spend/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -18,5 +18,6 @@ $result = $campaignsCampaigns->campaignsCampaignsLinks(
     url: '',
     content: '', // optional
     source: '', // optional
-    term: '' // optional
+    term: '', // optional
+    idempotencyKey: '' // optional
 );```

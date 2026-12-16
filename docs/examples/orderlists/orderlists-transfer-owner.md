@@ -14,5 +14,6 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsTransferOwner(
     id: '',
-    ownerId: ''
+    ownerId: '',
+    idempotencyKey: '' // optional
 );```

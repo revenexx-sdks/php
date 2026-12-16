@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthEnrol(
-    enrolment: ''
+    enrolment: '',
+    idempotencyKey: '' // optional
 );```

@@ -66,7 +66,7 @@ $reviewsReviews = new ReviewsReviews($client);
 
 $result = $reviewsReviews->reviewsReviewsCreate(
     productId: '',
-    rating: 1,
+    rating: '1',
     authorFirstName: '', // optional
     authorLastName: '', // optional
     body: '', // optional
@@ -83,7 +83,8 @@ $result = $reviewsReviews->reviewsReviewsCreate(
     sourceData: [], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     state: ReviewsReviewsCreateState::PENDING(), // optional
-    title: '' // optional
+    title: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-reviews-backfill-products
@@ -106,7 +107,8 @@ $reviewsReviews = new ReviewsReviews($client);
 
 $result = $reviewsReviews->reviewsReviewsBackfillProducts(
     after: '', // optional
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-reviews-empty-trash
@@ -127,8 +129,9 @@ $client = (new Client())
 
 $reviewsReviews = new ReviewsReviews($client);
 
-$result = $reviewsReviews->reviewsReviewsEmptyTrash();
-```
+$result = $reviewsReviews->reviewsReviewsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## reviews-reviews-purge
 
@@ -148,8 +151,9 @@ $client = (new Client())
 
 $reviewsReviews = new ReviewsReviews($client);
 
-$result = $reviewsReviews->reviewsReviewsPurge();
-```
+$result = $reviewsReviews->reviewsReviewsPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## reviews-reviews-delete
 
@@ -170,7 +174,8 @@ $client = (new Client())
 $reviewsReviews = new ReviewsReviews($client);
 
 $result = $reviewsReviews->reviewsReviewsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-reviews-get
@@ -214,5 +219,6 @@ $client = (new Client())
 $reviewsReviews = new ReviewsReviews($client);
 
 $result = $reviewsReviews->reviewsReviewsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

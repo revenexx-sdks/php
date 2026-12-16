@@ -45,5 +45,6 @@ $result = $forms->formsUpdate(
     name: 'Price request', // optional
     settings: [], // optional
     slug: 'price-request', // optional
-    status: FormStatus::DRAFT() // optional
+    status: FormStatus::DRAFT(), // optional
+    idempotencyKey: '' // optional
 );```

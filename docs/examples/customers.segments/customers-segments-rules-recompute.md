@@ -14,5 +14,6 @@ $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentsRulesRecompute(
     segmentId: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```

@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PagesDelivery;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,5 +16,6 @@ $pagesDelivery = new PagesDelivery($client);
 $result = $pagesDelivery->pagesDeliveryMenus(
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    site: PageSite::SHOP() // optional
 );```

@@ -28,5 +28,6 @@ $result = $documentsKinds->documentsKindsCreate(
         'en' => 'Invoice'
     ], // optional
     position: 0, // optional
-    tone: DocumentKindTone::INFO() // optional
+    tone: DocumentKindTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```

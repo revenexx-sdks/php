@@ -71,5 +71,6 @@ $result = $productsCategories->productsCategoriesUpdate(
             'de' => 'Akku-Bohrschrauber für Werkstatt und Baustelle.'
         ],
         'seo_title' => 'Cordless drills'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

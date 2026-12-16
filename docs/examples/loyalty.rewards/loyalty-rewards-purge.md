@@ -12,5 +12,6 @@ $client = (new Client())
 
 $loyaltyRewards = new LoyaltyRewards($client);
 
-$result = $loyaltyRewards->loyaltyRewardsPurge();
-```
+$result = $loyaltyRewards->loyaltyRewardsPurge(
+    idempotencyKey: '' // optional
+);```

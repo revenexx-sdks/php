@@ -14,5 +14,6 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementBudgetReleasesSettle(
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 );```

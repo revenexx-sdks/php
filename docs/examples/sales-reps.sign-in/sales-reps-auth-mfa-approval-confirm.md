@@ -14,5 +14,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaApprovalConfirm(
     requestId: '',
-    sessionSecret: ''
+    sessionSecret: '',
+    idempotencyKey: '' // optional
 );```

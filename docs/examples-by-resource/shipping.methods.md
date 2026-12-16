@@ -99,7 +99,8 @@ $result = $shippingMethods->shippingMethodsCreate(
         'system' => 'business-central'
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    taxClass: 'reduced' // optional
+    taxClass: 'reduced', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-methods-defaults
@@ -120,8 +121,9 @@ $client = (new Client())
 
 $shippingMethods = new ShippingMethods($client);
 
-$result = $shippingMethods->shippingMethodsDefaults();
-```
+$result = $shippingMethods->shippingMethodsDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## shipping-methods-delete
 
@@ -142,7 +144,8 @@ $client = (new Client())
 $shippingMethods = new ShippingMethods($client);
 
 $result = $shippingMethods->shippingMethodsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-methods-get
@@ -235,7 +238,8 @@ $result = $shippingMethods->shippingMethodsUpdate(
         'system' => 'business-central'
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    taxClass: 'reduced' // optional
+    taxClass: 'reduced', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-tiers-list
@@ -286,7 +290,8 @@ $result = $shippingMethods->shippingTiersCreate(
     methodId: '',
     fromValue: 10, // optional
     position: 1, // optional
-    price: 6.9 // optional
+    price: 6.9, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-tiers-replace
@@ -309,7 +314,8 @@ $shippingMethods = new ShippingMethods($client);
 
 $result = $shippingMethods->shippingTiersReplace(
     methodId: '',
-    tiers: []
+    tiers: [],
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-tiers-ladder
@@ -337,7 +343,8 @@ $result = $shippingMethods->shippingTiersLadder(
     toValue: 30,
     fromValue: 0, // optional
     replace: true, // optional
-    stepPrice: 2 // optional
+    stepPrice: 2, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-tiers-delete
@@ -360,7 +367,8 @@ $shippingMethods = new ShippingMethods($client);
 
 $result = $shippingMethods->shippingTiersDelete(
     methodId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-tiers-get
@@ -409,7 +417,8 @@ $result = $shippingMethods->shippingTiersUpdate(
     id: '',
     fromValue: 10, // optional
     position: 1, // optional
-    price: 6.9 // optional
+    price: 6.9, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-rates
@@ -443,7 +452,8 @@ $result = $shippingMethods->shippingRates(
     orderValueNet: 109.16, // optional
     quantity: 3, // optional
     weight: 12.5, // optional
-    weightUnit: 'kg' // optional
+    weightUnit: 'kg', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-tax-classes-usage

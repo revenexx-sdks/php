@@ -13,5 +13,6 @@ $client = (new Client())
 $customers = new Customers($client);
 
 $result = $customers->customersAuthOtp(
-    email: 'einkauf@example.com'
+    email: 'einkauf@example.com',
+    idempotencyKey: '' // optional
 );```

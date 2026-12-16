@@ -124,7 +124,8 @@ $result = $productsAssets->productsAssetsCreate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     storageAssetId: 'ast_01J8ZQ0000000000000000', // optional
     trashBatch: '', // optional
-    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.' // optional
+    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-assets-empty-trash
@@ -145,8 +146,9 @@ $client = (new Client())
 
 $productsAssets = new ProductsAssets($client);
 
-$result = $productsAssets->productsAssetsEmptyTrash();
-```
+$result = $productsAssets->productsAssetsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## products-assets-delete
 
@@ -167,7 +169,8 @@ $client = (new Client())
 $productsAssets = new ProductsAssets($client);
 
 $result = $productsAssets->productsAssetsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-assets-get
@@ -258,7 +261,8 @@ $result = $productsAssets->productsAssetsUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     storageAssetId: 'ast_01J8ZQ0000000000000000', // optional
     trashBatch: '', // optional
-    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.' // optional
+    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-assets-restore
@@ -280,7 +284,8 @@ $client = (new Client())
 $productsAssets = new ProductsAssets($client);
 
 $result = $productsAssets->productsAssetsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-assets-usage

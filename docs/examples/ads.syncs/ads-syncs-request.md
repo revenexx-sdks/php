@@ -14,5 +14,6 @@ $adsSyncs = new AdsSyncs($client);
 
 $result = $adsSyncs->adsSyncsRequest(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

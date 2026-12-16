@@ -17,5 +17,6 @@ $result = $promotionsPromotions->promotionsPromotionsEnd(
     id: '',
     at: '2026-01-01T12:00:00Z', // optional
     honourReservations: true, // optional
-    when: When::NOW() // optional
+    when: When::NOW(), // optional
+    idempotencyKey: '' // optional
 );```

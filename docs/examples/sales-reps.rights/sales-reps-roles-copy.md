@@ -15,5 +15,6 @@ $salesRepsRights = new SalesRepsRights($client);
 $result = $salesRepsRights->salesRepsRolesCopy(
     id: '',
     title: 'Field sales',
-    key: 'field_sales' // optional
+    key: 'field_sales', // optional
+    idempotencyKey: '' // optional
 );```

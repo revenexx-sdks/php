@@ -31,7 +31,8 @@ $result = $promotionsEvaluation->promotionsEvaluationAvailable(
     rounding: '', // optional
     shipping: 9.99, // optional
     subtotal: 9.99, // optional
-    taxIncluded: true // optional
+    taxIncluded: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-evaluation-check-code
@@ -54,7 +55,8 @@ $promotionsEvaluation = new PromotionsEvaluation($client);
 
 $result = $promotionsEvaluation->promotionsEvaluationCheckCode(
     code: '',
-    contactId: '' // optional
+    contactId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-evaluation-evaluate
@@ -90,7 +92,8 @@ $result = $promotionsEvaluation->promotionsEvaluationEvaluate(
     rounding: '', // optional
     shipping: 9.99, // optional
     subtotal: 9.99, // optional
-    taxIncluded: true // optional
+    taxIncluded: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-evaluation-products

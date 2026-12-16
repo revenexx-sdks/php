@@ -14,5 +14,6 @@ $loyaltyMemberships = new LoyaltyMemberships($client);
 
 $result = $loyaltyMemberships->loyaltyMembershipsReferralCode(
     id: '',
-    contactId: '' // optional
+    contactId: '', // optional
+    idempotencyKey: '' // optional
 );```

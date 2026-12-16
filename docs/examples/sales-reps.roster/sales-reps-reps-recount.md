@@ -12,5 +12,6 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsRecount();
-```
+$result = $salesRepsRoster->salesRepsRepsRecount(
+    idempotencyKey: '' // optional
+);```

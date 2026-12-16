@@ -17,5 +17,6 @@ $result = $orders->ordersReturnsReject(
     id: '',
     rid: '',
     reason: 'Returned outside the agreed window', // optional
-    resolution: OrderReturnRefusal::WEARANDTEAR() // optional
+    resolution: OrderReturnRefusal::WEARANDTEAR(), // optional
+    idempotencyKey: '' // optional
 );```

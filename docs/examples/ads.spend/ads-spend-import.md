@@ -13,5 +13,6 @@ $client = (new Client())
 $adsSpend = new AdsSpend($client);
 
 $result = $adsSpend->adsSpendImport(
-    rows: []
+    rows: [],
+    idempotencyKey: '' // optional
 );```

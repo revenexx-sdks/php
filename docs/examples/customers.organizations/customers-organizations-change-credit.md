@@ -19,5 +19,6 @@ $result = $customersOrganizations->customersOrganizationsChangeCredit(
     reason: CustomersOrganizationsChangeCreditReason::RATINGCHANGED(),
     creditLimit: 9.99, // optional
     creditLimitMode: CreditLimitMode::UNSET(), // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```

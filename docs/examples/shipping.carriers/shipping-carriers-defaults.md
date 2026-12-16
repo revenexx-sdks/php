@@ -12,5 +12,6 @@ $client = (new Client())
 
 $shippingCarriers = new ShippingCarriers($client);
 
-$result = $shippingCarriers->shippingCarriersDefaults();
-```
+$result = $shippingCarriers->shippingCarriersDefaults(
+    idempotencyKey: '' // optional
+);```

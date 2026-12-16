@@ -93,176 +93,145 @@ class ProductsManufacturers extends Service
             '/v1/products/manufacturers'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($aliases)) {
+            Client::appendQuery($apiQuery, 'aliases', $aliases, 'form', true, false);
+        }
+        if (!is_null($descriptions)) {
+            Client::appendQuery($apiQuery, 'descriptions', $descriptions, 'form', true, false);
+        }
+        if (!is_null($logo)) {
+            Client::appendQuery($apiQuery, 'logo', $logo, 'form', true, false);
+        }
+        if (!is_null($website)) {
+            Client::appendQuery($apiQuery, 'website', $website, 'form', true, false);
+        }
+        if (!is_null($legalName)) {
+            Client::appendQuery($apiQuery, 'legal_name', $legalName, 'form', true, false);
+        }
+        if (!is_null($street)) {
+            Client::appendQuery($apiQuery, 'street', $street, 'form', true, false);
+        }
+        if (!is_null($postalCode)) {
+            Client::appendQuery($apiQuery, 'postal_code', $postalCode, 'form', true, false);
+        }
+        if (!is_null($city)) {
+            Client::appendQuery($apiQuery, 'city', $city, 'form', true, false);
+        }
+        if (!is_null($country)) {
+            Client::appendQuery($apiQuery, 'country', $country, 'form', true, false);
+        }
+        if (!is_null($email)) {
+            Client::appendQuery($apiQuery, 'email', $email, 'form', true, false);
+        }
+        if (!is_null($eeaResponsibleName)) {
+            Client::appendQuery($apiQuery, 'eea_responsible_name', $eeaResponsibleName, 'form', true, false);
+        }
+        if (!is_null($eeaResponsibleStreet)) {
+            Client::appendQuery($apiQuery, 'eea_responsible_street', $eeaResponsibleStreet, 'form', true, false);
+        }
+        if (!is_null($eeaResponsiblePostalCode)) {
+            Client::appendQuery($apiQuery, 'eea_responsible_postal_code', $eeaResponsiblePostalCode, 'form', true, false);
+        }
+        if (!is_null($eeaResponsibleCity)) {
+            Client::appendQuery($apiQuery, 'eea_responsible_city', $eeaResponsibleCity, 'form', true, false);
+        }
+        if (!is_null($eeaResponsibleCountry)) {
+            Client::appendQuery($apiQuery, 'eea_responsible_country', $eeaResponsibleCountry, 'form', true, false);
+        }
+        if (!is_null($eeaResponsibleEmail)) {
+            Client::appendQuery($apiQuery, 'eea_responsible_email', $eeaResponsibleEmail, 'form', true, false);
+        }
+        if (!is_null($postalAddress)) {
+            Client::appendQuery($apiQuery, 'postal_address', $postalAddress, 'form', true, false);
+        }
+        if (!is_null($eeaResponsibleAddress)) {
+            Client::appendQuery($apiQuery, 'eea_responsible_address', $eeaResponsibleAddress, 'form', true, false);
+        }
+        if (!is_null($gpsrComplete)) {
+            Client::appendQuery($apiQuery, 'gpsr_complete', $gpsrComplete, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($externalRefs)) {
+            Client::appendQuery($apiQuery, 'external_refs', $externalRefs, 'form', true, false);
+        }
+        if (!is_null($sourceSyncedAt)) {
+            Client::appendQuery($apiQuery, 'source_synced_at', $sourceSyncedAt, 'form', true, false);
+        }
+        if (!is_null($sourceData)) {
+            Client::appendQuery($apiQuery, 'source_data', $sourceData, 'form', true, false);
+        }
+        if (!is_null($metadata)) {
+            Client::appendQuery($apiQuery, 'metadata', $metadata, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+        if (!is_null($deletedAt)) {
+            Client::appendQuery($apiQuery, 'deleted_at', $deletedAt, 'form', true, false);
+        }
+        if (!is_null($deletedBy)) {
+            Client::appendQuery($apiQuery, 'deleted_by', $deletedBy, 'form', true, false);
+        }
+        if (!is_null($deletedById)) {
+            Client::appendQuery($apiQuery, 'deleted_by_id', $deletedById, 'form', true, false);
+        }
+        if (!is_null($trashBatch)) {
+            Client::appendQuery($apiQuery, 'trash_batch', $trashBatch, 'form', true, false);
+        }
+        if (!is_null($purgeAt)) {
+            Client::appendQuery($apiQuery, 'purge_at', $purgeAt, 'form', true, false);
+        }
+        if (!is_null($purgeBlockedReason)) {
+            Client::appendQuery($apiQuery, 'purge_blocked_reason', $purgeBlockedReason, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($aliases)) {
-            $apiParams['aliases'] = $aliases;
-        }
-
-        if (!is_null($descriptions)) {
-            $apiParams['descriptions'] = $descriptions;
-        }
-
-        if (!is_null($logo)) {
-            $apiParams['logo'] = $logo;
-        }
-
-        if (!is_null($website)) {
-            $apiParams['website'] = $website;
-        }
-
-        if (!is_null($legalName)) {
-            $apiParams['legal_name'] = $legalName;
-        }
-
-        if (!is_null($street)) {
-            $apiParams['street'] = $street;
-        }
-
-        if (!is_null($postalCode)) {
-            $apiParams['postal_code'] = $postalCode;
-        }
-
-        if (!is_null($city)) {
-            $apiParams['city'] = $city;
-        }
-
-        if (!is_null($country)) {
-            $apiParams['country'] = $country;
-        }
-
-        if (!is_null($email)) {
-            $apiParams['email'] = $email;
-        }
-
-        if (!is_null($eeaResponsibleName)) {
-            $apiParams['eea_responsible_name'] = $eeaResponsibleName;
-        }
-
-        if (!is_null($eeaResponsibleStreet)) {
-            $apiParams['eea_responsible_street'] = $eeaResponsibleStreet;
-        }
-
-        if (!is_null($eeaResponsiblePostalCode)) {
-            $apiParams['eea_responsible_postal_code'] = $eeaResponsiblePostalCode;
-        }
-
-        if (!is_null($eeaResponsibleCity)) {
-            $apiParams['eea_responsible_city'] = $eeaResponsibleCity;
-        }
-
-        if (!is_null($eeaResponsibleCountry)) {
-            $apiParams['eea_responsible_country'] = $eeaResponsibleCountry;
-        }
-
-        if (!is_null($eeaResponsibleEmail)) {
-            $apiParams['eea_responsible_email'] = $eeaResponsibleEmail;
-        }
-
-        if (!is_null($postalAddress)) {
-            $apiParams['postal_address'] = $postalAddress;
-        }
-
-        if (!is_null($eeaResponsibleAddress)) {
-            $apiParams['eea_responsible_address'] = $eeaResponsibleAddress;
-        }
-
-        if (!is_null($gpsrComplete)) {
-            $apiParams['gpsr_complete'] = $gpsrComplete;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($externalRefs)) {
-            $apiParams['external_refs'] = $externalRefs;
-        }
-
-        if (!is_null($sourceSyncedAt)) {
-            $apiParams['source_synced_at'] = $sourceSyncedAt;
-        }
-
-        if (!is_null($sourceData)) {
-            $apiParams['source_data'] = $sourceData;
-        }
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
-        if (!is_null($deletedAt)) {
-            $apiParams['deleted_at'] = $deletedAt;
-        }
-
-        if (!is_null($deletedBy)) {
-            $apiParams['deleted_by'] = $deletedBy;
-        }
-
-        if (!is_null($deletedById)) {
-            $apiParams['deleted_by_id'] = $deletedById;
-        }
-
-        if (!is_null($trashBatch)) {
-            $apiParams['trash_batch'] = $trashBatch;
-        }
-
-        if (!is_null($purgeAt)) {
-            $apiParams['purge_at'] = $purgeAt;
-        }
-
-        if (!is_null($purgeBlockedReason)) {
-            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -289,13 +258,13 @@ class ProductsManufacturers extends Service
      * @param ?string $country
      * @param string $name
      * @param ?bool $active
-     * @param ?array $aliases
+     * @param ?mixed $aliases
      * @param ?string $city
      * @param ?string $deletedAt
      * @param ?string $deletedBy
      * @param ?string $deletedById
-     * @param ?array $descriptions
-     * @param ?array $eeaResponsibleAddress
+     * @param ?mixed $descriptions
+     * @param ?mixed $eeaResponsibleAddress
      * @param ?string $eeaResponsibleCity
      * @param ?string $eeaResponsibleCountry
      * @param ?string $eeaResponsibleEmail
@@ -304,23 +273,24 @@ class ProductsManufacturers extends Service
      * @param ?string $eeaResponsibleStreet
      * @param ?string $email
      * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param ?mixed $externalRefs
      * @param ?string $legalName
      * @param ?string $logo
-     * @param ?array $metadata
-     * @param ?array $postalAddress
+     * @param ?mixed $metadata
+     * @param ?mixed $postalAddress
      * @param ?string $postalCode
      * @param ?string $purgeAt
      * @param ?string $purgeBlockedReason
-     * @param ?array $sourceData
+     * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $street
      * @param ?string $trashBatch
      * @param ?string $website
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersCreate(string $code, ?string $country, string $name, ?bool $active = null, ?array $aliases = null, ?string $city = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?array $descriptions = null, ?array $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?string $legalName = null, ?string $logo = null, ?array $metadata = null, ?array $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null): array
+    public function productsManufacturersCreate(string $code, ?string $country, string $name, ?bool $active = null, mixed $aliases = null, ?string $city = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, mixed $descriptions = null, mixed $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, mixed $externalRefs = null, ?string $legalName = null, ?string $logo = null, mixed $metadata = null, mixed $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -328,16 +298,17 @@ class ProductsManufacturers extends Service
             '/v1/products/manufacturers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['country'] = $country;
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['aliases'] = $aliases;
         $apiParams['city'] = $city;
+        $apiParams['code'] = $code;
+        $apiParams['country'] = $country;
         $apiParams['deleted_at'] = $deletedAt;
         $apiParams['deleted_by'] = $deletedBy;
         $apiParams['deleted_by_id'] = $deletedById;
@@ -355,6 +326,7 @@ class ProductsManufacturers extends Service
         $apiParams['legal_name'] = $legalName;
         $apiParams['logo'] = $logo;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
         $apiParams['postal_address'] = $postalAddress;
         $apiParams['postal_code'] = $postalCode;
         $apiParams['purge_at'] = $purgeAt;
@@ -367,13 +339,23 @@ class ProductsManufacturers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -402,16 +384,19 @@ class ProductsManufacturers extends Service
      *
      * @param ?string $cursor
      * @param ?bool $dryRun
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersMigrate(?string $cursor = null, ?bool $dryRun = null): array
+    public function productsManufacturersMigrate(?string $cursor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/products/manufacturers/migrate'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['cursor'] = $cursor;
@@ -422,13 +407,23 @@ class ProductsManufacturers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -447,10 +442,11 @@ class ProductsManufacturers extends Service
      *
      * @param string $name
      * @param ?array $postalAddress
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersResolve(string $name, ?array $postalAddress = null): array
+    public function productsManufacturersResolve(string $name, ?array $postalAddress = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -458,19 +454,31 @@ class ProductsManufacturers extends Service
             '/v1/products/manufacturers/resolve'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['name'] = $name;
         $apiParams['postal_address'] = $postalAddress;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -479,10 +487,11 @@ class ProductsManufacturers extends Service
      * held is reported with its reason and the rest go on; `more` says another
      * call has work left. Refused with 403 for a storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersEmptyTrash(): array
+    public function productsManufacturersEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -490,16 +499,28 @@ class ProductsManufacturers extends Service
             '/v1/products/manufacturers/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -522,28 +543,40 @@ class ProductsManufacturers extends Service
      * An id no manufacturer of this tenant carries answers 404.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersDelete(string $id): array
+    public function productsManufacturersDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -578,21 +611,29 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -618,15 +659,15 @@ class ProductsManufacturers extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?array $aliases
+     * @param ?mixed $aliases
      * @param ?string $city
      * @param ?string $code
      * @param ?string $country
      * @param ?string $deletedAt
      * @param ?string $deletedBy
      * @param ?string $deletedById
-     * @param ?array $descriptions
-     * @param ?array $eeaResponsibleAddress
+     * @param ?mixed $descriptions
+     * @param ?mixed $eeaResponsibleAddress
      * @param ?string $eeaResponsibleCity
      * @param ?string $eeaResponsibleCountry
      * @param ?string $eeaResponsibleEmail
@@ -635,33 +676,35 @@ class ProductsManufacturers extends Service
      * @param ?string $eeaResponsibleStreet
      * @param ?string $email
      * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param ?mixed $externalRefs
      * @param ?string $legalName
      * @param ?string $logo
-     * @param ?array $metadata
+     * @param ?mixed $metadata
      * @param ?string $name
-     * @param ?array $postalAddress
+     * @param ?mixed $postalAddress
      * @param ?string $postalCode
      * @param ?string $purgeAt
      * @param ?string $purgeBlockedReason
-     * @param ?array $sourceData
+     * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $street
      * @param ?string $trashBatch
      * @param ?string $website
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersUpdate(string $id, ?bool $active = null, ?array $aliases = null, ?string $city = null, ?string $code = null, ?string $country = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?array $descriptions = null, ?array $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?string $legalName = null, ?string $logo = null, ?array $metadata = null, ?string $name = null, ?array $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null): array
+    public function productsManufacturersUpdate(string $id, ?bool $active = null, mixed $aliases = null, ?string $city = null, ?string $code = null, ?string $country = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, mixed $descriptions = null, mixed $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, mixed $externalRefs = null, ?string $legalName = null, ?string $logo = null, mixed $metadata = null, ?string $name = null, mixed $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -706,13 +749,23 @@ class ProductsManufacturers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -735,21 +788,29 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}/gpsr'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -760,28 +821,40 @@ class ProductsManufacturers extends Service
      * product's media, may still show it.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersLogoRemove(string $id): array
+    public function productsManufacturersLogoRemove(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}/logo'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -796,19 +869,21 @@ class ProductsManufacturers extends Service
      * @param string $id
      * @param ?string $assetId
      * @param ?string $xpath
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersLogoSet(string $id, ?string $assetId = null, ?string $xpath = null): array
+    public function productsManufacturersLogoSet(string $id, ?string $assetId = null, ?string $xpath = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}/logo'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($assetId)) {
             $apiParams['asset_id'] = $assetId;
@@ -820,13 +895,23 @@ class ProductsManufacturers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -867,34 +952,46 @@ class ProductsManufacturers extends Service
      * @param string $id
      * @param array $from
      * @param ?bool $dryRun
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersMerge(string $id, array $from, ?bool $dryRun = null): array
+    public function productsManufacturersMerge(string $id, array $from, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}/merge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['from'] = $from;
 
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
+        $apiParams['from'] = $from;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -917,33 +1014,38 @@ class ProductsManufacturers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}/products'
         );
 
-        $apiParams = [];
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
         }
-
         if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
         }
 
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -955,27 +1057,39 @@ class ProductsManufacturers extends Service
      * Restoring needs the same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersRestore(string $id): array
+    public function productsManufacturersRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/manufacturers/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -19,5 +19,6 @@ $result = $campaignsTasks->campaignsTasksCreate(
     assigneeUserId: '', // optional
     doneAt: '2026-01-01T12:00:00Z', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional
-    notes: '' // optional
+    notes: '', // optional
+    idempotencyKey: '' // optional
 );```

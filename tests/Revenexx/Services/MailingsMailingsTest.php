@@ -20,6 +20,10 @@ final class MailingsMailingsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->mailingsMailings = new MailingsMailings($this->client);
     }
 
@@ -29,7 +33,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsList(
@@ -44,7 +48,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsCreate(
@@ -60,7 +64,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsEmptyTrash(
@@ -78,7 +82,7 @@ final class MailingsMailingsTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsPurge(
@@ -94,7 +98,7 @@ final class MailingsMailingsTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsDelete(
@@ -110,7 +114,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsGet(
@@ -126,7 +130,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsUpdate(
@@ -142,7 +146,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsAbSplit(
@@ -158,7 +162,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsAbTest(
@@ -174,7 +178,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsArchive(
@@ -191,7 +195,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsCancel(
@@ -208,7 +212,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsChecklist(
@@ -224,7 +228,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsDuplicate(
@@ -241,7 +245,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsInbox(
@@ -257,7 +261,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsPreview(
@@ -273,7 +277,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsReach(
@@ -289,7 +293,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsRestore(
@@ -305,7 +309,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsSchedule(
@@ -321,7 +325,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsTest(
@@ -337,7 +341,7 @@ final class MailingsMailingsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsMailings->mailingsMailingsUnarchive(

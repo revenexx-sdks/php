@@ -13,5 +13,6 @@ $client = (new Client())
 $campaignsBudgets = new CampaignsBudgets($client);
 
 $result = $campaignsBudgets->campaignsBudgetsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

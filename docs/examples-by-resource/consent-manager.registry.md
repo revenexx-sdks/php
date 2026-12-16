@@ -45,7 +45,8 @@ $result = $consentManagerRegistry->consentManagerCatalogAdopt(
     purposes: [
         'statistics'
     ], // optional
-    refresh: true // optional
+    refresh: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-cookies-list
@@ -104,7 +105,7 @@ $result = $consentManagerRegistry->consentManagerCookiesCreate(
     name: '_ga',
     vendorId: '',
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     duration: [
         'de' => '2 Jahre',
         'en' => '2 years'
@@ -113,7 +114,8 @@ $result = $consentManagerRegistry->consentManagerCookiesCreate(
     id: '', // optional
     kind: ConsentManagerCookiesListKind::COOKIE(), // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-cookies-delete
@@ -135,7 +137,8 @@ $client = (new Client())
 $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerCookiesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-cookies-get
@@ -182,7 +185,7 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 $result = $consentManagerRegistry->consentManagerCookiesUpdate(
     id: '',
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     duration: [
         'de' => '2 Jahre',
         'en' => '2 years'
@@ -193,7 +196,8 @@ $result = $consentManagerRegistry->consentManagerCookiesUpdate(
     name: '_ga', // optional
     position: 1, // optional
     updatedAt: '', // optional
-    vendorId: '' // optional
+    vendorId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-defaults-run
@@ -215,7 +219,8 @@ $client = (new Client())
 $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerDefaultsRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-purposes-list
@@ -279,12 +284,13 @@ $result = $consentManagerRegistry->consentManagerPurposesCreate(
         'en' => 'Statistics'
     ],
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
     id: '', // optional
     isActive: true, // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-purposes-delete
@@ -306,7 +312,8 @@ $client = (new Client())
 $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerPurposesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-purposes-get
@@ -355,7 +362,7 @@ $result = $consentManagerRegistry->consentManagerPurposesUpdate(
     id: '',
     code: 'statistics', // optional
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
     idBody: '', // optional
     isActive: true, // optional
@@ -365,7 +372,8 @@ $result = $consentManagerRegistry->consentManagerPurposesUpdate(
         'en' => 'Statistics'
     ], // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-vendors-list
@@ -445,7 +453,7 @@ $result = $consentManagerRegistry->consentManagerVendorsCreate(
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
     hosts: [
         'www.google-analytics.com'
@@ -460,10 +468,11 @@ $result = $consentManagerRegistry->consentManagerVendorsCreate(
         'statistics'
     ], // optional
     registryKey: 'googleAnalytics', // optional
-    retentionNote: [], // optional
+    retentionNote: null, // optional
     thirdCountryTransfer: true, // optional
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-vendors-delete
@@ -485,7 +494,8 @@ $client = (new Client())
 $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerVendorsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-vendors-get
@@ -542,7 +552,7 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
     hosts: [
         'www.google-analytics.com'
@@ -558,10 +568,11 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
         'statistics'
     ], // optional
     registryKey: 'googleAnalytics', // optional
-    retentionNote: [], // optional
+    retentionNote: null, // optional
     thirdCountryTransfer: true, // optional
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-vocabularies-list

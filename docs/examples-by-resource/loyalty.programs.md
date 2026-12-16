@@ -76,7 +76,8 @@ $result = $loyaltyPrograms->loyaltyProgramsCreate(
     metadata: null, // optional
     period: Period::CALENDARYEAR(), // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-programs-empty-trash
@@ -97,8 +98,9 @@ $client = (new Client())
 
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
-$result = $loyaltyPrograms->loyaltyProgramsEmptyTrash();
-```
+$result = $loyaltyPrograms->loyaltyProgramsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## loyalty-programs-purge
 
@@ -118,8 +120,9 @@ $client = (new Client())
 
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
-$result = $loyaltyPrograms->loyaltyProgramsPurge();
-```
+$result = $loyaltyPrograms->loyaltyProgramsPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## loyalty-programs-delete
 
@@ -140,7 +143,8 @@ $client = (new Client())
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-programs-get
@@ -201,7 +205,8 @@ $result = $loyaltyPrograms->loyaltyProgramsUpdate(
     metadata: null, // optional
     period: Period::CALENDARYEAR(), // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-programs-checklist
@@ -296,7 +301,8 @@ $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsOpenPeriod(
     id: '',
-    period: '' // optional
+    period: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-programs-preview
@@ -342,7 +348,8 @@ $client = (new Client())
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-programs-start
@@ -365,7 +372,8 @@ $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsStart(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-programs-summary

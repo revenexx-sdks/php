@@ -27,5 +27,6 @@ $result = $promotionsPromotions->promotionsConditionsCreate(
     parentId: '', // optional
     position: 1, // optional
     rightSubject: '', // optional
-    subject: '' // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
 );```

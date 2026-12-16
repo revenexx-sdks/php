@@ -13,5 +13,6 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsBatchesDisable(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

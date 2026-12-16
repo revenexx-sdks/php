@@ -13,5 +13,6 @@ $client = (new Client())
 $orders = new Orders($client);
 
 $result = $orders->ordersNumberRangesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -21,5 +21,6 @@ $result = $adsFeeds->adsFeedsUpdate(
     feedUrl: '', // optional
     label: '', // optional
     market: '', // optional
-    metadata: null // optional
+    metadata: null, // optional
+    idempotencyKey: '' // optional
 );```

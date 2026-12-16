@@ -20,6 +20,11 @@ POST https://api.revenexx.com/v1/sales-reps/my/acting/leave
 
 ** Leave the buyer's shop: every open entry of the signed-in rep is closed with this moment as its end. An entry already closed is left as it is, so a second call answers an empty list. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 GET https://api.revenexx.com/v1/sales-reps/my/customers
@@ -83,7 +88,7 @@ PUT https://api.revenexx.com/v1/sales-reps/my/profile
 GET https://api.revenexx.com/v1/sales-reps/my/reps
 ```
 
-** Who looks after the buyer's company: every active rep carrying it, the responsible one first, each with their name and only the contact details the rep chose to show. A buyer with no company, or a company nobody carries, gets an empty list. **
+** Who looks after the buyer's company: every active rep carrying it, the responsible one first, each with their name, their photo as a path on the merchant's own domain (`photo_path`, null without one), and only the contact details the rep chose to show. A buyer with no company, or a company nobody carries, gets an empty list. **
 
 
 ```http request

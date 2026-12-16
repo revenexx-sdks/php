@@ -13,5 +13,6 @@ $client = (new Client())
 $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsErase(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

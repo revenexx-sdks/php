@@ -168,7 +168,8 @@ $result = $search->searchEvents(
     position: 1, // optional
     q: '', // optional
     queryId: '', // optional
-    userToken: '' // optional
+    userToken: '', // optional
+    xRevenexxLocale: '' // optional
 );```
 
 ## gateway-facet-resync
@@ -241,7 +242,9 @@ $result = $search->searchQuery(
     perPage: 1, // optional
     q: '', // optional
     sort: '', // optional
-    view: '' // optional
+    view: '', // optional
+    xRevenexxLocale: '', // optional
+    xRevenexxChannel: '' // optional
 );```
 
 ## search-suggest
@@ -265,5 +268,7 @@ $search = new Search($client);
 $result = $search->searchSuggest(
     q: '',
     collections: [], // optional
-    perPage: 1 // optional
+    perPage: 1, // optional
+    xRevenexxLocale: '', // optional
+    xRevenexxChannel: '' // optional
 );```

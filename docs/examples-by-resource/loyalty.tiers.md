@@ -71,7 +71,8 @@ $result = $loyaltyTiers->loyaltyTiersCreate(
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     thresholdKind: ThresholdKind::ABSOLUTE(), // optional
-    thresholdValue: 9.99 // optional
+    thresholdValue: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-tiers-empty-trash
@@ -92,8 +93,9 @@ $client = (new Client())
 
 $loyaltyTiers = new LoyaltyTiers($client);
 
-$result = $loyaltyTiers->loyaltyTiersEmptyTrash();
-```
+$result = $loyaltyTiers->loyaltyTiersEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## loyalty-tiers-purge
 
@@ -113,8 +115,9 @@ $client = (new Client())
 
 $loyaltyTiers = new LoyaltyTiers($client);
 
-$result = $loyaltyTiers->loyaltyTiersPurge();
-```
+$result = $loyaltyTiers->loyaltyTiersPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## loyalty-tiers-delete
 
@@ -135,7 +138,8 @@ $client = (new Client())
 $loyaltyTiers = new LoyaltyTiers($client);
 
 $result = $loyaltyTiers->loyaltyTiersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-tiers-get
@@ -195,7 +199,8 @@ $result = $loyaltyTiers->loyaltyTiersUpdate(
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     thresholdKind: ThresholdKind::ABSOLUTE(), // optional
-    thresholdValue: 9.99 // optional
+    thresholdValue: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-tiers-restore
@@ -217,5 +222,6 @@ $client = (new Client())
 $loyaltyTiers = new LoyaltyTiers($client);
 
 $result = $loyaltyTiers->loyaltyTiersRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

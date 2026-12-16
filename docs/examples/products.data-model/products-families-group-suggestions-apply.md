@@ -14,5 +14,6 @@ $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsFamiliesGroupSuggestionsApply(
     id: '',
-    familyAttributes: [] // optional
+    familyAttributes: [], // optional
+    idempotencyKey: '' // optional
 );```

@@ -55,7 +55,8 @@ $result = $promotionsPromotions->promotionsBundlesCreate(
     allocation: Allocation::BESTFORBUYER(), // optional
     maxPerCart: 1, // optional
     selectors: null, // optional
-    unitsRequired: 1 // optional
+    unitsRequired: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-bundles-delete
@@ -77,7 +78,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsBundlesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-bundles-get
@@ -128,7 +130,8 @@ $result = $promotionsPromotions->promotionsBundlesUpdate(
     name: '', // optional
     promotionId: '', // optional
     selectors: null, // optional
-    unitsRequired: 1 // optional
+    unitsRequired: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-conditions-list
@@ -199,7 +202,8 @@ $result = $promotionsPromotions->promotionsConditionsCreate(
     parentId: '', // optional
     position: 1, // optional
     rightSubject: '', // optional
-    subject: '' // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-conditions-validate
@@ -211,6 +215,8 @@ Check one condition without saving it
 
 use Revenexx\Client;
 use Revenexx\Services\PromotionsPromotions;
+use Revenexx\Enums\AudiencesRulesCreateKind;
+use Revenexx\Enums\MatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -220,8 +226,17 @@ $client = (new Client())
 
 $promotionsPromotions = new PromotionsPromotions($client);
 
-$result = $promotionsPromotions->promotionsConditionsValidate();
-```
+$result = $promotionsPromotions->promotionsConditionsValidate(
+    compareValue: null, // optional
+    compareValueTo: null, // optional
+    comparison: '', // optional
+    depth: 1, // optional
+    kind: AudiencesRulesCreateKind::GROUP(), // optional
+    matchMode: MatchMode::ALL(), // optional
+    rightSubject: '', // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
+);```
 
 ## promotions-conditions-delete
 
@@ -242,7 +257,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsConditionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-conditions-get
@@ -301,7 +317,8 @@ $result = $promotionsPromotions->promotionsConditionsUpdate(
     position: 1, // optional
     promotionId: '', // optional
     rightSubject: '', // optional
-    subject: '' // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-custom-effect-types-list
@@ -358,7 +375,8 @@ $result = $promotionsPromotions->promotionsCustomEffectTypesCreate(
     description: null, // optional
     metadata: null, // optional
     payloadShape: null, // optional
-    title: null // optional
+    title: null, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-custom-effect-types-delete
@@ -380,7 +398,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsCustomEffectTypesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-custom-effect-types-get
@@ -431,7 +450,8 @@ $result = $promotionsPromotions->promotionsCustomEffectTypesUpdate(
     metadata: null, // optional
     name: '', // optional
     payloadShape: null, // optional
-    title: null // optional
+    title: null, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-effects-list
@@ -512,7 +532,8 @@ $result = $promotionsPromotions->promotionsEffectsCreate(
     targetScope: TargetScope::UNITPRICE(), // optional
     unitChoice: UnitChoice::CHEAPEST(), // optional
     unitPosition: 1, // optional
-    valueType: ValueType::PERCENTAGE() // optional
+    valueType: ValueType::PERCENTAGE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-effects-delete
@@ -534,7 +555,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsEffectsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-effects-get
@@ -602,7 +624,8 @@ $result = $promotionsPromotions->promotionsEffectsUpdate(
     targetScope: TargetScope::UNITPRICE(), // optional
     unitChoice: UnitChoice::CHEAPEST(), // optional
     unitPosition: 1, // optional
-    valueType: ValueType::PERCENTAGE() // optional
+    valueType: ValueType::PERCENTAGE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-groups-list
@@ -663,7 +686,8 @@ $result = $promotionsPromotions->promotionsGroupsCreate(
     metadata: null, // optional
     mode: PromotionsGroupsCreateMode::STACK(), // optional
     parentId: '', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-groups-delete
@@ -685,7 +709,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsGroupsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-groups-get
@@ -738,7 +763,8 @@ $result = $promotionsPromotions->promotionsGroupsUpdate(
     mode: PromotionsGroupsCreateMode::STACK(), // optional
     name: '', // optional
     parentId: '', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-list
@@ -849,7 +875,8 @@ $result = $promotionsPromotions->promotionsPromotionsCreate(
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional
-    whileInStock: true // optional
+    whileInStock: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-overlap-check
@@ -891,8 +918,9 @@ $client = (new Client())
 
 $promotionsPromotions = new PromotionsPromotions($client);
 
-$result = $promotionsPromotions->promotionsPromotionsEmptyTrash();
-```
+$result = $promotionsPromotions->promotionsPromotionsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## promotions-promotions-purge
 
@@ -912,8 +940,9 @@ $client = (new Client())
 
 $promotionsPromotions = new PromotionsPromotions($client);
 
-$result = $promotionsPromotions->promotionsPromotionsPurge();
-```
+$result = $promotionsPromotions->promotionsPromotionsPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## promotions-promotions-delete
 
@@ -934,7 +963,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-get
@@ -1027,7 +1057,8 @@ $result = $promotionsPromotions->promotionsPromotionsUpdate(
     template: '', // optional
     timezone: '', // optional
     trashBatch: '', // optional
-    whileInStock: true // optional
+    whileInStock: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-conditions
@@ -1071,7 +1102,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsConditionsCheck(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-copy
@@ -1096,7 +1128,8 @@ $promotionsPromotions = new PromotionsPromotions($client);
 $result = $promotionsPromotions->promotionsPromotionsCopy(
     id: '',
     code: '',
-    parts: [PromotionsPromotionsCopyParts::CONDITIONS()] // optional
+    parts: [PromotionsPromotionsCopyParts::CONDITIONS()], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-end
@@ -1122,7 +1155,8 @@ $result = $promotionsPromotions->promotionsPromotionsEnd(
     id: '',
     at: '2026-01-01T12:00:00Z', // optional
     honourReservations: true, // optional
-    when: When::NOW() // optional
+    when: When::NOW(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-overlaps
@@ -1188,7 +1222,8 @@ $client = (new Client())
 $promotionsPromotions = new PromotionsPromotions($client);
 
 $result = $promotionsPromotions->promotionsPromotionsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-promotions-state

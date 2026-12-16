@@ -22,5 +22,6 @@ $result = $customersRoles->customersRolesUpdate(
     labels: [], // optional
     position: 1, // optional
     title: 'Einkauf Zentrale', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

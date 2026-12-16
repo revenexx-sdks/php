@@ -14,5 +14,6 @@ $prices = new Prices($client);
 
 $result = $prices->pricesEntriesMigrateProducts(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

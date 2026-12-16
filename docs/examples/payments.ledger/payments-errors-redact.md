@@ -14,5 +14,6 @@ $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsErrorsRedact(
     apply: true, // optional
-    limit: 500 // optional
+    limit: 500, // optional
+    idempotencyKey: '' // optional
 );```

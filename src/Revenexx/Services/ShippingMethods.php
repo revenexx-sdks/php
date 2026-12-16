@@ -49,56 +49,55 @@ class ShippingMethods extends Service
             '/v1/shipping/methods'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($enabled)) {
+            Client::appendQuery($apiQuery, 'enabled', $enabled, 'form', true, false);
+        }
+        if (!is_null($pricingType)) {
+            Client::appendQuery($apiQuery, 'pricing_type', $pricingType, 'form', true, false);
+        }
+        if (!is_null($carrierId)) {
+            Client::appendQuery($apiQuery, 'carrier_id', $carrierId, 'form', true, false);
+        }
+        if (!is_null($carrier)) {
+            Client::appendQuery($apiQuery, 'carrier', $carrier, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($taxClass)) {
+            Client::appendQuery($apiQuery, 'tax_class', $taxClass, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($enabled)) {
-            $apiParams['enabled'] = $enabled;
-        }
-
-        if (!is_null($pricingType)) {
-            $apiParams['pricing_type'] = $pricingType;
-        }
-
-        if (!is_null($carrierId)) {
-            $apiParams['carrier_id'] = $carrierId;
-        }
-
-        if (!is_null($carrier)) {
-            $apiParams['carrier'] = $carrier;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($taxClass)) {
-            $apiParams['tax_class'] = $taxClass;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -142,10 +141,11 @@ class ShippingMethods extends Service
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $taxClass
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsCreate(string $code, string $name, ?string $carrier = null, ?string $carrierId = null, ?array $checkoutNotes = null, ?array $countries = null, ?string $currency = null, ?string $description = null, ?bool $enabled = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?float $freeAbove = null, ?array $labels = null, ?string $matrixAttribute = null, ?ShippingMethodMatrixBasis $matrixBasis = null, ?array $metadata = null, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, ?float $quoteAbove = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $taxClass = null): array
+    public function shippingMethodsCreate(string $code, string $name, ?string $carrier = null, ?string $carrierId = null, ?array $checkoutNotes = null, ?array $countries = null, ?string $currency = null, ?string $description = null, ?bool $enabled = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?float $freeAbove = null, ?array $labels = null, ?string $matrixAttribute = null, ?ShippingMethodMatrixBasis $matrixBasis = null, ?array $metadata = null, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, ?float $quoteAbove = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $taxClass = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -153,12 +153,13 @@ class ShippingMethods extends Service
             '/v1/shipping/methods'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
         $apiParams['carrier'] = $carrier;
         $apiParams['carrier_id'] = $carrierId;
         $apiParams['checkout_notes'] = $checkoutNotes;
+        $apiParams['code'] = $code;
         $apiParams['countries'] = $countries;
 
         if (!is_null($currency)) {
@@ -178,6 +179,7 @@ class ShippingMethods extends Service
         $apiParams['matrix_attribute'] = $matrixAttribute;
         $apiParams['matrix_basis'] = $matrixBasis;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
@@ -197,13 +199,23 @@ class ShippingMethods extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -216,10 +228,11 @@ class ShippingMethods extends Service
      * carries the standard method is a contract, not a default, and a method that
      * says 'dhl' resolves to the seeded DHL row anyway.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsDefaults(): array
+    public function shippingMethodsDefaults(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -227,16 +240,28 @@ class ShippingMethods extends Service
             '/v1/shipping/methods/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -248,28 +273,40 @@ class ShippingMethods extends Service
      * the safer edit.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsDelete(string $id): array
+    public function shippingMethodsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/methods/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -294,21 +331,29 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/methods/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -355,19 +400,21 @@ class ShippingMethods extends Service
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $taxClass
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsUpdate(string $id, ?string $carrier = null, ?string $carrierId = null, ?array $checkoutNotes = null, ?string $code = null, ?array $countries = null, ?string $currency = null, ?string $description = null, ?bool $enabled = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?float $freeAbove = null, ?array $labels = null, ?string $matrixAttribute = null, ?ShippingMethodMatrixBasis $matrixBasis = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, ?float $quoteAbove = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $taxClass = null): array
+    public function shippingMethodsUpdate(string $id, ?string $carrier = null, ?string $carrierId = null, ?array $checkoutNotes = null, ?string $code = null, ?array $countries = null, ?string $currency = null, ?string $description = null, ?bool $enabled = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?float $freeAbove = null, ?array $labels = null, ?string $matrixAttribute = null, ?ShippingMethodMatrixBasis $matrixBasis = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, ?float $quoteAbove = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $taxClass = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/methods/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['carrier'] = $carrier;
         $apiParams['carrier_id'] = $carrierId;
         $apiParams['checkout_notes'] = $checkoutNotes;
@@ -417,13 +464,23 @@ class ShippingMethods extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -448,37 +505,41 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [(string) $methodId],
+            [\rawurlencode(Client::simpleValue($methodId, false, false))],
             '/v1/shipping/methods/{method_id}/tiers'
         );
 
-        $apiParams = [];
-        $apiParams['method_id'] = $methodId;
-
+        $apiQuery = [];
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
         }
-
         if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
         }
-
         if (!is_null($order)) {
-            $apiParams['order'] = $order;
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($fromValue)) {
+            Client::appendQuery($apiQuery, 'from_value', $fromValue, 'form', true, false);
         }
 
-        if (!is_null($fromValue)) {
-            $apiParams['from_value'] = $fromValue;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -502,19 +563,21 @@ class ShippingMethods extends Service
      * @param ?float $fromValue
      * @param ?int $position
      * @param ?float $price
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTiersCreate(string $methodId, ?float $fromValue = null, ?int $position = null, ?float $price = null): array
+    public function shippingTiersCreate(string $methodId, ?float $fromValue = null, ?int $position = null, ?float $price = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [(string) $methodId],
+            [\rawurlencode(Client::simpleValue($methodId, false, false))],
             '/v1/shipping/methods/{method_id}/tiers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['method_id'] = $methodId;
 
         if (!is_null($fromValue)) {
             $apiParams['from_value'] = $fromValue;
@@ -530,13 +593,23 @@ class ShippingMethods extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -550,30 +623,42 @@ class ShippingMethods extends Service
      *
      * @param string $methodId
      * @param array $tiers
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTiersReplace(string $methodId, array $tiers): array
+    public function shippingTiersReplace(string $methodId, array $tiers, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [(string) $methodId],
+            [\rawurlencode(Client::simpleValue($methodId, false, false))],
             '/v1/shipping/methods/{method_id}/tiers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['method_id'] = $methodId;
         $apiParams['tiers'] = $tiers;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -588,35 +673,47 @@ class ShippingMethods extends Service
      * @param ?float $fromValue
      * @param ?bool $replace
      * @param ?float $stepPrice
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTiersLadder(string $methodId, float $basePrice, float $step, float $toValue, ?float $fromValue = null, ?bool $replace = null, ?float $stepPrice = null): array
+    public function shippingTiersLadder(string $methodId, float $basePrice, float $step, float $toValue, ?float $fromValue = null, ?bool $replace = null, ?float $stepPrice = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{method_id}'],
-            [(string) $methodId],
+            [\rawurlencode(Client::simpleValue($methodId, false, false))],
             '/v1/shipping/methods/{method_id}/tiers/ladder'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['method_id'] = $methodId;
         $apiParams['base_price'] = $basePrice;
-        $apiParams['step'] = $step;
-        $apiParams['to_value'] = $toValue;
         $apiParams['from_value'] = $fromValue;
         $apiParams['replace'] = $replace;
+        $apiParams['step'] = $step;
         $apiParams['step_price'] = $stepPrice;
+        $apiParams['to_value'] = $toValue;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -639,29 +736,40 @@ class ShippingMethods extends Service
      *
      * @param string $methodId
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTiersDelete(string $methodId, string $id): array
+    public function shippingTiersDelete(string $methodId, string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{method_id}', '{id}'],
-            [(string) $methodId, (string) $id],
+            [\rawurlencode(Client::simpleValue($methodId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/methods/{method_id}/tiers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['method_id'] = $methodId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -689,22 +797,29 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{method_id}', '{id}'],
-            [(string) $methodId, (string) $id],
+            [\rawurlencode(Client::simpleValue($methodId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/methods/{method_id}/tiers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['method_id'] = $methodId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -717,20 +832,21 @@ class ShippingMethods extends Service
      * @param ?float $fromValue
      * @param ?int $position
      * @param ?float $price
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTiersUpdate(string $methodId, string $id, ?float $fromValue = null, ?int $position = null, ?float $price = null): array
+    public function shippingTiersUpdate(string $methodId, string $id, ?float $fromValue = null, ?int $position = null, ?float $price = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{method_id}', '{id}'],
-            [(string) $methodId, (string) $id],
+            [\rawurlencode(Client::simpleValue($methodId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/methods/{method_id}/tiers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['method_id'] = $methodId;
-        $apiParams['id'] = $id;
 
         if (!is_null($fromValue)) {
             $apiParams['from_value'] = $fromValue;
@@ -746,13 +862,23 @@ class ShippingMethods extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -777,16 +903,19 @@ class ShippingMethods extends Service
      * @param ?float $quantity
      * @param ?float $weight
      * @param ?string $weightUnit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingRates(?string $at = null, ?array $attributes = null, ?string $country = null, ?string $currency = null, ?string $marketId = null, ?float $orderValue = null, ?float $orderValueGross = null, ?float $orderValueNet = null, ?float $quantity = null, ?float $weight = null, ?string $weightUnit = null): array
+    public function shippingRates(?string $at = null, ?array $attributes = null, ?string $country = null, ?string $currency = null, ?string $marketId = null, ?float $orderValue = null, ?float $orderValueGross = null, ?float $orderValueNet = null, ?float $quantity = null, ?float $weight = null, ?string $weightUnit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/shipping/rates'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['at'] = $at;
@@ -803,13 +932,23 @@ class ShippingMethods extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -837,20 +976,28 @@ class ShippingMethods extends Service
     {
         $apiPath = str_replace(
             ['{code}'],
-            [(string) $code],
+            [\rawurlencode(Client::simpleValue($code, false, false))],
             '/v1/shipping/tax-classes/{code}/usage'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

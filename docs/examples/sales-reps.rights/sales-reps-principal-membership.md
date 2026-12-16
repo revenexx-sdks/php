@@ -16,5 +16,6 @@ $salesRepsRights = new SalesRepsRights($client);
 $result = $salesRepsRights->salesRepsPrincipalMembership(
     dimension: 'customers',
     repCode: 'VK-04711',
-    scope: SalesUserMembershipScope::OWN()
+    scope: SalesUserMembershipScope::OWN(),
+    idempotencyKey: '' // optional
 );```

@@ -16,5 +16,6 @@ $audiencesAudiences = new AudiencesAudiences($client);
 $result = $audiencesAudiences->audiencesAudiencesPreview(
     id: '',
     ruleMatch: RuleMatch::ALL(), // optional
-    rules: [] // optional
+    rules: [], // optional
+    idempotencyKey: '' // optional
 );```

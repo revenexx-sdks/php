@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsPortal = new SalesRepsPortal($client);
 
 $result = $salesRepsPortal->salesRepsPrincipalResolve(
-    repCode: 'VK-04711'
+    repCode: 'VK-04711',
+    idempotencyKey: '' // optional
 );```

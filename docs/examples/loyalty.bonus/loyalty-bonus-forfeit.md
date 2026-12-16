@@ -14,5 +14,6 @@ $loyaltyBonus = new LoyaltyBonus($client);
 
 $result = $loyaltyBonus->loyaltyBonusForfeit(
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 );```

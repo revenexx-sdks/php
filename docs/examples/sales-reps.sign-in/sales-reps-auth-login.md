@@ -14,5 +14,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthLogin(
     email: 'jana.berger@example.com',
-    password: ''
+    password: '',
+    idempotencyKey: '' // optional
 );```

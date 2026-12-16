@@ -71,7 +71,8 @@ $result = $consentManagerRecords->consentManagerRecordsCreate(
     clientTs: '2026-01-01T12:00:00Z', // optional
     decisions: [], // optional
     pagePath: '/produkte/schrauben', // optional
-    userAgentClass: 'Firefox 131' // optional
+    userAgentClass: 'Firefox 131', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-records-history
@@ -141,7 +142,8 @@ $client = (new Client())
 $consentManagerRecords = new ConsentManagerRecords($client);
 
 $result = $consentManagerRecords->consentManagerRecordsPrune(
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-records-summary
@@ -187,7 +189,8 @@ $client = (new Client())
 $consentManagerRecords = new ConsentManagerRecords($client);
 
 $result = $consentManagerRecords->consentManagerRecordsUnlinkContact(
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-records-get

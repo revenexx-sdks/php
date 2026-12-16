@@ -14,5 +14,6 @@ $reviewsModeration = new ReviewsModeration($client);
 
 $result = $reviewsModeration->reviewsModerationReply(
     id: '',
-    reply: '' // optional
+    reply: '', // optional
+    idempotencyKey: '' // optional
 );```

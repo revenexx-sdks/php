@@ -18,6 +18,10 @@ final class CubesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->cubes = new Cubes($this->client);
     }
 
@@ -29,7 +33,7 @@ final class CubesTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesList(
@@ -62,7 +66,7 @@ final class CubesTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesCreate(
@@ -79,7 +83,7 @@ final class CubesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesDelete(
@@ -113,7 +117,7 @@ final class CubesTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesGet(
@@ -147,7 +151,7 @@ final class CubesTest extends TestCase
             "vcsTriggerMode" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesUpdate(
@@ -166,7 +170,7 @@ final class CubesTest extends TestCase
             "total" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesListDeployments(
@@ -214,7 +218,7 @@ final class CubesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesCreateDeployment(
@@ -263,7 +267,7 @@ final class CubesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesCreateVcsDeployment(
@@ -313,7 +317,7 @@ final class CubesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesGetDeployment(
@@ -330,7 +334,7 @@ final class CubesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesListReleases(
@@ -346,7 +350,7 @@ final class CubesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesAcceptRelease(
@@ -394,7 +398,7 @@ final class CubesTest extends TestCase
             "type" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->cubes->cubesRebuildRelease(

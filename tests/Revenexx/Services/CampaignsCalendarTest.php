@@ -16,6 +16,10 @@ final class CampaignsCalendarTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->campaignsCalendar = new CampaignsCalendar($this->client);
     }
 
@@ -29,7 +33,7 @@ final class CampaignsCalendarTest extends TestCase
             "to" => "2026-01-01T12:00:00Z");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCalendar->campaignsCalendarRead(

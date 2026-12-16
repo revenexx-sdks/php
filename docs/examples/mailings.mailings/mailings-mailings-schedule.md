@@ -17,5 +17,6 @@ $result = $mailingsMailings->mailingsMailingsSchedule(
     id: '',
     sendAt: '', // optional
     start: true, // optional
-    timezoneMode: TimezoneMode::TENANT() // optional
+    timezoneMode: TimezoneMode::TENANT(), // optional
+    idempotencyKey: '' // optional
 );```

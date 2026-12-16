@@ -15,5 +15,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMfaChallenge(
     sessionSecret: '',
-    factor: Factor::EMAIL() // optional
+    factor: Factor::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```

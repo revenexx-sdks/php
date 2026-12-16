@@ -1,3 +1,38 @@
+## v0.12.0
+- Breaking: argument order changed on 21 methods (only calls that pass arguments by position break): Customers.customersAuthRegister, CustomersOrganizations.customersOrganizationsCreate, CustomersOrganizations.customersOrganizationsList, CustomersOrganizations.customersOrganizationsOnboard, CustomersOrganizations.customersOrganizationsUpdate, InventoriesLocations.inventoriesLocationsCreate, InventoriesLocations.inventoriesLocationsList, InventoriesLocations.inventoriesLocationsUpdate, Markets.marketsCreate, Markets.marketsList, Markets.marketsUpdate, Orders.ordersCancel and 9 more
+- Breaking: parameter format type changed on Io.createProfile, Io.updateProfile
+- Breaking: parameter type type changed on Io.listBulkJobs
+- Breaking: parameter origin type changed on QuotesQuotes.quotesQuotesList
+- Breaking: parameter collection type changed on Search.searchGetCollection, Search.searchGetDocument, Search.searchSearchDocuments, Search.searchSearchDocumentsGet
+- Breaking: removed Collection, LinkKind.APP, LinkKind.FIXED, LinkKind.PRODUCT, LinkKind.REDIRECTRULE, LinkKind.SHORT, Origin.BUYER, Origin.SELLER
+- Breaking: return type changed on LinkInputRedirectStatus.jsonSerialize, LinkRedirectStatus.jsonSerialize, RedirectStatus.jsonSerialize, Apps.appsAcceptRelease, Apps.appsAcceptThemeRelease, Apps.appsGetMarketplaceStatus, Apps.appsInstallFromMarketplace, Apps.appsListMarketplace, Apps.appsListReleases, Apps.appsListThemeReleases, Apps.appsPublish, Apps.appsPublishTheme and 6 more
+- Breaking: parameter status type changed on Io.listBulkJobs
+- New methods: Client.anonymous, Client.appendQuery, Client.formField, Client.getEndpoint, Client.getLastResponse, Client.isList, Client.part, Client.pathValue, Client.payloadSize, Client.scalar, Client.serverBase, Client.setClientId, Client.simpleValue, Auth.authEndSalesUserConnection, Auth.authListSalesUserConnections, Carts.cartsForOrganization, CustomersContacts.customersMyPreferencesGet, CustomersContacts.customersMyPreferencesReplace, CustomersValueLists.customersCustomerGroupsCreate, CustomersValueLists.customersCustomerGroupsDelete, CustomersValueLists.customersCustomerGroupsGet, CustomersValueLists.customersCustomerGroupsList, CustomersValueLists.customersCustomerGroupsUpdate, CustomersValueLists.customersLegalFormsCreate, CustomersValueLists.customersLegalFormsDelete, CustomersValueLists.customersLegalFormsGet, CustomersValueLists.customersLegalFormsList, CustomersValueLists.customersLegalFormsUpdate, InventoriesLocations.inventoriesStoresList, PromotionsPromotions.promotionsSalesCustomers, PromotionsPromotions.promotionsSalesList, SalesRepsPortal.salesRepsMyColleaguesList, SalesRepsPortal.salesRepsMyPhotoDelete, SalesRepsPortal.salesRepsMyPhotoSet, SalesRepsPortal.salesRepsMyProfileRead, SalesRepsRoster.salesRepsRepsPhotoDelete, SalesRepsRoster.salesRepsRepsPhotoSet, Settings.settingsListPortals
+- New options onItem, query, wholeBody on Client.call
+- New option idempotencyKey on AdsAccounts.adsAccountsCreate, AdsAccounts.adsAccountsDelete, AdsAccounts.adsAccountsEmptyTrash, AdsAccounts.adsAccountsPurge, AdsAccounts.adsAccountsRestore, AdsAccounts.adsAccountsStatus, AdsAccounts.adsAccountsUpdate, AdsConversions.adsConversionsResult, AdsConversions.adsConversionsRetry, AdsFeeds.adsFeedsCreate, AdsFeeds.adsFeedsDelete, AdsFeeds.adsFeedsUpdate and 832 more
+- New options customerGroup, idempotencyKey, legalForm on Customers.customersAuthRegister, CustomersOrganizations.customersOrganizationsCreate, CustomersOrganizations.customersOrganizationsUpdate
+- New options customerGroup, legalForm on CustomersOrganizations.customersOrganizationsList
+- New options billingEmail, billingPhone, contactLeadSource, contactLifecycleStage, contactSalutation, customerGroup, idempotencyKey, legalForm, note, shippingCity, shippingCountry, shippingStreet, shippingZip on CustomersOrganizations.customersOrganizationsOnboard
+- New option acceptLanguage on Forms.formsAfterSubmit, Forms.formsChecklist, Forms.formsFigures, Forms.formsShare
+- New options email, idempotencyKey, openingHours, phone, xpublic on InventoriesLocations.inventoriesLocationsCreate, InventoriesLocations.inventoriesLocationsUpdate
+- New options email, openingHours, phone, xpublic on InventoriesLocations.inventoriesLocationsList
+- New options idempotencyKey, seller on Markets.marketsCreate, Markets.marketsUpdate
+- New option seller on Markets.marketsList
+- New options dryRun, idempotencyKey on Orders.ordersCancel, PagesEditor.pagesEditorPublish
+- New options surchargeTaxAmount, surchargeTotal on Orders.ordersList
+- New options idempotencyKey, surcharges on Orders.ordersPlace
+- New option site on Pages.pagesMenusList, Pages.pagesPagesBundles, Pages.pagesPagesList, Pages.pagesSettingsSiteGet, Pages.pagesSettingsSiteList, PagesDelivery.pagesDeliveryMenus, PagesDelivery.pagesDeliveryPages, PagesDelivery.pagesDeliverySiteSettings
+- New options idempotencyKey, site on Pages.pagesMenusUpdate, Pages.pagesMenusUpsert, Pages.pagesPagesCreate, Pages.pagesPagesUpdate, Pages.pagesSeed, Pages.pagesSettingsSiteDelete, Pages.pagesSettingsSitePut
+- New options route, site on PagesDelivery.pagesDeliveryPage
+- New option idempotencyKeyHeader on PaymentsLedger.paymentsCreate
+- New options compareValue, compareValueTo, comparison, depth, idempotencyKey, kind, matchMode, rightSubject, subject on PromotionsPromotions.promotionsConditionsValidate
+- New options photoAssetId, photoPath on SalesRepsRoster.salesRepsRepsList
+- New option xRevenexxLocale on Search.searchEvents
+- New options xRevenexxChannel, xRevenexxLocale on Search.searchQuery, Search.searchSuggest
+- New types: ActivityCreateKind, ActivityKind, AdaptedClassLabelSource, AdaptedClassOrigin, AdaptedClassWithFeaturesLabelSource, AdaptedClassWithFeaturesOrigin, AnnouncementChangePriority, AnnouncementChangePurpose, AnnouncementKind, AnnouncementNotifyState, AnnouncementPriority, AnnouncementPurpose and 192 more
+- New enum values: CustomersVocabulariesGetName.CUSTOMERGROUPS, CustomersVocabulariesGetName.LEGALFORMS, DocumentVocabularyName.MATERIALCATEGORIES, DocumentVocabularyPathName.MATERIALCATEGORIES, LinkKind.ACTIVITY, LinkKind.LEAD, LinkKind.OPPORTUNITY, LinkKind.ORDER, LinkKind.QUOTE, LinkKind.VISIT, Origin.OWN, Origin.STANDARD and 2 more
+- Also changed: Client.call, Apps.appsGetDeploymentDownload, Avatars.avatarsGetBrowser, Avatars.avatarsGetCreditCard, Avatars.avatarsGetFlag, Avatars.avatarsGetImage, Avatars.avatarsGetInitials, Avatars.avatarsGetQR, Avatars.avatarsGetScreenshot, CartsIo.cartsImport, ConsentManagerRegistry.consentManagerCookiesCreate, ConsentManagerRegistry.consentManagerCookiesUpdate and 54 more
+
 ## v0.11.0
 - Breaking: the request bodies of marketing-consents confirm and withdraw, quotes review and quotes number-range defaults now list only the fields those endpoints accept; quotesRangesDefaults() takes a required $data
 - Breaking: the Collection, ReviewRequestState and QuotesPricingReviewState enums are removed

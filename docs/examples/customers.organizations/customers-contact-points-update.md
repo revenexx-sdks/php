@@ -21,5 +21,6 @@ $result = $customersOrganizations->customersContactPointsUpdate(
     kind: 'invoice', // optional
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```

@@ -16,5 +16,6 @@ $result = $paymentsMethods->paymentsMethodsEligible(
     amount: 49.9, // optional
     country: 'DE', // optional
     currency: 'EUR', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```

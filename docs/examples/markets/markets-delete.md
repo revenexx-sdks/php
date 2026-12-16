@@ -13,5 +13,6 @@ $client = (new Client())
 $markets = new Markets($client);
 
 $result = $markets->marketsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

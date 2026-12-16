@@ -40,60 +40,58 @@ class CampaignsAssets extends Service
             '/v1/campaigns/assets'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($campaignId)) {
+            Client::appendQuery($apiQuery, 'campaign_id', $campaignId, 'form', true, false);
+        }
+        if (!is_null($assetApp)) {
+            Client::appendQuery($apiQuery, 'asset_app', $assetApp, 'form', true, false);
+        }
+        if (!is_null($assetEntity)) {
+            Client::appendQuery($apiQuery, 'asset_entity', $assetEntity, 'form', true, false);
+        }
+        if (!is_null($assetId)) {
+            Client::appendQuery($apiQuery, 'asset_id', $assetId, 'form', true, false);
+        }
+        if (!is_null($label)) {
+            Client::appendQuery($apiQuery, 'label', $label, 'form', true, false);
+        }
+        if (!is_null($claim)) {
+            Client::appendQuery($apiQuery, 'claim', $claim, 'form', true, false);
+        }
+        if (!is_null($addedBy)) {
+            Client::appendQuery($apiQuery, 'added_by', $addedBy, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($campaignId)) {
-            $apiParams['campaign_id'] = $campaignId;
-        }
-
-        if (!is_null($assetApp)) {
-            $apiParams['asset_app'] = $assetApp;
-        }
-
-        if (!is_null($assetEntity)) {
-            $apiParams['asset_entity'] = $assetEntity;
-        }
-
-        if (!is_null($assetId)) {
-            $apiParams['asset_id'] = $assetId;
-        }
-
-        if (!is_null($label)) {
-            $apiParams['label'] = $label;
-        }
-
-        if (!is_null($claim)) {
-            $apiParams['claim'] = $claim;
-        }
-
-        if (!is_null($addedBy)) {
-            $apiParams['added_by'] = $addedBy;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -105,21 +103,29 @@ class CampaignsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/campaigns/assets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -128,29 +134,41 @@ class CampaignsAssets extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsAssetsDetach(string $id, array $data): array
+    public function campaignsAssetsDetach(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/campaigns/assets/{id}/detach'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

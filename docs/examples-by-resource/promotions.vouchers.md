@@ -61,7 +61,8 @@ $result = $promotionsVouchers->promotionsBatchesCreate(
     pattern: '', // optional
     requestRef: '', // optional
     requested: 1, // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE() // optional
+    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-batches-delete
@@ -83,7 +84,8 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsBatchesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-batches-get
@@ -136,7 +138,8 @@ $result = $promotionsVouchers->promotionsBatchesUpdate(
     promotionId: '', // optional
     requestRef: '', // optional
     requested: 1, // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE() // optional
+    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-batches-disable
@@ -158,7 +161,8 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsBatchesDisable(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-batches-export
@@ -202,7 +206,8 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsBatchesExportFile(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-batches-generate
@@ -229,7 +234,8 @@ $result = $promotionsVouchers->promotionsBatchesGenerate(
     alphabet: '', // optional
     pattern: '', // optional
     requestRef: '', // optional
-    usageLimit: 1 // optional
+    usageLimit: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-batches-generate-for
@@ -252,7 +258,8 @@ $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsBatchesGenerateFor(
     id: '',
-    recipients: []
+    recipients: [],
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-batches-import
@@ -276,7 +283,8 @@ $promotionsVouchers = new PromotionsVouchers($client);
 $result = $promotionsVouchers->promotionsBatchesImport(
     id: '',
     codes: [],
-    usageLimit: 1 // optional
+    usageLimit: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-voucher-reservations-list
@@ -329,7 +337,8 @@ $result = $promotionsVouchers->promotionsVoucherReservationsCreate(
     voucherId: '',
     contactId: '', // optional
     expiresAt: '2026-01-01T12:00:00Z', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-voucher-reservations-delete
@@ -351,7 +360,8 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsVoucherReservationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-voucher-reservations-get
@@ -399,7 +409,8 @@ $result = $promotionsVouchers->promotionsVoucherReservationsUpdate(
     contactId: '', // optional
     expiresAt: '2026-01-01T12:00:00Z', // optional
     organizationId: '', // optional
-    voucherId: '' // optional
+    voucherId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-vouchers-list
@@ -471,7 +482,8 @@ $result = $promotionsVouchers->promotionsVouchersCreate(
     residualValue: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
-    usageLimit: 1 // optional
+    usageLimit: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-vouchers-delete
@@ -493,7 +505,8 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsVouchersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## promotions-vouchers-get
@@ -552,5 +565,6 @@ $result = $promotionsVouchers->promotionsVouchersUpdate(
     residualValue: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
-    usageLimit: 1 // optional
+    usageLimit: 1, // optional
+    idempotencyKey: '' // optional
 );```

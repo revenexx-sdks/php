@@ -14,5 +14,6 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsSetAccountManager(
     id: '',
-    repCode: ''
+    repCode: '',
+    idempotencyKey: '' // optional
 );```

@@ -26,5 +26,6 @@ $result = $paymentsProviders->paymentsProvidersCreate(
     ], // optional
     publicKey: '', // optional
     testMode: true, // optional
-    webhookSecret: '' // optional
+    webhookSecret: '', // optional
+    idempotencyKey: '' // optional
 );```

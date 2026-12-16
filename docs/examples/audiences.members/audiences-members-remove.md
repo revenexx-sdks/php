@@ -14,5 +14,6 @@ $audiencesMembers = new AudiencesMembers($client);
 
 $result = $audiencesMembers->audiencesMembersRemove(
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```

@@ -22,5 +22,6 @@ $result = $mailingsMailings->mailingsMailingsPreview(
     lastName: '', // optional
     locale: '', // optional
     market: '', // optional
-    variantId: '' // optional
+    variantId: '', // optional
+    idempotencyKey: '' // optional
 );```

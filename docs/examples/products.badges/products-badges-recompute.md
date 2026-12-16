@@ -13,5 +13,6 @@ $client = (new Client())
 $productsBadges = new ProductsBadges($client);
 
 $result = $productsBadges->productsBadgesRecompute(
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```

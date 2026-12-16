@@ -15,6 +15,10 @@ final class MailingsAnalysisTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->mailingsAnalysis = new MailingsAnalysis($this->client);
     }
 
@@ -24,7 +28,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisListClicks(
@@ -39,7 +43,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisGetClick(
@@ -55,7 +59,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisListEngagements(
@@ -70,7 +74,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisGetEngagement(
@@ -86,7 +90,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisClicks(
@@ -102,7 +106,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisStats(
@@ -118,7 +122,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisTimeline(
@@ -134,7 +138,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisListStats(
@@ -149,7 +153,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisSweep(
@@ -165,7 +169,7 @@ final class MailingsAnalysisTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->mailingsAnalysis->mailingsAnalysisGetStats(

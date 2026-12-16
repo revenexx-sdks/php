@@ -26,5 +26,6 @@ $result = $prices->pricesEntriesLadder(
     replace: true, // optional
     rounding: PriceEndingRule::EXACT(), // optional
     sku: 'BOLT-M8-30', // optional
-    unit: 'pcs' // optional
+    unit: 'pcs', // optional
+    idempotencyKey: '' // optional
 );```

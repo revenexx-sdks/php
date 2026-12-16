@@ -31,16 +31,25 @@ class TagManagerDelivery extends Service
             '/v1/tag-manager/delivery/container'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -55,20 +64,28 @@ class TagManagerDelivery extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [(string) $token],
+            [\rawurlencode(Client::simpleValue($token, false, false))],
             '/v1/tag-manager/delivery/preview/{token}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['token'] = $token;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

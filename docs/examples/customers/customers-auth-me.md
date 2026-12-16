@@ -14,5 +14,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMe(
     sessionId: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```

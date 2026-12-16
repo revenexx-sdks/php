@@ -14,5 +14,6 @@ $shippingMethods = new ShippingMethods($client);
 
 $result = $shippingMethods->shippingTiersReplace(
     methodId: '',
-    tiers: []
+    tiers: [],
+    idempotencyKey: '' // optional
 );```

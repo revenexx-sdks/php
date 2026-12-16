@@ -16,5 +16,6 @@ $result = $pages->pagesPagesDuplicate(
     id: '',
     actor: [], // optional
     slug: 'about-us-2', // optional
-    title: 'About us (copy)' // optional
+    title: 'About us (copy)', // optional
+    idempotencyKey: '' // optional
 );```

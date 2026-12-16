@@ -18,5 +18,6 @@ $result = $products->productsClassificationValuesResolve(
     createAttributes: true, // optional
     createOwnFeatures: true, // optional
     language: 'deu', // optional
-    languages: [] // optional
+    languages: [], // optional
+    idempotencyKey: '' // optional
 );```

@@ -14,5 +14,6 @@ $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentsMakePrimary(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

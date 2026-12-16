@@ -42,72 +42,67 @@ class JourneysSteps extends Service
             '/v1/journeys/steps'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($journeyVersionId)) {
+            Client::appendQuery($apiQuery, 'journey_version_id', $journeyVersionId, 'form', true, false);
+        }
+        if (!is_null($journeyId)) {
+            Client::appendQuery($apiQuery, 'journey_id', $journeyId, 'form', true, false);
+        }
+        if (!is_null($version)) {
+            Client::appendQuery($apiQuery, 'version', $version, 'form', true, false);
+        }
+        if (!is_null($key)) {
+            Client::appendQuery($apiQuery, 'key', $key, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($label)) {
+            Client::appendQuery($apiQuery, 'label', $label, 'form', true, false);
+        }
+        if (!is_null($nextKey)) {
+            Client::appendQuery($apiQuery, 'next_key', $nextKey, 'form', true, false);
+        }
+        if (!is_null($yesKey)) {
+            Client::appendQuery($apiQuery, 'yes_key', $yesKey, 'form', true, false);
+        }
+        if (!is_null($noKey)) {
+            Client::appendQuery($apiQuery, 'no_key', $noKey, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($journeyVersionId)) {
-            $apiParams['journey_version_id'] = $journeyVersionId;
-        }
-
-        if (!is_null($journeyId)) {
-            $apiParams['journey_id'] = $journeyId;
-        }
-
-        if (!is_null($version)) {
-            $apiParams['version'] = $version;
-        }
-
-        if (!is_null($key)) {
-            $apiParams['key'] = $key;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($label)) {
-            $apiParams['label'] = $label;
-        }
-
-        if (!is_null($nextKey)) {
-            $apiParams['next_key'] = $nextKey;
-        }
-
-        if (!is_null($yesKey)) {
-            $apiParams['yes_key'] = $yesKey;
-        }
-
-        if (!is_null($noKey)) {
-            $apiParams['no_key'] = $noKey;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -119,20 +114,28 @@ class JourneysSteps extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/steps/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

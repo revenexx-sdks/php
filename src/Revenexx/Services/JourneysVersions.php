@@ -39,60 +39,58 @@ class JourneysVersions extends Service
             '/v1/journeys/versions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($journeyId)) {
+            Client::appendQuery($apiQuery, 'journey_id', $journeyId, 'form', true, false);
+        }
+        if (!is_null($version)) {
+            Client::appendQuery($apiQuery, 'version', $version, 'form', true, false);
+        }
+        if (!is_null($state)) {
+            Client::appendQuery($apiQuery, 'state', $state, 'form', true, false);
+        }
+        if (!is_null($entryKey)) {
+            Client::appendQuery($apiQuery, 'entry_key', $entryKey, 'form', true, false);
+        }
+        if (!is_null($stepCount)) {
+            Client::appendQuery($apiQuery, 'step_count', $stepCount, 'form', true, false);
+        }
+        if (!is_null($publishedBy)) {
+            Client::appendQuery($apiQuery, 'published_by', $publishedBy, 'form', true, false);
+        }
+        if (!is_null($notes)) {
+            Client::appendQuery($apiQuery, 'notes', $notes, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($journeyId)) {
-            $apiParams['journey_id'] = $journeyId;
-        }
-
-        if (!is_null($version)) {
-            $apiParams['version'] = $version;
-        }
-
-        if (!is_null($state)) {
-            $apiParams['state'] = $state;
-        }
-
-        if (!is_null($entryKey)) {
-            $apiParams['entry_key'] = $entryKey;
-        }
-
-        if (!is_null($stepCount)) {
-            $apiParams['step_count'] = $stepCount;
-        }
-
-        if (!is_null($publishedBy)) {
-            $apiParams['published_by'] = $publishedBy;
-        }
-
-        if (!is_null($notes)) {
-            $apiParams['notes'] = $notes;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -104,20 +102,28 @@ class JourneysVersions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/versions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

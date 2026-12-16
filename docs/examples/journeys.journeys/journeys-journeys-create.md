@@ -25,5 +25,6 @@ $result = $journeysJourneys->journeysJourneysCreate(
     reenrolGapDays: 1, // optional
     steps: [], // optional
     triggerConfig: null, // optional
-    triggerKind: TriggerKind::EVENT() // optional
+    triggerKind: TriggerKind::EVENT(), // optional
+    idempotencyKey: '' // optional
 );```

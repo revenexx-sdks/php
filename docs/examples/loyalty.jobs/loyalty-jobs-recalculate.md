@@ -13,5 +13,6 @@ $client = (new Client())
 $loyaltyJobs = new LoyaltyJobs($client);
 
 $result = $loyaltyJobs->loyaltyJobsRecalculate(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -6,10 +6,13 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
+use Revenexx\Enums\ListBulkJobsType;
+use Revenexx\Enums\ListBulkJobsStatus;
 use Revenexx\Enums\Format;
 use Revenexx\Enums\Mode;
 use Revenexx\Enums\CreateImportTarget;
 use Revenexx\Enums\CreateProfileDirection;
+use Revenexx\Enums\CreateProfileFormat;
 use Revenexx\Enums\ApplyMode;
 
 final class IoTest extends TestCase
@@ -20,6 +23,10 @@ final class IoTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->io = new Io($this->client);
     }
 
@@ -29,7 +36,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->listBulkJobs(
@@ -44,7 +51,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->getBulkJob(
@@ -60,7 +67,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->listIoEntities(
@@ -75,7 +82,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->createExport(
@@ -93,7 +100,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->getExportUrl(
@@ -109,7 +116,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->createImport(
@@ -128,7 +135,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->deleteImportSource(
@@ -144,7 +151,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->listProfiles(
@@ -159,14 +166,14 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->createProfile(
             "",
             CreateProfileDirection::IMPORT(),
             "",
-            "",
+            CreateProfileFormat::CSV(),
             "",
             ""
         );
@@ -180,7 +187,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->deleteProfile(
@@ -196,7 +203,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->showProfile(
@@ -212,7 +219,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->updateProfile(
@@ -220,7 +227,7 @@ final class IoTest extends TestCase
             "",
             CreateProfileDirection::IMPORT(),
             "",
-            "",
+            CreateProfileFormat::CSV(),
             "",
             ""
         );
@@ -234,7 +241,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->runProfile(
@@ -250,7 +257,7 @@ final class IoTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->io->createUpload(

@@ -45,84 +45,76 @@ class JourneysEnrollments extends Service
             '/v1/journeys/enrollments'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($journeyId)) {
+            Client::appendQuery($apiQuery, 'journey_id', $journeyId, 'form', true, false);
+        }
+        if (!is_null($version)) {
+            Client::appendQuery($apiQuery, 'version', $version, 'form', true, false);
+        }
+        if (!is_null($journeyVersionId)) {
+            Client::appendQuery($apiQuery, 'journey_version_id', $journeyVersionId, 'form', true, false);
+        }
+        if (!is_null($contactId)) {
+            Client::appendQuery($apiQuery, 'contact_id', $contactId, 'form', true, false);
+        }
+        if (!is_null($organizationId)) {
+            Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+        }
+        if (!is_null($email)) {
+            Client::appendQuery($apiQuery, 'email', $email, 'form', true, false);
+        }
+        if (!is_null($phone)) {
+            Client::appendQuery($apiQuery, 'phone', $phone, 'form', true, false);
+        }
+        if (!is_null($locale)) {
+            Client::appendQuery($apiQuery, 'locale', $locale, 'form', true, false);
+        }
+        if (!is_null($market)) {
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
+        }
+        if (!is_null($currentStep)) {
+            Client::appendQuery($apiQuery, 'current_step', $currentStep, 'form', true, false);
+        }
+        if (!is_null($state)) {
+            Client::appendQuery($apiQuery, 'state', $state, 'form', true, false);
+        }
+        if (!is_null($exitReason)) {
+            Client::appendQuery($apiQuery, 'exit_reason', $exitReason, 'form', true, false);
+        }
+        if (!is_null($triggerEventId)) {
+            Client::appendQuery($apiQuery, 'trigger_event_id', $triggerEventId, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($journeyId)) {
-            $apiParams['journey_id'] = $journeyId;
-        }
-
-        if (!is_null($version)) {
-            $apiParams['version'] = $version;
-        }
-
-        if (!is_null($journeyVersionId)) {
-            $apiParams['journey_version_id'] = $journeyVersionId;
-        }
-
-        if (!is_null($contactId)) {
-            $apiParams['contact_id'] = $contactId;
-        }
-
-        if (!is_null($organizationId)) {
-            $apiParams['organization_id'] = $organizationId;
-        }
-
-        if (!is_null($email)) {
-            $apiParams['email'] = $email;
-        }
-
-        if (!is_null($phone)) {
-            $apiParams['phone'] = $phone;
-        }
-
-        if (!is_null($locale)) {
-            $apiParams['locale'] = $locale;
-        }
-
-        if (!is_null($market)) {
-            $apiParams['market'] = $market;
-        }
-
-        if (!is_null($currentStep)) {
-            $apiParams['current_step'] = $currentStep;
-        }
-
-        if (!is_null($state)) {
-            $apiParams['state'] = $state;
-        }
-
-        if (!is_null($exitReason)) {
-            $apiParams['exit_reason'] = $exitReason;
-        }
-
-        if (!is_null($triggerEventId)) {
-            $apiParams['trigger_event_id'] = $triggerEventId;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -134,49 +126,69 @@ class JourneysEnrollments extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/enrollments/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysEnrollmentsExit(string $id, array $data): array
+    public function journeysEnrollmentsExit(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/enrollments/{id}/exit'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -27,5 +27,6 @@ $result = $quotesRanges->quotesRangesUpdate(
     step: 1, // optional
     suffix: '', // optional
     title: '', // optional
-    updatedAt: '2026-01-01T12:00:00Z' // optional
+    updatedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```

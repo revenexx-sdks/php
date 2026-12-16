@@ -20,5 +20,6 @@ $result = $paymentsLedger->paymentsConfirm(
         'status' => 'SUCCESS',
         'tid' => '14500000000000001',
         'txn_secret' => '…'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

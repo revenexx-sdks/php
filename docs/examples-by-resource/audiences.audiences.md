@@ -69,7 +69,8 @@ $result = $audiencesAudiences->audiencesAudiencesCreate(
     metadata: null, // optional
     ruleMatch: RuleMatch::ALL(), // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-audiences-recompute-all
@@ -90,8 +91,9 @@ $client = (new Client())
 
 $audiencesAudiences = new AudiencesAudiences($client);
 
-$result = $audiencesAudiences->audiencesAudiencesRecomputeAll();
-```
+$result = $audiencesAudiences->audiencesAudiencesRecomputeAll(
+    idempotencyKey: '' // optional
+);```
 
 ## audiences-audiences-empty-trash
 
@@ -111,8 +113,9 @@ $client = (new Client())
 
 $audiencesAudiences = new AudiencesAudiences($client);
 
-$result = $audiencesAudiences->audiencesAudiencesEmptyTrash();
-```
+$result = $audiencesAudiences->audiencesAudiencesEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## audiences-audiences-purge
 
@@ -132,8 +135,9 @@ $client = (new Client())
 
 $audiencesAudiences = new AudiencesAudiences($client);
 
-$result = $audiencesAudiences->audiencesAudiencesPurge();
-```
+$result = $audiencesAudiences->audiencesAudiencesPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## audiences-audiences-delete
 
@@ -154,7 +158,8 @@ $client = (new Client())
 $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-audiences-get
@@ -211,7 +216,8 @@ $result = $audiencesAudiences->audiencesAudiencesUpdate(
     metadata: null, // optional
     ruleMatch: RuleMatch::ALL(), // optional
     sourceData: null, // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-audiences-freeze
@@ -237,7 +243,8 @@ $result = $audiencesAudiences->audiencesAudiencesFreeze(
     code: '', // optional
     description: '', // optional
     labels: [], // optional
-    targetId: '' // optional
+    targetId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-audiences-preview
@@ -262,7 +269,8 @@ $audiencesAudiences = new AudiencesAudiences($client);
 $result = $audiencesAudiences->audiencesAudiencesPreview(
     id: '',
     ruleMatch: RuleMatch::ALL(), // optional
-    rules: [] // optional
+    rules: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-audiences-reach
@@ -307,7 +315,8 @@ $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesRecompute(
     id: '',
-    restart: true // optional
+    restart: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-audiences-restore
@@ -329,7 +338,8 @@ $client = (new Client())
 $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-audiences-usage

@@ -13,5 +13,6 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

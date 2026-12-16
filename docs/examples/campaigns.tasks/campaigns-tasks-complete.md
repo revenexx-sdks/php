@@ -13,5 +13,6 @@ $client = (new Client())
 $campaignsTasks = new CampaignsTasks($client);
 
 $result = $campaignsTasks->campaignsTasksComplete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -63,7 +63,8 @@ $result = $adsSyncs->adsSyncsCreate(
     active: true, // optional
     audienceCode: '', // optional
     externalAudienceId: '', // optional
-    metadata: null // optional
+    metadata: null, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## ads-syncs-delete
@@ -85,7 +86,8 @@ $client = (new Client())
 $adsSyncs = new AdsSyncs($client);
 
 $result = $adsSyncs->adsSyncsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## ads-syncs-get
@@ -136,7 +138,8 @@ $result = $adsSyncs->adsSyncsUpdate(
     audienceId: '', // optional
     externalAudienceId: '', // optional
     metadata: null, // optional
-    subscriptionType: '' // optional
+    subscriptionType: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## ads-syncs-members
@@ -183,7 +186,8 @@ $adsSyncs = new AdsSyncs($client);
 
 $result = $adsSyncs->adsSyncsRequest(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## ads-syncs-result
@@ -212,5 +216,6 @@ $result = $adsSyncs->adsSyncsResult(
     memberCount: 1, // optional
     ok: true, // optional
     skippedCount: 1, // optional
-    uploadedCount: 1 // optional
+    uploadedCount: 1, // optional
+    idempotencyKey: '' // optional
 );```

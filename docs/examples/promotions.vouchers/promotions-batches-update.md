@@ -22,5 +22,6 @@ $result = $promotionsVouchers->promotionsBatchesUpdate(
     promotionId: '', // optional
     requestRef: '', // optional
     requested: 1, // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE() // optional
+    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```

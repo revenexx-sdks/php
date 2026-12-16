@@ -14,5 +14,6 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutSessionsOrdered(
     psid: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -8,6 +8,7 @@ class PagesVocabularyName implements JsonSerializable
 {
     private static PagesVocabularyName $EDITSTATESTATUSES;
     private static PagesVocabularyName $PAGESTATUSES;
+    private static PagesVocabularyName $SITES;
     private static PagesVocabularyName $TRANSLATIONSTATUSES;
 
     private string $value;
@@ -19,7 +20,7 @@ class PagesVocabularyName implements JsonSerializable
 
     public function __toString(): string
     {
-        return $this->value;
+        return (string) $this->value;
     }
 
     public function jsonSerialize(): string
@@ -40,6 +41,13 @@ class PagesVocabularyName implements JsonSerializable
             self::$PAGESTATUSES = new PagesVocabularyName('page-statuses');
         }
         return self::$PAGESTATUSES;
+    }
+    public static function SITES(): PagesVocabularyName
+    {
+        if (!isset(self::$SITES)) {
+            self::$SITES = new PagesVocabularyName('sites');
+        }
+        return self::$SITES;
     }
     public static function TRANSLATIONSTATUSES(): PagesVocabularyName
     {

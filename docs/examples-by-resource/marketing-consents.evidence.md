@@ -110,7 +110,8 @@ $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 
 $result = $marketingConsentsEvidence->marketingConsentsContactsErase(
     contactId: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-contacts-export
@@ -201,7 +202,8 @@ $result = $marketingConsentsEvidence->marketingConsentsImportsCreate(
     rows: [],
     subscriptionType: 'newsletter',
     channel: AudiencesRulesCreateChannel::EMAIL(), // optional
-    fileRef: 'newsletter-export-2026-09.csv' // optional
+    fileRef: 'newsletter-export-2026-09.csv', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-imports-get
@@ -245,7 +247,8 @@ $client = (new Client())
 $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 
 $result = $marketingConsentsEvidence->marketingConsentsIpRetentionRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-lapse-run
@@ -267,7 +270,8 @@ $client = (new Client())
 $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 
 $result = $marketingConsentsEvidence->marketingConsentsLapseRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-sweep-run
@@ -289,5 +293,6 @@ $client = (new Client())
 $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 
 $result = $marketingConsentsEvidence->marketingConsentsSweepRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

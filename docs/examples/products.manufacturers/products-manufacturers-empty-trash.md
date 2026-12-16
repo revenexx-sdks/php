@@ -12,5 +12,6 @@ $client = (new Client())
 
 $productsManufacturers = new ProductsManufacturers($client);
 
-$result = $productsManufacturers->productsManufacturersEmptyTrash();
-```
+$result = $productsManufacturers->productsManufacturersEmptyTrash(
+    idempotencyKey: '' // optional
+);```

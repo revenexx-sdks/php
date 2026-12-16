@@ -15,5 +15,6 @@ $productsBadges = new ProductsBadges($client);
 $result = $productsBadges->productsBadgesResolve(
     locale: 'de', // optional
     productIds: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 );```

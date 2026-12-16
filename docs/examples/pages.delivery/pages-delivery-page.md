@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PagesDelivery;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,5 +18,7 @@ $result = $pagesDelivery->pagesDeliveryPage(
     id: '', // optional
     langcode: 'de', // optional
     audiences: 'newsletter-de,stammkunden', // optional
-    consents: 'marketing,analytics' // optional
+    consents: 'marketing,analytics', // optional
+    route: '/', // optional
+    site: PageSite::SHOP() // optional
 );```

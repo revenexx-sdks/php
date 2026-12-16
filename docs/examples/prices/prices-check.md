@@ -26,5 +26,6 @@ $result = $prices->pricesCheck(
     segmentCodes: [
         'dealer'
     ], // optional
-    sku: 'ART-1001' // optional
+    sku: 'ART-1001', // optional
+    idempotencyKey: '' // optional
 );```

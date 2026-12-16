@@ -15,5 +15,6 @@ $orders = new Orders($client);
 $result = $orders->ordersReturnsReceive(
     id: '',
     rid: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

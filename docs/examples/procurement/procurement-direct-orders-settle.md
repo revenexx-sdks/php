@@ -14,5 +14,6 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementDirectOrdersSettle(
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 );```

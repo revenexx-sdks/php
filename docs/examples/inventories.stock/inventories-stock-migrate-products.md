@@ -14,5 +14,6 @@ $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesStockMigrateProducts(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

@@ -29,7 +29,11 @@
         "strict_required_status_checks_policy": false,
         "do_not_enforce_on_create": false,
         "required_status_checks": [
-          { "context": "check (format · types · test)" }
+          { "context": "check (PHP 8.2)" },
+          { "context": "check (PHP 8.3)" },
+          { "context": "check (PHP 8.4)" },
+          { "context": "check (PHP 8.5)" },
+          { "context": "check (PHP 8.6)" }
         ]
       }
     }

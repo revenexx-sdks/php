@@ -62,112 +62,97 @@ class JourneysJourneys extends Service
             '/v1/journeys/journeys'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($runningFrom)) {
+            Client::appendQuery($apiQuery, 'running_from', $runningFrom, 'form', true, false);
+        }
+        if (!is_null($runningTo)) {
+            Client::appendQuery($apiQuery, 'running_to', $runningTo, 'form', true, false);
+        }
+        if (!is_null($createdFrom)) {
+            Client::appendQuery($apiQuery, 'created_from', $createdFrom, 'form', true, false);
+        }
+        if (!is_null($createdTo)) {
+            Client::appendQuery($apiQuery, 'created_to', $createdTo, 'form', true, false);
+        }
+        if (!is_null($audienceId)) {
+            Client::appendQuery($apiQuery, 'audience_id', $audienceId, 'form', true, false);
+        }
+        if (!is_null($audienceCode)) {
+            Client::appendQuery($apiQuery, 'audience_code', $audienceCode, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($description)) {
+            Client::appendQuery($apiQuery, 'description', $description, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($triggerKind)) {
+            Client::appendQuery($apiQuery, 'trigger_kind', $triggerKind, 'form', true, false);
+        }
+        if (!is_null($reenrol)) {
+            Client::appendQuery($apiQuery, 'reenrol', $reenrol, 'form', true, false);
+        }
+        if (!is_null($reenrolGapDays)) {
+            Client::appendQuery($apiQuery, 'reenrol_gap_days', $reenrolGapDays, 'form', true, false);
+        }
+        if (!is_null($campaignRef)) {
+            Client::appendQuery($apiQuery, 'campaign_ref', $campaignRef, 'form', true, false);
+        }
+        if (!is_null($templateCode)) {
+            Client::appendQuery($apiQuery, 'template_code', $templateCode, 'form', true, false);
+        }
+        if (!is_null($currentVersion)) {
+            Client::appendQuery($apiQuery, 'current_version', $currentVersion, 'form', true, false);
+        }
+        if (!is_null($draftVersion)) {
+            Client::appendQuery($apiQuery, 'draft_version', $draftVersion, 'form', true, false);
+        }
+        if (!is_null($triggerRanOn)) {
+            Client::appendQuery($apiQuery, 'trigger_ran_on', $triggerRanOn, 'form', true, false);
+        }
+        if (!is_null($enrolledCount)) {
+            Client::appendQuery($apiQuery, 'enrolled_count', $enrolledCount, 'form', true, false);
+        }
+        if (!is_null($activeCount)) {
+            Client::appendQuery($apiQuery, 'active_count', $activeCount, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($runningFrom)) {
-            $apiParams['running_from'] = $runningFrom;
-        }
-
-        if (!is_null($runningTo)) {
-            $apiParams['running_to'] = $runningTo;
-        }
-
-        if (!is_null($createdFrom)) {
-            $apiParams['created_from'] = $createdFrom;
-        }
-
-        if (!is_null($createdTo)) {
-            $apiParams['created_to'] = $createdTo;
-        }
-
-        if (!is_null($audienceId)) {
-            $apiParams['audience_id'] = $audienceId;
-        }
-
-        if (!is_null($audienceCode)) {
-            $apiParams['audience_code'] = $audienceCode;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($description)) {
-            $apiParams['description'] = $description;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($triggerKind)) {
-            $apiParams['trigger_kind'] = $triggerKind;
-        }
-
-        if (!is_null($reenrol)) {
-            $apiParams['reenrol'] = $reenrol;
-        }
-
-        if (!is_null($reenrolGapDays)) {
-            $apiParams['reenrol_gap_days'] = $reenrolGapDays;
-        }
-
-        if (!is_null($campaignRef)) {
-            $apiParams['campaign_ref'] = $campaignRef;
-        }
-
-        if (!is_null($templateCode)) {
-            $apiParams['template_code'] = $templateCode;
-        }
-
-        if (!is_null($currentVersion)) {
-            $apiParams['current_version'] = $currentVersion;
-        }
-
-        if (!is_null($draftVersion)) {
-            $apiParams['draft_version'] = $draftVersion;
-        }
-
-        if (!is_null($triggerRanOn)) {
-            $apiParams['trigger_ran_on'] = $triggerRanOn;
-        }
-
-        if (!is_null($enrolledCount)) {
-            $apiParams['enrolled_count'] = $enrolledCount;
-        }
-
-        if (!is_null($activeCount)) {
-            $apiParams['active_count'] = $activeCount;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -187,10 +172,11 @@ class JourneysJourneys extends Service
      * @param ?array $steps
      * @param ?mixed $triggerConfig
      * @param ?TriggerKind $triggerKind
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysCreate(string $name, ?string $campaignRef = null, ?string $currency = null, ?string $description = null, ?string $entry = null, mixed $goalConfig = null, mixed $metadata = null, ?bool $reenrol = null, ?int $reenrolGapDays = null, ?array $steps = null, mixed $triggerConfig = null, ?TriggerKind $triggerKind = null): array
+    public function journeysJourneysCreate(string $name, ?string $campaignRef = null, ?string $currency = null, ?string $description = null, ?string $entry = null, mixed $goalConfig = null, mixed $metadata = null, ?bool $reenrol = null, ?int $reenrolGapDays = null, ?array $steps = null, mixed $triggerConfig = null, ?TriggerKind $triggerKind = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -198,8 +184,9 @@ class JourneysJourneys extends Service
             '/v1/journeys/journeys'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
         $apiParams['campaign_ref'] = $campaignRef;
 
         if (!is_null($currency)) {
@@ -215,6 +202,7 @@ class JourneysJourneys extends Service
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($reenrol)) {
             $apiParams['reenrol'] = $reenrol;
@@ -235,13 +223,23 @@ class JourneysJourneys extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -249,10 +247,11 @@ class JourneysJourneys extends Service
      * something still blocks stays in the trash and is named with its reason, so
      * a partial success says exactly what remained. Not for a storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysEmptyTrash(): array
+    public function journeysJourneysEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -260,16 +259,28 @@ class JourneysJourneys extends Service
             '/v1/journeys/journeys/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -279,10 +290,11 @@ class JourneysJourneys extends Service
      * blocked one stays and carries its reason. When the retention cannot be
      * read, nothing is deleted. Also the cron schedule.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysPurge(): array
+    public function journeysJourneysPurge(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -290,16 +302,28 @@ class JourneysJourneys extends Service
             '/v1/journeys/journeys/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -312,28 +336,40 @@ class JourneysJourneys extends Service
      * storefront contact.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysDelete(string $id): array
+    public function journeysJourneysDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -345,21 +381,29 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -378,19 +422,21 @@ class JourneysJourneys extends Service
      * @param ?int $reenrolGapDays
      * @param ?mixed $triggerConfig
      * @param ?TriggerKind $triggerKind
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysUpdate(string $id, ?string $campaignRef = null, ?string $currency = null, ?string $description = null, mixed $goalConfig = null, mixed $metadata = null, ?string $name = null, ?bool $reenrol = null, ?int $reenrolGapDays = null, mixed $triggerConfig = null, ?TriggerKind $triggerKind = null): array
+    public function journeysJourneysUpdate(string $id, ?string $campaignRef = null, ?string $currency = null, ?string $description = null, mixed $goalConfig = null, mixed $metadata = null, ?string $name = null, ?bool $reenrol = null, ?int $reenrolGapDays = null, mixed $triggerConfig = null, ?TriggerKind $triggerKind = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['campaign_ref'] = $campaignRef;
 
         if (!is_null($currency)) {
@@ -425,13 +471,23 @@ class JourneysJourneys extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -440,30 +496,42 @@ class JourneysJourneys extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysArchive(string $id, array $data): array
+    public function journeysJourneysArchive(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/archive'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -476,19 +544,21 @@ class JourneysJourneys extends Service
      * @param ?string $email
      * @param ?string $key
      * @param ?string $market
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysEnrol(string $id, ?string $contactId = null, ?array $data = null, ?string $email = null, ?string $key = null, ?string $market = null): array
+    public function journeysJourneysEnrol(string $id, ?string $contactId = null, ?array $data = null, ?string $email = null, ?string $key = null, ?string $market = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/enrol'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
@@ -512,13 +582,23 @@ class JourneysJourneys extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -534,25 +614,32 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/graph'
         );
 
-        $apiParams = [];
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($version)) {
-            $apiParams['version'] = $version;
+            Client::appendQuery($apiQuery, 'version', $version, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -564,35 +651,47 @@ class JourneysJourneys extends Service
      * @param array $steps
      * @param ?string $entry
      * @param ?string $notes
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysSaveGraph(string $id, array $steps, ?string $entry = null, ?string $notes = null): array
+    public function journeysJourneysSaveGraph(string $id, array $steps, ?string $entry = null, ?string $notes = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/graph'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['steps'] = $steps;
         $apiParams['entry'] = $entry;
 
         if (!is_null($notes)) {
             $apiParams['notes'] = $notes;
         }
+        $apiParams['steps'] = $steps;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -601,30 +700,42 @@ class JourneysJourneys extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysPause(string $id, array $data): array
+    public function journeysJourneysPause(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/pause'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -634,30 +745,42 @@ class JourneysJourneys extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysPublish(string $id, array $data): array
+    public function journeysJourneysPublish(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/publish'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -677,25 +800,32 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/report'
         );
 
-        $apiParams = [];
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($version)) {
-            $apiParams['version'] = $version;
+            Client::appendQuery($apiQuery, 'version', $version, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -703,57 +833,81 @@ class JourneysJourneys extends Service
      * they come back with it, in the state it was in. The same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysRestore(string $id): array
+    public function journeysJourneysRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysResume(string $id, array $data): array
+    public function journeysJourneysResume(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/resume'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -762,30 +916,42 @@ class JourneysJourneys extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJourneysRun(string $id, array $data): array
+    public function journeysJourneysRun(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/run'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -805,25 +971,32 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/story'
         );
 
-        $apiParams = [];
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($version)) {
-            $apiParams['version'] = $version;
+            Client::appendQuery($apiQuery, 'version', $version, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -839,21 +1012,29 @@ class JourneysJourneys extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/journeys/journeys/{id}/timeline'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -878,27 +1059,33 @@ class JourneysJourneys extends Service
             '/v1/journeys/summary'
         );
 
+        $apiQuery = [];
+        if (!is_null($lang)) {
+            Client::appendQuery($apiQuery, 'lang', $lang, 'form', true, false);
+        }
+        if (!is_null($from)) {
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($lang)) {
-            $apiParams['lang'] = $lang;
-        }
-
-        if (!is_null($from)) {
-            $apiParams['from'] = $from;
-        }
-
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

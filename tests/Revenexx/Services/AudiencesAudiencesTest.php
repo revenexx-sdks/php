@@ -19,6 +19,10 @@ final class AudiencesAudiencesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->audiencesAudiences = new AudiencesAudiences($this->client);
     }
 
@@ -28,7 +32,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesList(
@@ -43,7 +47,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesCreate(
@@ -58,7 +62,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesRecomputeAll(
@@ -73,7 +77,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesEmptyTrash(
@@ -91,7 +95,7 @@ final class AudiencesAudiencesTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesPurge(
@@ -107,7 +111,7 @@ final class AudiencesAudiencesTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesDelete(
@@ -123,7 +127,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesGet(
@@ -139,7 +143,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesUpdate(
@@ -155,7 +159,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesFreeze(
@@ -171,7 +175,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesPreview(
@@ -187,7 +191,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesReach(
@@ -203,7 +207,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesRecompute(
@@ -219,7 +223,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesRestore(
@@ -235,7 +239,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesUsage(
@@ -251,7 +255,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesAudiencesSummary(
@@ -266,7 +270,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesVocabulariesList(
@@ -281,7 +285,7 @@ final class AudiencesAudiencesTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->audiencesAudiences->audiencesVocabulariesGet(

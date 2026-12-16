@@ -14,5 +14,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthOtpConfirm(
     email: 'einkauf@example.com',
-    secret: ''
+    secret: '',
+    idempotencyKey: '' // optional
 );```

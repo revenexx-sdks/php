@@ -14,5 +14,6 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsKindsMakeDefault(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

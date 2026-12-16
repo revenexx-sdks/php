@@ -49,10 +49,14 @@ class InventoriesLocations extends Service
      * @param ?string $sourceData
      * @param ?string $createdAt
      * @param ?string $updatedAt
+     * @param ?bool $xpublic
+     * @param ?string $openingHours
+     * @param ?string $phone
+     * @param ?string $email
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesLocationsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $labels = null, ?InventoriesLocationsListType $type = null, ?int $priority = null, ?bool $enabled = null, ?string $address = null, ?string $metadata = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function inventoriesLocationsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $labels = null, ?InventoriesLocationsListType $type = null, ?int $priority = null, ?bool $enabled = null, ?string $address = null, ?string $metadata = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?bool $xpublic = null, ?string $openingHours = null, ?string $phone = null, ?string $email = null): array
     {
         $apiPath = str_replace(
             [],
@@ -60,88 +64,91 @@ class InventoriesLocations extends Service
             '/v1/inventories/locations'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($labels)) {
+            Client::appendQuery($apiQuery, 'labels', $labels, 'form', true, false);
+        }
+        if (!is_null($type)) {
+            Client::appendQuery($apiQuery, 'type', $type, 'form', true, false);
+        }
+        if (!is_null($priority)) {
+            Client::appendQuery($apiQuery, 'priority', $priority, 'form', true, false);
+        }
+        if (!is_null($enabled)) {
+            Client::appendQuery($apiQuery, 'enabled', $enabled, 'form', true, false);
+        }
+        if (!is_null($address)) {
+            Client::appendQuery($apiQuery, 'address', $address, 'form', true, false);
+        }
+        if (!is_null($xpublic)) {
+            Client::appendQuery($apiQuery, 'public', $xpublic, 'form', true, false);
+        }
+        if (!is_null($openingHours)) {
+            Client::appendQuery($apiQuery, 'opening_hours', $openingHours, 'form', true, false);
+        }
+        if (!is_null($phone)) {
+            Client::appendQuery($apiQuery, 'phone', $phone, 'form', true, false);
+        }
+        if (!is_null($email)) {
+            Client::appendQuery($apiQuery, 'email', $email, 'form', true, false);
+        }
+        if (!is_null($metadata)) {
+            Client::appendQuery($apiQuery, 'metadata', $metadata, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($externalRefs)) {
+            Client::appendQuery($apiQuery, 'external_refs', $externalRefs, 'form', true, false);
+        }
+        if (!is_null($sourceSyncedAt)) {
+            Client::appendQuery($apiQuery, 'source_synced_at', $sourceSyncedAt, 'form', true, false);
+        }
+        if (!is_null($sourceData)) {
+            Client::appendQuery($apiQuery, 'source_data', $sourceData, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($labels)) {
-            $apiParams['labels'] = $labels;
-        }
-
-        if (!is_null($type)) {
-            $apiParams['type'] = $type;
-        }
-
-        if (!is_null($priority)) {
-            $apiParams['priority'] = $priority;
-        }
-
-        if (!is_null($enabled)) {
-            $apiParams['enabled'] = $enabled;
-        }
-
-        if (!is_null($address)) {
-            $apiParams['address'] = $address;
-        }
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($externalRefs)) {
-            $apiParams['external_refs'] = $externalRefs;
-        }
-
-        if (!is_null($sourceSyncedAt)) {
-            $apiParams['source_synced_at'] = $sourceSyncedAt;
-        }
-
-        if (!is_null($sourceData)) {
-            $apiParams['source_data'] = $sourceData;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -170,10 +177,15 @@ class InventoriesLocations extends Service
      * @param ?array $metadata
      * @param ?int $priority
      * @param ?LocationType $type
+     * @param ?string $email
+     * @param ?array $openingHours
+     * @param ?string $phone
+     * @param ?bool $xpublic
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesLocationsCreate(string $code, string $name, ?array $address = null, ?bool $enabled = null, ?array $labels = null, ?array $metadata = null, ?int $priority = null, ?LocationType $type = null): array
+    public function inventoriesLocationsCreate(string $code, string $name, ?array $address = null, ?bool $enabled = null, ?array $labels = null, ?array $metadata = null, ?int $priority = null, ?LocationType $type = null, ?string $email = null, ?array $openingHours = null, ?string $phone = null, ?bool $xpublic = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -181,20 +193,26 @@ class InventoriesLocations extends Service
             '/v1/inventories/locations'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
         $apiParams['address'] = $address;
+        $apiParams['code'] = $code;
+        $apiParams['email'] = $email;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
         $apiParams['labels'] = $labels;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
+        $apiParams['opening_hours'] = $openingHours;
+        $apiParams['phone'] = $phone;
 
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
+        $apiParams['public'] = $xpublic;
 
         if (!is_null($type)) {
             $apiParams['type'] = $type;
@@ -202,13 +220,23 @@ class InventoriesLocations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -227,10 +255,11 @@ class InventoriesLocations extends Service
      * whose `orderable` a merchant corrected keeps the correction. It creates
      * nothing else and never removes anything.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesLocationsDefaults(): array
+    public function inventoriesLocationsDefaults(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -238,16 +267,28 @@ class InventoriesLocations extends Service
             '/v1/inventories/locations/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -279,28 +320,40 @@ class InventoriesLocations extends Service
      * can be undone.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesLocationsDelete(string $id): array
+    public function inventoriesLocationsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/inventories/locations/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -325,21 +378,29 @@ class InventoriesLocations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/inventories/locations/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -365,24 +426,31 @@ class InventoriesLocations extends Service
      * @param ?string $name
      * @param ?int $priority
      * @param ?LocationType $type
+     * @param ?string $email
+     * @param ?array $openingHours
+     * @param ?string $phone
+     * @param ?bool $xpublic
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesLocationsUpdate(string $id, ?array $address = null, ?string $code = null, ?bool $enabled = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?int $priority = null, ?LocationType $type = null): array
+    public function inventoriesLocationsUpdate(string $id, ?array $address = null, ?string $code = null, ?bool $enabled = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?int $priority = null, ?LocationType $type = null, ?string $email = null, ?array $openingHours = null, ?string $phone = null, ?bool $xpublic = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/inventories/locations/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['address'] = $address;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
+        $apiParams['email'] = $email;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -393,10 +461,13 @@ class InventoriesLocations extends Service
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
+        $apiParams['opening_hours'] = $openingHours;
+        $apiParams['phone'] = $phone;
 
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
+        $apiParams['public'] = $xpublic;
 
         if (!is_null($type)) {
             $apiParams['type'] = $type;
@@ -404,12 +475,72 @@ class InventoriesLocations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The stores a storefront may show, for a store finder or a page with opening
+     * hours. A location is in it when its `type` is 'store', it is `enabled` and
+     * it is `public`. Each store answers its name, address, opening hours, phone
+     * and email and nothing else of the record: no id, no code, no metadata, no
+     * source data, and an address without the person or the carrier contact it
+     * may hold. Sorted by name. The market of the request decides what is seen:
+     * with `X-Revenexx-Market`, the stores of that market and those assigned to
+     * none; without it, only those assigned to none.
+     *
+     * @param ?int $limit
+     * @param ?int $offset
+     * @throws RevenexxException
+     * @return array
+     */
+    public function inventoriesStoresList(?int $limit = null, ?int $offset = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/inventories/stores'
+        );
+
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

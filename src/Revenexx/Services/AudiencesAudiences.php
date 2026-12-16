@@ -49,80 +49,73 @@ class AudiencesAudiences extends Service
             '/v1/audiences/audiences'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($description)) {
+            Client::appendQuery($apiQuery, 'description', $description, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($ruleMatch)) {
+            Client::appendQuery($apiQuery, 'rule_match', $ruleMatch, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+        if (!is_null($memberCount)) {
+            Client::appendQuery($apiQuery, 'member_count', $memberCount, 'form', true, false);
+        }
+        if (!is_null($eligibleCount)) {
+            Client::appendQuery($apiQuery, 'eligible_count', $eligibleCount, 'form', true, false);
+        }
+        if (!is_null($rulesSummary)) {
+            Client::appendQuery($apiQuery, 'rules_summary', $rulesSummary, 'form', true, false);
+        }
+        if (!is_null($recomputeState)) {
+            Client::appendQuery($apiQuery, 'recompute_state', $recomputeState, 'form', true, false);
+        }
+        if (!is_null($recomputeError)) {
+            Client::appendQuery($apiQuery, 'recompute_error', $recomputeError, 'form', true, false);
+        }
+        if (!is_null($frozenFromId)) {
+            Client::appendQuery($apiQuery, 'frozen_from_id', $frozenFromId, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($description)) {
-            $apiParams['description'] = $description;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($ruleMatch)) {
-            $apiParams['rule_match'] = $ruleMatch;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
-        if (!is_null($memberCount)) {
-            $apiParams['member_count'] = $memberCount;
-        }
-
-        if (!is_null($eligibleCount)) {
-            $apiParams['eligible_count'] = $eligibleCount;
-        }
-
-        if (!is_null($rulesSummary)) {
-            $apiParams['rules_summary'] = $rulesSummary;
-        }
-
-        if (!is_null($recomputeState)) {
-            $apiParams['recompute_state'] = $recomputeState;
-        }
-
-        if (!is_null($recomputeError)) {
-            $apiParams['recompute_error'] = $recomputeError;
-        }
-
-        if (!is_null($frozenFromId)) {
-            $apiParams['frozen_from_id'] = $frozenFromId;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -137,16 +130,19 @@ class AudiencesAudiences extends Service
      * @param ?RuleMatch $ruleMatch
      * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesCreate(?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function audiencesAudiencesCreate(?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/audiences/audiences'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -187,13 +183,23 @@ class AudiencesAudiences extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -201,10 +207,11 @@ class AudiencesAudiences extends Service
      * passes first, one shared budget. One audience failing does not stop the
      * others.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesRecomputeAll(): array
+    public function audiencesAudiencesRecomputeAll(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -212,16 +219,28 @@ class AudiencesAudiences extends Service
             '/v1/audiences/audiences/recompute-all'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -229,10 +248,11 @@ class AudiencesAudiences extends Service
      * something still blocks stays in the trash and is named with its reason, so
      * a partial success says exactly what remained. Not for a storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesEmptyTrash(): array
+    public function audiencesAudiencesEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -240,16 +260,28 @@ class AudiencesAudiences extends Service
             '/v1/audiences/audiences/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -259,10 +291,11 @@ class AudiencesAudiences extends Service
      * blocked one stays and carries its reason. When the retention cannot be
      * read, nothing is deleted. Also the cron schedule.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesPurge(): array
+    public function audiencesAudiencesPurge(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -270,16 +303,28 @@ class AudiencesAudiences extends Service
             '/v1/audiences/audiences/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -292,28 +337,40 @@ class AudiencesAudiences extends Service
      * it, and not for a storefront contact.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesDelete(string $id): array
+    public function audiencesAudiencesDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -325,21 +382,29 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -355,19 +420,21 @@ class AudiencesAudiences extends Service
      * @param ?RuleMatch $ruleMatch
      * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function audiencesAudiencesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -406,13 +473,23 @@ class AudiencesAudiences extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -426,19 +503,21 @@ class AudiencesAudiences extends Service
      * @param ?string $description
      * @param ?array $labels
      * @param ?string $targetId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesFreeze(string $id, ?string $code = null, ?string $description = null, ?array $labels = null, ?string $targetId = null): array
+    public function audiencesAudiencesFreeze(string $id, ?string $code = null, ?string $description = null, ?array $labels = null, ?string $targetId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}/freeze'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
@@ -458,13 +537,23 @@ class AudiencesAudiences extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -476,19 +565,21 @@ class AudiencesAudiences extends Service
      * @param string $id
      * @param ?RuleMatch $ruleMatch
      * @param ?array $rules
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesPreview(string $id, ?RuleMatch $ruleMatch = null, ?array $rules = null): array
+    public function audiencesAudiencesPreview(string $id, ?RuleMatch $ruleMatch = null, ?array $rules = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}/preview'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($ruleMatch)) {
             $apiParams['rule_match'] = $ruleMatch;
@@ -500,13 +591,23 @@ class AudiencesAudiences extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -525,21 +626,29 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}/reach'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -550,19 +659,21 @@ class AudiencesAudiences extends Service
      *
      * @param string $id
      * @param ?bool $restart
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesRecompute(string $id, ?bool $restart = null): array
+    public function audiencesAudiencesRecompute(string $id, ?bool $restart = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}/recompute'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($restart)) {
             $apiParams['restart'] = $restart;
@@ -570,13 +681,23 @@ class AudiencesAudiences extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -584,28 +705,40 @@ class AudiencesAudiences extends Service
      * they come back with it, in the state it was in. The same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesRestore(string $id): array
+    public function audiencesAudiencesRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -624,21 +757,29 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/audiences/audiences/{id}/usage'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -665,28 +806,34 @@ class AudiencesAudiences extends Service
             '/v1/audiences/summary'
         );
 
+        $apiQuery = [];
+        if (!is_null($lang)) {
+            Client::appendQuery($apiQuery, 'lang', $lang, 'form', true, false);
+        }
+        if (!is_null($from)) {
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($lang)) {
-            $apiParams['lang'] = $lang;
-        }
-
-        if (!is_null($from)) {
-            $apiParams['from'] = $from;
-        }
-
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -701,16 +848,25 @@ class AudiencesAudiences extends Service
             '/v1/audiences/vocabularies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -722,20 +878,28 @@ class AudiencesAudiences extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [(string) $name],
+            [\rawurlencode(Client::simpleValue($name, false, false))],
             '/v1/audiences/vocabularies/{name}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

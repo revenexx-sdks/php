@@ -17,6 +17,10 @@ final class ShippingValueListsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->shippingValueLists = new ShippingValueLists($this->client);
     }
 
@@ -26,7 +30,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingServiceLevelsList(
@@ -41,7 +45,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingServiceLevelsCreate(
@@ -58,7 +62,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingServiceLevelsDelete(
@@ -74,7 +78,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingServiceLevelsGet(
@@ -90,7 +94,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingServiceLevelsUpdate(
@@ -106,7 +110,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingServiceLevelsMakeDefault(
@@ -123,7 +127,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingVocabulariesList(
@@ -138,7 +142,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingVocabulariesGet(
@@ -154,7 +158,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingWeightUnitsList(
@@ -169,7 +173,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingWeightUnitsCreate(
@@ -187,7 +191,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingWeightUnitsDelete(
@@ -203,7 +207,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingWeightUnitsGet(
@@ -219,7 +223,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingWeightUnitsUpdate(
@@ -235,7 +239,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingWeightUnitsMakeBase(
@@ -252,7 +256,7 @@ final class ShippingValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->shippingValueLists->shippingWeightUnitsMakeDefault(

@@ -15,5 +15,6 @@ $salesRepsRights = new SalesRepsRights($client);
 $result = $salesRepsRights->salesRepsTeamsCreate(
     code: 'NORD',
     name: 'Sales North',
-    description: 'Field and inside sales for the northern postcodes.' // optional
+    description: 'Field and inside sales for the northern postcodes.', // optional
+    idempotencyKey: '' // optional
 );```

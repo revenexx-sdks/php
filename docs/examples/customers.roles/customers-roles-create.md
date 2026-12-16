@@ -21,5 +21,6 @@ $result = $customersRoles->customersRolesCreate(
     key: 'einkauf-zentrale', // optional
     labels: [], // optional
     permissions: [], // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```

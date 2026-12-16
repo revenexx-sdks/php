@@ -14,5 +14,6 @@ $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 
 $result = $marketingConsentsEvidence->marketingConsentsContactsErase(
     contactId: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

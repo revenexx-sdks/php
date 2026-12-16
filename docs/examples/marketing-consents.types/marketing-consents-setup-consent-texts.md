@@ -15,5 +15,6 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSetupConsentTexts(
     locales: [Locales::DE()], // optional
-    subscriptionTypeId: '' // optional
+    subscriptionTypeId: '', // optional
+    idempotencyKey: '' // optional
 );```

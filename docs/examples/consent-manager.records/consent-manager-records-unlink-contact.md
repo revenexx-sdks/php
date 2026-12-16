@@ -13,5 +13,6 @@ $client = (new Client())
 $consentManagerRecords = new ConsentManagerRecords($client);
 
 $result = $consentManagerRecords->consentManagerRecordsUnlinkContact(
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```

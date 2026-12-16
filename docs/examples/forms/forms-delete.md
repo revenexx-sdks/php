@@ -13,5 +13,6 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

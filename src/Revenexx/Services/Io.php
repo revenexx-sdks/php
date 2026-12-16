@@ -6,10 +6,13 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
+use Revenexx\Enums\ListBulkJobsType;
+use Revenexx\Enums\ListBulkJobsStatus;
 use Revenexx\Enums\Format;
 use Revenexx\Enums\Mode;
 use Revenexx\Enums\CreateImportTarget;
 use Revenexx\Enums\CreateProfileDirection;
+use Revenexx\Enums\CreateProfileFormat;
 use Revenexx\Enums\ApplyMode;
 
 class Io extends Service
@@ -25,8 +28,8 @@ class Io extends Service
      * never here; this surface is read-only.
      *
      *
-     * @param ?mixed $type
-     * @param ?mixed $status
+     * @param ?ListBulkJobsType $type
+     * @param ?ListBulkJobsStatus $status
      * @param ?string $vendor
      * @param ?string $app
      * @param ?string $entity
@@ -34,7 +37,7 @@ class Io extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function listBulkJobs(mixed $type = null, mixed $status = null, ?string $vendor = null, ?string $app = null, ?string $entity = null, ?int $limit = null): array
+    public function listBulkJobs(?ListBulkJobsType $type = null, ?ListBulkJobsStatus $status = null, ?string $vendor = null, ?string $app = null, ?string $entity = null, ?int $limit = null): array
     {
         $apiPath = str_replace(
             [],
@@ -42,40 +45,43 @@ class Io extends Service
             '/v1/io/bulk-jobs'
         );
 
+        $apiQuery = [];
+        if (!is_null($type)) {
+            Client::appendQuery($apiQuery, 'type', $type, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($vendor)) {
+            Client::appendQuery($apiQuery, 'vendor', $vendor, 'form', true, false);
+        }
+        if (!is_null($app)) {
+            Client::appendQuery($apiQuery, 'app', $app, 'form', true, false);
+        }
+        if (!is_null($entity)) {
+            Client::appendQuery($apiQuery, 'entity', $entity, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($type)) {
-            $apiParams['type'] = $type;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($vendor)) {
-            $apiParams['vendor'] = $vendor;
-        }
-
-        if (!is_null($app)) {
-            $apiParams['app'] = $app;
-        }
-
-        if (!is_null($entity)) {
-            $apiParams['entity'] = $entity;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -94,21 +100,29 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/io/bulk-jobs/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -134,16 +148,25 @@ class Io extends Service
             '/v1/io/entities'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -169,10 +192,11 @@ class Io extends Service
             '/v1/io/exports'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['app'] = $app;
         $apiParams['entity'] = $entity;
-        $apiParams['vendor'] = $vendor;
 
         if (!is_null($format)) {
             $apiParams['format'] = $format;
@@ -181,16 +205,24 @@ class Io extends Service
         if (!is_null($profileId)) {
             $apiParams['profile_id'] = $profileId;
         }
+        $apiParams['vendor'] = $vendor;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -211,21 +243,29 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/io/exports/{id}/url'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -257,15 +297,15 @@ class Io extends Service
             '/v1/io/imports'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['app'] = $app;
-        $apiParams['entity'] = $entity;
-        $apiParams['object_key'] = $objectKey;
-        $apiParams['vendor'] = $vendor;
 
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
+        $apiParams['entity'] = $entity;
 
         if (!is_null($format)) {
             $apiParams['format'] = $format;
@@ -282,6 +322,7 @@ class Io extends Service
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
+        $apiParams['object_key'] = $objectKey;
 
         if (!is_null($profileId)) {
             $apiParams['profile_id'] = $profileId;
@@ -290,16 +331,24 @@ class Io extends Service
         if (!is_null($target)) {
             $apiParams['target'] = $target;
         }
+        $apiParams['vendor'] = $vendor;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -325,21 +374,29 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/io/imports/{id}/source'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -362,16 +419,25 @@ class Io extends Service
             '/v1/io/profiles'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -383,7 +449,7 @@ class Io extends Service
      * @param string $app
      * @param CreateProfileDirection $direction
      * @param string $entity
-     * @param string $format
+     * @param CreateProfileFormat $format
      * @param string $name
      * @param string $vendor
      * @param ?ApplyMode $applyMode
@@ -393,7 +459,7 @@ class Io extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function createProfile(string $app, CreateProfileDirection $direction, string $entity, string $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
+    public function createProfile(string $app, CreateProfileDirection $direction, string $entity, CreateProfileFormat $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
     {
         $apiPath = str_replace(
             [],
@@ -401,36 +467,45 @@ class Io extends Service
             '/v1/io/profiles'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['app'] = $app;
-        $apiParams['direction'] = $direction;
-        $apiParams['entity'] = $entity;
-        $apiParams['format'] = $format;
-        $apiParams['name'] = $name;
-        $apiParams['vendor'] = $vendor;
 
         if (!is_null($applyMode)) {
             $apiParams['apply_mode'] = $applyMode;
         }
+        $apiParams['direction'] = $direction;
+        $apiParams['entity'] = $entity;
+        $apiParams['format'] = $format;
 
         if (!is_null($mapping)) {
             $apiParams['mapping'] = $mapping;
         }
         $apiParams['markets'] = $markets;
+        $apiParams['name'] = $name;
 
         if (!is_null($options)) {
             $apiParams['options'] = $options;
         }
+        $apiParams['vendor'] = $vendor;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -448,21 +523,29 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/io/profiles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -478,21 +561,29 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/io/profiles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -502,7 +593,7 @@ class Io extends Service
      * @param string $app
      * @param CreateProfileDirection $direction
      * @param string $entity
-     * @param string $format
+     * @param CreateProfileFormat $format
      * @param string $name
      * @param string $vendor
      * @param ?ApplyMode $applyMode
@@ -512,45 +603,53 @@ class Io extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function updateProfile(string $id, string $app, CreateProfileDirection $direction, string $entity, string $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
+    public function updateProfile(string $id, string $app, CreateProfileDirection $direction, string $entity, CreateProfileFormat $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/io/profiles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['app'] = $app;
-        $apiParams['direction'] = $direction;
-        $apiParams['entity'] = $entity;
-        $apiParams['format'] = $format;
-        $apiParams['name'] = $name;
-        $apiParams['vendor'] = $vendor;
 
         if (!is_null($applyMode)) {
             $apiParams['apply_mode'] = $applyMode;
         }
+        $apiParams['direction'] = $direction;
+        $apiParams['entity'] = $entity;
+        $apiParams['format'] = $format;
 
         if (!is_null($mapping)) {
             $apiParams['mapping'] = $mapping;
         }
         $apiParams['markets'] = $markets;
+        $apiParams['name'] = $name;
 
         if (!is_null($options)) {
             $apiParams['options'] = $options;
         }
+        $apiParams['vendor'] = $vendor;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -569,12 +668,13 @@ class Io extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/io/profiles/{id}/run'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
@@ -590,13 +690,20 @@ class Io extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -618,6 +725,8 @@ class Io extends Service
             '/v1/io/uploads'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         if (!is_null($extension)) {
@@ -626,12 +735,19 @@ class Io extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

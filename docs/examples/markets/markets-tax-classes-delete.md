@@ -14,5 +14,6 @@ $markets = new Markets($client);
 
 $result = $markets->marketsTaxClassesDelete(
     marketId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

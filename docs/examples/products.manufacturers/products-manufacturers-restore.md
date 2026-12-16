@@ -13,5 +13,6 @@ $client = (new Client())
 $productsManufacturers = new ProductsManufacturers($client);
 
 $result = $productsManufacturers->productsManufacturersRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

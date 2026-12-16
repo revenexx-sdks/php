@@ -3,6 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
+use Revenexx\Enums\ListBulkJobsType;
+use Revenexx\Enums\ListBulkJobsStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -13,8 +15,8 @@ $client = (new Client())
 $io = new Io($client);
 
 $result = $io->listBulkJobs(
-    type: null, // optional
-    status: null, // optional
+    type: ListBulkJobsType::IMPORT(), // optional
+    status: ListBulkJobsStatus::PENDING(), // optional
     vendor: '', // optional
     app: '', // optional
     entity: '', // optional

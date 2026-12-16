@@ -42,16 +42,25 @@ class Integrations extends Service
             '/v1/integrations/credential-types'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -66,21 +75,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [(string) $slug],
+            [\rawurlencode(Client::simpleValue($slug, false, false))],
             '/v1/integrations/credential-types/{slug}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -99,20 +116,28 @@ class Integrations extends Service
             '/v1/integrations/credentials'
         );
 
-        $apiParams = [];
-
+        $apiQuery = [];
         if (!is_null($type)) {
-            $apiParams['type'] = $type;
+            Client::appendQuery($apiQuery, 'type', $type, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -140,6 +165,8 @@ class Integrations extends Service
             '/v1/integrations/credentials'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['config'] = $config;
         $apiParams['credential_type_slug'] = $credentialTypeSlug;
@@ -148,13 +175,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -177,6 +211,8 @@ class Integrations extends Service
             '/v1/integrations/credentials/test'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['config'] = $config;
         $apiParams['credential_type_slug'] = $credentialTypeSlug;
@@ -184,13 +220,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -198,27 +241,34 @@ class Integrations extends Service
      *
      * @param string $id
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function integrationsDeleteCredential(string $id): array
+    public function integrationsDeleteCredential(string $id): string
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/credentials/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'text/plain';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'text',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -232,21 +282,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/credentials/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -270,12 +328,13 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/credentials/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($config)) {
             $apiParams['config'] = $config;
@@ -288,13 +347,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -338,12 +404,13 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/credentials/{id}/test'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($config)) {
             $apiParams['config'] = $config;
@@ -351,13 +418,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -391,29 +465,46 @@ class Integrations extends Service
             '/v1/integrations/dead-letters'
         );
 
+        $apiQuery = [];
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($workflowId)) {
+            Client::appendQuery($apiQuery, 'workflow_id', $workflowId, 'form', true, false);
+        }
+        if (!is_null($since)) {
+            Client::appendQuery($apiQuery, 'since', $since, 'form', true, false);
+        }
+        if (!is_null($until)) {
+            Client::appendQuery($apiQuery, 'until', $until, 'form', true, false);
+        }
+        if (!is_null($page)) {
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+        if (!is_null($perPage)) {
+            Client::appendQuery($apiQuery, 'per_page', $perPage, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-        $apiParams['workflow_id'] = $workflowId;
-        $apiParams['since'] = $since;
-        $apiParams['until'] = $until;
-        $apiParams['page'] = $page;
-        $apiParams['per_page'] = $perPage;
-
-        if (!is_null($search)) {
-            $apiParams['search'] = $search;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -443,29 +534,46 @@ class Integrations extends Service
             '/v1/integrations/dead-letters/summary'
         );
 
+        $apiQuery = [];
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($workflowId)) {
+            Client::appendQuery($apiQuery, 'workflow_id', $workflowId, 'form', true, false);
+        }
+        if (!is_null($since)) {
+            Client::appendQuery($apiQuery, 'since', $since, 'form', true, false);
+        }
+        if (!is_null($until)) {
+            Client::appendQuery($apiQuery, 'until', $until, 'form', true, false);
+        }
+        if (!is_null($page)) {
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+        if (!is_null($perPage)) {
+            Client::appendQuery($apiQuery, 'per_page', $perPage, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-        $apiParams['workflow_id'] = $workflowId;
-        $apiParams['since'] = $since;
-        $apiParams['until'] = $until;
-        $apiParams['page'] = $page;
-        $apiParams['per_page'] = $perPage;
-
-        if (!is_null($search)) {
-            $apiParams['search'] = $search;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -479,21 +587,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/dead-letters/{id}/discard'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -508,21 +624,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/dead-letters/{id}/replay'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -544,15 +668,15 @@ class Integrations extends Service
             '/v1/integrations/nodes'
         );
 
-        $apiParams = [];
-
+        $apiQuery = [];
         if (!is_null($xnamespace)) {
-            $apiParams['namespace'] = $xnamespace;
+            Client::appendQuery($apiQuery, 'namespace', $xnamespace, 'form', true, false);
+        }
+        if (!is_null($fields)) {
+            Client::appendQuery($apiQuery, 'fields', $fields, 'form', true, false);
         }
 
-        if (!is_null($fields)) {
-            $apiParams['fields'] = $fields;
-        }
+        $apiParams = [];
 
         if (!is_null($fieldsBody)) {
             $apiParams['fields'] = $fieldsBody;
@@ -560,13 +684,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -585,21 +716,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [(string) $slug],
+            [\rawurlencode(Client::simpleValue($slug, false, false))],
             '/v1/integrations/nodes/{slug}/versions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -618,22 +757,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}', '{version}'],
-            [(string) $slug, (string) $version],
+            [\rawurlencode(Client::simpleValue($slug, false, false)), \rawurlencode(Client::simpleValue($version, false, false))],
             '/v1/integrations/nodes/{slug}/{version}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
-        $apiParams['version'] = $version;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -650,22 +796,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}', '{version}'],
-            [(string) $slug, (string) $version],
+            [\rawurlencode(Client::simpleValue($slug, false, false)), \rawurlencode(Client::simpleValue($version, false, false))],
             '/v1/integrations/nodes/{slug}/{version}/usage'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
-        $apiParams['version'] = $version;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -686,28 +839,34 @@ class Integrations extends Service
             '/v1/integrations/packages'
         );
 
+        $apiQuery = [];
+        if (!is_null($queries)) {
+            Client::appendQuery($apiQuery, 'queries', $queries, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($total)) {
+            Client::appendQuery($apiQuery, 'total', $total, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($queries)) {
-            $apiParams['queries'] = $queries;
-        }
-
-        if (!is_null($search)) {
-            $apiParams['search'] = $search;
-        }
-
-        if (!is_null($total)) {
-            $apiParams['total'] = $total;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -735,9 +894,9 @@ class Integrations extends Service
             '/v1/integrations/packages'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['integrationId'] = $integrationId;
-        $apiParams['name'] = $name;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -746,10 +905,12 @@ class Integrations extends Service
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
+        $apiParams['integrationId'] = $integrationId;
 
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
@@ -777,13 +938,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -797,21 +965,28 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -825,21 +1000,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -863,13 +1046,13 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
-        $apiParams['name'] = $name;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -882,6 +1065,7 @@ class Integrations extends Service
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
@@ -909,13 +1093,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -933,33 +1124,38 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}/deployments'
         );
 
-        $apiParams = [];
-        $apiParams['packageId'] = $packageId;
-
+        $apiQuery = [];
         if (!is_null($queries)) {
-            $apiParams['queries'] = $queries;
+            Client::appendQuery($apiQuery, 'queries', $queries, 'form', true, false);
         }
-
         if (!is_null($search)) {
-            $apiParams['search'] = $search;
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($total)) {
+            Client::appendQuery($apiQuery, 'total', $total, 'form', true, false);
         }
 
-        if (!is_null($total)) {
-            $apiParams['total'] = $total;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -978,17 +1174,18 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}/deployments'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
-        $apiParams['code'] = $code;
 
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($releaseMode)) {
             $apiParams['releaseMode'] = $releaseMode;
@@ -996,39 +1193,29 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'multipart/form-data';
-        // The API takes one multipart body per upload. It has no chunked or
-        // resumable protocol — no content-range, no upload id, no per-chunk
-        // endpoint — so the whole file always goes in a single request.
-        $size = 0;
-        $mimeType = null;
-        $postedName = null;
-        if (empty($code->getPath() ?? null)) {
-            $size = strlen($code->getData());
-            $mimeType = $code->getMimeType();
-            $postedName = $code->getFilename();
-            $apiParams['code'] = new \CURLFile('data://' . $mimeType . ';base64,' . base64_encode($code->getData()), $mimeType, $postedName);
-        } else {
-            $size = filesize($code->getPath());
-            $mimeType = $code->getMimeType() ?? mime_content_type($code->getPath());
-            $postedName = $code->getFilename() ?? basename($code->getPath());
-            $apiParams['code'] = new \CURLFile($code->getPath(), $mimeType, $postedName);
-        }
+        $apiHeaders['accept'] = 'application/json';
 
-        $response = $this->client->call(Client::METHOD_POST, $apiPath, [
-            'content-type' => 'multipart/form-data',
-            ], $apiParams);
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
 
         if ($onProgress !== null) {
             $onProgress([
-                '$id' => $response['$id'] ?? null,
+                '$id' => \is_array($apiResponse) ? ($apiResponse['$id'] ?? null) : null,
                 'progress' => 100,
-                'sizeUploaded' => $size,
+                'sizeUploaded' => Client::payloadSize($apiParams),
                 'chunksTotal' => 1,
                 'chunksUploaded' => 1,
             ]);
         }
 
-        return $response;
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
 
     }
 
@@ -1048,28 +1235,36 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}/deployments/vcs'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
-        $apiParams['reference'] = $reference;
-        $apiParams['type'] = $type;
 
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
+        $apiParams['reference'] = $reference;
+        $apiParams['type'] = $type;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1084,22 +1279,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}', '{deploymentId}'],
-            [(string) $packageId, (string) $deploymentId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false)), \rawurlencode(Client::simpleValue($deploymentId, false, false))],
             '/v1/integrations/packages/{packageId}/deployments/{deploymentId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
-        $apiParams['deploymentId'] = $deploymentId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1110,27 +1312,36 @@ class Integrations extends Service
      *
      * @param string $packageId
      * @throws RevenexxException
-     * @return array
+     * @return mixed
      */
-    public function integrationsListPackageReleases(string $packageId): array
+    public function integrationsListPackageReleases(string $packageId): mixed
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}/releases'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        /** @var mixed $apiResponse */
+
+        return $apiResponse;
+
     }
 
     /**
@@ -1144,18 +1355,19 @@ class Integrations extends Service
      * @param ?int $rc
      * @param ?string $version
      * @throws RevenexxException
-     * @return array
+     * @return mixed
      */
-    public function integrationsAcceptPackageRelease(string $packageId, ?int $rc = null, ?string $version = null): array
+    public function integrationsAcceptPackageRelease(string $packageId, ?int $rc = null, ?string $version = null): mixed
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}/releases/accept'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
 
         if (!is_null($rc)) {
             $apiParams['rc'] = $rc;
@@ -1167,13 +1379,21 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        /** @var mixed $apiResponse */
+
+        return $apiResponse;
+
     }
 
     /**
@@ -1192,27 +1412,35 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{packageId}'],
-            [(string) $packageId],
+            [\rawurlencode(Client::simpleValue($packageId, false, false))],
             '/v1/integrations/packages/{packageId}/releases/rebuild'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['packageId'] = $packageId;
-        $apiParams['version'] = $version;
 
         if (!is_null($commit)) {
             $apiParams['commit'] = $commit;
         }
+        $apiParams['version'] = $version;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1251,29 +1479,55 @@ class Integrations extends Service
             '/v1/integrations/runs'
         );
 
+        $apiQuery = [];
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($workflowId)) {
+            Client::appendQuery($apiQuery, 'workflow_id', $workflowId, 'form', true, false);
+        }
+        if (!is_null($since)) {
+            Client::appendQuery($apiQuery, 'since', $since, 'form', true, false);
+        }
+        if (!is_null($until)) {
+            Client::appendQuery($apiQuery, 'until', $until, 'form', true, false);
+        }
+        if (!is_null($page)) {
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+        if (!is_null($perPage)) {
+            Client::appendQuery($apiQuery, 'per_page', $perPage, 'form', true, false);
+        }
+        if (!is_null($triggerType)) {
+            Client::appendQuery($apiQuery, 'trigger_type', $triggerType, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($sort)) {
+            Client::appendQuery($apiQuery, 'sort', $sort, 'form', true, false);
+        }
+        if (!is_null($direction)) {
+            Client::appendQuery($apiQuery, 'direction', $direction, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-        $apiParams['workflow_id'] = $workflowId;
-        $apiParams['since'] = $since;
-        $apiParams['until'] = $until;
-        $apiParams['page'] = $page;
-        $apiParams['per_page'] = $perPage;
-        $apiParams['trigger_type'] = $triggerType;
-        $apiParams['search'] = $search;
-        $apiParams['sort'] = $sort;
-        $apiParams['direction'] = $direction;
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1302,16 +1556,25 @@ class Integrations extends Service
             '/v1/integrations/runs/latest-per-workflow'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1349,29 +1612,55 @@ class Integrations extends Service
             '/v1/integrations/runs/summary'
         );
 
+        $apiQuery = [];
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($workflowId)) {
+            Client::appendQuery($apiQuery, 'workflow_id', $workflowId, 'form', true, false);
+        }
+        if (!is_null($since)) {
+            Client::appendQuery($apiQuery, 'since', $since, 'form', true, false);
+        }
+        if (!is_null($until)) {
+            Client::appendQuery($apiQuery, 'until', $until, 'form', true, false);
+        }
+        if (!is_null($page)) {
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+        if (!is_null($perPage)) {
+            Client::appendQuery($apiQuery, 'per_page', $perPage, 'form', true, false);
+        }
+        if (!is_null($triggerType)) {
+            Client::appendQuery($apiQuery, 'trigger_type', $triggerType, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($sort)) {
+            Client::appendQuery($apiQuery, 'sort', $sort, 'form', true, false);
+        }
+        if (!is_null($direction)) {
+            Client::appendQuery($apiQuery, 'direction', $direction, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-        $apiParams['workflow_id'] = $workflowId;
-        $apiParams['since'] = $since;
-        $apiParams['until'] = $until;
-        $apiParams['page'] = $page;
-        $apiParams['per_page'] = $perPage;
-        $apiParams['trigger_type'] = $triggerType;
-        $apiParams['search'] = $search;
-        $apiParams['sort'] = $sort;
-        $apiParams['direction'] = $direction;
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1398,19 +1687,34 @@ class Integrations extends Service
             '/v1/integrations/schedules'
         );
 
+        $apiQuery = [];
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+        if (!is_null($timezone)) {
+            Client::appendQuery($apiQuery, 'timezone', $timezone, 'form', true, false);
+        }
+        if (!is_null($nextFireCount)) {
+            Client::appendQuery($apiQuery, 'next_fire_count', $nextFireCount, 'form', true, false);
+        }
+
         $apiParams = [];
-        $apiParams['active'] = $active;
-        $apiParams['timezone'] = $timezone;
-        $apiParams['next_fire_count'] = $nextFireCount;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1434,16 +1738,25 @@ class Integrations extends Service
             '/v1/integrations/secrets'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1463,19 +1776,28 @@ class Integrations extends Service
             '/v1/integrations/secrets'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['key'] = $key;
         $apiParams['value'] = $value;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1486,27 +1808,34 @@ class Integrations extends Service
      *
      * @param string $key
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function integrationsDeleteSecret(string $key): array
+    public function integrationsDeleteSecret(string $key): string
     {
         $apiPath = str_replace(
             ['{key}'],
-            [(string) $key],
+            [\rawurlencode(Client::simpleValue($key, false, false))],
             '/v1/integrations/secrets/{key}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['key'] = $key;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'text/plain';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'text',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -1523,23 +1852,31 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{key}'],
-            [(string) $key],
+            [\rawurlencode(Client::simpleValue($key, false, false))],
             '/v1/integrations/secrets/{key}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['key'] = $key;
         $apiParams['value'] = $value;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1570,15 +1907,15 @@ class Integrations extends Service
             '/v1/integrations/templates'
         );
 
-        $apiParams = [];
-
+        $apiQuery = [];
         if (!is_null($xinclude)) {
-            $apiParams['include'] = $xinclude;
+            Client::appendQuery($apiQuery, 'include', $xinclude, 'form', true, false);
+        }
+        if (!is_null($slugs)) {
+            Client::appendQuery($apiQuery, 'slugs', $slugs, 'form', true, false);
         }
 
-        if (!is_null($slugs)) {
-            $apiParams['slugs'] = $slugs;
-        }
+        $apiParams = [];
 
         if (!is_null($includeBody)) {
             $apiParams['include'] = $includeBody;
@@ -1587,13 +1924,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1609,21 +1953,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [(string) $slug],
+            [\rawurlencode(Client::simpleValue($slug, false, false))],
             '/v1/integrations/templates/{slug}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1642,12 +1994,13 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [(string) $slug],
+            [\rawurlencode(Client::simpleValue($slug, false, false))],
             '/v1/integrations/templates/{slug}/instantiate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
 
         if (!is_null($credentialBindings)) {
             $apiParams['credential_bindings'] = $credentialBindings;
@@ -1659,13 +2012,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1682,21 +2042,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [(string) $slug],
+            [\rawurlencode(Client::simpleValue($slug, false, false))],
             '/v1/integrations/templates/{slug}/requirements'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1713,16 +2081,25 @@ class Integrations extends Service
             '/v1/integrations/workflows'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1748,9 +2125,9 @@ class Integrations extends Service
             '/v1/integrations/workflows'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['blob_definition_version'] = $blobDefinitionVersion;
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -1759,11 +2136,13 @@ class Integrations extends Service
         if (!is_null($blob)) {
             $apiParams['blob'] = $blob;
         }
+        $apiParams['blob_definition_version'] = $blobDefinitionVersion;
         $apiParams['description'] = $description;
 
         if (!is_null($executionMode)) {
             $apiParams['execution_mode'] = $executionMode;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($triggers)) {
             $apiParams['triggers'] = $triggers;
@@ -1771,13 +2150,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1786,27 +2172,34 @@ class Integrations extends Service
      *
      * @param string $id
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function integrationsDeleteWorkflow(string $id): array
+    public function integrationsDeleteWorkflow(string $id): string
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/workflows/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'text/plain';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'text',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -1820,21 +2213,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/workflows/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1858,21 +2259,22 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/integrations/workflows/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['active'] = $active;
-        $apiParams['blob_definition_version'] = $blobDefinitionVersion;
-        $apiParams['execution_mode'] = $executionMode;
-        $apiParams['name'] = $name;
 
         if (!is_null($blob)) {
             $apiParams['blob'] = $blob;
         }
+        $apiParams['blob_definition_version'] = $blobDefinitionVersion;
         $apiParams['description'] = $description;
+        $apiParams['execution_mode'] = $executionMode;
+        $apiParams['name'] = $name;
 
         if (!is_null($triggers)) {
             $apiParams['triggers'] = $triggers;
@@ -1880,13 +2282,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1903,23 +2312,35 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [(string) $workflowId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false))],
             '/v1/integrations/workflows/{workflowId}/dead-letters'
         );
 
+        $apiQuery = [];
+        if (!is_null($page)) {
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+        if (!is_null($perPage)) {
+            Client::appendQuery($apiQuery, 'per_page', $perPage, 'form', true, false);
+        }
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['page'] = $page;
-        $apiParams['per_page'] = $perPage;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1949,46 +2370,59 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [(string) $workflowId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs'
         );
 
-        $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['page'] = $page;
-        $apiParams['per_page'] = $perPage;
-
+        $apiQuery = [];
+        if (!is_null($page)) {
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+        if (!is_null($perPage)) {
+            Client::appendQuery($apiQuery, 'per_page', $perPage, 'form', true, false);
+        }
         if (!is_null($status)) {
-            $apiParams['status'] = $status;
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
         }
-        $apiParams['trigger_type'] = $triggerType;
-        $apiParams['sort'] = $sort;
-        $apiParams['direction'] = $direction;
-
+        if (!is_null($triggerType)) {
+            Client::appendQuery($apiQuery, 'trigger_type', $triggerType, 'form', true, false);
+        }
+        if (!is_null($sort)) {
+            Client::appendQuery($apiQuery, 'sort', $sort, 'form', true, false);
+        }
+        if (!is_null($direction)) {
+            Client::appendQuery($apiQuery, 'direction', $direction, 'form', true, false);
+        }
         if (!is_null($workflowIdQuery)) {
-            $apiParams['workflow_id'] = $workflowIdQuery;
+            Client::appendQuery($apiQuery, 'workflow_id', $workflowIdQuery, 'form', true, false);
         }
-
         if (!is_null($since)) {
-            $apiParams['since'] = $since;
+            Client::appendQuery($apiQuery, 'since', $since, 'form', true, false);
         }
-
         if (!is_null($until)) {
-            $apiParams['until'] = $until;
+            Client::appendQuery($apiQuery, 'until', $until, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
         }
 
-        if (!is_null($search)) {
-            $apiParams['search'] = $search;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2012,12 +2446,13 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [(string) $workflowId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
 
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
@@ -2033,13 +2468,20 @@ class Integrations extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2055,22 +2497,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2089,24 +2538,31 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/cancel'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2126,22 +2582,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/details'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2164,24 +2627,35 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/history'
         );
 
+        $apiQuery = [];
+        if (!is_null($pageToken)) {
+            Client::appendQuery($apiQuery, 'page_token', $pageToken, 'form', true, false);
+        }
+        if (!is_null($pageSize)) {
+            Client::appendQuery($apiQuery, 'page_size', $pageSize, 'form', true, false);
+        }
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
-        $apiParams['page_token'] = $pageToken;
-        $apiParams['page_size'] = $pageSize;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2200,24 +2674,31 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/resume'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2236,22 +2717,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/retry'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2272,22 +2760,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/stack-trace'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2330,23 +2825,32 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/steps'
         );
 
+        $apiQuery = [];
+        if (!is_null($includePayloads)) {
+            Client::appendQuery($apiQuery, 'include_payloads', $includePayloads, 'form', true, false);
+        }
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
-        $apiParams['include_payloads'] = $includePayloads;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2363,24 +2867,31 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
-            [(string) $workflowId, (string) $runId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($runId, false, false))],
             '/v1/integrations/workflows/{workflowId}/runs/{runId}/terminate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['runId'] = $runId;
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2395,25 +2906,32 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [(string) $workflowId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false))],
             '/v1/integrations/workflows/{workflowId}/triggers'
         );
 
-        $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-
+        $apiQuery = [];
         if (!is_null($nextFireCount)) {
-            $apiParams['next_fire_count'] = $nextFireCount;
+            Client::appendQuery($apiQuery, 'next_fire_count', $nextFireCount, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2432,30 +2950,38 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}'],
-            [(string) $workflowId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false))],
             '/v1/integrations/workflows/{workflowId}/triggers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['handle'] = $handle;
-        $apiParams['type'] = $type;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['config'] = $config;
+        $apiParams['handle'] = $handle;
         $apiParams['name'] = $name;
+        $apiParams['type'] = $type;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2472,22 +2998,29 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{triggerHandle}'],
-            [(string) $workflowId, (string) $triggerHandle],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($triggerHandle, false, false))],
             '/v1/integrations/workflows/{workflowId}/triggers/{triggerHandle}/rotate-secret'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['triggerHandle'] = $triggerHandle;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2496,28 +3029,34 @@ class Integrations extends Service
      * @param string $workflowId
      * @param string $triggerId
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function integrationsDeleteTrigger(string $workflowId, string $triggerId): array
+    public function integrationsDeleteTrigger(string $workflowId, string $triggerId): string
     {
         $apiPath = str_replace(
             ['{workflowId}', '{triggerId}'],
-            [(string) $workflowId, (string) $triggerId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($triggerId, false, false))],
             '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['triggerId'] = $triggerId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'text/plain';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'text',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -2536,26 +3075,33 @@ class Integrations extends Service
     {
         $apiPath = str_replace(
             ['{workflowId}', '{triggerId}'],
-            [(string) $workflowId, (string) $triggerId],
+            [\rawurlencode(Client::simpleValue($workflowId, false, false)), \rawurlencode(Client::simpleValue($triggerId, false, false))],
             '/v1/integrations/workflows/{workflowId}/triggers/{triggerId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['workflowId'] = $workflowId;
-        $apiParams['triggerId'] = $triggerId;
         $apiParams['active'] = $active;
-        $apiParams['type'] = $type;
         $apiParams['config'] = $config;
         $apiParams['name'] = $name;
+        $apiParams['type'] = $type;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

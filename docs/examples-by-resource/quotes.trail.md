@@ -28,7 +28,8 @@ $result = $quotesTrail->quotesTrailAttach(
     contentType: '', // optional
     direction: QuotesTrailAttachDirection::BUYER(), // optional
     metadata: [], // optional
-    visibility: Visibility::INTERNAL() // optional
+    visibility: Visibility::INTERNAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-trail-note
@@ -54,5 +55,6 @@ $result = $quotesTrail->quotesTrailNote(
     id: '',
     body: '',
     actor: '', // optional
-    visibility: Visibility::INTERNAL() // optional
+    visibility: Visibility::INTERNAL(), // optional
+    idempotencyKey: '' // optional
 );```

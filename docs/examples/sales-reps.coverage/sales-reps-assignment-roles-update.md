@@ -30,5 +30,6 @@ $result = $salesRepsCoverage->salesRepsAssignmentRolesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Field sales', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

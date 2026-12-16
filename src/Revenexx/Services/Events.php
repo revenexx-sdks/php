@@ -32,19 +32,27 @@ class Events extends Service
             '/v1/events/catalog'
         );
 
-        $apiParams = [];
-
+        $apiQuery = [];
         if (!is_null($fields)) {
-            $apiParams['fields'] = $fields;
+            Client::appendQuery($apiQuery, 'fields', $fields, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

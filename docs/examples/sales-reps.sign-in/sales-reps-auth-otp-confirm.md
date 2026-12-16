@@ -14,5 +14,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthOtpConfirm(
     code: '',
-    email: 'jana.berger@example.com'
+    email: 'jana.berger@example.com',
+    idempotencyKey: '' // optional
 );```

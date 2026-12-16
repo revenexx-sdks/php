@@ -16,6 +16,13 @@ GET https://api.revenexx.com/v1/settings/apps/{app}
 
 
 ```http request
+GET https://api.revenexx.com/v1/settings/portals
+```
+
+** The domains the tenant bound to a Sales Portal theme in Experience Studio, with the pages a sign-in, new-password and invitation link on each opens. A sales rep's mailed links point at these. Never among the storefronts. **
+
+
+```http request
 GET https://api.revenexx.com/v1/settings/storefronts
 ```
 

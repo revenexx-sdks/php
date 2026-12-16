@@ -14,5 +14,6 @@ $orders = new Orders($client);
 
 $result = $orders->ordersHold(
     id: '',
-    reason: 'Credit check pending' // optional
+    reason: 'Credit check pending', // optional
+    idempotencyKey: '' // optional
 );```

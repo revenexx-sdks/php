@@ -14,5 +14,6 @@ $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsUnarchive(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

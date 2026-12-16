@@ -14,5 +14,6 @@ $campaignsCampaigns = new CampaignsCampaigns($client);
 
 $result = $campaignsCampaigns->campaignsCampaignsCollect(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

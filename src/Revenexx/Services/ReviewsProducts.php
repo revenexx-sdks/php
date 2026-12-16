@@ -28,36 +28,40 @@ class ReviewsProducts extends Service
     {
         $apiPath = str_replace(
             ['{product_id}'],
-            [(string) $productId],
+            [\rawurlencode(Client::simpleValue($productId, false, false))],
             '/v1/reviews/products/{product_id}'
         );
 
-        $apiParams = [];
-        $apiParams['product_id'] = $productId;
-
+        $apiQuery = [];
         if (!is_null($market)) {
-            $apiParams['market'] = $market;
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
         }
-
         if (!is_null($sort)) {
-            $apiParams['sort'] = $sort;
+            Client::appendQuery($apiQuery, 'sort', $sort, 'form', true, false);
         }
-
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
         }
 
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

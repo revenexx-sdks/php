@@ -13,5 +13,6 @@ $client = (new Client())
 $audiencesRules = new AudiencesRules($client);
 
 $result = $audiencesRules->audiencesRulesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

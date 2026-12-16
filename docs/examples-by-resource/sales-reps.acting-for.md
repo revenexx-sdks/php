@@ -56,7 +56,8 @@ $result = $salesRepsActingFor->salesRepsImpersonationsCreate(
     repCode: 'VK-04711',
     endedAt: '2026-09-30T09:48:10.000Z', // optional
     reason: 'placed a telephone order', // optional
-    startedAt: '2026-09-30T09:12:44.000Z' // optional
+    startedAt: '2026-09-30T09:12:44.000Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-impersonations-delete
@@ -78,7 +79,8 @@ $client = (new Client())
 $salesRepsActingFor = new SalesRepsActingFor($client);
 
 $result = $salesRepsActingFor->salesRepsImpersonationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-impersonations-get

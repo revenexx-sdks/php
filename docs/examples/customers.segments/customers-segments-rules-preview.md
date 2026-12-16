@@ -18,5 +18,6 @@ $result = $customersSegments->customersSegmentsRulesPreview(
     segmentId: '',
     conditions: [],
     ruleMatch: RuleMatch::ALL(), // optional
-    target: Target::ORGANIZATIONS() // optional
+    target: Target::ORGANIZATIONS(), // optional
+    idempotencyKey: '' // optional
 );```

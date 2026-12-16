@@ -13,5 +13,6 @@ $client = (new Client())
 $cartsIo = new CartsIo($client);
 
 $result = $cartsIo->cartsIoProfilesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -14,5 +14,6 @@ $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsCancel(
     id: '',
-    reason: 'Buyer cancelled by phone' // optional
+    reason: 'Buyer cancelled by phone', // optional
+    idempotencyKey: '' // optional
 );```

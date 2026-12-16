@@ -54,7 +54,8 @@ $result = $customersSegments->customersSegmentMembersCreate(
     organizationId: '',
     segmentId: '',
     createdAt: '2026-01-01T12:00:00Z', // optional
-    source: SegmentMemberSource::MANUAL() // optional
+    source: SegmentMemberSource::MANUAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segment-members-delete
@@ -76,7 +77,8 @@ $client = (new Client())
 $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentMembersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segment-members-get
@@ -124,7 +126,8 @@ $result = $customersSegments->customersSegmentMembersUpdate(
     id: '',
     organizationId: '', // optional
     segmentId: '', // optional
-    source: SegmentMemberSource::MANUAL() // optional
+    source: SegmentMemberSource::MANUAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segments-list
@@ -201,7 +204,8 @@ $result = $customersSegments->customersSegmentsCreate(
     ], // optional
     position: 1, // optional
     ruleMatch: SegmentRuleMatch::ALL(), // optional
-    rules: [] // optional
+    rules: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segments-rules-recompute-all
@@ -223,7 +227,8 @@ $client = (new Client())
 $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentsRulesRecomputeAll(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segments-trash-empty
@@ -244,8 +249,9 @@ $client = (new Client())
 
 $customersSegments = new CustomersSegments($client);
 
-$result = $customersSegments->customersSegmentsTrashEmpty();
-```
+$result = $customersSegments->customersSegmentsTrashEmpty(
+    idempotencyKey: '' // optional
+);```
 
 ## customers-segments-delete
 
@@ -266,7 +272,8 @@ $client = (new Client())
 $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segments-get
@@ -320,7 +327,8 @@ $result = $customersSegments->customersSegmentsUpdate(
     ], // optional
     position: 1, // optional
     ruleMatch: SegmentRuleMatch::ALL(), // optional
-    rules: [] // optional
+    rules: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segments-restore
@@ -342,7 +350,8 @@ $client = (new Client())
 $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segments-rules-preview
@@ -369,7 +378,8 @@ $result = $customersSegments->customersSegmentsRulesPreview(
     segmentId: '',
     conditions: [],
     ruleMatch: RuleMatch::ALL(), // optional
-    target: Target::ORGANIZATIONS() // optional
+    target: Target::ORGANIZATIONS(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-segments-rules-recompute
@@ -392,5 +402,6 @@ $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentsRulesRecompute(
     segmentId: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```

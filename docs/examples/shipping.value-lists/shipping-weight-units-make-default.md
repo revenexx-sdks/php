@@ -14,5 +14,6 @@ $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingWeightUnitsMakeDefault(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

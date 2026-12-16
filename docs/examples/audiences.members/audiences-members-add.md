@@ -15,5 +15,6 @@ $audiencesMembers = new AudiencesMembers($client);
 $result = $audiencesMembers->audiencesMembersAdd(
     id: '',
     contactId: '', // optional
-    contactIds: [] // optional
+    contactIds: [], // optional
+    idempotencyKey: '' // optional
 );```

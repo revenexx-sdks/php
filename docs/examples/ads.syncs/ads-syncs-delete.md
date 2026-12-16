@@ -13,5 +13,6 @@ $client = (new Client())
 $adsSyncs = new AdsSyncs($client);
 
 $result = $adsSyncs->adsSyncsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

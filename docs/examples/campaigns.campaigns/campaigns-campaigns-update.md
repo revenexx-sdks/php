@@ -36,5 +36,6 @@ $result = $campaignsCampaigns->campaignsCampaignsUpdate(
     startsAt: '2026-01-01T12:00:00Z', // optional
     status: CampaignsCampaignsCreateStatus::DRAFT(), // optional
     tags: null, // optional
-    utmCampaign: '' // optional
+    utmCampaign: '', // optional
+    idempotencyKey: '' // optional
 );```

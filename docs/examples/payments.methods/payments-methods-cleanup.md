@@ -15,5 +15,6 @@ $paymentsMethods = new PaymentsMethods($client);
 $result = $paymentsMethods->paymentsMethodsCleanup(
     after: '', // optional
     apply: true, // optional
-    limit: 200 // optional
+    limit: 200, // optional
+    idempotencyKey: '' // optional
 );```

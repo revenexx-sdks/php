@@ -14,5 +14,6 @@ $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsOpenPeriod(
     id: '',
-    period: '' // optional
+    period: '', // optional
+    idempotencyKey: '' // optional
 );```

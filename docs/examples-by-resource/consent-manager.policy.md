@@ -44,7 +44,8 @@ $result = $consentManagerPolicy->consentManagerBannerUpdate(
     imprintUrl: '/impressum', // optional
     layout: Layout::BOX(), // optional
     privacyUrl: '/datenschutz', // optional
-    texts: [] // optional
+    texts: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-banner-update-by-id
@@ -75,7 +76,8 @@ $result = $consentManagerPolicy->consentManagerBannerUpdateById(
     market: 'de', // optional
     privacyUrl: '/datenschutz', // optional
     texts: [], // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-policy-versions-list
@@ -153,7 +155,8 @@ $client = (new Client())
 $consentManagerPolicy = new ConsentManagerPolicy($client);
 
 $result = $consentManagerPolicy->consentManagerPolicyPreview(
-    ttlHours: 72 // optional
+    ttlHours: 72, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## consent-manager-policy-publish
@@ -176,5 +179,6 @@ $consentManagerPolicy = new ConsentManagerPolicy($client);
 
 $result = $consentManagerPolicy->consentManagerPolicyPublish(
     material: true, // optional
-    note: 'Added HubSpot under marketing' // optional
+    note: 'Added HubSpot under marketing', // optional
+    idempotencyKey: '' // optional
 );```

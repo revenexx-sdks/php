@@ -58,7 +58,8 @@ $result = $procurement->procurementApprovalRulesCreate(
     effectParameters: [], // optional
     metadata: [], // optional
     sequence: 1, // optional
-    showCondition: true // optional
+    showCondition: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-approval-rules-delete
@@ -80,7 +81,8 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementApprovalRulesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-approval-rules-get
@@ -140,7 +142,8 @@ $result = $procurement->procurementApprovalRulesUpdate(
     metadata: [], // optional
     name: '', // optional
     sequence: 1, // optional
-    showCondition: true // optional
+    showCondition: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-budget-releases-list
@@ -208,7 +211,8 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementBudgetReleasesRetry(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-budget-releases-settle
@@ -231,7 +235,8 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementBudgetReleasesSettle(
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-direct-orders-list
@@ -299,7 +304,8 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementDirectOrdersCommit(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-direct-orders-settle
@@ -322,7 +328,8 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementDirectOrdersSettle(
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-request-items-open
@@ -416,7 +423,8 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementPendingApprovalsApprove(
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-pending-approvals-decline
@@ -439,7 +447,8 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementPendingApprovalsDecline(
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-request-events-list
@@ -563,7 +572,8 @@ $result = $procurement->procurementPurchaseRequestItemsCreate(
     type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
-    userData: [] // optional
+    userData: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-request-items-delete
@@ -585,7 +595,8 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementPurchaseRequestItemsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-request-items-get
@@ -661,7 +672,8 @@ $result = $procurement->procurementPurchaseRequestItemsUpdate(
     type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
-    userData: [] // optional
+    userData: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-requests-list
@@ -711,7 +723,8 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestsImport(
     rows: [],
     dryRun: true, // optional
-    unmatched: Unmatched::REJECT() // optional
+    unmatched: Unmatched::REJECT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-requests-delete
@@ -733,7 +746,8 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementPurchaseRequestsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-requests-get
@@ -816,7 +830,8 @@ $result = $procurement->procurementPurchaseRequestsUpdate(
     sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     subtotal: 9.99, // optional
     taxTotal: 9.99, // optional
-    userData: [] // optional
+    userData: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-requests-approve
@@ -839,7 +854,8 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementPurchaseRequestsApprove(
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-requests-cancel
@@ -862,7 +878,8 @@ $procurement = new Procurement($client);
 
 $result = $procurement->procurementPurchaseRequestsCancel(
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-purchase-requests-order
@@ -884,7 +901,8 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementPurchaseRequestsOrder(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-reconcile
@@ -906,7 +924,8 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementReconcile(
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-submit
@@ -943,7 +962,8 @@ $result = $procurement->procurementSubmit(
     senderCountry: 'DE', // optional
     shipping: [], // optional
     shippingAddress: [], // optional
-    userData: [] // optional
+    userData: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-submit-cart
@@ -967,7 +987,8 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementSubmitCart(
     cartId: '',
     costCenterId: '', // optional
-    customerOrderNumber: '' // optional
+    customerOrderNumber: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## procurement-vocabularies-list

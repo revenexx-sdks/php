@@ -41,5 +41,6 @@ $result = $quotesPricing->quotesPricingAddItem(
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     taxRate: 19, // optional
-    unit: '' // optional
+    unit: '', // optional
+    idempotencyKey: '' // optional
 );```

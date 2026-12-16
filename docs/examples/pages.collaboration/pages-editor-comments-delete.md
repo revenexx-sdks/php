@@ -14,5 +14,6 @@ $pagesCollaboration = new PagesCollaboration($client);
 
 $result = $pagesCollaboration->pagesEditorCommentsDelete(
     pageId: '',
-    uuid: ''
+    uuid: '',
+    idempotencyKey: '' // optional
 );```

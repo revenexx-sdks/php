@@ -16,5 +16,6 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsConfirm
     token: '',
     ip: '203.0.113.7', // optional
     pageUrl: '', // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```

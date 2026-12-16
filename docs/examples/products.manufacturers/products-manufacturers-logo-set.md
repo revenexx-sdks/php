@@ -15,5 +15,6 @@ $productsManufacturers = new ProductsManufacturers($client);
 $result = $productsManufacturers->productsManufacturersLogoSet(
     id: '',
     assetId: '', // optional
-    path: 'manufacturers/paul_horn.svg' // optional
+    path: 'manufacturers/paul_horn.svg', // optional
+    idempotencyKey: '' // optional
 );```

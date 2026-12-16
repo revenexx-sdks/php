@@ -83,7 +83,8 @@ $result = $forms->formsCreate(
     metadata: [], // optional
     settings: [], // optional
     slug: 'price-request', // optional
-    status: FormStatus::DRAFT() // optional
+    status: FormStatus::DRAFT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## forms-blocks
@@ -126,8 +127,9 @@ $client = (new Client())
 
 $forms = new Forms($client);
 
-$result = $forms->formsDefaults();
-```
+$result = $forms->formsDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## forms-submissions-list
 
@@ -199,7 +201,8 @@ $result = $forms->formsSubmissionsCreate(
     pageUrl: 'https://example.com/kontakt', // optional
     previewToken: '', // optional
     source: '/contact', // optional
-    userAgent: 'Mozilla/5.0' // optional
+    userAgent: 'Mozilla/5.0', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## forms-submissions-prune
@@ -226,7 +229,8 @@ $result = $forms->formsSubmissionsPrune(
     formSlug: 'contact', // optional
     isPreview: true, // optional
     olderThanDays: 1, // optional
-    status: FormsSubmissionsPruneStatus::NEW() // optional
+    status: FormsSubmissionsPruneStatus::NEW(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## forms-submissions-delete
@@ -248,7 +252,8 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsSubmissionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## forms-submissions-get
@@ -303,7 +308,8 @@ $result = $forms->formsSubmissionsUpdate(
     formSlug: 'contact', // optional
     metadata: [], // optional
     source: '/contact', // optional
-    status: FormSubmissionStatus::NEW() // optional
+    status: FormSubmissionStatus::NEW(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## forms-summary
@@ -394,7 +400,8 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## forms-get
@@ -470,7 +477,8 @@ $result = $forms->formsUpdate(
     name: 'Price request', // optional
     settings: [], // optional
     slug: 'price-request', // optional
-    status: FormStatus::DRAFT() // optional
+    status: FormStatus::DRAFT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## forms-after-submit
@@ -492,7 +500,8 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsAfterSubmit(
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 );```
 
 ## forms-checklist
@@ -514,7 +523,8 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsChecklist(
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 );```
 
 ## forms-figures
@@ -536,7 +546,8 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsFigures(
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 );```
 
 ## forms-preview-grant
@@ -559,7 +570,8 @@ $forms = new Forms($client);
 
 $result = $forms->formsPreviewGrant(
     id: '',
-    ttlHours: 72 // optional
+    ttlHours: 72, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## forms-preview-grants-list
@@ -604,7 +616,8 @@ $forms = new Forms($client);
 
 $result = $forms->formsPreviewGrantsRevoke(
     id: '',
-    grantId: ''
+    grantId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## forms-share
@@ -626,5 +639,6 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsShare(
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 );```

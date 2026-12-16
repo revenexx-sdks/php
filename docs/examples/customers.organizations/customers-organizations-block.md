@@ -19,5 +19,6 @@ $result = $customersOrganizations->customersOrganizationsBlock(
     reason: CustomersOrganizationsBlockReason::PAYMENTOVERDUE(),
     actor: '', // optional
     kind: CustomersOrganizationsBlockKind::ORDER(), // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```

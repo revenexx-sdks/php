@@ -14,5 +14,6 @@ $prices = new Prices($client);
 
 $result = $prices->pricesEntriesReplace(
     listId: '',
-    entries: []
+    entries: [],
+    idempotencyKey: '' // optional
 );```

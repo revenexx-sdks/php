@@ -30,6 +30,11 @@ POST https://api.revenexx.com/v1/promotions/holds/sweep
 
 ** Housekeeping, and nothing depends on it: an expired hold stops counting when the promotion is next looked at, whether or not this ever runs. It publishes nothing, because an expiry is not a fact anybody wants mailed. Also the cron schedule. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 GET https://api.revenexx.com/v1/promotions/redemptions

@@ -32,7 +32,8 @@ $result = $prices->pricesCheck(
     segmentCodes: [
         'dealer'
     ], // optional
-    sku: 'ART-1001' // optional
+    sku: 'ART-1001', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entry-create
@@ -72,7 +73,8 @@ $result = $prices->pricesEntryCreate(
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional
     validFrom: '2026-03-01T00:00:00Z', // optional
-    validUntil: '2026-03-31T23:59:59Z' // optional
+    validUntil: '2026-03-31T23:59:59Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-migrate-products
@@ -95,7 +97,8 @@ $prices = new Prices($client);
 
 $result = $prices->pricesEntriesMigrateProducts(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entry-delete
@@ -117,7 +120,8 @@ $client = (new Client())
 $prices = new Prices($client);
 
 $result = $prices->pricesEntryDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entry-update
@@ -158,7 +162,8 @@ $result = $prices->pricesEntryUpdate(
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional
     validFrom: '2026-03-01T00:00:00Z', // optional
-    validUntil: '2026-03-31T23:59:59Z' // optional
+    validUntil: '2026-03-31T23:59:59Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-lists-list
@@ -258,7 +263,8 @@ $result = $prices->pricesListsCreate(
     taxBasis: PriceListTaxBasis::NET(), // optional
     taxIncluded: true, // optional
     validFrom: '2026-01-01T00:00:00Z', // optional
-    validUntil: '2026-12-31T23:59:59Z' // optional
+    validUntil: '2026-12-31T23:59:59Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-lists-defaults
@@ -279,8 +285,9 @@ $client = (new Client())
 
 $prices = new Prices($client);
 
-$result = $prices->pricesListsDefaults();
-```
+$result = $prices->pricesListsDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## prices-lists-empty-trash
 
@@ -301,7 +308,8 @@ $client = (new Client())
 $prices = new Prices($client);
 
 $result = $prices->pricesListsEmptyTrash(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## prices-lists-delete
@@ -323,7 +331,8 @@ $client = (new Client())
 $prices = new Prices($client);
 
 $result = $prices->pricesListsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## prices-lists-get
@@ -395,7 +404,8 @@ $result = $prices->pricesListsUpdate(
     taxBasis: PriceListTaxBasis::NET(), // optional
     taxIncluded: true, // optional
     validFrom: '2026-01-01T00:00:00Z', // optional
-    validUntil: '2026-12-31T23:59:59Z' // optional
+    validUntil: '2026-12-31T23:59:59Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-lists-copy
@@ -420,7 +430,8 @@ $prices = new Prices($client);
 $result = $prices->pricesListsCopy(
     id: '',
     code: 'dealer-de-2027',
-    parts: [Parts::PRICES()] // optional
+    parts: [Parts::PRICES()], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-lists-restore
@@ -443,7 +454,8 @@ $prices = new Prices($client);
 
 $result = $prices->pricesListsRestore(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-list
@@ -527,7 +539,8 @@ $result = $prices->pricesEntriesCreate(
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional
     validFrom: '2026-03-01T00:00:00Z', // optional
-    validUntil: '2026-03-31T23:59:59Z' // optional
+    validUntil: '2026-03-31T23:59:59Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-replace
@@ -550,7 +563,8 @@ $prices = new Prices($client);
 
 $result = $prices->pricesEntriesReplace(
     listId: '',
-    entries: []
+    entries: [],
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-adjust
@@ -578,7 +592,8 @@ $result = $prices->pricesEntriesAdjust(
     dryRun: true, // optional
     percent: 9.99, // optional
     rounding: PriceEndingRule::EXACT(), // optional
-    skuPrefix: 'BOLT-' // optional
+    skuPrefix: 'BOLT-', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-bulk
@@ -603,7 +618,8 @@ $prices = new Prices($client);
 $result = $prices->pricesEntriesBulk(
     listId: '',
     entries: [],
-    mode: PriceEntriesBulkMode::UPSERT() // optional
+    mode: PriceEntriesBulkMode::UPSERT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-ladder
@@ -638,7 +654,8 @@ $result = $prices->pricesEntriesLadder(
     replace: true, // optional
     rounding: PriceEndingRule::EXACT(), // optional
     sku: 'BOLT-M8-30', // optional
-    unit: 'pcs' // optional
+    unit: 'pcs', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-delete
@@ -661,7 +678,8 @@ $prices = new Prices($client);
 
 $result = $prices->pricesEntriesDelete(
     listId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## prices-entries-get
@@ -725,7 +743,8 @@ $result = $prices->pricesEntriesUpdate(
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional
     validFrom: '2026-03-01T00:00:00Z', // optional
-    validUntil: '2026-03-31T23:59:59Z' // optional
+    validUntil: '2026-03-31T23:59:59Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-lists-make-default
@@ -748,7 +767,8 @@ $prices = new Prices($client);
 
 $result = $prices->pricesListsMakeDefault(
     listId: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## prices-resolve
@@ -779,7 +799,8 @@ $result = $prices->pricesResolve(
     organizationId: '', // optional
     segmentCodes: [
         'wholesale'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## prices-vocabularies-list

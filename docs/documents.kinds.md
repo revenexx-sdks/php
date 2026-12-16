@@ -126,7 +126,7 @@ POST https://api.revenexx.com/v1/documents/kinds/{id}/make-default
 GET https://api.revenexx.com/v1/documents/vocabularies
 ```
 
-** The index of the value sets this app owns, with their titles and no values — the cheap read a client makes once. Two are published, and they differ in WHO owns the set: `kinds` is the merchant's own table, so it is read per request and a merchant may extend it; `visibilities` is the database CHECK, so it is closed and a merchant cannot. A client holding `'documents.kinds'` builds `GET /documents/vocabularies/kinds` with no further knowledge, which is the point of every app serving these two routes under its own prefix. **
+** The index of the value sets this app owns, with their titles and no values — the cheap read a client makes once. They differ in WHO owns the set: `kinds` and `material_categories` are the merchant's own tables, so they are read per request and a merchant may extend them; `visibilities` is the database CHECK, so it is closed and a merchant cannot. A client holding `'documents.kinds'` builds `GET /documents/vocabularies/kinds` with no further knowledge, which is the point of every app serving these two routes under its own prefix. **
 
 
 ```http request

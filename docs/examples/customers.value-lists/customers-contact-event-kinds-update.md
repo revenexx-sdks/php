@@ -28,5 +28,6 @@ $result = $customersValueLists->customersContactEventKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Phone call', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

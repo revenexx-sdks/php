@@ -21,5 +21,6 @@ $result = $productsDataModel->productsFamilyAttributesCreate(
     requiredChannels: [
         'shop',
         'b2b'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

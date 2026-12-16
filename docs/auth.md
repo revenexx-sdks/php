@@ -44,6 +44,31 @@ POST https://api.revenexx.com/v1/auth/logout
 
 
 ```http request
+GET https://api.revenexx.com/v1/auth/oauth/sales/connections
+```
+
+** The assistant software the sales user connected in this tenant and that still stands, newest first, and nobody else's. Called as the sales user: the Sales Companion sends the person's access token (`Authorization: Bearer`); a server such as the Sales Portal's sends the tenant's API key (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user` among the subjects it asserts (a key asserting every subject does not count: 403 `subject_not_assertable`) and whose scopes reach the sales users' session check, e.g. `sales-reps.*` (otherwise 403 `key_scope_insufficient`). On a Site the Sales Portal's server sends the Site router's token for the tenant instead (`Authorization: Bearer`, a token the platform minted for a service user of the tenant, pinned to the tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and session id of their sign-in, as sent to the session check. A sign-in that is missing, has ended or is another sales user's answers 401 `sales_session_invalid`. Any other credential answers 401; a sales user the tenant does not know, or knows as inactive, answers 403 (`rep_unknown`, `rep_inactive`). Exists only while the gateway signs sales users in to assistants; otherwise 404. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/auth/oauth/sales/connections/{id}
+```
+
+** Ends the connection at once: the software's tokens stop working, and the sign-in it held at the Sales Portal is ended. Another person's connection, or one in another tenant, answers 404. Called as the sales user: the Sales Companion sends the person's access token (`Authorization: Bearer`); a server such as the Sales Portal's sends the tenant's API key (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user` among the subjects it asserts (a key asserting every subject does not count: 403 `subject_not_assertable`) and whose scopes reach the sales users' session check, e.g. `sales-reps.*` (otherwise 403 `key_scope_insufficient`). On a Site the Sales Portal's server sends the Site router's token for the tenant instead (`Authorization: Bearer`, a token the platform minted for a service user of the tenant, pinned to the tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and session id of their sign-in, as sent to the session check. A sign-in that is missing, has ended or is another sales user's answers 401 `sales_session_invalid`. Any other credential answers 401; a sales user the tenant does not know, or knows as inactive, answers 403 (`rep_unknown`, `rep_inactive`). Exists only while the gateway signs sales users in to assistants; otherwise 404. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The connection's id, as the list answers it. |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/auth/session
 ```
 
@@ -54,7 +79,7 @@ GET https://api.revenexx.com/v1/auth/session
 GET https://api.revenexx.com/v1/auth/tenants/{slug}
 ```
 
-** Name and sign-in methods of a tenant the client is active for, for the client's first screen. Needs no tenant header and no token. Any tenant the client is not active for — an unknown one included — answers 404. Says nothing about any person or address. Rate-limited per IP. **
+** Name, brand and sign-in methods of a tenant the client is active for, for the client's first screen. Needs no tenant header and no token. Any tenant the client is not active for — an unknown one included — answers 404. Says nothing about any person or address. Rate-limited per IP. **
 
 ### Parameters
 

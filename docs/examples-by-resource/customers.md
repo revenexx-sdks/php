@@ -23,7 +23,8 @@ $result = $customers->customersAuthHandoff(
     actingRep: 'REP-01', // optional
     contactId: '', // optional
     email: 'einkauf@example.com', // optional
-    impersonationId: '' // optional
+    impersonationId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-login
@@ -47,7 +48,8 @@ $customers = new Customers($client);
 $result = $customers->customersAuthLogin(
     password: '',
     email: 'einkauf@example.com', // optional
-    identifier: 'einkauf@example.com' // optional
+    identifier: 'einkauf@example.com', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-logout
@@ -70,7 +72,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthLogout(
     sessionId: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-magic-link
@@ -93,7 +96,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMagicLink(
     email: 'einkauf@example.com',
-    url: 'https://example.com'
+    url: 'https://example.com',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-magic-link-confirm
@@ -116,7 +120,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMagicLinkConfirm(
     secret: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-me
@@ -139,7 +144,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMe(
     sessionId: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-mfa-challenge
@@ -163,7 +169,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMfaChallenge(
     sessionSecret: '',
-    factor: Factor::EMAIL() // optional
+    factor: Factor::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-mfa-challenge-confirm
@@ -188,7 +195,8 @@ $result = $customers->customersAuthMfaChallengeConfirm(
     challengeId: '',
     code: '',
     sessionSecret: '',
-    userId: '' // optional
+    userId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-otp
@@ -210,7 +218,8 @@ $client = (new Client())
 $customers = new Customers($client);
 
 $result = $customers->customersAuthOtp(
-    email: 'einkauf@example.com'
+    email: 'einkauf@example.com',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-otp-confirm
@@ -233,7 +242,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthOtpConfirm(
     email: 'einkauf@example.com',
-    secret: ''
+    secret: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-recovery
@@ -256,7 +266,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthRecovery(
     email: 'einkauf@example.com',
-    url: 'https://example.com'
+    url: 'https://example.com',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-recovery-confirm
@@ -280,7 +291,8 @@ $customers = new Customers($client);
 $result = $customers->customersAuthRecoveryConfirm(
     password: '',
     secret: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-register
@@ -316,7 +328,10 @@ $result = $customers->customersAuthRegister(
     salutation: 'Frau', // optional
     url: 'https://shop.example.com/account', // optional
     vatId: 'DE123456789', // optional
-    verificationUrl: 'https://shop.example.com/bestaetigen' // optional
+    verificationUrl: 'https://shop.example.com/bestaetigen', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-verification
@@ -339,7 +354,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthVerification(
     url: 'https://example.com',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-auth-verification-confirm
@@ -362,7 +378,8 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthVerificationConfirm(
     secret: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-principal-resolve
@@ -386,5 +403,6 @@ $customers = new Customers($client);
 $result = $customers->customersPrincipalResolve(
     contactId: '', // optional
     sessionId: '', // optional
-    userId: '284392058374652910' // optional
+    userId: '284392058374652910', // optional
+    idempotencyKey: '' // optional
 );```

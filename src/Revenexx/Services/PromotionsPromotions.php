@@ -56,52 +56,52 @@ class PromotionsPromotions extends Service
             '/v1/promotions/bundles'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($promotionId)) {
+            Client::appendQuery($apiQuery, 'promotion_id', $promotionId, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($unitsRequired)) {
+            Client::appendQuery($apiQuery, 'units_required', $unitsRequired, 'form', true, false);
+        }
+        if (!is_null($maxPerCart)) {
+            Client::appendQuery($apiQuery, 'max_per_cart', $maxPerCart, 'form', true, false);
+        }
+        if (!is_null($allocation)) {
+            Client::appendQuery($apiQuery, 'allocation', $allocation, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($promotionId)) {
-            $apiParams['promotion_id'] = $promotionId;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($unitsRequired)) {
-            $apiParams['units_required'] = $unitsRequired;
-        }
-
-        if (!is_null($maxPerCart)) {
-            $apiParams['max_per_cart'] = $maxPerCart;
-        }
-
-        if (!is_null($allocation)) {
-            $apiParams['allocation'] = $allocation;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -111,10 +111,11 @@ class PromotionsPromotions extends Service
      * @param ?int $maxPerCart
      * @param ?mixed $selectors
      * @param ?int $unitsRequired
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsBundlesCreate(string $name, string $promotionId, ?Allocation $allocation = null, ?int $maxPerCart = null, mixed $selectors = null, ?int $unitsRequired = null): array
+    public function promotionsBundlesCreate(string $name, string $promotionId, ?Allocation $allocation = null, ?int $maxPerCart = null, mixed $selectors = null, ?int $unitsRequired = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -122,11 +123,13 @@ class PromotionsPromotions extends Service
             '/v1/promotions/bundles'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
-        $apiParams['promotion_id'] = $promotionId;
         $apiParams['allocation'] = $allocation;
         $apiParams['max_per_cart'] = $maxPerCart;
+        $apiParams['name'] = $name;
+        $apiParams['promotion_id'] = $promotionId;
 
         if (!is_null($selectors)) {
             $apiParams['selectors'] = $selectors;
@@ -138,39 +141,61 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsBundlesDelete(string $id): array
+    public function promotionsBundlesDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/bundles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -182,21 +207,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/bundles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -207,19 +240,21 @@ class PromotionsPromotions extends Service
      * @param ?string $promotionId
      * @param ?mixed $selectors
      * @param ?int $unitsRequired
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsBundlesUpdate(string $id, ?Allocation $allocation = null, ?int $maxPerCart = null, ?string $name = null, ?string $promotionId = null, mixed $selectors = null, ?int $unitsRequired = null): array
+    public function promotionsBundlesUpdate(string $id, ?Allocation $allocation = null, ?int $maxPerCart = null, ?string $name = null, ?string $promotionId = null, mixed $selectors = null, ?int $unitsRequired = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/bundles/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['allocation'] = $allocation;
         $apiParams['max_per_cart'] = $maxPerCart;
 
@@ -241,13 +276,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -281,72 +326,67 @@ class PromotionsPromotions extends Service
             '/v1/promotions/conditions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($promotionId)) {
+            Client::appendQuery($apiQuery, 'promotion_id', $promotionId, 'form', true, false);
+        }
+        if (!is_null($parentId)) {
+            Client::appendQuery($apiQuery, 'parent_id', $parentId, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($matchMode)) {
+            Client::appendQuery($apiQuery, 'match_mode', $matchMode, 'form', true, false);
+        }
+        if (!is_null($negate)) {
+            Client::appendQuery($apiQuery, 'negate', $negate, 'form', true, false);
+        }
+        if (!is_null($subject)) {
+            Client::appendQuery($apiQuery, 'subject', $subject, 'form', true, false);
+        }
+        if (!is_null($comparison)) {
+            Client::appendQuery($apiQuery, 'comparison', $comparison, 'form', true, false);
+        }
+        if (!is_null($rightSubject)) {
+            Client::appendQuery($apiQuery, 'right_subject', $rightSubject, 'form', true, false);
+        }
+        if (!is_null($summary)) {
+            Client::appendQuery($apiQuery, 'summary', $summary, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($promotionId)) {
-            $apiParams['promotion_id'] = $promotionId;
-        }
-
-        if (!is_null($parentId)) {
-            $apiParams['parent_id'] = $parentId;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($matchMode)) {
-            $apiParams['match_mode'] = $matchMode;
-        }
-
-        if (!is_null($negate)) {
-            $apiParams['negate'] = $negate;
-        }
-
-        if (!is_null($subject)) {
-            $apiParams['subject'] = $subject;
-        }
-
-        if (!is_null($comparison)) {
-            $apiParams['comparison'] = $comparison;
-        }
-
-        if (!is_null($rightSubject)) {
-            $apiParams['right_subject'] = $rightSubject;
-        }
-
-        if (!is_null($summary)) {
-            $apiParams['summary'] = $summary;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -363,10 +403,11 @@ class PromotionsPromotions extends Service
      * @param ?int $position
      * @param ?string $rightSubject
      * @param ?string $subject
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsConditionsCreate(string $promotionId, ?float $addend = null, mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?float $factor = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $parentId = null, ?int $position = null, ?string $rightSubject = null, ?string $subject = null): array
+    public function promotionsConditionsCreate(string $promotionId, ?float $addend = null, mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?float $factor = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $parentId = null, ?int $position = null, ?string $rightSubject = null, ?string $subject = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -374,8 +415,9 @@ class PromotionsPromotions extends Service
             '/v1/promotions/conditions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['promotion_id'] = $promotionId;
         $apiParams['addend'] = $addend;
 
         if (!is_null($compareValue)) {
@@ -401,18 +443,29 @@ class PromotionsPromotions extends Service
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
+        $apiParams['promotion_id'] = $promotionId;
         $apiParams['right_subject'] = $rightSubject;
         $apiParams['subject'] = $subject;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -420,10 +473,19 @@ class PromotionsPromotions extends Service
      * subject or a comparison that needs a second value is caught in the form
      * rather than on save.
      *
+     * @param ?mixed $compareValue
+     * @param ?mixed $compareValueTo
+     * @param ?string $comparison
+     * @param ?int $depth
+     * @param ?AudiencesRulesCreateKind $kind
+     * @param ?MatchMode $matchMode
+     * @param ?string $rightSubject
+     * @param ?string $subject
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsConditionsValidate(): array
+    public function promotionsConditionsValidate(mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?int $depth = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?string $rightSubject = null, ?string $subject = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -431,42 +493,87 @@ class PromotionsPromotions extends Service
             '/v1/promotions/conditions/validate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
-        $apiHeaders = [];
+        if (!is_null($compareValue)) {
+            $apiParams['compare_value'] = $compareValue;
+        }
 
-        return $this->client->call(
+        if (!is_null($compareValueTo)) {
+            $apiParams['compare_value_to'] = $compareValueTo;
+        }
+        $apiParams['comparison'] = $comparison;
+
+        if (!is_null($depth)) {
+            $apiParams['depth'] = $depth;
+        }
+
+        if (!is_null($kind)) {
+            $apiParams['kind'] = $kind;
+        }
+        $apiParams['match_mode'] = $matchMode;
+        $apiParams['right_subject'] = $rightSubject;
+        $apiParams['subject'] = $subject;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsConditionsDelete(string $id): array
+    public function promotionsConditionsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/conditions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -478,21 +585,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/conditions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -510,19 +625,21 @@ class PromotionsPromotions extends Service
      * @param ?string $promotionId
      * @param ?string $rightSubject
      * @param ?string $subject
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsConditionsUpdate(string $id, ?float $addend = null, mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?float $factor = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $parentId = null, ?int $position = null, ?string $promotionId = null, ?string $rightSubject = null, ?string $subject = null): array
+    public function promotionsConditionsUpdate(string $id, ?float $addend = null, mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?float $factor = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $parentId = null, ?int $position = null, ?string $promotionId = null, ?string $rightSubject = null, ?string $subject = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/conditions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['addend'] = $addend;
 
         if (!is_null($compareValue)) {
@@ -557,13 +674,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -590,48 +717,49 @@ class PromotionsPromotions extends Service
             '/v1/promotions/custom-effect-types'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($shapeVersion)) {
+            Client::appendQuery($apiQuery, 'shape_version', $shapeVersion, 'form', true, false);
+        }
+        if (!is_null($carriesAmount)) {
+            Client::appendQuery($apiQuery, 'carries_amount', $carriesAmount, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($shapeVersion)) {
-            $apiParams['shape_version'] = $shapeVersion;
-        }
-
-        if (!is_null($carriesAmount)) {
-            $apiParams['carries_amount'] = $carriesAmount;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -642,10 +770,11 @@ class PromotionsPromotions extends Service
      * @param ?mixed $metadata
      * @param ?mixed $payloadShape
      * @param ?mixed $title
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsCustomEffectTypesCreate(string $name, ?bool $active = null, ?bool $carriesAmount = null, mixed $description = null, mixed $metadata = null, mixed $payloadShape = null, mixed $title = null): array
+    public function promotionsCustomEffectTypesCreate(string $name, ?bool $active = null, ?bool $carriesAmount = null, mixed $description = null, mixed $metadata = null, mixed $payloadShape = null, mixed $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -653,8 +782,9 @@ class PromotionsPromotions extends Service
             '/v1/promotions/custom-effect-types'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -671,6 +801,7 @@ class PromotionsPromotions extends Service
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($payloadShape)) {
             $apiParams['payload_shape'] = $payloadShape;
@@ -682,39 +813,61 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsCustomEffectTypesDelete(string $id): array
+    public function promotionsCustomEffectTypesDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/custom-effect-types/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -726,21 +879,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/custom-effect-types/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -752,19 +913,21 @@ class PromotionsPromotions extends Service
      * @param ?string $name
      * @param ?mixed $payloadShape
      * @param ?mixed $title
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsCustomEffectTypesUpdate(string $id, ?bool $active = null, ?bool $carriesAmount = null, mixed $description = null, mixed $metadata = null, ?string $name = null, mixed $payloadShape = null, mixed $title = null): array
+    public function promotionsCustomEffectTypesUpdate(string $id, ?bool $active = null, ?bool $carriesAmount = null, mixed $description = null, mixed $metadata = null, ?string $name = null, mixed $payloadShape = null, mixed $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/custom-effect-types/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -796,13 +959,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -837,76 +1010,70 @@ class PromotionsPromotions extends Service
             '/v1/promotions/effects'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($promotionId)) {
+            Client::appendQuery($apiQuery, 'promotion_id', $promotionId, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($valueType)) {
+            Client::appendQuery($apiQuery, 'value_type', $valueType, 'form', true, false);
+        }
+        if (!is_null($targetScope)) {
+            Client::appendQuery($apiQuery, 'target_scope', $targetScope, 'form', true, false);
+        }
+        if (!is_null($bundleId)) {
+            Client::appendQuery($apiQuery, 'bundle_id', $bundleId, 'form', true, false);
+        }
+        if (!is_null($unitChoice)) {
+            Client::appendQuery($apiQuery, 'unit_choice', $unitChoice, 'form', true, false);
+        }
+        if (!is_null($unitPosition)) {
+            Client::appendQuery($apiQuery, 'unit_position', $unitPosition, 'form', true, false);
+        }
+        if (!is_null($spread)) {
+            Client::appendQuery($apiQuery, 'spread', $spread, 'form', true, false);
+        }
+        if (!is_null($freeItemQuantity)) {
+            Client::appendQuery($apiQuery, 'free_item_quantity', $freeItemQuantity, 'form', true, false);
+        }
+        if (!is_null($requiresChoice)) {
+            Client::appendQuery($apiQuery, 'requires_choice', $requiresChoice, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($promotionId)) {
-            $apiParams['promotion_id'] = $promotionId;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($valueType)) {
-            $apiParams['value_type'] = $valueType;
-        }
-
-        if (!is_null($targetScope)) {
-            $apiParams['target_scope'] = $targetScope;
-        }
-
-        if (!is_null($bundleId)) {
-            $apiParams['bundle_id'] = $bundleId;
-        }
-
-        if (!is_null($unitChoice)) {
-            $apiParams['unit_choice'] = $unitChoice;
-        }
-
-        if (!is_null($unitPosition)) {
-            $apiParams['unit_position'] = $unitPosition;
-        }
-
-        if (!is_null($spread)) {
-            $apiParams['spread'] = $spread;
-        }
-
-        if (!is_null($freeItemQuantity)) {
-            $apiParams['free_item_quantity'] = $freeItemQuantity;
-        }
-
-        if (!is_null($requiresChoice)) {
-            $apiParams['requires_choice'] = $requiresChoice;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -930,10 +1097,11 @@ class PromotionsPromotions extends Service
      * @param ?UnitChoice $unitChoice
      * @param ?int $unitPosition
      * @param ?ValueType $valueType
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEffectsCreate(string $promotionId, ?float $amount = null, mixed $appliesTo = null, ?string $bundleId = null, mixed $customPayload = null, ?int $customShapeVersion = null, ?string $customTypeId = null, ?int $freeItemQuantity = null, mixed $freeItems = null, ?PromotionsEffectsCreateKind $kind = null, ?float $maxDiscount = null, mixed $message = null, mixed $metadata = null, ?int $position = null, ?bool $requiresChoice = null, ?bool $spread = null, ?TargetScope $targetScope = null, ?UnitChoice $unitChoice = null, ?int $unitPosition = null, ?ValueType $valueType = null): array
+    public function promotionsEffectsCreate(string $promotionId, ?float $amount = null, mixed $appliesTo = null, ?string $bundleId = null, mixed $customPayload = null, ?int $customShapeVersion = null, ?string $customTypeId = null, ?int $freeItemQuantity = null, mixed $freeItems = null, ?PromotionsEffectsCreateKind $kind = null, ?float $maxDiscount = null, mixed $message = null, mixed $metadata = null, ?int $position = null, ?bool $requiresChoice = null, ?bool $spread = null, ?TargetScope $targetScope = null, ?UnitChoice $unitChoice = null, ?int $unitPosition = null, ?ValueType $valueType = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -941,8 +1109,9 @@ class PromotionsPromotions extends Service
             '/v1/promotions/effects'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['promotion_id'] = $promotionId;
         $apiParams['amount'] = $amount;
 
         if (!is_null($appliesTo)) {
@@ -977,6 +1146,7 @@ class PromotionsPromotions extends Service
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
+        $apiParams['promotion_id'] = $promotionId;
 
         if (!is_null($requiresChoice)) {
             $apiParams['requires_choice'] = $requiresChoice;
@@ -992,39 +1162,61 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEffectsDelete(string $id): array
+    public function promotionsEffectsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/effects/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1036,21 +1228,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/effects/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1075,19 +1275,21 @@ class PromotionsPromotions extends Service
      * @param ?UnitChoice $unitChoice
      * @param ?int $unitPosition
      * @param ?ValueType $valueType
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEffectsUpdate(string $id, ?float $amount = null, mixed $appliesTo = null, ?string $bundleId = null, mixed $customPayload = null, ?int $customShapeVersion = null, ?string $customTypeId = null, ?int $freeItemQuantity = null, mixed $freeItems = null, ?PromotionsEffectsCreateKind $kind = null, ?float $maxDiscount = null, mixed $message = null, mixed $metadata = null, ?int $position = null, ?string $promotionId = null, ?bool $requiresChoice = null, ?bool $spread = null, ?TargetScope $targetScope = null, ?UnitChoice $unitChoice = null, ?int $unitPosition = null, ?ValueType $valueType = null): array
+    public function promotionsEffectsUpdate(string $id, ?float $amount = null, mixed $appliesTo = null, ?string $bundleId = null, mixed $customPayload = null, ?int $customShapeVersion = null, ?string $customTypeId = null, ?int $freeItemQuantity = null, mixed $freeItems = null, ?PromotionsEffectsCreateKind $kind = null, ?float $maxDiscount = null, mixed $message = null, mixed $metadata = null, ?int $position = null, ?string $promotionId = null, ?bool $requiresChoice = null, ?bool $spread = null, ?TargetScope $targetScope = null, ?UnitChoice $unitChoice = null, ?int $unitPosition = null, ?ValueType $valueType = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/effects/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['amount'] = $amount;
 
         if (!is_null($appliesTo)) {
@@ -1141,13 +1343,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1177,56 +1389,55 @@ class PromotionsPromotions extends Service
             '/v1/promotions/groups'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($mode)) {
+            Client::appendQuery($apiQuery, 'mode', $mode, 'form', true, false);
+        }
+        if (!is_null($parentId)) {
+            Client::appendQuery($apiQuery, 'parent_id', $parentId, 'form', true, false);
+        }
+        if (!is_null($position)) {
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($mode)) {
-            $apiParams['mode'] = $mode;
-        }
-
-        if (!is_null($parentId)) {
-            $apiParams['parent_id'] = $parentId;
-        }
-
-        if (!is_null($position)) {
-            $apiParams['position'] = $position;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1238,10 +1449,11 @@ class PromotionsPromotions extends Service
      * @param ?PromotionsGroupsCreateMode $mode
      * @param ?string $parentId
      * @param ?int $position
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsGroupsCreate(string $code, string $name, ?bool $active = null, mixed $labels = null, mixed $metadata = null, ?PromotionsGroupsCreateMode $mode = null, ?string $parentId = null, ?int $position = null): array
+    public function promotionsGroupsCreate(string $code, string $name, ?bool $active = null, mixed $labels = null, mixed $metadata = null, ?PromotionsGroupsCreateMode $mode = null, ?string $parentId = null, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1249,13 +1461,14 @@ class PromotionsPromotions extends Service
             '/v1/promotions/groups'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
@@ -1268,6 +1481,7 @@ class PromotionsPromotions extends Service
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
+        $apiParams['name'] = $name;
         $apiParams['parent_id'] = $parentId;
 
         if (!is_null($position)) {
@@ -1276,39 +1490,61 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsGroupsDelete(string $id): array
+    public function promotionsGroupsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/groups/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1320,21 +1556,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/groups/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1347,19 +1591,21 @@ class PromotionsPromotions extends Service
      * @param ?string $name
      * @param ?string $parentId
      * @param ?int $position
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = null, mixed $metadata = null, ?PromotionsGroupsCreateMode $mode = null, ?string $name = null, ?string $parentId = null, ?int $position = null): array
+    public function promotionsGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = null, mixed $metadata = null, ?PromotionsGroupsCreateMode $mode = null, ?string $name = null, ?string $parentId = null, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/groups/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -1392,13 +1638,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1437,92 +1693,82 @@ class PromotionsPromotions extends Service
             '/v1/promotions/promotions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($runningFrom)) {
+            Client::appendQuery($apiQuery, 'running_from', $runningFrom, 'form', true, false);
+        }
+        if (!is_null($runningTo)) {
+            Client::appendQuery($apiQuery, 'running_to', $runningTo, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($description)) {
+            Client::appendQuery($apiQuery, 'description', $description, 'form', true, false);
+        }
+        if (!is_null($reach)) {
+            Client::appendQuery($apiQuery, 'reach', $reach, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($effectiveState)) {
+            Client::appendQuery($apiQuery, 'effective_state', $effectiveState, 'form', true, false);
+        }
+        if (!is_null($priority)) {
+            Client::appendQuery($apiQuery, 'priority', $priority, 'form', true, false);
+        }
+        if (!is_null($exclusive)) {
+            Client::appendQuery($apiQuery, 'exclusive', $exclusive, 'form', true, false);
+        }
+        if (!is_null($groupId)) {
+            Client::appendQuery($apiQuery, 'group_id', $groupId, 'form', true, false);
+        }
+        if (!is_null($searchBestCombination)) {
+            Client::appendQuery($apiQuery, 'search_best_combination', $searchBestCombination, 'form', true, false);
+        }
+        if (!is_null($conditionMatch)) {
+            Client::appendQuery($apiQuery, 'condition_match', $conditionMatch, 'form', true, false);
+        }
+        if (!is_null($campaignRef)) {
+            Client::appendQuery($apiQuery, 'campaign_ref', $campaignRef, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($runningFrom)) {
-            $apiParams['running_from'] = $runningFrom;
-        }
-
-        if (!is_null($runningTo)) {
-            $apiParams['running_to'] = $runningTo;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($description)) {
-            $apiParams['description'] = $description;
-        }
-
-        if (!is_null($reach)) {
-            $apiParams['reach'] = $reach;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($effectiveState)) {
-            $apiParams['effective_state'] = $effectiveState;
-        }
-
-        if (!is_null($priority)) {
-            $apiParams['priority'] = $priority;
-        }
-
-        if (!is_null($exclusive)) {
-            $apiParams['exclusive'] = $exclusive;
-        }
-
-        if (!is_null($groupId)) {
-            $apiParams['group_id'] = $groupId;
-        }
-
-        if (!is_null($searchBestCombination)) {
-            $apiParams['search_best_combination'] = $searchBestCombination;
-        }
-
-        if (!is_null($conditionMatch)) {
-            $apiParams['condition_match'] = $conditionMatch;
-        }
-
-        if (!is_null($campaignRef)) {
-            $apiParams['campaign_ref'] = $campaignRef;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1570,10 +1816,11 @@ class PromotionsPromotions extends Service
      * @param ?string $timezone
      * @param ?string $trashBatch
      * @param ?bool $whileInStock
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsCreate(string $name, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null): array
+    public function promotionsPromotionsCreate(string $name, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1581,8 +1828,9 @@ class PromotionsPromotions extends Service
             '/v1/promotions/promotions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         if (!is_null($audienceChannels)) {
             $apiParams['audience_channels'] = $audienceChannels;
@@ -1629,6 +1877,7 @@ class PromotionsPromotions extends Service
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
@@ -1689,13 +1938,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1714,16 +1973,25 @@ class PromotionsPromotions extends Service
             '/v1/promotions/promotions/overlap-check'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1732,10 +2000,11 @@ class PromotionsPromotions extends Service
      * a partial success says exactly what remained. A right of its own, apart
      * from deleting.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsEmptyTrash(): array
+    public function promotionsPromotionsEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1743,16 +2012,28 @@ class PromotionsPromotions extends Service
             '/v1/promotions/promotions/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1762,10 +2043,11 @@ class PromotionsPromotions extends Service
      * blocked one stays and carries its reason. When the retention cannot be
      * read, nothing is deleted. Also the cron schedule.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsPurge(): array
+    public function promotionsPromotionsPurge(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1773,16 +2055,28 @@ class PromotionsPromotions extends Service
             '/v1/promotions/promotions/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1794,28 +2088,40 @@ class PromotionsPromotions extends Service
      * `promotion.deleted` fire.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsDelete(string $id): array
+    public function promotionsPromotionsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1827,21 +2133,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1890,19 +2204,21 @@ class PromotionsPromotions extends Service
      * @param ?string $timezone
      * @param ?string $trashBatch
      * @param ?bool $whileInStock
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsUpdate(string $id, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?string $name = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null): array
+    public function promotionsPromotionsUpdate(string $id, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?string $name = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsPromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($audienceChannels)) {
             $apiParams['audience_channels'] = $audienceChannels;
@@ -2013,13 +2329,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2035,21 +2361,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/conditions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2058,28 +2392,40 @@ class PromotionsPromotions extends Service
      * tree deeper than the tenant allows, before a shopper does.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsConditionsCheck(string $id): array
+    public function promotionsPromotionsConditionsCheck(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/conditions/check'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2092,19 +2438,21 @@ class PromotionsPromotions extends Service
      * @param string $id
      * @param string $code
      * @param ?array $parts
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsCopy(string $id, string $code, ?array $parts = null): array
+    public function promotionsPromotionsCopy(string $id, string $code, ?array $parts = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/copy'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['code'] = $code;
 
         if (!is_null($parts)) {
@@ -2113,13 +2461,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2132,19 +2490,21 @@ class PromotionsPromotions extends Service
      * @param ?string $at
      * @param ?bool $honourReservations
      * @param ?When $when
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsEnd(string $id, ?string $at = null, ?bool $honourReservations = null, ?When $when = null): array
+    public function promotionsPromotionsEnd(string $id, ?string $at = null, ?bool $honourReservations = null, ?When $when = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/end'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($at)) {
             $apiParams['at'] = $at;
@@ -2160,13 +2520,23 @@ class PromotionsPromotions extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2183,21 +2553,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/overlaps'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2218,21 +2596,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/overview'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2242,28 +2628,40 @@ class PromotionsPromotions extends Service
      * right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsPromotionsRestore(string $id): array
+    public function promotionsPromotionsRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2280,21 +2678,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/state'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2311,21 +2717,29 @@ class PromotionsPromotions extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/promotions/promotions/{id}/timeline'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2353,27 +2767,33 @@ class PromotionsPromotions extends Service
             '/v1/promotions/summary'
         );
 
+        $apiQuery = [];
+        if (!is_null($lang)) {
+            Client::appendQuery($apiQuery, 'lang', $lang, 'form', true, false);
+        }
+        if (!is_null($from)) {
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($lang)) {
-            $apiParams['lang'] = $lang;
-        }
-
-        if (!is_null($from)) {
-            $apiParams['from'] = $from;
-        }
-
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

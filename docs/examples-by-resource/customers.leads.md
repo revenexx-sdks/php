@@ -18,8 +18,9 @@ $client = (new Client())
 
 $customersLeads = new CustomersLeads($client);
 
-$result = $customersLeads->customersConsentMirrorRun();
-```
+$result = $customersLeads->customersConsentMirrorRun(
+    idempotencyKey: '' // optional
+);```
 
 ## customers-contacts-handover
 
@@ -45,7 +46,8 @@ $result = $customersLeads->customersContactsHandover(
     actor: '', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional
     note: '', // optional
-    subject: '' // optional
+    subject: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contacts-lifecycle
@@ -73,5 +75,6 @@ $result = $customersLeads->customersContactsLifecycle(
     actor: '', // optional
     leadSource: LeadSource::FORM(), // optional
     leadSourceRef: '', // optional
-    reason: 'Downloaded the catalogue twice' // optional
+    reason: 'Downloaded the catalogue twice', // optional
+    idempotencyKey: '' // optional
 );```

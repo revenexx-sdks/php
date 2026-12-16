@@ -48,10 +48,12 @@ class SalesRepsRoster extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?string $photoPath
+     * @param ?string $photoAssetId
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?string $teamCode = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function salesRepsRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?string $teamCode = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $photoPath = null, ?string $photoAssetId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -59,100 +61,94 @@ class SalesRepsRoster extends Service
             '/v1/sales-reps/reps'
         );
 
+        $apiQuery = [];
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($email)) {
+            Client::appendQuery($apiQuery, 'email', $email, 'form', true, false);
+        }
+        if (!is_null($phone)) {
+            Client::appendQuery($apiQuery, 'phone', $phone, 'form', true, false);
+        }
+        if (!is_null($territory)) {
+            Client::appendQuery($apiQuery, 'territory', $territory, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+        if (!is_null($teamCode)) {
+            Client::appendQuery($apiQuery, 'team_code', $teamCode, 'form', true, false);
+        }
+        if (!is_null($showsEmail)) {
+            Client::appendQuery($apiQuery, 'shows_email', $showsEmail, 'form', true, false);
+        }
+        if (!is_null($showsPhone)) {
+            Client::appendQuery($apiQuery, 'shows_phone', $showsPhone, 'form', true, false);
+        }
+        if (!is_null($photoPath)) {
+            Client::appendQuery($apiQuery, 'photo_path', $photoPath, 'form', true, false);
+        }
+        if (!is_null($photoAssetId)) {
+            Client::appendQuery($apiQuery, 'photo_asset_id', $photoAssetId, 'form', true, false);
+        }
+        if (!is_null($platformUserId)) {
+            Client::appendQuery($apiQuery, 'platform_user_id', $platformUserId, 'form', true, false);
+        }
+        if (!is_null($hasLogin)) {
+            Client::appendQuery($apiQuery, 'has_login', $hasLogin, 'form', true, false);
+        }
+        if (!is_null($customerCount)) {
+            Client::appendQuery($apiQuery, 'customer_count', $customerCount, 'form', true, false);
+        }
+        if (!is_null($primaryCount)) {
+            Client::appendQuery($apiQuery, 'primary_count', $primaryCount, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($sourceSyncedAt)) {
+            Client::appendQuery($apiQuery, 'source_synced_at', $sourceSyncedAt, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($email)) {
-            $apiParams['email'] = $email;
-        }
-
-        if (!is_null($phone)) {
-            $apiParams['phone'] = $phone;
-        }
-
-        if (!is_null($territory)) {
-            $apiParams['territory'] = $territory;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
-        if (!is_null($teamCode)) {
-            $apiParams['team_code'] = $teamCode;
-        }
-
-        if (!is_null($showsEmail)) {
-            $apiParams['shows_email'] = $showsEmail;
-        }
-
-        if (!is_null($showsPhone)) {
-            $apiParams['shows_phone'] = $showsPhone;
-        }
-
-        if (!is_null($platformUserId)) {
-            $apiParams['platform_user_id'] = $platformUserId;
-        }
-
-        if (!is_null($hasLogin)) {
-            $apiParams['has_login'] = $hasLogin;
-        }
-
-        if (!is_null($customerCount)) {
-            $apiParams['customer_count'] = $customerCount;
-        }
-
-        if (!is_null($primaryCount)) {
-            $apiParams['primary_count'] = $primaryCount;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($sourceSyncedAt)) {
-            $apiParams['source_synced_at'] = $sourceSyncedAt;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -187,10 +183,11 @@ class SalesRepsRoster extends Service
      * @param ?string $sourceSyncedAt
      * @param ?string $teamCode
      * @param ?string $territory
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null): array
+    public function salesRepsRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -198,17 +195,19 @@ class SalesRepsRoster extends Service
             '/v1/sales-reps/reps'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['code'] = $code;
         $apiParams['email'] = $email;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
         $apiParams['phone'] = $phone;
         $apiParams['platform_user_id'] = $platformUserId;
 
@@ -230,13 +229,23 @@ class SalesRepsRoster extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -251,10 +260,11 @@ class SalesRepsRoster extends Service
      * Writing only the reps whose counts changed, it is free to repeat. It is
      * also what fills the counts once after the columns arrive.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsRecount(): array
+    public function salesRepsRepsRecount(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -262,16 +272,28 @@ class SalesRepsRoster extends Service
             '/v1/sales-reps/reps/recount'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -295,28 +317,40 @@ class SalesRepsRoster extends Service
      * repeated.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsDelete(string $id): array
+    public function salesRepsRepsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/reps/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -338,21 +372,29 @@ class SalesRepsRoster extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/reps/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -393,19 +435,21 @@ class SalesRepsRoster extends Service
      * @param ?string $sourceSyncedAt
      * @param ?string $teamCode
      * @param ?string $territory
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null): array
+    public function salesRepsRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/reps/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -443,12 +487,22 @@ class SalesRepsRoster extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

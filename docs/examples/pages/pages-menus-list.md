@@ -3,6 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,5 +16,6 @@ $pages = new Pages($client);
 $result = $pages->pagesMenusList(
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    site: PageSite::SHOP() // optional
 );```

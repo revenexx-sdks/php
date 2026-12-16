@@ -19,5 +19,7 @@ $result = $search->searchQuery(
     perPage: 1, // optional
     q: '', // optional
     sort: '', // optional
-    view: '' // optional
+    view: '', // optional
+    xRevenexxLocale: '', // optional
+    xRevenexxChannel: '' // optional
 );```

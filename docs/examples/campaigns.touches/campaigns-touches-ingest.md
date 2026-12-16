@@ -13,5 +13,6 @@ $client = (new Client())
 $campaignsTouches = new CampaignsTouches($client);
 
 $result = $campaignsTouches->campaignsTouchesIngest(
-    touches: []
+    touches: [],
+    idempotencyKey: '' // optional
 );```

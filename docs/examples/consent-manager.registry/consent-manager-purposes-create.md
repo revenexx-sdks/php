@@ -22,10 +22,11 @@ $result = $consentManagerRegistry->consentManagerPurposesCreate(
         'en' => 'Statistics'
     ],
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
     id: '', // optional
     isActive: true, // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```

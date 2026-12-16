@@ -70,7 +70,8 @@ $result = $orderlists->orderlistsCreate(
         ],
         'system' => 'legacy_shop'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-backfill-owner-names
@@ -93,7 +94,8 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsBackfillOwnerNames(
     limit: 1, // optional
-    offset: 1 // optional
+    offset: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-defaults
@@ -114,8 +116,9 @@ $client = (new Client())
 
 $orderlists = new Orderlists($client);
 
-$result = $orderlists->orderlistsDefaults();
-```
+$result = $orderlists->orderlistsDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## orderlists-item-create
 
@@ -169,7 +172,8 @@ $result = $orderlists->orderlistsItemCreate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     subcategorySlug: 'paper', // optional
     taxRate: 19, // optional
-    unit: 'piece' // optional
+    unit: 'piece', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-item-delete
@@ -191,7 +195,8 @@ $client = (new Client())
 $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsItemDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-item-update
@@ -246,7 +251,8 @@ $result = $orderlists->orderlistsItemUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     subcategorySlug: 'paper', // optional
     taxRate: 19, // optional
-    unit: 'piece' // optional
+    unit: 'piece', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-kinds-list
@@ -307,7 +313,8 @@ $result = $orderlists->orderlistsKindsCreate(
         'en' => 'Reagent list'
     ], // optional
     position: 2, // optional
-    tone: OrderListKindTone::NEUTRAL() // optional
+    tone: OrderListKindTone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-kinds-delete
@@ -329,7 +336,8 @@ $client = (new Client())
 $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsKindsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-kinds-get
@@ -388,7 +396,8 @@ $result = $orderlists->orderlistsKindsUpdate(
     ], // optional
     position: 2, // optional
     title: 'Reagent list', // optional
-    tone: OrderListKindTone::NEUTRAL() // optional
+    tone: OrderListKindTone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-kinds-make-default
@@ -411,7 +420,8 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsKindsMakeDefault(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-preferences-get
@@ -456,7 +466,8 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsPreferencesUpdate(
     contactId: '',
-    promotionAlerts: true
+    promotionAlerts: true,
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-promotion-digest-run
@@ -478,7 +489,8 @@ $client = (new Client())
 $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsPromotionDigestRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-vocabularies-list
@@ -544,7 +556,8 @@ $client = (new Client())
 $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-get
@@ -610,7 +623,8 @@ $result = $orderlists->orderlistsUpdate(
         ],
         'system' => 'legacy_shop'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-to-cart
@@ -637,7 +651,8 @@ $result = $orderlists->orderlistsToCart(
     cartId: '', // optional
     currency: '', // optional
     market: 'de', // optional
-    mode: OrderListCartMode::APPEND() // optional
+    mode: OrderListCartMode::APPEND(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-transfer-owner
@@ -660,7 +675,8 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsTransferOwner(
     id: '',
-    ownerId: ''
+    ownerId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-items-list
@@ -763,7 +779,8 @@ $result = $orderlists->orderlistsItemsCreate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     subcategorySlug: 'paper', // optional
     taxRate: 19, // optional
-    unit: 'piece' // optional
+    unit: 'piece', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-items-replace
@@ -786,7 +803,8 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsItemsReplace(
     listId: '',
-    items: []
+    items: [],
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-items-delete
@@ -809,7 +827,8 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsItemsDelete(
     listId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## orderlists-items-get
@@ -888,5 +907,6 @@ $result = $orderlists->orderlistsItemsUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     subcategorySlug: 'paper', // optional
     taxRate: 19, // optional
-    unit: 'piece' // optional
+    unit: 'piece', // optional
+    idempotencyKey: '' // optional
 );```

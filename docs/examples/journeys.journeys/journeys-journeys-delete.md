@@ -13,5 +13,6 @@ $client = (new Client())
 $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

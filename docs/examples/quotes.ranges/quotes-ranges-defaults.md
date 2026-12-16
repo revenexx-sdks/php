@@ -13,5 +13,6 @@ $client = (new Client())
 $quotesRanges = new QuotesRanges($client);
 
 $result = $quotesRanges->quotesRangesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

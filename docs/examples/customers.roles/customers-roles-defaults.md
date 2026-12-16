@@ -13,5 +13,6 @@ $client = (new Client())
 $customersRoles = new CustomersRoles($client);
 
 $result = $customersRoles->customersRolesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

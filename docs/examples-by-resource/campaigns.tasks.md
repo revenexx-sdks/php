@@ -76,7 +76,8 @@ $result = $campaignsTasks->campaignsTasksCreate(
     assigneeUserId: '', // optional
     doneAt: '2026-01-01T12:00:00Z', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional
-    notes: '' // optional
+    notes: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## campaigns-tasks-delete
@@ -98,7 +99,8 @@ $client = (new Client())
 $campaignsTasks = new CampaignsTasks($client);
 
 $result = $campaignsTasks->campaignsTasksDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## campaigns-tasks-get
@@ -149,7 +151,8 @@ $result = $campaignsTasks->campaignsTasksUpdate(
     doneAt: '2026-01-01T12:00:00Z', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional
     notes: '', // optional
-    title: '' // optional
+    title: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## campaigns-tasks-complete
@@ -171,7 +174,8 @@ $client = (new Client())
 $campaignsTasks = new CampaignsTasks($client);
 
 $result = $campaignsTasks->campaignsTasksComplete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## campaigns-tasks-reopen
@@ -193,5 +197,6 @@ $client = (new Client())
 $campaignsTasks = new CampaignsTasks($client);
 
 $result = $campaignsTasks->campaignsTasksReopen(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

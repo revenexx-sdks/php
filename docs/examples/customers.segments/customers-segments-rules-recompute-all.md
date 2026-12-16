@@ -13,5 +13,6 @@ $client = (new Client())
 $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentsRulesRecomputeAll(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

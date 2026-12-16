@@ -14,5 +14,6 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsIdentity(
     contactId: '',
-    createdBy: '' // optional
+    createdBy: '', // optional
+    idempotencyKey: '' // optional
 );```

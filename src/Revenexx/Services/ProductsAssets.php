@@ -87,156 +87,130 @@ class ProductsAssets extends Service
             '/v1/products/assets'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($assetFamilyId)) {
+            Client::appendQuery($apiQuery, 'asset_family_id', $assetFamilyId, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($source)) {
+            Client::appendQuery($apiQuery, 'source', $source, 'form', true, false);
+        }
+        if (!is_null($storageAssetId)) {
+            Client::appendQuery($apiQuery, 'storage_asset_id', $storageAssetId, 'form', true, false);
+        }
+        if (!is_null($deliveryPath)) {
+            Client::appendQuery($apiQuery, 'delivery_path', $deliveryPath, 'form', true, false);
+        }
+        if (!is_null($externalUrl)) {
+            Client::appendQuery($apiQuery, 'external_url', $externalUrl, 'form', true, false);
+        }
+        if (!is_null($fileName)) {
+            Client::appendQuery($apiQuery, 'file_name', $fileName, 'form', true, false);
+        }
+        if (!is_null($fileFormat)) {
+            Client::appendQuery($apiQuery, 'file_format', $fileFormat, 'form', true, false);
+        }
+        if (!is_null($fileSize)) {
+            Client::appendQuery($apiQuery, 'file_size', $fileSize, 'form', true, false);
+        }
+        if (!is_null($fileSizeLabel)) {
+            Client::appendQuery($apiQuery, 'file_size_label', $fileSizeLabel, 'form', true, false);
+        }
+        if (!is_null($rightsHolder)) {
+            Client::appendQuery($apiQuery, 'rights_holder', $rightsHolder, 'form', true, false);
+        }
+        if (!is_null($license)) {
+            Client::appendQuery($apiQuery, 'license', $license, 'form', true, false);
+        }
+        if (!is_null($usageRights)) {
+            Client::appendQuery($apiQuery, 'usage_rights', $usageRights, 'form', true, false);
+        }
+        if (!is_null($licenseValidFrom)) {
+            Client::appendQuery($apiQuery, 'license_valid_from', $licenseValidFrom, 'form', true, false);
+        }
+        if (!is_null($licenseValidUntil)) {
+            Client::appendQuery($apiQuery, 'license_valid_until', $licenseValidUntil, 'form', true, false);
+        }
+        if (!is_null($copyrightNotice)) {
+            Client::appendQuery($apiQuery, 'copyright_notice', $copyrightNotice, 'form', true, false);
+        }
+        if (!is_null($rightsOrigin)) {
+            Client::appendQuery($apiQuery, 'rights_origin', $rightsOrigin, 'form', true, false);
+        }
+        if (!is_null($attributeValues)) {
+            Client::appendQuery($apiQuery, 'attribute_values', $attributeValues, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($externalRefs)) {
+            Client::appendQuery($apiQuery, 'external_refs', $externalRefs, 'form', true, false);
+        }
+        if (!is_null($sourceSyncedAt)) {
+            Client::appendQuery($apiQuery, 'source_synced_at', $sourceSyncedAt, 'form', true, false);
+        }
+        if (!is_null($sourceData)) {
+            Client::appendQuery($apiQuery, 'source_data', $sourceData, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+        if (!is_null($deletedAt)) {
+            Client::appendQuery($apiQuery, 'deleted_at', $deletedAt, 'form', true, false);
+        }
+        if (!is_null($deletedBy)) {
+            Client::appendQuery($apiQuery, 'deleted_by', $deletedBy, 'form', true, false);
+        }
+        if (!is_null($deletedById)) {
+            Client::appendQuery($apiQuery, 'deleted_by_id', $deletedById, 'form', true, false);
+        }
+        if (!is_null($trashBatch)) {
+            Client::appendQuery($apiQuery, 'trash_batch', $trashBatch, 'form', true, false);
+        }
+        if (!is_null($purgeAt)) {
+            Client::appendQuery($apiQuery, 'purge_at', $purgeAt, 'form', true, false);
+        }
+        if (!is_null($purgeBlockedReason)) {
+            Client::appendQuery($apiQuery, 'purge_blocked_reason', $purgeBlockedReason, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($assetFamilyId)) {
-            $apiParams['asset_family_id'] = $assetFamilyId;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($source)) {
-            $apiParams['source'] = $source;
-        }
-
-        if (!is_null($storageAssetId)) {
-            $apiParams['storage_asset_id'] = $storageAssetId;
-        }
-
-        if (!is_null($deliveryPath)) {
-            $apiParams['delivery_path'] = $deliveryPath;
-        }
-
-        if (!is_null($externalUrl)) {
-            $apiParams['external_url'] = $externalUrl;
-        }
-
-        if (!is_null($fileName)) {
-            $apiParams['file_name'] = $fileName;
-        }
-
-        if (!is_null($fileFormat)) {
-            $apiParams['file_format'] = $fileFormat;
-        }
-
-        if (!is_null($fileSize)) {
-            $apiParams['file_size'] = $fileSize;
-        }
-
-        if (!is_null($fileSizeLabel)) {
-            $apiParams['file_size_label'] = $fileSizeLabel;
-        }
-
-        if (!is_null($rightsHolder)) {
-            $apiParams['rights_holder'] = $rightsHolder;
-        }
-
-        if (!is_null($license)) {
-            $apiParams['license'] = $license;
-        }
-
-        if (!is_null($usageRights)) {
-            $apiParams['usage_rights'] = $usageRights;
-        }
-
-        if (!is_null($licenseValidFrom)) {
-            $apiParams['license_valid_from'] = $licenseValidFrom;
-        }
-
-        if (!is_null($licenseValidUntil)) {
-            $apiParams['license_valid_until'] = $licenseValidUntil;
-        }
-
-        if (!is_null($copyrightNotice)) {
-            $apiParams['copyright_notice'] = $copyrightNotice;
-        }
-
-        if (!is_null($rightsOrigin)) {
-            $apiParams['rights_origin'] = $rightsOrigin;
-        }
-
-        if (!is_null($attributeValues)) {
-            $apiParams['attribute_values'] = $attributeValues;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($externalRefs)) {
-            $apiParams['external_refs'] = $externalRefs;
-        }
-
-        if (!is_null($sourceSyncedAt)) {
-            $apiParams['source_synced_at'] = $sourceSyncedAt;
-        }
-
-        if (!is_null($sourceData)) {
-            $apiParams['source_data'] = $sourceData;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
-        if (!is_null($deletedAt)) {
-            $apiParams['deleted_at'] = $deletedAt;
-        }
-
-        if (!is_null($deletedBy)) {
-            $apiParams['deleted_by'] = $deletedBy;
-        }
-
-        if (!is_null($deletedById)) {
-            $apiParams['deleted_by_id'] = $deletedById;
-        }
-
-        if (!is_null($trashBatch)) {
-            $apiParams['trash_batch'] = $trashBatch;
-        }
-
-        if (!is_null($purgeAt)) {
-            $apiParams['purge_at'] = $purgeAt;
-        }
-
-        if (!is_null($purgeBlockedReason)) {
-            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -261,14 +235,14 @@ class ProductsAssets extends Service
      *
      * @param string $assetFamilyId
      * @param string $code
-     * @param ?array $attributeValues
+     * @param ?mixed $attributeValues
      * @param ?string $copyrightNotice
      * @param ?string $deletedAt
      * @param ?string $deletedBy
      * @param ?string $deletedById
      * @param ?string $deliveryPath
      * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param ?mixed $externalRefs
      * @param ?string $externalUrl
      * @param ?string $fileFormat
      * @param ?string $fileName
@@ -281,15 +255,16 @@ class ProductsAssets extends Service
      * @param ?string $rightsHolder
      * @param ?string $rightsOrigin
      * @param ?AssetsSource $source
-     * @param ?array $sourceData
+     * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $storageAssetId
      * @param ?string $trashBatch
      * @param ?string $usageRights
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsCreate(string $assetFamilyId, string $code, ?array $attributeValues = null, ?string $copyrightNotice = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $deliveryPath = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $fileFormat = null, ?string $fileName = null, ?int $fileSize = null, ?AssetsLicense $license = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $rightsHolder = null, ?string $rightsOrigin = null, ?AssetsSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?string $trashBatch = null, ?string $usageRights = null): array
+    public function productsAssetsCreate(string $assetFamilyId, string $code, mixed $attributeValues = null, ?string $copyrightNotice = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $deliveryPath = null, ?string $externalId = null, mixed $externalRefs = null, ?string $externalUrl = null, ?string $fileFormat = null, ?string $fileName = null, ?int $fileSize = null, ?AssetsLicense $license = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $rightsHolder = null, ?string $rightsOrigin = null, ?AssetsSource $source = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?string $trashBatch = null, ?string $usageRights = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -297,13 +272,15 @@ class ProductsAssets extends Service
             '/v1/products/assets'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['asset_family_id'] = $assetFamilyId;
-        $apiParams['code'] = $code;
 
         if (!is_null($attributeValues)) {
             $apiParams['attribute_values'] = $attributeValues;
         }
+        $apiParams['code'] = $code;
         $apiParams['copyright_notice'] = $copyrightNotice;
         $apiParams['deleted_at'] = $deletedAt;
         $apiParams['deleted_by'] = $deletedBy;
@@ -334,13 +311,23 @@ class ProductsAssets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -349,10 +336,11 @@ class ProductsAssets extends Service
      * reported with its reason and the rest go on; `more` says another call has
      * work left. Refused with 403 for a storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsEmptyTrash(): array
+    public function productsAssetsEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -360,16 +348,28 @@ class ProductsAssets extends Service
             '/v1/products/assets/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -396,28 +396,40 @@ class ProductsAssets extends Service
      * An id no asset of this tenant carries answers 404.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsDelete(string $id): array
+    public function productsAssetsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/assets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -447,21 +459,29 @@ class ProductsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/assets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -482,7 +502,7 @@ class ProductsAssets extends Service
      *
      * @param string $id
      * @param ?string $assetFamilyId
-     * @param ?array $attributeValues
+     * @param ?mixed $attributeValues
      * @param ?string $code
      * @param ?string $copyrightNotice
      * @param ?string $deletedAt
@@ -490,7 +510,7 @@ class ProductsAssets extends Service
      * @param ?string $deletedById
      * @param ?string $deliveryPath
      * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param ?mixed $externalRefs
      * @param ?string $externalUrl
      * @param ?string $fileFormat
      * @param ?string $fileName
@@ -503,24 +523,26 @@ class ProductsAssets extends Service
      * @param ?string $rightsHolder
      * @param ?string $rightsOrigin
      * @param ?AssetsSource $source
-     * @param ?array $sourceData
+     * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $storageAssetId
      * @param ?string $trashBatch
      * @param ?string $usageRights
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsUpdate(string $id, ?string $assetFamilyId = null, ?array $attributeValues = null, ?string $code = null, ?string $copyrightNotice = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $deliveryPath = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $fileFormat = null, ?string $fileName = null, ?int $fileSize = null, ?AssetsLicense $license = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $rightsHolder = null, ?string $rightsOrigin = null, ?AssetsSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?string $trashBatch = null, ?string $usageRights = null): array
+    public function productsAssetsUpdate(string $id, ?string $assetFamilyId = null, mixed $attributeValues = null, ?string $code = null, ?string $copyrightNotice = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $deliveryPath = null, ?string $externalId = null, mixed $externalRefs = null, ?string $externalUrl = null, ?string $fileFormat = null, ?string $fileName = null, ?int $fileSize = null, ?AssetsLicense $license = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $rightsHolder = null, ?string $rightsOrigin = null, ?AssetsSource $source = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?string $trashBatch = null, ?string $usageRights = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/assets/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($assetFamilyId)) {
             $apiParams['asset_family_id'] = $assetFamilyId;
@@ -563,13 +585,23 @@ class ProductsAssets extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -581,28 +613,40 @@ class ProductsAssets extends Service
      * Restoring needs the same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsRestore(string $id): array
+    public function productsAssetsRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/assets/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -619,20 +663,28 @@ class ProductsAssets extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/products/assets/{id}/usage'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

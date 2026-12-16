@@ -100,7 +100,8 @@ $result = $quotesQuotes->quotesQuotesCreate(
         ],
         'system' => 'business-central'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-quotes-get
@@ -146,7 +147,8 @@ $quotesQuotes = new QuotesQuotes($client);
 
 $result = $quotesQuotes->quotesQuotesCopy(
     id: '',
-    parts: [QuotesQuotesCopyParts::ITEMS()] // optional
+    parts: [QuotesQuotesCopyParts::ITEMS()], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-quotes-detail
@@ -237,7 +239,8 @@ $result = $quotesQuotes->quotesQuotesRequest(
         ],
         'system' => 'business-central'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-quotes-vocabularies

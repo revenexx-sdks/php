@@ -38,7 +38,11 @@ class Orderlists extends Service
      * carries `item_count`. Without it the only way to render a per-list badge
      * was to read the positions of every list on the page — thousands of rows
      * to draw twenty numbers. The count is bounded the way the page is: at most
-     * 200 lists, each capped by the tenant's max_items_per_list.
+     * 200 lists, each capped by the tenant's max_items_per_list. A SALES USER
+     * (holding revenexx.orderlists.read) reads every list, private or shared, of
+     * the customers in that key's data scope; `owner_id` and `organization_id`
+     * are plain filters inside it, never a union, and a customer outside the
+     * scope answers an empty page.
      *
      * @param ?string $ownerId
      * @param ?string $organizationId
@@ -58,44 +62,46 @@ class Orderlists extends Service
             '/v1/orderlists'
         );
 
+        $apiQuery = [];
+        if (!is_null($ownerId)) {
+            Client::appendQuery($apiQuery, 'owner_id', $ownerId, 'form', true, false);
+        }
+        if (!is_null($organizationId)) {
+            Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($ownerId)) {
-            $apiParams['owner_id'] = $ownerId;
-        }
-
-        if (!is_null($organizationId)) {
-            $apiParams['organization_id'] = $organizationId;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -123,7 +129,14 @@ class Orderlists extends Service
      * anything else is a 400, so a storefront cannot file a list under a
      * colleague or share it into a foreign organization — and the organization
      * is always the acting contact's. A back-office caller asserts no person and
-     * names both itself.
+     * names both itself. A SALES USER (holding revenexx.orderlists.manage)
+     * creates a list for a buyer: `organization_id` is required (400
+     * `organization_required`) and must be a customer in that key's data scope
+     * (404 otherwise), `owner_id` must be a contact of that customer as the
+     * customers app holds it (400 `owner_not_in_organization`; 502 when customers
+     * cannot answer), `owner_name` is the name customers gives the contact, and
+     * the provenance fields are refused. The answer's `created_by` says who made
+     * the list.
      *
      * @param string $name
      * @param string $ownerId
@@ -137,10 +150,11 @@ class Orderlists extends Service
      * @param ?bool $shared
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsCreate(string $name, string $ownerId, string $ownerName, ?string $externalId = null, ?array $externalRefs = null, ?array $items = null, ?string $kind = null, ?array $metadata = null, ?string $organizationId = null, ?bool $shared = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function orderlistsCreate(string $name, string $ownerId, string $ownerName, ?string $externalId = null, ?array $externalRefs = null, ?array $items = null, ?string $kind = null, ?array $metadata = null, ?string $organizationId = null, ?bool $shared = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -148,10 +162,9 @@ class Orderlists extends Service
             '/v1/orderlists'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
-        $apiParams['owner_id'] = $ownerId;
-        $apiParams['owner_name'] = $ownerName;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
 
@@ -163,7 +176,10 @@ class Orderlists extends Service
             $apiParams['kind'] = $kind;
         }
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
         $apiParams['organization_id'] = $organizationId;
+        $apiParams['owner_id'] = $ownerId;
+        $apiParams['owner_name'] = $ownerName;
 
         if (!is_null($shared)) {
             $apiParams['shared'] = $shared;
@@ -173,13 +189,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -198,10 +224,11 @@ class Orderlists extends Service
      *
      * @param ?int $limit
      * @param ?int $offset
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsBackfillOwnerNames(?int $limit = null, ?int $offset = null): array
+    public function orderlistsBackfillOwnerNames(?int $limit = null, ?int $offset = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -209,24 +236,34 @@ class Orderlists extends Service
             '/v1/orderlists/backfill-owner-names'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -239,10 +276,11 @@ class Orderlists extends Service
      * first read of GET /orderlists/kinds on an empty table seeds before it
      * answers. It never removes a kind and never restores one a merchant deleted.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsDefaults(): array
+    public function orderlistsDefaults(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -250,16 +288,28 @@ class Orderlists extends Service
             '/v1/orderlists/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -279,7 +329,7 @@ class Orderlists extends Service
      * @param ?string $image
      * @param ?array $metadata
      * @param ?int $position
-     * @param ?array $positionTexts
+     * @param ?mixed $positionTexts
      * @param ?float $price
      * @param ?string $productId
      * @param ?float $quantity
@@ -289,10 +339,11 @@ class Orderlists extends Service
      * @param ?string $subcategorySlug
      * @param ?float $taxRate
      * @param ?string $unit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemCreate(string $listId, string $name, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?int $position = null, ?array $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null): array
+    public function orderlistsItemCreate(string $listId, string $name, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -300,9 +351,9 @@ class Orderlists extends Service
             '/v1/orderlists/items'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['list_id'] = $listId;
-        $apiParams['name'] = $name;
         $apiParams['category_slug'] = $categorySlug;
         $apiParams['cost_center_id'] = $costCenterId;
         $apiParams['currency'] = $currency;
@@ -310,7 +361,9 @@ class Orderlists extends Service
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['image'] = $image;
+        $apiParams['list_id'] = $listId;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
@@ -331,13 +384,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -348,28 +411,40 @@ class Orderlists extends Service
      * goes with the position.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemDelete(string $id): array
+    public function orderlistsItemDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/items/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -391,7 +466,7 @@ class Orderlists extends Service
      * @param ?array $metadata
      * @param ?string $name
      * @param ?int $position
-     * @param ?array $positionTexts
+     * @param ?mixed $positionTexts
      * @param ?float $price
      * @param ?string $productId
      * @param ?float $quantity
@@ -401,19 +476,21 @@ class Orderlists extends Service
      * @param ?string $subcategorySlug
      * @param ?float $taxRate
      * @param ?string $unit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemUpdate(string $id, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?array $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null): array
+    public function orderlistsItemUpdate(string $id, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?string $name = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/items/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['category_slug'] = $categorySlug;
         $apiParams['cost_center_id'] = $costCenterId;
         $apiParams['currency'] = $currency;
@@ -446,13 +523,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -472,7 +559,8 @@ class Orderlists extends Service
      * `limit` and `offset` are the only query keys it reads, and any other is
      * ignored rather than refused — which is also why this collection answers
      * no `filter` echo. The `code` on each row, not the `id`, is what
-     * `lists.kind` stores and what `?kind=` on GET /orderlists matches.
+     * `lists.kind` stores and what `?kind=` on GET /orderlists matches. A SALES
+     * USER reads it with revenexx.orderlists.read.
      *
      * @param ?int $limit
      * @param ?int $offset
@@ -488,28 +576,34 @@ class Orderlists extends Service
             '/v1/orderlists/kinds'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -532,10 +626,11 @@ class Orderlists extends Service
      * @param ?array $labels
      * @param ?int $position
      * @param ?OrderListKindTone $tone
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsKindsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?OrderListKindTone $tone = null): array
+    public function orderlistsKindsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?OrderListKindTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -543,13 +638,14 @@ class Orderlists extends Service
             '/v1/orderlists/kinds'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['title'] = $title;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['code'] = $code;
         $apiParams['description'] = $description;
         $apiParams['descriptions'] = $descriptions;
 
@@ -561,6 +657,7 @@ class Orderlists extends Service
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
+        $apiParams['title'] = $title;
 
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
@@ -568,13 +665,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -598,28 +705,40 @@ class Orderlists extends Service
      * `{deleted, id}`, like every other delete here.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsKindsDelete(string $id): array
+    public function orderlistsKindsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/kinds/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -641,21 +760,29 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/kinds/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -682,19 +809,21 @@ class Orderlists extends Service
      * @param ?int $position
      * @param ?string $title
      * @param ?OrderListKindTone $tone
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsKindsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?OrderListKindTone $tone = null): array
+    public function orderlistsKindsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?OrderListKindTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/kinds/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -721,13 +850,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -751,30 +890,42 @@ class Orderlists extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsKindsMakeDefault(string $id, array $data): array
+    public function orderlistsKindsMakeDefault(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/kinds/{id}/make-default'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -793,21 +944,29 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [(string) $contactId],
+            [\rawurlencode(Client::simpleValue($contactId, false, false))],
             '/v1/orderlists/preferences/{contact_id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -819,30 +978,42 @@ class Orderlists extends Service
      *
      * @param string $contactId
      * @param bool $promotionAlerts
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsPreferencesUpdate(string $contactId, bool $promotionAlerts): array
+    public function orderlistsPreferencesUpdate(string $contactId, bool $promotionAlerts, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
-            [(string) $contactId],
+            [\rawurlencode(Client::simpleValue($contactId, false, false))],
             '/v1/orderlists/preferences/{contact_id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
         $apiParams['promotion_alerts'] = $promotionAlerts;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -869,10 +1040,11 @@ class Orderlists extends Service
      * is a 403.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsPromotionDigestRun(array $data): array
+    public function orderlistsPromotionDigestRun(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -880,18 +1052,30 @@ class Orderlists extends Service
             '/v1/orderlists/promotion-digest'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -922,16 +1106,25 @@ class Orderlists extends Service
             '/v1/orderlists/vocabularies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -960,21 +1153,29 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [(string) $name],
+            [\rawurlencode(Client::simpleValue($name, false, false))],
             '/v1/orderlists/vocabularies/{name}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -993,28 +1194,40 @@ class Orderlists extends Service
      * referenced; the provenance link is what dangles, permanently.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsDelete(string $id): array
+    public function orderlistsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1024,7 +1237,9 @@ class Orderlists extends Service
      * detail view makes. Reading is wider than writing here — an acting contact
      * sees their own lists and their organization's shared ones, and a list that
      * is neither answers 404 rather than 403, so an outsider learns nothing from
-     * the difference.
+     * the difference. A SALES USER (holding revenexx.orderlists.read) reads any
+     * list of a customer in that key's data scope, private ones included; any
+     * other list is a 404.
      *
      * @param string $id
      * @throws RevenexxException
@@ -1034,21 +1249,29 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1071,19 +1294,21 @@ class Orderlists extends Service
      * @param ?bool $shared
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsUpdate(string $id, ?string $externalId = null, ?array $externalRefs = null, ?string $kind = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $ownerId = null, ?bool $shared = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function orderlistsUpdate(string $id, ?string $externalId = null, ?array $externalRefs = null, ?string $kind = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $ownerId = null, ?bool $shared = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['external_id'] = $externalId;
         $apiParams['external_refs'] = $externalRefs;
 
@@ -1109,13 +1334,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1163,19 +1398,21 @@ class Orderlists extends Service
      * @param ?string $currency
      * @param ?string $market
      * @param ?OrderListCartMode $mode
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsToCart(string $id, ?string $cartId = null, ?string $currency = null, ?string $market = null, ?OrderListCartMode $mode = null): array
+    public function orderlistsToCart(string $id, ?string $cartId = null, ?string $currency = null, ?string $market = null, ?OrderListCartMode $mode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{id}/cart'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['cart_id'] = $cartId;
         $apiParams['currency'] = $currency;
         $apiParams['market'] = $market;
@@ -1186,13 +1423,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1212,30 +1459,42 @@ class Orderlists extends Service
      *
      * @param string $id
      * @param string $ownerId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsTransferOwner(string $id, string $ownerId): array
+    public function orderlistsTransferOwner(string $id, string $ownerId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{id}/transfer-owner'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['owner_id'] = $ownerId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1249,7 +1508,9 @@ class Orderlists extends Service
      * position leaves its number behind while the next add takes the list's
      * current COUNT, so a delete from the middle followed by an add produces two
      * rows sharing a number and the tie falls to whatever the database returns
-     * first. Sort by `created_at` where the order has to be unambiguous.
+     * first. Sort by `created_at` where the order has to be unambiguous. A SALES
+     * USER (holding revenexx.orderlists.read) reads the positions of any list of
+     * a customer in that key's data scope; any other list is a 404.
      *
      * @param string $listId
      * @param ?string $id
@@ -1285,125 +1546,107 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [(string) $listId],
+            [\rawurlencode(Client::simpleValue($listId, false, false))],
             '/v1/orderlists/{list_id}/items'
         );
 
-        $apiParams = [];
-        $apiParams['list_id'] = $listId;
-
+        $apiQuery = [];
         if (!is_null($id)) {
-            $apiParams['id'] = $id;
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
         }
-
         if (!is_null($productId)) {
-            $apiParams['product_id'] = $productId;
+            Client::appendQuery($apiQuery, 'product_id', $productId, 'form', true, false);
         }
-
         if (!is_null($sku)) {
-            $apiParams['sku'] = $sku;
+            Client::appendQuery($apiQuery, 'sku', $sku, 'form', true, false);
         }
-
         if (!is_null($name)) {
-            $apiParams['name'] = $name;
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
         }
-
         if (!is_null($image)) {
-            $apiParams['image'] = $image;
+            Client::appendQuery($apiQuery, 'image', $image, 'form', true, false);
         }
-
         if (!is_null($quantity)) {
-            $apiParams['quantity'] = $quantity;
+            Client::appendQuery($apiQuery, 'quantity', $quantity, 'form', true, false);
         }
-
         if (!is_null($unit)) {
-            $apiParams['unit'] = $unit;
+            Client::appendQuery($apiQuery, 'unit', $unit, 'form', true, false);
         }
-
         if (!is_null($price)) {
-            $apiParams['price'] = $price;
+            Client::appendQuery($apiQuery, 'price', $price, 'form', true, false);
         }
-
         if (!is_null($currency)) {
-            $apiParams['currency'] = $currency;
+            Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
         }
-
         if (!is_null($taxRate)) {
-            $apiParams['tax_rate'] = $taxRate;
+            Client::appendQuery($apiQuery, 'tax_rate', $taxRate, 'form', true, false);
         }
-
         if (!is_null($costCenterId)) {
-            $apiParams['cost_center_id'] = $costCenterId;
+            Client::appendQuery($apiQuery, 'cost_center_id', $costCenterId, 'form', true, false);
         }
-
         if (!is_null($positionTexts)) {
-            $apiParams['position_texts'] = $positionTexts;
+            Client::appendQuery($apiQuery, 'position_texts', $positionTexts, 'form', true, false);
         }
-
         if (!is_null($customSku)) {
-            $apiParams['custom_sku'] = $customSku;
+            Client::appendQuery($apiQuery, 'custom_sku', $customSku, 'form', true, false);
         }
-
         if (!is_null($categorySlug)) {
-            $apiParams['category_slug'] = $categorySlug;
+            Client::appendQuery($apiQuery, 'category_slug', $categorySlug, 'form', true, false);
         }
-
         if (!is_null($subcategorySlug)) {
-            $apiParams['subcategory_slug'] = $subcategorySlug;
+            Client::appendQuery($apiQuery, 'subcategory_slug', $subcategorySlug, 'form', true, false);
         }
-
         if (!is_null($position)) {
-            $apiParams['position'] = $position;
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
         }
-
         if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
+            Client::appendQuery($apiQuery, 'metadata', $metadata, 'form', true, false);
         }
-
         if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
         }
-
         if (!is_null($externalRefs)) {
-            $apiParams['external_refs'] = $externalRefs;
+            Client::appendQuery($apiQuery, 'external_refs', $externalRefs, 'form', true, false);
         }
-
         if (!is_null($sourceSyncedAt)) {
-            $apiParams['source_synced_at'] = $sourceSyncedAt;
+            Client::appendQuery($apiQuery, 'source_synced_at', $sourceSyncedAt, 'form', true, false);
         }
-
         if (!is_null($sourceData)) {
-            $apiParams['source_data'] = $sourceData;
+            Client::appendQuery($apiQuery, 'source_data', $sourceData, 'form', true, false);
         }
-
         if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
         }
-
         if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
         }
-
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
         }
-
         if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
         }
 
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1416,7 +1659,9 @@ class Orderlists extends Service
      * COUNT unless the payload names a `position` of its own, so it collides with
      * an existing number whenever an earlier position was deleted from the
      * middle. The list's `updated_at` is touched, which is what the default sort
-     * of GET /orderlists reads.
+     * of GET /orderlists reads. A SALES USER (holding revenexx.orderlists.manage)
+     * adds to any list of a customer in that key's data scope; any other list is
+     * a 404.
      *
      * @param string $listId
      * @param string $name
@@ -1429,7 +1674,7 @@ class Orderlists extends Service
      * @param ?string $image
      * @param ?array $metadata
      * @param ?int $position
-     * @param ?array $positionTexts
+     * @param ?mixed $positionTexts
      * @param ?float $price
      * @param ?string $productId
      * @param ?float $quantity
@@ -1439,20 +1684,21 @@ class Orderlists extends Service
      * @param ?string $subcategorySlug
      * @param ?float $taxRate
      * @param ?string $unit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemsCreate(string $listId, string $name, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?int $position = null, ?array $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null): array
+    public function orderlistsItemsCreate(string $listId, string $name, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [(string) $listId],
+            [\rawurlencode(Client::simpleValue($listId, false, false))],
             '/v1/orderlists/{list_id}/items'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['list_id'] = $listId;
-        $apiParams['name'] = $name;
         $apiParams['category_slug'] = $categorySlug;
         $apiParams['cost_center_id'] = $costCenterId;
         $apiParams['currency'] = $currency;
@@ -1461,6 +1707,7 @@ class Orderlists extends Service
         $apiParams['external_refs'] = $externalRefs;
         $apiParams['image'] = $image;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
@@ -1481,13 +1728,23 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1512,30 +1769,42 @@ class Orderlists extends Service
      *
      * @param string $listId
      * @param array $items
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemsReplace(string $listId, array $items): array
+    public function orderlistsItemsReplace(string $listId, array $items, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
-            [(string) $listId],
+            [\rawurlencode(Client::simpleValue($listId, false, false))],
             '/v1/orderlists/{list_id}/items'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['list_id'] = $listId;
         $apiParams['items'] = $items;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1551,29 +1820,40 @@ class Orderlists extends Service
      *
      * @param string $listId
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemsDelete(string $listId, string $id): array
+    public function orderlistsItemsDelete(string $listId, string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [(string) $listId, (string) $id],
+            [\rawurlencode(Client::simpleValue($listId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{list_id}/items/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['list_id'] = $listId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1594,22 +1874,29 @@ class Orderlists extends Service
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [(string) $listId, (string) $id],
+            [\rawurlencode(Client::simpleValue($listId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{list_id}/items/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['list_id'] = $listId;
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1636,7 +1923,7 @@ class Orderlists extends Service
      * @param ?array $metadata
      * @param ?string $name
      * @param ?int $position
-     * @param ?array $positionTexts
+     * @param ?mixed $positionTexts
      * @param ?float $price
      * @param ?string $productId
      * @param ?float $quantity
@@ -1646,20 +1933,21 @@ class Orderlists extends Service
      * @param ?string $subcategorySlug
      * @param ?float $taxRate
      * @param ?string $unit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemsUpdate(string $listId, string $id, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?array $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null): array
+    public function orderlistsItemsUpdate(string $listId, string $id, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?string $name = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
-            [(string) $listId, (string) $id],
+            [\rawurlencode(Client::simpleValue($listId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/orderlists/{list_id}/items/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['list_id'] = $listId;
-        $apiParams['id'] = $id;
         $apiParams['category_slug'] = $categorySlug;
         $apiParams['cost_center_id'] = $costCenterId;
         $apiParams['currency'] = $currency;
@@ -1692,12 +1980,22 @@ class Orderlists extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

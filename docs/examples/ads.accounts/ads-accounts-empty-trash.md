@@ -12,5 +12,6 @@ $client = (new Client())
 
 $adsAccounts = new AdsAccounts($client);
 
-$result = $adsAccounts->adsAccountsEmptyTrash();
-```
+$result = $adsAccounts->adsAccountsEmptyTrash(
+    idempotencyKey: '' // optional
+);```

@@ -13,5 +13,6 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsOrdersCapture(
-    orderRef: 'ORD-10042'
+    orderRef: 'ORD-10042',
+    idempotencyKey: '' // optional
 );```

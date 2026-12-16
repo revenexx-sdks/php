@@ -19,5 +19,6 @@ $result = $products->productsChannelsAssign(
         'webshop-de',
         'punchout'
     ],
-    mode: ProductsChannelsAssignMode::ADD() // optional
+    mode: ProductsChannelsAssignMode::ADD(), // optional
+    idempotencyKey: '' // optional
 );```

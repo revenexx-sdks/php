@@ -28,5 +28,6 @@ $result = $customersValueLists->customersPaymentTermsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Net 30 days', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

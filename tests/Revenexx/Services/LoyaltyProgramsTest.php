@@ -21,6 +21,10 @@ final class LoyaltyProgramsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->loyaltyPrograms = new LoyaltyPrograms($this->client);
     }
 
@@ -30,7 +34,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsList(
@@ -45,7 +49,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsCreate(
@@ -62,7 +66,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsEmptyTrash(
@@ -80,7 +84,7 @@ final class LoyaltyProgramsTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsPurge(
@@ -96,7 +100,7 @@ final class LoyaltyProgramsTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsDelete(
@@ -112,7 +116,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsGet(
@@ -128,7 +132,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsUpdate(
@@ -144,7 +148,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsChecklist(
@@ -160,7 +164,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsFigures(
@@ -176,7 +180,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsNearNextTier(
@@ -192,7 +196,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsOpenPeriod(
@@ -208,7 +212,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsPreview(
@@ -224,7 +228,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsRestore(
@@ -240,7 +244,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsStart(
@@ -257,7 +261,7 @@ final class LoyaltyProgramsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsSummary(

@@ -13,5 +13,6 @@ $client = (new Client())
 $inventoriesReservations = new InventoriesReservations($client);
 
 $result = $inventoriesReservations->inventoriesReservationsSweep(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

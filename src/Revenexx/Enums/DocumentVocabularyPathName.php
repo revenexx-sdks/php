@@ -7,6 +7,7 @@ use JsonSerializable;
 class DocumentVocabularyPathName implements JsonSerializable
 {
     private static DocumentVocabularyPathName $KINDS;
+    private static DocumentVocabularyPathName $MATERIALCATEGORIES;
     private static DocumentVocabularyPathName $VISIBILITIES;
 
     private string $value;
@@ -18,7 +19,7 @@ class DocumentVocabularyPathName implements JsonSerializable
 
     public function __toString(): string
     {
-        return $this->value;
+        return (string) $this->value;
     }
 
     public function jsonSerialize(): string
@@ -32,6 +33,13 @@ class DocumentVocabularyPathName implements JsonSerializable
             self::$KINDS = new DocumentVocabularyPathName('kinds');
         }
         return self::$KINDS;
+    }
+    public static function MATERIALCATEGORIES(): DocumentVocabularyPathName
+    {
+        if (!isset(self::$MATERIALCATEGORIES)) {
+            self::$MATERIALCATEGORIES = new DocumentVocabularyPathName('material-categories');
+        }
+        return self::$MATERIALCATEGORIES;
     }
     public static function VISIBILITIES(): DocumentVocabularyPathName
     {

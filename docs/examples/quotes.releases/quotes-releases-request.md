@@ -14,5 +14,6 @@ $quotesReleases = new QuotesReleases($client);
 
 $result = $quotesReleases->quotesReleasesRequest(
     id: '',
-    note: 'Competitor offered 18 %; three-year frame agreement in view.' // optional
+    note: 'Competitor offered 18 %; three-year frame agreement in view.', // optional
+    idempotencyKey: '' // optional
 );```

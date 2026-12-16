@@ -14,5 +14,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMagicLinkConfirm(
     secret: '',
-    userId: ''
+    userId: '',
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $productsReferences = new ProductsReferences($client);
 
 $result = $productsReferences->productsReferenceEntitiesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

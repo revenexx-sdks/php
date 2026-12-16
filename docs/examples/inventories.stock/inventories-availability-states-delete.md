@@ -13,5 +13,6 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesAvailabilityStatesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

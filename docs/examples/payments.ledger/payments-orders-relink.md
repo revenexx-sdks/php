@@ -15,5 +15,6 @@ $paymentsLedger = new PaymentsLedger($client);
 $result = $paymentsLedger->paymentsOrdersRelink(
     after: '2026-06-14T12:38:33.246Z', // optional
     apply: true, // optional
-    limit: 100 // optional
+    limit: 100, // optional
+    idempotencyKey: '' // optional
 );```

@@ -33,16 +33,25 @@ class Search extends Service
             '/v1/search/collections'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -57,21 +66,29 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}'],
-            [(string) $collection],
+            [\rawurlencode(Client::simpleValue($collection, false, false))],
             '/v1/search/collections/{collection}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['collection'] = $collection;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -101,77 +118,71 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}'],
-            [(string) $collection],
+            [\rawurlencode(Client::simpleValue($collection, false, false))],
             '/v1/search/collections/{collection}/documents/search'
         );
 
-        $apiParams = [];
-        $apiParams['collection'] = $collection;
-
+        $apiQuery = [];
         if (!is_null($q)) {
-            $apiParams['q'] = $q;
+            Client::appendQuery($apiQuery, 'q', $q, 'form', true, false);
         }
-
         if (!is_null($queryBy)) {
-            $apiParams['query_by'] = $queryBy;
+            Client::appendQuery($apiQuery, 'query_by', $queryBy, 'form', true, false);
         }
-
         if (!is_null($filterBy)) {
-            $apiParams['filter_by'] = $filterBy;
+            Client::appendQuery($apiQuery, 'filter_by', $filterBy, 'form', true, false);
         }
-
         if (!is_null($sortBy)) {
-            $apiParams['sort_by'] = $sortBy;
+            Client::appendQuery($apiQuery, 'sort_by', $sortBy, 'form', true, false);
         }
-
         if (!is_null($facetBy)) {
-            $apiParams['facet_by'] = $facetBy;
+            Client::appendQuery($apiQuery, 'facet_by', $facetBy, 'form', true, false);
         }
-
         if (!is_null($maxFacetValues)) {
-            $apiParams['max_facet_values'] = $maxFacetValues;
+            Client::appendQuery($apiQuery, 'max_facet_values', $maxFacetValues, 'form', true, false);
         }
-
         if (!is_null($groupBy)) {
-            $apiParams['group_by'] = $groupBy;
+            Client::appendQuery($apiQuery, 'group_by', $groupBy, 'form', true, false);
         }
-
         if (!is_null($includeFields)) {
-            $apiParams['include_fields'] = $includeFields;
+            Client::appendQuery($apiQuery, 'include_fields', $includeFields, 'form', true, false);
         }
-
         if (!is_null($excludeFields)) {
-            $apiParams['exclude_fields'] = $excludeFields;
+            Client::appendQuery($apiQuery, 'exclude_fields', $excludeFields, 'form', true, false);
         }
-
         if (!is_null($highlightFullFields)) {
-            $apiParams['highlight_full_fields'] = $highlightFullFields;
+            Client::appendQuery($apiQuery, 'highlight_full_fields', $highlightFullFields, 'form', true, false);
         }
-
         if (!is_null($numTypos)) {
-            $apiParams['num_typos'] = $numTypos;
+            Client::appendQuery($apiQuery, 'num_typos', $numTypos, 'form', true, false);
         }
-
         if (!is_null($prefix)) {
-            $apiParams['prefix'] = $prefix;
+            Client::appendQuery($apiQuery, 'prefix', $prefix, 'form', true, false);
         }
-
         if (!is_null($page)) {
-            $apiParams['page'] = $page;
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+        if (!is_null($perPage)) {
+            Client::appendQuery($apiQuery, 'per_page', $perPage, 'form', true, false);
         }
 
-        if (!is_null($perPage)) {
-            $apiParams['per_page'] = $perPage;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -200,12 +211,13 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}'],
-            [(string) $collection],
+            [\rawurlencode(Client::simpleValue($collection, false, false))],
             '/v1/search/collections/{collection}/documents/search'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['collection'] = $collection;
 
         if (!is_null($excludeFields)) {
             $apiParams['exclude_fields'] = $excludeFields;
@@ -265,13 +277,20 @@ class Search extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -288,22 +307,29 @@ class Search extends Service
     {
         $apiPath = str_replace(
             ['{collection}', '{documentId}'],
-            [(string) $collection, (string) $documentId],
+            [\rawurlencode(Client::simpleValue($collection, false, false)), \rawurlencode(Client::simpleValue($documentId, false, false))],
             '/v1/search/collections/{collection}/documents/{documentId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['collection'] = $collection;
-        $apiParams['documentId'] = $documentId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -328,10 +354,11 @@ class Search extends Service
      * @param ?string $q
      * @param ?string $queryId
      * @param ?string $userToken
+     * @param ?string $xRevenexxLocale
      * @throws RevenexxException
      * @return array
      */
-    public function searchEvents(string $collection, SearchEventsType $type, ?string $docId = null, ?int $position = null, ?string $q = null, ?string $queryId = null, ?string $userToken = null): array
+    public function searchEvents(string $collection, SearchEventsType $type, ?string $docId = null, ?int $position = null, ?string $q = null, ?string $queryId = null, ?string $userToken = null, ?string $xRevenexxLocale = null): array
     {
         $apiPath = str_replace(
             [],
@@ -339,9 +366,10 @@ class Search extends Service
             '/v1/search/events'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['collection'] = $collection;
-        $apiParams['type'] = $type;
 
         if (!is_null($docId)) {
             $apiParams['doc_id'] = $docId;
@@ -358,6 +386,7 @@ class Search extends Service
         if (!is_null($queryId)) {
             $apiParams['query_id'] = $queryId;
         }
+        $apiParams['type'] = $type;
 
         if (!is_null($userToken)) {
             $apiParams['user_token'] = $userToken;
@@ -365,13 +394,23 @@ class Search extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($xRevenexxLocale)) {
+            $apiHeaders['X-Revenexx-Locale'] = Client::simpleValue($xRevenexxLocale, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -410,6 +449,8 @@ class Search extends Service
             '/v1/search/facets/resync'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         if (!is_null($app)) {
@@ -422,13 +463,20 @@ class Search extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -454,18 +502,27 @@ class Search extends Service
             '/v1/search/multi_search'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['searches'] = $searches;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -499,16 +556,20 @@ class Search extends Service
      * @param ?string $q
      * @param ?string $sort
      * @param ?string $view
+     * @param ?string $xRevenexxLocale
+     * @param ?string $xRevenexxChannel
      * @throws RevenexxException
      * @return array
      */
-    public function searchQuery(string $collection, ?array $filters = null, ?int $page = null, ?int $perPage = null, ?string $q = null, ?string $sort = null, ?string $view = null): array
+    public function searchQuery(string $collection, ?array $filters = null, ?int $page = null, ?int $perPage = null, ?string $q = null, ?string $sort = null, ?string $view = null, ?string $xRevenexxLocale = null, ?string $xRevenexxChannel = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/search/query'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['collection'] = $collection;
@@ -539,13 +600,26 @@ class Search extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($xRevenexxLocale)) {
+            $apiHeaders['X-Revenexx-Locale'] = Client::simpleValue($xRevenexxLocale, false, false);
+        }
+        if (!is_null($xRevenexxChannel)) {
+            $apiHeaders['X-Revenexx-Channel'] = Client::simpleValue($xRevenexxChannel, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -569,10 +643,12 @@ class Search extends Service
      * @param string $q
      * @param ?array $collections
      * @param ?int $perPage
+     * @param ?string $xRevenexxLocale
+     * @param ?string $xRevenexxChannel
      * @throws RevenexxException
      * @return array
      */
-    public function searchSuggest(string $q, ?array $collections = null, ?int $perPage = null): array
+    public function searchSuggest(string $q, ?array $collections = null, ?int $perPage = null, ?string $xRevenexxLocale = null, ?string $xRevenexxChannel = null): array
     {
         $apiPath = str_replace(
             [],
@@ -580,8 +656,9 @@ class Search extends Service
             '/v1/search/suggest'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['q'] = $q;
 
         if (!is_null($collections)) {
             $apiParams['collections'] = $collections;
@@ -590,15 +667,29 @@ class Search extends Service
         if (!is_null($perPage)) {
             $apiParams['per_page'] = $perPage;
         }
+        $apiParams['q'] = $q;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($xRevenexxLocale)) {
+            $apiHeaders['X-Revenexx-Locale'] = Client::simpleValue($xRevenexxLocale, false, false);
+        }
+        if (!is_null($xRevenexxChannel)) {
+            $apiHeaders['X-Revenexx-Channel'] = Client::simpleValue($xRevenexxChannel, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

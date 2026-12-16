@@ -17,6 +17,10 @@ final class InventoriesLocationsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->inventoriesLocations = new InventoriesLocations($this->client);
     }
 
@@ -26,7 +30,7 @@ final class InventoriesLocationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesLocations->inventoriesLocationsList(
@@ -41,7 +45,7 @@ final class InventoriesLocationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesLocations->inventoriesLocationsCreate(
@@ -58,7 +62,7 @@ final class InventoriesLocationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesLocations->inventoriesLocationsDefaults(
@@ -73,7 +77,7 @@ final class InventoriesLocationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesLocations->inventoriesLocationsDelete(
@@ -89,7 +93,7 @@ final class InventoriesLocationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesLocations->inventoriesLocationsGet(
@@ -105,11 +109,26 @@ final class InventoriesLocationsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->inventoriesLocations->inventoriesLocationsUpdate(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodInventoriesStoresList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->inventoriesLocations->inventoriesStoresList(
         );
 
         $this->assertSame($data, $response);

@@ -31,5 +31,6 @@ $result = $customersContacts->customersContactsCreate(
     registrationStatus: CustomersContactsCreateRegistrationStatus::PENDING(), // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
-    status: ContactStatus::INVITED() // optional
+    status: ContactStatus::INVITED(), // optional
+    idempotencyKey: '' // optional
 );```

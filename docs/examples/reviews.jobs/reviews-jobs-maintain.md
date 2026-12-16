@@ -13,5 +13,6 @@ $client = (new Client())
 $reviewsJobs = new ReviewsJobs($client);
 
 $result = $reviewsJobs->reviewsJobsMaintain(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

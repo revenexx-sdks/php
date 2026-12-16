@@ -13,5 +13,6 @@ $client = (new Client())
 $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerVariablesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

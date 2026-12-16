@@ -31,5 +31,6 @@ $result = $inventoriesStock->inventoriesAvailabilityStatesUpdate(
     orderable: true, // optional
     position: 1, // optional
     title: 'On order', // optional
-    tone: AvailabilityStateTone::INFO() // optional
+    tone: AvailabilityStateTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```

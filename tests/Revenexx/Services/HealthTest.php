@@ -15,16 +15,20 @@ final class HealthTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->health = new Health($this->client);
     }
 
     public function testMethodHealthLive(): void
     {
 
-        $data = array();
+        $data = '';
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->health->healthLive(
@@ -36,10 +40,10 @@ final class HealthTest extends TestCase
     public function testMethodHealthReady(): void
     {
 
-        $data = array();
+        $data = '';
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->health->healthReady(

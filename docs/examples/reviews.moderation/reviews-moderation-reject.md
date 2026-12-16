@@ -14,5 +14,6 @@ $reviewsModeration = new ReviewsModeration($client);
 
 $result = $reviewsModeration->reviewsModerationReject(
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 );```

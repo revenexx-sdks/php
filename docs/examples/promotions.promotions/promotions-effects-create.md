@@ -36,5 +36,6 @@ $result = $promotionsPromotions->promotionsEffectsCreate(
     targetScope: TargetScope::UNITPRICE(), // optional
     unitChoice: UnitChoice::CHEAPEST(), // optional
     unitPosition: 1, // optional
-    valueType: ValueType::PERCENTAGE() // optional
+    valueType: ValueType::PERCENTAGE(), // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $adsAccounts = new AdsAccounts($client);
 
 $result = $adsAccounts->adsAccountsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

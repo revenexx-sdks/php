@@ -35,24 +35,31 @@ class PagesCollaboration extends Service
             '/v1/pages/editor/notifications'
         );
 
+        $apiQuery = [];
+        if (!is_null($after)) {
+            Client::appendQuery($apiQuery, 'after', $after, 'form', true, false);
+        }
+        if (!is_null($markAsRead)) {
+            Client::appendQuery($apiQuery, 'markAsRead', $markAsRead, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($after)) {
-            $apiParams['after'] = $after;
-        }
-
-        if (!is_null($markAsRead)) {
-            $apiParams['markAsRead'] = $markAsRead;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -63,10 +70,11 @@ class PagesCollaboration extends Service
      * `read` set. The answer is the new unread count, so a client can set the
      * badge straight from it without a second read.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorNotificationsMarkAllRead(): array
+    public function pagesEditorNotificationsMarkAllRead(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -74,16 +82,28 @@ class PagesCollaboration extends Service
             '/v1/pages/editor/notifications/mark-all-read'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -100,16 +120,25 @@ class PagesCollaboration extends Service
             '/v1/pages/editor/notifications/unread-count'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -129,16 +158,25 @@ class PagesCollaboration extends Service
             '/v1/pages/editor/users'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -158,21 +196,29 @@ class PagesCollaboration extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/comments'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -187,36 +233,48 @@ class PagesCollaboration extends Service
      * @param ?array $actor
      * @param ?array $blockUuids
      * @param ?string $parentUuid
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsCreate(string $pageId, string $body, ?array $actor = null, ?array $blockUuids = null, ?string $parentUuid = null): array
+    public function pagesEditorCommentsCreate(string $pageId, string $body, ?array $actor = null, ?array $blockUuids = null, ?string $parentUuid = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/comments'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['body'] = $body;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
         $apiParams['blockUuids'] = $blockUuids;
+        $apiParams['body'] = $body;
         $apiParams['parentUuid'] = $parentUuid;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -227,29 +285,40 @@ class PagesCollaboration extends Service
      *
      * @param string $pageId
      * @param string $uuid
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsDelete(string $pageId, string $uuid): array
+    public function pagesEditorCommentsDelete(string $pageId, string $uuid, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [(string) $pageId, (string) $uuid],
+            [\rawurlencode(Client::simpleValue($pageId, false, false)), \rawurlencode(Client::simpleValue($uuid, false, false))],
             '/v1/pages/editor/{page_id}/comments/{uuid}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['uuid'] = $uuid;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -265,35 +334,46 @@ class PagesCollaboration extends Service
      * @param string $uuid
      * @param string $body
      * @param ?array $actor
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsUpdate(string $pageId, string $uuid, string $body, ?array $actor = null): array
+    public function pagesEditorCommentsUpdate(string $pageId, string $uuid, string $body, ?array $actor = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [(string) $pageId, (string) $uuid],
+            [\rawurlencode(Client::simpleValue($pageId, false, false)), \rawurlencode(Client::simpleValue($uuid, false, false))],
             '/v1/pages/editor/{page_id}/comments/{uuid}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['uuid'] = $uuid;
-        $apiParams['body'] = $body;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
+        $apiParams['body'] = $body;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -306,29 +386,40 @@ class PagesCollaboration extends Service
      *
      * @param string $pageId
      * @param string $uuid
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsResolve(string $pageId, string $uuid): array
+    public function pagesEditorCommentsResolve(string $pageId, string $uuid, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [(string) $pageId, (string) $uuid],
+            [\rawurlencode(Client::simpleValue($pageId, false, false)), \rawurlencode(Client::simpleValue($uuid, false, false))],
             '/v1/pages/editor/{page_id}/comments/{uuid}/resolve'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['uuid'] = $uuid;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -342,35 +433,46 @@ class PagesCollaboration extends Service
      * @param string $uuid
      * @param int $taskIndex
      * @param ?array $actor
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsToggleTask(string $pageId, string $uuid, int $taskIndex, ?array $actor = null): array
+    public function pagesEditorCommentsToggleTask(string $pageId, string $uuid, int $taskIndex, ?array $actor = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [(string) $pageId, (string) $uuid],
+            [\rawurlencode(Client::simpleValue($pageId, false, false)), \rawurlencode(Client::simpleValue($uuid, false, false))],
             '/v1/pages/editor/{page_id}/comments/{uuid}/toggle-task'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['uuid'] = $uuid;
-        $apiParams['taskIndex'] = $taskIndex;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
+        $apiParams['taskIndex'] = $taskIndex;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -382,28 +484,39 @@ class PagesCollaboration extends Service
      *
      * @param string $pageId
      * @param string $uuid
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsUnresolve(string $pageId, string $uuid): array
+    public function pagesEditorCommentsUnresolve(string $pageId, string $uuid, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}', '{uuid}'],
-            [(string) $pageId, (string) $uuid],
+            [\rawurlencode(Client::simpleValue($pageId, false, false)), \rawurlencode(Client::simpleValue($uuid, false, false))],
             '/v1/pages/editor/{page_id}/comments/{uuid}/unresolve'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['uuid'] = $uuid;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -13,5 +13,6 @@ $client = (new Client())
 $mailingsSend = new MailingsSend($client);
 
 $result = $mailingsSend->mailingsSendRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

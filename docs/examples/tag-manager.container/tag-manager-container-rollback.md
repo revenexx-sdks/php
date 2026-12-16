@@ -13,5 +13,6 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerContainerRollback(
-    version: 1
+    version: 1,
+    idempotencyKey: '' // optional
 );```

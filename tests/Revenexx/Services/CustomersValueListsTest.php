@@ -17,6 +17,10 @@ final class CustomersValueListsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->customersValueLists = new CustomersValueLists($this->client);
     }
 
@@ -26,7 +30,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersAddressTypesList(
@@ -41,7 +45,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersAddressTypesCreate(
@@ -58,7 +62,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersAddressTypesDelete(
@@ -74,7 +78,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersAddressTypesGet(
@@ -90,7 +94,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersAddressTypesUpdate(
@@ -106,7 +110,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactEventKindsList(
@@ -121,7 +125,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactEventKindsCreate(
@@ -138,7 +142,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactEventKindsDelete(
@@ -154,7 +158,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactEventKindsGet(
@@ -170,7 +174,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactEventKindsUpdate(
@@ -186,7 +190,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactLifecycleStagesList(
@@ -201,7 +205,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactLifecycleStagesCreate(
@@ -218,7 +222,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactLifecycleStagesDelete(
@@ -234,7 +238,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactLifecycleStagesGet(
@@ -250,7 +254,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactLifecycleStagesUpdate(
@@ -266,7 +270,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactPointKindsList(
@@ -281,7 +285,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactPointKindsCreate(
@@ -298,7 +302,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactPointKindsDelete(
@@ -314,7 +318,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactPointKindsGet(
@@ -330,10 +334,90 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersContactPointKindsUpdate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersCustomerGroupsList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersCustomerGroupsList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersCustomerGroupsCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersCustomerGroupsCreate(
+            "",
+            "Electrical installer"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersCustomerGroupsDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersCustomerGroupsDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersCustomerGroupsGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersCustomerGroupsGet(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersCustomerGroupsUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersCustomerGroupsUpdate(
             ""
         );
 
@@ -346,11 +430,91 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersDefaults(
             array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersLegalFormsList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersLegalFormsList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersLegalFormsCreate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersLegalFormsCreate(
+            "",
+            "GmbH"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersLegalFormsDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersLegalFormsDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersLegalFormsGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersLegalFormsGet(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersLegalFormsUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersValueLists->customersLegalFormsUpdate(
+            ""
         );
 
         $this->assertSame($data, $response);
@@ -362,7 +526,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersLifecycleStagesList(
@@ -377,7 +541,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersLifecycleStagesCreate(
@@ -394,7 +558,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersLifecycleStagesDelete(
@@ -410,7 +574,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersLifecycleStagesGet(
@@ -426,7 +590,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersLifecycleStagesUpdate(
@@ -442,7 +606,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersPaymentTermsList(
@@ -457,7 +621,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersPaymentTermsCreate(
@@ -474,7 +638,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersPaymentTermsDelete(
@@ -490,7 +654,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersPaymentTermsGet(
@@ -506,7 +670,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersPaymentTermsUpdate(
@@ -522,7 +686,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersVocabulariesList(
@@ -537,7 +701,7 @@ final class CustomersValueListsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->customersValueLists->customersVocabulariesGet(

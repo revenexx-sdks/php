@@ -14,5 +14,6 @@ $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysPublish(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

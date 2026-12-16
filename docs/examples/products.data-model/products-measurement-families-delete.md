@@ -13,5 +13,6 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsMeasurementFamiliesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

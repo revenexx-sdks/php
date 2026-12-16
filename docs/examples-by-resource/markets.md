@@ -34,7 +34,8 @@ $result = $markets->marketsList(
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: 'position.asc' // optional
+    order: 'position.asc', // optional
+    seller: 'northwind-gmbh' // optional
 );```
 
 ## markets-create
@@ -68,7 +69,9 @@ $result = $markets->marketsCreate(
     position: 0, // optional
     shipFromCountry: 'DE', // optional
     shipFromCountryReview: false, // optional
-    status: MarketStatus::ACTIVE() // optional
+    status: MarketStatus::ACTIVE(), // optional
+    seller: 'northwind-gmbh', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-defaults
@@ -90,7 +93,8 @@ $client = (new Client())
 $markets = new Markets($client);
 
 $result = $markets->marketsDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## markets-locale-policy
@@ -198,7 +202,8 @@ $client = (new Client())
 $markets = new Markets($client);
 
 $result = $markets->marketsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## markets-get
@@ -255,7 +260,9 @@ $result = $markets->marketsUpdate(
     position: 0, // optional
     shipFromCountry: 'DE', // optional
     shipFromCountryReview: false, // optional
-    status: MarketStatus::ACTIVE() // optional
+    status: MarketStatus::ACTIVE(), // optional
+    seller: 'northwind-gmbh', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-activate
@@ -278,7 +285,8 @@ $markets = new Markets($client);
 
 $result = $markets->marketsActivate(
     id: 'northwind',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## markets-backfill
@@ -304,7 +312,8 @@ $result = $markets->marketsBackfill(
     source: 'northwind',
     currencies: true, // optional
     locales: true, // optional
-    taxClasses: true // optional
+    taxClasses: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-clone
@@ -335,7 +344,8 @@ $result = $markets->marketsClone(
     currency: 'EUR', // optional
     name: 'Northwind B2B', // optional
     shipFromCountry: 'DE', // optional
-    status: MarketStatus::ACTIVE() // optional
+    status: MarketStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-confirm-ship-from
@@ -358,7 +368,8 @@ $markets = new Markets($client);
 
 $result = $markets->marketsConfirmShipFrom(
     id: 'northwind',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## markets-context
@@ -403,7 +414,8 @@ $markets = new Markets($client);
 
 $result = $markets->marketsMakeDefault(
     id: 'northwind',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## markets-readiness
@@ -483,7 +495,8 @@ $result = $markets->marketsCurrenciesCreate(
     code: 'EUR',
     active: true, // optional
     isDefault: true, // optional
-    position: 0 // optional
+    position: 0, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-currencies-delete
@@ -506,7 +519,8 @@ $markets = new Markets($client);
 
 $result = $markets->marketsCurrenciesDelete(
     marketId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## markets-currencies-get
@@ -556,7 +570,8 @@ $result = $markets->marketsCurrenciesUpdate(
     active: true, // optional
     code: 'EUR', // optional
     isDefault: true, // optional
-    position: 0 // optional
+    position: 0, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-locales-list
@@ -619,7 +634,8 @@ $result = $markets->marketsLocalesCreate(
     isDefault: true, // optional
     language: 'de', // optional
     position: 0, // optional
-    status: MarketsLocalesCreateStatus::ACTIVE() // optional
+    status: MarketsLocalesCreateStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-locales-delete
@@ -642,7 +658,8 @@ $markets = new Markets($client);
 
 $result = $markets->marketsLocalesDelete(
     marketId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## markets-locales-get
@@ -694,7 +711,8 @@ $result = $markets->marketsLocalesUpdate(
     isDefault: true, // optional
     language: 'de', // optional
     position: 0, // optional
-    status: 'active' // optional
+    status: 'active', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-tax-classes-list
@@ -761,7 +779,8 @@ $result = $markets->marketsTaxClassesCreate(
         'en-GB' => 'Standard rate'
     ], // optional
     position: 0, // optional
-    rate: 20 // optional
+    rate: 20, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## markets-tax-classes-delete
@@ -784,7 +803,8 @@ $markets = new Markets($client);
 
 $result = $markets->marketsTaxClassesDelete(
     marketId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## markets-tax-classes-get
@@ -840,5 +860,6 @@ $result = $markets->marketsTaxClassesUpdate(
     ], // optional
     name: 'Standard rate', // optional
     position: 0, // optional
-    rate: 20 // optional
+    rate: 20, // optional
+    idempotencyKey: '' // optional
 );```

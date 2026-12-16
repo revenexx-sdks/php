@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsRoster = new SalesRepsRoster($client);
 
 $result = $salesRepsRoster->salesRepsRepsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -63,8 +63,8 @@ POST https://api.revenexx.com/v1/consent-manager/cookies
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | created_at | string | As a form echoes it. Ignored — server-set. |  |
-| description | object | What the cookie is for, as the banner shows it. |  |
-| duration | object | How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| description | any | What the cookie is for, as the banner shows it. |  |
+| duration | any | How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | host | string | Who sets it: 'first-party' for the shop's own domain, otherwise the third-party host. |  |
 | id | string | The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`. |  |
 | kind | string | Where on the device it is stored: cookie, local_storage, session_storage, indexeddb or pixel. Null restores the default. |  |
@@ -112,8 +112,8 @@ PUT https://api.revenexx.com/v1/consent-manager/cookies/{id}
 | --- | --- | --- | --- |
 | id | string | **Required** The cookie. |  |
 | created_at | string | As a form echoes it. Ignored — server-set. |  |
-| description | object | What the cookie is for, as the banner shows it. |  |
-| duration | object | How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| description | any | What the cookie is for, as the banner shows it. |  |
+| duration | any | How long it lives, as the banner shows it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | host | string | Who sets it: 'first-party' for the shop's own domain, otherwise the third-party host. |  |
 | id_body | string | The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`. |  |
 | kind | string | Where on the device it is stored: cookie, local_storage, session_storage, indexeddb or pixel. Null restores the default. |  |
@@ -171,12 +171,12 @@ POST https://api.revenexx.com/v1/consent-manager/purposes
 | --- | --- | --- | --- |
 | code | string | The purpose's fixed identity — `necessary`, `statistics`, `marketing`, `comfort`, `external_media` or one the tenant adds. Vendors, the catalogue, the Tag Manager, the visitor's cookie and every record name it, so it never changes once created. |  |
 | created_at | string | As a form echoes it. Ignored — server-set. |  |
-| description | object | The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| description | any | The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | google_signals | array | The Google Consent Mode v2 signals this purpose releases when granted — e.g. statistics releases `analytics_storage`. A list drawn from the google-signals vocabulary. |  |
 | id | string | The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`. |  |
 | is_active | boolean | Whether this row takes part in the next published version. Switching it off keeps the row and leaves it out of every version published afterwards; versions already published are untouched. Null restores the default. |  |
 | legal_basis | string | Why this purpose may process data at all, and therefore whether its tools load before a decision: `consent` waits for the visitor, `legitimate_interest` runs until the visitor objects, `necessary` always runs. A vendor may override it with its own `legal_basis_override`. Null is refused with 422 `legal_basis_required`. |  |
-| name | object | What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| name | any | What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | position | integer | Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default. |  |
 | updated_at | string | As a form echoes it. Ignored — server-set. |  |
 
@@ -220,12 +220,12 @@ PUT https://api.revenexx.com/v1/consent-manager/purposes/{id}
 | id | string | **Required** The purpose. |  |
 | code | string | The purpose's fixed identity — `necessary`, `statistics`, `marketing`, `comfort`, `external_media` or one the tenant adds. Vendors, the catalogue, the Tag Manager, the visitor's cookie and every record name it, so it never changes once created. |  |
 | created_at | string | As a form echoes it. Ignored — server-set. |  |
-| description | object | The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| description | any | The sentence under the purpose in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | google_signals | array | The Google Consent Mode v2 signals this purpose releases when granted — e.g. statistics releases `analytics_storage`. A list drawn from the google-signals vocabulary. |  |
 | id_body | string | The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`. |  |
 | is_active | boolean | Whether this row takes part in the next published version. Switching it off keeps the row and leaves it out of every version published afterwards; versions already published are untouched. Null restores the default. |  |
 | legal_basis | string | Why this purpose may process data at all, and therefore whether its tools load before a decision: `consent` waits for the visitor, `legitimate_interest` runs until the visitor objects, `necessary` always runs. A vendor may override it with its own `legal_basis_override`. Null is refused with 422 `legal_basis_required`. |  |
-| name | object | What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| name | any | What a visitor reads for this purpose. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | position | integer | Where this row sorts in the order a screen and the banner show them, ascending. Presentation only. Null restores the default. |  |
 | updated_at | string | As a form echoes it. Ignored — server-set. |  |
 
@@ -284,7 +284,7 @@ POST https://api.revenexx.com/v1/consent-manager/vendors
 | company | string | The legal entity behind the tool, as the banner names it. |  |
 | country | string | The company's country, ISO 3166-1 alpha-2. |  |
 | created_at | string | As a form echoes it. Ignored — server-set. |  |
-| description | object | What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| description | any | What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | dpa_url | string | Where the vendor's data processing terms are published, if anywhere. |  |
 | hosts | array | The hosts the tool contacts. A storefront blocks requests to them until the vendor is allowed; the Tag Manager checks its tags against them. |  |
 | id | string | The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`. |  |
@@ -296,7 +296,7 @@ POST https://api.revenexx.com/v1/consent-manager/vendors
 | privacy_policy_url | string | The vendor's own privacy policy, linked from the banner. |  |
 | purposes | array | The codes of the purposes this vendor serves. On an update, a list replaces the current one and `[]` clears it; null leaves the purposes as they are. A code this tenant does not keep is refused with 422. |  |
 | registry_key | string | The `@nuxt/scripts` registry entry the storefront loads this tool through, where one exists. |  |
-| retention_note | object | How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| retention_note | any | How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | third_country_transfer | boolean | Whether data reaches a country outside the EU/EEA. The banner says so, because a visitor is owed it before agreeing. Null restores the default. |  |
 | transfer_basis | string | What a third-country transfer rests on, in the words the banner shows. |  |
 | updated_at | string | As a form echoes it. Ignored — server-set. |  |
@@ -348,7 +348,7 @@ PUT https://api.revenexx.com/v1/consent-manager/vendors/{id}
 | company | string | The legal entity behind the tool, as the banner names it. |  |
 | country | string | The company's country, ISO 3166-1 alpha-2. |  |
 | created_at | string | As a form echoes it. Ignored — server-set. |  |
-| description | object | What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| description | any | What the tool does, in the banner's second layer. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | dpa_url | string | Where the vendor's data processing terms are published, if anywhere. |  |
 | hosts | array | The hosts the tool contacts. A storefront blocks requests to them until the vendor is allowed; the Tag Manager checks its tags against them. |  |
 | id_body | string | The row's id, as a form echoes it. Dropped when it is the path's — the path names the row; another id is refused with 400 `store_owned_field`. |  |
@@ -360,7 +360,7 @@ PUT https://api.revenexx.com/v1/consent-manager/vendors/{id}
 | privacy_policy_url | string | The vendor's own privacy policy, linked from the banner. |  |
 | purposes | array | The codes of the purposes this vendor serves. On an update, a list replaces the current one and `[]` clears it; null leaves the purposes as they are. A code this tenant does not keep is refused with 422. |  |
 | registry_key | string | The `@nuxt/scripts` registry entry the storefront loads this tool through, where one exists. |  |
-| retention_note | object | How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
+| retention_note | any | How long the vendor keeps the data, as the banner states it. A text per language tag, e.g. { "de": "…", "en": "…" }. |  |
 | third_country_transfer | boolean | Whether data reaches a country outside the EU/EEA. The banner says so, because a visitor is owed it before agreeing. Null restores the default. |  |
 | transfer_basis | string | What a third-country transfer rests on, in the words the banner shows. |  |
 | updated_at | string | As a form echoes it. Ignored — server-set. |  |

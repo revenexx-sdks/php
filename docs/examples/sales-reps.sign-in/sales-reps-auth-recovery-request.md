@@ -14,5 +14,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthRecoveryRequest(
     email: 'jana.berger@example.com',
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 );```

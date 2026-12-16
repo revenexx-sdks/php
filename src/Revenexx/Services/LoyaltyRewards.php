@@ -41,64 +41,61 @@ class LoyaltyRewards extends Service
             '/v1/loyalty/reward-redemptions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($membershipId)) {
+            Client::appendQuery($apiQuery, 'membership_id', $membershipId, 'form', true, false);
+        }
+        if (!is_null($rewardId)) {
+            Client::appendQuery($apiQuery, 'reward_id', $rewardId, 'form', true, false);
+        }
+        if (!is_null($points)) {
+            Client::appendQuery($apiQuery, 'points', $points, 'form', true, false);
+        }
+        if (!is_null($voucherCode)) {
+            Client::appendQuery($apiQuery, 'voucher_code', $voucherCode, 'form', true, false);
+        }
+        if (!is_null($ledgerEntryId)) {
+            Client::appendQuery($apiQuery, 'ledger_entry_id', $ledgerEntryId, 'form', true, false);
+        }
+        if (!is_null($requestKey)) {
+            Client::appendQuery($apiQuery, 'request_key', $requestKey, 'form', true, false);
+        }
+        if (!is_null($state)) {
+            Client::appendQuery($apiQuery, 'state', $state, 'form', true, false);
+        }
+        if (!is_null($usedOrderId)) {
+            Client::appendQuery($apiQuery, 'used_order_id', $usedOrderId, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($membershipId)) {
-            $apiParams['membership_id'] = $membershipId;
-        }
-
-        if (!is_null($rewardId)) {
-            $apiParams['reward_id'] = $rewardId;
-        }
-
-        if (!is_null($points)) {
-            $apiParams['points'] = $points;
-        }
-
-        if (!is_null($voucherCode)) {
-            $apiParams['voucher_code'] = $voucherCode;
-        }
-
-        if (!is_null($ledgerEntryId)) {
-            $apiParams['ledger_entry_id'] = $ledgerEntryId;
-        }
-
-        if (!is_null($requestKey)) {
-            $apiParams['request_key'] = $requestKey;
-        }
-
-        if (!is_null($state)) {
-            $apiParams['state'] = $state;
-        }
-
-        if (!is_null($usedOrderId)) {
-            $apiParams['used_order_id'] = $usedOrderId;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -110,21 +107,29 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/reward-redemptions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -160,92 +165,82 @@ class LoyaltyRewards extends Service
             '/v1/loyalty/rewards'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($programId)) {
+            Client::appendQuery($apiQuery, 'program_id', $programId, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($description)) {
+            Client::appendQuery($apiQuery, 'description', $description, 'form', true, false);
+        }
+        if (!is_null($pointsCost)) {
+            Client::appendQuery($apiQuery, 'points_cost', $pointsCost, 'form', true, false);
+        }
+        if (!is_null($promotionId)) {
+            Client::appendQuery($apiQuery, 'promotion_id', $promotionId, 'form', true, false);
+        }
+        if (!is_null($voucherBatchId)) {
+            Client::appendQuery($apiQuery, 'voucher_batch_id', $voucherBatchId, 'form', true, false);
+        }
+        if (!is_null($minTierId)) {
+            Client::appendQuery($apiQuery, 'min_tier_id', $minTierId, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+        if (!is_null($redeemedCount)) {
+            Client::appendQuery($apiQuery, 'redeemed_count', $redeemedCount, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($deletedBy)) {
+            Client::appendQuery($apiQuery, 'deleted_by', $deletedBy, 'form', true, false);
+        }
+        if (!is_null($deletedById)) {
+            Client::appendQuery($apiQuery, 'deleted_by_id', $deletedById, 'form', true, false);
+        }
+        if (!is_null($trashBatch)) {
+            Client::appendQuery($apiQuery, 'trash_batch', $trashBatch, 'form', true, false);
+        }
+        if (!is_null($purgeBlockedReason)) {
+            Client::appendQuery($apiQuery, 'purge_blocked_reason', $purgeBlockedReason, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($programId)) {
-            $apiParams['program_id'] = $programId;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($description)) {
-            $apiParams['description'] = $description;
-        }
-
-        if (!is_null($pointsCost)) {
-            $apiParams['points_cost'] = $pointsCost;
-        }
-
-        if (!is_null($promotionId)) {
-            $apiParams['promotion_id'] = $promotionId;
-        }
-
-        if (!is_null($voucherBatchId)) {
-            $apiParams['voucher_batch_id'] = $voucherBatchId;
-        }
-
-        if (!is_null($minTierId)) {
-            $apiParams['min_tier_id'] = $minTierId;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
-        if (!is_null($redeemedCount)) {
-            $apiParams['redeemed_count'] = $redeemedCount;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($deletedBy)) {
-            $apiParams['deleted_by'] = $deletedBy;
-        }
-
-        if (!is_null($deletedById)) {
-            $apiParams['deleted_by_id'] = $deletedById;
-        }
-
-        if (!is_null($trashBatch)) {
-            $apiParams['trash_batch'] = $trashBatch;
-        }
-
-        if (!is_null($purgeBlockedReason)) {
-            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -263,10 +258,11 @@ class LoyaltyRewards extends Service
      * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $voucherBatchId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsCreate(string $code, mixed $labels, int $pointsCost, string $programId, string $promotionId, ?bool $active = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, ?string $minTierId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $voucherBatchId = null): array
+    public function loyaltyRewardsCreate(string $code, mixed $labels, int $pointsCost, string $programId, string $promotionId, ?bool $active = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, ?string $minTierId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -274,27 +270,29 @@ class LoyaltyRewards extends Service
             '/v1/loyalty/rewards'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['code'] = $code;
-        $apiParams['labels'] = $labels;
-        $apiParams['points_cost'] = $pointsCost;
-        $apiParams['program_id'] = $programId;
-        $apiParams['promotion_id'] = $promotionId;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['code'] = $code;
         $apiParams['description'] = $description;
         $apiParams['external_id'] = $externalId;
 
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
+        $apiParams['labels'] = $labels;
 
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['min_tier_id'] = $minTierId;
+        $apiParams['points_cost'] = $pointsCost;
+        $apiParams['program_id'] = $programId;
+        $apiParams['promotion_id'] = $promotionId;
 
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
@@ -304,13 +302,23 @@ class LoyaltyRewards extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -318,10 +326,11 @@ class LoyaltyRewards extends Service
      * something still blocks stays in the trash and is named with its reason, so
      * a partial success says exactly what remained. Not for a storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsEmptyTrash(): array
+    public function loyaltyRewardsEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -329,16 +338,28 @@ class LoyaltyRewards extends Service
             '/v1/loyalty/rewards/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -348,10 +369,11 @@ class LoyaltyRewards extends Service
      * blocked one stays and carries its reason. When the retention cannot be
      * read, nothing is deleted. Also the cron schedule.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsPurge(): array
+    public function loyaltyRewardsPurge(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -359,16 +381,28 @@ class LoyaltyRewards extends Service
             '/v1/loyalty/rewards/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -380,28 +414,40 @@ class LoyaltyRewards extends Service
      * while something still needs it, and not for a storefront contact.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsDelete(string $id): array
+    public function loyaltyRewardsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/rewards/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -413,21 +459,29 @@ class LoyaltyRewards extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/rewards/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -446,19 +500,21 @@ class LoyaltyRewards extends Service
      * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?string $voucherBatchId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, ?string $minTierId = null, ?int $pointsCost = null, ?string $programId = null, ?string $promotionId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $voucherBatchId = null): array
+    public function loyaltyRewardsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, ?string $minTierId = null, ?int $pointsCost = null, ?string $programId = null, ?string $promotionId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/rewards/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -503,13 +559,23 @@ class LoyaltyRewards extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -522,19 +588,21 @@ class LoyaltyRewards extends Service
      * @param ?string $key
      * @param ?string $membershipId
      * @param ?string $organizationId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsRedeem(string $id, ?string $contactId = null, ?string $key = null, ?string $membershipId = null, ?string $organizationId = null): array
+    public function loyaltyRewardsRedeem(string $id, ?string $contactId = null, ?string $key = null, ?string $membershipId = null, ?string $organizationId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/rewards/{id}/redeem'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
@@ -554,13 +622,23 @@ class LoyaltyRewards extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -568,27 +646,39 @@ class LoyaltyRewards extends Service
      * come back with it, in the state it was in. The same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsRestore(string $id): array
+    public function loyaltyRewardsRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/loyalty/rewards/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

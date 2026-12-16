@@ -18,5 +18,6 @@ $result = $tagManagerTags->tagManagerTriggersCreate(
     conditions: [], // optional
     eventName: '', // optional
     kind: TagManagerTriggersCreateKind::PAGEVIEW(), // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 );```

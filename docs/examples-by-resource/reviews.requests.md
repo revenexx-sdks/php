@@ -59,7 +59,8 @@ $result = $reviewsRequests->reviewsRequestsIssue(
     journeyRef: '', // optional
     locale: '', // optional
     market: '', // optional
-    productIds: [] // optional
+    productIds: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-requests-form
@@ -105,5 +106,6 @@ $reviewsRequests = new ReviewsRequests($client);
 $result = $reviewsRequests->reviewsRequestsSubmit(
     token: '',
     locale: '', // optional
-    reviews: [] // optional
+    reviews: [], // optional
+    idempotencyKey: '' // optional
 );```

@@ -4,6 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PageStatus;
+use Revenexx\Enums\Site;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -36,5 +37,7 @@ about-us', // optional
     tenantId: '', // optional
     title: 'About us', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    updatedBy: '' // optional
+    updatedBy: '', // optional
+    site: Site::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```

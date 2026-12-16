@@ -28,5 +28,6 @@ $result = $customersValueLists->customersContactEventKindsCreate(
         'en' => 'Phone call'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

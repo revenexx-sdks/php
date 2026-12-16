@@ -133,7 +133,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/preview-grant
 POST https://api.revenexx.com/v1/pages/editor/{page_id}/publish
 ```
 
-** Four things in one call: the mutation log is replayed into a finished block tree, that tree is snapshotted into a new revision, the page's canonical blocks are replaced by it, and the edit state is archived — so the page comes out of this with nothing unpublished and the working copy behind it closed rather than deleted. The revision is written FIRST and the canonical blocks replaced after, so a failure mid-way leaves the page recoverable. Block uuids survive, which is why comments anchored to a block outlive the publish. **
+** Four things in one call: the mutation log is replayed into a finished block tree, that tree is snapshotted into a new revision, the page's canonical blocks are replaced by it, and the edit state is archived — so the page comes out of this with nothing unpublished and the working copy behind it closed rather than deleted. The revision is written FIRST and the canonical blocks replaced after, so a failure mid-way leaves the page recoverable. Block uuids survive, which is why comments anchored to a block outlive the publish. With `dry_run: true` nothing of this happens: the call answers what it would put live — the page, its languages, the revision it replaces and what changes — and the state the page would be left with, without the new revision's id. **
 
 ### Parameters
 
@@ -141,6 +141,7 @@ POST https://api.revenexx.com/v1/pages/editor/{page_id}/publish
 | --- | --- | --- | --- |
 | page_id | string | **Required** The page being edited. |  |
 | _actor | object | Optional. The person a server acts for, so steps, comments and edit states carry their name. Attribution, not a credential: when the gateway names the acting person, that person wins and `_actor` only lends a name to the same id; otherwise `_actor` names the actor; without either, the actor is the identity the call was made with. A caller that presents the person's own token names the same id as that token's subject, so reads, which have no body, resolve to the same person. |  |
+| dry_run | boolean | True runs every check of the publish and answers what it would put live, writing nothing: no revision, no block, page, language or edit state change, no notification and no event. Refuses exactly where the publish refuses. Anything but true or false is a 400. |  |
 | force | boolean | Publish despite violations. Without it a page with unresolved violations answers 422 and nothing is written. |  |
 | label | string | What to call this publication in the page's history — "Autumn campaign" rather than a timestamp. |  |
 

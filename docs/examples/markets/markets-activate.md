@@ -14,5 +14,6 @@ $markets = new Markets($client);
 
 $result = $markets->marketsActivate(
     id: 'northwind',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

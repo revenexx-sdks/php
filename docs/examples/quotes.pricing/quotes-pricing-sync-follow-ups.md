@@ -13,5 +13,6 @@ $client = (new Client())
 $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingSyncFollowUps(
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 );```

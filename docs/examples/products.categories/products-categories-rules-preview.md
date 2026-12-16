@@ -16,5 +16,6 @@ $productsCategories = new ProductsCategories($client);
 $result = $productsCategories->productsCategoriesRulesPreview(
     categoryId: '',
     conditions: [],
-    ruleMatch: CategoryRuleMatch::ALL() // optional
+    ruleMatch: CategoryRuleMatch::ALL(), // optional
+    idempotencyKey: '' // optional
 );```

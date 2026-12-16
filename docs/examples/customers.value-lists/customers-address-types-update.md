@@ -28,5 +28,6 @@ $result = $customersValueLists->customersAddressTypesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Shipping address', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

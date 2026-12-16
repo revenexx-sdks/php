@@ -15,5 +15,6 @@ $audiencesMembers = new AudiencesMembers($client);
 
 $result = $audiencesMembers->audiencesMembersReach(
     audienceIds: [],
-    channel: Channel::EMAIL() // optional
+    channel: Channel::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```

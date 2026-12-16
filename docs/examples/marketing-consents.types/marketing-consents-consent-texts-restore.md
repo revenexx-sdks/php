@@ -13,5 +13,6 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

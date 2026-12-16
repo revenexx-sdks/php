@@ -13,5 +13,6 @@ $client = (new Client())
 $productsCategories = new ProductsCategories($client);
 
 $result = $productsCategories->productsCategoriesRulesRecomputeAll(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

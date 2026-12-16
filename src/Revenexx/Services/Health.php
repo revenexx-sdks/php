@@ -20,9 +20,9 @@ class Health extends Service
      * whether to send traffic.
      *
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function healthLive(): array
+    public function healthLive(): string
     {
         $apiPath = str_replace(
             [],
@@ -30,16 +30,24 @@ class Health extends Service
             '/health/live'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'text/plain';
 
-        return $this->client->call(
+        $apiResponse = $this->client->anonymous()->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'text',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -47,9 +55,9 @@ class Health extends Service
      * then.
      *
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function healthReady(): array
+    public function healthReady(): string
     {
         $apiPath = str_replace(
             [],
@@ -57,15 +65,23 @@ class Health extends Service
             '/health/ready'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'text/plain';
 
-        return $this->client->call(
+        $apiResponse = $this->client->anonymous()->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'text',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 }

@@ -22,5 +22,6 @@ $result = $quotesPricing->quotesPricingItem(
     priceReason: PriceReason::VOLUME(), // optional
     quantity: 12, // optional
     quotedPrice: 980, // optional
-    unitPrice: 980 // optional
+    unitPrice: 980, // optional
+    idempotencyKey: '' // optional
 );```

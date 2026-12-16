@@ -14,5 +14,6 @@ $products = new Products($client);
 
 $result = $products->productsReleaseMigration(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

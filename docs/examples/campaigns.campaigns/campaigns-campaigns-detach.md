@@ -25,5 +25,6 @@ $result = $campaignsCampaigns->campaignsCampaignsDetach(
     libraryItemId: '', // optional
     mailingId: '', // optional
     pageId: '', // optional
-    promotionId: '' // optional
+    promotionId: '', // optional
+    idempotencyKey: '' // optional
 );```

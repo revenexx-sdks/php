@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentRolesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

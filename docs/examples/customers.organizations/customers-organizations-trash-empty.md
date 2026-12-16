@@ -12,5 +12,6 @@ $client = (new Client())
 
 $customersOrganizations = new CustomersOrganizations($client);
 
-$result = $customersOrganizations->customersOrganizationsTrashEmpty();
-```
+$result = $customersOrganizations->customersOrganizationsTrashEmpty(
+    idempotencyKey: '' // optional
+);```

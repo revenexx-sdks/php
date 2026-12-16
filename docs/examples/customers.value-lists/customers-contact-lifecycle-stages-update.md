@@ -28,5 +28,6 @@ $result = $customersValueLists->customersContactLifecycleStagesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Lead', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

@@ -86,5 +86,6 @@ $result = $productsManufacturers->productsManufacturersUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     street: 'Unter dem Holz 33-35', // optional
     trashBatch: '', // optional
-    website: 'https://www.phorn.de' // optional
+    website: 'https://www.phorn.de', // optional
+    idempotencyKey: '' // optional
 );```

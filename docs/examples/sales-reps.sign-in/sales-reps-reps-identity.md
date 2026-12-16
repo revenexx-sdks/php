@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsRepsIdentity(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $inventoriesReservations = new InventoriesReservations($client);
 
 $result = $inventoriesReservations->inventoriesCommit(
-    orderRef: 'SO-2026-000123'
+    orderRef: 'SO-2026-000123',
+    idempotencyKey: '' // optional
 );```

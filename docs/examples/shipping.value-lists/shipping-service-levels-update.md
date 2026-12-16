@@ -28,5 +28,6 @@ $result = $shippingValueLists->shippingServiceLevelsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Night courier', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

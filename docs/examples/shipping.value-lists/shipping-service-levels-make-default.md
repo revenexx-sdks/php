@@ -14,5 +14,6 @@ $shippingValueLists = new ShippingValueLists($client);
 
 $result = $shippingValueLists->shippingServiceLevelsMakeDefault(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

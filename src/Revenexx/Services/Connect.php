@@ -34,6 +34,8 @@ class Connect extends Service
             '/v1/connect/tokens'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['key'] = $key;
 
@@ -43,12 +45,19 @@ class Connect extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

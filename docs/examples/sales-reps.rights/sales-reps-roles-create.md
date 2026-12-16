@@ -31,5 +31,6 @@ $result = $salesRepsRights->salesRepsRolesCreate(
     ], // optional
     permissions: [], // optional
     position: 1, // optional
-    scope: SalesRepsRolesListScope::OWN() // optional
+    scope: SalesRepsRolesListScope::OWN(), // optional
+    idempotencyKey: '' // optional
 );```

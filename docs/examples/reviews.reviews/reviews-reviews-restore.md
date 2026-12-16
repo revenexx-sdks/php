@@ -13,5 +13,6 @@ $client = (new Client())
 $reviewsReviews = new ReviewsReviews($client);
 
 $result = $reviewsReviews->reviewsReviewsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -12,5 +12,6 @@ $client = (new Client())
 
 $shippingMethods = new ShippingMethods($client);
 
-$result = $shippingMethods->shippingMethodsDefaults();
-```
+$result = $shippingMethods->shippingMethodsDefaults(
+    idempotencyKey: '' // optional
+);```

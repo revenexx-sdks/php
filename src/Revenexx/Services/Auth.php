@@ -40,9 +40,9 @@ class Auth extends Service
             '/v1/auth/devices'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['platform'] = $platform;
-        $apiParams['token'] = $token;
 
         if (!is_null($deviceId)) {
             $apiParams['device_id'] = $deviceId;
@@ -51,16 +51,25 @@ class Auth extends Service
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
+        $apiParams['platform'] = $platform;
+        $apiParams['token'] = $token;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -79,18 +88,27 @@ class Auth extends Service
             '/v1/auth/devices/remove'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['token'] = $token;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -110,18 +128,154 @@ class Auth extends Service
             '/v1/auth/logout'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['refresh_token'] = $refreshToken;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The assistant software the sales user connected in this tenant and that
+     * still stands, newest first, and nobody else's. Called as the sales user:
+     * the Sales Companion sends the person's access token (`Authorization:
+     * Bearer`); a server such as the Sales Portal's sends the tenant's API key
+     * (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in
+     * `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user`
+     * among the subjects it asserts (a key asserting every subject does not
+     * count: 403 `subject_not_assertable`) and whose scopes reach the sales
+     * users' session check, e.g. `sales-reps.*` (otherwise 403
+     * `key_scope_insufficient`). On a Site the Sales Portal's server sends the
+     * Site router's token for the tenant instead (`Authorization: Bearer`, a
+     * token the platform minted for a service user of the tenant, pinned to the
+     * tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with
+     * the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in
+     * `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and
+     * session id of their sign-in, as sent to the session check. A sign-in that
+     * is missing, has ended or is another sales user's answers 401
+     * `sales_session_invalid`. Any other credential answers 401; a sales user the
+     * tenant does not know, or knows as inactive, answers 403 (`rep_unknown`,
+     * `rep_inactive`). Exists only while the gateway signs sales users in to
+     * assistants; otherwise 404.
+     *
+     * @param ?string $xRevenexxSalesUserId
+     * @param ?string $xRevenexxSalesSessionId
+     * @throws RevenexxException
+     * @return array
+     */
+    public function authListSalesUserConnections(?string $xRevenexxSalesUserId = null, ?string $xRevenexxSalesSessionId = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/auth/oauth/sales/connections'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($xRevenexxSalesUserId)) {
+            $apiHeaders['X-Revenexx-Sales-User-Id'] = Client::simpleValue($xRevenexxSalesUserId, false, false);
+        }
+        if (!is_null($xRevenexxSalesSessionId)) {
+            $apiHeaders['X-Revenexx-Sales-Session-Id'] = Client::simpleValue($xRevenexxSalesSessionId, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Ends the connection at once: the software's tokens stop working, and the
+     * sign-in it held at the Sales Portal is ended. Another person's connection,
+     * or one in another tenant, answers 404. Called as the sales user: the Sales
+     * Companion sends the person's access token (`Authorization: Bearer`); a
+     * server such as the Sales Portal's sends the tenant's API key
+     * (`X-Revenexx-Api-Key`, `X-Revenexx-Tenant`) and names the person in
+     * `X-Revenexx-Principal` as `rep:<code>`, with a key that names `sales_user`
+     * among the subjects it asserts (a key asserting every subject does not
+     * count: 403 `subject_not_assertable`) and whose scopes reach the sales
+     * users' session check, e.g. `sales-reps.*` (otherwise 403
+     * `key_scope_insufficient`). On a Site the Sales Portal's server sends the
+     * Site router's token for the tenant instead (`Authorization: Bearer`, a
+     * token the platform minted for a service user of the tenant, pinned to the
+     * tenant in `X-Revenexx-Tenant`, otherwise 403 `token_tenant_mismatch`) with
+     * the same `X-Revenexx-Principal`, and proves the sales user's own sign-in in
+     * `X-Revenexx-Sales-User-Id` and `X-Revenexx-Sales-Session-Id`: the user and
+     * session id of their sign-in, as sent to the session check. A sign-in that
+     * is missing, has ended or is another sales user's answers 401
+     * `sales_session_invalid`. Any other credential answers 401; a sales user the
+     * tenant does not know, or knows as inactive, answers 403 (`rep_unknown`,
+     * `rep_inactive`). Exists only while the gateway signs sales users in to
+     * assistants; otherwise 404.
+     *
+     * @param string $id
+     * @param ?string $xRevenexxSalesUserId
+     * @param ?string $xRevenexxSalesSessionId
+     * @throws RevenexxException
+     * @return array
+     */
+    public function authEndSalesUserConnection(string $id, ?string $xRevenexxSalesUserId = null, ?string $xRevenexxSalesSessionId = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/auth/oauth/sales/connections/{id}'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        if (!is_null($xRevenexxSalesUserId)) {
+            $apiHeaders['X-Revenexx-Sales-User-Id'] = Client::simpleValue($xRevenexxSalesUserId, false, false);
+        }
+        if (!is_null($xRevenexxSalesSessionId)) {
+            $apiHeaders['X-Revenexx-Sales-Session-Id'] = Client::simpleValue($xRevenexxSalesSessionId, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -141,23 +295,32 @@ class Auth extends Service
             '/v1/auth/session'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
-     * Name and sign-in methods of a tenant the client is active for, for the
-     * client's first screen. Needs no tenant header and no token. Any tenant the
-     * client is not active for — an unknown one included — answers 404. Says
-     * nothing about any person or address. Rate-limited per IP.
+     * Name, brand and sign-in methods of a tenant the client is active for, for
+     * the client's first screen. Needs no tenant header and no token. Any tenant
+     * the client is not active for — an unknown one included — answers 404.
+     * Says nothing about any person or address. Rate-limited per IP.
      *
      * @param string $slug
      * @throws RevenexxException
@@ -167,21 +330,29 @@ class Auth extends Service
     {
         $apiPath = str_replace(
             ['{slug}'],
-            [(string) $slug],
+            [\rawurlencode(Client::simpleValue($slug, false, false))],
             '/v1/auth/tenants/{slug}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['slug'] = $slug;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -208,17 +379,26 @@ class Auth extends Service
             '/v1/auth/token'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['refresh_token'] = $refreshToken;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

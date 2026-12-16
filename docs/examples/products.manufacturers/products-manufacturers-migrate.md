@@ -14,5 +14,6 @@ $productsManufacturers = new ProductsManufacturers($client);
 
 $result = $productsManufacturers->productsManufacturersMigrate(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

@@ -32,32 +32,37 @@ class Punchout extends Service
             '/v1/punchout/accounts'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($fallbackContactId)) {
+            Client::appendQuery($apiQuery, 'fallback_contact_id', $fallbackContactId, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($fallbackContactId)) {
-            $apiParams['fallback_contact_id'] = $fallbackContactId;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -89,10 +94,11 @@ class Punchout extends Service
      * @param ?string $sourceSyncedAt
      * @param ?string $startPageUrl
      * @param ?string $unknownUserPolicy
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, ?string $authStrategy = null, ?array $classificationTarget = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $organizationId = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
+    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, ?string $authStrategy = null, ?array $classificationTarget = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $organizationId = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -100,13 +106,13 @@ class Punchout extends Service
             '/v1/punchout/accounts'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['channel_code'] = $channelCode;
-        $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
-        $apiParams['protocol'] = $protocol;
         $apiParams['auth_strategy'] = $authStrategy;
+        $apiParams['channel_code'] = $channelCode;
         $apiParams['classification_target'] = $classificationTarget;
+        $apiParams['code'] = $code;
         $apiParams['credential_domain'] = $credentialDomain;
         $apiParams['credential_identity'] = $credentialIdentity;
         $apiParams['credential_secret'] = $credentialSecret;
@@ -119,7 +125,9 @@ class Punchout extends Service
         $apiParams['ids_customer_name'] = $idsCustomerName;
         $apiParams['login_token'] = $loginToken;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
         $apiParams['organization_id'] = $organizationId;
+        $apiParams['protocol'] = $protocol;
         $apiParams['protocol_version'] = $protocolVersion;
         $apiParams['purchase_mode'] = $purchaseMode;
         $apiParams['secure_oci'] = $secureOci;
@@ -132,39 +140,61 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsDelete(string $id): array
+    public function punchoutAccountsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/accounts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -176,21 +206,29 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/accounts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -223,19 +261,21 @@ class Punchout extends Service
      * @param ?string $sourceSyncedAt
      * @param ?string $startPageUrl
      * @param ?string $unknownUserPolicy
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsUpdate(string $id, ?string $authStrategy = null, ?string $channelCode = null, ?array $classificationTarget = null, ?string $code = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $protocol = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null): array
+    public function punchoutAccountsUpdate(string $id, ?string $authStrategy = null, ?string $channelCode = null, ?array $classificationTarget = null, ?string $code = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $protocol = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/accounts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['auth_strategy'] = $authStrategy;
 
         if (!is_null($channelCode)) {
@@ -279,13 +319,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -299,30 +349,42 @@ class Punchout extends Service
      *
      * @param string $id
      * @param string $cartId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsPreview(string $id, string $cartId): array
+    public function punchoutAccountsPreview(string $id, string $cartId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/accounts/{id}/preview'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['cart_id'] = $cartId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -340,30 +402,42 @@ class Punchout extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsProbe(string $id, array $data): array
+    public function punchoutAccountsProbe(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/accounts/{id}/probe'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -380,38 +454,51 @@ class Punchout extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsTest(string $id, array $data): array
+    public function punchoutAccountsTest(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/accounts/{id}/test'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutDefaults(array $data): array
+    public function punchoutDefaults(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -419,18 +506,30 @@ class Punchout extends Service
             '/v1/punchout/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -448,28 +547,34 @@ class Punchout extends Service
             '/v1/punchout/entry-refusals'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -493,20 +598,21 @@ class Punchout extends Service
      * @param ?string $contentType
      * @param ?array $headers
      * @param ?array $query
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutEntryCxml(string $accountCode, string $method, ?string $bodyB64 = null, ?string $clientIp = null, ?string $contentType = null, ?array $headers = null, ?array $query = null): array
+    public function punchoutEntryCxml(string $accountCode, string $method, ?string $bodyB64 = null, ?string $clientIp = null, ?string $contentType = null, ?array $headers = null, ?array $query = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{account_code}'],
-            [(string) $accountCode],
+            [\rawurlencode(Client::simpleValue($accountCode, false, false))],
             '/v1/punchout/entry/cxml/{account_code}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['account_code'] = $accountCode;
-        $apiParams['method'] = $method;
 
         if (!is_null($bodyB64)) {
             $apiParams['body_b64'] = $bodyB64;
@@ -523,6 +629,7 @@ class Punchout extends Service
         if (!is_null($headers)) {
             $apiParams['headers'] = $headers;
         }
+        $apiParams['method'] = $method;
 
         if (!is_null($query)) {
             $apiParams['query'] = $query;
@@ -530,13 +637,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -561,10 +678,11 @@ class Punchout extends Service
      * @param ?string $contentType
      * @param ?array $headers
      * @param ?array $query
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutEntryIds(string $method, ?string $bodyB64 = null, ?string $clientIp = null, ?string $contentType = null, ?array $headers = null, ?array $query = null): array
+    public function punchoutEntryIds(string $method, ?string $bodyB64 = null, ?string $clientIp = null, ?string $contentType = null, ?array $headers = null, ?array $query = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -572,8 +690,9 @@ class Punchout extends Service
             '/v1/punchout/entry/ids'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['method'] = $method;
 
         if (!is_null($bodyB64)) {
             $apiParams['body_b64'] = $bodyB64;
@@ -590,6 +709,7 @@ class Punchout extends Service
         if (!is_null($headers)) {
             $apiParams['headers'] = $headers;
         }
+        $apiParams['method'] = $method;
 
         if (!is_null($query)) {
             $apiParams['query'] = $query;
@@ -597,13 +717,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -629,20 +759,21 @@ class Punchout extends Service
      * @param ?string $contentType
      * @param ?array $headers
      * @param ?array $query
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutEntryOci(string $accountCode, string $method, ?string $bodyB64 = null, ?string $clientIp = null, ?string $contentType = null, ?array $headers = null, ?array $query = null): array
+    public function punchoutEntryOci(string $accountCode, string $method, ?string $bodyB64 = null, ?string $clientIp = null, ?string $contentType = null, ?array $headers = null, ?array $query = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{account_code}'],
-            [(string) $accountCode],
+            [\rawurlencode(Client::simpleValue($accountCode, false, false))],
             '/v1/punchout/entry/oci/{account_code}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['account_code'] = $accountCode;
-        $apiParams['method'] = $method;
 
         if (!is_null($bodyB64)) {
             $apiParams['body_b64'] = $bodyB64;
@@ -659,6 +790,7 @@ class Punchout extends Service
         if (!is_null($headers)) {
             $apiParams['headers'] = $headers;
         }
+        $apiParams['method'] = $method;
 
         if (!is_null($query)) {
             $apiParams['query'] = $query;
@@ -666,13 +798,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -690,28 +832,34 @@ class Punchout extends Service
             '/v1/punchout/field-mappings'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -727,10 +875,11 @@ class Punchout extends Service
      * @param ?int $position
      * @param ?string $scope
      * @param ?array $sourceConfig
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutFieldMappingsCreate(string $protocol, string $source, string $target, string $targetKind, ?string $accountId = null, ?string $document = null, ?string $emit = null, ?bool $enabled = null, ?array $mutators = null, ?int $position = null, ?string $scope = null, ?array $sourceConfig = null): array
+    public function punchoutFieldMappingsCreate(string $protocol, string $source, string $target, string $targetKind, ?string $accountId = null, ?string $document = null, ?string $emit = null, ?bool $enabled = null, ?array $mutators = null, ?int $position = null, ?string $scope = null, ?array $sourceConfig = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -738,11 +887,9 @@ class Punchout extends Service
             '/v1/punchout/field-mappings'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['protocol'] = $protocol;
-        $apiParams['source'] = $source;
-        $apiParams['target'] = $target;
-        $apiParams['target_kind'] = $targetKind;
 
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
@@ -767,24 +914,38 @@ class Punchout extends Service
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
+        $apiParams['protocol'] = $protocol;
 
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
         }
+        $apiParams['source'] = $source;
 
         if (!is_null($sourceConfig)) {
             $apiParams['source_config'] = $sourceConfig;
         }
+        $apiParams['target'] = $target;
+        $apiParams['target_kind'] = $targetKind;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -805,17 +966,26 @@ class Punchout extends Service
             '/v1/punchout/field-mappings/export'
         );
 
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'account_id', $accountId, 'form', true, false);
+
         $apiParams = [];
-        $apiParams['account_id'] = $accountId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -831,16 +1001,19 @@ class Punchout extends Service
      * @param string $accountId
      * @param array $configuration
      * @param ?Protocol $protocol
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutFieldMappingsImport(string $accountId, array $configuration, ?Protocol $protocol = null): array
+    public function punchoutFieldMappingsImport(string $accountId, array $configuration, ?Protocol $protocol = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/punchout/field-mappings/import'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['account_id'] = $accountId;
@@ -852,39 +1025,61 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutFieldMappingsDelete(string $id): array
+    public function punchoutFieldMappingsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/field-mappings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -896,21 +1091,29 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/field-mappings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -927,19 +1130,21 @@ class Punchout extends Service
      * @param ?array $sourceConfig
      * @param ?string $target
      * @param ?string $targetKind
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutFieldMappingsUpdate(string $id, ?string $accountId = null, ?string $document = null, ?string $emit = null, ?bool $enabled = null, ?array $mutators = null, ?int $position = null, ?string $protocol = null, ?string $scope = null, ?string $source = null, ?array $sourceConfig = null, ?string $target = null, ?string $targetKind = null): array
+    public function punchoutFieldMappingsUpdate(string $id, ?string $accountId = null, ?string $document = null, ?string $emit = null, ?bool $enabled = null, ?array $mutators = null, ?int $position = null, ?string $protocol = null, ?string $scope = null, ?string $source = null, ?array $sourceConfig = null, ?string $target = null, ?string $targetKind = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/field-mappings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
@@ -991,13 +1196,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1015,28 +1230,34 @@ class Punchout extends Service
             '/v1/punchout/sessions'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1068,10 +1289,11 @@ class Punchout extends Service
      * @param ?string $secureTransmissionId
      * @param ?string $status
      * @param ?string $transferredAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutSessionsCreate(string $accountId, string $channelCode, string $expiresAt, string $protocol, string $psid, ?string $cartId = null, ?string $claimedAt = null, ?string $closedReason = null, ?string $contactId = null, ?string $correlationKey = null, ?string $entryAction = null, ?array $entryIntent = null, ?array $entryPayload = null, ?string $externalUserId = null, ?string $orderId = null, ?string $orderNumber = null, ?string $orderStatus = null, ?string $orderedAt = null, ?string $organizationId = null, ?string $origin = null, ?string $purchaseMode = null, ?string $returnMethod = null, ?string $returnUrl = null, ?string $secureSessionId = null, ?string $secureSessionUsedAt = null, ?string $secureTransmissionId = null, ?string $status = null, ?string $transferredAt = null): array
+    public function punchoutSessionsCreate(string $accountId, string $channelCode, string $expiresAt, string $protocol, string $psid, ?string $cartId = null, ?string $claimedAt = null, ?string $closedReason = null, ?string $contactId = null, ?string $correlationKey = null, ?string $entryAction = null, ?array $entryIntent = null, ?array $entryPayload = null, ?string $externalUserId = null, ?string $orderId = null, ?string $orderNumber = null, ?string $orderStatus = null, ?string $orderedAt = null, ?string $organizationId = null, ?string $origin = null, ?string $purchaseMode = null, ?string $returnMethod = null, ?string $returnUrl = null, ?string $secureSessionId = null, ?string $secureSessionUsedAt = null, ?string $secureTransmissionId = null, ?string $status = null, ?string $transferredAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1079,16 +1301,15 @@ class Punchout extends Service
             '/v1/punchout/sessions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['account_id'] = $accountId;
-        $apiParams['channel_code'] = $channelCode;
-        $apiParams['expires_at'] = $expiresAt;
-        $apiParams['protocol'] = $protocol;
-        $apiParams['psid'] = $psid;
 
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
+        $apiParams['channel_code'] = $channelCode;
 
         if (!is_null($claimedAt)) {
             $apiParams['claimed_at'] = $claimedAt;
@@ -1117,6 +1338,7 @@ class Punchout extends Service
         if (!is_null($entryPayload)) {
             $apiParams['entry_payload'] = $entryPayload;
         }
+        $apiParams['expires_at'] = $expiresAt;
 
         if (!is_null($externalUserId)) {
             $apiParams['external_user_id'] = $externalUserId;
@@ -1145,6 +1367,8 @@ class Punchout extends Service
         if (!is_null($origin)) {
             $apiParams['origin'] = $origin;
         }
+        $apiParams['protocol'] = $protocol;
+        $apiParams['psid'] = $psid;
 
         if (!is_null($purchaseMode)) {
             $apiParams['purchase_mode'] = $purchaseMode;
@@ -1180,39 +1404,61 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutSessionsDelete(string $id): array
+    public function punchoutSessionsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/sessions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1224,21 +1470,29 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/sessions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1271,19 +1525,21 @@ class Punchout extends Service
      * @param ?string $secureTransmissionId
      * @param ?string $status
      * @param ?string $transferredAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutSessionsUpdate(string $id, ?string $accountId = null, ?string $cartId = null, ?string $channelCode = null, ?string $claimedAt = null, ?string $closedReason = null, ?string $contactId = null, ?string $correlationKey = null, ?string $entryAction = null, ?array $entryIntent = null, ?array $entryPayload = null, ?string $expiresAt = null, ?string $externalUserId = null, ?string $orderId = null, ?string $orderNumber = null, ?string $orderStatus = null, ?string $orderedAt = null, ?string $organizationId = null, ?string $origin = null, ?string $protocol = null, ?string $psid = null, ?string $purchaseMode = null, ?string $returnMethod = null, ?string $returnUrl = null, ?string $secureSessionId = null, ?string $secureSessionUsedAt = null, ?string $secureTransmissionId = null, ?string $status = null, ?string $transferredAt = null): array
+    public function punchoutSessionsUpdate(string $id, ?string $accountId = null, ?string $cartId = null, ?string $channelCode = null, ?string $claimedAt = null, ?string $closedReason = null, ?string $contactId = null, ?string $correlationKey = null, ?string $entryAction = null, ?array $entryIntent = null, ?array $entryPayload = null, ?string $expiresAt = null, ?string $externalUserId = null, ?string $orderId = null, ?string $orderNumber = null, ?string $orderStatus = null, ?string $orderedAt = null, ?string $organizationId = null, ?string $origin = null, ?string $protocol = null, ?string $psid = null, ?string $purchaseMode = null, ?string $returnMethod = null, ?string $returnUrl = null, ?string $secureSessionId = null, ?string $secureSessionUsedAt = null, ?string $secureTransmissionId = null, ?string $status = null, ?string $transferredAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/sessions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
@@ -1399,13 +1655,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1425,30 +1691,42 @@ class Punchout extends Service
      *
      * @param string $psid
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutSessionsClaim(string $psid, array $data): array
+    public function punchoutSessionsClaim(string $psid, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{psid}'],
-            [(string) $psid],
+            [\rawurlencode(Client::simpleValue($psid, false, false))],
             '/v1/punchout/sessions/{psid}/claim'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['psid'] = $psid;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1465,30 +1743,42 @@ class Punchout extends Service
      *
      * @param string $psid
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutSessionsOrdered(string $psid, array $data): array
+    public function punchoutSessionsOrdered(string $psid, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{psid}'],
-            [(string) $psid],
+            [\rawurlencode(Client::simpleValue($psid, false, false))],
             '/v1/punchout/sessions/{psid}/ordered'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['psid'] = $psid;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1512,30 +1802,42 @@ class Punchout extends Service
      *
      * @param string $psid
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutSessionsReturn(string $psid, array $data): array
+    public function punchoutSessionsReturn(string $psid, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{psid}'],
-            [(string) $psid],
+            [\rawurlencode(Client::simpleValue($psid, false, false))],
             '/v1/punchout/sessions/{psid}/return'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['psid'] = $psid;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1554,16 +1856,25 @@ class Punchout extends Service
             '/v1/punchout/setup'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1581,28 +1892,34 @@ class Punchout extends Service
             '/v1/punchout/transfer-items'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1620,10 +1937,11 @@ class Punchout extends Service
      * @param ?float $taxRate
      * @param ?string $unit
      * @param ?float $unitPrice
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutTransferItemsCreate(string $name, float $quantity, string $transferId, ?string $currency = null, ?string $externalRef = null, ?float $lineGross = null, ?float $lineNet = null, ?array $metadata = null, ?int $position = null, ?string $productId = null, ?string $sku = null, ?float $taxRate = null, ?string $unit = null, ?float $unitPrice = null): array
+    public function punchoutTransferItemsCreate(string $name, float $quantity, string $transferId, ?string $currency = null, ?string $externalRef = null, ?float $lineGross = null, ?float $lineNet = null, ?array $metadata = null, ?int $position = null, ?string $productId = null, ?string $sku = null, ?float $taxRate = null, ?string $unit = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1631,10 +1949,9 @@ class Punchout extends Service
             '/v1/punchout/transfer-items'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['transfer_id'] = $transferId;
 
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
@@ -1655,6 +1972,7 @@ class Punchout extends Service
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
@@ -1663,6 +1981,7 @@ class Punchout extends Service
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
+        $apiParams['quantity'] = $quantity;
 
         if (!is_null($sku)) {
             $apiParams['sku'] = $sku;
@@ -1671,6 +1990,7 @@ class Punchout extends Service
         if (!is_null($taxRate)) {
             $apiParams['tax_rate'] = $taxRate;
         }
+        $apiParams['transfer_id'] = $transferId;
 
         if (!is_null($unit)) {
             $apiParams['unit'] = $unit;
@@ -1682,13 +2002,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1700,21 +2030,29 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/transfer-items/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1732,28 +2070,34 @@ class Punchout extends Service
             '/v1/punchout/transfers'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1778,10 +2122,11 @@ class Punchout extends Service
      * @param ?float $totalGross
      * @param ?float $totalNet
      * @param ?string $transferredAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutTransfersCreate(string $accountId, string $correlationKey, string $protocol, string $sessionId, ?string $cartId = null, ?string $contactId = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?int $itemCount = null, ?string $matchedAt = null, ?string $matchedOrderId = null, ?string $organizationId = null, ?array $payload = null, ?array $problems = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $targetUrl = null, ?float $totalGross = null, ?float $totalNet = null, ?string $transferredAt = null): array
+    public function punchoutTransfersCreate(string $accountId, string $correlationKey, string $protocol, string $sessionId, ?string $cartId = null, ?string $contactId = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?int $itemCount = null, ?string $matchedAt = null, ?string $matchedOrderId = null, ?string $organizationId = null, ?array $payload = null, ?array $problems = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $targetUrl = null, ?float $totalGross = null, ?float $totalNet = null, ?string $transferredAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1789,11 +2134,10 @@ class Punchout extends Service
             '/v1/punchout/transfers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['account_id'] = $accountId;
-        $apiParams['correlation_key'] = $correlationKey;
-        $apiParams['protocol'] = $protocol;
-        $apiParams['session_id'] = $sessionId;
 
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
@@ -1802,6 +2146,7 @@ class Punchout extends Service
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
+        $apiParams['correlation_key'] = $correlationKey;
 
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
@@ -1838,6 +2183,8 @@ class Punchout extends Service
         if (!is_null($problems)) {
             $apiParams['problems'] = $problems;
         }
+        $apiParams['protocol'] = $protocol;
+        $apiParams['session_id'] = $sessionId;
 
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
@@ -1865,13 +2212,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1883,21 +2240,29 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/transfers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1923,19 +2288,21 @@ class Punchout extends Service
      * @param ?float $totalGross
      * @param ?float $totalNet
      * @param ?string $transferredAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutTransfersUpdate(string $id, ?string $accountId = null, ?string $cartId = null, ?string $contactId = null, ?string $correlationKey = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?int $itemCount = null, ?string $matchedAt = null, ?string $matchedOrderId = null, ?string $organizationId = null, ?array $payload = null, ?array $problems = null, ?string $protocol = null, ?string $sessionId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $targetUrl = null, ?float $totalGross = null, ?float $totalNet = null, ?string $transferredAt = null): array
+    public function punchoutTransfersUpdate(string $id, ?string $accountId = null, ?string $cartId = null, ?string $contactId = null, ?string $correlationKey = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?int $itemCount = null, ?string $matchedAt = null, ?string $matchedOrderId = null, ?string $organizationId = null, ?array $payload = null, ?array $problems = null, ?string $protocol = null, ?string $sessionId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $targetUrl = null, ?float $totalGross = null, ?float $totalNet = null, ?string $transferredAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/punchout/transfers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
@@ -2023,13 +2390,23 @@ class Punchout extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2054,16 +2431,25 @@ class Punchout extends Service
             '/v1/punchout/vocabularies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2086,20 +2472,28 @@ class Punchout extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [(string) $name],
+            [\rawurlencode(Client::simpleValue($name, false, false))],
             '/v1/punchout/vocabularies/{name}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

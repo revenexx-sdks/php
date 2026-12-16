@@ -14,5 +14,6 @@ $punchout = new Punchout($client);
 
 $result = $punchout->punchoutSessionsReturn(
     psid: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

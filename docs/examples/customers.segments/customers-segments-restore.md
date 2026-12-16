@@ -13,5 +13,6 @@ $client = (new Client())
 $customersSegments = new CustomersSegments($client);
 
 $result = $customersSegments->customersSegmentsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

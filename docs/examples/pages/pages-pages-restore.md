@@ -13,5 +13,6 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesPagesRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

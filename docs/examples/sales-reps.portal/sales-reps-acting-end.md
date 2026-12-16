@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsPortal = new SalesRepsPortal($client);
 
 $result = $salesRepsPortal->salesRepsActingEnd(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

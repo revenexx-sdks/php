@@ -17,5 +17,6 @@ $result = $customersSegments->customersSegmentMembersUpdate(
     id: '',
     organizationId: '', // optional
     segmentId: '', // optional
-    source: SegmentMemberSource::MANUAL() // optional
+    source: SegmentMemberSource::MANUAL(), // optional
+    idempotencyKey: '' // optional
 );```

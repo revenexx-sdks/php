@@ -71,7 +71,8 @@ $result = $salesRepsCoverage->salesRepsAssignmentRolesCreate(
         'en' => 'Field sales'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-assignment-roles-defaults
@@ -93,7 +94,8 @@ $client = (new Client())
 $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentRolesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-assignment-roles-delete
@@ -115,7 +117,8 @@ $client = (new Client())
 $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentRolesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-assignment-roles-get
@@ -176,7 +179,8 @@ $result = $salesRepsCoverage->salesRepsAssignmentRolesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Field sales', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-assignments-list
@@ -230,7 +234,8 @@ $salesRepsCoverage = new SalesRepsCoverage($client);
 $result = $salesRepsCoverage->salesRepsAssignmentsCreate(
     organizationId: '',
     repCode: 'VK-04711',
-    role: 'field_sales' // optional
+    role: 'field_sales', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-assignments-delete
@@ -252,7 +257,8 @@ $client = (new Client())
 $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-assignments-get
@@ -297,7 +303,8 @@ $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentsUpdate(
     id: '',
-    role: 'field_sales' // optional
+    role: 'field_sales', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-assignments-make-primary
@@ -320,7 +327,8 @@ $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentsMakePrimary(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-vocabularies-list

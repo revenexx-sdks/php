@@ -18,5 +18,6 @@ $result = $orderlists->orderlistsToCart(
     cartId: '', // optional
     currency: '', // optional
     market: 'de', // optional
-    mode: OrderListCartMode::APPEND() // optional
+    mode: OrderListCartMode::APPEND(), // optional
+    idempotencyKey: '' // optional
 );```

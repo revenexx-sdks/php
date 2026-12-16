@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsActingFor = new SalesRepsActingFor($client);
 
 $result = $salesRepsActingFor->salesRepsImpersonationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

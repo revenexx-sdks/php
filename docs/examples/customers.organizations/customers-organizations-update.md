@@ -41,5 +41,8 @@ $result = $customersOrganizations->customersOrganizationsUpdate(
     ], // optional
     shippingAdvice: ShippingAdvice::PARTIAL(), // optional
     status: OrganizationStatus::ACTIVE(), // optional
-    vatId: 'DE123456789' // optional
+    vatId: 'DE123456789', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 );```

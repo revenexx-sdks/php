@@ -45,5 +45,6 @@ $result = $procurement->procurementPurchaseRequestItemsUpdate(
     type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
-    userData: [] // optional
+    userData: [], // optional
+    idempotencyKey: '' // optional
 );```

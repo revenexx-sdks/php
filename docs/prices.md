@@ -209,6 +209,11 @@ What it writes comes from settings, not from constants: the code is the tenant's
 
 Idempotent twice over — by that code, and by the existence of ANY default list. So calling it repeatedly is free, changing `default_price_list_code` later never produces a second list, and a tenant that has made some other list the default is left exactly as it is (the answer names that list under `existing`). It writes nothing else: it never demotes, never touches entries, and never repairs a list that is already there. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 POST https://api.revenexx.com/v1/prices/lists/trash/empty
@@ -456,7 +461,7 @@ POST https://api.revenexx.com/v1/prices/lists/{list_id}/entries/ladder
 | base_price | number | Price for ONE unit at the FIRST tier, in the list’s currency and on the list’s tax basis — a decimal amount in major units (19.90), never minor units/cents. |  |
 | discount_percent | number | Discount applied per tier, COMPOUNDED down the ladder rather than off the base price: 5 gives 19.90 / 18.91 / 17.96. Default 0. |  |
 | product_id | string | The item the ladder prices. |  |
-| quantities | array | Tier thresholds, ascending — an array of numbers or a comma-separated string ('1, 10, 50'). Duplicates are collapsed and the set is sorted. Default [1, 10, 50], at most 50 tiers. |  |
+| quantities | any | Tier thresholds, ascending — an array of numbers or a comma-separated string ('1, 10, 50'). Duplicates are collapsed and the set is sorted. Default [1, 10, 50], at most 50 tiers. |  |
 | replace | boolean | Default true: the item's existing entries in this list are removed first, so the ladder IS the ladder. false appends. |  |
 | rounding | string | Ending the computed prices snap to (nearest match). Omit to use the tenant's bulk_adjust_rounding setting. |  |
 | sku | string | The item the ladder prices (alternative to product_id). |  |

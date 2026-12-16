@@ -151,6 +151,11 @@ POST https://api.revenexx.com/v1/customers/segments/trash/empty
 
 ** Deletes every segment in the trash for good, oldest first and at most fifty per call, each checked on its own exactly like a second DELETE. A segment an active price list or promotion still names stays in the trash and is listed with the reason; the rest go. POST again while `more` is true. An administrator's right, never a buyer's. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 DELETE https://api.revenexx.com/v1/customers/segments/{id}

@@ -16,5 +16,6 @@ $prices = new Prices($client);
 $result = $prices->pricesEntriesBulk(
     listId: '',
     entries: [],
-    mode: PriceEntriesBulkMode::UPSERT() // optional
+    mode: PriceEntriesBulkMode::UPSERT(), // optional
+    idempotencyKey: '' // optional
 );```

@@ -84,7 +84,8 @@ $result = $shippingCarriers->shippingCarriersCreate(
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: ShippingCarrierStatus::ACTIVE(), // optional
-    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}' // optional
+    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-carriers-catalog
@@ -126,8 +127,9 @@ $client = (new Client())
 
 $shippingCarriers = new ShippingCarriers($client);
 
-$result = $shippingCarriers->shippingCarriersDefaults();
-```
+$result = $shippingCarriers->shippingCarriersDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## shipping-carriers-delete
 
@@ -148,7 +150,8 @@ $client = (new Client())
 $shippingCarriers = new ShippingCarriers($client);
 
 $result = $shippingCarriers->shippingCarriersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-carriers-get
@@ -229,7 +232,8 @@ $result = $shippingCarriers->shippingCarriersUpdate(
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: ShippingCarrierStatus::ACTIVE(), // optional
-    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}' // optional
+    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## shipping-tracking
@@ -254,5 +258,6 @@ $result = $shippingCarriers->shippingTracking(
     carrier: 'acme-parcel',
     country: 'DE', // optional
     postalCode: '12345', // optional
-    trackingCode: 'ACME000000001DE' // optional
+    trackingCode: 'ACME000000001DE', // optional
+    idempotencyKey: '' // optional
 );```

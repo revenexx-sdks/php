@@ -49,5 +49,6 @@ $result = $shippingCarriers->shippingCarriersCreate(
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: ShippingCarrierStatus::ACTIVE(), // optional
-    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}' // optional
+    trackingUrlTemplate: 'https://track.example.com/parcels/{tracking_code}', // optional
+    idempotencyKey: '' // optional
 );```

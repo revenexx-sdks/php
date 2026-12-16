@@ -16,6 +16,10 @@ final class ReviewsModerationTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->reviewsModeration = new ReviewsModeration($this->client);
     }
 
@@ -30,7 +34,7 @@ final class ReviewsModerationTest extends TestCase
             "waiting" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsModeration->reviewsModerationPublishPending(
@@ -46,7 +50,7 @@ final class ReviewsModerationTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsModeration->reviewsModerationPublish(
@@ -63,7 +67,7 @@ final class ReviewsModerationTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsModeration->reviewsModerationReject(
@@ -80,7 +84,7 @@ final class ReviewsModerationTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsModeration->reviewsModerationReply(
@@ -96,7 +100,7 @@ final class ReviewsModerationTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsModeration->reviewsModerationSummary(

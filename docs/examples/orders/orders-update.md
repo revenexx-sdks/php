@@ -74,5 +74,6 @@ $result = $orders->ordersUpdate(
         'campaign' => 'spring-catalogue',
         'requested_date' => '2026-03-17',
         'source' => 'webshop'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

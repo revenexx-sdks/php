@@ -14,5 +14,6 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPagesPurge(
     id: '',
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```

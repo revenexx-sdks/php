@@ -20,5 +20,6 @@ $result = $markets->marketsLocalesCreate(
     isDefault: true, // optional
     language: 'de', // optional
     position: 0, // optional
-    status: MarketsLocalesCreateStatus::ACTIVE() // optional
+    status: MarketsLocalesCreateStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```

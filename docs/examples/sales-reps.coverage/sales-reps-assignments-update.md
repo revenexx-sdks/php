@@ -14,5 +14,6 @@ $salesRepsCoverage = new SalesRepsCoverage($client);
 
 $result = $salesRepsCoverage->salesRepsAssignmentsUpdate(
     id: '',
-    role: 'field_sales' // optional
+    role: 'field_sales', // optional
+    idempotencyKey: '' // optional
 );```

@@ -15,5 +15,6 @@ $productsCategories = new ProductsCategories($client);
 $result = $productsCategories->productsCategoriesAssign(
     id: '',
     categoryId: '',
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```

@@ -47,89 +47,80 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [(string) $cartId],
+            [\rawurlencode(Client::simpleValue($cartId, false, false))],
             '/v1/carts/{cart_id}/items'
         );
 
-        $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-
+        $apiQuery = [];
         if (!is_null($id)) {
-            $apiParams['id'] = $id;
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
         }
-
         if (!is_null($type)) {
-            $apiParams['type'] = $type;
+            Client::appendQuery($apiQuery, 'type', $type, 'form', true, false);
         }
-
         if (!is_null($productId)) {
-            $apiParams['product_id'] = $productId;
+            Client::appendQuery($apiQuery, 'product_id', $productId, 'form', true, false);
         }
-
         if (!is_null($sku)) {
-            $apiParams['sku'] = $sku;
+            Client::appendQuery($apiQuery, 'sku', $sku, 'form', true, false);
         }
-
         if (!is_null($name)) {
-            $apiParams['name'] = $name;
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
         }
-
         if (!is_null($quantity)) {
-            $apiParams['quantity'] = $quantity;
+            Client::appendQuery($apiQuery, 'quantity', $quantity, 'form', true, false);
         }
-
         if (!is_null($unit)) {
-            $apiParams['unit'] = $unit;
+            Client::appendQuery($apiQuery, 'unit', $unit, 'form', true, false);
         }
-
         if (!is_null($unitPrice)) {
-            $apiParams['unit_price'] = $unitPrice;
+            Client::appendQuery($apiQuery, 'unit_price', $unitPrice, 'form', true, false);
         }
-
         if (!is_null($taxRate)) {
-            $apiParams['tax_rate'] = $taxRate;
+            Client::appendQuery($apiQuery, 'tax_rate', $taxRate, 'form', true, false);
         }
-
         if (!is_null($lineTotal)) {
-            $apiParams['line_total'] = $lineTotal;
+            Client::appendQuery($apiQuery, 'line_total', $lineTotal, 'form', true, false);
         }
-
         if (!is_null($position)) {
-            $apiParams['position'] = $position;
+            Client::appendQuery($apiQuery, 'position', $position, 'form', true, false);
         }
-
         if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
         }
-
         if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
         }
-
         if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
         }
-
         if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
         }
-
         if (!is_null($order)) {
-            $apiParams['order'] = $order;
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($sessionKey)) {
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
         }
 
-        if (!is_null($sessionKey)) {
-            $apiParams['session_key'] = $sessionKey;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -164,23 +155,24 @@ class CartsItems extends Service
      * @param ?CartItemType $type
      * @param ?string $unit
      * @param ?float $unitPrice
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsCreate(string $cartId, ?string $sessionKey = null, ?array $configuration = null, ?string $currency = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $snapshot = null, ?float $taxRate = null, ?CartItemType $type = null, ?string $unit = null, ?float $unitPrice = null): array
+    public function cartsItemsCreate(string $cartId, ?string $sessionKey = null, ?array $configuration = null, ?string $currency = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $snapshot = null, ?float $taxRate = null, ?CartItemType $type = null, ?string $unit = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [(string) $cartId],
+            [\rawurlencode(Client::simpleValue($cartId, false, false))],
             '/v1/carts/{cart_id}/items'
         );
 
-        $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-
+        $apiQuery = [];
         if (!is_null($sessionKey)) {
-            $apiParams['session_key'] = $sessionKey;
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
         }
+
+        $apiParams = [];
         $apiParams['configuration'] = $configuration;
         $apiParams['currency'] = $currency;
         $apiParams['metadata'] = $metadata;
@@ -189,10 +181,7 @@ class CartsItems extends Service
         $apiParams['product_id'] = $productId;
         $apiParams['quantity'] = $quantity;
         $apiParams['sku'] = $sku;
-
-        if (!is_null($snapshot)) {
-            $apiParams['snapshot'] = $snapshot;
-        }
+        $apiParams['snapshot'] = $snapshot;
         $apiParams['tax_rate'] = $taxRate;
 
         if (!is_null($type)) {
@@ -203,13 +192,23 @@ class CartsItems extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -226,34 +225,45 @@ class CartsItems extends Service
      * @param string $cartId
      * @param array $items
      * @param ?string $sessionKey
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsReplace(string $cartId, array $items, ?string $sessionKey = null): array
+    public function cartsItemsReplace(string $cartId, array $items, ?string $sessionKey = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [(string) $cartId],
+            [\rawurlencode(Client::simpleValue($cartId, false, false))],
             '/v1/carts/{cart_id}/items'
         );
 
-        $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-        $apiParams['items'] = $items;
-
+        $apiQuery = [];
         if (!is_null($sessionKey)) {
-            $apiParams['session_key'] = $sessionKey;
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
         }
+
+        $apiParams = [];
+        $apiParams['items'] = $items;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -279,23 +289,24 @@ class CartsItems extends Service
      * @param ?string $sku
      * @param ?float $taxRate
      * @param ?float $unitPrice
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsPriced(string $cartId, ?string $sessionKey = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?float $taxRate = null, ?float $unitPrice = null): array
+    public function cartsItemsPriced(string $cartId, ?string $sessionKey = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?float $taxRate = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}'],
-            [(string) $cartId],
+            [\rawurlencode(Client::simpleValue($cartId, false, false))],
             '/v1/carts/{cart_id}/items/priced'
         );
 
-        $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-
+        $apiQuery = [];
         if (!is_null($sessionKey)) {
-            $apiParams['session_key'] = $sessionKey;
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
         }
+
+        $apiParams = [];
         $apiParams['product_id'] = $productId;
         $apiParams['quantity'] = $quantity;
         $apiParams['sku'] = $sku;
@@ -304,13 +315,23 @@ class CartsItems extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -326,33 +347,43 @@ class CartsItems extends Service
      * @param string $cartId
      * @param string $id
      * @param ?string $sessionKey
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsDelete(string $cartId, string $id, ?string $sessionKey = null): array
+    public function cartsItemsDelete(string $cartId, string $id, ?string $sessionKey = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}', '{id}'],
-            [(string) $cartId, (string) $id],
+            [\rawurlencode(Client::simpleValue($cartId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/carts/{cart_id}/items/{id}'
         );
 
-        $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($sessionKey)) {
-            $apiParams['session_key'] = $sessionKey;
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -377,26 +408,32 @@ class CartsItems extends Service
     {
         $apiPath = str_replace(
             ['{cart_id}', '{id}'],
-            [(string) $cartId, (string) $id],
+            [\rawurlencode(Client::simpleValue($cartId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/carts/{cart_id}/items/{id}'
         );
 
-        $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($sessionKey)) {
-            $apiParams['session_key'] = $sessionKey;
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -428,24 +465,24 @@ class CartsItems extends Service
      * @param ?CartItemType $type
      * @param ?string $unit
      * @param ?float $unitPrice
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsUpdate(string $cartId, string $id, ?string $sessionKey = null, ?array $configuration = null, ?string $currency = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $snapshot = null, ?float $taxRate = null, ?CartItemType $type = null, ?string $unit = null, ?float $unitPrice = null): array
+    public function cartsItemsUpdate(string $cartId, string $id, ?string $sessionKey = null, ?array $configuration = null, ?string $currency = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $snapshot = null, ?float $taxRate = null, ?CartItemType $type = null, ?string $unit = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}', '{id}'],
-            [(string) $cartId, (string) $id],
+            [\rawurlencode(Client::simpleValue($cartId, false, false)), \rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/carts/{cart_id}/items/{id}'
         );
 
-        $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($sessionKey)) {
-            $apiParams['session_key'] = $sessionKey;
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
         }
+
+        $apiParams = [];
         $apiParams['configuration'] = $configuration;
         $apiParams['currency'] = $currency;
         $apiParams['metadata'] = $metadata;
@@ -454,10 +491,7 @@ class CartsItems extends Service
         $apiParams['product_id'] = $productId;
         $apiParams['quantity'] = $quantity;
         $apiParams['sku'] = $sku;
-
-        if (!is_null($snapshot)) {
-            $apiParams['snapshot'] = $snapshot;
-        }
+        $apiParams['snapshot'] = $snapshot;
         $apiParams['tax_rate'] = $taxRate;
 
         if (!is_null($type)) {
@@ -468,12 +502,22 @@ class CartsItems extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

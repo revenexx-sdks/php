@@ -14,5 +14,6 @@ $shippingMethods = new ShippingMethods($client);
 
 $result = $shippingMethods->shippingTiersDelete(
     methodId: '',
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

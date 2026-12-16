@@ -14,5 +14,6 @@ $customersRoles = new CustomersRoles($client);
 
 $result = $customersRoles->customersRolesPermissionsReplace(
     key: 'buyer',
-    permissions: []
+    permissions: [],
+    idempotencyKey: '' // optional
 );```

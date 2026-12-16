@@ -109,7 +109,8 @@ $result = $documentsRegister->documentsDocumentsCreate(
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     storageAssetId: 'ast_8f2b1c4d9e', // optional
     totalAmount: 1284.5, // optional
-    visibility: DocumentVisibility::CUSTOMER() // optional
+    visibility: DocumentVisibility::CUSTOMER(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## documents-documents-empty-trash
@@ -131,7 +132,8 @@ $client = (new Client())
 $documentsRegister = new DocumentsRegister($client);
 
 $result = $documentsRegister->documentsDocumentsEmptyTrash(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## documents-documents-purge
@@ -153,7 +155,8 @@ $client = (new Client())
 $documentsRegister = new DocumentsRegister($client);
 
 $result = $documentsRegister->documentsDocumentsPurge(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## documents-documents-delete
@@ -175,7 +178,8 @@ $client = (new Client())
 $documentsRegister = new DocumentsRegister($client);
 
 $result = $documentsRegister->documentsDocumentsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## documents-documents-get
@@ -254,7 +258,8 @@ $result = $documentsRegister->documentsDocumentsUpdate(
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     storageAssetId: 'ast_8f2b1c4d9e', // optional
     totalAmount: 1284.5, // optional
-    visibility: DocumentVisibility::CUSTOMER() // optional
+    visibility: DocumentVisibility::CUSTOMER(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## documents-documents-link
@@ -276,7 +281,8 @@ $client = (new Client())
 $documentsRegister = new DocumentsRegister($client);
 
 $result = $documentsRegister->documentsDocumentsLink(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## documents-documents-restore
@@ -298,5 +304,6 @@ $client = (new Client())
 $documentsRegister = new DocumentsRegister($client);
 
 $result = $documentsRegister->documentsDocumentsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

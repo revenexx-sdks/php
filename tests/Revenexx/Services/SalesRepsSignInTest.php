@@ -17,6 +17,10 @@ final class SalesRepsSignInTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->salesRepsSignIn = new SalesRepsSignIn($this->client);
     }
 
@@ -26,7 +30,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthApprovalsRead(
@@ -41,7 +45,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthApprovalsAnswer(
@@ -58,7 +62,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthEnrol(
@@ -74,7 +78,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthInvitationAccept(
@@ -91,7 +95,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthLogin(
@@ -108,7 +112,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthLogout(
@@ -125,7 +129,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMagicLinkRequest(
@@ -141,7 +145,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMagicLinkConfirm(
@@ -158,7 +162,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMe(
@@ -175,7 +179,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMfaApprovalRequest(
@@ -191,7 +195,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMfaApprovalConfirm(
@@ -208,7 +212,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMfaAuthenticatorDelete(
@@ -223,7 +227,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMfaAuthenticatorCreate(
@@ -238,7 +242,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMfaAuthenticatorConfirm(
@@ -254,7 +258,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMfaChallengeRequest(
@@ -270,7 +274,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthMfaChallengeConfirm(
@@ -288,7 +292,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthOtpRequest(
@@ -304,7 +308,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthOtpConfirm(
@@ -321,7 +325,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthRecoveryRequest(
@@ -337,7 +341,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsAuthRecoveryConfirm(
@@ -355,7 +359,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsRepsIdentity(
@@ -371,7 +375,7 @@ final class SalesRepsSignInTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsSignIn->salesRepsRepsInvite(

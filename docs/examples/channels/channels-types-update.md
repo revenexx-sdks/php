@@ -28,5 +28,6 @@ $result = $channels->channelsTypesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Product feed', // optional
-    tone: ChannelTypeTone::NEUTRAL() // optional
+    tone: ChannelTypeTone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

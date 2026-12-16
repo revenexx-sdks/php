@@ -13,5 +13,6 @@ $client = (new Client())
 $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsContactsLinkRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -4,6 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PagesSeedMode;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,5 +20,7 @@ $result = $pages->pagesSeed(
     menus: [], // optional
     mode: PagesSeedMode::FILL(), // optional
     pages: [], // optional
-    settings: [] // optional
+    settings: [], // optional
+    site: PageSite::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```

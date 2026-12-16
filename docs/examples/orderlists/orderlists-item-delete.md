@@ -13,5 +13,6 @@ $client = (new Client())
 $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsItemDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

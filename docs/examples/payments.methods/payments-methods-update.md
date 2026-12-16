@@ -44,5 +44,6 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     providerMethod: 'card', // optional
     segments: [
         'rechnungskauf'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

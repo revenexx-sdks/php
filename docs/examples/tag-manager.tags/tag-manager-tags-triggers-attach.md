@@ -14,5 +14,6 @@ $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerTagsTriggersAttach(
     id: '',
-    triggerId: ''
+    triggerId: '',
+    idempotencyKey: '' // optional
 );```

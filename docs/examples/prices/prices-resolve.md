@@ -22,5 +22,6 @@ $result = $prices->pricesResolve(
     organizationId: '', // optional
     segmentCodes: [
         'wholesale'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

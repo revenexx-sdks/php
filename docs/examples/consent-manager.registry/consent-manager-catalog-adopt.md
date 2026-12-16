@@ -17,5 +17,6 @@ $result = $consentManagerRegistry->consentManagerCatalogAdopt(
     purposes: [
         'statistics'
     ], // optional
-    refresh: true // optional
+    refresh: true, // optional
+    idempotencyKey: '' // optional
 );```

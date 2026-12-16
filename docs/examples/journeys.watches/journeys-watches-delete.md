@@ -13,5 +13,6 @@ $client = (new Client())
 $journeysWatches = new JourneysWatches($client);
 
 $result = $journeysWatches->journeysWatchesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

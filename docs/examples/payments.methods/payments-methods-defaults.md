@@ -12,5 +12,6 @@ $client = (new Client())
 
 $paymentsMethods = new PaymentsMethods($client);
 
-$result = $paymentsMethods->paymentsMethodsDefaults();
-```
+$result = $paymentsMethods->paymentsMethodsDefaults(
+    idempotencyKey: '' // optional
+);```

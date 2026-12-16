@@ -128,7 +128,8 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerContainerPublish(
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-container-recheck
@@ -150,7 +151,8 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerContainerRecheck(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-container-rollback
@@ -172,7 +174,8 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerContainerRollback(
-    version: 1
+    version: 1,
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-container-status
@@ -215,7 +218,8 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerContainerValidate(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-preview-create
@@ -237,5 +241,6 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerPreviewCreate(
-    ttlMinutes: 1 // optional
+    ttlMinutes: 1, // optional
+    idempotencyKey: '' // optional
 );```

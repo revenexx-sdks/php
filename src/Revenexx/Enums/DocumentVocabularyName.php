@@ -7,6 +7,7 @@ use JsonSerializable;
 class DocumentVocabularyName implements JsonSerializable
 {
     private static DocumentVocabularyName $KINDS;
+    private static DocumentVocabularyName $MATERIALCATEGORIES;
     private static DocumentVocabularyName $VISIBILITIES;
 
     private string $value;
@@ -18,7 +19,7 @@ class DocumentVocabularyName implements JsonSerializable
 
     public function __toString(): string
     {
-        return $this->value;
+        return (string) $this->value;
     }
 
     public function jsonSerialize(): string
@@ -32,6 +33,13 @@ class DocumentVocabularyName implements JsonSerializable
             self::$KINDS = new DocumentVocabularyName('kinds');
         }
         return self::$KINDS;
+    }
+    public static function MATERIALCATEGORIES(): DocumentVocabularyName
+    {
+        if (!isset(self::$MATERIALCATEGORIES)) {
+            self::$MATERIALCATEGORIES = new DocumentVocabularyName('material-categories');
+        }
+        return self::$MATERIALCATEGORIES;
     }
     public static function VISIBILITIES(): DocumentVocabularyName
     {

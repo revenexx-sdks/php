@@ -20,5 +20,6 @@ $result = $marketingConsentsEvidence->marketingConsentsImportsCreate(
     rows: [],
     subscriptionType: 'newsletter',
     channel: AudiencesRulesCreateChannel::EMAIL(), // optional
-    fileRef: 'newsletter-export-2026-09.csv' // optional
+    fileRef: 'newsletter-export-2026-09.csv', // optional
+    idempotencyKey: '' // optional
 );```

@@ -41,60 +41,58 @@ class AdsRules extends Service
             '/v1/ads/conversion-rules'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($adAccountId)) {
+            Client::appendQuery($apiQuery, 'ad_account_id', $adAccountId, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($event)) {
+            Client::appendQuery($apiQuery, 'event', $event, 'form', true, false);
+        }
+        if (!is_null($valueSource)) {
+            Client::appendQuery($apiQuery, 'value_source', $valueSource, 'form', true, false);
+        }
+        if (!is_null($externalConversionRef)) {
+            Client::appendQuery($apiQuery, 'external_conversion_ref', $externalConversionRef, 'form', true, false);
+        }
+        if (!is_null($consentPurpose)) {
+            Client::appendQuery($apiQuery, 'consent_purpose', $consentPurpose, 'form', true, false);
+        }
+        if (!is_null($active)) {
+            Client::appendQuery($apiQuery, 'active', $active, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($adAccountId)) {
-            $apiParams['ad_account_id'] = $adAccountId;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($event)) {
-            $apiParams['event'] = $event;
-        }
-
-        if (!is_null($valueSource)) {
-            $apiParams['value_source'] = $valueSource;
-        }
-
-        if (!is_null($externalConversionRef)) {
-            $apiParams['external_conversion_ref'] = $externalConversionRef;
-        }
-
-        if (!is_null($consentPurpose)) {
-            $apiParams['consent_purpose'] = $consentPurpose;
-        }
-
-        if (!is_null($active)) {
-            $apiParams['active'] = $active;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -107,10 +105,11 @@ class AdsRules extends Service
      * @param ?float $fixedValue
      * @param ?mixed $metadata
      * @param ?ValueSource $valueSource
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsRulesCreate(string $adAccountId, Event $event, string $name, ?bool $active = null, ?string $consentPurpose = null, ?string $externalConversionRef = null, ?float $fixedValue = null, mixed $metadata = null, ?ValueSource $valueSource = null): array
+    public function adsRulesCreate(string $adAccountId, Event $event, string $name, ?bool $active = null, ?string $consentPurpose = null, ?string $externalConversionRef = null, ?float $fixedValue = null, mixed $metadata = null, ?ValueSource $valueSource = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -118,24 +117,26 @@ class AdsRules extends Service
             '/v1/ads/conversion-rules'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['ad_account_id'] = $adAccountId;
-        $apiParams['event'] = $event;
-        $apiParams['name'] = $name;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
+        $apiParams['ad_account_id'] = $adAccountId;
 
         if (!is_null($consentPurpose)) {
             $apiParams['consent_purpose'] = $consentPurpose;
         }
+        $apiParams['event'] = $event;
         $apiParams['external_conversion_ref'] = $externalConversionRef;
         $apiParams['fixed_value'] = $fixedValue;
 
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($valueSource)) {
             $apiParams['value_source'] = $valueSource;
@@ -143,39 +144,61 @@ class AdsRules extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsRulesDelete(string $id): array
+    public function adsRulesDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/conversion-rules/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -187,21 +210,29 @@ class AdsRules extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/conversion-rules/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -215,19 +246,21 @@ class AdsRules extends Service
      * @param ?mixed $metadata
      * @param ?string $name
      * @param ?ValueSource $valueSource
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsRulesUpdate(string $id, ?bool $active = null, ?string $adAccountId = null, ?string $consentPurpose = null, ?Event $event = null, ?string $externalConversionRef = null, ?float $fixedValue = null, mixed $metadata = null, ?string $name = null, ?ValueSource $valueSource = null): array
+    public function adsRulesUpdate(string $id, ?bool $active = null, ?string $adAccountId = null, ?string $consentPurpose = null, ?Event $event = null, ?string $externalConversionRef = null, ?float $fixedValue = null, mixed $metadata = null, ?string $name = null, ?ValueSource $valueSource = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/conversion-rules/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -261,12 +294,22 @@ class AdsRules extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -15,5 +15,6 @@ $quotesAcceptance = new QuotesAcceptance($client);
 $result = $quotesAcceptance->quotesAcceptanceOrdered(
     id: '',
     orderId: '',
-    itemIds: [] // optional
+    itemIds: [], // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementPurchaseRequestsOrder(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

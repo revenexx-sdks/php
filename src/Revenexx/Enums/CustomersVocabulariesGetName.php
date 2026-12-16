@@ -12,7 +12,9 @@ class CustomersVocabulariesGetName implements JsonSerializable
     private static CustomersVocabulariesGetName $CONTACTPOINTKINDS;
     private static CustomersVocabulariesGetName $CONTACTSTATUSES;
     private static CustomersVocabulariesGetName $CREDITLIMITMODES;
+    private static CustomersVocabulariesGetName $CUSTOMERGROUPS;
     private static CustomersVocabulariesGetName $LEADSOURCES;
+    private static CustomersVocabulariesGetName $LEGALFORMS;
     private static CustomersVocabulariesGetName $LIFECYCLESTAGES;
     private static CustomersVocabulariesGetName $LOCALES;
     private static CustomersVocabulariesGetName $ORDERAPPROVALMODES;
@@ -36,7 +38,7 @@ class CustomersVocabulariesGetName implements JsonSerializable
 
     public function __toString(): string
     {
-        return $this->value;
+        return (string) $this->value;
     }
 
     public function jsonSerialize(): string
@@ -86,12 +88,26 @@ class CustomersVocabulariesGetName implements JsonSerializable
         }
         return self::$CREDITLIMITMODES;
     }
+    public static function CUSTOMERGROUPS(): CustomersVocabulariesGetName
+    {
+        if (!isset(self::$CUSTOMERGROUPS)) {
+            self::$CUSTOMERGROUPS = new CustomersVocabulariesGetName('customer-groups');
+        }
+        return self::$CUSTOMERGROUPS;
+    }
     public static function LEADSOURCES(): CustomersVocabulariesGetName
     {
         if (!isset(self::$LEADSOURCES)) {
             self::$LEADSOURCES = new CustomersVocabulariesGetName('lead-sources');
         }
         return self::$LEADSOURCES;
+    }
+    public static function LEGALFORMS(): CustomersVocabulariesGetName
+    {
+        if (!isset(self::$LEGALFORMS)) {
+            self::$LEGALFORMS = new CustomersVocabulariesGetName('legal-forms');
+        }
+        return self::$LEGALFORMS;
     }
     public static function LIFECYCLESTAGES(): CustomersVocabulariesGetName
     {

@@ -22,6 +22,10 @@ final class CampaignsCampaignsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->campaignsCampaigns = new CampaignsCampaigns($this->client);
     }
 
@@ -31,7 +35,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsList(
@@ -46,7 +50,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsCreate(
@@ -62,7 +66,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsEmptyTrash(
@@ -80,7 +84,7 @@ final class CampaignsCampaignsTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsPurge(
@@ -96,7 +100,7 @@ final class CampaignsCampaignsTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsDelete(
@@ -112,7 +116,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsGet(
@@ -128,7 +132,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsUpdate(
@@ -144,7 +148,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsAttach(
@@ -160,7 +164,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsCollect(
@@ -177,7 +181,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsDetach(
@@ -196,7 +200,7 @@ final class CampaignsCampaignsTest extends TestCase
             "utm" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsLinks(
@@ -219,7 +223,7 @@ final class CampaignsCampaignsTest extends TestCase
             "model" => "first_touch");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsPerformance(
@@ -235,7 +239,7 @@ final class CampaignsCampaignsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsRestore(
@@ -255,7 +259,7 @@ final class CampaignsCampaignsTest extends TestCase
             "view" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsResults(
@@ -276,7 +280,7 @@ final class CampaignsCampaignsTest extends TestCase
             "steps" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsWorkspace(
@@ -295,7 +299,7 @@ final class CampaignsCampaignsTest extends TestCase
             "upcoming" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->campaignsCampaigns->campaignsCampaignsSummary(

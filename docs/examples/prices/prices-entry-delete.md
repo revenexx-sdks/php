@@ -13,5 +13,6 @@ $client = (new Client())
 $prices = new Prices($client);
 
 $result = $prices->pricesEntryDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

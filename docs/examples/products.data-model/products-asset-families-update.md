@@ -28,5 +28,6 @@ $result = $productsDataModel->productsAssetFamiliesUpdate(
         'pattern' => '{sku}_{index}',
         'source' => 'sku',
         'target_attribute' => 'images'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

@@ -28,5 +28,6 @@ $result = $customersValueLists->customersPaymentTermsCreate(
         'en' => 'Net 30 days'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

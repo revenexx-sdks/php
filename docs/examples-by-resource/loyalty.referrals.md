@@ -72,7 +72,8 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsCodesDeactivate(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-referrals-list
@@ -129,7 +130,8 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsClaim(
     code: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-referrals-get
@@ -174,7 +176,8 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsReject(
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-referrals-reward
@@ -197,5 +200,6 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsReward(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

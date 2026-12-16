@@ -16,6 +16,10 @@ final class PromotionsRedemptionsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->promotionsRedemptions = new PromotionsRedemptions($this->client);
     }
 
@@ -25,7 +29,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsCommit(
@@ -41,7 +45,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsSweep(
@@ -56,7 +60,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsList(
@@ -71,7 +75,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsGet(
@@ -87,7 +91,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsRelease(
@@ -102,7 +106,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsReserve(
@@ -118,7 +122,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsReturns(
@@ -134,7 +138,7 @@ final class PromotionsRedemptionsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsRedemptions->promotionsRedemptionsRevenue(

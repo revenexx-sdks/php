@@ -102,7 +102,7 @@ GET https://api.revenexx.com/v1/customers/contacts
 POST https://api.revenexx.com/v1/customers/contacts
 ```
 
-** A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. Creates the person and their platform login together, so a contact that exists can always sign in. `role` names one of this tenant's own roles and decides what they may do; `registration_status` may only be set to `pending` or `approved` here, because a rejection has to carry a reason and that is the reject route's job. Two rows of this tenant may not share `email`, `external_user_id` (while external_user_id IS NOT NULL), `external_id` (while external_id IS NOT NULL) or `username` (while username IS NOT NULL). **
+** A contact is a PERSON, and the unit that logs in: one platform user, one email address, one role held inside its organization. A contact without an organization is a standalone buyer rather than an error, and two people at the same company are two contacts sharing an `organization_id`. Creates the person and their platform login together, so a contact that exists can always sign in. `role` names one of this tenant's own roles and decides what they may do; `registration_status` may only be set to `pending` or `approved` here, because a rejection has to carry a reason and that is the reject route's job. Two rows of this tenant may not share `email`, `external_user_id` (while external_user_id IS NOT NULL), `external_id` (while external_id IS NOT NULL) or `username` (while username IS NOT NULL). A SALES USER creates a person at a company in their data scope for `revenexx.customers.contacts.manage` (another company is a 404), or a lead without a company under `revenexx.customers.leads.manage`: such a person starts at the stage `lead` when none is named, may not be a `customer`, and has no login. A person at a stage short of `customer` is owned by the sales user; another `owner_id` is refused. They may send the person's name, email, username, phone, job title, salutation, role, locale, `is_primary` and the pipeline fields; a registration status, an invitation, the access status, the approval limit, the consent flag, the settings, the metadata and the source keys are refused. No invitation is sent. **
 
 ### Parameters
 
@@ -131,6 +131,11 @@ POST https://api.revenexx.com/v1/customers/contacts/trash/empty
 ```
 
 ** Deletes every contact in the trash for good, oldest first and at most fifty per call, each checked on its own exactly like a second DELETE. A contact something still blocks stays in the trash and is listed with the reason; the rest go. POST again while `more` is true. An administrator's right, never a buyer's. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
 
 
 ```http request
@@ -345,6 +350,26 @@ POST https://api.revenexx.com/v1/customers/contacts/{id}/restore
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The contact to restore. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/customers/my/preferences
+```
+
+** The order preferences of the buyer the session belongs to: whether every order needs a reference, what happens to missing stock, the default order list, Quick Checkout, how the listing looks and which mails they want. Personal, not the company's: a colleague keeps their own. A buyer who never saved any is answered an empty object, and the storefront applies its own defaults. **
+
+
+```http request
+PUT https://api.revenexx.com/v1/customers/my/preferences
+```
+
+** Replaces the whole set: a key left out is a preference the buyer no longer holds. Stored on the buyer's own contact, so the same preferences are there on every device they sign in on. Checked against the declared shape before anything is written. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| preferences | object | The buyer's own order preferences. Every key is optional: a key left out is one the buyer never chose, and the storefront applies its own default. |  |
 
 
 ```http request

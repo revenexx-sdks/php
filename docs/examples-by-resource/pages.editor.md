@@ -45,7 +45,8 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorTranslate(
     actor: [], // optional
-    items: [] // optional
+    items: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-user-settings-get
@@ -89,7 +90,8 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorUserSettingsPut(
     actor: [], // optional
-    settings: [] // optional
+    settings: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-history
@@ -114,7 +116,8 @@ $result = $pagesEditor->pagesEditorHistory(
     pageId: '',
     index: 1,
     actor: [], // optional
-    langcode: 'de' // optional
+    langcode: 'de', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-last-changed
@@ -162,7 +165,8 @@ $result = $pagesEditor->pagesEditorMutationStatus(
     enabled: true,
     index: 1,
     actor: [], // optional
-    langcode: 'de' // optional
+    langcode: 'de', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-mutate
@@ -188,7 +192,8 @@ $result = $pagesEditor->pagesEditorMutate(
     plugin: 'add',
     actor: [], // optional
     langcode: 'de', // optional
-    payload: [] // optional
+    payload: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-preview-grant
@@ -212,7 +217,8 @@ $pagesEditor = new PagesEditor($client);
 $result = $pagesEditor->pagesEditorPreviewGrant(
     pageId: '',
     actor: [], // optional
-    ttlHours: 1 // optional
+    ttlHours: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-publish
@@ -237,7 +243,9 @@ $result = $pagesEditor->pagesEditorPublish(
     pageId: '',
     actor: [], // optional
     force: true, // optional
-    label: 'Autumn campaign' // optional
+    label: 'Autumn campaign', // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-revert
@@ -259,7 +267,8 @@ $client = (new Client())
 $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorRevert(
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-schedule
@@ -283,7 +292,8 @@ $pagesEditor = new PagesEditor($client);
 $result = $pagesEditor->pagesEditorSchedule(
     pageId: '',
     scheduledAt: '2026-01-01T12:00:00Z',
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-state
@@ -329,7 +339,8 @@ $client = (new Client())
 $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorTakeOwnership(
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-templates-create
@@ -358,7 +369,8 @@ $result = $pagesEditor->pagesEditorTemplatesCreate(
     description: 'Full-width hero followed by a two-column teaser row.', // optional
     fieldName: 'content', // optional
     isDefault: true, // optional
-    pageBundle: 'standard' // optional
+    pageBundle: 'standard', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-unschedule
@@ -380,5 +392,6 @@ $client = (new Client())
 $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorUnschedule(
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 );```

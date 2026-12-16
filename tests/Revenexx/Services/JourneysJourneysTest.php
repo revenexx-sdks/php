@@ -18,6 +18,10 @@ final class JourneysJourneysTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->journeysJourneys = new JourneysJourneys($this->client);
     }
 
@@ -27,7 +31,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysList(
@@ -42,7 +46,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysCreate(
@@ -58,7 +62,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysEmptyTrash(
@@ -76,7 +80,7 @@ final class JourneysJourneysTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysPurge(
@@ -92,7 +96,7 @@ final class JourneysJourneysTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysDelete(
@@ -108,7 +112,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysGet(
@@ -124,7 +128,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysUpdate(
@@ -140,7 +144,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysArchive(
@@ -157,7 +161,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysEnrol(
@@ -173,7 +177,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysGraph(
@@ -189,7 +193,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysSaveGraph(
@@ -206,7 +210,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysPause(
@@ -223,7 +227,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysPublish(
@@ -245,7 +249,7 @@ final class JourneysJourneysTest extends TestCase
             "totals" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysReport(
@@ -261,7 +265,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysRestore(
@@ -277,7 +281,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysResume(
@@ -296,7 +300,7 @@ final class JourneysJourneysTest extends TestCase
             "processed" => 1);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysRun(
@@ -313,7 +317,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysStory(
@@ -331,7 +335,7 @@ final class JourneysJourneysTest extends TestCase
             "journey_id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysTimeline(
@@ -347,7 +351,7 @@ final class JourneysJourneysTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->journeysJourneys->journeysJourneysSummary(

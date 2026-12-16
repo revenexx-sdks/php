@@ -17,6 +17,10 @@ final class ProductsDataModelTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->productsDataModel = new ProductsDataModel($this->client);
     }
 
@@ -26,7 +30,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssetFamiliesList(
@@ -41,7 +45,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssetFamiliesCreate(
@@ -57,7 +61,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssetFamiliesDelete(
@@ -73,7 +77,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssetFamiliesGet(
@@ -89,7 +93,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssetFamiliesUpdate(
@@ -105,7 +109,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssociationTypesList(
@@ -120,7 +124,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssociationTypesCreate(
@@ -136,7 +140,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssociationTypesDelete(
@@ -152,7 +156,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssociationTypesGet(
@@ -168,7 +172,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAssociationTypesUpdate(
@@ -184,7 +188,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeSchema(
@@ -199,7 +203,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeTypesList(
@@ -214,7 +218,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeGroupsList(
@@ -229,7 +233,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeGroupsCreate(
@@ -245,7 +249,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeGroupsDelete(
@@ -261,7 +265,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeGroupsGet(
@@ -277,7 +281,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeGroupsUpdate(
@@ -293,7 +297,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeOptionsList(
@@ -308,7 +312,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeOptionsCreate(
@@ -325,7 +329,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeOptionsDelete(
@@ -341,7 +345,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeOptionsGet(
@@ -357,7 +361,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributeOptionsUpdate(
@@ -373,7 +377,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributesList(
@@ -388,7 +392,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributesCreate(
@@ -405,7 +409,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributesDelete(
@@ -421,7 +425,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributesGet(
@@ -437,7 +441,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsAttributesUpdate(
@@ -453,7 +457,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsClassFamilyRulesList(
@@ -468,7 +472,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsClassFamilyRulesCreate(
@@ -486,7 +490,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsClassFamilyRulesDelete(
@@ -502,7 +506,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsClassFamilyRulesGet(
@@ -518,7 +522,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsClassFamilyRulesUpdate(
@@ -534,7 +538,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsDefaultsRun(
@@ -550,7 +554,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesList(
@@ -565,7 +569,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesCreate(
@@ -581,7 +585,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesDelete(
@@ -597,7 +601,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesGet(
@@ -613,7 +617,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesUpdate(
@@ -629,7 +633,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesCompleteness(
@@ -645,7 +649,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesGroupSuggestions(
@@ -661,7 +665,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesGroupSuggestionsApply(
@@ -677,7 +681,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamiliesHighlightOptions(
@@ -693,7 +697,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyAttributesList(
@@ -708,7 +712,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyAttributesCreate(
@@ -725,7 +729,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyAttributesDelete(
@@ -741,7 +745,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyAttributesGet(
@@ -757,7 +761,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyAttributesUpdate(
@@ -773,7 +777,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyVariantsList(
@@ -788,7 +792,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyVariantsCreate(
@@ -805,7 +809,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyVariantsDelete(
@@ -821,7 +825,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyVariantsGet(
@@ -837,7 +841,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsFamilyVariantsUpdate(
@@ -853,7 +857,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsMeasurementFamiliesList(
@@ -868,7 +872,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsMeasurementFamiliesCreate(
@@ -885,7 +889,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsMeasurementFamiliesDelete(
@@ -901,7 +905,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsMeasurementFamiliesGet(
@@ -917,7 +921,7 @@ final class ProductsDataModelTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->productsDataModel->productsMeasurementFamiliesUpdate(

@@ -19,7 +19,8 @@ $client = (new Client())
 $salesRepsPortal = new SalesRepsPortal($client);
 
 $result = $salesRepsPortal->salesRepsActingEnd(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-my-acting-leave
@@ -40,8 +41,9 @@ $client = (new Client())
 
 $salesRepsPortal = new SalesRepsPortal($client);
 
-$result = $salesRepsPortal->salesRepsMyActingLeave();
-```
+$result = $salesRepsPortal->salesRepsMyActingLeave(
+    idempotencyKey: '' // optional
+);```
 
 ## sales-reps-my-customers-list
 
@@ -111,7 +113,8 @@ $salesRepsPortal = new SalesRepsPortal($client);
 $result = $salesRepsPortal->salesRepsMyCustomersContactsAct(
     organizationId: '',
     contactId: '',
-    reason: 'placed a telephone order' // optional
+    reason: 'placed a telephone order', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-my-profile-update
@@ -134,7 +137,8 @@ $salesRepsPortal = new SalesRepsPortal($client);
 
 $result = $salesRepsPortal->salesRepsMyProfileUpdate(
     showsEmail: false, // optional
-    showsPhone: false // optional
+    showsPhone: false, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-my-reps-list
@@ -177,5 +181,6 @@ $client = (new Client())
 $salesRepsPortal = new SalesRepsPortal($client);
 
 $result = $salesRepsPortal->salesRepsPrincipalResolve(
-    repCode: 'VK-04711'
+    repCode: 'VK-04711',
+    idempotencyKey: '' // optional
 );```

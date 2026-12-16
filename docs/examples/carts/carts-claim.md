@@ -18,5 +18,6 @@ $result = $carts->cartsClaim(
     sessionKey: 'a1b2c3d4e5f6',
     organizationId: '', // optional
     strategy: CartMergeStrategy::MERGE(), // optional
-    targetCartId: '' // optional
+    targetCartId: '', // optional
+    idempotencyKey: '' // optional
 );```

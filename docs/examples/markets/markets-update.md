@@ -26,5 +26,7 @@ $result = $markets->marketsUpdate(
     position: 0, // optional
     shipFromCountry: 'DE', // optional
     shipFromCountryReview: false, // optional
-    status: MarketStatus::ACTIVE() // optional
+    status: MarketStatus::ACTIVE(), // optional
+    seller: 'northwind-gmbh', // optional
+    idempotencyKey: '' // optional
 );```

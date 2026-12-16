@@ -38,5 +38,6 @@ $result = $carts->cartsUpdate(
     voucherCodes: [
         'FRUEHJAHR25',
         'B2B-10'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

@@ -16,5 +16,6 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsCreateC
     id: '',
     firstName: 'Anna', // optional
     lastName: 'Berger', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```

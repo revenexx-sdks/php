@@ -44,7 +44,8 @@ $result = $salesRepsSignIn->salesRepsAuthApprovalsAnswer(
     id: '',
     decision: RepSignInDecision::APPROVE(),
     code: '492018', // optional
-    number: 47 // optional
+    number: 47, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-enrol
@@ -66,7 +67,8 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthEnrol(
-    enrolment: ''
+    enrolment: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-invitation-accept
@@ -90,7 +92,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthInvitationAccept(
     secret: '',
     userId: 'usr_7c19f4a2e0',
-    password: '' // optional
+    password: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-login
@@ -113,7 +116,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthLogin(
     email: 'jana.berger@example.com',
-    password: ''
+    password: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-logout
@@ -136,7 +140,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthLogout(
     sessionId: 'ses_5f2a91c3d7',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-magic-link-request
@@ -159,7 +164,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMagicLinkRequest(
     email: 'jana.berger@example.com',
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-magic-link-confirm
@@ -182,7 +188,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMagicLinkConfirm(
     secret: '',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-me
@@ -205,7 +212,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMe(
     sessionId: 'ses_5f2a91c3d7',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-mfa-approval-request
@@ -229,7 +237,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthMfaApprovalRequest(
     sessionSecret: '',
     ip: '', // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-mfa-approval-confirm
@@ -252,7 +261,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaApprovalConfirm(
     requestId: '',
-    sessionSecret: ''
+    sessionSecret: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-mfa-authenticator-delete
@@ -275,7 +285,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorDelete(
     challengeId: 'chl_19e0c4b7aa', // optional
-    code: '492018' // optional
+    code: '492018', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-mfa-authenticator-create
@@ -299,7 +310,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorCreate(
     challengeId: 'chl_19e0c4b7aa', // optional
     code: '492018', // optional
-    sessionSecret: '' // optional
+    sessionSecret: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-mfa-authenticator-confirm
@@ -322,7 +334,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorConfirm(
     code: '492 018',
-    sessionSecret: '' // optional
+    sessionSecret: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-mfa-challenge-request
@@ -346,7 +359,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaChallengeRequest(
     sessionSecret: '',
-    factor: RepMfaFactor::EMAIL() // optional
+    factor: RepMfaFactor::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-mfa-challenge-confirm
@@ -370,7 +384,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthMfaChallengeConfirm(
     challengeId: 'chl_19e0c4b7aa',
     code: '',
-    sessionSecret: ''
+    sessionSecret: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-otp-request
@@ -392,7 +407,8 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthOtpRequest(
-    email: 'jana.berger@example.com'
+    email: 'jana.berger@example.com',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-otp-confirm
@@ -415,7 +431,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthOtpConfirm(
     code: '',
-    email: 'jana.berger@example.com'
+    email: 'jana.berger@example.com',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-recovery-request
@@ -438,7 +455,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthRecoveryRequest(
     email: 'jana.berger@example.com',
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-auth-recovery-confirm
@@ -462,7 +480,8 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthRecoveryConfirm(
     password: '',
     secret: '',
-    userId: 'usr_7c19f4a2e0'
+    userId: 'usr_7c19f4a2e0',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-reps-identity
@@ -484,7 +503,8 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsRepsIdentity(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-reps-invite
@@ -509,5 +529,6 @@ $result = $salesRepsSignIn->salesRepsRepsInvite(
     id: '',
     inviter: 'Jana Berger', // optional
     team: 'Außendienst Süd', // optional
-    url: 'https://reps.example.com/sign-in' // optional
+    url: 'https://reps.example.com/sign-in', // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $campaignsCampaigns = new CampaignsCampaigns($client);
 
 $result = $campaignsCampaigns->campaignsCampaignsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

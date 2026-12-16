@@ -13,5 +13,6 @@ $client = (new Client())
 $audiencesMembers = new AudiencesMembers($client);
 
 $result = $audiencesMembers->audiencesMembersMemberships(
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```

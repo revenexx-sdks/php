@@ -19,7 +19,8 @@ $client = (new Client())
 $reviewsModeration = new ReviewsModeration($client);
 
 $result = $reviewsModeration->reviewsModerationPublishPending(
-    rating: 1
+    rating: 1,
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-moderation-publish
@@ -42,7 +43,8 @@ $reviewsModeration = new ReviewsModeration($client);
 
 $result = $reviewsModeration->reviewsModerationPublish(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-moderation-reject
@@ -65,7 +67,8 @@ $reviewsModeration = new ReviewsModeration($client);
 
 $result = $reviewsModeration->reviewsModerationReject(
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-moderation-reply
@@ -88,7 +91,8 @@ $reviewsModeration = new ReviewsModeration($client);
 
 $result = $reviewsModeration->reviewsModerationReply(
     id: '',
-    reply: '' // optional
+    reply: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## reviews-moderation-summary

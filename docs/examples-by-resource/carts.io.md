@@ -28,7 +28,8 @@ $result = $cartsIo->cartsExportAll(
     limit: 1, // optional
     market: 'de', // optional
     profileId: '', // optional
-    status: null // optional
+    status: null, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-import
@@ -75,7 +76,8 @@ NUT-M8,Hex nut M8,100,0.04
     profileId: '', // optional
     sessionKeyBody: 'a1b2c3d4e5f6', // optional
     targetCartId: '', // optional
-    xlsx: 'UEsDBBQABgAIAAAAIQ…' // optional
+    xlsx: 'UEsDBBQABgAIAAAAIQ…', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-io-fields
@@ -172,7 +174,8 @@ $result = $cartsIo->cartsIoProfilesCreate(
     format: CartIoFormat::JSON(), // optional
     isTemplate: true, // optional
     mapping: [], // optional
-    options: [] // optional
+    options: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-io-profiles-defaults
@@ -193,8 +196,9 @@ $client = (new Client())
 
 $cartsIo = new CartsIo($client);
 
-$result = $cartsIo->cartsIoProfilesDefaults();
-```
+$result = $cartsIo->cartsIoProfilesDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## carts-io-profiles-delete
 
@@ -215,7 +219,8 @@ $client = (new Client())
 $cartsIo = new CartsIo($client);
 
 $result = $cartsIo->cartsIoProfilesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## carts-io-profiles-get
@@ -272,7 +277,8 @@ $result = $cartsIo->cartsIoProfilesUpdate(
     isTemplate: true, // optional
     mapping: [], // optional
     name: 'cart-export-csv', // optional
-    options: [] // optional
+    options: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-io-profiles-copy
@@ -296,7 +302,8 @@ $cartsIo = new CartsIo($client);
 $result = $cartsIo->cartsIoProfilesCopy(
     id: '',
     name: 'my-cart-import',
-    parts: [] // optional
+    parts: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-export
@@ -322,5 +329,6 @@ $result = $cartsIo->cartsExport(
     id: '',
     sessionKey: 'a1b2c3d4e5f6', // optional
     format: CartExportFormat::JSON(), // optional
-    profileId: '' // optional
+    profileId: '', // optional
+    idempotencyKey: '' // optional
 );```

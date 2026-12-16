@@ -41,8 +41,9 @@ $client = (new Client())
 
 $pagesCollaboration = new PagesCollaboration($client);
 
-$result = $pagesCollaboration->pagesEditorNotificationsMarkAllRead();
-```
+$result = $pagesCollaboration->pagesEditorNotificationsMarkAllRead(
+    idempotencyKey: '' // optional
+);```
 
 ## pages-editor-notifications-unread-count
 
@@ -131,7 +132,8 @@ $result = $pagesCollaboration->pagesEditorCommentsCreate(
     body: '<p>Please shorten this headline.</p>',
     actor: [], // optional
     blockUuids: [], // optional
-    parentUuid: '' // optional
+    parentUuid: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-comments-delete
@@ -154,7 +156,8 @@ $pagesCollaboration = new PagesCollaboration($client);
 
 $result = $pagesCollaboration->pagesEditorCommentsDelete(
     pageId: '',
-    uuid: ''
+    uuid: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-comments-update
@@ -179,7 +182,8 @@ $result = $pagesCollaboration->pagesEditorCommentsUpdate(
     pageId: '',
     uuid: '',
     body: '<p>Please shorten this headline.</p>',
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-comments-resolve
@@ -202,7 +206,8 @@ $pagesCollaboration = new PagesCollaboration($client);
 
 $result = $pagesCollaboration->pagesEditorCommentsResolve(
     pageId: '',
-    uuid: ''
+    uuid: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-comments-toggle-task
@@ -227,7 +232,8 @@ $result = $pagesCollaboration->pagesEditorCommentsToggleTask(
     pageId: '',
     uuid: '',
     taskIndex: 1,
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-editor-comments-unresolve
@@ -250,5 +256,6 @@ $pagesCollaboration = new PagesCollaboration($client);
 
 $result = $pagesCollaboration->pagesEditorCommentsUnresolve(
     pageId: '',
-    uuid: ''
+    uuid: '',
+    idempotencyKey: '' // optional
 );```

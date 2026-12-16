@@ -13,5 +13,6 @@ $client = (new Client())
 $adsRules = new AdsRules($client);
 
 $result = $adsRules->adsRulesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

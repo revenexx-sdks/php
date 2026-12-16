@@ -20,6 +20,10 @@ final class ConsentManagerRegistryTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->consentManagerRegistry = new ConsentManagerRegistry($this->client);
     }
 
@@ -29,7 +33,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerCatalogList(
@@ -44,7 +48,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerCatalogAdopt(
@@ -60,7 +64,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerCookiesList(
@@ -75,7 +79,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerCookiesCreate(
@@ -92,7 +96,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerCookiesDelete(
@@ -108,7 +112,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerCookiesGet(
@@ -124,7 +128,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerCookiesUpdate(
@@ -140,7 +144,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerDefaultsRun(
@@ -156,7 +160,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerPurposesList(
@@ -171,13 +175,13 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerPurposesCreate(
             "statistics",
             LegalBasis::CONSENT(),
-            array()
+            null
         );
 
         $this->assertSame($data, $response);
@@ -189,7 +193,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerPurposesDelete(
@@ -205,7 +209,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerPurposesGet(
@@ -221,7 +225,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerPurposesUpdate(
@@ -237,7 +241,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerVendorsList(
@@ -252,7 +256,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerVendorsCreate(
@@ -269,7 +273,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerVendorsDelete(
@@ -285,7 +289,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerVendorsGet(
@@ -301,7 +305,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerVendorsUpdate(
@@ -317,7 +321,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerVocabulariesList(
@@ -332,7 +336,7 @@ final class ConsentManagerRegistryTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->consentManagerRegistry->consentManagerVocabulariesGet(

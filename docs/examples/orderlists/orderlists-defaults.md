@@ -12,5 +12,6 @@ $client = (new Client())
 
 $orderlists = new Orderlists($client);
 
-$result = $orderlists->orderlistsDefaults();
-```
+$result = $orderlists->orderlistsDefaults(
+    idempotencyKey: '' // optional
+);```

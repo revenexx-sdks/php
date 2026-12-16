@@ -14,5 +14,6 @@ $orders = new Orders($client);
 
 $result = $orders->ordersMigrationsReturnPositions(
     cursor: '', // optional
-    limit: 200 // optional
+    limit: 200, // optional
+    idempotencyKey: '' // optional
 );```

@@ -36,28 +36,34 @@ class PagesEditor extends Service
             '/v1/pages/editor/edit-states'
         );
 
+        $apiQuery = [];
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -72,16 +78,19 @@ class PagesEditor extends Service
      *
      * @param ?array $actor
      * @param ?array $items
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorTranslate(?array $actor = null, ?array $items = null): array
+    public function pagesEditorTranslate(?array $actor = null, ?array $items = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/pages/editor/translate'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -92,13 +101,23 @@ class PagesEditor extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -117,16 +136,25 @@ class PagesEditor extends Service
             '/v1/pages/editor/user-settings'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -135,16 +163,19 @@ class PagesEditor extends Service
      *
      * @param ?array $actor
      * @param ?array $settings
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorUserSettingsPut(?array $actor = null, ?array $settings = null): array
+    public function pagesEditorUserSettingsPut(?array $actor = null, ?array $settings = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/pages/editor/user-settings'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -155,13 +186,23 @@ class PagesEditor extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -176,35 +217,47 @@ class PagesEditor extends Service
      * @param int $index
      * @param ?array $actor
      * @param ?string $langcode
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorHistory(string $pageId, int $index, ?array $actor = null, ?string $langcode = null): array
+    public function pagesEditorHistory(string $pageId, int $index, ?array $actor = null, ?string $langcode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/history'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['index'] = $index;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
+        $apiParams['index'] = $index;
         $apiParams['langcode'] = $langcode;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -221,21 +274,29 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/last-changed'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -248,36 +309,48 @@ class PagesEditor extends Service
      * @param int $index
      * @param ?array $actor
      * @param ?string $langcode
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorMutationStatus(string $pageId, bool $enabled, int $index, ?array $actor = null, ?string $langcode = null): array
+    public function pagesEditorMutationStatus(string $pageId, bool $enabled, int $index, ?array $actor = null, ?string $langcode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/mutation-status'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['enabled'] = $enabled;
-        $apiParams['index'] = $index;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
+        $apiParams['enabled'] = $enabled;
+        $apiParams['index'] = $index;
         $apiParams['langcode'] = $langcode;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -295,36 +368,48 @@ class PagesEditor extends Service
      * @param ?array $actor
      * @param ?string $langcode
      * @param ?array $payload
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorMutate(string $pageId, string $plugin, ?array $actor = null, ?string $langcode = null, ?array $payload = null): array
+    public function pagesEditorMutate(string $pageId, string $plugin, ?array $actor = null, ?string $langcode = null, ?array $payload = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/mutations'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['plugin'] = $plugin;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
         $apiParams['langcode'] = $langcode;
         $apiParams['payload'] = $payload;
+        $apiParams['plugin'] = $plugin;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -336,19 +421,21 @@ class PagesEditor extends Service
      * @param string $pageId
      * @param ?array $actor
      * @param ?int $ttlHours
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorPreviewGrant(string $pageId, ?array $actor = null, ?int $ttlHours = null): array
+    public function pagesEditorPreviewGrant(string $pageId, ?array $actor = null, ?int $ttlHours = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/preview-grant'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
@@ -360,13 +447,23 @@ class PagesEditor extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -377,41 +474,61 @@ class PagesEditor extends Service
      * closed rather than deleted. The revision is written FIRST and the canonical
      * blocks replaced after, so a failure mid-way leaves the page recoverable.
      * Block uuids survive, which is why comments anchored to a block outlive the
-     * publish.
+     * publish. With `dry_run: true` nothing of this happens: the call answers
+     * what it would put live — the page, its languages, the revision it
+     * replaces and what changes — and the state the page would be left with,
+     * without the new revision's id.
      *
      * @param string $pageId
      * @param ?array $actor
      * @param ?bool $force
      * @param ?string $label
+     * @param ?bool $dryRun
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorPublish(string $pageId, ?array $actor = null, ?bool $force = null, ?string $label = null): array
+    public function pagesEditorPublish(string $pageId, ?array $actor = null, ?bool $force = null, ?string $label = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/publish'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
+        }
+
+        if (!is_null($dryRun)) {
+            $apiParams['dry_run'] = $dryRun;
         }
         $apiParams['force'] = $force;
         $apiParams['label'] = $label;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -421,28 +538,40 @@ class PagesEditor extends Service
      * nothing of it survives to be reopened. The published page is untouched.
      *
      * @param string $pageId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorRevert(string $pageId): array
+    public function pagesEditorRevert(string $pageId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/revert'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -455,34 +584,46 @@ class PagesEditor extends Service
      * @param string $pageId
      * @param string $scheduledAt
      * @param ?array $actor
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorSchedule(string $pageId, string $scheduledAt, ?array $actor = null): array
+    public function pagesEditorSchedule(string $pageId, string $scheduledAt, ?array $actor = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/schedule'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['scheduledAt'] = $scheduledAt;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
+        $apiParams['scheduledAt'] = $scheduledAt;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -508,29 +649,35 @@ class PagesEditor extends Service
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/state'
         );
 
-        $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-
+        $apiQuery = [];
         if (!is_null($langcode)) {
-            $apiParams['langcode'] = $langcode;
+            Client::appendQuery($apiQuery, 'langcode', $langcode, 'form', true, false);
+        }
+        if (!is_null($index)) {
+            Client::appendQuery($apiQuery, 'index', $index, 'form', true, false);
         }
 
-        if (!is_null($index)) {
-            $apiParams['index'] = $index;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -538,28 +685,40 @@ class PagesEditor extends Service
      * previous owner is notified rather than silently locked out.
      *
      * @param string $pageId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorTakeOwnership(string $pageId): array
+    public function pagesEditorTakeOwnership(string $pageId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/take-ownership'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -577,21 +736,21 @@ class PagesEditor extends Service
      * @param ?string $fieldName
      * @param ?bool $isDefault
      * @param ?string $pageBundle
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorTemplatesCreate(string $pageId, string $label, array $uuids, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?string $pageBundle = null): array
+    public function pagesEditorTemplatesCreate(string $pageId, string $label, array $uuids, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?string $pageBundle = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/templates'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
-        $apiParams['label'] = $label;
-        $apiParams['uuids'] = $uuids;
 
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
@@ -599,17 +758,29 @@ class PagesEditor extends Service
         $apiParams['description'] = $description;
         $apiParams['fieldName'] = $fieldName;
         $apiParams['isDefault'] = $isDefault;
+        $apiParams['label'] = $label;
         $apiParams['pageBundle'] = $pageBundle;
+        $apiParams['uuids'] = $uuids;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -622,27 +793,39 @@ class PagesEditor extends Service
      * pretending to have cancelled something.
      *
      * @param string $pageId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorUnschedule(string $pageId): array
+    public function pagesEditorUnschedule(string $pageId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
-            [(string) $pageId],
+            [\rawurlencode(Client::simpleValue($pageId, false, false))],
             '/v1/pages/editor/{page_id}/unschedule'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['page_id'] = $pageId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -167,7 +167,8 @@ $result = $customersOrganizations->customersAddressesCreate(
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     validationStatus: ValidationStatus::UNCHECKED(), // optional
-    zip: '10115' // optional
+    zip: '10115', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-addresses-delete
@@ -189,7 +190,8 @@ $client = (new Client())
 $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersAddressesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-addresses-get
@@ -277,7 +279,8 @@ $result = $customersOrganizations->customersAddressesUpdate(
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     validationStatus: ValidationStatus::UNCHECKED(), // optional
-    zip: '10115' // optional
+    zip: '10115', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-points-list
@@ -343,7 +346,8 @@ $result = $customersOrganizations->customersContactPointsCreate(
     externalId: 'DSP-000047', // optional
     isPrimary: true, // optional
     phone: '+49 30 5550123', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-points-delete
@@ -365,7 +369,8 @@ $client = (new Client())
 $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersContactPointsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-points-get
@@ -417,7 +422,8 @@ $result = $customersOrganizations->customersContactPointsUpdate(
     kind: 'invoice', // optional
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-derived-refresh
@@ -438,8 +444,9 @@ $client = (new Client())
 
 $customersOrganizations = new CustomersOrganizations($client);
 
-$result = $customersOrganizations->customersDerivedRefresh();
-```
+$result = $customersOrganizations->customersDerivedRefresh(
+    idempotencyKey: '' // optional
+);```
 
 ## customers-organization-metrics-list
 
@@ -527,7 +534,8 @@ $customersOrganizations = new CustomersOrganizations($client);
 $result = $customersOrganizations->customersOrganizationMetricsRefresh(
     asOf: '2026-01-01T12:00:00Z', // optional
     cursor: '', // optional
-    organizationIds: [] // optional
+    organizationIds: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organization-metrics-get
@@ -621,7 +629,9 @@ $result = $customersOrganizations->customersOrganizationsList(
     trashed: Trashed::EXCLUDE(), // optional
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh' // optional
 );```
 
 ## customers-organizations-create
@@ -671,7 +681,10 @@ $result = $customersOrganizations->customersOrganizationsCreate(
     ], // optional
     shippingAdvice: ShippingAdvice::PARTIAL(), // optional
     status: OrganizationStatus::ACTIVE(), // optional
-    vatId: 'DE123456789' // optional
+    vatId: 'DE123456789', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-onboard
@@ -711,7 +724,20 @@ $result = $customersOrganizations->customersOrganizationsOnboard(
     paymentTerms: '', // optional
     sendInvite: true, // optional
     url: 'https://example.com', // optional
-    vatId: '' // optional
+    vatId: '', // optional
+    billingEmail: '', // optional
+    billingPhone: '', // optional
+    contactLeadSource: '', // optional
+    contactLifecycleStage: '', // optional
+    contactSalutation: '', // optional
+    customerGroup: '', // optional
+    legalForm: '', // optional
+    note: '', // optional
+    shippingCity: '', // optional
+    shippingCountry: '', // optional
+    shippingStreet: '', // optional
+    shippingZip: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-trash-empty
@@ -732,8 +758,9 @@ $client = (new Client())
 
 $customersOrganizations = new CustomersOrganizations($client);
 
-$result = $customersOrganizations->customersOrganizationsTrashEmpty();
-```
+$result = $customersOrganizations->customersOrganizationsTrashEmpty(
+    idempotencyKey: '' // optional
+);```
 
 ## customers-organizations-delete
 
@@ -754,7 +781,8 @@ $client = (new Client())
 $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-get
@@ -826,7 +854,10 @@ $result = $customersOrganizations->customersOrganizationsUpdate(
     ], // optional
     shippingAdvice: ShippingAdvice::PARTIAL(), // optional
     status: OrganizationStatus::ACTIVE(), // optional
-    vatId: 'DE123456789' // optional
+    vatId: 'DE123456789', // optional
+    customerGroup: 'electrical_installer', // optional
+    legalForm: 'gmbh', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-block
@@ -854,7 +885,8 @@ $result = $customersOrganizations->customersOrganizationsBlock(
     reason: CustomersOrganizationsBlockReason::PAYMENTOVERDUE(),
     actor: '', // optional
     kind: CustomersOrganizationsBlockKind::ORDER(), // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-care
@@ -904,7 +936,8 @@ $result = $customersOrganizations->customersOrganizationsChangeCredit(
     reason: CustomersOrganizationsChangeCreditReason::RATINGCHANGED(),
     creditLimit: 9.99, // optional
     creditLimitMode: CreditLimitMode::UNSET(), // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-restore
@@ -926,7 +959,8 @@ $client = (new Client())
 $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-set-account-manager
@@ -949,7 +983,8 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsSetAccountManager(
     id: '',
-    repCode: ''
+    repCode: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-set-primary-contact
@@ -972,7 +1007,8 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsSetPrimaryContact(
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-unblock-delivery
@@ -995,7 +1031,8 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsUnblockDelivery(
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-organizations-unblock-order
@@ -1018,5 +1055,6 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsUnblockOrder(
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 );```

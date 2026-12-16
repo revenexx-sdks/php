@@ -50,88 +50,79 @@ class AdsAccounts extends Service
             '/v1/ads/accounts'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($platform)) {
+            Client::appendQuery($apiQuery, 'platform', $platform, 'form', true, false);
+        }
+        if (!is_null($externalAccountId)) {
+            Client::appendQuery($apiQuery, 'external_account_id', $externalAccountId, 'form', true, false);
+        }
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($connectionRef)) {
+            Client::appendQuery($apiQuery, 'connection_ref', $connectionRef, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($currency)) {
+            Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
+        }
+        if (!is_null($lastError)) {
+            Client::appendQuery($apiQuery, 'last_error', $lastError, 'form', true, false);
+        }
+        if (!is_null($clicksTotal)) {
+            Client::appendQuery($apiQuery, 'clicks_total', $clicksTotal, 'form', true, false);
+        }
+        if (!is_null($conversionsTotal)) {
+            Client::appendQuery($apiQuery, 'conversions_total', $conversionsTotal, 'form', true, false);
+        }
+        if (!is_null($deletedBy)) {
+            Client::appendQuery($apiQuery, 'deleted_by', $deletedBy, 'form', true, false);
+        }
+        if (!is_null($deletedById)) {
+            Client::appendQuery($apiQuery, 'deleted_by_id', $deletedById, 'form', true, false);
+        }
+        if (!is_null($trashBatch)) {
+            Client::appendQuery($apiQuery, 'trash_batch', $trashBatch, 'form', true, false);
+        }
+        if (!is_null($purgeBlockedReason)) {
+            Client::appendQuery($apiQuery, 'purge_blocked_reason', $purgeBlockedReason, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($platform)) {
-            $apiParams['platform'] = $platform;
-        }
-
-        if (!is_null($externalAccountId)) {
-            $apiParams['external_account_id'] = $externalAccountId;
-        }
-
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($connectionRef)) {
-            $apiParams['connection_ref'] = $connectionRef;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($currency)) {
-            $apiParams['currency'] = $currency;
-        }
-
-        if (!is_null($lastError)) {
-            $apiParams['last_error'] = $lastError;
-        }
-
-        if (!is_null($clicksTotal)) {
-            $apiParams['clicks_total'] = $clicksTotal;
-        }
-
-        if (!is_null($conversionsTotal)) {
-            $apiParams['conversions_total'] = $conversionsTotal;
-        }
-
-        if (!is_null($deletedBy)) {
-            $apiParams['deleted_by'] = $deletedBy;
-        }
-
-        if (!is_null($deletedById)) {
-            $apiParams['deleted_by_id'] = $deletedById;
-        }
-
-        if (!is_null($trashBatch)) {
-            $apiParams['trash_batch'] = $trashBatch;
-        }
-
-        if (!is_null($purgeBlockedReason)) {
-            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -150,10 +141,11 @@ class AdsAccounts extends Service
      * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?float $spendTotal
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsCreate(string $externalAccountId, string $name, Platform $platform, ?int $clicksTotal = null, ?string $connectionRef = null, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, mixed $externalRefs = null, ?string $figuresAt = null, mixed $metadata = null, ?float $roas = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?float $spendTotal = null): array
+    public function adsAccountsCreate(string $externalAccountId, string $name, Platform $platform, ?int $clicksTotal = null, ?string $connectionRef = null, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, mixed $externalRefs = null, ?string $figuresAt = null, mixed $metadata = null, ?float $roas = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?float $spendTotal = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -161,10 +153,9 @@ class AdsAccounts extends Service
             '/v1/ads/accounts'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['external_account_id'] = $externalAccountId;
-        $apiParams['name'] = $name;
-        $apiParams['platform'] = $platform;
 
         if (!is_null($clicksTotal)) {
             $apiParams['clicks_total'] = $clicksTotal;
@@ -182,6 +173,7 @@ class AdsAccounts extends Service
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
+        $apiParams['external_account_id'] = $externalAccountId;
 
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
@@ -191,6 +183,8 @@ class AdsAccounts extends Service
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
+        $apiParams['name'] = $name;
+        $apiParams['platform'] = $platform;
         $apiParams['roas'] = $roas;
 
         if (!is_null($sourceData)) {
@@ -204,13 +198,23 @@ class AdsAccounts extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -219,10 +223,11 @@ class AdsAccounts extends Service
      * reason, so a partial success says exactly what remained. Not for a
      * storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsEmptyTrash(): array
+    public function adsAccountsEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -230,16 +235,28 @@ class AdsAccounts extends Service
             '/v1/ads/accounts/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -249,10 +266,11 @@ class AdsAccounts extends Service
      * A blocked one stays and carries its reason. When the retention cannot be
      * read, nothing is deleted. Also the cron schedule.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsPurge(): array
+    public function adsAccountsPurge(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -260,16 +278,28 @@ class AdsAccounts extends Service
             '/v1/ads/accounts/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -284,28 +314,40 @@ class AdsAccounts extends Service
      * a storefront contact.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsDelete(string $id): array
+    public function adsAccountsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/accounts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -317,21 +359,29 @@ class AdsAccounts extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/accounts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -351,19 +401,21 @@ class AdsAccounts extends Service
      * @param ?mixed $sourceData
      * @param ?string $sourceSyncedAt
      * @param ?float $spendTotal
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsUpdate(string $id, ?int $clicksTotal = null, ?string $connectionRef = null, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, ?string $externalAccountId = null, mixed $externalRefs = null, ?string $figuresAt = null, mixed $metadata = null, ?string $name = null, ?Platform $platform = null, ?float $roas = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?float $spendTotal = null): array
+    public function adsAccountsUpdate(string $id, ?int $clicksTotal = null, ?string $connectionRef = null, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, ?string $externalAccountId = null, mixed $externalRefs = null, ?string $figuresAt = null, mixed $metadata = null, ?string $name = null, ?Platform $platform = null, ?float $roas = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?float $spendTotal = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/accounts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($clicksTotal)) {
             $apiParams['clicks_total'] = $clicksTotal;
@@ -415,13 +467,23 @@ class AdsAccounts extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -429,28 +491,40 @@ class AdsAccounts extends Service
      * they come back with it, in the state it was in. The same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsRestore(string $id): array
+    public function adsAccountsRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/accounts/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -459,33 +533,45 @@ class AdsAccounts extends Service
      * @param string $id
      * @param Status $status
      * @param ?string $error
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsStatus(string $id, Status $status, ?string $error = null): array
+    public function adsAccountsStatus(string $id, Status $status, ?string $error = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/ads/accounts/{id}/status'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['status'] = $status;
 
         if (!is_null($error)) {
             $apiParams['error'] = $error;
         }
+        $apiParams['status'] = $status;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

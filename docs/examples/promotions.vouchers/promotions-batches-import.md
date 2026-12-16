@@ -15,5 +15,6 @@ $promotionsVouchers = new PromotionsVouchers($client);
 $result = $promotionsVouchers->promotionsBatchesImport(
     id: '',
     codes: [],
-    usageLimit: 1 // optional
+    usageLimit: 1, // optional
+    idempotencyKey: '' // optional
 );```

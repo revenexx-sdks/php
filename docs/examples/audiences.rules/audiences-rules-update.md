@@ -29,5 +29,6 @@ $result = $audiencesRules->audiencesRulesUpdate(
     subject: '', // optional
     value: null, // optional
     valueTo: null, // optional
-    windowDays: 1 // optional
+    windowDays: 1, // optional
+    idempotencyKey: '' // optional
 );```

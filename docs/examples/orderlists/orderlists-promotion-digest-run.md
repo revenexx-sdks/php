@@ -13,5 +13,6 @@ $client = (new Client())
 $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsPromotionDigestRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

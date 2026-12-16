@@ -15,5 +15,6 @@ $quotesQuotes = new QuotesQuotes($client);
 
 $result = $quotesQuotes->quotesQuotesCopy(
     id: '',
-    parts: [QuotesQuotesCopyParts::ITEMS()] // optional
+    parts: [QuotesQuotesCopyParts::ITEMS()], // optional
+    idempotencyKey: '' // optional
 );```

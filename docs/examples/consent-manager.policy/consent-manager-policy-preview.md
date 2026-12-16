@@ -13,5 +13,6 @@ $client = (new Client())
 $consentManagerPolicy = new ConsentManagerPolicy($client);
 
 $result = $consentManagerPolicy->consentManagerPolicyPreview(
-    ttlHours: 72 // optional
+    ttlHours: 72, // optional
+    idempotencyKey: '' // optional
 );```

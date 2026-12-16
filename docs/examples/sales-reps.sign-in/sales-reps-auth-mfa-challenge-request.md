@@ -15,5 +15,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaChallengeRequest(
     sessionSecret: '',
-    factor: RepMfaFactor::EMAIL() // optional
+    factor: RepMfaFactor::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```

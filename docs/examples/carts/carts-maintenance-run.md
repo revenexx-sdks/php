@@ -13,5 +13,6 @@ $client = (new Client())
 $carts = new Carts($client);
 
 $result = $carts->cartsMaintenanceRun(
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

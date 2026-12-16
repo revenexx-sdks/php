@@ -13,5 +13,6 @@ $client = (new Client())
 $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

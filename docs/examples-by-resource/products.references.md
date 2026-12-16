@@ -78,7 +78,8 @@ $result = $productsReferences->productsReferenceEntitiesCreate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-reference-entities-delete
@@ -100,7 +101,8 @@ $client = (new Client())
 $productsReferences = new ProductsReferences($client);
 
 $result = $productsReferences->productsReferenceEntitiesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-reference-entities-get
@@ -168,7 +170,8 @@ $result = $productsReferences->productsReferenceEntitiesUpdate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-reference-entity-records-list
@@ -256,7 +259,8 @@ $result = $productsReferences->productsReferenceEntityRecordsCreate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-reference-entity-records-delete
@@ -278,7 +282,8 @@ $client = (new Client())
 $productsReferences = new ProductsReferences($client);
 
 $result = $productsReferences->productsReferenceEntityRecordsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-reference-entity-records-get
@@ -353,5 +358,6 @@ $result = $productsReferences->productsReferenceEntityRecordsUpdate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```

@@ -16,5 +16,6 @@ $result = $adsConversions->adsConversionsResult(
     id: '',
     error: '', // optional
     externalRef: '', // optional
-    ok: true // optional
+    ok: true, // optional
+    idempotencyKey: '' // optional
 );```

@@ -14,5 +14,6 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesArchive(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

@@ -12,5 +12,6 @@ $client = (new Client())
 
 $customersSegments = new CustomersSegments($client);
 
-$result = $customersSegments->customersSegmentsTrashEmpty();
-```
+$result = $customersSegments->customersSegmentsTrashEmpty(
+    idempotencyKey: '' // optional
+);```

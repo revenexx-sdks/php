@@ -15,5 +15,6 @@ $pagesEditor = new PagesEditor($client);
 $result = $pagesEditor->pagesEditorPreviewGrant(
     pageId: '',
     actor: [], // optional
-    ttlHours: 1 // optional
+    ttlHours: 1, // optional
+    idempotencyKey: '' // optional
 );```

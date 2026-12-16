@@ -12,5 +12,6 @@ $client = (new Client())
 
 $journeysJourneys = new JourneysJourneys($client);
 
-$result = $journeysJourneys->journeysJourneysEmptyTrash();
-```
+$result = $journeysJourneys->journeysJourneysEmptyTrash(
+    idempotencyKey: '' // optional
+);```

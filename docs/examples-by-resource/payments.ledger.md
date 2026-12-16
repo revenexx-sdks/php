@@ -90,7 +90,8 @@ $result = $paymentsLedger->paymentsCreate(
         ],
         'system' => 'business-central'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKeyHeader: '' // optional
 );```
 
 ## payments-dunning-scan
@@ -111,8 +112,9 @@ $client = (new Client())
 
 $paymentsLedger = new PaymentsLedger($client);
 
-$result = $paymentsLedger->paymentsDunningScan();
-```
+$result = $paymentsLedger->paymentsDunningScan(
+    idempotencyKey: '' // optional
+);```
 
 ## payments-errors-redact
 
@@ -134,7 +136,8 @@ $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsErrorsRedact(
     apply: true, // optional
-    limit: 500 // optional
+    limit: 500, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-orders-relink
@@ -158,7 +161,8 @@ $paymentsLedger = new PaymentsLedger($client);
 $result = $paymentsLedger->paymentsOrdersRelink(
     after: '2026-06-14T12:38:33.246Z', // optional
     apply: true, // optional
-    limit: 100 // optional
+    limit: 100, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-orders-capture
@@ -180,7 +184,8 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsOrdersCapture(
-    orderRef: 'ORD-10042'
+    orderRef: 'ORD-10042',
+    idempotencyKey: '' // optional
 );```
 
 ## payments-vocabularies-list
@@ -250,7 +255,8 @@ $result = $paymentsLedger->paymentsWebhooksIngest(
     id: null, // optional
     receivedAt: null, // optional
     request: [], // optional
-    verified: null // optional
+    verified: null, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-get
@@ -295,7 +301,8 @@ $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsCancel(
     id: '',
-    reason: 'Buyer cancelled by phone' // optional
+    reason: 'Buyer cancelled by phone', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-capture
@@ -317,7 +324,8 @@ $client = (new Client())
 $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsCapture(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## payments-confirm
@@ -346,7 +354,8 @@ $result = $paymentsLedger->paymentsConfirm(
         'status' => 'SUCCESS',
         'tid' => '14500000000000001',
         'txn_secret' => '…'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-refund
@@ -369,5 +378,6 @@ $paymentsLedger = new PaymentsLedger($client);
 
 $result = $paymentsLedger->paymentsRefund(
     id: '',
-    reason: 'Buyer cancelled by phone' // optional
+    reason: 'Buyer cancelled by phone', // optional
+    idempotencyKey: '' // optional
 );```

@@ -12,5 +12,6 @@ $client = (new Client())
 
 $forms = new Forms($client);
 
-$result = $forms->formsDefaults();
-```
+$result = $forms->formsDefaults(
+    idempotencyKey: '' // optional
+);```

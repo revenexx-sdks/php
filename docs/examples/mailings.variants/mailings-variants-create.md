@@ -19,5 +19,6 @@ $result = $mailingsVariants->mailingsVariantsCreate(
     previewText: '', // optional
     share: 1, // optional
     subject: '', // optional
-    templateKey: '' // optional
+    templateKey: '', // optional
+    idempotencyKey: '' // optional
 );```

@@ -12,5 +12,6 @@ $client = (new Client())
 
 $inventoriesLocations = new InventoriesLocations($client);
 
-$result = $inventoriesLocations->inventoriesLocationsDefaults();
-```
+$result = $inventoriesLocations->inventoriesLocationsDefaults(
+    idempotencyKey: '' // optional
+);```

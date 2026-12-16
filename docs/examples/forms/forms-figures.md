@@ -13,5 +13,6 @@ $client = (new Client())
 $forms = new Forms($client);
 
 $result = $forms->formsFigures(
-    id: ''
+    id: '',
+    acceptLanguage: 'de-DE' // optional
 );```

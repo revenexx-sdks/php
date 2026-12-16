@@ -32,10 +32,11 @@ class InventoriesReservations extends Service
      * harmless and shipping twice is not.
      *
      * @param string $orderRef
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesCommit(string $orderRef): array
+    public function inventoriesCommit(string $orderRef, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -43,18 +44,30 @@ class InventoriesReservations extends Service
             '/v1/inventories/commit'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['order_ref'] = $orderRef;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -65,10 +78,11 @@ class InventoriesReservations extends Service
      * which is why it is a 200 and not the 422 commit answers.
      *
      * @param string $orderRef
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesRelease(string $orderRef): array
+    public function inventoriesRelease(string $orderRef, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -76,18 +90,30 @@ class InventoriesReservations extends Service
             '/v1/inventories/release'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['order_ref'] = $orderRef;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -129,72 +155,67 @@ class InventoriesReservations extends Service
             '/v1/inventories/reservations'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($locationId)) {
+            Client::appendQuery($apiQuery, 'location_id', $locationId, 'form', true, false);
+        }
+        if (!is_null($productId)) {
+            Client::appendQuery($apiQuery, 'product_id', $productId, 'form', true, false);
+        }
+        if (!is_null($sku)) {
+            Client::appendQuery($apiQuery, 'sku', $sku, 'form', true, false);
+        }
+        if (!is_null($quantity)) {
+            Client::appendQuery($apiQuery, 'quantity', $quantity, 'form', true, false);
+        }
+        if (!is_null($orderRef)) {
+            Client::appendQuery($apiQuery, 'order_ref', $orderRef, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($expiresAt)) {
+            Client::appendQuery($apiQuery, 'expires_at', $expiresAt, 'form', true, false);
+        }
+        if (!is_null($metadata)) {
+            Client::appendQuery($apiQuery, 'metadata', $metadata, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($updatedAt)) {
+            Client::appendQuery($apiQuery, 'updated_at', $updatedAt, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($locationId)) {
-            $apiParams['location_id'] = $locationId;
-        }
-
-        if (!is_null($productId)) {
-            $apiParams['product_id'] = $productId;
-        }
-
-        if (!is_null($sku)) {
-            $apiParams['sku'] = $sku;
-        }
-
-        if (!is_null($quantity)) {
-            $apiParams['quantity'] = $quantity;
-        }
-
-        if (!is_null($orderRef)) {
-            $apiParams['order_ref'] = $orderRef;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($expiresAt)) {
-            $apiParams['expires_at'] = $expiresAt;
-        }
-
-        if (!is_null($metadata)) {
-            $apiParams['metadata'] = $metadata;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($updatedAt)) {
-            $apiParams['updated_at'] = $updatedAt;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -206,10 +227,11 @@ class InventoriesReservations extends Service
      * second run finds nothing.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesReservationsSweep(array $data): array
+    public function inventoriesReservationsSweep(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -217,18 +239,30 @@ class InventoriesReservations extends Service
             '/v1/inventories/reservations/sweep'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -253,21 +287,29 @@ class InventoriesReservations extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/inventories/reservations/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -292,10 +334,11 @@ class InventoriesReservations extends Service
      * @param ?float $quantity
      * @param ?array $shipTo
      * @param ?string $sku
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesReserve(string $orderRef, ?string $expiresAt = null, ?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?array $shipTo = null, ?string $sku = null): array
+    public function inventoriesReserve(string $orderRef, ?string $expiresAt = null, ?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?array $shipTo = null, ?string $sku = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -303,30 +346,39 @@ class InventoriesReservations extends Service
             '/v1/inventories/reserve'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['order_ref'] = $orderRef;
         $apiParams['expires_at'] = $expiresAt;
 
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
         $apiParams['location_code'] = $locationCode;
+        $apiParams['order_ref'] = $orderRef;
         $apiParams['product_id'] = $productId;
         $apiParams['quantity'] = $quantity;
-
-        if (!is_null($shipTo)) {
-            $apiParams['ship_to'] = $shipTo;
-        }
+        $apiParams['ship_to'] = $shipTo;
         $apiParams['sku'] = $sku;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

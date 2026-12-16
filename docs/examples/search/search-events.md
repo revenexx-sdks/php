@@ -20,5 +20,6 @@ $result = $search->searchEvents(
     position: 1, // optional
     q: '', // optional
     queryId: '', // optional
-    userToken: '' // optional
+    userToken: '', // optional
+    xRevenexxLocale: '' // optional
 );```

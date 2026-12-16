@@ -17,5 +17,6 @@ $result = $consentManagerPolicy->consentManagerBannerUpdate(
     imprintUrl: '/impressum', // optional
     layout: Layout::BOX(), // optional
     privacyUrl: '/datenschutz', // optional
-    texts: [] // optional
+    texts: [], // optional
+    idempotencyKey: '' // optional
 );```

@@ -14,5 +14,6 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsClaim(
     code: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```

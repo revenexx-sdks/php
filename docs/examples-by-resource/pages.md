@@ -45,7 +45,8 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesLibraryDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-library-get
@@ -94,7 +95,8 @@ $result = $pages->pagesLibraryUpdate(
     bundle: 'teaser', // optional
     label: 'Newsletter teaser', // optional
     metadata: [], // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-menus-list
@@ -106,6 +108,7 @@ List navigation menus
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -118,7 +121,8 @@ $pages = new Pages($client);
 $result = $pages->pagesMenusList(
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    site: PageSite::SHOP() // optional
 );```
 
 ## pages-menus-upsert
@@ -130,6 +134,7 @@ Create or replace a menu by key
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -143,7 +148,9 @@ $result = $pages->pagesMenusUpsert(
     label: 'Main navigation',
     menuKey: 'main',
     actor: [], // optional
-    items: [] // optional
+    items: [], // optional
+    site: PageSite::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-menus-delete
@@ -165,7 +172,8 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesMenusDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-menus-get
@@ -199,6 +207,7 @@ Update a menu's label and items
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\Site;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -222,7 +231,9 @@ $result = $pages->pagesMenusUpdate(
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: 'this record is still referenced by other records', // optional
     tenantId: '', // optional
-    updatedAt: '2026-01-01T12:00:00Z' // optional
+    updatedAt: '2026-01-01T12:00:00Z', // optional
+    site: Site::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-list
@@ -236,6 +247,7 @@ use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PageStatus;
 use Revenexx\Enums\Deleted;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -252,7 +264,8 @@ $result = $pages->pagesPagesList(
     bundle: 'standard', // optional
     status: PageStatus::DRAFT(), // optional
     q: 'contact', // optional
-    deleted: Deleted::ONLY() // optional
+    deleted: Deleted::ONLY(), // optional
+    site: PageSite::SHOP() // optional
 );```
 
 ## pages-pages-create
@@ -264,6 +277,7 @@ Create a page
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -282,7 +296,9 @@ $result = $pages->pagesPagesCreate(
     route: '/cart', // optional
     slug: 'about-us', // optional
     sourceLanguage: 'de', // optional
-    templateId: '' // optional
+    templateId: '', // optional
+    site: PageSite::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-bundles
@@ -295,6 +311,7 @@ List the page types in use
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\Deleted;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -307,7 +324,8 @@ $pages = new Pages($client);
 $result = $pages->pagesPagesBundles(
     limit: 1, // optional
     offset: 1, // optional
-    deleted: Deleted::ONLY() // optional
+    deleted: Deleted::ONLY(), // optional
+    site: PageSite::SHOP() // optional
 );```
 
 ## pages-pages-publish-source-translations
@@ -330,7 +348,8 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPagesPublishSourceTranslations(
     actor: [], // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-trash-empty
@@ -352,7 +371,8 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesPagesTrashEmpty(
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-delete
@@ -374,7 +394,8 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesPagesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-get
@@ -409,6 +430,7 @@ Update page metadata
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PageStatus;
+use Revenexx\Enums\Site;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -441,7 +463,9 @@ about-us', // optional
     tenantId: '', // optional
     title: 'About us', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    updatedBy: '' // optional
+    updatedBy: '', // optional
+    site: Site::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-duplicate
@@ -466,7 +490,8 @@ $result = $pages->pagesPagesDuplicate(
     id: '',
     actor: [], // optional
     slug: 'about-us-2', // optional
-    title: 'About us (copy)' // optional
+    title: 'About us (copy)', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-purge
@@ -489,7 +514,8 @@ $pages = new Pages($client);
 
 $result = $pages->pagesPagesPurge(
     id: '',
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-restore
@@ -511,7 +537,8 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesPagesRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-pages-revisions
@@ -592,7 +619,8 @@ $result = $pages->pagesPopupsCreate(
     campaignRef: '', // optional
     metadata: [], // optional
     popup: [], // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-popups-update
@@ -620,7 +648,8 @@ $result = $pages->pagesPopupsUpdate(
     label: 'Newsletter-Anmeldung Winter', // optional
     metadata: [], // optional
     popup: [], // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-seed
@@ -633,6 +662,7 @@ Seed a theme's default content
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PagesSeedMode;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -648,7 +678,9 @@ $result = $pages->pagesSeed(
     menus: [], // optional
     mode: PagesSeedMode::FILL(), // optional
     pages: [], // optional
-    settings: [] // optional
+    settings: [], // optional
+    site: PageSite::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-settings-site-list
@@ -660,6 +692,7 @@ List site settings
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -669,8 +702,9 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesSettingsSiteList();
-```
+$result = $pages->pagesSettingsSiteList(
+    site: PageSite::SHOP() // optional
+);```
 
 ## pages-settings-site-delete
 
@@ -681,6 +715,7 @@ Remove a site setting
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -691,7 +726,9 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesSettingsSiteDelete(
-    key: ''
+    key: '',
+    site: PageSite::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-settings-site-get
@@ -703,6 +740,7 @@ Read one site setting
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -713,7 +751,8 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesSettingsSiteGet(
-    key: ''
+    key: '',
+    site: PageSite::SHOP() // optional
 );```
 
 ## pages-settings-site-put
@@ -725,6 +764,7 @@ Set a site setting
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -736,8 +776,10 @@ $pages = new Pages($client);
 
 $result = $pages->pagesSettingsSitePut(
     key: '',
-    value: [],
-    actor: [] // optional
+    value: null,
+    actor: [], // optional
+    site: PageSite::SHOP(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-template-assignments-list
@@ -786,7 +828,8 @@ $pages = new Pages($client);
 
 $result = $pages->pagesTemplateAssignmentsDelete(
     resourceType: '',
-    resourceId: ''
+    resourceId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-template-assignments-put
@@ -811,7 +854,8 @@ $result = $pages->pagesTemplateAssignmentsPut(
     resourceType: '',
     resourceId: '',
     pageSlug: 'product-detail',
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-templates-list
@@ -867,7 +911,8 @@ $client = (new Client())
 $pages = new Pages($client);
 
 $result = $pages->pagesTemplatesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## pages-templates-get
@@ -919,7 +964,8 @@ $result = $pages->pagesTemplatesPatch(
     isPageDefault: true, // optional
     label: 'Hero with two teasers', // optional
     pageBundle: 'standard', // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-templates-update
@@ -949,7 +995,8 @@ $result = $pages->pagesTemplatesUpdate(
     isPageDefault: true, // optional
     label: 'Hero with two teasers', // optional
     pageBundle: 'standard', // optional
-    tree: [] // optional
+    tree: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## pages-vocabularies-list

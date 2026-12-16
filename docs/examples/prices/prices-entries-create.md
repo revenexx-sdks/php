@@ -31,5 +31,6 @@ $result = $prices->pricesEntriesCreate(
     unit: 'pcs', // optional
     unitPrice: 9.99, // optional
     validFrom: '2026-03-01T00:00:00Z', // optional
-    validUntil: '2026-03-31T23:59:59Z' // optional
+    validUntil: '2026-03-31T23:59:59Z', // optional
+    idempotencyKey: '' // optional
 );```

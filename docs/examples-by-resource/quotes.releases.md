@@ -20,7 +20,8 @@ $quotesReleases = new QuotesReleases($client);
 
 $result = $quotesReleases->quotesReleasesRequest(
     id: '',
-    note: 'Competitor offered 18 %; three-year frame agreement in view.' // optional
+    note: 'Competitor offered 18 %; three-year frame agreement in view.', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-releases-list
@@ -93,7 +94,8 @@ $quotesReleases = new QuotesReleases($client);
 
 $result = $quotesReleases->quotesReleasesDecline(
     id: '',
-    reason: 'Above 15 % only with a frame agreement.'
+    reason: 'Above 15 % only with a frame agreement.',
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-releases-release
@@ -116,5 +118,6 @@ $quotesReleases = new QuotesReleases($client);
 
 $result = $quotesReleases->quotesReleasesRelease(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

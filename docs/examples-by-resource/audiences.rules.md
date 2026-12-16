@@ -70,7 +70,8 @@ $result = $audiencesRules->audiencesRulesCreate(
     subject: '', // optional
     value: null, // optional
     valueTo: null, // optional
-    windowDays: 1 // optional
+    windowDays: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-rules-delete
@@ -92,7 +93,8 @@ $client = (new Client())
 $audiencesRules = new AudiencesRules($client);
 
 $result = $audiencesRules->audiencesRulesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## audiences-rules-get
@@ -152,5 +154,6 @@ $result = $audiencesRules->audiencesRulesUpdate(
     subject: '', // optional
     value: null, // optional
     valueTo: null, // optional
-    windowDays: 1 // optional
+    windowDays: 1, // optional
+    idempotencyKey: '' // optional
 );```

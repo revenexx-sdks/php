@@ -13,5 +13,6 @@ $client = (new Client())
 $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerDefaultsRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

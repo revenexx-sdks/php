@@ -22,7 +22,8 @@ $result = $customersFollowUps->customersContactEventsUpdate(
     id: '',
     assignee: 'VK-04711', // optional
     doneAt: '2026-01-01T12:00:00Z', // optional
-    dueAt: '2026-01-01T12:00:00Z' // optional
+    dueAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-events-done
@@ -44,5 +45,6 @@ $client = (new Client())
 $customersFollowUps = new CustomersFollowUps($client);
 
 $result = $customersFollowUps->customersContactEventsDone(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

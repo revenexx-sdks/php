@@ -43,32 +43,37 @@ class Messaging extends Service
             '/v1/messaging/audit'
         );
 
+        $apiQuery = [];
+        if (!is_null($resourceType)) {
+            Client::appendQuery($apiQuery, 'resource_type', $resourceType, 'form', true, false);
+        }
+        if (!is_null($resourceId)) {
+            Client::appendQuery($apiQuery, 'resource_id', $resourceId, 'form', true, false);
+        }
+        if (!is_null($subject)) {
+            Client::appendQuery($apiQuery, 'subject', $subject, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($resourceType)) {
-            $apiParams['resource_type'] = $resourceType;
-        }
-
-        if (!is_null($resourceId)) {
-            $apiParams['resource_id'] = $resourceId;
-        }
-
-        if (!is_null($subject)) {
-            $apiParams['subject'] = $subject;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -87,20 +92,28 @@ class Messaging extends Service
             '/v1/messaging/bindings'
         );
 
-        $apiParams = [];
-
+        $apiQuery = [];
         if (!is_null($eventTopic)) {
-            $apiParams['event_topic'] = $eventTopic;
+            Client::appendQuery($apiQuery, 'event_topic', $eventTopic, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -131,30 +144,39 @@ class Messaging extends Service
             '/v1/messaging/bindings'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['channel'] = $channel;
-        $apiParams['event_topic'] = $eventTopic;
-        $apiParams['recipient'] = $recipient;
-        $apiParams['template_key'] = $templateKey;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
+        $apiParams['event_topic'] = $eventTopic;
 
         if (!is_null($fallbackOrder)) {
             $apiParams['fallback_order'] = $fallbackOrder;
         }
         $apiParams['locale'] = $locale;
+        $apiParams['recipient'] = $recipient;
+        $apiParams['template_key'] = $templateKey;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -169,21 +191,28 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/bindings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -198,21 +227,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/bindings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -238,12 +275,13 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/bindings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
@@ -272,13 +310,20 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -304,12 +349,13 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/bindings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
@@ -338,13 +384,20 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -373,24 +426,31 @@ class Messaging extends Service
             '/v1/messaging/channel-credentials'
         );
 
+        $apiQuery = [];
+        if (!is_null($market)) {
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
+        }
+        if (!is_null($markets)) {
+            Client::appendQuery($apiQuery, 'markets', $markets, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($market)) {
-            $apiParams['market'] = $market;
-        }
-
-        if (!is_null($markets)) {
-            $apiParams['markets'] = $markets;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -412,25 +472,31 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [(string) $channel],
+            [\rawurlencode(Client::simpleValue($channel, false, false))],
             '/v1/messaging/channel-credentials/{channel}'
         );
 
-        $apiParams = [];
-        $apiParams['channel'] = $channel;
-
+        $apiQuery = [];
         if (!is_null($market)) {
-            $apiParams['market'] = $market;
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
         }
+
+        $apiParams = [];
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -466,27 +532,34 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [(string) $channel],
+            [\rawurlencode(Client::simpleValue($channel, false, false))],
             '/v1/messaging/channel-credentials/{channel}'
         );
 
-        $apiParams = [];
-        $apiParams['channel'] = $channel;
-
+        $apiQuery = [];
         if (!is_null($market)) {
-            $apiParams['market'] = $market;
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
         }
+
+        $apiParams = [];
         $apiParams['driver'] = $driver;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -522,27 +595,34 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [(string) $channel],
+            [\rawurlencode(Client::simpleValue($channel, false, false))],
             '/v1/messaging/channel-credentials/{channel}'
         );
 
-        $apiParams = [];
-        $apiParams['channel'] = $channel;
-
+        $apiQuery = [];
         if (!is_null($market)) {
-            $apiParams['market'] = $market;
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
         }
+
+        $apiParams = [];
         $apiParams['driver'] = $driver;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -568,25 +648,32 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{channel}'],
-            [(string) $channel],
+            [\rawurlencode(Client::simpleValue($channel, false, false))],
             '/v1/messaging/channel-credentials/{channel}/verify'
         );
 
-        $apiParams = [];
-        $apiParams['channel'] = $channel;
-
+        $apiQuery = [];
         if (!is_null($market)) {
-            $apiParams['market'] = $market;
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -607,16 +694,25 @@ class Messaging extends Service
             '/v1/messaging/channels'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -641,16 +737,25 @@ class Messaging extends Service
             '/v1/messaging/config'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -689,6 +794,8 @@ class Messaging extends Service
             '/v1/messaging/config'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['default_locale'] = $defaultLocale;
         $apiParams['defaults'] = $defaults;
@@ -698,13 +805,20 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -743,6 +857,8 @@ class Messaging extends Service
             '/v1/messaging/config'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['default_locale'] = $defaultLocale;
         $apiParams['defaults'] = $defaults;
@@ -752,13 +868,20 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -781,20 +904,28 @@ class Messaging extends Service
             '/v1/messaging/layouts'
         );
 
-        $apiParams = [];
-
+        $apiQuery = [];
         if (!is_null($markets)) {
-            $apiParams['markets'] = $markets;
+            Client::appendQuery($apiQuery, 'markets', $markets, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -819,16 +950,25 @@ class Messaging extends Service
             '/v1/messaging/layouts'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -845,21 +985,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/layouts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -875,21 +1023,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/layouts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -919,21 +1075,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/layouts/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -954,24 +1118,31 @@ class Messaging extends Service
             '/v1/messaging/library'
         );
 
+        $apiQuery = [];
+        if (!is_null($channel)) {
+            Client::appendQuery($apiQuery, 'channel', $channel, 'form', true, false);
+        }
+        if (!is_null($locale)) {
+            Client::appendQuery($apiQuery, 'locale', $locale, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($channel)) {
-            $apiParams['channel'] = $channel;
-        }
-
-        if (!is_null($locale)) {
-            $apiParams['locale'] = $locale;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -995,24 +1166,31 @@ class Messaging extends Service
             '/v1/messaging/messages'
         );
 
+        $apiQuery = [];
+        if (!is_null($channel)) {
+            Client::appendQuery($apiQuery, 'channel', $channel, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($channel)) {
-            $apiParams['channel'] = $channel;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1029,21 +1207,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/messages/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1071,24 +1257,33 @@ class Messaging extends Service
             '/v1/messaging/preview'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['channel'] = $channel;
-        $apiParams['template'] = $template;
 
         if (!is_null($data)) {
             $apiParams['data'] = $data;
         }
         $apiParams['locale'] = $locale;
+        $apiParams['template'] = $template;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1121,19 +1316,28 @@ class Messaging extends Service
             '/v1/messaging/privacy/erasures'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['address'] = $address;
         $apiParams['channel'] = $channel;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1153,17 +1357,25 @@ class Messaging extends Service
             '/v1/messaging/push/subscriptions'
         );
 
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'endpoint', $endpoint, 'form', true, false);
+
         $apiParams = [];
-        $apiParams['endpoint'] = $endpoint;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1187,17 +1399,26 @@ class Messaging extends Service
             '/v1/messaging/push/subscriptions'
         );
 
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'subscriber_id', $subscriberId, 'form', true, false);
+
         $apiParams = [];
-        $apiParams['subscriber_id'] = $subscriberId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1217,15 +1438,17 @@ class Messaging extends Service
      * @param string $subscriberId
      * @param ?string $userAgent
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function pushSubscriptionStore(string $endpoint, array $keys, string $subscriberId, ?string $userAgent = null): array
+    public function pushSubscriptionStore(string $endpoint, array $keys, string $subscriberId, ?string $userAgent = null): string
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/messaging/push/subscriptions'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['endpoint'] = $endpoint;
@@ -1235,13 +1458,19 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -1277,10 +1506,11 @@ class Messaging extends Service
      * @param ?string $locale
      * @param ?string $market
      * @param ?string $sendAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function sendSend(string $channel, string $template, string $to, ?array $attachments = null, ?array $data = null, ?bool $draft = null, ?string $locale = null, ?string $market = null, ?string $sendAt = null): array
+    public function sendSend(string $channel, string $template, string $to, ?array $attachments = null, ?array $data = null, ?bool $draft = null, ?string $locale = null, ?string $market = null, ?string $sendAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1288,14 +1518,14 @@ class Messaging extends Service
             '/v1/messaging/send'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['channel'] = $channel;
-        $apiParams['template'] = $template;
-        $apiParams['to'] = $to;
 
         if (!is_null($attachments)) {
             $apiParams['attachments'] = $attachments;
         }
+        $apiParams['channel'] = $channel;
 
         if (!is_null($data)) {
             $apiParams['data'] = $data;
@@ -1307,16 +1537,28 @@ class Messaging extends Service
         $apiParams['locale'] = $locale;
         $apiParams['market'] = $market;
         $apiParams['send_at'] = $sendAt;
+        $apiParams['template'] = $template;
+        $apiParams['to'] = $to;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1360,22 +1602,34 @@ class Messaging extends Service
             '/v1/messaging/stats'
         );
 
+        $apiQuery = [];
+        if (!is_null($days)) {
+            Client::appendQuery($apiQuery, 'days', $days, 'form', true, false);
+        }
+        if (!is_null($from)) {
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($days)) {
-            $apiParams['days'] = $days;
-        }
-        $apiParams['from'] = $from;
-        $apiParams['to'] = $to;
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1401,36 +1655,40 @@ class Messaging extends Service
             '/v1/messaging/suppressions'
         );
 
+        $apiQuery = [];
+        if (!is_null($channel)) {
+            Client::appendQuery($apiQuery, 'channel', $channel, 'form', true, false);
+        }
+        if (!is_null($scope)) {
+            Client::appendQuery($apiQuery, 'scope', $scope, 'form', true, false);
+        }
+        if (!is_null($reason)) {
+            Client::appendQuery($apiQuery, 'reason', $reason, 'form', true, false);
+        }
+        if (!is_null($address)) {
+            Client::appendQuery($apiQuery, 'address', $address, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($channel)) {
-            $apiParams['channel'] = $channel;
-        }
-
-        if (!is_null($scope)) {
-            $apiParams['scope'] = $scope;
-        }
-
-        if (!is_null($reason)) {
-            $apiParams['reason'] = $reason;
-        }
-
-        if (!is_null($address)) {
-            $apiParams['address'] = $address;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1451,9 +1709,9 @@ class Messaging extends Service
      * @param ?string $note
      * @param ?SuppressionIndexScope $scope
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function suppressionStore(string $address, string $channel, SuppressionIndexReason $reason, ?string $expiresAt = null, ?string $note = null, ?SuppressionIndexScope $scope = null): array
+    public function suppressionStore(string $address, string $channel, SuppressionIndexReason $reason, ?string $expiresAt = null, ?string $note = null, ?SuppressionIndexScope $scope = null): string
     {
         $apiPath = str_replace(
             [],
@@ -1461,12 +1719,14 @@ class Messaging extends Service
             '/v1/messaging/suppressions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['address'] = $address;
         $apiParams['channel'] = $channel;
-        $apiParams['reason'] = $reason;
         $apiParams['expires_at'] = $expiresAt;
         $apiParams['note'] = $note;
+        $apiParams['reason'] = $reason;
 
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
@@ -1474,13 +1734,19 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -1497,21 +1763,28 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/suppressions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1527,21 +1800,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/suppressions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1564,24 +1845,31 @@ class Messaging extends Service
             '/v1/messaging/templates'
         );
 
+        $apiQuery = [];
+        if (!is_null($channel)) {
+            Client::appendQuery($apiQuery, 'channel', $channel, 'form', true, false);
+        }
+        if (!is_null($markets)) {
+            Client::appendQuery($apiQuery, 'markets', $markets, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($channel)) {
-            $apiParams['channel'] = $channel;
-        }
-
-        if (!is_null($markets)) {
-            $apiParams['markets'] = $markets;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1629,17 +1917,19 @@ class Messaging extends Service
             '/v1/messaging/templates'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['channel'] = $channel;
-        $apiParams['key'] = $key;
         $apiParams['body_html'] = $bodyHtml;
         $apiParams['body_text'] = $bodyText;
+        $apiParams['channel'] = $channel;
         $apiParams['content_sid'] = $contentSid;
         $apiParams['design'] = $design;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
+        $apiParams['key'] = $key;
         $apiParams['layout_id'] = $layoutId;
 
         if (!is_null($locale)) {
@@ -1667,13 +1957,20 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1690,21 +1987,28 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/templates/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1723,21 +2027,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/templates/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1780,12 +2092,13 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/templates/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['body_html'] = $bodyHtml;
         $apiParams['body_text'] = $bodyText;
         $apiParams['content_sid'] = $contentSid;
@@ -1817,13 +2130,20 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1866,12 +2186,13 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/messaging/templates/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['body_html'] = $bodyHtml;
         $apiParams['body_text'] = $bodyText;
         $apiParams['content_sid'] = $contentSid;
@@ -1903,13 +2224,20 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -1920,29 +2248,36 @@ class Messaging extends Service
      * @param string $templateId
      * @param ?string $note
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function templateVersionStore(string $templateId, ?string $note = null): array
+    public function templateVersionStore(string $templateId, ?string $note = null): string
     {
         $apiPath = str_replace(
             ['{templateId}'],
-            [(string) $templateId],
+            [\rawurlencode(Client::simpleValue($templateId, false, false))],
             '/v1/messaging/templates/{templateId}/publish'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['templateId'] = $templateId;
         $apiParams['note'] = $note;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -1966,21 +2301,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{templateId}'],
-            [(string) $templateId],
+            [\rawurlencode(Client::simpleValue($templateId, false, false))],
             '/v1/messaging/templates/{templateId}/versions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['templateId'] = $templateId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2001,22 +2344,29 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{templateId}', '{version}'],
-            [(string) $templateId, (string) $version],
+            [\rawurlencode(Client::simpleValue($templateId, false, false)), \rawurlencode(Client::simpleValue($version, false, false))],
             '/v1/messaging/templates/{templateId}/versions/{version}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['templateId'] = $templateId;
-        $apiParams['version'] = $version;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -2034,13 +2384,13 @@ class Messaging extends Service
     {
         $apiPath = str_replace(
             ['{templateId}', '{version}'],
-            [(string) $templateId, (string) $version],
+            [\rawurlencode(Client::simpleValue($templateId, false, false)), \rawurlencode(Client::simpleValue($version, false, false))],
             '/v1/messaging/templates/{templateId}/versions/{version}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['templateId'] = $templateId;
-        $apiParams['version'] = $version;
 
         if (!is_null($publish)) {
             $apiParams['publish'] = $publish;
@@ -2048,12 +2398,19 @@ class Messaging extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

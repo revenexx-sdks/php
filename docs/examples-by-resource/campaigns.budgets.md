@@ -55,7 +55,8 @@ $result = $campaignsBudgets->campaignsBudgetsCreate(
     currency: '', // optional
     notes: '', // optional
     planned: 9.99, // optional
-    spent: 9.99 // optional
+    spent: 9.99, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## campaigns-budgets-delete
@@ -77,7 +78,8 @@ $client = (new Client())
 $campaignsBudgets = new CampaignsBudgets($client);
 
 $result = $campaignsBudgets->campaignsBudgetsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## campaigns-budgets-get
@@ -127,5 +129,6 @@ $result = $campaignsBudgets->campaignsBudgetsUpdate(
     line: '', // optional
     notes: '', // optional
     planned: 9.99, // optional
-    spent: 9.99 // optional
+    spent: 9.99, // optional
+    idempotencyKey: '' // optional
 );```

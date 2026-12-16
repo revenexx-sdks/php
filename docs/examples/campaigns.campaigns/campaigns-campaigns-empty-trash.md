@@ -12,5 +12,6 @@ $client = (new Client())
 
 $campaignsCampaigns = new CampaignsCampaigns($client);
 
-$result = $campaignsCampaigns->campaignsCampaignsEmptyTrash();
-```
+$result = $campaignsCampaigns->campaignsCampaignsEmptyTrash(
+    idempotencyKey: '' // optional
+);```

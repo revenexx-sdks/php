@@ -22,5 +22,6 @@ $result = $consentManagerPolicy->consentManagerBannerUpdateById(
     market: 'de', // optional
     privacyUrl: '/datenschutz', // optional
     texts: [], // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```

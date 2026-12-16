@@ -19,5 +19,6 @@ $result = $tagManagerTags->tagManagerVariablesUpdate(
     constantValue: null, // optional
     kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
     name: '', // optional
-    path: '' // optional
+    path: '', // optional
+    idempotencyKey: '' // optional
 );```

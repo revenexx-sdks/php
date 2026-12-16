@@ -13,5 +13,6 @@ $client = (new Client())
 $adsJobs = new AdsJobs($client);
 
 $result = $adsJobs->adsJobsRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

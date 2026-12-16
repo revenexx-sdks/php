@@ -14,5 +14,6 @@ $forms = new Forms($client);
 
 $result = $forms->formsPreviewGrantsRevoke(
     id: '',
-    grantId: ''
+    grantId: '',
+    idempotencyKey: '' // optional
 );```

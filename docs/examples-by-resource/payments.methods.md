@@ -80,7 +80,8 @@ $result = $paymentsMethods->paymentsMethodsCreate(
     providerMethod: 'card', // optional
     segments: [
         'rechnungskauf'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-methods-cleanup
@@ -104,7 +105,8 @@ $paymentsMethods = new PaymentsMethods($client);
 $result = $paymentsMethods->paymentsMethodsCleanup(
     after: '', // optional
     apply: true, // optional
-    limit: 200 // optional
+    limit: 200, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-methods-defaults
@@ -125,8 +127,9 @@ $client = (new Client())
 
 $paymentsMethods = new PaymentsMethods($client);
 
-$result = $paymentsMethods->paymentsMethodsDefaults();
-```
+$result = $paymentsMethods->paymentsMethodsDefaults(
+    idempotencyKey: '' // optional
+);```
 
 ## payments-methods-eligible
 
@@ -150,7 +153,8 @@ $result = $paymentsMethods->paymentsMethodsEligible(
     amount: 49.9, // optional
     country: 'DE', // optional
     currency: 'EUR', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-methods-delete
@@ -172,7 +176,8 @@ $client = (new Client())
 $paymentsMethods = new PaymentsMethods($client);
 
 $result = $paymentsMethods->paymentsMethodsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## payments-methods-get
@@ -247,7 +252,8 @@ $result = $paymentsMethods->paymentsMethodsUpdate(
     providerMethod: 'card', // optional
     segments: [
         'rechnungskauf'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## payments-tax-classes-usage

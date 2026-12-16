@@ -13,5 +13,6 @@ $client = (new Client())
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthOtpRequest(
-    email: 'jana.berger@example.com'
+    email: 'jana.berger@example.com',
+    idempotencyKey: '' // optional
 );```

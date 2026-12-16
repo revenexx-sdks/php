@@ -14,5 +14,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 
 $result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorDelete(
     challengeId: 'chl_19e0c4b7aa', // optional
-    code: '492018' // optional
+    code: '492018', // optional
+    idempotencyKey: '' // optional
 );```

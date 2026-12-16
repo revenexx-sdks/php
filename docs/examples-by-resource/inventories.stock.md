@@ -25,7 +25,8 @@ $result = $inventoriesStock->inventoriesAdjust(
     productId: '', // optional
     quantity: -3, // optional
     reason: 'Stocktake 2026-03, two units damaged', // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-availability
@@ -51,7 +52,8 @@ $result = $inventoriesStock->inventoriesAvailability(
     locationCode: 'main', // optional
     productId: '', // optional
     quantity: 1, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-availability-states-list
@@ -129,7 +131,8 @@ $result = $inventoriesStock->inventoriesAvailabilityStatesCreate(
     ], // optional
     orderable: true, // optional
     position: 1, // optional
-    tone: AvailabilityStateTone::INFO() // optional
+    tone: AvailabilityStateTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-availability-states-delete
@@ -151,7 +154,8 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesAvailabilityStatesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-availability-states-get
@@ -213,7 +217,8 @@ $result = $inventoriesStock->inventoriesAvailabilityStatesUpdate(
     orderable: true, // optional
     position: 1, // optional
     title: 'On order', // optional
-    tone: AvailabilityStateTone::INFO() // optional
+    tone: AvailabilityStateTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-movements-list
@@ -299,7 +304,8 @@ $result = $inventoriesStock->inventoriesReceive(
     productId: '', // optional
     quantity: 12, // optional
     reason: 'Delivery note 4711', // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-reorder-alerts
@@ -342,7 +348,8 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesReorderScan(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-restock
@@ -372,7 +379,8 @@ $result = $inventoriesStock->inventoriesRestock(
     quantity: 1, // optional
     reason: 'Return: wrong size', // optional
     restock: true, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-stock-list
@@ -444,7 +452,8 @@ $result = $inventoriesStock->inventoriesStockCreate(
     ], // optional
     productId: '', // optional
     reorderPoint: 10, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-stock-migrate-products
@@ -467,7 +476,8 @@ $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesStockMigrateProducts(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-stock-delete
@@ -489,7 +499,8 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesStockDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-stock-get
@@ -542,7 +553,8 @@ $result = $inventoriesStock->inventoriesStockUpdate(
     ], // optional
     productId: '', // optional
     reorderPoint: 10, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-stock-adjust
@@ -566,7 +578,8 @@ $inventoriesStock = new InventoriesStock($client);
 $result = $inventoriesStock->inventoriesStockAdjust(
     id: '',
     quantity: -3,
-    reason: 'Stocktake 2026-03, two units damaged' // optional
+    reason: 'Stocktake 2026-03, two units damaged', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## inventories-vocabularies-list

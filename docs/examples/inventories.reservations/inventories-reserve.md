@@ -20,5 +20,6 @@ $result = $inventoriesReservations->inventoriesReserve(
     productId: '', // optional
     quantity: 2, // optional
     shipTo: [], // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```

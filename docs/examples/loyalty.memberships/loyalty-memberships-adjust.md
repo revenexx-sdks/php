@@ -16,5 +16,6 @@ $result = $loyaltyMemberships->loyaltyMembershipsAdjust(
     id: '',
     points: 1,
     reason: '',
-    key: '' // optional
+    key: '', // optional
+    idempotencyKey: '' // optional
 );```

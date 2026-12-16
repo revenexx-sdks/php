@@ -14,5 +14,6 @@ $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingRemoveItem(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

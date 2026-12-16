@@ -13,5 +13,6 @@ $client = (new Client())
 $journeysJobs = new JourneysJobs($client);
 
 $result = $journeysJobs->journeysJobsSteps(
-    budgetMs: 1 // optional
+    budgetMs: 1, // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsVouchersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

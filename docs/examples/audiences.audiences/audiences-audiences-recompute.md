@@ -14,5 +14,6 @@ $audiencesAudiences = new AudiencesAudiences($client);
 
 $result = $audiencesAudiences->audiencesAudiencesRecompute(
     id: '',
-    restart: true // optional
+    restart: true, // optional
+    idempotencyKey: '' // optional
 );```

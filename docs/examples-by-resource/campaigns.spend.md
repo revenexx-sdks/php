@@ -51,7 +51,8 @@ $client = (new Client())
 $campaignsSpend = new CampaignsSpend($client);
 
 $result = $campaignsSpend->campaignsSpendImport(
-    rows: []
+    rows: [],
+    idempotencyKey: '' // optional
 );```
 
 ## campaigns-spend-get

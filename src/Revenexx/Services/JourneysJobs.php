@@ -20,16 +20,19 @@ class JourneysJobs extends Service
      * run-steps.
      *
      * @param ?int $budgetMs
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJobsSteps(?int $budgetMs = null): array
+    public function journeysJobsSteps(?int $budgetMs = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/journeys/steps/run'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -39,13 +42,23 @@ class JourneysJobs extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -58,16 +71,19 @@ class JourneysJobs extends Service
      * corrected (`templates_settled`). Also the hourly schedule run-triggers.
      *
      * @param ?bool $force
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysJobsTriggers(?bool $force = null): array
+    public function journeysJobsTriggers(?bool $force = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/journeys/triggers/run'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -77,12 +93,22 @@ class JourneysJobs extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

@@ -14,5 +14,6 @@ $prices = new Prices($client);
 
 $result = $prices->pricesListsRestore(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

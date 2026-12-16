@@ -14,5 +14,6 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsSetPrimaryContact(
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```

@@ -18,5 +18,6 @@ $result = $loyaltyBonus->loyaltyBonusUpdate(
     baseTurnover: 9.99, // optional
     documentRef: '', // optional
     metadata: null, // optional
-    turnoverSource: TurnoverSource::ORDERS() // optional
+    turnoverSource: TurnoverSource::ORDERS(), // optional
+    idempotencyKey: '' // optional
 );```

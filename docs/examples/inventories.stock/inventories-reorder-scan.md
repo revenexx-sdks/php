@@ -13,5 +13,6 @@ $client = (new Client())
 $inventoriesStock = new InventoriesStock($client);
 
 $result = $inventoriesStock->inventoriesReorderScan(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

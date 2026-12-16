@@ -13,5 +13,6 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementDirectOrdersCommit(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

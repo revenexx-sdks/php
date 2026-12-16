@@ -12,5 +12,6 @@ $client = (new Client())
 
 $reviewsReviews = new ReviewsReviews($client);
 
-$result = $reviewsReviews->reviewsReviewsEmptyTrash();
-```
+$result = $reviewsReviews->reviewsReviewsEmptyTrash(
+    idempotencyKey: '' // optional
+);```

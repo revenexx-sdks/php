@@ -12,5 +12,6 @@ $client = (new Client())
 
 $mailingsMailings = new MailingsMailings($client);
 
-$result = $mailingsMailings->mailingsMailingsEmptyTrash();
-```
+$result = $mailingsMailings->mailingsMailingsEmptyTrash(
+    idempotencyKey: '' // optional
+);```

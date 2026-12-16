@@ -12,5 +12,6 @@ $client = (new Client())
 
 $promotionsPromotions = new PromotionsPromotions($client);
 
-$result = $promotionsPromotions->promotionsPromotionsEmptyTrash();
-```
+$result = $promotionsPromotions->promotionsPromotionsEmptyTrash(
+    idempotencyKey: '' // optional
+);```

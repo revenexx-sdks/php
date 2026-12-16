@@ -14,5 +14,6 @@ $orders = new Orders($client);
 
 $result = $orders->ordersImport(
     rows: [],
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

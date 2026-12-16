@@ -29,5 +29,6 @@ $result = $documentsKinds->documentsKindsUpdate(
     ], // optional
     position: 0, // optional
     title: 'Invoice', // optional
-    tone: DocumentKindTone::INFO() // optional
+    tone: DocumentKindTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```

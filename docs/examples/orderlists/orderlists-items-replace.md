@@ -14,5 +14,6 @@ $orderlists = new Orderlists($client);
 
 $result = $orderlists->orderlistsItemsReplace(
     listId: '',
-    items: []
+    items: [],
+    idempotencyKey: '' // optional
 );```

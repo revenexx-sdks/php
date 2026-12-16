@@ -30,5 +30,6 @@ $result = $inventoriesStock->inventoriesAvailabilityStatesCreate(
     ], // optional
     orderable: true, // optional
     position: 1, // optional
-    tone: AvailabilityStateTone::INFO() // optional
+    tone: AvailabilityStateTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```

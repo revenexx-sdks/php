@@ -15,5 +15,6 @@ $products = new Products($client);
 $result = $products->productsLabels(
     channel: 'shop', // optional
     ids: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 );```

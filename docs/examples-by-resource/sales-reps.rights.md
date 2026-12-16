@@ -45,7 +45,8 @@ $salesRepsRights = new SalesRepsRights($client);
 $result = $salesRepsRights->salesRepsPrincipalMembership(
     dimension: 'customers',
     repCode: 'VK-04711',
-    scope: SalesUserMembershipScope::OWN()
+    scope: SalesUserMembershipScope::OWN(),
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-roles-list
@@ -120,7 +121,8 @@ $result = $salesRepsRights->salesRepsRolesCreate(
     ], // optional
     permissions: [], // optional
     position: 1, // optional
-    scope: SalesRepsRolesListScope::OWN() // optional
+    scope: SalesRepsRolesListScope::OWN(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-roles-defaults
@@ -142,7 +144,8 @@ $client = (new Client())
 $salesRepsRights = new SalesRepsRights($client);
 
 $result = $salesRepsRights->salesRepsRolesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-roles-delete
@@ -164,7 +167,8 @@ $client = (new Client())
 $salesRepsRights = new SalesRepsRights($client);
 
 $result = $salesRepsRights->salesRepsRolesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-roles-get
@@ -227,7 +231,8 @@ $result = $salesRepsRights->salesRepsRolesUpdate(
     permissions: [], // optional
     position: 1, // optional
     scope: SalesRepsRolesListScope::OWN(), // optional
-    title: 'Field sales' // optional
+    title: 'Field sales', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-roles-copy
@@ -251,7 +256,8 @@ $salesRepsRights = new SalesRepsRights($client);
 $result = $salesRepsRights->salesRepsRolesCopy(
     id: '',
     title: 'Field sales',
-    key: 'field_sales' // optional
+    key: 'field_sales', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-roles-permissions
@@ -274,7 +280,8 @@ $salesRepsRights = new SalesRepsRights($client);
 
 $result = $salesRepsRights->salesRepsRolesPermissions(
     id: '',
-    permissions: []
+    permissions: [],
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-teams-list
@@ -328,7 +335,8 @@ $salesRepsRights = new SalesRepsRights($client);
 $result = $salesRepsRights->salesRepsTeamsCreate(
     code: 'NORD',
     name: 'Sales North',
-    description: 'Field and inside sales for the northern postcodes.' // optional
+    description: 'Field and inside sales for the northern postcodes.', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-teams-delete
@@ -350,7 +358,8 @@ $client = (new Client())
 $salesRepsRights = new SalesRepsRights($client);
 
 $result = $salesRepsRights->salesRepsTeamsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-teams-get
@@ -397,5 +406,6 @@ $result = $salesRepsRights->salesRepsTeamsUpdate(
     id: '',
     code: 'NORD', // optional
     description: 'Field and inside sales for the northern postcodes.', // optional
-    name: 'Sales North' // optional
+    name: 'Sales North', // optional
+    idempotencyKey: '' // optional
 );```

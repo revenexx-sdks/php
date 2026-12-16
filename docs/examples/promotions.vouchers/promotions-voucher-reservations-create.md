@@ -16,5 +16,6 @@ $result = $promotionsVouchers->promotionsVoucherReservationsCreate(
     voucherId: '',
     contactId: '', // optional
     expiresAt: '2026-01-01T12:00:00Z', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```

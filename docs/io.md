@@ -14,8 +14,8 @@ never here; this surface is read-only.
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| type | any |  |  |
-| status | any |  |  |
+| type | string |  |  |
+| status | string |  |  |
 | vendor | string |  |  |
 | app | string |  |  |
 | entity | string |  |  |

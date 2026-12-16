@@ -34,16 +34,25 @@ class Links extends Service
             '/v1/links/hosts'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -62,12 +71,13 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{host}'],
-            [(string) $host],
+            [\rawurlencode(Client::simpleValue($host, false, false))],
             '/v1/links/hosts/{host}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['host'] = $host;
 
         if (!is_null($codeAlphabet)) {
             $apiParams['code_alphabet'] = $codeAlphabet;
@@ -88,13 +98,20 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -115,32 +132,37 @@ class Links extends Service
             '/v1/links/links'
         );
 
+        $apiQuery = [];
+        if (!is_null($host)) {
+            Client::appendQuery($apiQuery, 'host', $host, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($q)) {
+            Client::appendQuery($apiQuery, 'q', $q, 'form', true, false);
+        }
+        if (!is_null($page)) {
+            Client::appendQuery($apiQuery, 'page', $page, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($host)) {
-            $apiParams['host'] = $host;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($q)) {
-            $apiParams['q'] = $q;
-        }
-
-        if (!is_null($page)) {
-            $apiParams['page'] = $page;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -169,6 +191,8 @@ class Links extends Service
             '/v1/links/links'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['campaign_id'] = $campaignId;
         $apiParams['expires_at'] = $expiresAt;
@@ -212,13 +236,20 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -232,21 +263,28 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [(string) $link],
+            [\rawurlencode(Client::simpleValue($link, false, false))],
             '/v1/links/links/{link}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['link'] = $link;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -260,21 +298,29 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [(string) $link],
+            [\rawurlencode(Client::simpleValue($link, false, false))],
             '/v1/links/links/{link}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['link'] = $link;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -300,12 +346,13 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [(string) $link],
+            [\rawurlencode(Client::simpleValue($link, false, false))],
             '/v1/links/links/{link}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['link'] = $link;
         $apiParams['campaign_id'] = $campaignId;
         $apiParams['expires_at'] = $expiresAt;
 
@@ -348,13 +395,20 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -365,39 +419,43 @@ class Links extends Service
      * @param ?string $design
      * @param ?string $size
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function linksLinkQr(string $link, ?string $format = null, ?string $design = null, ?string $size = null): array
+    public function linksLinkQr(string $link, ?string $format = null, ?string $design = null, ?string $size = null): string
     {
         $apiPath = str_replace(
             ['{link}'],
-            [(string) $link],
+            [\rawurlencode(Client::simpleValue($link, false, false))],
             '/v1/links/links/{link}/qr'
         );
 
-        $apiParams = [];
-        $apiParams['link'] = $link;
-
+        $apiQuery = [];
         if (!is_null($format)) {
-            $apiParams['format'] = $format;
+            Client::appendQuery($apiQuery, 'format', $format, 'form', true, false);
         }
-
         if (!is_null($design)) {
-            $apiParams['design'] = $design;
+            Client::appendQuery($apiQuery, 'design', $design, 'form', true, false);
+        }
+        if (!is_null($size)) {
+            Client::appendQuery($apiQuery, 'size', $size, 'form', true, false);
         }
 
-        if (!is_null($size)) {
-            $apiParams['size'] = $size;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/svg+xml';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'text',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -413,29 +471,35 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [(string) $link],
+            [\rawurlencode(Client::simpleValue($link, false, false))],
             '/v1/links/links/{link}/qr/check'
         );
 
-        $apiParams = [];
-        $apiParams['link'] = $link;
-
+        $apiQuery = [];
         if (!is_null($design)) {
-            $apiParams['design'] = $design;
+            Client::appendQuery($apiQuery, 'design', $design, 'form', true, false);
+        }
+        if (!is_null($distanceCm)) {
+            Client::appendQuery($apiQuery, 'distance_cm', $distanceCm, 'form', true, false);
         }
 
-        if (!is_null($distanceCm)) {
-            $apiParams['distance_cm'] = $distanceCm;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -452,29 +516,35 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{link}'],
-            [(string) $link],
+            [\rawurlencode(Client::simpleValue($link, false, false))],
             '/v1/links/links/{link}/stats'
         );
 
-        $apiParams = [];
-        $apiParams['link'] = $link;
-
+        $apiQuery = [];
         if (!is_null($from)) {
-            $apiParams['from'] = $from;
+            Client::appendQuery($apiQuery, 'from', $from, 'form', true, false);
+        }
+        if (!is_null($to)) {
+            Client::appendQuery($apiQuery, 'to', $to, 'form', true, false);
         }
 
-        if (!is_null($to)) {
-            $apiParams['to'] = $to;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -491,16 +561,25 @@ class Links extends Service
             '/v1/links/me'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -517,16 +596,25 @@ class Links extends Service
             '/v1/links/qr/colors'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -544,6 +632,8 @@ class Links extends Service
             '/v1/links/qr/colors'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         if (!is_null($data)) {
@@ -552,13 +642,20 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -572,21 +669,28 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{color}'],
-            [(string) $color],
+            [\rawurlencode(Client::simpleValue($color, false, false))],
             '/v1/links/qr/colors/{color}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['color'] = $color;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -601,12 +705,13 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{color}'],
-            [(string) $color],
+            [\rawurlencode(Client::simpleValue($color, false, false))],
             '/v1/links/qr/colors/{color}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['color'] = $color;
 
         if (!is_null($data)) {
             $apiParams = \array_merge($apiParams, $data);
@@ -614,13 +719,20 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -637,16 +749,25 @@ class Links extends Service
             '/v1/links/qr/designs'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -664,6 +785,8 @@ class Links extends Service
             '/v1/links/qr/designs'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         if (!is_null($data)) {
@@ -672,13 +795,20 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -692,21 +822,28 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [(string) $design],
+            [\rawurlencode(Client::simpleValue($design, false, false))],
             '/v1/links/qr/designs/{design}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['design'] = $design;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -721,12 +858,13 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [(string) $design],
+            [\rawurlencode(Client::simpleValue($design, false, false))],
             '/v1/links/qr/designs/{design}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['design'] = $design;
 
         if (!is_null($data)) {
             $apiParams = \array_merge($apiParams, $data);
@@ -734,13 +872,20 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PATCH,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -754,21 +899,29 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [(string) $design],
+            [\rawurlencode(Client::simpleValue($design, false, false))],
             '/v1/links/qr/designs/{design}/logo'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['design'] = $design;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -783,12 +936,13 @@ class Links extends Service
     {
         $apiPath = str_replace(
             ['{design}'],
-            [(string) $design],
+            [\rawurlencode(Client::simpleValue($design, false, false))],
             '/v1/links/qr/designs/{design}/logo'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['design'] = $design;
 
         if (!is_null($logo)) {
             $apiParams['logo'] = $logo;
@@ -796,40 +950,29 @@ class Links extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'multipart/form-data';
-        // The API takes one multipart body per upload. It has no chunked or
-        // resumable protocol — no content-range, no upload id, no per-chunk
-        // endpoint — so the whole file always goes in a single request.
-        $size = 0;
-        $mimeType = null;
-        $postedName = null;
-        // Optional file: when it is not given, the body goes out without it.
-        if ($logo !== null && empty($logo->getPath() ?? null)) {
-            $size = strlen($logo->getData());
-            $mimeType = $logo->getMimeType();
-            $postedName = $logo->getFilename();
-            $apiParams['logo'] = new \CURLFile('data://' . $mimeType . ';base64,' . base64_encode($logo->getData()), $mimeType, $postedName);
-        } elseif ($logo !== null) {
-            $size = filesize($logo->getPath());
-            $mimeType = $logo->getMimeType() ?? mime_content_type($logo->getPath());
-            $postedName = $logo->getFilename() ?? basename($logo->getPath());
-            $apiParams['logo'] = new \CURLFile($logo->getPath(), $mimeType, $postedName);
-        }
+        $apiHeaders['accept'] = 'application/json';
 
-        $response = $this->client->call(Client::METHOD_POST, $apiPath, [
-            'content-type' => 'multipart/form-data',
-            ], $apiParams);
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
 
         if ($onProgress !== null) {
             $onProgress([
-                '$id' => $response['$id'] ?? null,
+                '$id' => \is_array($apiResponse) ? ($apiResponse['$id'] ?? null) : null,
                 'progress' => 100,
-                'sizeUploaded' => $size,
+                'sizeUploaded' => Client::payloadSize($apiParams),
                 'chunksTotal' => 1,
                 'chunksUploaded' => 1,
             ]);
         }
 
-        return $response;
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
 
     }
 }

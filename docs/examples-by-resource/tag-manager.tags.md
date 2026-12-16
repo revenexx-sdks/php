@@ -91,7 +91,8 @@ $result = $tagManagerTags->tagManagerTagsCreate(
     purposeCode: '', // optional
     registryKey: '', // optional
     scriptUrl: '', // optional
-    vendorCode: '' // optional
+    vendorCode: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-tags-delete
@@ -113,7 +114,8 @@ $client = (new Client())
 $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerTagsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-tags-get
@@ -172,7 +174,8 @@ $result = $tagManagerTags->tagManagerTagsUpdate(
     purposeCode: '', // optional
     registryKey: '', // optional
     scriptUrl: '', // optional
-    vendorCode: '' // optional
+    vendorCode: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-tags-triggers-list
@@ -217,7 +220,8 @@ $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerTagsTriggersAttach(
     id: '',
-    triggerId: ''
+    triggerId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-tags-triggers-detach
@@ -240,7 +244,8 @@ $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerTagsTriggersDetach(
     id: '',
-    triggerId: ''
+    triggerId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-theme-events-list
@@ -319,7 +324,8 @@ $result = $tagManagerTags->tagManagerTriggersCreate(
     conditions: [], // optional
     eventName: '', // optional
     kind: TagManagerTriggersCreateKind::PAGEVIEW(), // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-triggers-delete
@@ -341,7 +347,8 @@ $client = (new Client())
 $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerTriggersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-triggers-get
@@ -391,7 +398,8 @@ $result = $tagManagerTags->tagManagerTriggersUpdate(
     conditions: [], // optional
     eventName: '', // optional
     kind: TagManagerTriggersCreateKind::PAGEVIEW(), // optional
-    name: '' // optional
+    name: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-variables-list
@@ -449,7 +457,8 @@ $result = $tagManagerTags->tagManagerVariablesCreate(
     constantValue: null, // optional
     kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
     name: '', // optional
-    path: '' // optional
+    path: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-variables-delete
@@ -471,7 +480,8 @@ $client = (new Client())
 $tagManagerTags = new TagManagerTags($client);
 
 $result = $tagManagerTags->tagManagerVariablesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-variables-get
@@ -521,7 +531,8 @@ $result = $tagManagerTags->tagManagerVariablesUpdate(
     constantValue: null, // optional
     kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
     name: '', // optional
-    path: '' // optional
+    path: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## tag-manager-vocabularies-list

@@ -16,5 +16,6 @@ $result = $pagesCollaboration->pagesEditorCommentsUpdate(
     pageId: '',
     uuid: '',
     body: '<p>Please shorten this headline.</p>',
-    actor: [] // optional
+    actor: [], // optional
+    idempotencyKey: '' // optional
 );```

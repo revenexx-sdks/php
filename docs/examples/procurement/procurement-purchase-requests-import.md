@@ -16,5 +16,6 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestsImport(
     rows: [],
     dryRun: true, // optional
-    unmatched: Unmatched::REJECT() // optional
+    unmatched: Unmatched::REJECT(), // optional
+    idempotencyKey: '' // optional
 );```

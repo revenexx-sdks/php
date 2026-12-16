@@ -14,5 +14,6 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsUnblockDelivery(
     id: '',
-    note: ''
+    note: '',
+    idempotencyKey: '' // optional
 );```

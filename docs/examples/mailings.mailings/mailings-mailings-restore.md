@@ -13,5 +13,6 @@ $client = (new Client())
 $mailingsMailings = new MailingsMailings($client);
 
 $result = $mailingsMailings->mailingsMailingsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

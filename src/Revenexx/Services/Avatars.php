@@ -38,39 +38,43 @@ class Avatars extends Service
      * @param ?int $height
      * @param ?int $quality
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function avatarsGetBrowser(Code $code, ?int $width = null, ?int $height = null, ?int $quality = null): array
+    public function avatarsGetBrowser(Code $code, ?int $width = null, ?int $height = null, ?int $quality = null): string
     {
         $apiPath = str_replace(
             ['{code}'],
-            [(string) $code],
+            [\rawurlencode(Client::simpleValue($code, false, false))],
             '/v1/avatars/browsers/{code}'
         );
 
-        $apiParams = [];
-        $apiParams['code'] = $code;
-
+        $apiQuery = [];
         if (!is_null($width)) {
-            $apiParams['width'] = $width;
+            Client::appendQuery($apiQuery, 'width', $width, 'form', true, false);
         }
-
         if (!is_null($height)) {
-            $apiParams['height'] = $height;
+            Client::appendQuery($apiQuery, 'height', $height, 'form', true, false);
+        }
+        if (!is_null($quality)) {
+            Client::appendQuery($apiQuery, 'quality', $quality, 'form', true, false);
         }
 
-        if (!is_null($quality)) {
-            $apiParams['quality'] = $quality;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/png';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -89,39 +93,43 @@ class Avatars extends Service
      * @param ?int $height
      * @param ?int $quality
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function avatarsGetCreditCard(AvatarsGetCreditCardCode $code, ?int $width = null, ?int $height = null, ?int $quality = null): array
+    public function avatarsGetCreditCard(AvatarsGetCreditCardCode $code, ?int $width = null, ?int $height = null, ?int $quality = null): string
     {
         $apiPath = str_replace(
             ['{code}'],
-            [(string) $code],
+            [\rawurlencode(Client::simpleValue($code, false, false))],
             '/v1/avatars/credit-cards/{code}'
         );
 
-        $apiParams = [];
-        $apiParams['code'] = $code;
-
+        $apiQuery = [];
         if (!is_null($width)) {
-            $apiParams['width'] = $width;
+            Client::appendQuery($apiQuery, 'width', $width, 'form', true, false);
         }
-
         if (!is_null($height)) {
-            $apiParams['height'] = $height;
+            Client::appendQuery($apiQuery, 'height', $height, 'form', true, false);
+        }
+        if (!is_null($quality)) {
+            Client::appendQuery($apiQuery, 'quality', $quality, 'form', true, false);
         }
 
-        if (!is_null($quality)) {
-            $apiParams['quality'] = $quality;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/png';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -141,39 +149,43 @@ class Avatars extends Service
      * @param ?int $height
      * @param ?int $quality
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function avatarsGetFlag(AvatarsGetFlagCode $code, ?int $width = null, ?int $height = null, ?int $quality = null): array
+    public function avatarsGetFlag(AvatarsGetFlagCode $code, ?int $width = null, ?int $height = null, ?int $quality = null): string
     {
         $apiPath = str_replace(
             ['{code}'],
-            [(string) $code],
+            [\rawurlencode(Client::simpleValue($code, false, false))],
             '/v1/avatars/flags/{code}'
         );
 
-        $apiParams = [];
-        $apiParams['code'] = $code;
-
+        $apiQuery = [];
         if (!is_null($width)) {
-            $apiParams['width'] = $width;
+            Client::appendQuery($apiQuery, 'width', $width, 'form', true, false);
         }
-
         if (!is_null($height)) {
-            $apiParams['height'] = $height;
+            Client::appendQuery($apiQuery, 'height', $height, 'form', true, false);
+        }
+        if (!is_null($quality)) {
+            Client::appendQuery($apiQuery, 'quality', $quality, 'form', true, false);
         }
 
-        if (!is_null($quality)) {
-            $apiParams['quality'] = $quality;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/png';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -193,9 +205,9 @@ class Avatars extends Service
      * @param ?int $width
      * @param ?int $height
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function avatarsGetImage(string $url, ?int $width = null, ?int $height = null): array
+    public function avatarsGetImage(string $url, ?int $width = null, ?int $height = null): string
     {
         $apiPath = str_replace(
             [],
@@ -203,25 +215,31 @@ class Avatars extends Service
             '/v1/avatars/image'
         );
 
-        $apiParams = [];
-        $apiParams['url'] = $url;
-
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'url', $url, 'form', true, false);
         if (!is_null($width)) {
-            $apiParams['width'] = $width;
+            Client::appendQuery($apiQuery, 'width', $width, 'form', true, false);
+        }
+        if (!is_null($height)) {
+            Client::appendQuery($apiQuery, 'height', $height, 'form', true, false);
         }
 
-        if (!is_null($height)) {
-            $apiParams['height'] = $height;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/*';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -247,9 +265,9 @@ class Avatars extends Service
      * @param ?int $height
      * @param ?string $background
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function avatarsGetInitials(?string $name = null, ?int $width = null, ?int $height = null, ?string $background = null): array
+    public function avatarsGetInitials(?string $name = null, ?int $width = null, ?int $height = null, ?string $background = null): string
     {
         $apiPath = str_replace(
             [],
@@ -257,32 +275,36 @@ class Avatars extends Service
             '/v1/avatars/initials'
         );
 
+        $apiQuery = [];
+        if (!is_null($name)) {
+            Client::appendQuery($apiQuery, 'name', $name, 'form', true, false);
+        }
+        if (!is_null($width)) {
+            Client::appendQuery($apiQuery, 'width', $width, 'form', true, false);
+        }
+        if (!is_null($height)) {
+            Client::appendQuery($apiQuery, 'height', $height, 'form', true, false);
+        }
+        if (!is_null($background)) {
+            Client::appendQuery($apiQuery, 'background', $background, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($name)) {
-            $apiParams['name'] = $name;
-        }
-
-        if (!is_null($width)) {
-            $apiParams['width'] = $width;
-        }
-
-        if (!is_null($height)) {
-            $apiParams['height'] = $height;
-        }
-
-        if (!is_null($background)) {
-            $apiParams['background'] = $background;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/png';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -295,9 +317,9 @@ class Avatars extends Service
      * @param ?int $margin
      * @param ?bool $download
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function avatarsGetQR(string $text, ?int $size = null, ?int $margin = null, ?bool $download = null): array
+    public function avatarsGetQR(string $text, ?int $size = null, ?int $margin = null, ?bool $download = null): string
     {
         $apiPath = str_replace(
             [],
@@ -305,29 +327,34 @@ class Avatars extends Service
             '/v1/avatars/qr'
         );
 
-        $apiParams = [];
-        $apiParams['text'] = $text;
-
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'text', $text, 'form', true, false);
         if (!is_null($size)) {
-            $apiParams['size'] = $size;
+            Client::appendQuery($apiQuery, 'size', $size, 'form', true, false);
         }
-
         if (!is_null($margin)) {
-            $apiParams['margin'] = $margin;
+            Client::appendQuery($apiQuery, 'margin', $margin, 'form', true, false);
+        }
+        if (!is_null($download)) {
+            Client::appendQuery($apiQuery, 'download', $download, 'form', true, false);
         }
 
-        if (!is_null($download)) {
-            $apiParams['download'] = $download;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/png';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 
     /**
@@ -363,9 +390,9 @@ class Avatars extends Service
      * @param ?int $quality
      * @param ?Output $output
      * @throws RevenexxException
-     * @return array
+     * @return string
      */
-    public function avatarsGetScreenshot(string $url, ?array $headers = null, ?int $viewportWidth = null, ?int $viewportHeight = null, ?float $scale = null, ?Theme $theme = null, ?string $userAgent = null, ?bool $fullpage = null, ?string $locale = null, ?Timezone $timezone = null, ?float $latitude = null, ?float $longitude = null, ?float $accuracy = null, ?bool $touch = null, ?array $permissions = null, ?int $sleep = null, ?int $width = null, ?int $height = null, ?int $quality = null, ?Output $output = null): array
+    public function avatarsGetScreenshot(string $url, ?array $headers = null, ?int $viewportWidth = null, ?int $viewportHeight = null, ?float $scale = null, ?Theme $theme = null, ?string $userAgent = null, ?bool $fullpage = null, ?string $locale = null, ?Timezone $timezone = null, ?float $latitude = null, ?float $longitude = null, ?float $accuracy = null, ?bool $touch = null, ?array $permissions = null, ?int $sleep = null, ?int $width = null, ?int $height = null, ?int $quality = null, ?Output $output = null): string
     {
         $apiPath = str_replace(
             [],
@@ -373,92 +400,81 @@ class Avatars extends Service
             '/v1/avatars/screenshots'
         );
 
-        $apiParams = [];
-        $apiParams['url'] = $url;
-
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'url', $url, 'form', true, false);
         if (!is_null($headers)) {
-            $apiParams['headers'] = $headers;
+            Client::appendQuery($apiQuery, 'headers', $headers, 'form', true, false);
         }
-
         if (!is_null($viewportWidth)) {
-            $apiParams['viewportWidth'] = $viewportWidth;
+            Client::appendQuery($apiQuery, 'viewportWidth', $viewportWidth, 'form', true, false);
         }
-
         if (!is_null($viewportHeight)) {
-            $apiParams['viewportHeight'] = $viewportHeight;
+            Client::appendQuery($apiQuery, 'viewportHeight', $viewportHeight, 'form', true, false);
         }
-
         if (!is_null($scale)) {
-            $apiParams['scale'] = $scale;
+            Client::appendQuery($apiQuery, 'scale', $scale, 'form', true, false);
         }
-
         if (!is_null($theme)) {
-            $apiParams['theme'] = $theme;
+            Client::appendQuery($apiQuery, 'theme', $theme, 'form', true, false);
         }
-
         if (!is_null($userAgent)) {
-            $apiParams['userAgent'] = $userAgent;
+            Client::appendQuery($apiQuery, 'userAgent', $userAgent, 'form', true, false);
         }
-
         if (!is_null($fullpage)) {
-            $apiParams['fullpage'] = $fullpage;
+            Client::appendQuery($apiQuery, 'fullpage', $fullpage, 'form', true, false);
         }
-
         if (!is_null($locale)) {
-            $apiParams['locale'] = $locale;
+            Client::appendQuery($apiQuery, 'locale', $locale, 'form', true, false);
         }
-
         if (!is_null($timezone)) {
-            $apiParams['timezone'] = $timezone;
+            Client::appendQuery($apiQuery, 'timezone', $timezone, 'form', true, false);
         }
-
         if (!is_null($latitude)) {
-            $apiParams['latitude'] = $latitude;
+            Client::appendQuery($apiQuery, 'latitude', $latitude, 'form', true, false);
         }
-
         if (!is_null($longitude)) {
-            $apiParams['longitude'] = $longitude;
+            Client::appendQuery($apiQuery, 'longitude', $longitude, 'form', true, false);
         }
-
         if (!is_null($accuracy)) {
-            $apiParams['accuracy'] = $accuracy;
+            Client::appendQuery($apiQuery, 'accuracy', $accuracy, 'form', true, false);
         }
-
         if (!is_null($touch)) {
-            $apiParams['touch'] = $touch;
+            Client::appendQuery($apiQuery, 'touch', $touch, 'form', true, false);
         }
-
         if (!is_null($permissions)) {
-            $apiParams['permissions'] = $permissions;
+            Client::appendQuery($apiQuery, 'permissions', $permissions, 'form', true, false);
         }
-
         if (!is_null($sleep)) {
-            $apiParams['sleep'] = $sleep;
+            Client::appendQuery($apiQuery, 'sleep', $sleep, 'form', true, false);
         }
-
         if (!is_null($width)) {
-            $apiParams['width'] = $width;
+            Client::appendQuery($apiQuery, 'width', $width, 'form', true, false);
         }
-
         if (!is_null($height)) {
-            $apiParams['height'] = $height;
+            Client::appendQuery($apiQuery, 'height', $height, 'form', true, false);
         }
-
         if (!is_null($quality)) {
-            $apiParams['quality'] = $quality;
+            Client::appendQuery($apiQuery, 'quality', $quality, 'form', true, false);
+        }
+        if (!is_null($output)) {
+            Client::appendQuery($apiQuery, 'output', $output, 'form', true, false);
         }
 
-        if (!is_null($output)) {
-            $apiParams['output'] = $output;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'image/png';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            'binary',
+            $apiQuery
         );
+
+        return $apiResponse;
+
     }
 }

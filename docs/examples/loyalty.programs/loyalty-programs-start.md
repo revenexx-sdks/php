@@ -14,5 +14,6 @@ $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsStart(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

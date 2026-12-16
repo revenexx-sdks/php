@@ -13,5 +13,6 @@ $client = (new Client())
 $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersCostCentersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

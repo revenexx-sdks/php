@@ -39,7 +39,9 @@ $result = $salesRepsRoster->salesRepsRepsList(
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    photoPath: '/cdn/sales-user-3f9a0c41d2b7e8a915c06d4e.jpg', // optional
+    photoAssetId: 'ast_01JF2Q8V4M3N7K5T9W2X6Y8Z0A' // optional
 );```
 
 ## sales-reps-reps-create
@@ -89,7 +91,8 @@ $result = $salesRepsRoster->salesRepsRepsCreate(
     ], // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     teamCode: 'NORD', // optional
-    territory: 'Nordbayern' // optional
+    territory: 'Nordbayern', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-reps-recount
@@ -110,8 +113,9 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsRecount();
-```
+$result = $salesRepsRoster->salesRepsRepsRecount(
+    idempotencyKey: '' // optional
+);```
 
 ## sales-reps-reps-delete
 
@@ -132,7 +136,8 @@ $client = (new Client())
 $salesRepsRoster = new SalesRepsRoster($client);
 
 $result = $salesRepsRoster->salesRepsRepsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## sales-reps-reps-get
@@ -205,5 +210,6 @@ $result = $salesRepsRoster->salesRepsRepsUpdate(
     ], // optional
     sourceSyncedAt: '2026-09-28T05:45:00.000Z', // optional
     teamCode: 'NORD', // optional
-    territory: 'Nordbayern' // optional
+    territory: 'Nordbayern', // optional
+    idempotencyKey: '' // optional
 );```

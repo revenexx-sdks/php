@@ -13,5 +13,6 @@ $client = (new Client())
 $productsBadges = new ProductsBadges($client);
 
 $result = $productsBadges->productsBadgeAssignmentsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

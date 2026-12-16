@@ -14,5 +14,6 @@ $prices = new Prices($client);
 
 $result = $prices->pricesListsMakeDefault(
     listId: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

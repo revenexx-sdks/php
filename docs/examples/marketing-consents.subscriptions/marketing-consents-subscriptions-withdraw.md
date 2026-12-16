@@ -14,5 +14,6 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsWithdraw(
     id: '',
-    reason: 'Telefonischer Widerruf am 18.10.' // optional
+    reason: 'Telefonischer Widerruf am 18.10.', // optional
+    idempotencyKey: '' // optional
 );```

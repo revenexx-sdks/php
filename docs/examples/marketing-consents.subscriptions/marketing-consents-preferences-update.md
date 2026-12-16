@@ -18,5 +18,6 @@ $result = $marketingConsentsSubscriptions->marketingConsentsPreferencesUpdate(
     ip: '', // optional
     locale: '', // optional
     unsubscribeAll: true, // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```

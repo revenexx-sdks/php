@@ -58,92 +58,82 @@ class MailingsMailings extends Service
             '/v1/mailings/mailings'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($trashed)) {
+            Client::appendQuery($apiQuery, 'trashed', $trashed, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($state)) {
+            Client::appendQuery($apiQuery, 'state', $state, 'form', true, false);
+        }
+        if (!is_null($folder)) {
+            Client::appendQuery($apiQuery, 'folder', $folder, 'form', true, false);
+        }
+        if (!is_null($campaignRef)) {
+            Client::appendQuery($apiQuery, 'campaign_ref', $campaignRef, 'form', true, false);
+        }
+        if (!is_null($audienceId)) {
+            Client::appendQuery($apiQuery, 'audience_id', $audienceId, 'form', true, false);
+        }
+        if (!is_null($subscriptionType)) {
+            Client::appendQuery($apiQuery, 'subscription_type', $subscriptionType, 'form', true, false);
+        }
+        if (!is_null($templateKey)) {
+            Client::appendQuery($apiQuery, 'template_key', $templateKey, 'form', true, false);
+        }
+        if (!is_null($starter)) {
+            Client::appendQuery($apiQuery, 'starter', $starter, 'form', true, false);
+        }
+        if (!is_null($timezoneMode)) {
+            Client::appendQuery($apiQuery, 'timezone_mode', $timezoneMode, 'form', true, false);
+        }
+        if (!is_null($duplicatedFromId)) {
+            Client::appendQuery($apiQuery, 'duplicated_from_id', $duplicatedFromId, 'form', true, false);
+        }
+        if (!is_null($abStatus)) {
+            Client::appendQuery($apiQuery, 'ab_status', $abStatus, 'form', true, false);
+        }
+        if (!is_null($sentFrom)) {
+            Client::appendQuery($apiQuery, 'sent_from', $sentFrom, 'form', true, false);
+        }
+        if (!is_null($sentTo)) {
+            Client::appendQuery($apiQuery, 'sent_to', $sentTo, 'form', true, false);
+        }
+        if (!is_null($scheduledFrom)) {
+            Client::appendQuery($apiQuery, 'scheduled_from', $scheduledFrom, 'form', true, false);
+        }
+        if (!is_null($scheduledTo)) {
+            Client::appendQuery($apiQuery, 'scheduled_to', $scheduledTo, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($trashed)) {
-            $apiParams['trashed'] = $trashed;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($state)) {
-            $apiParams['state'] = $state;
-        }
-
-        if (!is_null($folder)) {
-            $apiParams['folder'] = $folder;
-        }
-
-        if (!is_null($campaignRef)) {
-            $apiParams['campaign_ref'] = $campaignRef;
-        }
-
-        if (!is_null($audienceId)) {
-            $apiParams['audience_id'] = $audienceId;
-        }
-
-        if (!is_null($subscriptionType)) {
-            $apiParams['subscription_type'] = $subscriptionType;
-        }
-
-        if (!is_null($templateKey)) {
-            $apiParams['template_key'] = $templateKey;
-        }
-
-        if (!is_null($starter)) {
-            $apiParams['starter'] = $starter;
-        }
-
-        if (!is_null($timezoneMode)) {
-            $apiParams['timezone_mode'] = $timezoneMode;
-        }
-
-        if (!is_null($duplicatedFromId)) {
-            $apiParams['duplicated_from_id'] = $duplicatedFromId;
-        }
-
-        if (!is_null($abStatus)) {
-            $apiParams['ab_status'] = $abStatus;
-        }
-
-        if (!is_null($sentFrom)) {
-            $apiParams['sent_from'] = $sentFrom;
-        }
-
-        if (!is_null($sentTo)) {
-            $apiParams['sent_to'] = $sentTo;
-        }
-
-        if (!is_null($scheduledFrom)) {
-            $apiParams['scheduled_from'] = $scheduledFrom;
-        }
-
-        if (!is_null($scheduledTo)) {
-            $apiParams['scheduled_to'] = $scheduledTo;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -172,10 +162,11 @@ class MailingsMailings extends Service
      * @param ?string $templateKey
      * @param ?TimezoneMode $timezoneMode
      * @param ?string $voucherBatchId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsCreate(string $name, ?int $abTestShare = null, ?int $abWaitHours = null, ?AbWinnerRule $abWinnerRule = null, ?string $audienceId = null, ?string $campaignRef = null, ?string $currency = null, ?array $excludeAudienceIds = null, ?bool $graymail = null, ?int $graymailSends = null, mixed $metadata = null, ?string $previewText = null, ?string $replyTo = null, ?string $sendAt = null, ?string $sender = null, ?string $senderName = null, ?Starter $starter = null, ?string $subject = null, ?string $subscriptionType = null, ?string $templateKey = null, ?TimezoneMode $timezoneMode = null, ?string $voucherBatchId = null): array
+    public function mailingsMailingsCreate(string $name, ?int $abTestShare = null, ?int $abWaitHours = null, ?AbWinnerRule $abWinnerRule = null, ?string $audienceId = null, ?string $campaignRef = null, ?string $currency = null, ?array $excludeAudienceIds = null, ?bool $graymail = null, ?int $graymailSends = null, mixed $metadata = null, ?string $previewText = null, ?string $replyTo = null, ?string $sendAt = null, ?string $sender = null, ?string $senderName = null, ?Starter $starter = null, ?string $subject = null, ?string $subscriptionType = null, ?string $templateKey = null, ?TimezoneMode $timezoneMode = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -183,8 +174,9 @@ class MailingsMailings extends Service
             '/v1/mailings/mailings'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         if (!is_null($abTestShare)) {
             $apiParams['ab_test_share'] = $abTestShare;
@@ -213,6 +205,7 @@ class MailingsMailings extends Service
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
+        $apiParams['name'] = $name;
         $apiParams['preview_text'] = $previewText;
         $apiParams['reply_to'] = $replyTo;
         $apiParams['send_at'] = $sendAt;
@@ -233,13 +226,23 @@ class MailingsMailings extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -247,10 +250,11 @@ class MailingsMailings extends Service
      * something still blocks stays in the trash and is named with its reason, so
      * a partial success says exactly what remained. Not for a storefront contact.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsEmptyTrash(): array
+    public function mailingsMailingsEmptyTrash(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -258,16 +262,28 @@ class MailingsMailings extends Service
             '/v1/mailings/mailings/trash/empty'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -277,10 +293,11 @@ class MailingsMailings extends Service
      * blocked one stays and carries its reason. When the retention cannot be
      * read, nothing is deleted. Also the cron schedule.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsPurge(): array
+    public function mailingsMailingsPurge(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -288,16 +305,28 @@ class MailingsMailings extends Service
             '/v1/mailings/mailings/trash/purge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -310,28 +339,40 @@ class MailingsMailings extends Service
      * storefront contact.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsDelete(string $id): array
+    public function mailingsMailingsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -343,21 +384,29 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -388,19 +437,21 @@ class MailingsMailings extends Service
      * @param ?string $templateKey
      * @param ?TimezoneMode $timezoneMode
      * @param ?string $voucherBatchId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsUpdate(string $id, ?int $abTestShare = null, ?int $abWaitHours = null, ?AbWinnerRule $abWinnerRule = null, ?string $audienceId = null, ?string $campaignRef = null, ?string $currency = null, ?array $excludeAudienceIds = null, ?bool $graymail = null, ?int $graymailSends = null, mixed $metadata = null, ?string $name = null, ?string $previewText = null, ?string $replyTo = null, ?string $sendAt = null, ?string $sender = null, ?string $senderName = null, ?Starter $starter = null, ?string $subject = null, ?string $subscriptionType = null, ?string $templateKey = null, ?TimezoneMode $timezoneMode = null, ?string $voucherBatchId = null): array
+    public function mailingsMailingsUpdate(string $id, ?int $abTestShare = null, ?int $abWaitHours = null, ?AbWinnerRule $abWinnerRule = null, ?string $audienceId = null, ?string $campaignRef = null, ?string $currency = null, ?array $excludeAudienceIds = null, ?bool $graymail = null, ?int $graymailSends = null, mixed $metadata = null, ?string $name = null, ?string $previewText = null, ?string $replyTo = null, ?string $sendAt = null, ?string $sender = null, ?string $senderName = null, ?Starter $starter = null, ?string $subject = null, ?string $subscriptionType = null, ?string $templateKey = null, ?TimezoneMode $timezoneMode = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($abTestShare)) {
             $apiParams['ab_test_share'] = $abTestShare;
@@ -453,13 +504,23 @@ class MailingsMailings extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -477,25 +538,32 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/ab-split'
         );
 
-        $apiParams = [];
-        $apiParams['id'] = $id;
-
+        $apiQuery = [];
         if (!is_null($share)) {
-            $apiParams['share'] = $share;
+            Client::appendQuery($apiQuery, 'share', $share, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -512,50 +580,70 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/ab-test'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsArchive(string $id, array $data): array
+    public function mailingsMailingsArchive(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/archive'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -564,30 +652,42 @@ class MailingsMailings extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsCancel(string $id, array $data): array
+    public function mailingsMailingsCancel(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/cancel'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -609,21 +709,29 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/checklist'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -632,30 +740,42 @@ class MailingsMailings extends Service
      *
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsDuplicate(string $id, array $data): array
+    public function mailingsMailingsDuplicate(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/duplicate'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -671,21 +791,29 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/inbox'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -701,19 +829,21 @@ class MailingsMailings extends Service
      * @param ?string $locale
      * @param ?string $market
      * @param ?string $variantId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsPreview(string $id, ?string $contactId = null, ?Device $device = null, ?string $email = null, ?string $firstName = null, ?string $lastName = null, ?string $locale = null, ?string $market = null, ?string $variantId = null): array
+    public function mailingsMailingsPreview(string $id, ?string $contactId = null, ?Device $device = null, ?string $email = null, ?string $firstName = null, ?string $lastName = null, ?string $locale = null, ?string $market = null, ?string $variantId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/preview'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
@@ -749,13 +879,23 @@ class MailingsMailings extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -771,21 +911,29 @@ class MailingsMailings extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/reach'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -793,28 +941,40 @@ class MailingsMailings extends Service
      * they come back with it, in the state it was in. The same right as deleting.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsRestore(string $id): array
+    public function mailingsMailingsRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/restore'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -826,19 +986,21 @@ class MailingsMailings extends Service
      * @param ?string $sendAt
      * @param ?bool $start
      * @param ?TimezoneMode $timezoneMode
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsSchedule(string $id, ?string $sendAt = null, ?bool $start = null, ?TimezoneMode $timezoneMode = null): array
+    public function mailingsMailingsSchedule(string $id, ?string $sendAt = null, ?bool $start = null, ?TimezoneMode $timezoneMode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/schedule'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['send_at'] = $sendAt;
 
         if (!is_null($start)) {
@@ -851,13 +1013,23 @@ class MailingsMailings extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -869,19 +1041,21 @@ class MailingsMailings extends Service
      * @param ?string $market
      * @param ?array $recipients
      * @param ?string $variantId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsTest(string $id, ?string $locale = null, ?string $market = null, ?array $recipients = null, ?string $variantId = null): array
+    public function mailingsMailingsTest(string $id, ?string $locale = null, ?string $market = null, ?array $recipients = null, ?string $variantId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/test'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
@@ -901,41 +1075,63 @@ class MailingsMailings extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * @param string $id
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsMailingsUnarchive(string $id, array $data): array
+    public function mailingsMailingsUnarchive(string $id, array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/mailings/mailings/{id}/unarchive'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

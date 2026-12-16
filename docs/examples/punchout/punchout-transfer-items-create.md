@@ -26,5 +26,6 @@ $result = $punchout->punchoutTransferItemsCreate(
     sku: '', // optional
     taxRate: 9.99, // optional
     unit: '', // optional
-    unitPrice: 9.99 // optional
+    unitPrice: 9.99, // optional
+    idempotencyKey: '' // optional
 );```

@@ -28,5 +28,6 @@ $result = $orderlists->orderlistsKindsUpdate(
     ], // optional
     position: 2, // optional
     title: 'Reagent list', // optional
-    tone: OrderListKindTone::NEUTRAL() // optional
+    tone: OrderListKindTone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

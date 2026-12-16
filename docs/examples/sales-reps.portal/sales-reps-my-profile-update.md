@@ -14,5 +14,6 @@ $salesRepsPortal = new SalesRepsPortal($client);
 
 $result = $salesRepsPortal->salesRepsMyProfileUpdate(
     showsEmail: false, // optional
-    showsPhone: false // optional
+    showsPhone: false, // optional
+    idempotencyKey: '' // optional
 );```

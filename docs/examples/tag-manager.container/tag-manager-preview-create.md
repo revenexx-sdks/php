@@ -13,5 +13,6 @@ $client = (new Client())
 $tagManagerContainer = new TagManagerContainer($client);
 
 $result = $tagManagerContainer->tagManagerPreviewCreate(
-    ttlMinutes: 1 // optional
+    ttlMinutes: 1, // optional
+    idempotencyKey: '' // optional
 );```

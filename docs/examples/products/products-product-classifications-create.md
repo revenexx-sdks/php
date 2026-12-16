@@ -19,5 +19,6 @@ $result = $products->productsProductClassificationsCreate(
     system: 'ETIM',
     position: 1, // optional
     release: '10.0', // optional
-    source: ProductClassificationsSource::IMPORT() // optional
+    source: ProductClassificationsSource::IMPORT(), // optional
+    idempotencyKey: '' // optional
 );```

@@ -15,5 +15,6 @@ $salesRepsSignIn = new SalesRepsSignIn($client);
 $result = $salesRepsSignIn->salesRepsAuthMfaAuthenticatorCreate(
     challengeId: 'chl_19e0c4b7aa', // optional
     code: '492018', // optional
-    sessionSecret: '' // optional
+    sessionSecret: '', // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $channels = new Channels($client);
 
 $result = $channels->channelsTypesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

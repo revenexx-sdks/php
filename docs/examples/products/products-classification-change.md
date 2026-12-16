@@ -16,5 +16,6 @@ $result = $products->productsClassificationChange(
     id: '',
     classCode: 'EC000062',
     system: 'ETIM',
-    release: '10.0' // optional
+    release: '10.0', // optional
+    idempotencyKey: '' // optional
 );```

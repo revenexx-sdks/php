@@ -14,5 +14,6 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersRegistrationsApprove(
     contactId: '',
-    decidedBy: 'vertrieb@example.com' // optional
+    decidedBy: 'vertrieb@example.com', // optional
+    idempotencyKey: '' // optional
 );```

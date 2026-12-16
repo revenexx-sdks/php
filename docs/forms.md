@@ -83,6 +83,11 @@ Normally nobody calls it. The same seeding runs on `app.installed`, so a tenant 
 
 It seeds ONCE per tenant (4.0.0). The sample is created as a draft, and the app records that it did; a sample the merchant has rewritten is never overwritten, and one the merchant deleted is not put back — by this call or by a reinstall. A tenant that holds any form or submission already counts as seeded. The answer says what happened, slug by slug: `created` names what this call wrote, `existing` what is still there, `withheld` a sample seeded before and since deleted. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 GET https://api.revenexx.com/v1/forms/submissions

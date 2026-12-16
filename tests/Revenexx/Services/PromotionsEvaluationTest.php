@@ -15,6 +15,10 @@ final class PromotionsEvaluationTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->promotionsEvaluation = new PromotionsEvaluation($this->client);
     }
 
@@ -24,7 +28,7 @@ final class PromotionsEvaluationTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsEvaluation->promotionsEvaluationAvailable(
@@ -42,7 +46,7 @@ final class PromotionsEvaluationTest extends TestCase
             "usable" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsEvaluation->promotionsEvaluationCheckCode(
@@ -58,7 +62,7 @@ final class PromotionsEvaluationTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsEvaluation->promotionsEvaluationEvaluate(
@@ -74,7 +78,7 @@ final class PromotionsEvaluationTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsEvaluation->promotionsEvaluationProducts(
@@ -91,7 +95,7 @@ final class PromotionsEvaluationTest extends TestCase
             "vocabularies" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsEvaluation->promotionsEvaluationVocabularies(
@@ -109,7 +113,7 @@ final class PromotionsEvaluationTest extends TestCase
             "values" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->promotionsEvaluation->promotionsEvaluationVocabulary(

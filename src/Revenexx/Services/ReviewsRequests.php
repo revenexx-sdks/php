@@ -43,72 +43,67 @@ class ReviewsRequests extends Service
             '/v1/reviews/requests'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($orderId)) {
+            Client::appendQuery($apiQuery, 'order_id', $orderId, 'form', true, false);
+        }
+        if (!is_null($orderNumber)) {
+            Client::appendQuery($apiQuery, 'order_number', $orderNumber, 'form', true, false);
+        }
+        if (!is_null($contactId)) {
+            Client::appendQuery($apiQuery, 'contact_id', $contactId, 'form', true, false);
+        }
+        if (!is_null($organizationId)) {
+            Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+        }
+        if (!is_null($state)) {
+            Client::appendQuery($apiQuery, 'state', $state, 'form', true, false);
+        }
+        if (!is_null($journeyRef)) {
+            Client::appendQuery($apiQuery, 'journey_ref', $journeyRef, 'form', true, false);
+        }
+        if (!is_null($market)) {
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
+        }
+        if (!is_null($locale)) {
+            Client::appendQuery($apiQuery, 'locale', $locale, 'form', true, false);
+        }
+        if (!is_null($reviewedCount)) {
+            Client::appendQuery($apiQuery, 'reviewed_count', $reviewedCount, 'form', true, false);
+        }
+        if (!is_null($issuedCount)) {
+            Client::appendQuery($apiQuery, 'issued_count', $issuedCount, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($orderId)) {
-            $apiParams['order_id'] = $orderId;
-        }
-
-        if (!is_null($orderNumber)) {
-            $apiParams['order_number'] = $orderNumber;
-        }
-
-        if (!is_null($contactId)) {
-            $apiParams['contact_id'] = $contactId;
-        }
-
-        if (!is_null($organizationId)) {
-            $apiParams['organization_id'] = $organizationId;
-        }
-
-        if (!is_null($state)) {
-            $apiParams['state'] = $state;
-        }
-
-        if (!is_null($journeyRef)) {
-            $apiParams['journey_ref'] = $journeyRef;
-        }
-
-        if (!is_null($market)) {
-            $apiParams['market'] = $market;
-        }
-
-        if (!is_null($locale)) {
-            $apiParams['locale'] = $locale;
-        }
-
-        if (!is_null($reviewedCount)) {
-            $apiParams['reviewed_count'] = $reviewedCount;
-        }
-
-        if (!is_null($issuedCount)) {
-            $apiParams['issued_count'] = $issuedCount;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -122,10 +117,11 @@ class ReviewsRequests extends Service
      * @param ?string $locale
      * @param ?string $market
      * @param ?array $productIds
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function reviewsRequestsIssue(string $contactId, string $orderId, ?string $journeyRef = null, ?string $locale = null, ?string $market = null, ?array $productIds = null): array
+    public function reviewsRequestsIssue(string $contactId, string $orderId, ?string $journeyRef = null, ?string $locale = null, ?string $market = null, ?array $productIds = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -133,9 +129,10 @@ class ReviewsRequests extends Service
             '/v1/reviews/requests'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['contact_id'] = $contactId;
-        $apiParams['order_id'] = $orderId;
 
         if (!is_null($journeyRef)) {
             $apiParams['journey_ref'] = $journeyRef;
@@ -148,6 +145,7 @@ class ReviewsRequests extends Service
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
+        $apiParams['order_id'] = $orderId;
 
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
@@ -155,13 +153,23 @@ class ReviewsRequests extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -176,21 +184,29 @@ class ReviewsRequests extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [(string) $token],
+            [\rawurlencode(Client::simpleValue($token, false, false))],
             '/v1/reviews/requests/{token}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['token'] = $token;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -201,19 +217,21 @@ class ReviewsRequests extends Service
      * @param string $token
      * @param ?string $locale
      * @param ?array $reviews
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function reviewsRequestsSubmit(string $token, ?string $locale = null, ?array $reviews = null): array
+    public function reviewsRequestsSubmit(string $token, ?string $locale = null, ?array $reviews = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{token}'],
-            [(string) $token],
+            [\rawurlencode(Client::simpleValue($token, false, false))],
             '/v1/reviews/submit/{token}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['token'] = $token;
 
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
@@ -225,12 +243,22 @@ class ReviewsRequests extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

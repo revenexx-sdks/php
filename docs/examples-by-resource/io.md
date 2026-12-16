@@ -9,6 +9,8 @@ List bulk jobs for the tenant
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
+use Revenexx\Enums\ListBulkJobsType;
+use Revenexx\Enums\ListBulkJobsStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,8 +21,8 @@ $client = (new Client())
 $io = new Io($client);
 
 $result = $io->listBulkJobs(
-    type: null, // optional
-    status: null, // optional
+    type: ListBulkJobsType::IMPORT(), // optional
+    status: ListBulkJobsStatus::PENDING(), // optional
     vendor: '', // optional
     app: '', // optional
     entity: '', // optional
@@ -207,6 +209,7 @@ Create an import/export profile
 use Revenexx\Client;
 use Revenexx\Services\Io;
 use Revenexx\Enums\CreateProfileDirection;
+use Revenexx\Enums\CreateProfileFormat;
 use Revenexx\Enums\ApplyMode;
 
 $client = (new Client())
@@ -221,7 +224,7 @@ $result = $io->createProfile(
     app: '',
     direction: CreateProfileDirection::IMPORT(),
     entity: '',
-    format: '',
+    format: CreateProfileFormat::CSV(),
     name: '',
     vendor: '',
     applyMode: ApplyMode::UPSERT(), // optional
@@ -284,6 +287,7 @@ Update an import/export profile
 use Revenexx\Client;
 use Revenexx\Services\Io;
 use Revenexx\Enums\CreateProfileDirection;
+use Revenexx\Enums\CreateProfileFormat;
 use Revenexx\Enums\ApplyMode;
 
 $client = (new Client())
@@ -299,7 +303,7 @@ $result = $io->updateProfile(
     app: '',
     direction: CreateProfileDirection::IMPORT(),
     entity: '',
-    format: '',
+    format: CreateProfileFormat::CSV(),
     name: '',
     vendor: '',
     applyMode: ApplyMode::UPSERT(), // optional

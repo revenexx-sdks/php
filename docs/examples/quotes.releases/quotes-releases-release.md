@@ -14,5 +14,6 @@ $quotesReleases = new QuotesReleases($client);
 
 $result = $quotesReleases->quotesReleasesRelease(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

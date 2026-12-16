@@ -15,5 +15,6 @@ $customersContacts = new CustomersContacts($client);
 $result = $customersContacts->customersRegistrationsReject(
     contactId: '',
     reason: 'Could not be verified as a commercial buyer.',
-    decidedBy: 'vertrieb@example.com' // optional
+    decidedBy: 'vertrieb@example.com', // optional
+    idempotencyKey: '' // optional
 );```

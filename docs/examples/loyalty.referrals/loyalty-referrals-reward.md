@@ -14,5 +14,6 @@ $loyaltyReferrals = new LoyaltyReferrals($client);
 
 $result = $loyaltyReferrals->loyaltyReferralsReward(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

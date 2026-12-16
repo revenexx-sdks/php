@@ -22,5 +22,6 @@ $result = $markets->marketsClone(
     currency: 'EUR', // optional
     name: 'Northwind B2B', // optional
     shipFromCountry: 'DE', // optional
-    status: MarketStatus::ACTIVE() // optional
+    status: MarketStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```

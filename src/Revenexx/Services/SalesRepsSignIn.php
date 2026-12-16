@@ -32,16 +32,25 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/approvals'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -55,24 +64,26 @@ class SalesRepsSignIn extends Service
      * @param RepSignInDecision $decision
      * @param ?string $code
      * @param ?int $number
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthApprovalsAnswer(string $id, RepSignInDecision $decision, ?string $code = null, ?int $number = null): array
+    public function salesRepsAuthApprovalsAnswer(string $id, RepSignInDecision $decision, ?string $code = null, ?int $number = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/auth/approvals/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
-        $apiParams['decision'] = $decision;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
+        $apiParams['decision'] = $decision;
 
         if (!is_null($number)) {
             $apiParams['number'] = $number;
@@ -80,13 +91,22 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -98,10 +118,11 @@ class SalesRepsSignIn extends Service
      * authenticator is removed.
      *
      * @param string $enrolment
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthEnrol(string $enrolment): array
+    public function salesRepsAuthEnrol(string $enrolment, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -109,18 +130,30 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/enrol'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['enrolment'] = $enrolment;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -134,10 +167,11 @@ class SalesRepsSignIn extends Service
      * @param string $secret
      * @param string $userId
      * @param ?string $password
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthInvitationAccept(string $secret, string $userId, ?string $password = null): array
+    public function salesRepsAuthInvitationAccept(string $secret, string $userId, ?string $password = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -145,23 +179,35 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/invitation'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['secret'] = $secret;
-        $apiParams['user_id'] = $userId;
 
         if (!is_null($password)) {
             $apiParams['password'] = $password;
         }
+        $apiParams['secret'] = $secret;
+        $apiParams['user_id'] = $userId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -179,10 +225,11 @@ class SalesRepsSignIn extends Service
      *
      * @param string $email
      * @param string $password
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthLogin(string $email, string $password): array
+    public function salesRepsAuthLogin(string $email, string $password, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -190,19 +237,31 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/login'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['email'] = $email;
         $apiParams['password'] = $password;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -213,10 +272,11 @@ class SalesRepsSignIn extends Service
      *
      * @param string $sessionId
      * @param string $userId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthLogout(string $sessionId, string $userId): array
+    public function salesRepsAuthLogout(string $sessionId, string $userId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -224,19 +284,31 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/logout'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['session_id'] = $sessionId;
         $apiParams['user_id'] = $userId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -250,16 +322,19 @@ class SalesRepsSignIn extends Service
      *
      * @param string $email
      * @param ?string $url
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMagicLinkRequest(string $email, ?string $url = null): array
+    public function salesRepsAuthMagicLinkRequest(string $email, ?string $url = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/auth/magic-link'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['email'] = $email;
@@ -270,13 +345,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -292,10 +377,11 @@ class SalesRepsSignIn extends Service
      *
      * @param string $secret
      * @param string $userId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMagicLinkConfirm(string $secret, string $userId): array
+    public function salesRepsAuthMagicLinkConfirm(string $secret, string $userId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -303,19 +389,31 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/magic-link'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['secret'] = $secret;
         $apiParams['user_id'] = $userId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -329,10 +427,11 @@ class SalesRepsSignIn extends Service
      *
      * @param string $sessionId
      * @param string $userId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMe(string $sessionId, string $userId): array
+    public function salesRepsAuthMe(string $sessionId, string $userId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -340,19 +439,31 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/me'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['session_id'] = $sessionId;
         $apiParams['user_id'] = $userId;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -367,10 +478,11 @@ class SalesRepsSignIn extends Service
      * @param string $sessionSecret
      * @param ?string $ip
      * @param ?string $userAgent
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaApprovalRequest(string $sessionSecret, ?string $ip = null, ?string $userAgent = null): array
+    public function salesRepsAuthMfaApprovalRequest(string $sessionSecret, ?string $ip = null, ?string $userAgent = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -378,12 +490,14 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/mfa/approval'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['session_secret'] = $sessionSecret;
 
         if (!is_null($ip)) {
             $apiParams['ip'] = $ip;
         }
+        $apiParams['session_secret'] = $sessionSecret;
 
         if (!is_null($userAgent)) {
             $apiParams['user_agent'] = $userAgent;
@@ -391,13 +505,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -411,10 +535,11 @@ class SalesRepsSignIn extends Service
      *
      * @param string $requestId
      * @param string $sessionSecret
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaApprovalConfirm(string $requestId, string $sessionSecret): array
+    public function salesRepsAuthMfaApprovalConfirm(string $requestId, string $sessionSecret, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -422,19 +547,31 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/mfa/approval'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['request_id'] = $requestId;
         $apiParams['session_secret'] = $sessionSecret;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -449,16 +586,19 @@ class SalesRepsSignIn extends Service
      *
      * @param ?string $challengeId
      * @param ?string $code
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaAuthenticatorDelete(?string $challengeId = null, ?string $code = null): array
+    public function salesRepsAuthMfaAuthenticatorDelete(?string $challengeId = null, ?string $code = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/auth/mfa/authenticator'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -472,13 +612,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -503,16 +653,19 @@ class SalesRepsSignIn extends Service
      * @param ?string $challengeId
      * @param ?string $code
      * @param ?string $sessionSecret
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaAuthenticatorCreate(?string $challengeId = null, ?string $code = null, ?string $sessionSecret = null): array
+    public function salesRepsAuthMfaAuthenticatorCreate(?string $challengeId = null, ?string $code = null, ?string $sessionSecret = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/auth/mfa/authenticator'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -530,13 +683,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -555,16 +718,19 @@ class SalesRepsSignIn extends Service
      *
      * @param string $code
      * @param ?string $sessionSecret
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaAuthenticatorConfirm(string $code, ?string $sessionSecret = null): array
+    public function salesRepsAuthMfaAuthenticatorConfirm(string $code, ?string $sessionSecret = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/auth/mfa/authenticator'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['code'] = $code;
@@ -575,13 +741,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -595,10 +771,11 @@ class SalesRepsSignIn extends Service
      *
      * @param string $sessionSecret
      * @param ?RepMfaFactor $factor
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaChallengeRequest(string $sessionSecret, ?RepMfaFactor $factor = null): array
+    public function salesRepsAuthMfaChallengeRequest(string $sessionSecret, ?RepMfaFactor $factor = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -606,22 +783,34 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/mfa/challenge'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['session_secret'] = $sessionSecret;
 
         if (!is_null($factor)) {
             $apiParams['factor'] = $factor;
         }
+        $apiParams['session_secret'] = $sessionSecret;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -637,16 +826,19 @@ class SalesRepsSignIn extends Service
      * @param string $challengeId
      * @param string $code
      * @param string $sessionSecret
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthMfaChallengeConfirm(string $challengeId, string $code, string $sessionSecret): array
+    public function salesRepsAuthMfaChallengeConfirm(string $challengeId, string $code, string $sessionSecret, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/auth/mfa/challenge'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['challenge_id'] = $challengeId;
@@ -655,13 +847,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -676,10 +878,11 @@ class SalesRepsSignIn extends Service
      * mail.
      *
      * @param string $email
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthOtpRequest(string $email): array
+    public function salesRepsAuthOtpRequest(string $email, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -687,18 +890,30 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/otp'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['email'] = $email;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -720,10 +935,11 @@ class SalesRepsSignIn extends Service
      *
      * @param string $code
      * @param string $email
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthOtpConfirm(string $code, string $email): array
+    public function salesRepsAuthOtpConfirm(string $code, string $email, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -731,19 +947,31 @@ class SalesRepsSignIn extends Service
             '/v1/sales-reps/auth/otp'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['code'] = $code;
         $apiParams['email'] = $email;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -755,16 +983,19 @@ class SalesRepsSignIn extends Service
      *
      * @param string $email
      * @param ?string $url
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthRecoveryRequest(string $email, ?string $url = null): array
+    public function salesRepsAuthRecoveryRequest(string $email, ?string $url = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/auth/recovery'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['email'] = $email;
@@ -775,13 +1006,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -793,16 +1034,19 @@ class SalesRepsSignIn extends Service
      * @param string $password
      * @param string $secret
      * @param string $userId
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsAuthRecoveryConfirm(string $password, string $secret, string $userId): array
+    public function salesRepsAuthRecoveryConfirm(string $password, string $secret, string $userId, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/sales-reps/auth/recovery'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['password'] = $password;
@@ -811,13 +1055,23 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -827,28 +1081,40 @@ class SalesRepsSignIn extends Service
      * is the invitation's job.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsIdentity(string $id): array
+    public function salesRepsRepsIdentity(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/reps/{id}/identity'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -863,19 +1129,21 @@ class SalesRepsSignIn extends Service
      * @param ?string $inviter
      * @param ?string $team
      * @param ?string $url
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsInvite(string $id, ?string $inviter = null, ?string $team = null, ?string $url = null): array
+    public function salesRepsRepsInvite(string $id, ?string $inviter = null, ?string $team = null, ?string $url = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/sales-reps/reps/{id}/invite'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($inviter)) {
             $apiParams['inviter'] = $inviter;
@@ -891,12 +1159,22 @@ class SalesRepsSignIn extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

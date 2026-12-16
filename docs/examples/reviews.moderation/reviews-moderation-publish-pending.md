@@ -13,5 +13,6 @@ $client = (new Client())
 $reviewsModeration = new ReviewsModeration($client);
 
 $result = $reviewsModeration->reviewsModerationPublishPending(
-    rating: 1
+    rating: 1,
+    idempotencyKey: '' // optional
 );```

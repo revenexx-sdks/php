@@ -17,6 +17,10 @@ final class SalesRepsCoverageTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->salesRepsCoverage = new SalesRepsCoverage($this->client);
     }
 
@@ -26,7 +30,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentRolesList(
@@ -41,7 +45,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentRolesCreate(
@@ -58,7 +62,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentRolesDefaults(
@@ -74,7 +78,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentRolesDelete(
@@ -90,7 +94,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentRolesGet(
@@ -106,7 +110,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentRolesUpdate(
@@ -122,7 +126,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentsList(
@@ -137,7 +141,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentsCreate(
@@ -154,7 +158,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentsDelete(
@@ -170,7 +174,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentsGet(
@@ -186,7 +190,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentsUpdate(
@@ -202,7 +206,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsAssignmentsMakePrimary(
@@ -219,7 +223,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsVocabulariesList(
@@ -234,7 +238,7 @@ final class SalesRepsCoverageTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->salesRepsCoverage->salesRepsVocabulariesGet(

@@ -172,7 +172,8 @@ $result = $products->productsCreate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: ProductsStatus::DRAFT(), // optional
     taxClass: 'standard', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-batch
@@ -197,7 +198,8 @@ $result = $products->productsBatch(
     badges: true, // optional
     full: true, // optional
     ids: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-classification-summary
@@ -247,7 +249,8 @@ $result = $products->productsClassificationValuesResolve(
     createAttributes: true, // optional
     createOwnFeatures: true, // optional
     language: 'deu', // optional
-    languages: [] // optional
+    languages: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-classification-values-settle
@@ -269,7 +272,8 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsClassificationValuesSettle(
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-grid
@@ -325,7 +329,8 @@ $result = $products->productsHighlightsAssign(
     dryRun: true, // optional
     prefer: [
         'farbe' => 'etim_ef000007'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-labels
@@ -349,7 +354,8 @@ $products = new Products($client);
 $result = $products->productsLabels(
     channel: 'shop', // optional
     ids: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-associations-list
@@ -407,7 +413,8 @@ $result = $products->productsProductAssociationsCreate(
     productId: '',
     targetProductId: '',
     position: 1, // optional
-    quantity: 4 // optional
+    quantity: 4, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-associations-delete
@@ -429,7 +436,8 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsProductAssociationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-associations-get
@@ -478,7 +486,8 @@ $result = $products->productsProductAssociationsUpdate(
     position: 1, // optional
     productId: '', // optional
     quantity: 4, // optional
-    targetProductId: '' // optional
+    targetProductId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-classifications-list
@@ -543,7 +552,8 @@ $result = $products->productsProductClassificationsCreate(
     system: 'ETIM',
     position: 1, // optional
     release: '10.0', // optional
-    source: ProductClassificationsSource::IMPORT() // optional
+    source: ProductClassificationsSource::IMPORT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-classifications-delete
@@ -565,7 +575,8 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsProductClassificationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-classifications-get
@@ -616,7 +627,8 @@ $result = $products->productsProductClassificationsUpdate(
     productId: '', // optional
     release: '10.0', // optional
     source: ProductClassificationsSource::IMPORT(), // optional
-    system: 'ETIM' // optional
+    system: 'ETIM', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-release-migration
@@ -639,7 +651,8 @@ $products = new Products($client);
 
 $result = $products->productsReleaseMigration(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-setup
@@ -682,7 +695,8 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsSetupUnmark(
-    key: 'release'
+    key: 'release',
+    idempotencyKey: '' // optional
 );```
 
 ## products-setup-mark
@@ -704,7 +718,8 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsSetupMark(
-    key: 'release'
+    key: 'release',
+    idempotencyKey: '' // optional
 );```
 
 ## products-tax-classes-usage
@@ -793,7 +808,8 @@ $result = $products->productsTextMappingsCreate(
     system: 'ETIM',
     text: 'Anthrazit',
     valueCode: 'EV000154',
-    locale: 'de' // optional
+    locale: 'de', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-text-mappings-delete
@@ -815,7 +831,8 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsTextMappingsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-text-mappings-get
@@ -864,7 +881,8 @@ $result = $products->productsTextMappingsUpdate(
     locale: 'de', // optional
     system: 'ETIM', // optional
     text: 'Anthrazit', // optional
-    valueCode: 'EV000154' // optional
+    valueCode: 'EV000154', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-text-mappings-apply
@@ -887,7 +905,8 @@ $products = new Products($client);
 
 $result = $products->productsTextMappingsApply(
     id: '',
-    restart: false // optional
+    restart: false, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-thumbnails-refresh
@@ -910,7 +929,8 @@ $products = new Products($client);
 
 $result = $products->productsThumbnailsRefresh(
     cursor: '', // optional
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-empty-trash
@@ -931,8 +951,9 @@ $client = (new Client())
 
 $products = new Products($client);
 
-$result = $products->productsEmptyTrash();
-```
+$result = $products->productsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## products-vocabularies-list
 
@@ -996,7 +1017,8 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-get
@@ -1129,7 +1151,8 @@ $result = $products->productsUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     status: ProductsStatus::DRAFT(), // optional
     taxClass: 'standard', // optional
-    trashBatch: '' // optional
+    trashBatch: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-attribute-set
@@ -1154,7 +1177,8 @@ $result = $products->productsAttributeSet(
     id: '',
     attribute: 'material',
     value: 'Edelstahl',
-    locale: 'de' // optional
+    locale: 'de', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-channels-assign
@@ -1182,7 +1206,8 @@ $result = $products->productsChannelsAssign(
         'webshop-de',
         'punchout'
     ],
-    mode: ProductsChannelsAssignMode::ADD() // optional
+    mode: ProductsChannelsAssignMode::ADD(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-classification-change
@@ -1207,7 +1232,8 @@ $result = $products->productsClassificationChange(
     id: '',
     classCode: 'EC000062',
     system: 'ETIM',
-    release: '10.0' // optional
+    release: '10.0', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-classification-form
@@ -1286,7 +1312,8 @@ $result = $products->productsClassificationValuesWrite(
     values: [
         'EF000007' => 'rot',
         'EF000008' => '35 mm'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-completeness
@@ -1309,7 +1336,8 @@ $products = new Products($client);
 
 $result = $products->productsCompleteness(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## products-copy
@@ -1334,7 +1362,8 @@ $products = new Products($client);
 $result = $products->productsCopy(
     id: '',
     sku: 'ACME-4712-BLK',
-    parts: [ProductsCopyParts::ATTRIBUTES(), ProductsCopyParts::IMAGES()] // optional
+    parts: [ProductsCopyParts::ATTRIBUTES(), ProductsCopyParts::IMAGES()], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-family-assign
@@ -1358,7 +1387,8 @@ $products = new Products($client);
 $result = $products->productsFamilyAssign(
     id: '',
     familyCode: '', // optional
-    familyId: '' // optional
+    familyId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-highlight-options
@@ -1403,7 +1433,8 @@ $products = new Products($client);
 
 $result = $products->productsManufacturerAssign(
     id: '',
-    manufacturerId: ''
+    manufacturerId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-restore
@@ -1425,5 +1456,6 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

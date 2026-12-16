@@ -20,7 +20,8 @@ $quotesAcceptance = new QuotesAcceptance($client);
 
 $result = $quotesAcceptance->quotesAcceptanceAccept(
     id: '',
-    items: [] // optional
+    items: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-acceptance-decline
@@ -43,7 +44,8 @@ $quotesAcceptance = new QuotesAcceptance($client);
 
 $result = $quotesAcceptance->quotesAcceptanceDecline(
     id: '',
-    reason: '' // optional
+    reason: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-acceptance-ordered
@@ -67,7 +69,8 @@ $quotesAcceptance = new QuotesAcceptance($client);
 $result = $quotesAcceptance->quotesAcceptanceOrdered(
     id: '',
     orderId: '',
-    itemIds: [] // optional
+    itemIds: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## quotes-acceptance-reject
@@ -90,5 +93,6 @@ $quotesAcceptance = new QuotesAcceptance($client);
 
 $result = $quotesAcceptance->quotesAcceptanceReject(
     id: '',
-    reason: ''
+    reason: '',
+    idempotencyKey: '' // optional
 );```

@@ -14,5 +14,6 @@ $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorUserSettingsPut(
     actor: [], // optional
-    settings: [] // optional
+    settings: [], // optional
+    idempotencyKey: '' // optional
 );```

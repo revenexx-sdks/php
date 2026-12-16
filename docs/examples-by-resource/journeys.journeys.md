@@ -77,7 +77,8 @@ $result = $journeysJourneys->journeysJourneysCreate(
     reenrolGapDays: 1, // optional
     steps: [], // optional
     triggerConfig: null, // optional
-    triggerKind: TriggerKind::EVENT() // optional
+    triggerKind: TriggerKind::EVENT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-empty-trash
@@ -98,8 +99,9 @@ $client = (new Client())
 
 $journeysJourneys = new JourneysJourneys($client);
 
-$result = $journeysJourneys->journeysJourneysEmptyTrash();
-```
+$result = $journeysJourneys->journeysJourneysEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## journeys-journeys-purge
 
@@ -119,8 +121,9 @@ $client = (new Client())
 
 $journeysJourneys = new JourneysJourneys($client);
 
-$result = $journeysJourneys->journeysJourneysPurge();
-```
+$result = $journeysJourneys->journeysJourneysPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## journeys-journeys-delete
 
@@ -141,7 +144,8 @@ $client = (new Client())
 $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-get
@@ -196,7 +200,8 @@ $result = $journeysJourneys->journeysJourneysUpdate(
     reenrol: true, // optional
     reenrolGapDays: 1, // optional
     triggerConfig: null, // optional
-    triggerKind: TriggerKind::EVENT() // optional
+    triggerKind: TriggerKind::EVENT(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-archive
@@ -219,7 +224,8 @@ $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysArchive(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-enrol
@@ -246,7 +252,8 @@ $result = $journeysJourneys->journeysJourneysEnrol(
     data: [], // optional
     email: '', // optional
     key: '', // optional
-    market: '' // optional
+    market: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-graph
@@ -294,7 +301,8 @@ $result = $journeysJourneys->journeysJourneysSaveGraph(
     id: '',
     steps: [],
     entry: '', // optional
-    notes: '' // optional
+    notes: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-pause
@@ -317,7 +325,8 @@ $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysPause(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-publish
@@ -340,7 +349,8 @@ $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysPublish(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-report
@@ -385,7 +395,8 @@ $client = (new Client())
 $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-resume
@@ -408,7 +419,8 @@ $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysResume(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-run
@@ -431,7 +443,8 @@ $journeysJourneys = new JourneysJourneys($client);
 
 $result = $journeysJourneys->journeysJourneysRun(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-journeys-story

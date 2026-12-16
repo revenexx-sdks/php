@@ -28,5 +28,6 @@ $result = $customersValueLists->customersContactPointKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Invoice', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```

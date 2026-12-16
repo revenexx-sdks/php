@@ -60,5 +60,6 @@ $result = $productsAssets->productsAssetsUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     storageAssetId: 'ast_01J8ZQ0000000000000000', // optional
     trashBatch: '', // optional
-    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.' // optional
+    usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.', // optional
+    idempotencyKey: '' // optional
 );```

@@ -67,7 +67,8 @@ $result = $loyaltyMemberships->loyaltyMembershipsCreate(
     organizationId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    status: LoyaltyMembershipsCreateStatus::ACTIVE() // optional
+    status: LoyaltyMembershipsCreateStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-memberships-lookup
@@ -112,7 +113,8 @@ $client = (new Client())
 $loyaltyMemberships = new LoyaltyMemberships($client);
 
 $result = $loyaltyMemberships->loyaltyMembershipsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-memberships-get
@@ -167,7 +169,8 @@ $result = $loyaltyMemberships->loyaltyMembershipsUpdate(
     programId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    status: LoyaltyMembershipsCreateStatus::ACTIVE() // optional
+    status: LoyaltyMembershipsCreateStatus::ACTIVE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-memberships-adjust
@@ -192,7 +195,8 @@ $result = $loyaltyMemberships->loyaltyMembershipsAdjust(
     id: '',
     points: 1,
     reason: '',
-    key: '' // optional
+    key: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-memberships-progress
@@ -237,5 +241,6 @@ $loyaltyMemberships = new LoyaltyMemberships($client);
 
 $result = $loyaltyMemberships->loyaltyMembershipsReferralCode(
     id: '',
-    contactId: '' // optional
+    contactId: '', // optional
+    idempotencyKey: '' // optional
 );```

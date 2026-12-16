@@ -18,5 +18,6 @@ $result = $forms->formsSubmissionsPrune(
     formSlug: 'contact', // optional
     isPreview: true, // optional
     olderThanDays: 1, // optional
-    status: FormsSubmissionsPruneStatus::NEW() // optional
+    status: FormsSubmissionsPruneStatus::NEW(), // optional
+    idempotencyKey: '' // optional
 );```

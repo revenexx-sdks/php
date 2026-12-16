@@ -18,7 +18,7 @@ $result = $consentManagerRegistry->consentManagerPurposesUpdate(
     id: '',
     code: 'statistics', // optional
     createdAt: '', // optional
-    description: [], // optional
+    description: null, // optional
     googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
     idBody: '', // optional
     isActive: true, // optional
@@ -28,5 +28,6 @@ $result = $consentManagerRegistry->consentManagerPurposesUpdate(
         'en' => 'Statistics'
     ], // optional
     position: 1, // optional
-    updatedAt: '' // optional
+    updatedAt: '', // optional
+    idempotencyKey: '' // optional
 );```

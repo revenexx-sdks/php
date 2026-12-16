@@ -32,16 +32,25 @@ class CustomersRoles extends Service
             '/v1/customers/permissions/ledger'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -71,16 +80,25 @@ class CustomersRoles extends Service
             '/v1/customers/roles'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -101,10 +119,11 @@ class CustomersRoles extends Service
      * @param ?array $labels
      * @param ?array $permissions
      * @param ?int $position
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesCreate(string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?string $key = null, ?array $labels = null, ?array $permissions = null, ?int $position = null): array
+    public function customersRolesCreate(string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?string $key = null, ?array $labels = null, ?array $permissions = null, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -112,8 +131,9 @@ class CustomersRoles extends Service
             '/v1/customers/roles'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['title'] = $title;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -134,16 +154,27 @@ class CustomersRoles extends Service
             $apiParams['permissions'] = $permissions;
         }
         $apiParams['position'] = $position;
+        $apiParams['title'] = $title;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -154,10 +185,11 @@ class CustomersRoles extends Service
      * catalogue and every permission read fall back to the same built-ins.
      *
      * @param array $data
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesDefaults(array $data): array
+    public function customersRolesDefaults(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -165,18 +197,30 @@ class CustomersRoles extends Service
             '/v1/customers/roles/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams = \array_merge($apiParams, $data);
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -200,19 +244,21 @@ class CustomersRoles extends Service
      * @param ?int $position
      * @param ?string $title
      * @param ?Tone $tone
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesUpdate(string $key, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null): array
+    public function customersRolesUpdate(string $key, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
-            [(string) $key],
+            [\rawurlencode(Client::simpleValue($key, false, false))],
             '/v1/customers/roles/{key}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['key'] = $key;
 
         if (!is_null($active)) {
             $apiParams['active'] = $active;
@@ -239,13 +285,23 @@ class CustomersRoles extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -259,35 +315,47 @@ class CustomersRoles extends Service
      * @param string $title
      * @param ?string $description
      * @param ?string $keyBody
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesCopy(string $key, string $title, ?string $description = null, ?string $keyBody = null): array
+    public function customersRolesCopy(string $key, string $title, ?string $description = null, ?string $keyBody = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
-            [(string) $key],
+            [\rawurlencode(Client::simpleValue($key, false, false))],
             '/v1/customers/roles/{key}/copy'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['key'] = $key;
-        $apiParams['title'] = $title;
         $apiParams['description'] = $description;
 
         if (!is_null($keyBody)) {
             $apiParams['key'] = $keyBody;
         }
+        $apiParams['title'] = $title;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -300,29 +368,41 @@ class CustomersRoles extends Service
      *
      * @param string $key
      * @param array $permissions
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesPermissionsReplace(string $key, array $permissions): array
+    public function customersRolesPermissionsReplace(string $key, array $permissions, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
-            [(string) $key],
+            [\rawurlencode(Client::simpleValue($key, false, false))],
             '/v1/customers/roles/{key}/permissions'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['key'] = $key;
         $apiParams['permissions'] = $permissions;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

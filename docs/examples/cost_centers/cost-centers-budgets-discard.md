@@ -15,5 +15,6 @@ $costCenters = new CostCenters($client);
 $result = $costCenters->costCentersBudgetsDiscard(
     id: '',
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```

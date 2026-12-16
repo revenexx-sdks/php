@@ -14,5 +14,6 @@ $promotionsVouchers = new PromotionsVouchers($client);
 
 $result = $promotionsVouchers->promotionsBatchesGenerateFor(
     id: '',
-    recipients: []
+    recipients: [],
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $loyaltyBonus = new LoyaltyBonus($client);
 
 $result = $loyaltyBonus->loyaltyBonusImport(
-    rows: []
+    rows: [],
+    idempotencyKey: '' // optional
 );```

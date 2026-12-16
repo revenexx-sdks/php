@@ -54,5 +54,6 @@ $result = $productsDataModel->productsAttributesCreate(
     validation: [
         'max_length' => 64,
         'min_length' => 3
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

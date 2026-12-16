@@ -16,5 +16,6 @@ $adsAccounts = new AdsAccounts($client);
 $result = $adsAccounts->adsAccountsStatus(
     id: '',
     status: Status::CONNECTED(),
-    error: '' // optional
+    error: '', // optional
+    idempotencyKey: '' // optional
 );```

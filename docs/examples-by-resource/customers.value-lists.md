@@ -56,7 +56,8 @@ $result = $customersValueLists->customersAddressTypesCreate(
         'en' => 'Shipping address'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-address-types-delete
@@ -78,7 +79,8 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersAddressTypesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-address-types-get
@@ -137,7 +139,8 @@ $result = $customersValueLists->customersAddressTypesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Shipping address', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-event-kinds-list
@@ -196,7 +199,8 @@ $result = $customersValueLists->customersContactEventKindsCreate(
         'en' => 'Phone call'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-event-kinds-delete
@@ -218,7 +222,8 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersContactEventKindsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-event-kinds-get
@@ -277,7 +282,8 @@ $result = $customersValueLists->customersContactEventKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Phone call', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-lifecycle-stages-list
@@ -336,7 +342,8 @@ $result = $customersValueLists->customersContactLifecycleStagesCreate(
         'en' => 'Lead'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-lifecycle-stages-delete
@@ -358,7 +365,8 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersContactLifecycleStagesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-lifecycle-stages-get
@@ -417,7 +425,8 @@ $result = $customersValueLists->customersContactLifecycleStagesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Lead', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-point-kinds-list
@@ -476,7 +485,8 @@ $result = $customersValueLists->customersContactPointKindsCreate(
         'en' => 'Invoice'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-point-kinds-delete
@@ -498,7 +508,8 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersContactPointKindsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-contact-point-kinds-get
@@ -557,7 +568,151 @@ $result = $customersValueLists->customersContactPointKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Invoice', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
+);```
+
+## customers-customer-groups-list
+
+The customer groups this tenant keeps
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersCustomerGroupsList(
+    active: true // optional
+);```
+
+## customers-customer-groups-create
+
+Add a customer group
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+use Revenexx\Enums\Tone;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersCustomerGroupsCreate(
+    code: '',
+    title: 'Electrical installer',
+    active: true, // optional
+    description: 'Installs electrical systems for third parties.', // optional
+    descriptions: [
+        'de' => 'Errichtet elektrische Anlagen für Dritte.',
+        'en' => 'Installs electrical systems for third parties.'
+    ], // optional
+    isDefault: true, // optional
+    labels: [
+        'de' => 'Elektroinstallationsbetrieb',
+        'en' => 'Electrical installer'
+    ], // optional
+    position: 1, // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
+);```
+
+## customers-customer-groups-delete
+
+Remove a customer group nothing uses
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersCustomerGroupsDelete(
+    id: '',
+    idempotencyKey: '' // optional
+);```
+
+## customers-customer-groups-get
+
+Read one customer group
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersCustomerGroupsGet(
+    id: ''
+);```
+
+## customers-customer-groups-update
+
+Rename a customer group or move it in the order
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+use Revenexx\Enums\Tone;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersCustomerGroupsUpdate(
+    id: '',
+    active: true, // optional
+    description: 'Installs electrical systems for third parties.', // optional
+    descriptions: [
+        'de' => 'Errichtet elektrische Anlagen für Dritte.',
+        'en' => 'Installs electrical systems for third parties.'
+    ], // optional
+    isDefault: true, // optional
+    labels: [
+        'de' => 'Elektroinstallationsbetrieb',
+        'en' => 'Electrical installer'
+    ], // optional
+    position: 1, // optional
+    title: 'Electrical installer', // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-defaults
@@ -579,7 +734,151 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
+);```
+
+## customers-legal-forms-list
+
+The legal forms this tenant keeps
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersLegalFormsList(
+    active: true // optional
+);```
+
+## customers-legal-forms-create
+
+Add a legal form
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+use Revenexx\Enums\Tone;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersLegalFormsCreate(
+    code: '',
+    title: 'GmbH',
+    active: true, // optional
+    description: 'Gesellschaft mit beschränkter Haftung.', // optional
+    descriptions: [
+        'de' => 'Gesellschaft mit beschränkter Haftung.',
+        'en' => 'Private limited company.'
+    ], // optional
+    isDefault: true, // optional
+    labels: [
+        'de' => 'GmbH',
+        'en' => 'GmbH'
+    ], // optional
+    position: 1, // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
+);```
+
+## customers-legal-forms-delete
+
+Remove a legal form nothing uses
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersLegalFormsDelete(
+    id: '',
+    idempotencyKey: '' // optional
+);```
+
+## customers-legal-forms-get
+
+Read one legal form
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersLegalFormsGet(
+    id: ''
+);```
+
+## customers-legal-forms-update
+
+Rename a legal form or move it in the order
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersValueLists;
+use Revenexx\Enums\Tone;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersValueLists = new CustomersValueLists($client);
+
+$result = $customersValueLists->customersLegalFormsUpdate(
+    id: '',
+    active: true, // optional
+    description: 'Gesellschaft mit beschränkter Haftung.', // optional
+    descriptions: [
+        'de' => 'Gesellschaft mit beschränkter Haftung.',
+        'en' => 'Private limited company.'
+    ], // optional
+    isDefault: true, // optional
+    labels: [
+        'de' => 'GmbH',
+        'en' => 'GmbH'
+    ], // optional
+    position: 1, // optional
+    title: 'GmbH', // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-lifecycle-stages-list
@@ -638,7 +937,8 @@ $result = $customersValueLists->customersLifecycleStagesCreate(
         'en' => 'Customer'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-lifecycle-stages-delete
@@ -660,7 +960,8 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersLifecycleStagesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-lifecycle-stages-get
@@ -719,7 +1020,8 @@ $result = $customersValueLists->customersLifecycleStagesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Customer', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-payment-terms-list
@@ -778,7 +1080,8 @@ $result = $customersValueLists->customersPaymentTermsCreate(
         'en' => 'Net 30 days'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-payment-terms-delete
@@ -800,7 +1103,8 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersPaymentTermsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## customers-payment-terms-get
@@ -859,7 +1163,8 @@ $result = $customersValueLists->customersPaymentTermsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Net 30 days', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-vocabularies-list

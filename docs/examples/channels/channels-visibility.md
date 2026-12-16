@@ -15,5 +15,6 @@ $channels = new Channels($client);
 $result = $channels->channelsVisibility(
     items: [],
     channel: 'shop', // optional
-    channelBody: 'shop' // optional
+    channelBody: 'shop', // optional
+    idempotencyKey: '' // optional
 );```

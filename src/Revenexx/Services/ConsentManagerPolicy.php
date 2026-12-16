@@ -31,16 +31,25 @@ class ConsentManagerPolicy extends Service
             '/v1/consent-manager/banner'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -52,16 +61,19 @@ class ConsentManagerPolicy extends Service
      * @param ?Layout $layout
      * @param ?string $privacyUrl
      * @param ?array $texts
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerBannerUpdate(?string $imprintUrl = null, ?Layout $layout = null, ?string $privacyUrl = null, ?array $texts = null): array
+    public function consentManagerBannerUpdate(?string $imprintUrl = null, ?Layout $layout = null, ?string $privacyUrl = null, ?array $texts = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/consent-manager/banner'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['imprint_url'] = $imprintUrl;
@@ -74,13 +86,23 @@ class ConsentManagerPolicy extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -98,19 +120,21 @@ class ConsentManagerPolicy extends Service
      * @param ?string $privacyUrl
      * @param ?array $texts
      * @param ?string $updatedAt
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerBannerUpdateById(string $id, ?string $createdAt = null, ?string $idBody = null, ?string $imprintUrl = null, ?Layout $layout = null, ?string $market = null, ?string $privacyUrl = null, ?array $texts = null, ?string $updatedAt = null): array
+    public function consentManagerBannerUpdateById(string $id, ?string $createdAt = null, ?string $idBody = null, ?string $imprintUrl = null, ?Layout $layout = null, ?string $market = null, ?string $privacyUrl = null, ?array $texts = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/consent-manager/banner/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['created_at'] = $createdAt;
         $apiParams['id'] = $idBody;
         $apiParams['imprint_url'] = $imprintUrl;
@@ -125,13 +149,23 @@ class ConsentManagerPolicy extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -163,68 +197,64 @@ class ConsentManagerPolicy extends Service
             '/v1/consent-manager/policy-versions'
         );
 
+        $apiQuery = [];
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($number)) {
+            Client::appendQuery($apiQuery, 'number', $number, 'form', true, false);
+        }
+        if (!is_null($market)) {
+            Client::appendQuery($apiQuery, 'market', $market, 'form', true, false);
+        }
+        if (!is_null($material)) {
+            Client::appendQuery($apiQuery, 'material', $material, 'form', true, false);
+        }
+        if (!is_null($materialNumber)) {
+            Client::appendQuery($apiQuery, 'material_number', $materialNumber, 'form', true, false);
+        }
+        if (!is_null($sha256)) {
+            Client::appendQuery($apiQuery, 'sha256', $sha256, 'form', true, false);
+        }
+        if (!is_null($note)) {
+            Client::appendQuery($apiQuery, 'note', $note, 'form', true, false);
+        }
+        if (!is_null($publishedAt)) {
+            Client::appendQuery($apiQuery, 'published_at', $publishedAt, 'form', true, false);
+        }
+        if (!is_null($publishedBy)) {
+            Client::appendQuery($apiQuery, 'published_by', $publishedBy, 'form', true, false);
+        }
+        if (!is_null($createdAt)) {
+            Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($number)) {
-            $apiParams['number'] = $number;
-        }
-
-        if (!is_null($market)) {
-            $apiParams['market'] = $market;
-        }
-
-        if (!is_null($material)) {
-            $apiParams['material'] = $material;
-        }
-
-        if (!is_null($materialNumber)) {
-            $apiParams['material_number'] = $materialNumber;
-        }
-
-        if (!is_null($sha256)) {
-            $apiParams['sha256'] = $sha256;
-        }
-
-        if (!is_null($note)) {
-            $apiParams['note'] = $note;
-        }
-
-        if (!is_null($publishedAt)) {
-            $apiParams['published_at'] = $publishedAt;
-        }
-
-        if (!is_null($publishedBy)) {
-            $apiParams['published_by'] = $publishedBy;
-        }
-
-        if (!is_null($createdAt)) {
-            $apiParams['created_at'] = $createdAt;
-        }
-
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -238,21 +268,29 @@ class ConsentManagerPolicy extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/consent-manager/policy-versions/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -262,16 +300,19 @@ class ConsentManagerPolicy extends Service
      * default, at most 168). The same refusals as a publish apply.
      *
      * @param ?int $ttlHours
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerPolicyPreview(?int $ttlHours = null): array
+    public function consentManagerPolicyPreview(?int $ttlHours = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/consent-manager/policy/preview'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -281,13 +322,23 @@ class ConsentManagerPolicy extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -300,16 +351,19 @@ class ConsentManagerPolicy extends Service
      *
      * @param ?bool $material
      * @param ?string $note
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerPolicyPublish(?bool $material = null, ?string $note = null): array
+    public function consentManagerPolicyPublish(?bool $material = null, ?string $note = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/consent-manager/policy/publish'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
 
@@ -323,12 +377,22 @@ class ConsentManagerPolicy extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

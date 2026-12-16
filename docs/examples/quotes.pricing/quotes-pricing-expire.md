@@ -13,5 +13,6 @@ $client = (new Client())
 $quotesPricing = new QuotesPricing($client);
 
 $result = $quotesPricing->quotesPricingExpire(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

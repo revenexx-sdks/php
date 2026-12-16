@@ -41,44 +41,46 @@ class ShippingCarriers extends Service
             '/v1/shipping/carriers'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($code)) {
+            Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($serviceLevel)) {
+            Client::appendQuery($apiQuery, 'service_level', $serviceLevel, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($code)) {
-            $apiParams['code'] = $code;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($serviceLevel)) {
-            $apiParams['service_level'] = $serviceLevel;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -117,10 +119,11 @@ class ShippingCarriers extends Service
      * @param ?string $sourceSyncedAt
      * @param ?ShippingCarrierStatus $status
      * @param ?string $trackingUrlTemplate
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingCarriersCreate(string $code, string $name, ?array $countries = null, ?string $cutoffTime = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?int $handlingDays = null, ?array $labels = null, ?array $metadata = null, ?int $position = null, ?string $serviceLevel = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ShippingCarrierStatus $status = null, ?string $trackingUrlTemplate = null): array
+    public function shippingCarriersCreate(string $code, string $name, ?array $countries = null, ?string $cutoffTime = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?int $handlingDays = null, ?array $labels = null, ?array $metadata = null, ?int $position = null, ?string $serviceLevel = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ShippingCarrierStatus $status = null, ?string $trackingUrlTemplate = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -128,9 +131,10 @@ class ShippingCarriers extends Service
             '/v1/shipping/carriers'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['name'] = $name;
         $apiParams['countries'] = $countries;
         $apiParams['cutoff_time'] = $cutoffTime;
         $apiParams['eta_days_max'] = $etaDaysMax;
@@ -140,6 +144,7 @@ class ShippingCarriers extends Service
         $apiParams['handling_days'] = $handlingDays;
         $apiParams['labels'] = $labels;
         $apiParams['metadata'] = $metadata;
+        $apiParams['name'] = $name;
 
         if (!is_null($position)) {
             $apiParams['position'] = $position;
@@ -158,13 +163,23 @@ class ShippingCarriers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -186,16 +201,25 @@ class ShippingCarriers extends Service
             '/v1/shipping/carriers/catalog'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -208,10 +232,11 @@ class ShippingCarriers extends Service
      * genuinely EMPTY are filled in (a tracking template added to the catalog
      * after their install), never a value they set. Nothing is deleted.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingCarriersDefaults(): array
+    public function shippingCarriersDefaults(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -219,16 +244,28 @@ class ShippingCarriers extends Service
             '/v1/shipping/carriers/defaults'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -246,28 +283,40 @@ class ShippingCarriers extends Service
      * promise in the checkout just changes.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingCarriersDelete(string $id): array
+    public function shippingCarriersDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/carriers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -291,21 +340,29 @@ class ShippingCarriers extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/carriers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -349,19 +406,21 @@ class ShippingCarriers extends Service
      * @param ?string $sourceSyncedAt
      * @param ?ShippingCarrierStatus $status
      * @param ?string $trackingUrlTemplate
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingCarriersUpdate(string $id, ?string $code = null, ?array $countries = null, ?string $cutoffTime = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?int $handlingDays = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $serviceLevel = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ShippingCarrierStatus $status = null, ?string $trackingUrlTemplate = null): array
+    public function shippingCarriersUpdate(string $id, ?string $code = null, ?array $countries = null, ?string $cutoffTime = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?int $handlingDays = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $serviceLevel = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ShippingCarrierStatus $status = null, ?string $trackingUrlTemplate = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/shipping/carriers/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         if (!is_null($code)) {
             $apiParams['code'] = $code;
@@ -397,13 +456,23 @@ class ShippingCarriers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -418,16 +487,19 @@ class ShippingCarriers extends Service
      * @param ?string $country
      * @param ?string $postalCode
      * @param ?string $trackingCode
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTracking(string $carrier, ?string $country = null, ?string $postalCode = null, ?string $trackingCode = null): array
+    public function shippingTracking(string $carrier, ?string $country = null, ?string $postalCode = null, ?string $trackingCode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/shipping/tracking'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['carrier'] = $carrier;
@@ -437,12 +509,22 @@ class ShippingCarriers extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

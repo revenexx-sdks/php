@@ -16,5 +16,6 @@ $productsBadges = new ProductsBadges($client);
 $result = $productsBadges->productsBadgesRulesPreview(
     id: '',
     conditions: [],
-    ruleMatch: BadgeRuleMatch::ALL() // optional
+    ruleMatch: BadgeRuleMatch::ALL(), // optional
+    idempotencyKey: '' // optional
 );```

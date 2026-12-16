@@ -56,7 +56,8 @@ $result = $journeysWatches->journeysWatchesCreate(
     market: '', // optional
     productId: '', // optional
     sku: '', // optional
-    source: '' // optional
+    source: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-watches-delete
@@ -78,7 +79,8 @@ $client = (new Client())
 $journeysWatches = new JourneysWatches($client);
 
 $result = $journeysWatches->journeysWatchesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## journeys-watches-get

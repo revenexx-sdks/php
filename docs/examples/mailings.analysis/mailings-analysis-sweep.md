@@ -13,5 +13,6 @@ $client = (new Client())
 $mailingsAnalysis = new MailingsAnalysis($client);
 
 $result = $mailingsAnalysis->mailingsAnalysisSweep(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

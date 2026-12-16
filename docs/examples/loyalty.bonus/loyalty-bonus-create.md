@@ -18,5 +18,6 @@ $result = $loyaltyBonus->loyaltyBonusCreate(
     baseTurnover: 9.99, // optional
     contactId: '', // optional
     documentRef: '', // optional
-    period: '' // optional
+    period: '', // optional
+    idempotencyKey: '' // optional
 );```

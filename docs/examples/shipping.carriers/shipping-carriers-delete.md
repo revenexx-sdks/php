@@ -13,5 +13,6 @@ $client = (new Client())
 $shippingCarriers = new ShippingCarriers($client);
 
 $result = $shippingCarriers->shippingCarriersDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

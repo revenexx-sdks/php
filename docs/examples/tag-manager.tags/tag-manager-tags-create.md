@@ -27,5 +27,6 @@ $result = $tagManagerTags->tagManagerTagsCreate(
     purposeCode: '', // optional
     registryKey: '', // optional
     scriptUrl: '', // optional
-    vendorCode: '' // optional
+    vendorCode: '', // optional
+    idempotencyKey: '' // optional
 );```

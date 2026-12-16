@@ -18,6 +18,10 @@ final class ReviewsReviewsTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->reviewsReviews = new ReviewsReviews($this->client);
     }
 
@@ -27,7 +31,7 @@ final class ReviewsReviewsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsList(
@@ -42,12 +46,12 @@ final class ReviewsReviewsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsCreate(
             "",
-            1
+            null
         );
 
         $this->assertSame($data, $response);
@@ -59,7 +63,7 @@ final class ReviewsReviewsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsBackfillProducts(
@@ -74,7 +78,7 @@ final class ReviewsReviewsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsEmptyTrash(
@@ -92,7 +96,7 @@ final class ReviewsReviewsTest extends TestCase
             "skipped" => true);
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsPurge(
@@ -108,7 +112,7 @@ final class ReviewsReviewsTest extends TestCase
             "id" => "");
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsDelete(
@@ -124,7 +128,7 @@ final class ReviewsReviewsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsGet(
@@ -140,7 +144,7 @@ final class ReviewsReviewsTest extends TestCase
         $data = array();
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsReviews->reviewsReviewsRestore(

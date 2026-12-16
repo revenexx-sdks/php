@@ -80,7 +80,8 @@ $result = $carts->cartsCreate(
     ], // optional
     name: 'Weekly order', // optional
     organizationId: '', // optional
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-claim
@@ -107,7 +108,8 @@ $result = $carts->cartsClaim(
     sessionKey: 'a1b2c3d4e5f6',
     organizationId: '', // optional
     strategy: CartMergeStrategy::MERGE(), // optional
-    targetCartId: '' // optional
+    targetCartId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-held-codes
@@ -154,7 +156,8 @@ $client = (new Client())
 $carts = new Carts($client);
 
 $result = $carts->cartsMaintenanceRun(
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-merge
@@ -178,7 +181,8 @@ $carts = new Carts($client);
 $result = $carts->cartsMerge(
     sourceCartId: '',
     targetCartId: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-on-behalf
@@ -207,7 +211,8 @@ $result = $carts->cartsOnBehalf(
     currency: 'EUR', // optional
     name: 'Phone order', // optional
     note: 'Call back at 2 pm, deliver to plant north', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-vocabularies-list
@@ -274,7 +279,8 @@ $carts = new Carts($client);
 
 $result = $carts->cartsDelete(
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-get
@@ -344,7 +350,8 @@ $result = $carts->cartsUpdate(
     voucherCodes: [
         'FRUEHJAHR25',
         'B2B-10'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-abandon
@@ -367,7 +374,8 @@ $carts = new Carts($client);
 
 $result = $carts->cartsAbandon(
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-activate
@@ -390,7 +398,8 @@ $carts = new Carts($client);
 
 $result = $carts->cartsActivate(
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-merge-into
@@ -414,7 +423,8 @@ $carts = new Carts($client);
 $result = $carts->cartsMergeInto(
     id: '',
     targetCartId: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-order
@@ -438,7 +448,8 @@ $carts = new Carts($client);
 $result = $carts->cartsOrder(
     id: '',
     sessionKey: 'a1b2c3d4e5f6', // optional
-    orderRef: 'SO-10042' // optional
+    orderRef: 'SO-10042', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## carts-reopen
@@ -461,5 +472,6 @@ $carts = new Carts($client);
 
 $result = $carts->cartsReopen(
     id: '',
-    sessionKey: 'a1b2c3d4e5f6' // optional
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
 );```

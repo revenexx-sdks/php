@@ -14,5 +14,6 @@ $reviewsReviews = new ReviewsReviews($client);
 
 $result = $reviewsReviews->reviewsReviewsBackfillProducts(
     after: '', // optional
-    limit: 1 // optional
+    limit: 1, // optional
+    idempotencyKey: '' // optional
 );```

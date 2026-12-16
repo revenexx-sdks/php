@@ -59,7 +59,8 @@ $result = $productsBadges->productsBadgeAssignmentsCreate(
     sourceRef: 'PROMO-2026-XMAS', // optional
     validFrom: '2026-01-01T12:00:00Z', // optional
     validUntil: '2026-01-01T12:00:00Z', // optional
-    whileInStock: false // optional
+    whileInStock: false, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badge-assignments-delete
@@ -81,7 +82,8 @@ $client = (new Client())
 $productsBadges = new ProductsBadges($client);
 
 $result = $productsBadges->productsBadgeAssignmentsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-badge-assignments-get
@@ -132,7 +134,8 @@ $result = $productsBadges->productsBadgeAssignmentsUpdate(
     sourceRef: 'PROMO-2026-XMAS', // optional
     validFrom: '2026-01-01T12:00:00Z', // optional
     validUntil: '2026-01-01T12:00:00Z', // optional
-    whileInStock: false // optional
+    whileInStock: false, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-list
@@ -228,7 +231,8 @@ $result = $productsBadges->productsBadgesCreate(
             ]
         ]
     ], // optional
-    tone: BadgesTone::SALE() // optional
+    tone: BadgesTone::SALE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-recompute
@@ -250,7 +254,8 @@ $client = (new Client())
 $productsBadges = new ProductsBadges($client);
 
 $result = $productsBadges->productsBadgesRecompute(
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-resolve
@@ -274,7 +279,8 @@ $productsBadges = new ProductsBadges($client);
 $result = $productsBadges->productsBadgesResolve(
     locale: 'de', // optional
     productIds: [], // optional
-    skus: [] // optional
+    skus: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-delete
@@ -296,7 +302,8 @@ $client = (new Client())
 $productsBadges = new ProductsBadges($client);
 
 $result = $productsBadges->productsBadgesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-get
@@ -375,7 +382,8 @@ $result = $productsBadges->productsBadgesUpdate(
             ]
         ]
     ], // optional
-    tone: BadgesTone::SALE() // optional
+    tone: BadgesTone::SALE(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-assign
@@ -405,7 +413,8 @@ $result = $productsBadges->productsBadgesAssign(
     sourceRef: 'PROMO-2026-XMAS', // optional
     validFrom: '2026-01-01T12:00:00Z', // optional
     validUntil: '2026-01-01T12:00:00Z', // optional
-    whileInStock: true // optional
+    whileInStock: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-rules-preview
@@ -430,7 +439,8 @@ $productsBadges = new ProductsBadges($client);
 $result = $productsBadges->productsBadgesRulesPreview(
     id: '',
     conditions: [],
-    ruleMatch: BadgeRuleMatch::ALL() // optional
+    ruleMatch: BadgeRuleMatch::ALL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-badges-unassign
@@ -456,7 +466,8 @@ $result = $productsBadges->productsBadgesUnassign(
     productIds: [], // optional
     skus: [], // optional
     source: 'promotions', // optional
-    sourceRef: 'PROMO-2026-XMAS' // optional
+    sourceRef: 'PROMO-2026-XMAS', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-product-badges-list

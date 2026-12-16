@@ -44,5 +44,6 @@ $result = $forms->formsCreate(
     metadata: [], // optional
     settings: [], // optional
     slug: 'price-request', // optional
-    status: FormStatus::DRAFT() // optional
+    status: FormStatus::DRAFT(), // optional
+    idempotencyKey: '' // optional
 );```

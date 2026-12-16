@@ -15,5 +15,6 @@ $loyaltyBonus = new LoyaltyBonus($client);
 $result = $loyaltyBonus->loyaltyBonusApprove(
     id: '',
     checkedBy: '', // optional
-    receivablesCleared: true // optional
+    receivablesCleared: true, // optional
+    idempotencyKey: '' // optional
 );```

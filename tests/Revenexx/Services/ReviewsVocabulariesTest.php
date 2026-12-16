@@ -15,6 +15,10 @@ final class ReviewsVocabulariesTest extends TestCase
     protected function setUp(): void
     {
         $this->client = Mockery::mock(Client::class);
+        // A public operation calls through anonymous(); an operation with its
+        // own server reads the endpoint.
+        $this->client->allows('anonymous')->andReturn($this->client);
+        $this->client->allows('getEndpoint')->andReturn('https://example.com/v1');
         $this->reviewsVocabularies = new ReviewsVocabularies($this->client);
     }
 
@@ -26,7 +30,7 @@ final class ReviewsVocabulariesTest extends TestCase
             "vocabularies" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsVocabularies->reviewsVocabulariesList(
@@ -44,7 +48,7 @@ final class ReviewsVocabulariesTest extends TestCase
             "values" => array());
 
         $this->client
-            ->allows()->call(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any())
+            ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
         $response = $this->reviewsVocabularies->reviewsVocabulariesGet(

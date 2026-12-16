@@ -69,7 +69,8 @@ $result = $customersRoles->customersRolesCreate(
     key: 'einkauf-zentrale', // optional
     labels: [], // optional
     permissions: [], // optional
-    position: 1 // optional
+    position: 1, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-roles-defaults
@@ -91,7 +92,8 @@ $client = (new Client())
 $customersRoles = new CustomersRoles($client);
 
 $result = $customersRoles->customersRolesDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## customers-roles-update
@@ -122,7 +124,8 @@ $result = $customersRoles->customersRolesUpdate(
     labels: [], // optional
     position: 1, // optional
     title: 'Einkauf Zentrale', // optional
-    tone: Tone::NEUTRAL() // optional
+    tone: Tone::NEUTRAL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-roles-copy
@@ -147,7 +150,8 @@ $result = $customersRoles->customersRolesCopy(
     key: 'buyer',
     title: 'Einkäufer Werk 2',
     description: '', // optional
-    keyBody: '' // optional
+    keyBody: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## customers-roles-permissions-replace
@@ -170,5 +174,6 @@ $customersRoles = new CustomersRoles($client);
 
 $result = $customersRoles->customersRolesPermissionsReplace(
     key: 'buyer',
-    permissions: []
+    permissions: [],
+    idempotencyKey: '' // optional
 );```

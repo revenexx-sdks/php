@@ -14,5 +14,6 @@ $salesRepsRights = new SalesRepsRights($client);
 
 $result = $salesRepsRights->salesRepsRolesPermissions(
     id: '',
-    permissions: []
+    permissions: [],
+    idempotencyKey: '' // optional
 );```

@@ -60,84 +60,76 @@ class PaymentsLedger extends Service
             '/v1/payments'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($cartId)) {
+            Client::appendQuery($apiQuery, 'cart_id', $cartId, 'form', true, false);
+        }
+        if (!is_null($contactId)) {
+            Client::appendQuery($apiQuery, 'contact_id', $contactId, 'form', true, false);
+        }
+        if (!is_null($orderId)) {
+            Client::appendQuery($apiQuery, 'order_id', $orderId, 'form', true, false);
+        }
+        if (!is_null($organizationId)) {
+            Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+        }
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($orderRef)) {
+            Client::appendQuery($apiQuery, 'order_ref', $orderRef, 'form', true, false);
+        }
+        if (!is_null($methodCode)) {
+            Client::appendQuery($apiQuery, 'method_code', $methodCode, 'form', true, false);
+        }
+        if (!is_null($kind)) {
+            Client::appendQuery($apiQuery, 'kind', $kind, 'form', true, false);
+        }
+        if (!is_null($provider)) {
+            Client::appendQuery($apiQuery, 'provider', $provider, 'form', true, false);
+        }
+        if (!is_null($dunningStage)) {
+            Client::appendQuery($apiQuery, 'dunning_stage', $dunningStage, 'form', true, false);
+        }
+        if (!is_null($idempotencyKey)) {
+            Client::appendQuery($apiQuery, 'idempotency_key', $idempotencyKey, 'form', true, false);
+        }
+        if (!is_null($externalId)) {
+            Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
+        }
+        if (!is_null($reference)) {
+            Client::appendQuery($apiQuery, 'reference', $reference, 'form', true, false);
+        }
+        if (!is_null($sourceSyncedAt)) {
+            Client::appendQuery($apiQuery, 'source_synced_at', $sourceSyncedAt, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($cartId)) {
-            $apiParams['cart_id'] = $cartId;
-        }
-
-        if (!is_null($contactId)) {
-            $apiParams['contact_id'] = $contactId;
-        }
-
-        if (!is_null($orderId)) {
-            $apiParams['order_id'] = $orderId;
-        }
-
-        if (!is_null($organizationId)) {
-            $apiParams['organization_id'] = $organizationId;
-        }
-
-        if (!is_null($status)) {
-            $apiParams['status'] = $status;
-        }
-
-        if (!is_null($orderRef)) {
-            $apiParams['order_ref'] = $orderRef;
-        }
-
-        if (!is_null($methodCode)) {
-            $apiParams['method_code'] = $methodCode;
-        }
-
-        if (!is_null($kind)) {
-            $apiParams['kind'] = $kind;
-        }
-
-        if (!is_null($provider)) {
-            $apiParams['provider'] = $provider;
-        }
-
-        if (!is_null($dunningStage)) {
-            $apiParams['dunning_stage'] = $dunningStage;
-        }
-
-        if (!is_null($idempotencyKey)) {
-            $apiParams['idempotency_key'] = $idempotencyKey;
-        }
-
-        if (!is_null($externalId)) {
-            $apiParams['external_id'] = $externalId;
-        }
-
-        if (!is_null($reference)) {
-            $apiParams['reference'] = $reference;
-        }
-
-        if (!is_null($sourceSyncedAt)) {
-            $apiParams['source_synced_at'] = $sourceSyncedAt;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -195,10 +187,11 @@ class PaymentsLedger extends Service
      * @param ?string $returnUrl
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
+     * @param ?string $idempotencyKeyHeader
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsCreate(float $amount, string $methodCode, ?string $cartId = null, ?string $contactId = null, ?string $country = null, ?string $currency = null, ?array $customer = null, ?string $externalId = null, ?array $externalRefs = null, ?string $idempotencyKey = null, ?array $instrument = null, ?string $language = null, ?array $metadata = null, ?string $orderId = null, ?string $orderRef = null, ?string $organizationId = null, ?string $returnUrl = null, ?array $sourceData = null, ?string $sourceSyncedAt = null): array
+    public function paymentsCreate(float $amount, string $methodCode, ?string $cartId = null, ?string $contactId = null, ?string $country = null, ?string $currency = null, ?array $customer = null, ?string $externalId = null, ?array $externalRefs = null, ?string $idempotencyKey = null, ?array $instrument = null, ?string $language = null, ?array $metadata = null, ?string $orderId = null, ?string $orderRef = null, ?string $organizationId = null, ?string $returnUrl = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKeyHeader = null): array
     {
         $apiPath = str_replace(
             [],
@@ -206,9 +199,10 @@ class PaymentsLedger extends Service
             '/v1/payments'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['amount'] = $amount;
-        $apiParams['method_code'] = $methodCode;
         $apiParams['cart_id'] = $cartId;
         $apiParams['contact_id'] = $contactId;
         $apiParams['country'] = $country;
@@ -223,6 +217,7 @@ class PaymentsLedger extends Service
         $apiParams['instrument'] = $instrument;
         $apiParams['language'] = $language;
         $apiParams['metadata'] = $metadata;
+        $apiParams['method_code'] = $methodCode;
         $apiParams['order_id'] = $orderId;
         $apiParams['order_ref'] = $orderRef;
         $apiParams['organization_id'] = $organizationId;
@@ -232,13 +227,23 @@ class PaymentsLedger extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKeyHeader)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKeyHeader, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -251,10 +256,11 @@ class PaymentsLedger extends Service
      * classifies and does not send: a stage change emits payment.updated, and
      * what a reminder looks like is the merchant's workflow.
      *
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsDunningScan(): array
+    public function paymentsDunningScan(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -262,16 +268,28 @@ class PaymentsLedger extends Service
             '/v1/payments/dunning/scan'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -284,10 +302,11 @@ class PaymentsLedger extends Service
      *
      * @param ?bool $apply
      * @param ?int $limit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsErrorsRedact(?bool $apply = null, ?int $limit = null): array
+    public function paymentsErrorsRedact(?bool $apply = null, ?int $limit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -295,19 +314,31 @@ class PaymentsLedger extends Service
             '/v1/payments/errors/redact'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['apply'] = $apply;
         $apiParams['limit'] = $limit;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -329,16 +360,19 @@ class PaymentsLedger extends Service
      * @param ?string $after
      * @param ?bool $apply
      * @param ?int $limit
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsOrdersRelink(?string $after = null, ?bool $apply = null, ?int $limit = null): array
+    public function paymentsOrdersRelink(?string $after = null, ?bool $apply = null, ?int $limit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
             [],
             '/v1/payments/orders/relink'
         );
+
+        $apiQuery = [];
 
         $apiParams = [];
         $apiParams['after'] = $after;
@@ -347,13 +381,23 @@ class PaymentsLedger extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -370,28 +414,40 @@ class PaymentsLedger extends Service
      * writes onto the payment.
      *
      * @param string $orderRef
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsOrdersCapture(string $orderRef): array
+    public function paymentsOrdersCapture(string $orderRef, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{order_ref}'],
-            [(string) $orderRef],
+            [\rawurlencode(Client::simpleValue($orderRef, false, false))],
             '/v1/payments/orders/{order_ref}/capture'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['order_ref'] = $orderRef;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -415,16 +471,25 @@ class PaymentsLedger extends Service
             '/v1/payments/vocabularies'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -445,21 +510,29 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{name}'],
-            [(string) $name],
+            [\rawurlencode(Client::simpleValue($name, false, false))],
             '/v1/payments/vocabularies/{name}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['name'] = $name;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -489,19 +562,21 @@ class PaymentsLedger extends Service
      * @param ?mixed $receivedAt
      * @param ?array $request
      * @param ?mixed $verified
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsWebhooksIngest(string $provider, mixed $id = null, mixed $receivedAt = null, ?array $request = null, mixed $verified = null): array
+    public function paymentsWebhooksIngest(string $provider, mixed $id = null, mixed $receivedAt = null, ?array $request = null, mixed $verified = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{provider}'],
-            [(string) $provider],
+            [\rawurlencode(Client::simpleValue($provider, false, false))],
             '/v1/payments/webhooks/{provider}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['provider'] = $provider;
 
         if (!is_null($id)) {
             $apiParams['id'] = $id;
@@ -521,13 +596,23 @@ class PaymentsLedger extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -552,21 +637,29 @@ class PaymentsLedger extends Service
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/{id}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -586,30 +679,42 @@ class PaymentsLedger extends Service
      *
      * @param string $id
      * @param ?string $reason
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsCancel(string $id, ?string $reason = null): array
+    public function paymentsCancel(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/{id}/cancel'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -629,28 +734,40 @@ class PaymentsLedger extends Service
      * later.
      *
      * @param string $id
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsCapture(string $id): array
+    public function paymentsCapture(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/{id}/capture'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -671,30 +788,42 @@ class PaymentsLedger extends Service
      *
      * @param string $id
      * @param ?array $returnParams
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsConfirm(string $id, ?array $returnParams = null): array
+    public function paymentsConfirm(string $id, ?array $returnParams = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/{id}/confirm'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['return_params'] = $returnParams;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -715,29 +844,41 @@ class PaymentsLedger extends Service
      *
      * @param string $id
      * @param ?string $reason
+     * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsRefund(string $id, ?string $reason = null): array
+    public function paymentsRefund(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
-            [(string) $id],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/payments/{id}/refund'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['id'] = $id;
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

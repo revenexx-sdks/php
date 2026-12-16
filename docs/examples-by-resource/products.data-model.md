@@ -64,7 +64,8 @@ $result = $productsDataModel->productsAssetFamiliesCreate(
         'pattern' => '{sku}_{index}',
         'source' => 'sku',
         'target_attribute' => 'images'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-asset-families-delete
@@ -86,7 +87,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsAssetFamiliesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-asset-families-get
@@ -145,7 +147,8 @@ $result = $productsDataModel->productsAssetFamiliesUpdate(
         'pattern' => '{sku}_{index}',
         'source' => 'sku',
         'target_attribute' => 'images'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-association-types-list
@@ -206,7 +209,8 @@ $result = $productsDataModel->productsAssociationTypesCreate(
     labels: [
         'de' => 'Querverkauf',
         'en' => 'Cross-sell'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-association-types-delete
@@ -228,7 +232,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsAssociationTypesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-association-types-get
@@ -280,7 +285,8 @@ $result = $productsDataModel->productsAssociationTypesUpdate(
     labels: [
         'de' => 'Querverkauf',
         'en' => 'Cross-sell'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-attribute-schema
@@ -417,7 +423,8 @@ $result = $productsDataModel->productsAttributeGroupsCreate(
         'system' => 'pim'
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    storefrontVisible: true // optional
+    storefrontVisible: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-attribute-groups-delete
@@ -439,7 +446,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsAttributeGroupsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-attribute-groups-get
@@ -508,7 +516,8 @@ $result = $productsDataModel->productsAttributeGroupsUpdate(
         'system' => 'pim'
     ], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    storefrontVisible: true // optional
+    storefrontVisible: true, // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-attribute-options-list
@@ -595,7 +604,8 @@ $result = $productsDataModel->productsAttributeOptionsCreate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     swatch: [
         'hex' => '#c0c0c0'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-attribute-options-delete
@@ -617,7 +627,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsAttributeOptionsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-attribute-options-get
@@ -689,7 +700,8 @@ $result = $productsDataModel->productsAttributeOptionsUpdate(
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     swatch: [
         'hex' => '#c0c0c0'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-attributes-list
@@ -801,7 +813,8 @@ $result = $productsDataModel->productsAttributesCreate(
     validation: [
         'max_length' => 64,
         'min_length' => 3
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-attributes-delete
@@ -823,7 +836,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsAttributesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-attributes-get
@@ -909,7 +923,8 @@ $result = $productsDataModel->productsAttributesUpdate(
     validation: [
         'max_length' => 64,
         'min_length' => 3
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-class-family-rules-list
@@ -964,7 +979,8 @@ $productsDataModel = new ProductsDataModel($client);
 $result = $productsDataModel->productsClassFamilyRulesCreate(
     classCode: 'EC000062',
     familyId: '',
-    system: 'ETIM'
+    system: 'ETIM',
+    idempotencyKey: '' // optional
 );```
 
 ## products-class-family-rules-delete
@@ -986,7 +1002,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsClassFamilyRulesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-class-family-rules-get
@@ -1033,7 +1050,8 @@ $result = $productsDataModel->productsClassFamilyRulesUpdate(
     id: '',
     classCode: 'EC000062', // optional
     familyId: '', // optional
-    system: 'ETIM' // optional
+    system: 'ETIM', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-defaults-run
@@ -1055,7 +1073,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsDefaultsRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## products-families-list
@@ -1144,7 +1163,8 @@ $result = $productsDataModel->productsFamiliesCreate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-families-delete
@@ -1166,7 +1186,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsFamiliesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-families-get
@@ -1240,7 +1261,8 @@ $result = $productsDataModel->productsFamiliesUpdate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-families-completeness
@@ -1263,7 +1285,8 @@ $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsFamiliesCompleteness(
     id: '',
-    cursor: '' // optional
+    cursor: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-families-group-suggestions
@@ -1309,7 +1332,8 @@ $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsFamiliesGroupSuggestionsApply(
     id: '',
-    familyAttributes: [] // optional
+    familyAttributes: [], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-families-highlight-options
@@ -1394,7 +1418,8 @@ $result = $productsDataModel->productsFamilyAttributesCreate(
     requiredChannels: [
         'shop',
         'b2b'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-family-attributes-delete
@@ -1416,7 +1441,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsFamilyAttributesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-family-attributes-get
@@ -1469,7 +1495,8 @@ $result = $productsDataModel->productsFamilyAttributesUpdate(
     requiredChannels: [
         'shop',
         'b2b'
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-family-variants-list
@@ -1555,7 +1582,8 @@ $result = $productsDataModel->productsFamilyVariantsCreate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-family-variants-delete
@@ -1577,7 +1605,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsFamilyVariantsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-family-variants-get
@@ -1649,7 +1678,8 @@ $result = $productsDataModel->productsFamilyVariantsUpdate(
         ],
         'system' => 'pim'
     ], // optional
-    sourceSyncedAt: '2026-01-01T12:00:00Z' // optional
+    sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-measurement-families-list
@@ -1721,7 +1751,8 @@ $result = $productsDataModel->productsMeasurementFamiliesCreate(
             'convert_factor' => 0.001,
             'symbol' => 'g'
         ]
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```
 
 ## products-measurement-families-delete
@@ -1743,7 +1774,8 @@ $client = (new Client())
 $productsDataModel = new ProductsDataModel($client);
 
 $result = $productsDataModel->productsMeasurementFamiliesDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## products-measurement-families-get
@@ -1806,5 +1838,6 @@ $result = $productsDataModel->productsMeasurementFamiliesUpdate(
             'convert_factor' => 0.001,
             'symbol' => 'g'
         ]
-    ] // optional
+    ], // optional
+    idempotencyKey: '' // optional
 );```

@@ -15,5 +15,6 @@ $productsManufacturers = new ProductsManufacturers($client);
 $result = $productsManufacturers->productsManufacturersMerge(
     id: '',
     from: [],
-    dryRun: true // optional
+    dryRun: true, // optional
+    idempotencyKey: '' // optional
 );```

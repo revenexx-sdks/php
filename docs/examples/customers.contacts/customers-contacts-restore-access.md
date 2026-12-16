@@ -14,5 +14,6 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsRestoreAccess(
     contactId: '',
-    actor: '' // optional
+    actor: '', // optional
+    idempotencyKey: '' // optional
 );```

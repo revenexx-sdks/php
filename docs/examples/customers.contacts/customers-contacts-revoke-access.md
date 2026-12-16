@@ -17,5 +17,6 @@ $result = $customersContacts->customersContactsRevokeAccess(
     contactId: '',
     reason: Reason::LEFTCOMPANY(),
     actor: '', // optional
-    note: '' // optional
+    note: '', // optional
+    idempotencyKey: '' // optional
 );```

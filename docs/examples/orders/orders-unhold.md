@@ -14,5 +14,6 @@ $orders = new Orders($client);
 
 $result = $orders->ordersUnhold(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

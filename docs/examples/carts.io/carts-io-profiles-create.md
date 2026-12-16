@@ -25,5 +25,6 @@ $result = $cartsIo->cartsIoProfilesCreate(
     format: CartIoFormat::JSON(), // optional
     isTemplate: true, // optional
     mapping: [], // optional
-    options: [] // optional
+    options: [], // optional
+    idempotencyKey: '' // optional
 );```

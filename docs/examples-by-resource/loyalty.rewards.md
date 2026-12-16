@@ -128,7 +128,8 @@ $result = $loyaltyRewards->loyaltyRewardsCreate(
     minTierId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-rewards-empty-trash
@@ -149,8 +150,9 @@ $client = (new Client())
 
 $loyaltyRewards = new LoyaltyRewards($client);
 
-$result = $loyaltyRewards->loyaltyRewardsEmptyTrash();
-```
+$result = $loyaltyRewards->loyaltyRewardsEmptyTrash(
+    idempotencyKey: '' // optional
+);```
 
 ## loyalty-rewards-purge
 
@@ -170,8 +172,9 @@ $client = (new Client())
 
 $loyaltyRewards = new LoyaltyRewards($client);
 
-$result = $loyaltyRewards->loyaltyRewardsPurge();
-```
+$result = $loyaltyRewards->loyaltyRewardsPurge(
+    idempotencyKey: '' // optional
+);```
 
 ## loyalty-rewards-delete
 
@@ -192,7 +195,8 @@ $client = (new Client())
 $loyaltyRewards = new LoyaltyRewards($client);
 
 $result = $loyaltyRewards->loyaltyRewardsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-rewards-get
@@ -250,7 +254,8 @@ $result = $loyaltyRewards->loyaltyRewardsUpdate(
     promotionId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    voucherBatchId: '' // optional
+    voucherBatchId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-rewards-redeem
@@ -276,7 +281,8 @@ $result = $loyaltyRewards->loyaltyRewardsRedeem(
     contactId: '', // optional
     key: '', // optional
     membershipId: '', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## loyalty-rewards-restore
@@ -298,5 +304,6 @@ $client = (new Client())
 $loyaltyRewards = new LoyaltyRewards($client);
 
 $result = $loyaltyRewards->loyaltyRewardsRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

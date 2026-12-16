@@ -21,5 +21,6 @@ $result = $inventoriesStock->inventoriesStockCreate(
     ], // optional
     productId: '', // optional
     reorderPoint: 10, // optional
-    sku: 'ACME-4711-BLK' // optional
+    sku: 'ACME-4711-BLK', // optional
+    idempotencyKey: '' // optional
 );```

@@ -12,5 +12,6 @@ $client = (new Client())
 
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
-$result = $marketingConsentsTypes->marketingConsentsConsentTextsPurge();
-```
+$result = $marketingConsentsTypes->marketingConsentsConsentTextsPurge(
+    idempotencyKey: '' // optional
+);```

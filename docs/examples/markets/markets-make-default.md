@@ -14,5 +14,6 @@ $markets = new Markets($client);
 
 $result = $markets->marketsMakeDefault(
     id: 'northwind',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

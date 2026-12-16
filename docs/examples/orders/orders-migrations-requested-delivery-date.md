@@ -14,5 +14,6 @@ $orders = new Orders($client);
 
 $result = $orders->ordersMigrationsRequestedDeliveryDate(
     cursor: '', // optional
-    limit: 500 // optional
+    limit: 500, // optional
+    idempotencyKey: '' // optional
 );```

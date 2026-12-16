@@ -9,6 +9,7 @@ List navigation menus for the renderer
 
 use Revenexx\Client;
 use Revenexx\Services\PagesDelivery;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,18 +22,20 @@ $pagesDelivery = new PagesDelivery($client);
 $result = $pagesDelivery->pagesDeliveryMenus(
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    site: PageSite::SHOP() // optional
 );```
 
 ## pages-delivery-page
 
-Resolve a published page by slug or id
+Resolve a published page by slug, route or id
 
 ```php
 <?php
 
 use Revenexx\Client;
 use Revenexx\Services\PagesDelivery;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -47,7 +50,9 @@ $result = $pagesDelivery->pagesDeliveryPage(
     id: '', // optional
     langcode: 'de', // optional
     audiences: 'newsletter-de,stammkunden', // optional
-    consents: 'marketing,analytics' // optional
+    consents: 'marketing,analytics', // optional
+    route: '/', // optional
+    site: PageSite::SHOP() // optional
 );```
 
 ## pages-delivery-pages
@@ -59,6 +64,7 @@ List published pages
 
 use Revenexx\Client;
 use Revenexx\Services\PagesDelivery;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -73,7 +79,8 @@ $result = $pagesDelivery->pagesDeliveryPages(
     offset: 1, // optional
     order: 'created_at.desc', // optional
     bundle: 'standard', // optional
-    updatedSince: '2026-11-18T00:00:00Z' // optional
+    updatedSince: '2026-11-18T00:00:00Z', // optional
+    site: PageSite::SHOP() // optional
 );```
 
 ## pages-delivery-popups
@@ -132,6 +139,7 @@ Read the site settings for rendering
 
 use Revenexx\Client;
 use Revenexx\Services\PagesDelivery;
+use Revenexx\Enums\PageSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -141,8 +149,9 @@ $client = (new Client())
 
 $pagesDelivery = new PagesDelivery($client);
 
-$result = $pagesDelivery->pagesDeliverySiteSettings();
-```
+$result = $pagesDelivery->pagesDeliverySiteSettings(
+    site: PageSite::SHOP() // optional
+);```
 
 ## pages-delivery-template
 

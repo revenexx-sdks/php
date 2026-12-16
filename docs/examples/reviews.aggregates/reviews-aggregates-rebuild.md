@@ -13,5 +13,6 @@ $client = (new Client())
 $reviewsAggregates = new ReviewsAggregates($client);
 
 $result = $reviewsAggregates->reviewsAggregatesRebuild(
-    productIds: [] // optional
+    productIds: [], // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $customersValueLists = new CustomersValueLists($client);
 
 $result = $customersValueLists->customersDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

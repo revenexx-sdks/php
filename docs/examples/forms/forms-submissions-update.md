@@ -24,5 +24,6 @@ $result = $forms->formsSubmissionsUpdate(
     formSlug: 'contact', // optional
     metadata: [], // optional
     source: '/contact', // optional
-    status: FormSubmissionStatus::NEW() // optional
+    status: FormSubmissionStatus::NEW(), // optional
+    idempotencyKey: '' // optional
 );```

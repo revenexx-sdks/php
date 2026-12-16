@@ -12,5 +12,6 @@ $client = (new Client())
 
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
-$result = $loyaltyPrograms->loyaltyProgramsPurge();
-```
+$result = $loyaltyPrograms->loyaltyProgramsPurge(
+    idempotencyKey: '' // optional
+);```

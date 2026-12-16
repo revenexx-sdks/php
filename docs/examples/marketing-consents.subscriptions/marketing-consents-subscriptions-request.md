@@ -41,5 +41,6 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsRequest
     phone: '+4915112345678', // optional
     source: MarketingConsentsSubscriptionsRequestSource::FORM(), // optional
     sourceRef: 'form:5e6f7a8b-0000-4000-8000-000000000000', // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```

@@ -13,5 +13,6 @@ $client = (new Client())
 $campaignsTasks = new CampaignsTasks($client);
 
 $result = $campaignsTasks->campaignsTasksReopen(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

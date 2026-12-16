@@ -13,5 +13,6 @@ $client = (new Client())
 $loyaltyTiers = new LoyaltyTiers($client);
 
 $result = $loyaltyTiers->loyaltyTiersRestore(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```

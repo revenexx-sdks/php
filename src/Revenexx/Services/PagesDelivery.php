@@ -6,6 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
+use Revenexx\Enums\PageSite;
 
 class PagesDelivery extends Service
 {
@@ -16,16 +17,24 @@ class PagesDelivery extends Service
 
     /**
      * One call gives a theme its whole chrome: header, footer and account
-     * navigation, each under the key the theme looks it up by. This route reads
-     * no filter — fetch all of them once and index by `id`.
+     * navigation, each under the key the theme looks it up by — of one site,
+     * the shop unless `site` says `sales-portal`. Fetch all of them once and
+     * index by `id`. A Sales Portal menu answers its typed items: a `page` item
+     * carries `page` (`id`, `title`, `slug`, `route`) while that page is
+     * published in the portal and is left out while it is not; `builtin` and
+     * `link` items come as stored, `hidden` included, so the portal shows its
+     * screens in the tenant's order and leaves out the hidden ones. A tenant
+     * without a `main` menu gets no entry, which is the portal's cue to show its
+     * own default navigation.
      *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?PageSite $site
      * @throws RevenexxException
      * @return array
      */
-    public function pagesDeliveryMenus(?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function pagesDeliveryMenus(?int $limit = null, ?int $offset = null, ?string $order = null, ?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -33,51 +42,67 @@ class PagesDelivery extends Service
             '/v1/pages/delivery/menus'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($site)) {
+            Client::appendQuery($apiQuery, 'site', $site, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * What a storefront calls to render a URL: `GET
      * /pages/delivery/page?slug=about-us&langcode=de`. Send exactly one selector
-     * — `slug` or `id`. `slug` is matched against the page and then against its
-     * translations, so a localized URL resolves to its page. Only the PUBLISHED
-     * revision is served, so an edit in progress never leaks. What comes back is
-     * finished rather than raw: `langcode` is resolved field by field with the
-     * page's source language behind it, blocks whose publish window has not
-     * opened or has already closed are left out, and every library reference is
-     * expanded into the subtree it points at — so a renderer walks the tree it
-     * is given and makes no second call for any of it.
+     * — `slug`, `route` or `id`. `slug` is matched against the page and then
+     * against its translations, so a localized URL resolves to its page; `route`
+     * finds the page served at a route, `/` being the home. Only pages of one
+     * site are answered — the shop unless `site` says `sales-portal` — so the
+     * shop never serves a portal page, by any selector. The portal reads its home
+     * page "Heute" as `?site=sales-portal&route=/`; its block fields are the
+     * regions the tenant edits around the fixed parts of that screen. Only the
+     * PUBLISHED revision is served, so an edit in progress never leaks. What
+     * comes back is finished rather than raw: `langcode` is resolved field by
+     * field with the page's source language behind it, blocks whose publish
+     * window has not opened or has already closed are left out, and every library
+     * reference is expanded into the subtree it points at — so a renderer walks
+     * the tree it is given and makes no second call for any of it.
      *
      * @param ?string $slug
      * @param ?string $id
      * @param ?string $langcode
      * @param ?string $audiences
      * @param ?string $consents
+     * @param ?string $route
+     * @param ?PageSite $site
      * @throws RevenexxException
      * @return array
      */
-    public function pagesDeliveryPage(?string $slug = null, ?string $id = null, ?string $langcode = null, ?string $audiences = null, ?string $consents = null): array
+    public function pagesDeliveryPage(?string $slug = null, ?string $id = null, ?string $langcode = null, ?string $audiences = null, ?string $consents = null, ?string $route = null, ?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -85,36 +110,46 @@ class PagesDelivery extends Service
             '/v1/pages/delivery/page'
         );
 
+        $apiQuery = [];
+        if (!is_null($slug)) {
+            Client::appendQuery($apiQuery, 'slug', $slug, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+        if (!is_null($route)) {
+            Client::appendQuery($apiQuery, 'route', $route, 'form', true, false);
+        }
+        if (!is_null($site)) {
+            Client::appendQuery($apiQuery, 'site', $site, 'form', true, false);
+        }
+        if (!is_null($langcode)) {
+            Client::appendQuery($apiQuery, 'langcode', $langcode, 'form', true, false);
+        }
+        if (!is_null($audiences)) {
+            Client::appendQuery($apiQuery, 'audiences', $audiences, 'form', true, false);
+        }
+        if (!is_null($consents)) {
+            Client::appendQuery($apiQuery, 'consents', $consents, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($slug)) {
-            $apiParams['slug'] = $slug;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
-        if (!is_null($langcode)) {
-            $apiParams['langcode'] = $langcode;
-        }
-
-        if (!is_null($audiences)) {
-            $apiParams['audiences'] = $audiences;
-        }
-
-        if (!is_null($consents)) {
-            $apiParams['consents'] = $consents;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -137,10 +172,11 @@ class PagesDelivery extends Service
      * @param ?string $order
      * @param ?string $bundle
      * @param ?string $updatedSince
+     * @param ?PageSite $site
      * @throws RevenexxException
      * @return array
      */
-    public function pagesDeliveryPages(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $bundle = null, ?string $updatedSince = null): array
+    public function pagesDeliveryPages(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $bundle = null, ?string $updatedSince = null, ?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -148,36 +184,43 @@ class PagesDelivery extends Service
             '/v1/pages/delivery/pages'
         );
 
+        $apiQuery = [];
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+        if (!is_null($order)) {
+            Client::appendQuery($apiQuery, 'order', $order, 'form', true, false);
+        }
+        if (!is_null($bundle)) {
+            Client::appendQuery($apiQuery, 'bundle', $bundle, 'form', true, false);
+        }
+        if (!is_null($updatedSince)) {
+            Client::appendQuery($apiQuery, 'updated_since', $updatedSince, 'form', true, false);
+        }
+        if (!is_null($site)) {
+            Client::appendQuery($apiQuery, 'site', $site, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($limit)) {
-            $apiParams['limit'] = $limit;
-        }
-
-        if (!is_null($offset)) {
-            $apiParams['offset'] = $offset;
-        }
-
-        if (!is_null($order)) {
-            $apiParams['order'] = $order;
-        }
-
-        if (!is_null($bundle)) {
-            $apiParams['bundle'] = $bundle;
-        }
-
-        if (!is_null($updatedSince)) {
-            $apiParams['updated_since'] = $updatedSince;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -202,28 +245,34 @@ class PagesDelivery extends Service
             '/v1/pages/delivery/popups'
         );
 
+        $apiQuery = [];
+        if (!is_null($langcode)) {
+            Client::appendQuery($apiQuery, 'langcode', $langcode, 'form', true, false);
+        }
+        if (!is_null($audiences)) {
+            Client::appendQuery($apiQuery, 'audiences', $audiences, 'form', true, false);
+        }
+        if (!is_null($consents)) {
+            Client::appendQuery($apiQuery, 'consents', $consents, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($langcode)) {
-            $apiParams['langcode'] = $langcode;
-        }
-
-        if (!is_null($audiences)) {
-            $apiParams['audiences'] = $audiences;
-        }
-
-        if (!is_null($consents)) {
-            $apiParams['consents'] = $consents;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -241,38 +290,46 @@ class PagesDelivery extends Service
     {
         $apiPath = str_replace(
             ['{token}'],
-            [(string) $token],
+            [\rawurlencode(Client::simpleValue($token, false, false))],
             '/v1/pages/delivery/preview/{token}'
         );
 
-        $apiParams = [];
-        $apiParams['token'] = $token;
-
+        $apiQuery = [];
         if (!is_null($langcode)) {
-            $apiParams['langcode'] = $langcode;
+            Client::appendQuery($apiQuery, 'langcode', $langcode, 'form', true, false);
         }
 
-        $apiHeaders = [];
+        $apiParams = [];
 
-        return $this->client->call(
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
      * What a theme styles the whole storefront with, in one object keyed by
-     * setting name. `appearance`, `design` and `customCss` are always present —
-     * `null` when the tenant has not set them, which is the theme's cue to use
-     * its own default — and any other key the tenant set is answered alongside
-     * them.
+     * setting name, for one site — the shop unless `site` says `sales-portal`.
+     * `appearance`, `design` and `customCss` are always present — `null` when
+     * the tenant has not set them, which is the theme's cue to use its own
+     * default — and any other key the tenant set is answered alongside them.
      *
+     * @param ?PageSite $site
      * @throws RevenexxException
      * @return array
      */
-    public function pagesDeliverySiteSettings(): array
+    public function pagesDeliverySiteSettings(?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -280,16 +337,28 @@ class PagesDelivery extends Service
             '/v1/pages/delivery/site-settings'
         );
 
+        $apiQuery = [];
+        if (!is_null($site)) {
+            Client::appendQuery($apiQuery, 'site', $site, 'form', true, false);
+        }
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -313,24 +382,31 @@ class PagesDelivery extends Service
             '/v1/pages/delivery/template'
         );
 
+        $apiQuery = [];
+        if (!is_null($type)) {
+            Client::appendQuery($apiQuery, 'type', $type, 'form', true, false);
+        }
+        if (!is_null($id)) {
+            Client::appendQuery($apiQuery, 'id', $id, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($type)) {
-            $apiParams['type'] = $type;
-        }
-
-        if (!is_null($id)) {
-            $apiParams['id'] = $id;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -352,15 +428,24 @@ class PagesDelivery extends Service
             '/v1/pages/delivery/version'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

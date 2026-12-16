@@ -13,5 +13,6 @@ $client = (new Client())
 $pagesEditor = new PagesEditor($client);
 
 $result = $pagesEditor->pagesEditorTakeOwnership(
-    pageId: ''
+    pageId: '',
+    idempotencyKey: '' // optional
 );```

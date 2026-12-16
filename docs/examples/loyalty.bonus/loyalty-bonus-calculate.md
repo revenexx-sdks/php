@@ -14,5 +14,6 @@ $loyaltyBonus = new LoyaltyBonus($client);
 
 $result = $loyaltyBonus->loyaltyBonusCalculate(
     id: '',
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```

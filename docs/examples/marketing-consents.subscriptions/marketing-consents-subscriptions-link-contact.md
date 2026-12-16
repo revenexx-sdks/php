@@ -14,5 +14,6 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsLinkContact(
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```

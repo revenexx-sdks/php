@@ -35,28 +35,34 @@ class Cubes extends Service
             '/v1/cubes'
         );
 
+        $apiQuery = [];
+        if (!is_null($queries)) {
+            Client::appendQuery($apiQuery, 'queries', $queries, 'form', true, false);
+        }
+        if (!is_null($search)) {
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($total)) {
+            Client::appendQuery($apiQuery, 'total', $total, 'form', true, false);
+        }
+
         $apiParams = [];
 
-        if (!is_null($queries)) {
-            $apiParams['queries'] = $queries;
-        }
-
-        if (!is_null($search)) {
-            $apiParams['search'] = $search;
-        }
-
-        if (!is_null($total)) {
-            $apiParams['total'] = $total;
-        }
-
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -83,9 +89,10 @@ class Cubes extends Service
             '/v1/cubes'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
         $apiParams['cubeId'] = $cubeId;
-        $apiParams['name'] = $name;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -98,6 +105,7 @@ class Cubes extends Service
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
@@ -121,13 +129,20 @@ class Cubes extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -141,21 +156,28 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
 
         $apiHeaders = [];
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_DELETE,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -169,21 +191,29 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -206,13 +236,13 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
-        $apiParams['name'] = $name;
 
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
@@ -225,6 +255,7 @@ class Cubes extends Service
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
+        $apiParams['name'] = $name;
 
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
@@ -248,13 +279,20 @@ class Cubes extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -272,33 +310,38 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}/deployments'
         );
 
-        $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
-
+        $apiQuery = [];
         if (!is_null($queries)) {
-            $apiParams['queries'] = $queries;
+            Client::appendQuery($apiQuery, 'queries', $queries, 'form', true, false);
         }
-
         if (!is_null($search)) {
-            $apiParams['search'] = $search;
+            Client::appendQuery($apiQuery, 'search', $search, 'form', true, false);
+        }
+        if (!is_null($total)) {
+            Client::appendQuery($apiQuery, 'total', $total, 'form', true, false);
         }
 
-        if (!is_null($total)) {
-            $apiParams['total'] = $total;
-        }
+        $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -319,17 +362,18 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}/deployments'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
-        $apiParams['code'] = $code;
 
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
+        $apiParams['code'] = $code;
 
         if (!is_null($releaseMode)) {
             $apiParams['releaseMode'] = $releaseMode;
@@ -337,39 +381,29 @@ class Cubes extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'multipart/form-data';
-        // The API takes one multipart body per upload. It has no chunked or
-        // resumable protocol — no content-range, no upload id, no per-chunk
-        // endpoint — so the whole file always goes in a single request.
-        $size = 0;
-        $mimeType = null;
-        $postedName = null;
-        if (empty($code->getPath() ?? null)) {
-            $size = strlen($code->getData());
-            $mimeType = $code->getMimeType();
-            $postedName = $code->getFilename();
-            $apiParams['code'] = new \CURLFile('data://' . $mimeType . ';base64,' . base64_encode($code->getData()), $mimeType, $postedName);
-        } else {
-            $size = filesize($code->getPath());
-            $mimeType = $code->getMimeType() ?? mime_content_type($code->getPath());
-            $postedName = $code->getFilename() ?? basename($code->getPath());
-            $apiParams['code'] = new \CURLFile($code->getPath(), $mimeType, $postedName);
-        }
+        $apiHeaders['accept'] = 'application/json';
 
-        $response = $this->client->call(Client::METHOD_POST, $apiPath, [
-            'content-type' => 'multipart/form-data',
-            ], $apiParams);
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
 
         if ($onProgress !== null) {
             $onProgress([
-                '$id' => $response['$id'] ?? null,
+                '$id' => \is_array($apiResponse) ? ($apiResponse['$id'] ?? null) : null,
                 'progress' => 100,
-                'sizeUploaded' => $size,
+                'sizeUploaded' => Client::payloadSize($apiParams),
                 'chunksTotal' => 1,
                 'chunksUploaded' => 1,
             ]);
         }
 
-        return $response;
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
 
     }
 
@@ -389,28 +423,36 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}/deployments/vcs'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
-        $apiParams['reference'] = $reference;
-        $apiParams['type'] = $type;
 
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
+        $apiParams['reference'] = $reference;
+        $apiParams['type'] = $type;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -425,22 +467,29 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}', '{deploymentId}'],
-            [(string) $cubeId, (string) $deploymentId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false)), \rawurlencode(Client::simpleValue($deploymentId, false, false))],
             '/v1/cubes/{cubeId}/deployments/{deploymentId}'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
-        $apiParams['deploymentId'] = $deploymentId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 
     /**
@@ -451,27 +500,36 @@ class Cubes extends Service
      *
      * @param string $cubeId
      * @throws RevenexxException
-     * @return array
+     * @return mixed
      */
-    public function cubesListReleases(string $cubeId): array
+    public function cubesListReleases(string $cubeId): mixed
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}/releases'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        /** @var mixed $apiResponse */
+
+        return $apiResponse;
+
     }
 
     /**
@@ -485,18 +543,19 @@ class Cubes extends Service
      * @param ?int $rc
      * @param ?string $version
      * @throws RevenexxException
-     * @return array
+     * @return mixed
      */
-    public function cubesAcceptRelease(string $cubeId, ?int $rc = null, ?string $version = null): array
+    public function cubesAcceptRelease(string $cubeId, ?int $rc = null, ?string $version = null): mixed
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}/releases/accept'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
 
         if (!is_null($rc)) {
             $apiParams['rc'] = $rc;
@@ -508,13 +567,21 @@ class Cubes extends Service
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        /** @var mixed $apiResponse */
+
+        return $apiResponse;
+
     }
 
     /**
@@ -534,13 +601,13 @@ class Cubes extends Service
     {
         $apiPath = str_replace(
             ['{cubeId}'],
-            [(string) $cubeId],
+            [\rawurlencode(Client::simpleValue($cubeId, false, false))],
             '/v1/cubes/{cubeId}/releases/rebuild'
         );
 
+        $apiQuery = [];
+
         $apiParams = [];
-        $apiParams['cubeId'] = $cubeId;
-        $apiParams['version'] = $version;
 
         if (!is_null($commit)) {
             $apiParams['commit'] = $commit;
@@ -549,15 +616,23 @@ class Cubes extends Service
         if (!is_null($deploymentId)) {
             $apiParams['deploymentId'] = $deploymentId;
         }
+        $apiParams['version'] = $version;
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
 
-        return $this->client->call(
+        $apiResponse = $this->client->call(
             Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
-            $apiParams
+            $apiParams,
+            null,
+            $apiQuery
         );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
     }
 }

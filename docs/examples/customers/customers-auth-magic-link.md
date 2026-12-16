@@ -14,5 +14,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMagicLink(
     email: 'einkauf@example.com',
-    url: 'https://example.com'
+    url: 'https://example.com',
+    idempotencyKey: '' // optional
 );```

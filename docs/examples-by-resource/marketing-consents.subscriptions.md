@@ -22,7 +22,8 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsConfirm
     token: '',
     ip: '203.0.113.7', // optional
     pageUrl: '', // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-contacts-link-run
@@ -44,7 +45,8 @@ $client = (new Client())
 $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsContactsLinkRun(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-eligibility-check
@@ -69,7 +71,8 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 $result = $marketingConsentsSubscriptions->marketingConsentsEligibilityCheck(
     recipients: [],
     subscriptionType: 'newsletter',
-    channel: AudiencesRulesCreateChannel::EMAIL() // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-setup-overview
@@ -116,7 +119,8 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsPreferencesLinks(
     recipients: [],
-    channel: AudiencesRulesCreateChannel::EMAIL() // optional
+    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-preferences-get
@@ -166,7 +170,8 @@ $result = $marketingConsentsSubscriptions->marketingConsentsPreferencesUpdate(
     ip: '', // optional
     locale: '', // optional
     unsubscribeAll: true, // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscriptions-list
@@ -270,7 +275,8 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsRequest
     phone: '+4915112345678', // optional
     source: MarketingConsentsSubscriptionsRequestSource::FORM(), // optional
     sourceRef: 'form:5e6f7a8b-0000-4000-8000-000000000000', // optional
-    userAgent: '' // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscriptions-get
@@ -317,7 +323,8 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsCreateC
     id: '',
     firstName: 'Anna', // optional
     lastName: 'Berger', // optional
-    organizationId: '' // optional
+    organizationId: '', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscriptions-link-contact
@@ -340,7 +347,8 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsLinkContact(
     id: '',
-    contactId: ''
+    contactId: '',
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-subscriptions-withdraw
@@ -363,7 +371,8 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsWithdraw(
     id: '',
-    reason: 'Telefonischer Widerruf am 18.10.' // optional
+    reason: 'Telefonischer Widerruf am 18.10.', // optional
+    idempotencyKey: '' // optional
 );```
 
 ## marketing-consents-setup-summary

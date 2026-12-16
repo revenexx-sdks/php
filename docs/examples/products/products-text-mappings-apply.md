@@ -14,5 +14,6 @@ $products = new Products($client);
 
 $result = $products->productsTextMappingsApply(
     id: '',
-    restart: false // optional
+    restart: false, // optional
+    idempotencyKey: '' // optional
 );```

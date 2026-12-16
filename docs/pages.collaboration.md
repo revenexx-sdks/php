@@ -21,6 +21,11 @@ POST https://api.revenexx.com/v1/pages/editor/notifications/mark-all-read
 
 ** Empties the badge in one call. Every unread notification of the CURRENT user is flagged read — the user is the one the request's context token names and there is no body with which to name another. Nothing is deleted: `GET /pages/editor/notifications` still returns the same feed, just with `read` set. The answer is the new unread count, so a client can set the badge straight from it without a second read. **
 
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
 
 ```http request
 GET https://api.revenexx.com/v1/pages/editor/notifications/unread-count

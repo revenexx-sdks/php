@@ -70,7 +70,8 @@ $result = $documentsKinds->documentsKindsCreate(
         'en' => 'Invoice'
     ], // optional
     position: 0, // optional
-    tone: DocumentKindTone::INFO() // optional
+    tone: DocumentKindTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## documents-kinds-defaults
@@ -92,7 +93,8 @@ $client = (new Client())
 $documentsKinds = new DocumentsKinds($client);
 
 $result = $documentsKinds->documentsKindsDefaults(
-    data: []
+    data: [],
+    idempotencyKey: '' // optional
 );```
 
 ## documents-kinds-delete
@@ -114,7 +116,8 @@ $client = (new Client())
 $documentsKinds = new DocumentsKinds($client);
 
 $result = $documentsKinds->documentsKindsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## documents-kinds-get
@@ -174,7 +177,8 @@ $result = $documentsKinds->documentsKindsUpdate(
     ], // optional
     position: 0, // optional
     title: 'Invoice', // optional
-    tone: DocumentKindTone::INFO() // optional
+    tone: DocumentKindTone::INFO(), // optional
+    idempotencyKey: '' // optional
 );```
 
 ## documents-kinds-make-default
@@ -196,7 +200,8 @@ $client = (new Client())
 $documentsKinds = new DocumentsKinds($client);
 
 $result = $documentsKinds->documentsKindsMakeDefault(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
 
 ## documents-vocabularies-list

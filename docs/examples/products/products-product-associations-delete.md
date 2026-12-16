@@ -13,5 +13,6 @@ $client = (new Client())
 $products = new Products($client);
 
 $result = $products->productsProductAssociationsDelete(
-    id: ''
+    id: '',
+    idempotencyKey: '' // optional
 );```
