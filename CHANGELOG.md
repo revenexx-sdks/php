@@ -1,3 +1,16 @@
+## v0.13.0
+
+Adds 36 service classes for APIs that were already live when 0.12.0 shipped but missing from it
+(classifications, documents, news, pipeline, signals, visits).
+
+Breaking release: 1 breaking change (Search). 36 new classes, 11 new methods, 6 new optional fields,
+142 new enums.
+
+### Breaking
+**Search**
+- `Collection`: enum removed; used by `searchGetCollection`, `searchGetDocument`,
+  `searchSearchDocuments`, `searchSearchDocumentsGet`. Migrate: pass the string value instead.
+
 ## v0.12.0
 - Breaking: argument order changed on 21 methods (only calls that pass arguments by position break): Customers.customersAuthRegister, CustomersOrganizations.customersOrganizationsCreate, CustomersOrganizations.customersOrganizationsList, CustomersOrganizations.customersOrganizationsOnboard, CustomersOrganizations.customersOrganizationsUpdate, InventoriesLocations.inventoriesLocationsCreate, InventoriesLocations.inventoriesLocationsList, InventoriesLocations.inventoriesLocationsUpdate, Markets.marketsCreate, Markets.marketsList, Markets.marketsUpdate, Orders.ordersCancel and 9 more
 - Breaking: parameter format type changed on Io.createProfile, Io.updateProfile

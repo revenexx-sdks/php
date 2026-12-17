@@ -30,7 +30,6 @@ Get a collection's schema
 
 use Revenexx\Client;
 use Revenexx\Services\Search;
-use Revenexx\Enums\Collection as CollectionEnum;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -41,7 +40,7 @@ $client = (new Client())
 $search = new Search($client);
 
 $result = $search->searchGetCollection(
-    collection: CollectionEnum::CATEGORIES()
+    collection: ''
 );```
 
 ## search-search-documents-get
@@ -53,7 +52,6 @@ Search a collection (query parameters)
 
 use Revenexx\Client;
 use Revenexx\Services\Search;
-use Revenexx\Enums\Collection as CollectionEnum;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -64,7 +62,7 @@ $client = (new Client())
 $search = new Search($client);
 
 $result = $search->searchSearchDocumentsGet(
-    collection: CollectionEnum::CATEGORIES(),
+    collection: '',
     q: '', // optional
     queryBy: '', // optional
     filterBy: '', // optional
@@ -90,7 +88,6 @@ Search a collection
 
 use Revenexx\Client;
 use Revenexx\Services\Search;
-use Revenexx\Enums\Collection as CollectionEnum;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -101,7 +98,7 @@ $client = (new Client())
 $search = new Search($client);
 
 $result = $search->searchSearchDocuments(
-    collection: CollectionEnum::CATEGORIES(),
+    collection: '',
     excludeFields: '', // optional
     facetBy: '', // optional
     filterBy: '', // optional
@@ -127,7 +124,6 @@ Get a document
 
 use Revenexx\Client;
 use Revenexx\Services\Search;
-use Revenexx\Enums\Collection as CollectionEnum;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -138,7 +134,7 @@ $client = (new Client())
 $search = new Search($client);
 
 $result = $search->searchGetDocument(
-    collection: CollectionEnum::CATEGORIES(),
+    collection: '',
     documentId: ''
 );```
 

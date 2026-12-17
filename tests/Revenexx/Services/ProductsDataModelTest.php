@@ -403,6 +403,21 @@ final class ProductsDataModelTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsAttributesDictionary(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->productsDataModel->productsAttributesDictionary(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsAttributesDelete(): void
     {
 

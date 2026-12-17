@@ -95,10 +95,13 @@ class Orders extends Service
      * @param ?string $order
      * @param ?float $surchargeTotal
      * @param ?float $surchargeTaxAmount
+     * @param ?float $chargeTotal
+     * @param ?float $chargeTaxAmount
+     * @param ?float $chargeShownTotal
      * @throws RevenexxException
      * @return array
      */
-    public function ordersList(?string $id = null, ?string $number = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?string $acknowledgedAt = null, ?string $cartId = null, ?string $contactId = null, ?string $organizationId = null, ?string $channelId = null, ?string $currency = null, ?OrderStatus $status = null, ?OrderPaymentStatus $paymentStatus = null, ?OrderFulfillmentStatus $fulfillmentStatus = null, ?bool $onHold = null, ?string $holdReason = null, ?int $itemCount = null, ?int $lineCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $shippingTaxRate = null, ?float $shippingTaxAmount = null, ?float $paymentFeeAmount = null, ?float $paymentFeeTaxRate = null, ?float $paymentFeeTaxAmount = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $placedAt = null, ?string $placedOn = null, ?string $completedAt = null, ?string $cancelledAt = null, ?OrderCancellationKind $cancellationKind = null, ?string $cancelledBy = null, ?string $cancellationReason = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $requestedDeliveryDate = null, ?string $utmCampaign = null, ?string $campaignRef = null, ?string $placedByRep = null, ?string $placedByRepName = null, ?string $placedByRepExternalId = null, ?string $importedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?float $surchargeTotal = null, ?float $surchargeTaxAmount = null): array
+    public function ordersList(?string $id = null, ?string $number = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?string $acknowledgedAt = null, ?string $cartId = null, ?string $contactId = null, ?string $organizationId = null, ?string $channelId = null, ?string $currency = null, ?OrderStatus $status = null, ?OrderPaymentStatus $paymentStatus = null, ?OrderFulfillmentStatus $fulfillmentStatus = null, ?bool $onHold = null, ?string $holdReason = null, ?int $itemCount = null, ?int $lineCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $shippingTaxRate = null, ?float $shippingTaxAmount = null, ?float $paymentFeeAmount = null, ?float $paymentFeeTaxRate = null, ?float $paymentFeeTaxAmount = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $placedAt = null, ?string $placedOn = null, ?string $completedAt = null, ?string $cancelledAt = null, ?OrderCancellationKind $cancellationKind = null, ?string $cancelledBy = null, ?string $cancellationReason = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $requestedDeliveryDate = null, ?string $utmCampaign = null, ?string $campaignRef = null, ?string $placedByRep = null, ?string $placedByRepName = null, ?string $placedByRepExternalId = null, ?string $importedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?float $surchargeTotal = null, ?float $surchargeTaxAmount = null, ?float $chargeTotal = null, ?float $chargeTaxAmount = null, ?float $chargeShownTotal = null): array
     {
         $apiPath = str_replace(
             [],
@@ -187,6 +190,15 @@ class Orders extends Service
         }
         if (!is_null($surchargeTaxAmount)) {
             Client::appendQuery($apiQuery, 'surcharge_tax_amount', $surchargeTaxAmount, 'form', true, false);
+        }
+        if (!is_null($chargeTotal)) {
+            Client::appendQuery($apiQuery, 'charge_total', $chargeTotal, 'form', true, false);
+        }
+        if (!is_null($chargeTaxAmount)) {
+            Client::appendQuery($apiQuery, 'charge_tax_amount', $chargeTaxAmount, 'form', true, false);
+        }
+        if (!is_null($chargeShownTotal)) {
+            Client::appendQuery($apiQuery, 'charge_shown_total', $chargeShownTotal, 'form', true, false);
         }
         if (!is_null($taxTotal)) {
             Client::appendQuery($apiQuery, 'tax_total', $taxTotal, 'form', true, false);
@@ -1017,10 +1029,11 @@ class Orders extends Service
      * @param ?array $userData
      * @param ?array $surcharges
      * @param ?string $idempotencyKey
+     * @param ?array $charges
      * @throws RevenexxException
      * @return array
      */
-    public function ordersPlace(array $items, ?array $attribution = null, ?array $billingAddress = null, ?array $buyer = null, ?string $cartId = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?array $discounts = null, ?string $externalId = null, ?array $externalRefs = null, ?float $grandTotal = null, ?array $metadata = null, ?string $organizationId = null, ?array $payment = null, ?string $placedByRep = null, ?string $requestedDeliveryDate = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?float $shippingTotal = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?array $userData = null, ?array $surcharges = null, ?string $idempotencyKey = null): array
+    public function ordersPlace(array $items, ?array $attribution = null, ?array $billingAddress = null, ?array $buyer = null, ?string $cartId = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?array $discounts = null, ?string $externalId = null, ?array $externalRefs = null, ?float $grandTotal = null, ?array $metadata = null, ?string $organizationId = null, ?array $payment = null, ?string $placedByRep = null, ?string $requestedDeliveryDate = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?float $shippingTotal = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?array $userData = null, ?array $surcharges = null, ?string $idempotencyKey = null, ?array $charges = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1036,6 +1049,7 @@ class Orders extends Service
         $apiParams['buyer'] = $buyer;
         $apiParams['cart_id'] = $cartId;
         $apiParams['channel_id'] = $channelId;
+        $apiParams['charges'] = $charges;
         $apiParams['contact_id'] = $contactId;
         $apiParams['currency'] = $currency;
         $apiParams['customer_order_number'] = $customerOrderNumber;

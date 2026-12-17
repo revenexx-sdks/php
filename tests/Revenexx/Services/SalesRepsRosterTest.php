@@ -117,4 +117,37 @@ final class SalesRepsRosterTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodSalesRepsRepsPhotoDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->salesRepsRoster->salesRepsRepsPhotoDelete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsRepsPhotoSet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->salesRepsRoster->salesRepsRepsPhotoSet(
+            "",
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
 }

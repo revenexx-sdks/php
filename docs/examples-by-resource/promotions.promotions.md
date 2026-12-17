@@ -1270,6 +1270,55 @@ $result = $promotionsPromotions->promotionsPromotionsTimeline(
     id: ''
 );```
 
+## promotions-sales-list
+
+List the running and coming promotions, as a sales user reads them
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\PromotionsPromotions;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$promotionsPromotions = new PromotionsPromotions($client);
+
+$result = $promotionsPromotions->promotionsSalesList(
+    state: 'running', // optional
+    organizationId: '', // optional
+    lang: Lang::DE() // optional
+);```
+
+## promotions-sales-customers
+
+List the customers of a sales user's book a promotion fits and who have not used it
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\PromotionsPromotions;
+use Revenexx\Enums\Lang;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$promotionsPromotions = new PromotionsPromotions($client);
+
+$result = $promotionsPromotions->promotionsSalesCustomers(
+    id: '',
+    lang: Lang::DE() // optional
+);```
+
 ## promotions-promotions-summary
 
 Read this app's part of the marketing start page

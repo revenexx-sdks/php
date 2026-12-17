@@ -2743,6 +2743,117 @@ class PromotionsPromotions extends Service
     }
 
     /**
+     * For the Sales Portal and the Sales Companion: the released promotions
+     * running now or starting later, running first (the one ending soonest on
+     * top), then the coming ones (the next first), the whole list in one answer.
+     * Each with its title, window, state, what it gives and what it asks in words
+     * (`lang` or Accept-Language, de unless en), the segments, roles and channels
+     * it is limited to, its markets, and whether it needs a code — with a code
+     * meant to be passed on when there is one (not from a batch, not issued or
+     * held for a buyer, needing no reservation). Never a budget, a counter, a
+     * result, the description, a draft, a paused, ended or archived promotion, or
+     * one whose budget is used up. With `organization_id`: only the promotions
+     * that customer fits and has not used, with a code issued to it, if any; an
+     * organization outside a sales user's data scope fits none. A SALES USER (a
+     * caller the Sales Portal or the Sales Companion asserts) needs
+     * revenexx.promotions.read.
+     *
+     * @param ?string $state
+     * @param ?string $organizationId
+     * @param ?Lang $lang
+     * @throws RevenexxException
+     * @return array
+     */
+    public function promotionsSalesList(?string $state = null, ?string $organizationId = null, ?Lang $lang = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/promotions/sales/promotions'
+        );
+
+        $apiQuery = [];
+        if (!is_null($state)) {
+            Client::appendQuery($apiQuery, 'state', $state, 'form', true, false);
+        }
+        if (!is_null($organizationId)) {
+            Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+        }
+        if (!is_null($lang)) {
+            Client::appendQuery($apiQuery, 'lang', $lang, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The organizations in the caller's data scope (for revenexx.promotions.read)
+     * that fit a running or coming promotion and have not used it. Fits: the
+     * segments, figures (revenue, order count, first order) and loyalty tiers the
+     * promotion asks about hold for the organization; what only the order decides
+     * — the cart, the market, the channel, the role of the contact who orders
+     * — counts as still possible and is named in `decided_at_order`. Used: a
+     * committed redemption, or a hold still live. An organization whose figures
+     * customers or loyalty could not tell is counted in `undetermined`, never
+     * listed. At most 500 organizations are judged; `complete` is false when the
+     * scope held more. A code issued to the organization comes along. A promotion
+     * a sales user may not see (draft, paused, ended, archived, budget used up,
+     * in the trash) is a 404. A SALES USER needs revenexx.promotions.read.
+     *
+     * @param string $id
+     * @param ?Lang $lang
+     * @throws RevenexxException
+     * @return array
+     */
+    public function promotionsSalesCustomers(string $id, ?Lang $lang = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/promotions/sales/promotions/{id}/customers'
+        );
+
+        $apiQuery = [];
+        if (!is_null($lang)) {
+            Client::appendQuery($apiQuery, 'lang', $lang, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * For the Cockpit's marketing start page „Was steht an?“: the promotions
      * running now (with how many are scheduled and how many ended this month) and
      * this month's revenue of orders with a promotion, each order once, as KPIs;

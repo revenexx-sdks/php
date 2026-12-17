@@ -27,6 +27,8 @@ GET https://api.revenexx.com/v1/carts
 | shipping_total | number | Exact shipping amount. `?shipping_total=0` finds the carts shipping free, or not quoted yet. |  |
 | tax_total | number | Exact tax. Equality only, like every amount here. |  |
 | grand_total | number | Exact total. Equality only — for sums over carts, ask the data plane for an aggregate instead of paging through rows. |  |
+| charge_total | number | Exact booked charges. `?charge_total=0` finds the carts no charge was added to. |  |
+| charge_shown_total | number | Exact charges shown and not booked. |  |
 | shipping_method | string | Carts quoted with one shipping method. |  |
 | totals_computed_at | string | Exact instant, not a range. |  |
 | abandoned_at | string | Exact instant, not a range. Of little use on its own; `status=abandoned` is the question people actually have. |  |
@@ -76,6 +78,22 @@ POST https://api.revenexx.com/v1/carts/claim
 | session_key | string | The guest session whose active carts are handed over — the key the storefront keeps in its own session or cookie and has been sending on every anonymous call. This app neither issues nor parses it, so the example shows the shape of an opaque token and not a format anything enforces. |  |
 | strategy | string | Override the tenant's cart_merge_strategy for this call: 'merge' keeps the target cart's own lines, 'replace' clears them first. Omit to use the setting. |  |
 | target_cart_id | string | Merge the session carts into this cart instead of adopting them. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/carts/for-organization
+```
+
+** The open carts of one customer (`organization_id`), last changed first, for a customer's page in the Sales Portal and the Sales Companion (RAD-709): which buyer holds each, how many pieces, what it comes to, and when it was last changed. A summary, never the cart: no lines, no voucher codes, no session key, no attribution, no metadata. `status` is `active` (default), `abandoned`, or both. `item_count` is the sum of the line QUANTITIES. Amounts are in the cart's `currency`: `subtotal`, `discount_total` and `shipping_total` are net, `grand_total` is the total with tax, and `net_total` is `grand_total` less `tax_total`; a total the cart never computed is null. `contact_name` is the buyer's name as the customers app holds it, read on every call; null when the cart has no contact or the name could not be had, and the cart is listed either way. A SALES USER (holding revenexx.carts.read) reads only the customers in that key's data scope: a customer outside it answers an empty list. A buyer is refused: this read crosses buyers. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| organization_id | string | **Required** The customer whose carts are read. Required. |  |
+| status | string | `active` (default), `abandoned`, or both separated by a comma. An ordered or merged cart is not open and is refused here. |  |
+| limit | integer | Page size (default 50, max 200). |  |
+| offset | integer | Row offset for pagination (default 0). |  |
 
 
 ```http request
@@ -232,6 +250,20 @@ POST https://api.revenexx.com/v1/carts/{id}/activate
 ```
 
 ** Activate writes exactly one thing: `is_current` on this cart, cleared on every other cart of the same owner (the same contact_id, or the same session_key). It does NOT change the status — an active cart stays active, and only an active cart may be made current. Read it back with `GET /carts?is_current=true` plus the owner: that filter is the only way to see what this route wrote, and a storefront resuming a session is its main caller. The flag is cleared again by abandoning, ordering or merging the cart, so an owner can legitimately have no current cart at all. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The cart, by its id — the `id` every cart answer carries. A uuid: the data plane casts the segment, so a code or a slug is refused before the cart is looked up. |  |
+| session_key | string | For a call acting for a contact: the session key of a cart owned by no contact — a guest's, or a punchout visit's pSid. Such a cart answers 404 to a buyer who does not present its key. A contact's cart is never reached by a key. Ignored on a call acting for no contact. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/carts/{id}/charges
+```
+
+** Asks every app the merchant switched on in the market's `charge_types` setting what it charges for this cart as it stands, stores the answer as `charge_lines`, recomputes the bill and answers the cart (RAD-717). Every line write already does this; call it when nothing about the lines changed and the answer may have: before checkout, after a login changed who is buying, or after a provider could not answer (`charges_status.complete` false). Each provider is asked at `POST /v1/{provider}/charges/quote` with the cart's lines (contract `charges/1`). A provider that fails does not fail the call: its charges are left out and `charges_status` names it. A market with no charge type switched on asks nobody and changes nothing. Only an active cart: an ordered cart keeps the charges it was booked with. **
 
 ### Parameters
 

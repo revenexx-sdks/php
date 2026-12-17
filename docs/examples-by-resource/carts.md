@@ -46,7 +46,9 @@ $result = $carts->cartsList(
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    chargeTotal: 0, // optional
+    chargeShownTotal: 0 // optional
 );```
 
 ## carts-create
@@ -110,6 +112,31 @@ $result = $carts->cartsClaim(
     strategy: CartMergeStrategy::MERGE(), // optional
     targetCartId: '', // optional
     idempotencyKey: '' // optional
+);```
+
+## carts-for-organization
+
+A customer's open carts
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Carts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$carts = new Carts($client);
+
+$result = $carts->cartsForOrganization(
+    organizationId: '22222222-2222-2222-2222-222222222222',
+    status: 'active,abandoned', // optional
+    limit: 1, // optional
+    offset: 1 // optional
 );```
 
 ## carts-held-codes
@@ -397,6 +424,30 @@ $client = (new Client())
 $carts = new Carts($client);
 
 $result = $carts->cartsActivate(
+    id: '',
+    sessionKey: 'a1b2c3d4e5f6', // optional
+    idempotencyKey: '' // optional
+);```
+
+## carts-charges
+
+Ask the charge providers again
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Carts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$carts = new Carts($client);
+
+$result = $carts->cartsCharges(
     id: '',
     sessionKey: 'a1b2c3d4e5f6', // optional
     idempotencyKey: '' // optional

@@ -99,6 +99,48 @@ class SalesRepsPortal extends Service
     }
 
     /**
+     * Name, team and photo of the sales users a surface names by code — the
+     * team view, the field service of the day, a customer's responsible rep, who
+     * asked for a release. Only working sales users are answered, in the order
+     * asked; a code naming nobody, or somebody who left, is absent. The signed-in
+     * rep's own code is allowed. Read by code only, at most 50 at a time: a
+     * lookup of people the surface already knows, never a list of everybody.
+     *
+     * @param string $code
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsMyColleaguesList(string $code): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/my/colleagues'
+        );
+
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'code', $code, 'form', true, false);
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Every customer in the signed-in sales user's reach for
      * `revenexx.customers.organizations.read` (the narrowest scope of their roles
      * when they do not hold it): with `own` the customers they carry, in the
@@ -245,6 +287,141 @@ class SalesRepsPortal extends Service
 
         $apiResponse = $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The signed-in rep removes their own photo; every surface shows the initials
+     * again. The file is removed first and the rep's record cleared after, so a
+     * removal the media storage did not confirm is a 502 and the photo stays.
+     * Removing a photo nobody has answers the same, without error. A browser or
+     * the edge may still show a removed picture from its cache for up to an hour;
+     * the path is never answered again.
+     *
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsMyPhotoDelete(?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/my/photo'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The signed-in rep's own photo, from the profile of the rep portal or the
+     * Sales Companion. Shown inside the merchant's sales team and to the buyers
+     * of the customers the rep carries. The file is stored as a public image of
+     * the merchant in the platform's media storage, under a name of this app's
+     * choosing that carries no part of the rep's code or name, tagged
+     * `sales-reps` and `sales-user-photo`. It is answered as a path under `/cdn/`
+     * on the merchant's own domain, never as a storage address. A new photo
+     * replaces the old one: the new file is stored first, the rep then points at
+     * it — only if their photo did not change meanwhile, else 409
+     * `photo_changed` and the new file is removed again — and the old file is
+     * removed last. When the media storage refuses that last removal, the new
+     * photo stands and the old file stays in the merchant's media library. The
+     * rep's record changes, so the ordinary `rep.updated` event goes out.
+     *
+     * @param string $content
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsMyPhotoSet(string $content, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/my/photo'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['content'] = $content;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * What the signed-in rep's profile page and header show of the rep: the name,
+     * the photo, and whether buyers are shown the address and the phone number.
+     * The same shape PUT /sales-reps/my/profile answers.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsMyProfileRead(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/sales-reps/my/profile'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams,

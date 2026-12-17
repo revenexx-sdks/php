@@ -73,6 +73,22 @@ final class CartsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodCartsForOrganization(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->carts->cartsForOrganization(
+            "22222222-2222-2222-2222-222222222222"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodCartsHeldCodes(): void
     {
 
@@ -241,6 +257,22 @@ final class CartsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->carts->cartsActivate(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCartsCharges(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->carts->cartsCharges(
             ""
         );
 

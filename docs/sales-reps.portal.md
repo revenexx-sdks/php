@@ -27,6 +27,19 @@ POST https://api.revenexx.com/v1/sales-reps/my/acting/leave
 
 
 ```http request
+GET https://api.revenexx.com/v1/sales-reps/my/colleagues
+```
+
+** Name, team and photo of the sales users a surface names by code — the team view, the field service of the day, a customer's responsible rep, who asked for a release. Only working sales users are answered, in the order asked; a code naming nobody, or somebody who left, is absent. The signed-in rep's own code is allowed. Read by code only, at most 50 at a time: a lookup of people the surface already knows, never a list of everybody. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| code | string | **Required** One rep code, or up to 50 separated by commas. |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/sales-reps/my/customers
 ```
 
@@ -68,6 +81,38 @@ POST https://api.revenexx.com/v1/sales-reps/my/customers/{organization_id}/conta
 | organization_id | string | **Required** The customer, as the customers app knows the organization. It has to be one the signed-in rep carries. |  |
 | contact_id | string | **Required** The person to act as. It has to belong to the customer in the path. |  |
 | reason | string | Why the rep acts for this buyer, recorded in the log. |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/sales-reps/my/photo
+```
+
+** The signed-in rep removes their own photo; every surface shows the initials again. The file is removed first and the rep's record cleared after, so a removal the media storage did not confirm is a 502 and the photo stays. Removing a photo nobody has answers the same, without error. A browser or the edge may still show a removed picture from its cache for up to an hour; the path is never answered again. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+
+
+```http request
+PUT https://api.revenexx.com/v1/sales-reps/my/photo
+```
+
+** The signed-in rep's own photo, from the profile of the rep portal or the Sales Companion. Shown inside the merchant's sales team and to the buyers of the customers the rep carries. The file is stored as a public image of the merchant in the platform's media storage, under a name of this app's choosing that carries no part of the rep's code or name, tagged `sales-reps` and `sales-user-photo`. It is answered as a path under `/cdn/` on the merchant's own domain, never as a storage address. A new photo replaces the old one: the new file is stored first, the rep then points at it — only if their photo did not change meanwhile, else 409 `photo_changed` and the new file is removed again — and the old file is removed last. When the media storage refuses that last removal, the new photo stands and the old file stays in the merchant's media library. The rep's record changes, so the ordinary `rep.updated` event goes out. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| content | string | The image bytes, base64-encoded. A `data:image/…;base64,` prefix is accepted and ignored: the type is read from the bytes, never from a declared one. |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/sales-reps/my/profile
+```
+
+** What the signed-in rep's profile page and header show of the rep: the name, the photo, and whether buyers are shown the address and the phone number. The same shape PUT /sales-reps/my/profile answers. **
 
 
 ```http request

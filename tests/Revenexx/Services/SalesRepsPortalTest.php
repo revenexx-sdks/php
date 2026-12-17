@@ -53,6 +53,22 @@ final class SalesRepsPortalTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodSalesRepsMyColleaguesList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->salesRepsPortal->salesRepsMyColleaguesList(
+            "VK-04711,VK-04712"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodSalesRepsMyCustomersList(): void
     {
 
@@ -96,6 +112,52 @@ final class SalesRepsPortalTest extends TestCase
         $response = $this->salesRepsPortal->salesRepsMyCustomersContactsAct(
             "",
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsMyPhotoDelete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->salesRepsPortal->salesRepsMyPhotoDelete(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsMyPhotoSet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->salesRepsPortal->salesRepsMyPhotoSet(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodSalesRepsMyProfileRead(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->salesRepsPortal->salesRepsMyProfileRead(
         );
 
         $this->assertSame($data, $response);

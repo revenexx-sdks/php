@@ -505,4 +505,105 @@ class SalesRepsRoster extends Service
         return $apiResponse === '' ? [] : $apiResponse;
 
     }
+
+    /**
+     * An administrator removes the photo of any rep, for instance when the person
+     * asks. A rep is not let in: this capability does not list `rep`. The file is
+     * removed first and the rep's record cleared after, so a removal the media
+     * storage did not confirm is a 502 and the photo stays. Removing a photo
+     * nobody has answers the same, without error. A browser or the edge may still
+     * show a removed picture from its cache for up to an hour; the path is never
+     * answered again.
+     *
+     * @param string $id
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsRepsPhotoDelete(string $id, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/sales-reps/reps/{id}/photo'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * An administrator sets the photo of any rep — a wrong one replaced, or one
+     * the rep asked for. A rep is not let in: this capability does not list
+     * `rep`, and a rep sets their own at PUT /sales-reps/my/photo. The file is
+     * stored as a public image of the merchant in the platform's media storage,
+     * under a name of this app's choosing that carries no part of the rep's code
+     * or name, tagged `sales-reps` and `sales-user-photo`. It is answered as a
+     * path under `/cdn/` on the merchant's own domain, never as a storage
+     * address. A new photo replaces the old one: the new file is stored first,
+     * the rep then points at it — only if their photo did not change meanwhile,
+     * else 409 `photo_changed` and the new file is removed again — and the old
+     * file is removed last. When the media storage refuses that last removal, the
+     * new photo stands and the old file stays in the merchant's media library.
+     * The rep's record changes, so the ordinary `rep.updated` event goes out.
+     *
+     * @param string $id
+     * @param string $content
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function salesRepsRepsPhotoSet(string $id, string $content, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/sales-reps/reps/{id}/photo'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['content'] = $content;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_PUT,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
 }

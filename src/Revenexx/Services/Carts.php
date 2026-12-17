@@ -58,10 +58,12 @@ class Carts extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?float $chargeTotal
+     * @param ?float $chargeShownTotal
      * @throws RevenexxException
      * @return array
      */
-    public function cartsList(?string $id = null, ?string $name = null, ?CartStatus $status = null, ?string $contactId = null, ?string $organizationId = null, ?string $sessionKey = null, ?bool $isGuest = null, ?string $channelId = null, ?string $currency = null, ?bool $isCurrent = null, ?int $itemCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $shippingMethod = null, ?string $totalsComputedAt = null, ?string $abandonedAt = null, ?string $orderedAt = null, ?string $orderRef = null, ?string $mergedIntoCartId = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function cartsList(?string $id = null, ?string $name = null, ?CartStatus $status = null, ?string $contactId = null, ?string $organizationId = null, ?string $sessionKey = null, ?bool $isGuest = null, ?string $channelId = null, ?string $currency = null, ?bool $isCurrent = null, ?int $itemCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $shippingMethod = null, ?string $totalsComputedAt = null, ?string $abandonedAt = null, ?string $orderedAt = null, ?string $orderRef = null, ?string $mergedIntoCartId = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?float $chargeTotal = null, ?float $chargeShownTotal = null): array
     {
         $apiPath = str_replace(
             [],
@@ -117,6 +119,12 @@ class Carts extends Service
         }
         if (!is_null($grandTotal)) {
             Client::appendQuery($apiQuery, 'grand_total', $grandTotal, 'form', true, false);
+        }
+        if (!is_null($chargeTotal)) {
+            Client::appendQuery($apiQuery, 'charge_total', $chargeTotal, 'form', true, false);
+        }
+        if (!is_null($chargeShownTotal)) {
+            Client::appendQuery($apiQuery, 'charge_shown_total', $chargeShownTotal, 'form', true, false);
         }
         if (!is_null($shippingMethod)) {
             Client::appendQuery($apiQuery, 'shipping_method', $shippingMethod, 'form', true, false);
@@ -299,6 +307,69 @@ class Carts extends Service
 
         $apiResponse = $this->client->call(
             Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The open carts of one customer (`organization_id`), last changed first, for
+     * a customer's page in the Sales Portal and the Sales Companion (RAD-709):
+     * which buyer holds each, how many pieces, what it comes to, and when it was
+     * last changed. A summary, never the cart: no lines, no voucher codes, no
+     * session key, no attribution, no metadata. `status` is `active` (default),
+     * `abandoned`, or both. `item_count` is the sum of the line QUANTITIES.
+     * Amounts are in the cart's `currency`: `subtotal`, `discount_total` and
+     * `shipping_total` are net, `grand_total` is the total with tax, and
+     * `net_total` is `grand_total` less `tax_total`; a total the cart never
+     * computed is null. `contact_name` is the buyer's name as the customers app
+     * holds it, read on every call; null when the cart has no contact or the name
+     * could not be had, and the cart is listed either way. A SALES USER (holding
+     * revenexx.carts.read) reads only the customers in that key's data scope: a
+     * customer outside it answers an empty list. A buyer is refused: this read
+     * crosses buyers.
+     *
+     * @param string $organizationId
+     * @param ?string $status
+     * @param ?int $limit
+     * @param ?int $offset
+     * @throws RevenexxException
+     * @return array
+     */
+    public function cartsForOrganization(string $organizationId, ?string $status = null, ?int $limit = null, ?int $offset = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/carts/for-organization'
+        );
+
+        $apiQuery = [];
+        Client::appendQuery($apiQuery, 'organization_id', $organizationId, 'form', true, false);
+        if (!is_null($status)) {
+            Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
+        }
+        if (!is_null($limit)) {
+            Client::appendQuery($apiQuery, 'limit', $limit, 'form', true, false);
+        }
+        if (!is_null($offset)) {
+            Client::appendQuery($apiQuery, 'offset', $offset, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
             $apiPath,
             $apiHeaders,
             $apiParams,
@@ -921,6 +992,60 @@ class Carts extends Service
             ['{id}'],
             [\rawurlencode(Client::simpleValue($id, false, false))],
             '/v1/carts/{id}/activate'
+        );
+
+        $apiQuery = [];
+        if (!is_null($sessionKey)) {
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Asks every app the merchant switched on in the market's `charge_types`
+     * setting what it charges for this cart as it stands, stores the answer as
+     * `charge_lines`, recomputes the bill and answers the cart (RAD-717). Every
+     * line write already does this; call it when nothing about the lines changed
+     * and the answer may have: before checkout, after a login changed who is
+     * buying, or after a provider could not answer (`charges_status.complete`
+     * false). Each provider is asked at `POST /v1/{provider}/charges/quote` with
+     * the cart's lines (contract `charges/1`). A provider that fails does not
+     * fail the call: its charges are left out and `charges_status` names it. A
+     * market with no charge type switched on asks nobody and changes nothing.
+     * Only an active cart: an ordered cart keeps the charges it was booked with.
+     *
+     * @param string $id
+     * @param ?string $sessionKey
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function cartsCharges(string $id, ?string $sessionKey = null, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/carts/{id}/charges'
         );
 
         $apiQuery = [];

@@ -66,5 +66,8 @@ $result = $orders->ordersList(
     offset: 0, // optional
     order: 'created_at.desc', // optional
     surchargeTotal: 1.5, // optional
-    surchargeTaxAmount: 0.285 // optional
+    surchargeTaxAmount: 0.285, // optional
+    chargeTotal: 0.04, // optional
+    chargeTaxAmount: 0.0076, // optional
+    chargeShownTotal: 0 // optional
 );```

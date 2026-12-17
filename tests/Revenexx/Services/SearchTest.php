@@ -6,7 +6,6 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Collection as CollectionEnum;
 use Revenexx\Enums\SearchEventsType;
 
 final class SearchTest extends TestCase
@@ -50,7 +49,7 @@ final class SearchTest extends TestCase
             ->andReturn($data);
 
         $response = $this->search->searchGetCollection(
-            CollectionEnum::CATEGORIES()
+            ""
         );
 
         $this->assertSame($data, $response);
@@ -66,7 +65,7 @@ final class SearchTest extends TestCase
             ->andReturn($data);
 
         $response = $this->search->searchSearchDocumentsGet(
-            CollectionEnum::CATEGORIES()
+            ""
         );
 
         $this->assertSame($data, $response);
@@ -82,7 +81,7 @@ final class SearchTest extends TestCase
             ->andReturn($data);
 
         $response = $this->search->searchSearchDocuments(
-            CollectionEnum::CATEGORIES()
+            ""
         );
 
         $this->assertSame($data, $response);
@@ -98,7 +97,7 @@ final class SearchTest extends TestCase
             ->andReturn($data);
 
         $response = $this->search->searchGetDocument(
-            CollectionEnum::CATEGORIES(),
+            "",
             ""
         );
 

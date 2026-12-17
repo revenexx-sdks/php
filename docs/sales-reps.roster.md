@@ -130,3 +130,30 @@ PUT https://api.revenexx.com/v1/sales-reps/reps/{id}
 | team_code | string | The team this sales user belongs to, by its code (GET /sales-reps/teams), or null for none — a person belongs to at most one. It decides what the scope `team` reaches: the customers every member of the team carries. Without a team, `team` reaches only the person's own customers. A code naming no team is refused on a write (400 `unknown_team`). |  |
 | territory | string | The patch this rep covers, as ONE piece of text and not a tree. A hierarchy of territories is deliberately out of scope: the rows that decide what a rep actually sees are the assignments, and a territory here is a label an operator groups a list by. Nothing in this app branches on it. |  |
 
+
+```http request
+DELETE https://api.revenexx.com/v1/sales-reps/reps/{id}/photo
+```
+
+** An administrator removes the photo of any rep, for instance when the person asks. A rep is not let in: this capability does not list `rep`. The file is removed first and the rep's record cleared after, so a removal the media storage did not confirm is a 502 and the photo stays. Removing a photo nobody has answers the same, without error. A browser or the edge may still show a removed picture from its cache for up to an hour; the path is never answered again. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The rep whose photo goes. |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/sales-reps/reps/{id}/photo
+```
+
+** An administrator sets the photo of any rep — a wrong one replaced, or one the rep asked for. A rep is not let in: this capability does not list `rep`, and a rep sets their own at PUT /sales-reps/my/photo. The file is stored as a public image of the merchant in the platform's media storage, under a name of this app's choosing that carries no part of the rep's code or name, tagged `sales-reps` and `sales-user-photo`. It is answered as a path under `/cdn/` on the merchant's own domain, never as a storage address. A new photo replaces the old one: the new file is stored first, the rep then points at it — only if their photo did not change meanwhile, else 409 `photo_changed` and the new file is removed again — and the old file is removed last. When the media storage refuses that last removal, the new photo stands and the old file stays in the merchant's media library. The rep's record changes, so the ordinary `rep.updated` event goes out. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The rep whose photo this is. |  |
+| content | string | The image bytes, base64-encoded. A `data:image/…;base64,` prefix is accepted and ignored: the type is read from the bytes, never from a declared one. |  |
+

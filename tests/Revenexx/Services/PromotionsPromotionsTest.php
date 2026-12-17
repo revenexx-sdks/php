@@ -729,6 +729,37 @@ final class PromotionsPromotionsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodPromotionsSalesList(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->promotionsPromotions->promotionsSalesList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodPromotionsSalesCustomers(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->promotionsPromotions->promotionsSalesCustomers(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodPromotionsPromotionsSummary(): void
     {
 

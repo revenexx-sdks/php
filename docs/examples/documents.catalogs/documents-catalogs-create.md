@@ -1,0 +1,35 @@
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\DocumentsCatalogs;
+use Revenexx\Enums\CatalogAccess;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$documentsCatalogs = new DocumentsCatalogs($client);
+
+$result = $documentsCatalogs->documentsCatalogsCreate(
+    title: 'Sortimentskatalog 2027',
+    access: CatalogAccess::PUBLIC(), // optional
+    active: true, // optional
+    customerGroups: [
+        'elektrohandwerk'
+    ], // optional
+    description: 'Das ganze Sortiment auf 596 Seiten', // optional
+    metadata: [
+        'campaign' => 'winter'
+    ], // optional
+    position: 10, // optional
+    printOrderSku: '99900000', // optional
+    profileId: '', // optional
+    section: 'Hauptkataloge', // optional
+    slug: 'sortimentskatalog', // optional
+    validFrom: '2026-11-01', // optional
+    validUntil: '2026-12-26', // optional
+    idempotencyKey: '' // optional
+);```

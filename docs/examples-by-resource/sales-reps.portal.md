@@ -45,6 +45,28 @@ $result = $salesRepsPortal->salesRepsMyActingLeave(
     idempotencyKey: '' // optional
 );```
 
+## sales-reps-my-colleagues-list
+
+Colleagues by code, as a signed-in rep sees them
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyColleaguesList(
+    code: 'VK-04711,VK-04712'
+);```
+
 ## sales-reps-my-customers-list
 
 The signed-in rep's worklist: the customers they carry
@@ -116,6 +138,72 @@ $result = $salesRepsPortal->salesRepsMyCustomersContactsAct(
     reason: 'placed a telephone order', // optional
     idempotencyKey: '' // optional
 );```
+
+## sales-reps-my-photo-delete
+
+Remove the signed-in rep's own photo
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyPhotoDelete(
+    idempotencyKey: '' // optional
+);```
+
+## sales-reps-my-photo-set
+
+Upload or replace the signed-in rep's own photo
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyPhotoSet(
+    content: '',
+    idempotencyKey: '' // optional
+);```
+
+## sales-reps-my-profile-read
+
+The signed-in rep's own profile, with the photo
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\SalesRepsPortal;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$salesRepsPortal = new SalesRepsPortal($client);
+
+$result = $salesRepsPortal->salesRepsMyProfileRead();
+```
 
 ## sales-reps-my-profile-update
 

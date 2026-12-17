@@ -1881,6 +1881,54 @@ class ProductsDataModel extends Service
     }
 
     /**
+     * Every attribute of one entity type, with only what a storefront needs to
+     * render technical data: code, labels per language, type, unit, group, the
+     * storefront flags of the attribute and of its group, position, whether it
+     * filters, and the option labels. One answer instead of paging `attributes`,
+     * `attribute_groups` and `attribute_options` with the list ceiling of 200
+     * rows, each row the whole record. Ordered by position, then code, and free
+     * of timestamps, so the same data always gives the same answer and the same
+     * `etag`. Send the tag back in `If-None-Match` and an unchanged dictionary
+     * answers 304 with no body. The tag is also in the body, for a client whose
+     * transport drops the header. Writes nothing.
+     *
+     * @param ?string $entityType
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsAttributesDictionary(?string $entityType = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/products/attributes/dictionary'
+        );
+
+        $apiQuery = [];
+        if (!is_null($entityType)) {
+            Client::appendQuery($apiQuery, 'entity_type', $entityType, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Deletes one attribute by id. It is a hard delete — the row is gone, and
      * the answer is a confirmation rather than a result to branch on.
      *
