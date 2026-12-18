@@ -151,6 +151,50 @@ $result = $storage->assetUpdate(
     visibility: AssetStoreVisibility::PUBLIC() // optional
 );```
 
+## document-show
+
+Get the page render of a PDF
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->documentShow(
+    id: ''
+);```
+
+## document-store
+
+Render the pages of a PDF
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->documentStore(
+    id: ''
+);```
+
 ## asset-download
 
 Download an asset
@@ -588,6 +632,49 @@ $result = $storage->syncRuleHistory(
     to: '2026-01-01T12:00:00Z' // optional
 );```
 
+## tenant-settings-show
+
+Get tenant settings
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->tenantSettingsShow();
+```
+
+## tenant-settings-update
+
+Change tenant settings
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->tenantSettingsUpdate(
+    externalMediaHosts: []
+);```
+
 ## tenant-stats
 
 Get storage statistics
@@ -629,3 +716,122 @@ $storage = new Storage($client);
 
 $result = $storage->tenantUsage();
 ```
+
+## upload-store
+
+Start an upload in parts
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+use Revenexx\Enums\UploadStoreVisibility;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->uploadStore(
+    fileName: '',
+    sizeBytes: 1,
+    altText: '', // optional
+    description: '', // optional
+    displayName: '', // optional
+    folderId: '', // optional
+    tags: [], // optional
+    visibility: UploadStoreVisibility::PUBLIC() // optional
+);```
+
+## upload-destroy
+
+Abort an upload
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->uploadDestroy(
+    id: ''
+);```
+
+## upload-show
+
+Get an upload
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->uploadShow(
+    id: ''
+);```
+
+## upload-complete
+
+Complete an upload
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->uploadComplete(
+    id: ''
+);```
+
+## upload-part
+
+Send one part
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Storage;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$storage = new Storage($client);
+
+$result = $storage->uploadPart(
+    id: '',
+    number: 1
+);```

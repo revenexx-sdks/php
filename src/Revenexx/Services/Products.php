@@ -3281,6 +3281,62 @@ class Products extends Service
     }
 
     /**
+     * Sets the alt text of one image of one product in one language (PE-1858).
+     * The image is named by the code the product holds it under; the images
+     * themselves are not touched. Alt texts are kept in the product's values
+     * under the localizable attribute `image_alts`, one map per language keyed by
+     * image code (`attribute_values.locale_specific.<locale>.image_alts`), which
+     * the tenant's first alt text creates and no family carries. The language is
+     * re-keyed to the tenant's write key before the text goes in. Whitespace is
+     * collapsed; null or an empty text clears the alt text. Every product write
+     * through this app drops the alt texts of images the product no longer holds;
+     * an import straight into the store does not.
+     *
+     * @param string $id
+     * @param ?string $alt
+     * @param string $image
+     * @param string $locale
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function productsImageAltSet(string $id, ?string $alt, string $image, string $locale, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/products/{id}/image-alt'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['alt'] = $alt;
+        $apiParams['image'] = $image;
+        $apiParams['locale'] = $locale;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Links one product to a manufacturer record and copies the manufacturer's
      * GPSR state onto the product (`manufacturer_gpsr_complete`) — what a bulk
      * „Hersteller setzen“ calls once per product. A plain `PUT

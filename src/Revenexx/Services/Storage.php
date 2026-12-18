@@ -7,6 +7,7 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\AssetStoreVisibility;
+use Revenexx\Enums\UploadStoreVisibility;
 
 class Storage extends Service
 {
@@ -336,24 +337,21 @@ class Storage extends Service
     }
 
     /**
-     * Stream the asset's original file back as an attachment, named after the
-     * asset. This is the authenticated read path — every call carries the
-     * caller's credentials — and the bytes are the ones that were uploaded: no
-     * resizing, re-encoding or other transformation is applied.
-     *
-     * To let a browser, an email or a third party fetch the file without an API
-     * credential, mint a link with `POST /assets/{id}/sign` instead.
+     * Report how far the rendering of a PDF asset is: `pages_done` of
+     * `page_count` while the status is `rendering`, then `ready` or `failed`.
+     * `revision` names the render that is delivered; pass it as `v` with the
+     * delivery parameters `d=manifest|outline|page|thumb|text`.
      *
      * @param string $id
      * @throws RevenexxException
      * @return array
      */
-    public function assetDownload(string $id): array
+    public function documentShow(string $id): array
     {
         $apiPath = str_replace(
             ['{id}'],
             [\rawurlencode(Client::simpleValue($id, false, false))],
-            '/v1/storage/assets/{id}/download'
+            '/v1/storage/assets/{id}/document'
         );
 
         $apiQuery = [];
@@ -374,6 +372,89 @@ class Storage extends Service
 
         // A success response with no body (202, an empty 200) is no data.
         return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Turn a PDF asset into page images, thumbnails, the words of each page
+     * with their position, and the table of contents. Runs in the background;
+     * a catalogue of 600 pages takes minutes. Poll `GET /assets/{id}/document`
+     * or listen for `revenexx.storage.asset.document_rendered`. Calling this
+     * for a rendered asset renders it again: the old pages are delivered until
+     * the new ones are complete. While a render is running, that one is
+     * answered and no second one starts.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function documentStore(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/storage/assets/{id}/document'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Stream the asset's original file back as an attachment, named after the
+     * asset. This is the authenticated read path — every call carries the
+     * caller's credentials — and the bytes are the ones that were uploaded: no
+     * resizing, re-encoding or other transformation is applied.
+     *
+     * To let a browser, an email or a third party fetch the file without an API
+     * credential, mint a link with `POST /assets/{id}/sign` instead.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return string
+     */
+    public function assetDownload(string $id): string
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/storage/assets/{id}/download'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/octet-stream';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            'binary',
+            $apiQuery
+        );
+
+        return $apiResponse;
 
     }
 
@@ -1223,6 +1304,87 @@ class Storage extends Service
     }
 
     /**
+     * Return the settings this tenant's merchants maintain in storage.
+     * `external_media_hosts` lists the external hosts the delivery plane may
+     * read images from: `/cdn/_ext/<host>/<path>` serves an image from such a
+     * host, resized on request, without storing a copy. An empty list allows no
+     * host. `updated_at` is null while nothing was ever set.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function tenantSettingsShow(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/storage/tenant/settings'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Replace `external_media_hosts`, the external hosts the delivery plane may
+     * read images from. Each entry is a host name (`cdn.example.com`): no
+     * scheme, path, port or IP address. Names are stored lower case, without
+     * duplicates. The list applies to delivery at once. Requires the elevated
+     * (admin) tier.
+     *
+     * @param array $externalMediaHosts
+     * @throws RevenexxException
+     * @return array
+     */
+    public function tenantSettingsUpdate(array $externalMediaHosts): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/storage/tenant/settings'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['external_media_hosts'] = $externalMediaHosts;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_PATCH,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Break this tenant's library down by asset kind — `image`, `video`,
      * `audio`, `pdf`, `document`, `archive`, `model3d`, `other` — with a count
      * and a byte total for each kind that has at least one asset, alongside the
@@ -1295,6 +1457,222 @@ class Storage extends Service
 
         $apiResponse = $this->client->call(
             Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Announce a file that is too large for `POST /assets`. The name, the size
+     * and the remaining storage quota are checked here, before any byte is
+     * sent. The answer says how to cut the file: `part_count` parts of
+     * `part_size` bytes, the last one shorter. Send them with
+     * `PUT /uploads/{id}/parts/{number}`, part 1 first, then call
+     * `POST /uploads/{id}/complete`. An upload that receives nothing until
+     * `expires_at` is removed. `folder_id`, `visibility`, `alt_text`,
+     * `description`, `display_name` and `tags` are applied to the asset.
+     *
+     * @param string $fileName
+     * @param int $sizeBytes
+     * @param ?string $altText
+     * @param ?string $description
+     * @param ?string $displayName
+     * @param ?string $folderId
+     * @param ?array $tags
+     * @param ?UploadStoreVisibility $visibility
+     * @throws RevenexxException
+     * @return array
+     */
+    public function uploadStore(string $fileName, int $sizeBytes, ?string $altText = null, ?string $description = null, ?string $displayName = null, ?string $folderId = null, ?array $tags = null, ?UploadStoreVisibility $visibility = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/storage/uploads'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['alt_text'] = $altText;
+        $apiParams['description'] = $description;
+        $apiParams['display_name'] = $displayName;
+        $apiParams['file_name'] = $fileName;
+        $apiParams['folder_id'] = $folderId;
+        $apiParams['size_bytes'] = $sizeBytes;
+        $apiParams['tags'] = $tags;
+        $apiParams['visibility'] = $visibility;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Give up an upload and remove the parts stored so far. Possible while it
+     * is `open` or `failed`.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function uploadDestroy(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/storage/uploads/{id}'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_DELETE,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Report the state of an upload in parts. While it is `open`,
+     * `received_parts` lists what is stored, so a client that lost its
+     * connection sends only the rest. `scanning` means the file is complete and
+     * being checked for viruses. `completed` carries the `asset_id`.
+     * `infected` and `failed` carry an `error_code`.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function uploadShow(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/storage/uploads/{id}'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Put the parts together and start the virus scan. The answer comes at
+     * once with status `scanning`; a large file takes minutes. Poll
+     * `GET /uploads/{id}` until it is `completed`, `infected` or `failed`. The
+     * file is in the media library only after it passed the scan. Calling this
+     * again is safe, and on a `failed` upload it starts the scan again.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function uploadComplete(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/storage/uploads/{id}/complete'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Store one part of the file. The body is the raw bytes of the part, as
+     * `application/octet-stream`, exactly as long as the upload says. The media
+     * type of the file is read from part 1, so part 1 goes first; the others
+     * may follow in any order and side by side. Sending a part again replaces
+     * it.
+     *
+     * @param string $id
+     * @param int $number
+     * @throws RevenexxException
+     * @return array
+     */
+    public function uploadPart(string $id, int $number): array
+    {
+        $apiPath = str_replace(
+            ['{id}', '{number}'],
+            [\rawurlencode(Client::simpleValue($id, false, false)), \rawurlencode(Client::simpleValue($number, false, false))],
+            '/v1/storage/uploads/{id}/parts/{number}'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_PUT,
             $apiPath,
             $apiHeaders,
             $apiParams,

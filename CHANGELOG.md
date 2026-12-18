@@ -1,3 +1,7 @@
+## v0.13.1
+
+No breaking changes. 12 new methods, 7 new enums, 2 new enum cases, 1 compatible type change.
+
 ## v0.13.0
 
 Adds 36 service classes for APIs that were already live when 0.12.0 shipped but missing from it

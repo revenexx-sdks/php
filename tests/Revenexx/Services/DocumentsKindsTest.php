@@ -162,7 +162,7 @@ final class DocumentsKindsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->documentsKinds->documentsVocabulariesGet(
-            DocumentVocabularyPathName::KINDS()
+            DocumentVocabularyPathName::CATALOGACCESS()
         );
 
         $this->assertSame($data, $response);

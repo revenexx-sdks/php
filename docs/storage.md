@@ -48,7 +48,7 @@ several. **
 | alt_text | string |  |  |
 | description | string |  |  |
 | display_name | string |  |  |
-| file | file |  |  |
+| file | file | Maximum file size: 98304 kilobytes. |  |
 | folder_id | string |  |  |
 | keep_archive | boolean |  |  |
 | tags | array |  |  |
@@ -142,6 +142,41 @@ upload a new asset. **
 | name | string |  |  |
 | tags | array |  |  |
 | visibility | string |  |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/storage/assets/{id}/document
+```
+
+** Report how far the rendering of a PDF asset is: `pages_done` of
+`page_count` while the status is `rendering`, then `ready` or `failed`.
+`revision` names the render that is delivered; pass it as `v` with the
+delivery parameters `d=manifest|outline|page|thumb|text`. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required**  |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/storage/assets/{id}/document
+```
+
+** Turn a PDF asset into page images, thumbnails, the words of each page
+with their position, and the table of contents. Runs in the background;
+a catalogue of 600 pages takes minutes. Poll `GET /assets/{id}/document`
+or listen for `revenexx.storage.asset.document_rendered`. Calling this
+for a rendered asset renders it again: the old pages are delivered until
+the new ones are complete. While a render is running, that one is
+answered and no second one starts. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required**  |  |
 
 
 ```http request
@@ -545,6 +580,34 @@ nothing leaves one too. To read a single run whole instead, group by
 
 
 ```http request
+GET https://api.revenexx.com/v1/storage/tenant/settings
+```
+
+** Return the settings this tenant's merchants maintain in storage.
+`external_media_hosts` lists the external hosts the delivery plane may
+read images from: `/cdn/_ext/<host>/<path>` serves an image from such a
+host, resized on request, without storing a copy. An empty list allows no
+host. `updated_at` is null while nothing was ever set. **
+
+
+```http request
+PATCH https://api.revenexx.com/v1/storage/tenant/settings
+```
+
+** Replace `external_media_hosts`, the external hosts the delivery plane may
+read images from. Each entry is a host name (`cdn.example.com`): no
+scheme, path, port or IP address. Names are stored lower case, without
+duplicates. The list applies to delivery at once. Requires the elevated
+(admin) tier. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| external_media_hosts | array |  |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/storage/tenant/stats
 ```
 
@@ -571,4 +634,97 @@ rather than summed on read.
 Soft-deleted assets are still counted, because their files are still
 stored; their bytes come back only once they are permanently deleted. For
 the breakdown by asset kind, see `GET /tenant/stats`. **
+
+
+```http request
+POST https://api.revenexx.com/v1/storage/uploads
+```
+
+** Announce a file that is too large for `POST /assets`. The name, the size
+and the remaining storage quota are checked here, before any byte is
+sent. The answer says how to cut the file: `part_count` parts of
+`part_size` bytes, the last one shorter. Send them with
+`PUT /uploads/{id}/parts/{number}`, part 1 first, then call
+`POST /uploads/{id}/complete`. An upload that receives nothing until
+`expires_at` is removed. `folder_id`, `visibility`, `alt_text`,
+`description`, `display_name` and `tags` are applied to the asset. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| alt_text | string |  |  |
+| description | string |  |  |
+| display_name | string |  |  |
+| file_name | string |  |  |
+| folder_id | string |  |  |
+| size_bytes | integer |  |  |
+| tags | array |  |  |
+| visibility | string |  |  |
+
+
+```http request
+DELETE https://api.revenexx.com/v1/storage/uploads/{id}
+```
+
+** Give up an upload and remove the parts stored so far. Possible while it
+is `open` or `failed`. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required**  |  |
+
+
+```http request
+GET https://api.revenexx.com/v1/storage/uploads/{id}
+```
+
+** Report the state of an upload in parts. While it is `open`,
+`received_parts` lists what is stored, so a client that lost its
+connection sends only the rest. `scanning` means the file is complete and
+being checked for viruses. `completed` carries the `asset_id`.
+`infected` and `failed` carry an `error_code`. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required**  |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/storage/uploads/{id}/complete
+```
+
+** Put the parts together and start the virus scan. The answer comes at
+once with status `scanning`; a large file takes minutes. Poll
+`GET /uploads/{id}` until it is `completed`, `infected` or `failed`. The
+file is in the media library only after it passed the scan. Calling this
+again is safe, and on a `failed` upload it starts the scan again. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required**  |  |
+
+
+```http request
+PUT https://api.revenexx.com/v1/storage/uploads/{id}/parts/{number}
+```
+
+** Store one part of the file. The body is the raw bytes of the part, as
+`application/octet-stream`, exactly as long as the upload says. The media
+type of the file is read from part 1, so part 1 goes first; the others
+may follow in any order and side by side. Sending a part again replaces
+it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required**  |  |
+| number | integer | **Required**  |  |
 

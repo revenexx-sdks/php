@@ -7,6 +7,7 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\AssetStoreVisibility;
+use Revenexx\Enums\UploadStoreVisibility;
 
 final class StorageTest extends TestCase
 {
@@ -117,10 +118,42 @@ final class StorageTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodAssetDownload(): void
+    public function testMethodDocumentShow(): void
     {
 
         $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->documentShow(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodDocumentStore(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->documentStore(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAssetDownload(): void
+    {
+
+        $data = '';
 
         $this->client
             ->shouldReceive('call')->withAnyArgs()
@@ -420,6 +453,37 @@ final class StorageTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodTenantSettingsShow(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->tenantSettingsShow(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodTenantSettingsUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->tenantSettingsUpdate(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodTenantStats(): void
     {
 
@@ -445,6 +509,88 @@ final class StorageTest extends TestCase
             ->andReturn($data);
 
         $response = $this->storage->tenantUsage(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodUploadStore(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->uploadStore(
+            "",
+            1
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodUploadDestroy(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->uploadDestroy(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodUploadShow(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->uploadShow(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodUploadComplete(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->uploadComplete(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodUploadPart(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->storage->uploadPart(
+            "",
+            1
         );
 
         $this->assertSame($data, $response);

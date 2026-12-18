@@ -788,6 +788,25 @@ final class ProductsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodProductsImageAltSet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->products->productsImageAltSet(
+            "",
+            "Karteikarten A6, Vorderseite",
+            "S1_front",
+            "de"
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodProductsManufacturerAssign(): void
     {
 

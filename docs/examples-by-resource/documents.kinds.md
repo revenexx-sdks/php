@@ -245,5 +245,5 @@ $client = (new Client())
 $documentsKinds = new DocumentsKinds($client);
 
 $result = $documentsKinds->documentsVocabulariesGet(
-    name: DocumentVocabularyPathName::KINDS()
+    name: DocumentVocabularyPathName::CATALOGACCESS()
 );```

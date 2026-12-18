@@ -969,6 +969,22 @@ GET https://api.revenexx.com/v1/products/{id}/highlight-options
 
 
 ```http request
+POST https://api.revenexx.com/v1/products/{id}/image-alt
+```
+
+** Sets the alt text of one image of one product in one language (PE-1858). The image is named by the code the product holds it under; the images themselves are not touched. Alt texts are kept in the product's values under the localizable attribute `image_alts`, one map per language keyed by image code (`attribute_values.locale_specific.<locale>.image_alts`), which the tenant's first alt text creates and no family carries. The language is re-keyed to the tenant's write key before the text goes in. Whitespace is collapsed; null or an empty text clears the alt text. Every product write through this app drops the alt texts of images the product no longer holds; an import straight into the store does not. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The `products` row to address, by id. It names a row THIS TENANT holds, so no example is published — a uuid this app invented would document a call that answers 404, and a real one would be another tenant's data. Read one from `GET /v1/products`. An id no product of this tenant carries answers 404; a malformed one answers 400 before the route is reached. |  |
+| alt | string | The alt text. Null or an empty text clears it. |  |
+| image | string | The code the product holds the image under, as it stands in `images`. |  |
+| locale | string | A language key the tenant writes. `all` is refused: an alt text is written per language. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/products/{id}/manufacturer
 ```
 

@@ -1413,6 +1413,32 @@ $result = $products->productsHighlightOptions(
     id: ''
 );```
 
+## products-image-alt-set
+
+Set one product image's alt text in one language
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\Products;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$products = new Products($client);
+
+$result = $products->productsImageAltSet(
+    id: '',
+    alt: 'Karteikarten A6, Vorderseite',
+    image: 'S1_front',
+    locale: 'de',
+    idempotencyKey: '' // optional
+);```
+
 ## products-manufacturer-assign
 
 Link a product to a manufacturer

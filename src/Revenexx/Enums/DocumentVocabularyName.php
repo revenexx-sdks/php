@@ -6,6 +6,7 @@ use JsonSerializable;
 
 class DocumentVocabularyName implements JsonSerializable
 {
+    private static DocumentVocabularyName $CATALOGACCESS;
     private static DocumentVocabularyName $KINDS;
     private static DocumentVocabularyName $MATERIALCATEGORIES;
     private static DocumentVocabularyName $VISIBILITIES;
@@ -27,6 +28,13 @@ class DocumentVocabularyName implements JsonSerializable
         return $this->value;
     }
 
+    public static function CATALOGACCESS(): DocumentVocabularyName
+    {
+        if (!isset(self::$CATALOGACCESS)) {
+            self::$CATALOGACCESS = new DocumentVocabularyName('catalog-access');
+        }
+        return self::$CATALOGACCESS;
+    }
     public static function KINDS(): DocumentVocabularyName
     {
         if (!isset(self::$KINDS)) {
