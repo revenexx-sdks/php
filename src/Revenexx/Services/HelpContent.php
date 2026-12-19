@@ -1,0 +1,56 @@
+<?php
+
+namespace Revenexx\Services;
+
+use Revenexx\RevenexxException;
+use Revenexx\Client;
+use Revenexx\Service;
+use Revenexx\InputFile;
+
+class HelpContent extends Service
+{
+    public function __construct(Client $client)
+    {
+        parent::__construct($client);
+    }
+
+    /**
+     * Creates each standard record once. What the merchant changed or deleted is
+     * left alone.
+     *
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function helpContentDefaults(?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/help/defaults'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+}

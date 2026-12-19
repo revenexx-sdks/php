@@ -1,3 +1,7 @@
+## v0.13.2
+
+No breaking changes. 7 new classes, 50 new enums.
+
 ## v0.13.1
 
 No breaking changes. 12 new methods, 7 new enums, 2 new enum cases, 1 compatible type change.
