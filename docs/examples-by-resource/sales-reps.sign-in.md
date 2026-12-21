@@ -484,7 +484,7 @@ $result = $salesRepsSignIn->salesRepsAuthRecoveryConfirm(
     idempotencyKey: '' // optional
 );```
 
-## sales-reps-reps-identity
+## sales-reps-identity
 
 Link or create a rep's login, mailing nothing
 
@@ -502,12 +502,12 @@ $client = (new Client())
 
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
-$result = $salesRepsSignIn->salesRepsRepsIdentity(
+$result = $salesRepsSignIn->salesRepsIdentity(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## sales-reps-reps-invite
+## sales-reps-invite
 
 Give a rep their login and mail the invitation
 
@@ -525,7 +525,7 @@ $client = (new Client())
 
 $salesRepsSignIn = new SalesRepsSignIn($client);
 
-$result = $salesRepsSignIn->salesRepsRepsInvite(
+$result = $salesRepsSignIn->salesRepsInvite(
     id: '',
     inviter: 'Jana Berger', // optional
     team: 'Außendienst Süd', // optional

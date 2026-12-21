@@ -236,7 +236,7 @@ $result = $pages->pagesMenusUpdate(
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-list
+## pages-list
 
 List pages
 
@@ -257,7 +257,7 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesList(
+$result = $pages->pagesList(
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
@@ -268,7 +268,7 @@ $result = $pages->pagesPagesList(
     site: PageSite::SHOP() // optional
 );```
 
-## pages-pages-create
+## pages-create
 
 Create a page
 
@@ -287,7 +287,7 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesCreate(
+$result = $pages->pagesCreate(
     title: 'About us',
     actor: [], // optional
     bundle: 'standard', // optional
@@ -301,7 +301,7 @@ $result = $pages->pagesPagesCreate(
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-bundles
+## pages-bundles
 
 List the page types in use
 
@@ -321,14 +321,14 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesBundles(
+$result = $pages->pagesBundles(
     limit: 1, // optional
     offset: 1, // optional
     deleted: Deleted::ONLY(), // optional
     site: PageSite::SHOP() // optional
 );```
 
-## pages-pages-publish-source-translations
+## pages-publish-source-translations
 
 Publish the source language of live pages
 
@@ -346,13 +346,13 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesPublishSourceTranslations(
+$result = $pages->pagesPublishSourceTranslations(
     actor: [], // optional
     dryRun: true, // optional
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-trash-empty
+## pages-trash-empty
 
 Empty the page trash
 
@@ -370,12 +370,12 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesTrashEmpty(
+$result = $pages->pagesTrashEmpty(
     actor: [], // optional
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-delete
+## pages-delete
 
 Soft-delete a page
 
@@ -393,12 +393,12 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesDelete(
+$result = $pages->pagesDelete(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-get
+## pages-get
 
 Read one page by id
 
@@ -416,11 +416,11 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesGet(
+$result = $pages->pagesGet(
     id: ''
 );```
 
-## pages-pages-update
+## pages-update
 
 Update page metadata
 
@@ -440,7 +440,7 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesUpdate(
+$result = $pages->pagesUpdate(
     id: '',
     actor: [], // optional
     analyzeIgnored: [], // optional
@@ -468,7 +468,7 @@ about-us', // optional
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-duplicate
+## pages-duplicate
 
 Duplicate a page
 
@@ -486,7 +486,7 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesDuplicate(
+$result = $pages->pagesDuplicate(
     id: '',
     actor: [], // optional
     slug: 'about-us-2', // optional
@@ -494,7 +494,7 @@ $result = $pages->pagesPagesDuplicate(
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-purge
+## pages-purge
 
 Delete a page in the trash for good
 
@@ -512,13 +512,13 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesPurge(
+$result = $pages->pagesPurge(
     id: '',
     actor: [], // optional
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-restore
+## pages-restore
 
 Restore a soft-deleted page
 
@@ -536,12 +536,12 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesRestore(
+$result = $pages->pagesRestore(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## pages-pages-revisions
+## pages-revisions
 
 List a page's publish history
 
@@ -559,7 +559,7 @@ $client = (new Client())
 
 $pages = new Pages($client);
 
-$result = $pages->pagesPagesRevisions(
+$result = $pages->pagesRevisions(
     id: '',
     limit: 1, // optional
     offset: 1, // optional

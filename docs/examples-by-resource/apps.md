@@ -48,7 +48,7 @@ $apps = new Apps($client);
 $result = $apps->appsCreate(
     functionId: '',
     name: '',
-    runtime: Runtime::NODE180(),
+    runtime: Runtime::NODE18_0(),
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional
@@ -204,7 +204,7 @@ $client = (new Client())
 $apps = new Apps($client);
 
 $result = $apps->appsListTemplates(
-    runtimes: [Runtimes::NODE180()], // optional
+    runtimes: [Runtimes::NODE18_0()], // optional
     useCases: [UseCases::STARTER()], // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -337,7 +337,7 @@ $result = $apps->appsUpdate(
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    runtime: Runtime::NODE180(), // optional
+    runtime: Runtime::NODE18_0(), // optional
     schedule: '0 3 * * *', // optional
     scopes: [Scopes::SESSIONSWRITE()], // optional
     specification: 's-1vcpu-512mb', // optional

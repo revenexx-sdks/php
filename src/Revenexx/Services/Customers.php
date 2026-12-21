@@ -396,7 +396,9 @@ class Customers extends Service
 
     /**
      * The code the buyer typed, against the challenge it was sent for. The
-     * session becomes fully authenticated when this answers.
+     * session becomes fully authenticated when this answers, and the answer is
+     * the one every completed sign-in gives: the session (without its secret,
+     * which the caller already holds) and the contact.
      *
      * @param string $challengeId
      * @param string $code

@@ -22,7 +22,7 @@ $result = $audiencesMembers->audiencesMembersComposition(
     id: ''
 );```
 
-## audiences-audiences-import
+## audiences-import
 
 Import rows into a static audience, with the reason for every row refused
 
@@ -40,7 +40,7 @@ $client = (new Client())
 
 $audiencesMembers = new AudiencesMembers($client);
 
-$result = $audiencesMembers->audiencesAudiencesImport(
+$result = $audiencesMembers->audiencesImport(
     id: '',
     emails: '', // optional
     filename: '', // optional

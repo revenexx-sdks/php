@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\DocumentsDocumentsListSource;
+use Revenexx\Enums\DocumentsListSource;
 use Revenexx\Enums\Visibility;
 use Revenexx\Enums\DocumentTrashedMode;
 use Revenexx\Enums\DocumentSource;
@@ -27,7 +27,7 @@ final class DocumentsRegisterTest extends TestCase
         $this->documentsRegister = new DocumentsRegister($this->client);
     }
 
-    public function testMethodDocumentsDocumentsList(): void
+    public function testMethodDocumentsList(): void
     {
 
         $data = array();
@@ -36,13 +36,13 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsList(
+        $response = $this->documentsRegister->documentsList(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsCreate(): void
+    public function testMethodDocumentsCreate(): void
     {
 
         $data = array();
@@ -51,7 +51,7 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsCreate(
+        $response = $this->documentsRegister->documentsCreate(
             "",
             "order",
             "RE-2026-004711.pdf",
@@ -61,7 +61,7 @@ final class DocumentsRegisterTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsEmptyTrash(): void
+    public function testMethodDocumentsEmptyTrash(): void
     {
 
         $data = array();
@@ -70,14 +70,14 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsEmptyTrash(
+        $response = $this->documentsRegister->documentsEmptyTrash(
             array()
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsPurge(): void
+    public function testMethodDocumentsPurge(): void
     {
 
         $data = array();
@@ -86,14 +86,14 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsPurge(
+        $response = $this->documentsRegister->documentsPurge(
             array()
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsDelete(): void
+    public function testMethodDocumentsDelete(): void
     {
 
         $data = array();
@@ -102,14 +102,14 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsDelete(
+        $response = $this->documentsRegister->documentsDelete(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsGet(): void
+    public function testMethodDocumentsGet(): void
     {
 
         $data = array();
@@ -118,14 +118,14 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsGet(
+        $response = $this->documentsRegister->documentsGet(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsUpdate(): void
+    public function testMethodDocumentsUpdate(): void
     {
 
         $data = array();
@@ -134,14 +134,14 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsUpdate(
+        $response = $this->documentsRegister->documentsUpdate(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsLink(): void
+    public function testMethodDocumentsLink(): void
     {
 
         $data = array();
@@ -150,14 +150,14 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsLink(
+        $response = $this->documentsRegister->documentsLink(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodDocumentsDocumentsRestore(): void
+    public function testMethodDocumentsRestore(): void
     {
 
         $data = array();
@@ -166,7 +166,7 @@ final class DocumentsRegisterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->documentsRegister->documentsDocumentsRestore(
+        $response = $this->documentsRegister->documentsRestore(
             ""
         );
 

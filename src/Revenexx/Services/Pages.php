@@ -558,7 +558,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $bundle = null, ?PageStatus $status = null, ?string $q = null, ?Deleted $deleted = null, ?PageSite $site = null): array
+    public function pagesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $bundle = null, ?PageStatus $status = null, ?string $q = null, ?Deleted $deleted = null, ?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -635,7 +635,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesCreate(string $title, ?array $actor = null, ?string $bundle = null, ?array $hostOptions = null, ?array $meta = null, ?string $route = null, ?string $slug = null, ?string $sourceLanguage = null, ?string $templateId = null, ?PageSite $site = null, ?string $idempotencyKey = null): array
+    public function pagesCreate(string $title, ?array $actor = null, ?string $bundle = null, ?array $hostOptions = null, ?array $meta = null, ?string $route = null, ?string $slug = null, ?string $sourceLanguage = null, ?string $templateId = null, ?PageSite $site = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -697,7 +697,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesBundles(?int $limit = null, ?int $offset = null, ?Deleted $deleted = null, ?PageSite $site = null): array
+    public function pagesBundles(?int $limit = null, ?int $offset = null, ?Deleted $deleted = null, ?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -756,7 +756,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesPublishSourceTranslations(?array $actor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function pagesPublishSourceTranslations(?array $actor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -812,7 +812,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesTrashEmpty(?array $actor = null, ?string $idempotencyKey = null): array
+    public function pagesTrashEmpty(?array $actor = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -866,7 +866,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesDelete(string $id, ?string $idempotencyKey = null): array
+    public function pagesDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -910,7 +910,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesGet(string $id): array
+    public function pagesGet(string $id): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -989,7 +989,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesUpdate(string $id, ?array $actor = null, ?array $analyzeIgnored = null, ?string $bundle = null, ?string $createdAt = null, ?string $createdBy = null, ?string $deletedAt = null, ?array $hostOptions = null, ?string $idBody = null, ?array $meta = null, ?string $publishedRevisionId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $route = null, ?string $searchText = null, ?string $slug = null, ?string $sourceLanguage = null, ?PageStatus $status = null, ?string $tenantId = null, ?string $title = null, ?string $updatedAt = null, ?string $updatedBy = null, ?Site $site = null, ?string $idempotencyKey = null): array
+    public function pagesUpdate(string $id, ?array $actor = null, ?array $analyzeIgnored = null, ?string $bundle = null, ?string $createdAt = null, ?string $createdBy = null, ?string $deletedAt = null, ?array $hostOptions = null, ?string $idBody = null, ?array $meta = null, ?string $publishedRevisionId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $route = null, ?string $searchText = null, ?string $slug = null, ?string $sourceLanguage = null, ?PageStatus $status = null, ?string $tenantId = null, ?string $title = null, ?string $updatedAt = null, ?string $updatedBy = null, ?Site $site = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1079,7 +1079,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesDuplicate(string $id, ?array $actor = null, ?string $slug = null, ?string $title = null, ?string $idempotencyKey = null): array
+    public function pagesDuplicate(string $id, ?array $actor = null, ?string $slug = null, ?string $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1135,7 +1135,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesPurge(string $id, ?array $actor = null, ?string $idempotencyKey = null): array
+    public function pagesPurge(string $id, ?array $actor = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1187,7 +1187,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesRestore(string $id, ?string $idempotencyKey = null): array
+    public function pagesRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1237,7 +1237,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPagesRevisions(string $id, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $label = null, ?string $createdBy = null, ?string $createdByName = null, ?string $createdAt = null): array
+    public function pagesRevisions(string $id, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $label = null, ?string $createdBy = null, ?string $createdByName = null, ?string $createdAt = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

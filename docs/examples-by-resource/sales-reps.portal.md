@@ -136,7 +136,9 @@ $result = $salesRepsPortal->salesRepsMyCustomersContactsAct(
     organizationId: '',
     contactId: '',
     reason: 'placed a telephone order', // optional
-    idempotencyKey: '' // optional
+    idempotencyKey: '', // optional
+    tour: 'quick-order', // optional
+    tourCounts: false // optional
 );```
 
 ## sales-reps-my-photo-delete

@@ -17,7 +17,7 @@ $client = (new Client())
 $sites = new Sites($client);
 
 $result = $sites->sitesCreate(
-    buildRuntime: BuildRuntime::NODE180(),
+    buildRuntime: BuildRuntime::NODE18_0(),
     framework: Framework::ANALOG(),
     name: '',
     siteId: '',

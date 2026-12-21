@@ -18,7 +18,7 @@ $apps = new Apps($client);
 $result = $apps->appsCreate(
     functionId: '',
     name: '',
-    runtime: Runtime::NODE180(),
+    runtime: Runtime::NODE18_0(),
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional

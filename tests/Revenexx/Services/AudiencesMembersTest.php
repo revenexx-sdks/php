@@ -39,7 +39,7 @@ final class AudiencesMembersTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodAudiencesAudiencesImport(): void
+    public function testMethodAudiencesImport(): void
     {
 
         $data = array();
@@ -48,7 +48,7 @@ final class AudiencesMembersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->audiencesMembers->audiencesAudiencesImport(
+        $response = $this->audiencesMembers->audiencesImport(
             ""
         );
 

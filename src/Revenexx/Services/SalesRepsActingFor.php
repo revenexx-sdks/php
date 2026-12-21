@@ -38,10 +38,12 @@ class SalesRepsActingFor extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?string $tour
+     * @param ?bool $tourCounts
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsImpersonationsList(?string $id = null, ?string $repCode = null, ?string $organizationId = null, ?string $contactId = null, ?string $startedAt = null, ?string $endedAt = null, ?string $reason = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function salesRepsImpersonationsList(?string $id = null, ?string $repCode = null, ?string $organizationId = null, ?string $contactId = null, ?string $startedAt = null, ?string $endedAt = null, ?string $reason = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $tour = null, ?bool $tourCounts = null): array
     {
         $apiPath = str_replace(
             [],
@@ -70,6 +72,12 @@ class SalesRepsActingFor extends Service
         }
         if (!is_null($reason)) {
             Client::appendQuery($apiQuery, 'reason', $reason, 'form', true, false);
+        }
+        if (!is_null($tour)) {
+            Client::appendQuery($apiQuery, 'tour', $tour, 'form', true, false);
+        }
+        if (!is_null($tourCounts)) {
+            Client::appendQuery($apiQuery, 'tour_counts', $tourCounts, 'form', true, false);
         }
         if (!is_null($createdAt)) {
             Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);

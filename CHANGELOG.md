@@ -1,3 +1,100 @@
+## v0.14.0
+
+Breaking release: 121 breaking changes in 15 areas. 8 new classes, 219 new methods, 4 new optional
+fields, 11 new enums, 180 new enum cases.
+
+### Breaking
+**AudiencesAudiences**
+- `AudiencesAudiences`: class removed (SDK change: the name no longer repeats its App). Migrate: use
+  `Audiences`.
+**AudiencesMembers**
+- `audiencesAudiencesImport`: method removed (SDK change: the name no longer repeats its App).
+  Migrate: drop the repeated `Audiences`: `audiencesAudiencesCreate` is now `audiencesCreate`, and
+  so on.
+**CampaignsCampaigns**
+- `CampaignsCampaigns`: class removed (SDK change: the name no longer repeats its App). Migrate: use
+  `Campaigns`.
+**CostCenters**
+- `costCentersCostCentersArchive`, `costCentersCostCentersConsume`, `costCentersCostCentersCreate`,
+  `costCentersCostCentersDelete`, `costCentersCostCentersGet`, `costCentersCostCentersList`,
+  `costCentersCostCentersUpdate`: method removed (SDK change: the name no longer repeats its App).
+  Migrate: drop the repeated `CostCenters`: `costCentersCostCentersCreate` is now
+  `costCentersCreate`, and so on.
+**DocumentsRegister**
+- `documentsDocumentsCreate`, `documentsDocumentsDelete`, `documentsDocumentsEmptyTrash`,
+  `documentsDocumentsGet`, `documentsDocumentsLink`, `documentsDocumentsList`,
+  `documentsDocumentsPurge`, `documentsDocumentsRestore` and 1 more: method removed (SDK change: the
+  name no longer repeats its App). Migrate: drop the repeated `Documents`:
+  `documentsDocumentsCreate` is now `documentsCreate`, and so on.
+**JourneysJourneys**
+- `JourneysJourneys`: class removed (SDK change: the name no longer repeats its App). Migrate: use
+  `Journeys`.
+**MailingsMailings**
+- `MailingsMailings`: class removed (SDK change: the name no longer repeats its App). Migrate: use
+  `Mailings`.
+**Pages**
+- `pagesPagesBundles`, `pagesPagesCreate`, `pagesPagesDelete`, `pagesPagesDuplicate`,
+  `pagesPagesGet`, `pagesPagesList`, `pagesPagesPublishSourceTranslations`, `pagesPagesPurge` and 4
+  more: method removed (SDK change: the name no longer repeats its App). Migrate: drop the repeated
+  `Pages`: `pagesPagesCreate` is now `pagesCreate`, and so on.
+**PromotionsPromotions**
+- `PromotionsPromotions`: class removed (SDK change: the name no longer repeats its App). Migrate:
+  use `Promotions`.
+**QuotesQuotes**
+- `QuotesQuotes`: class removed (SDK change: the name no longer repeats its App). Migrate: use
+  `Quotes`.
+**ReviewsReviews**
+- `ReviewsReviews`: class removed (SDK change: the name no longer repeats its App). Migrate: use
+  `Reviews`.
+**SalesRepsRoster**
+- `salesRepsRepsCreate`, `salesRepsRepsDelete`, `salesRepsRepsGet`, `salesRepsRepsList`,
+  `salesRepsRepsPhotoDelete`, `salesRepsRepsPhotoSet`, `salesRepsRepsRecount`,
+  `salesRepsRepsUpdate`: method removed (SDK change: the name no longer repeats its App). Migrate:
+  drop the repeated `Reps`: `salesRepsRepsCreate` is now `salesRepsCreate`, and so on.
+**SalesRepsSignIn**
+- `salesRepsRepsIdentity`, `salesRepsRepsInvite`: method removed (SDK change: the name no longer
+  repeats its App). Migrate: drop the repeated `Reps`: `salesRepsRepsCreate` is now
+  `salesRepsCreate`, and so on.
+**VisitsVisits**
+- `VisitsVisits`: class removed (SDK change: the name no longer repeats its App). Migrate: use
+  `Visits`.
+**Enums**
+- `BUN10`, `BUN11`, `BUN12`, `BUN13`, `DART218`, `DART219`, `DART30`, `DART31` and 52 more: method
+  removed (SDK change: versions keep their dot). Migrate: use the member with the dot as `_`:
+  `DART3_10` for `DART310`, `NODE18_0` for `NODE180`, and so on.
+- `BuildRuntime`, `Runtime`, `Runtimes`: removed cases `BUN10`, `BUN11`, `BUN12`, `BUN13`,
+  `DART218`, `DART219`, `DART30`, `DART31`, `DART310`, `DART33`, `DART35`, `DART38`, `DART39`,
+  `DENO146`, `DENO20`, `DENO25`, `DENO26`, `DOTNET80`, `FLUTTER324`, `FLUTTER327`, `FLUTTER329`,
+  `FLUTTER332`, `FLUTTER335`, `FLUTTER338`, `GO123`, `GO124`, `GO125`, `GO126`, `JAVA110`,
+  `JAVA170`, `JAVA210`, `JAVA80`, `KOTLIN18`, `KOTLIN19`, `KOTLIN20`, `KOTLIN23`, `NODE180`,
+  `NODE200`, `PHP81`, `PHP82`, `PHP83`, `PHP84`, `PYTHON310`, `PYTHON311`, `PYTHON312`, `PYTHON313`,
+  `PYTHON314`, `PYTHON39`, `PYTHONML311`, `PYTHONML312`, `PYTHONML313`, `RUBY31`, `RUBY32`,
+  `RUBY33`, `RUBY34`, `RUBY40`, `SWIFT510`, `SWIFT58`, `SWIFT59`, `SWIFT62` (SDK change: versions
+  keep their dot). Migrate: use the member with the dot as `_`: `DART3_10` for `DART310`, `NODE18_0`
+  for `NODE180`, and so on.
+- `CampaignsCampaignsCreateStatus`: enum removed (SDK change: the name no longer repeats its App).
+  Migrate: use `CampaignsCreateStatus`.
+- `CampaignsCampaignsPerformanceModel`: enum removed (SDK change: the name no longer repeats its
+  App). Migrate: use `CampaignsPerformanceModel`.
+- `PromotionsPromotionsCopyParts`: enum removed (SDK change: the name no longer repeats its App).
+  Migrate: use `PromotionsCopyParts`.
+- `PromotionsPromotionsCreateStatus`: enum removed (SDK change: the name no longer repeats its App).
+  Migrate: use `PromotionsCreateStatus`.
+- `QuotesQuotesCopyParts`: enum removed (SDK change: the name no longer repeats its App). Migrate:
+  use `QuotesCopyParts`.
+- `QuotesQuotesVocabularyName`: enum removed (SDK change: the name no longer repeats its App).
+  Migrate: use `QuotesVocabularyName`.
+- `ReviewsReviewsCreateSource`: enum removed (SDK change: the name no longer repeats its App).
+  Migrate: use `ReviewsCreateSource`.
+- `ReviewsReviewsCreateState`: enum removed (SDK change: the name no longer repeats its App).
+  Migrate: use `ReviewsCreateState`.
+- `VisitsVisitsCheckInKind`: enum removed (SDK change: the name no longer repeats its App). Migrate:
+  use `VisitsCheckInKind`.
+- `VisitsVisitsListOrder`: enum removed (SDK change: the name no longer repeats its App). Migrate:
+  use `VisitsListOrder`.
+- `VisitsVisitsListState`: enum removed (SDK change: the name no longer repeats its App). Migrate:
+  use `VisitsListState`.
+
 ## v0.13.2
 
 No breaking changes. 7 new classes, 50 new enums.

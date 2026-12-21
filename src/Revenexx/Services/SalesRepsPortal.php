@@ -254,18 +254,22 @@ class SalesRepsPortal extends Service
      * their theme declares; the setting `act_link_url` overrides it) carrying the
      * sign-in secret, the landing the tenant chose (`act_landing`: `home` or
      * `quick_order`), the entry's id as `acting`, and the market, locale and
-     * currency matching the buyer's language and country. ⚠ `url` is a
-     * credential for one hour and one use: hand it to the rep's browser, never
-     * log it.
+     * currency matching the buyer's language and country. With `tour` the shop
+     * starts that tour of the help app: it is checked as the buyer before
+     * anything is recorded, and the link carries `tour` and `tour_counts` (`0` or
+     * `1`). ⚠ `url` is a credential for one hour and one use: hand it to the
+     * rep's browser, never log it.
      *
      * @param string $organizationId
      * @param string $contactId
      * @param ?string $reason
      * @param ?string $idempotencyKey
+     * @param ?string $tour
+     * @param ?bool $tourCounts
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsMyCustomersContactsAct(string $organizationId, string $contactId, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function salesRepsMyCustomersContactsAct(string $organizationId, string $contactId, ?string $reason = null, ?string $idempotencyKey = null, ?string $tour = null, ?bool $tourCounts = null): array
     {
         $apiPath = str_replace(
             ['{organization_id}', '{contact_id}'],
@@ -277,6 +281,11 @@ class SalesRepsPortal extends Service
 
         $apiParams = [];
         $apiParams['reason'] = $reason;
+        $apiParams['tour'] = $tour;
+
+        if (!is_null($tourCounts)) {
+            $apiParams['tour_counts'] = $tourCounts;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

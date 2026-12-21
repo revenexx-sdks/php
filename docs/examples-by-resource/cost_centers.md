@@ -412,7 +412,7 @@ $result = $costCenters->costCentersContactLimitsUpdate(
     idempotencyKey: '' // optional
 );```
 
-## cost-centers-cost-centers-list
+## cost-centers-list
 
 List CostCenter
 
@@ -430,7 +430,7 @@ $client = (new Client())
 
 $costCenters = new CostCenters($client);
 
-$result = $costCenters->costCentersCostCentersList(
+$result = $costCenters->costCentersList(
     limit: 1, // optional
     offset: 1, // optional
     order: '', // optional
@@ -438,7 +438,7 @@ $result = $costCenters->costCentersCostCentersList(
     externalId: 'KOSTENSTELLE-4711' // optional
 );```
 
-## cost-centers-cost-centers-create
+## cost-centers-create
 
 Create a cost centre
 
@@ -457,7 +457,7 @@ $client = (new Client())
 
 $costCenters = new CostCenters($client);
 
-$result = $costCenters->costCentersCostCentersCreate(
+$result = $costCenters->costCentersCreate(
     code: '',
     name: '',
     organizationId: '',
@@ -483,7 +483,7 @@ $result = $costCenters->costCentersCostCentersCreate(
     idempotencyKey: '' // optional
 );```
 
-## cost-centers-cost-centers-delete
+## cost-centers-delete
 
 Delete a cost centre
 
@@ -501,12 +501,12 @@ $client = (new Client())
 
 $costCenters = new CostCenters($client);
 
-$result = $costCenters->costCentersCostCentersDelete(
+$result = $costCenters->costCentersDelete(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## cost-centers-cost-centers-get
+## cost-centers-get
 
 Read one cost centre
 
@@ -524,11 +524,11 @@ $client = (new Client())
 
 $costCenters = new CostCenters($client);
 
-$result = $costCenters->costCentersCostCentersGet(
+$result = $costCenters->costCentersGet(
     id: ''
 );```
 
-## cost-centers-cost-centers-update
+## cost-centers-update
 
 Update a cost centre
 
@@ -547,7 +547,7 @@ $client = (new Client())
 
 $costCenters = new CostCenters($client);
 
-$result = $costCenters->costCentersCostCentersUpdate(
+$result = $costCenters->costCentersUpdate(
     id: '',
     accountableContactId: '', // optional
     active: true, // optional
@@ -574,7 +574,7 @@ $result = $costCenters->costCentersCostCentersUpdate(
     idempotencyKey: '' // optional
 );```
 
-## cost-centers-cost-centers-archive
+## cost-centers-archive
 
 Archive a cost centre: set it inactive so nothing books to it (idempotent). The way out for a centre that ever held a budget, which the store does not let go
 
@@ -592,12 +592,12 @@ $client = (new Client())
 
 $costCenters = new CostCenters($client);
 
-$result = $costCenters->costCentersCostCentersArchive(
+$result = $costCenters->costCentersArchive(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## cost-centers-cost-centers-consume
+## cost-centers-consume
 
 Spend across a cost centre budget stack in sequence (last may go negative)
 
@@ -615,7 +615,7 @@ $client = (new Client())
 
 $costCenters = new CostCenters($client);
 
-$result = $costCenters->costCentersCostCentersConsume(
+$result = $costCenters->costCentersConsume(
     id: '',
     amount: 9.99,
     actor: '', // optional

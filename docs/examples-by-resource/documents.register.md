@@ -1,6 +1,6 @@
 # documents.register
 
-## documents-documents-list
+## documents-list
 
 List the documents filed against a transaction
 
@@ -9,7 +9,7 @@ List the documents filed against a transaction
 
 use Revenexx\Client;
 use Revenexx\Services\DocumentsRegister;
-use Revenexx\Enums\DocumentsDocumentsListSource;
+use Revenexx\Enums\DocumentsListSource;
 use Revenexx\Enums\Visibility;
 use Revenexx\Enums\DocumentTrashedMode;
 
@@ -21,14 +21,14 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsList(
+$result = $documentsRegister->documentsList(
     id: '', // optional
     entityType: 'order', // optional
     entityId: '', // optional
     organizationId: '', // optional
     kind: 'invoice', // optional
     number: 'RE-2026-004711', // optional
-    source: DocumentsDocumentsListSource::STORAGE(), // optional
+    source: DocumentsListSource::STORAGE(), // optional
     storageAssetId: 'ast_8f2b1c4d9e', // optional
     deliveryPath: 'documents/2026/09/RE-2026-004711.pdf', // optional
     externalUrl: 'https://files.example.test/ls/LS-2026-008812.pdf', // optional
@@ -56,7 +56,7 @@ $result = $documentsRegister->documentsDocumentsList(
     order: 'created_at.desc' // optional
 );```
 
-## documents-documents-create
+## documents-create
 
 Record a document, or update the one its source already filed
 
@@ -76,7 +76,7 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsCreate(
+$result = $documentsRegister->documentsCreate(
     entityId: '',
     entityType: 'order',
     filename: 'RE-2026-004711.pdf',
@@ -113,7 +113,7 @@ $result = $documentsRegister->documentsDocumentsCreate(
     idempotencyKey: '' // optional
 );```
 
-## documents-documents-empty-trash
+## documents-empty-trash
 
 Delete every document in the trash for good
 
@@ -131,12 +131,12 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsEmptyTrash(
+$result = $documentsRegister->documentsEmptyTrash(
     data: [],
     idempotencyKey: '' // optional
 );```
 
-## documents-documents-purge
+## documents-purge
 
 Delete for good what outlived the trash retention
 
@@ -154,12 +154,12 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsPurge(
+$result = $documentsRegister->documentsPurge(
     data: [],
     idempotencyKey: '' // optional
 );```
 
-## documents-documents-delete
+## documents-delete
 
 Move one document to the trash, or delete a trashed one for good
 
@@ -177,12 +177,12 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsDelete(
+$result = $documentsRegister->documentsDelete(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## documents-documents-get
+## documents-get
 
 Read one document
 
@@ -200,11 +200,11 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsGet(
+$result = $documentsRegister->documentsGet(
     id: ''
 );```
 
-## documents-documents-update
+## documents-update
 
 Edit one document
 
@@ -224,7 +224,7 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsUpdate(
+$result = $documentsRegister->documentsUpdate(
     id: '',
     byteSize: 148213, // optional
     contentType: 'application/pdf', // optional
@@ -262,7 +262,7 @@ $result = $documentsRegister->documentsDocumentsUpdate(
     idempotencyKey: '' // optional
 );```
 
-## documents-documents-link
+## documents-link
 
 Mint a short-lived link to one document's bytes
 
@@ -280,12 +280,12 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsLink(
+$result = $documentsRegister->documentsLink(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## documents-documents-restore
+## documents-restore
 
 Take one document back out of the trash
 
@@ -303,7 +303,7 @@ $client = (new Client())
 
 $documentsRegister = new DocumentsRegister($client);
 
-$result = $documentsRegister->documentsDocumentsRestore(
+$result = $documentsRegister->documentsRestore(
     id: '',
     idempotencyKey: '' // optional
 );```

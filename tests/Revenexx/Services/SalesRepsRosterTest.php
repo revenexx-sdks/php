@@ -22,7 +22,7 @@ final class SalesRepsRosterTest extends TestCase
         $this->salesRepsRoster = new SalesRepsRoster($this->client);
     }
 
-    public function testMethodSalesRepsRepsList(): void
+    public function testMethodSalesRepsList(): void
     {
 
         $data = array();
@@ -31,13 +31,13 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsList(
+        $response = $this->salesRepsRoster->salesRepsList(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsCreate(): void
+    public function testMethodSalesRepsCreate(): void
     {
 
         $data = array();
@@ -46,7 +46,7 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsCreate(
+        $response = $this->salesRepsRoster->salesRepsCreate(
             "VK-04711",
             "Sabine Vogt"
         );
@@ -54,7 +54,7 @@ final class SalesRepsRosterTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsRecount(): void
+    public function testMethodSalesRepsRecount(): void
     {
 
         $data = array();
@@ -63,13 +63,13 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsRecount(
+        $response = $this->salesRepsRoster->salesRepsRecount(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsDelete(): void
+    public function testMethodSalesRepsDelete(): void
     {
 
         $data = array();
@@ -78,14 +78,14 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsDelete(
+        $response = $this->salesRepsRoster->salesRepsDelete(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsGet(): void
+    public function testMethodSalesRepsGet(): void
     {
 
         $data = array();
@@ -94,14 +94,14 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsGet(
+        $response = $this->salesRepsRoster->salesRepsGet(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsUpdate(): void
+    public function testMethodSalesRepsUpdate(): void
     {
 
         $data = array();
@@ -110,14 +110,14 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsUpdate(
+        $response = $this->salesRepsRoster->salesRepsUpdate(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsPhotoDelete(): void
+    public function testMethodSalesRepsPhotoDelete(): void
     {
 
         $data = array();
@@ -126,14 +126,14 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsPhotoDelete(
+        $response = $this->salesRepsRoster->salesRepsPhotoDelete(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsPhotoSet(): void
+    public function testMethodSalesRepsPhotoSet(): void
     {
 
         $data = array();
@@ -142,7 +142,7 @@ final class SalesRepsRosterTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsRoster->salesRepsRepsPhotoSet(
+        $response = $this->salesRepsRoster->salesRepsPhotoSet(
             "",
             ""
         );

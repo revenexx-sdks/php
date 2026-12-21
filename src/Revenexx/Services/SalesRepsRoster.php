@@ -53,7 +53,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?string $teamCode = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $photoPath = null, ?string $photoAssetId = null): array
+    public function salesRepsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $email = null, ?string $phone = null, ?string $territory = null, ?bool $active = null, ?string $teamCode = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?string $platformUserId = null, ?bool $hasLogin = null, ?int $customerCount = null, ?int $primaryCount = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $photoPath = null, ?string $photoAssetId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -187,7 +187,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
+    public function salesRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -264,7 +264,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsRecount(?string $idempotencyKey = null): array
+    public function salesRepsRecount(?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -321,7 +321,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsDelete(string $id, ?string $idempotencyKey = null): array
+    public function salesRepsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -368,7 +368,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsGet(string $id): array
+    public function salesRepsGet(string $id): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -439,7 +439,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
+    public function salesRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -520,7 +520,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsPhotoDelete(string $id, ?string $idempotencyKey = null): array
+    public function salesRepsPhotoDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -573,7 +573,7 @@ class SalesRepsRoster extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsPhotoSet(string $id, string $content, ?string $idempotencyKey = null): array
+    public function salesRepsPhotoSet(string $id, string $content, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

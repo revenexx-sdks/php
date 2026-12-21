@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\DocumentsDocumentsListSource;
+use Revenexx\Enums\DocumentsListSource;
 use Revenexx\Enums\Visibility;
 use Revenexx\Enums\DocumentTrashedMode;
 use Revenexx\Enums\DocumentSource;
@@ -50,7 +50,7 @@ class DocumentsRegister extends Service
      * @param ?string $organizationId
      * @param ?string $kind
      * @param ?string $number
-     * @param ?DocumentsDocumentsListSource $source
+     * @param ?DocumentsListSource $source
      * @param ?string $storageAssetId
      * @param ?string $deliveryPath
      * @param ?string $externalUrl
@@ -79,7 +79,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsList(?string $id = null, ?string $entityType = null, ?string $entityId = null, ?string $organizationId = null, ?string $kind = null, ?string $number = null, ?DocumentsDocumentsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $filename = null, ?string $contentType = null, ?int $byteSize = null, ?string $issuedAt = null, ?string $dueDate = null, ?float $totalAmount = null, ?string $currency = null, ?Visibility $visibility = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?DocumentTrashedMode $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function documentsList(?string $id = null, ?string $entityType = null, ?string $entityId = null, ?string $organizationId = null, ?string $kind = null, ?string $number = null, ?DocumentsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $filename = null, ?string $contentType = null, ?int $byteSize = null, ?string $issuedAt = null, ?string $dueDate = null, ?float $totalAmount = null, ?string $currency = null, ?Visibility $visibility = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?DocumentTrashedMode $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -252,7 +252,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsCreate(string $entityId, string $entityType, string $filename, string $kind, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $issuedAt = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
+    public function documentsCreate(string $entityId, string $entityType, string $filename, string $kind, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $issuedAt = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -329,7 +329,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsEmptyTrash(array $data, ?string $idempotencyKey = null): array
+    public function documentsEmptyTrash(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -381,7 +381,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsPurge(array $data, ?string $idempotencyKey = null): array
+    public function documentsPurge(array $data, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -438,7 +438,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsDelete(string $id, ?string $idempotencyKey = null): array
+    public function documentsDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -494,7 +494,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsGet(string $id): array
+    public function documentsGet(string $id): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -565,7 +565,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsUpdate(string $id, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $entityId = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $filename = null, ?string $issuedAt = null, ?string $kind = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
+    public function documentsUpdate(string $id, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $entityId = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $filename = null, ?string $issuedAt = null, ?string $kind = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -671,7 +671,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsLink(string $id, ?string $idempotencyKey = null): array
+    public function documentsLink(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -718,7 +718,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsDocumentsRestore(string $id, ?string $idempotencyKey = null): array
+    public function documentsRestore(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

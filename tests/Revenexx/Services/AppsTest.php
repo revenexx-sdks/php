@@ -92,7 +92,7 @@ final class AppsTest extends TestCase
         $response = $this->apps->appsCreate(
             "",
             "",
-            Runtime::NODE180()
+            Runtime::NODE18_0()
         );
 
         $this->assertSame($data, $response);

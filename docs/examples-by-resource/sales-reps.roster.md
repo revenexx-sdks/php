@@ -1,6 +1,6 @@
 # sales-reps.roster
 
-## sales-reps-reps-list
+## sales-reps-list
 
 List the field sales reps this merchant employs
 
@@ -18,7 +18,7 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsList(
+$result = $salesRepsRoster->salesRepsList(
     id: '', // optional
     code: 'VK-04711', // optional
     name: 'Sabine Vogt', // optional
@@ -44,7 +44,7 @@ $result = $salesRepsRoster->salesRepsRepsList(
     photoAssetId: 'ast_01JF2Q8V4M3N7K5T9W2X6Y8Z0A' // optional
 );```
 
-## sales-reps-reps-create
+## sales-reps-create
 
 Create one rep
 
@@ -62,7 +62,7 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsCreate(
+$result = $salesRepsRoster->salesRepsCreate(
     code: 'VK-04711',
     name: 'Sabine Vogt',
     active: true, // optional
@@ -95,7 +95,7 @@ $result = $salesRepsRoster->salesRepsRepsCreate(
     idempotencyKey: '' // optional
 );```
 
-## sales-reps-reps-recount
+## sales-reps-recount
 
 Recount what every rep carries and leads
 
@@ -113,11 +113,11 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsRecount(
+$result = $salesRepsRoster->salesRepsRecount(
     idempotencyKey: '' // optional
 );```
 
-## sales-reps-reps-delete
+## sales-reps-delete
 
 Remove one rep, if nothing still names them
 
@@ -135,12 +135,12 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsDelete(
+$result = $salesRepsRoster->salesRepsDelete(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## sales-reps-reps-get
+## sales-reps-get
 
 Read one rep
 
@@ -158,11 +158,11 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsGet(
+$result = $salesRepsRoster->salesRepsGet(
     id: ''
 );```
 
-## sales-reps-reps-update
+## sales-reps-update
 
 Edit one rep, or deactivate them
 
@@ -180,7 +180,7 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsUpdate(
+$result = $salesRepsRoster->salesRepsUpdate(
     id: '',
     active: true, // optional
     code: 'VK-04711', // optional
@@ -214,7 +214,7 @@ $result = $salesRepsRoster->salesRepsRepsUpdate(
     idempotencyKey: '' // optional
 );```
 
-## sales-reps-reps-photo-delete
+## sales-reps-photo-delete
 
 Remove any rep's photo
 
@@ -232,12 +232,12 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsPhotoDelete(
+$result = $salesRepsRoster->salesRepsPhotoDelete(
     id: '',
     idempotencyKey: '' // optional
 );```
 
-## sales-reps-reps-photo-set
+## sales-reps-photo-set
 
 Upload or replace any rep's photo
 
@@ -255,7 +255,7 @@ $client = (new Client())
 
 $salesRepsRoster = new SalesRepsRoster($client);
 
-$result = $salesRepsRoster->salesRepsRepsPhotoSet(
+$result = $salesRepsRoster->salesRepsPhotoSet(
     id: '',
     content: '',
     idempotencyKey: '' // optional

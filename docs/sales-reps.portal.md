@@ -72,7 +72,7 @@ GET https://api.revenexx.com/v1/sales-reps/my/customers/{organization_id}/contac
 POST https://api.revenexx.com/v1/sales-reps/my/customers/{organization_id}/contacts/{contact_id}/act
 ```
 
-** Hand the signed-in rep a buyer session for one person of a customer they carry, and answer the shop address that opens it. In this order: one of the sales user's roles has to grant `revenexx.sales_reps.act_for_buyer`, the customer has to be within that key's reach (the customers they carry, their team's, or all), and the person has to belong to it; then the log entry is recorded (rep, customer, person, start, reason), and only then is the buyer session minted through the customers app's hand-off — so a session nobody can attribute never exists. A refused mint closes the entry at once. One handover per rep is open at a time: a new one ends the one before. The answer's `url` is the sign-in link page of the storefront serving the buyer's market (the tenant's storefronts in Experience Studio, at the page their theme declares; the setting `act_link_url` overrides it) carrying the sign-in secret, the landing the tenant chose (`act_landing`: `home` or `quick_order`), the entry's id as `acting`, and the market, locale and currency matching the buyer's language and country. ⚠ `url` is a credential for one hour and one use: hand it to the rep's browser, never log it. **
+** Hand the signed-in rep a buyer session for one person of a customer they carry, and answer the shop address that opens it. In this order: one of the sales user's roles has to grant `revenexx.sales_reps.act_for_buyer`, the customer has to be within that key's reach (the customers they carry, their team's, or all), and the person has to belong to it; then the log entry is recorded (rep, customer, person, start, reason), and only then is the buyer session minted through the customers app's hand-off — so a session nobody can attribute never exists. A refused mint closes the entry at once. One handover per rep is open at a time: a new one ends the one before. The answer's `url` is the sign-in link page of the storefront serving the buyer's market (the tenant's storefronts in Experience Studio, at the page their theme declares; the setting `act_link_url` overrides it) carrying the sign-in secret, the landing the tenant chose (`act_landing`: `home` or `quick_order`), the entry's id as `acting`, and the market, locale and currency matching the buyer's language and country. With `tour` the shop starts that tour of the help app: it is checked as the buyer before anything is recorded, and the link carries `tour` and `tour_counts` (`0` or `1`). ⚠ `url` is a credential for one hour and one use: hand it to the rep's browser, never log it. **
 
 ### Parameters
 
@@ -81,6 +81,8 @@ POST https://api.revenexx.com/v1/sales-reps/my/customers/{organization_id}/conta
 | organization_id | string | **Required** The customer, as the customers app knows the organization. It has to be one the signed-in rep carries. |  |
 | contact_id | string | **Required** The person to act as. It has to belong to the customer in the path. |  |
 | reason | string | Why the rep acts for this buyer, recorded in the log. |  |
+| tour | string | The key of a tour of the help app to start in the shop. It has to be one this buyer can see. Left out or null, the handover starts none and the help app is not asked. |  |
+| tour_counts | boolean | Whether the tour counts as the buyer's own progress. Off by default: the rep is showing it. Without `tour` it has no effect. |  |
 
 
 ```http request

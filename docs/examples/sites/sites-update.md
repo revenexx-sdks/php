@@ -22,7 +22,7 @@ $result = $sites->sitesUpdate(
     name: '',
     adapter: Adapter::STATIC(), // optional
     buildCommand: 'npm run build', // optional
-    buildRuntime: BuildRuntime::NODE180(), // optional
+    buildRuntime: BuildRuntime::NODE18_0(), // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
     installCommand: 'npm install', // optional

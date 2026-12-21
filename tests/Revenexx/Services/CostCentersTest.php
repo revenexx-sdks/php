@@ -281,7 +281,7 @@ final class CostCentersTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodCostCentersCostCentersList(): void
+    public function testMethodCostCentersList(): void
     {
 
         $data = array();
@@ -290,13 +290,13 @@ final class CostCentersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->costCenters->costCentersCostCentersList(
+        $response = $this->costCenters->costCentersList(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodCostCentersCostCentersCreate(): void
+    public function testMethodCostCentersCreate(): void
     {
 
         $data = array();
@@ -305,7 +305,7 @@ final class CostCentersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->costCenters->costCentersCostCentersCreate(
+        $response = $this->costCenters->costCentersCreate(
             "",
             "",
             ""
@@ -314,7 +314,7 @@ final class CostCentersTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodCostCentersCostCentersDelete(): void
+    public function testMethodCostCentersDelete(): void
     {
 
         $data = array();
@@ -323,14 +323,14 @@ final class CostCentersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->costCenters->costCentersCostCentersDelete(
+        $response = $this->costCenters->costCentersDelete(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodCostCentersCostCentersGet(): void
+    public function testMethodCostCentersGet(): void
     {
 
         $data = array();
@@ -339,14 +339,14 @@ final class CostCentersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->costCenters->costCentersCostCentersGet(
+        $response = $this->costCenters->costCentersGet(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodCostCentersCostCentersUpdate(): void
+    public function testMethodCostCentersUpdate(): void
     {
 
         $data = array();
@@ -355,14 +355,14 @@ final class CostCentersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->costCenters->costCentersCostCentersUpdate(
+        $response = $this->costCenters->costCentersUpdate(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodCostCentersCostCentersArchive(): void
+    public function testMethodCostCentersArchive(): void
     {
 
         $data = array();
@@ -371,14 +371,14 @@ final class CostCentersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->costCenters->costCentersCostCentersArchive(
+        $response = $this->costCenters->costCentersArchive(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodCostCentersCostCentersConsume(): void
+    public function testMethodCostCentersConsume(): void
     {
 
         $data = array();
@@ -387,7 +387,7 @@ final class CostCentersTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->costCenters->costCentersCostCentersConsume(
+        $response = $this->costCenters->costCentersConsume(
             "",
             1.0
         );

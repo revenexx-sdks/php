@@ -107,7 +107,7 @@ POST https://api.revenexx.com/v1/customers/auth/mfa/challenge
 PUT https://api.revenexx.com/v1/customers/auth/mfa/challenge
 ```
 
-** The code the buyer typed, against the challenge it was sent for. The session becomes fully authenticated when this answers. **
+** The code the buyer typed, against the challenge it was sent for. The session becomes fully authenticated when this answers, and the answer is the one every completed sign-in gives: the session (without its secret, which the caller already holds) and the contact. **
 
 ### Parameters
 

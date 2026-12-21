@@ -87,7 +87,7 @@ final class SitesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->sites->sitesCreate(
-            BuildRuntime::NODE180(),
+            BuildRuntime::NODE18_0(),
             Framework::ANALOG(),
             "",
             ""

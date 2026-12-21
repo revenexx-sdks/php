@@ -353,7 +353,7 @@ final class SalesRepsSignInTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsIdentity(): void
+    public function testMethodSalesRepsIdentity(): void
     {
 
         $data = array();
@@ -362,14 +362,14 @@ final class SalesRepsSignInTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsSignIn->salesRepsRepsIdentity(
+        $response = $this->salesRepsSignIn->salesRepsIdentity(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodSalesRepsRepsInvite(): void
+    public function testMethodSalesRepsInvite(): void
     {
 
         $data = array();
@@ -378,7 +378,7 @@ final class SalesRepsSignInTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->salesRepsSignIn->salesRepsRepsInvite(
+        $response = $this->salesRepsSignIn->salesRepsInvite(
             ""
         );
 

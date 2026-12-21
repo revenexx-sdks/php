@@ -67,7 +67,7 @@ class AudiencesMembers extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesAudiencesImport(string $id, ?string $emails = null, ?string $filename = null, ?array $rows = null, ?string $idempotencyKey = null): array
+    public function audiencesImport(string $id, ?string $emails = null, ?string $filename = null, ?array $rows = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

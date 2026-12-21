@@ -1085,7 +1085,7 @@ class SalesRepsSignIn extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsIdentity(string $id, ?string $idempotencyKey = null): array
+    public function salesRepsIdentity(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1133,7 +1133,7 @@ class SalesRepsSignIn extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRepsInvite(string $id, ?string $inviter = null, ?string $team = null, ?string $url = null, ?string $idempotencyKey = null): array
+    public function salesRepsInvite(string $id, ?string $inviter = null, ?string $team = null, ?string $url = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

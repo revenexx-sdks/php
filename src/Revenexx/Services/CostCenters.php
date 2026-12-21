@@ -798,7 +798,7 @@ class CostCenters extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $punchoutAccountCode = null, ?string $externalId = null): array
+    public function costCentersList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $punchoutAccountCode = null, ?string $externalId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -859,7 +859,7 @@ class CostCenters extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersCreate(string $code, string $name, string $organizationId, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function costCentersCreate(string $code, string $name, string $organizationId, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -919,7 +919,7 @@ class CostCenters extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersDelete(string $id, ?string $idempotencyKey = null): array
+    public function costCentersDelete(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -956,7 +956,7 @@ class CostCenters extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersGet(string $id): array
+    public function costCentersGet(string $id): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1003,7 +1003,7 @@ class CostCenters extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersUpdate(string $id, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $code = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function costCentersUpdate(string $id, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $code = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1072,7 +1072,7 @@ class CostCenters extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersArchive(string $id, ?string $idempotencyKey = null): array
+    public function costCentersArchive(string $id, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1116,7 +1116,7 @@ class CostCenters extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCostCentersConsume(string $id, float $amount, ?string $actor = null, ?string $currency = null, ?string $note = null, ?string $orderId = null, ?string $purchaseRequestId = null, ?string $idempotencyKey = null): array
+    public function costCentersConsume(string $id, float $amount, ?string $actor = null, ?string $currency = null, ?string $note = null, ?string $orderId = null, ?string $purchaseRequestId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

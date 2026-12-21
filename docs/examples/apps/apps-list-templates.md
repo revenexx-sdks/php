@@ -15,7 +15,7 @@ $client = (new Client())
 $apps = new Apps($client);
 
 $result = $apps->appsListTemplates(
-    runtimes: [Runtimes::NODE180()], // optional
+    runtimes: [Runtimes::NODE18_0()], // optional
     useCases: [UseCases::STARTER()], // optional
     limit: 1, // optional
     offset: 1, // optional

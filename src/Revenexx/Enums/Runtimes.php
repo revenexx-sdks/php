@@ -6,77 +6,77 @@ use JsonSerializable;
 
 class Runtimes implements JsonSerializable
 {
-    private static Runtimes $NODE180;
-    private static Runtimes $NODE200;
+    private static Runtimes $NODE18_0;
+    private static Runtimes $NODE20_0;
     private static Runtimes $NODE22;
     private static Runtimes $NODE23;
     private static Runtimes $NODE24;
     private static Runtimes $NODE25;
-    private static Runtimes $PHP81;
-    private static Runtimes $PHP82;
-    private static Runtimes $PHP83;
-    private static Runtimes $PHP84;
-    private static Runtimes $RUBY31;
-    private static Runtimes $RUBY32;
-    private static Runtimes $RUBY33;
-    private static Runtimes $RUBY34;
-    private static Runtimes $RUBY40;
-    private static Runtimes $PYTHON39;
-    private static Runtimes $PYTHON310;
-    private static Runtimes $PYTHON311;
-    private static Runtimes $PYTHON312;
-    private static Runtimes $PYTHON313;
-    private static Runtimes $PYTHON314;
-    private static Runtimes $PYTHONML311;
-    private static Runtimes $PYTHONML312;
-    private static Runtimes $PYTHONML313;
-    private static Runtimes $DENO146;
-    private static Runtimes $DENO20;
-    private static Runtimes $DENO25;
-    private static Runtimes $DENO26;
-    private static Runtimes $DART218;
-    private static Runtimes $DART219;
-    private static Runtimes $DART30;
-    private static Runtimes $DART31;
-    private static Runtimes $DART33;
-    private static Runtimes $DART35;
-    private static Runtimes $DART38;
-    private static Runtimes $DART39;
-    private static Runtimes $DART310;
-    private static Runtimes $DOTNET80;
+    private static Runtimes $PHP8_1;
+    private static Runtimes $PHP8_2;
+    private static Runtimes $PHP8_3;
+    private static Runtimes $PHP8_4;
+    private static Runtimes $RUBY3_1;
+    private static Runtimes $RUBY3_2;
+    private static Runtimes $RUBY3_3;
+    private static Runtimes $RUBY3_4;
+    private static Runtimes $RUBY4_0;
+    private static Runtimes $PYTHON3_9;
+    private static Runtimes $PYTHON3_10;
+    private static Runtimes $PYTHON3_11;
+    private static Runtimes $PYTHON3_12;
+    private static Runtimes $PYTHON3_13;
+    private static Runtimes $PYTHON3_14;
+    private static Runtimes $PYTHONML3_11;
+    private static Runtimes $PYTHONML3_12;
+    private static Runtimes $PYTHONML3_13;
+    private static Runtimes $DENO1_46;
+    private static Runtimes $DENO2_0;
+    private static Runtimes $DENO2_5;
+    private static Runtimes $DENO2_6;
+    private static Runtimes $DART2_18;
+    private static Runtimes $DART2_19;
+    private static Runtimes $DART3_0;
+    private static Runtimes $DART3_1;
+    private static Runtimes $DART3_3;
+    private static Runtimes $DART3_5;
+    private static Runtimes $DART3_8;
+    private static Runtimes $DART3_9;
+    private static Runtimes $DART3_10;
+    private static Runtimes $DOTNET8_0;
     private static Runtimes $DOTNET10;
-    private static Runtimes $JAVA80;
-    private static Runtimes $JAVA110;
-    private static Runtimes $JAVA170;
-    private static Runtimes $JAVA210;
+    private static Runtimes $JAVA8_0;
+    private static Runtimes $JAVA11_0;
+    private static Runtimes $JAVA17_0;
+    private static Runtimes $JAVA21_0;
     private static Runtimes $JAVA22;
     private static Runtimes $JAVA25;
-    private static Runtimes $SWIFT58;
-    private static Runtimes $SWIFT59;
-    private static Runtimes $SWIFT510;
-    private static Runtimes $SWIFT62;
-    private static Runtimes $KOTLIN18;
-    private static Runtimes $KOTLIN19;
-    private static Runtimes $KOTLIN20;
-    private static Runtimes $KOTLIN23;
+    private static Runtimes $SWIFT5_8;
+    private static Runtimes $SWIFT5_9;
+    private static Runtimes $SWIFT5_10;
+    private static Runtimes $SWIFT6_2;
+    private static Runtimes $KOTLIN1_8;
+    private static Runtimes $KOTLIN1_9;
+    private static Runtimes $KOTLIN2_0;
+    private static Runtimes $KOTLIN2_3;
     private static Runtimes $CPP17;
     private static Runtimes $CPP20;
     private static Runtimes $CPP23;
-    private static Runtimes $BUN10;
-    private static Runtimes $BUN11;
-    private static Runtimes $BUN12;
-    private static Runtimes $BUN13;
-    private static Runtimes $GO123;
-    private static Runtimes $GO124;
-    private static Runtimes $GO125;
-    private static Runtimes $GO126;
+    private static Runtimes $BUN1_0;
+    private static Runtimes $BUN1_1;
+    private static Runtimes $BUN1_2;
+    private static Runtimes $BUN1_3;
+    private static Runtimes $GO1_23;
+    private static Runtimes $GO1_24;
+    private static Runtimes $GO1_25;
+    private static Runtimes $GO1_26;
     private static Runtimes $STATIC1;
-    private static Runtimes $FLUTTER324;
-    private static Runtimes $FLUTTER327;
-    private static Runtimes $FLUTTER329;
-    private static Runtimes $FLUTTER332;
-    private static Runtimes $FLUTTER335;
-    private static Runtimes $FLUTTER338;
+    private static Runtimes $FLUTTER3_24;
+    private static Runtimes $FLUTTER3_27;
+    private static Runtimes $FLUTTER3_29;
+    private static Runtimes $FLUTTER3_32;
+    private static Runtimes $FLUTTER3_35;
+    private static Runtimes $FLUTTER3_38;
 
     private string $value;
 
@@ -95,19 +95,19 @@ class Runtimes implements JsonSerializable
         return $this->value;
     }
 
-    public static function NODE180(): Runtimes
+    public static function NODE18_0(): Runtimes
     {
-        if (!isset(self::$NODE180)) {
-            self::$NODE180 = new Runtimes('node-18.0');
+        if (!isset(self::$NODE18_0)) {
+            self::$NODE18_0 = new Runtimes('node-18.0');
         }
-        return self::$NODE180;
+        return self::$NODE18_0;
     }
-    public static function NODE200(): Runtimes
+    public static function NODE20_0(): Runtimes
     {
-        if (!isset(self::$NODE200)) {
-            self::$NODE200 = new Runtimes('node-20.0');
+        if (!isset(self::$NODE20_0)) {
+            self::$NODE20_0 = new Runtimes('node-20.0');
         }
-        return self::$NODE200;
+        return self::$NODE20_0;
     }
     public static function NODE22(): Runtimes
     {
@@ -137,229 +137,229 @@ class Runtimes implements JsonSerializable
         }
         return self::$NODE25;
     }
-    public static function PHP81(): Runtimes
+    public static function PHP8_1(): Runtimes
     {
-        if (!isset(self::$PHP81)) {
-            self::$PHP81 = new Runtimes('php-8.1');
+        if (!isset(self::$PHP8_1)) {
+            self::$PHP8_1 = new Runtimes('php-8.1');
         }
-        return self::$PHP81;
+        return self::$PHP8_1;
     }
-    public static function PHP82(): Runtimes
+    public static function PHP8_2(): Runtimes
     {
-        if (!isset(self::$PHP82)) {
-            self::$PHP82 = new Runtimes('php-8.2');
+        if (!isset(self::$PHP8_2)) {
+            self::$PHP8_2 = new Runtimes('php-8.2');
         }
-        return self::$PHP82;
+        return self::$PHP8_2;
     }
-    public static function PHP83(): Runtimes
+    public static function PHP8_3(): Runtimes
     {
-        if (!isset(self::$PHP83)) {
-            self::$PHP83 = new Runtimes('php-8.3');
+        if (!isset(self::$PHP8_3)) {
+            self::$PHP8_3 = new Runtimes('php-8.3');
         }
-        return self::$PHP83;
+        return self::$PHP8_3;
     }
-    public static function PHP84(): Runtimes
+    public static function PHP8_4(): Runtimes
     {
-        if (!isset(self::$PHP84)) {
-            self::$PHP84 = new Runtimes('php-8.4');
+        if (!isset(self::$PHP8_4)) {
+            self::$PHP8_4 = new Runtimes('php-8.4');
         }
-        return self::$PHP84;
+        return self::$PHP8_4;
     }
-    public static function RUBY31(): Runtimes
+    public static function RUBY3_1(): Runtimes
     {
-        if (!isset(self::$RUBY31)) {
-            self::$RUBY31 = new Runtimes('ruby-3.1');
+        if (!isset(self::$RUBY3_1)) {
+            self::$RUBY3_1 = new Runtimes('ruby-3.1');
         }
-        return self::$RUBY31;
+        return self::$RUBY3_1;
     }
-    public static function RUBY32(): Runtimes
+    public static function RUBY3_2(): Runtimes
     {
-        if (!isset(self::$RUBY32)) {
-            self::$RUBY32 = new Runtimes('ruby-3.2');
+        if (!isset(self::$RUBY3_2)) {
+            self::$RUBY3_2 = new Runtimes('ruby-3.2');
         }
-        return self::$RUBY32;
+        return self::$RUBY3_2;
     }
-    public static function RUBY33(): Runtimes
+    public static function RUBY3_3(): Runtimes
     {
-        if (!isset(self::$RUBY33)) {
-            self::$RUBY33 = new Runtimes('ruby-3.3');
+        if (!isset(self::$RUBY3_3)) {
+            self::$RUBY3_3 = new Runtimes('ruby-3.3');
         }
-        return self::$RUBY33;
+        return self::$RUBY3_3;
     }
-    public static function RUBY34(): Runtimes
+    public static function RUBY3_4(): Runtimes
     {
-        if (!isset(self::$RUBY34)) {
-            self::$RUBY34 = new Runtimes('ruby-3.4');
+        if (!isset(self::$RUBY3_4)) {
+            self::$RUBY3_4 = new Runtimes('ruby-3.4');
         }
-        return self::$RUBY34;
+        return self::$RUBY3_4;
     }
-    public static function RUBY40(): Runtimes
+    public static function RUBY4_0(): Runtimes
     {
-        if (!isset(self::$RUBY40)) {
-            self::$RUBY40 = new Runtimes('ruby-4.0');
+        if (!isset(self::$RUBY4_0)) {
+            self::$RUBY4_0 = new Runtimes('ruby-4.0');
         }
-        return self::$RUBY40;
+        return self::$RUBY4_0;
     }
-    public static function PYTHON39(): Runtimes
+    public static function PYTHON3_9(): Runtimes
     {
-        if (!isset(self::$PYTHON39)) {
-            self::$PYTHON39 = new Runtimes('python-3.9');
+        if (!isset(self::$PYTHON3_9)) {
+            self::$PYTHON3_9 = new Runtimes('python-3.9');
         }
-        return self::$PYTHON39;
+        return self::$PYTHON3_9;
     }
-    public static function PYTHON310(): Runtimes
+    public static function PYTHON3_10(): Runtimes
     {
-        if (!isset(self::$PYTHON310)) {
-            self::$PYTHON310 = new Runtimes('python-3.10');
+        if (!isset(self::$PYTHON3_10)) {
+            self::$PYTHON3_10 = new Runtimes('python-3.10');
         }
-        return self::$PYTHON310;
+        return self::$PYTHON3_10;
     }
-    public static function PYTHON311(): Runtimes
+    public static function PYTHON3_11(): Runtimes
     {
-        if (!isset(self::$PYTHON311)) {
-            self::$PYTHON311 = new Runtimes('python-3.11');
+        if (!isset(self::$PYTHON3_11)) {
+            self::$PYTHON3_11 = new Runtimes('python-3.11');
         }
-        return self::$PYTHON311;
+        return self::$PYTHON3_11;
     }
-    public static function PYTHON312(): Runtimes
+    public static function PYTHON3_12(): Runtimes
     {
-        if (!isset(self::$PYTHON312)) {
-            self::$PYTHON312 = new Runtimes('python-3.12');
+        if (!isset(self::$PYTHON3_12)) {
+            self::$PYTHON3_12 = new Runtimes('python-3.12');
         }
-        return self::$PYTHON312;
+        return self::$PYTHON3_12;
     }
-    public static function PYTHON313(): Runtimes
+    public static function PYTHON3_13(): Runtimes
     {
-        if (!isset(self::$PYTHON313)) {
-            self::$PYTHON313 = new Runtimes('python-3.13');
+        if (!isset(self::$PYTHON3_13)) {
+            self::$PYTHON3_13 = new Runtimes('python-3.13');
         }
-        return self::$PYTHON313;
+        return self::$PYTHON3_13;
     }
-    public static function PYTHON314(): Runtimes
+    public static function PYTHON3_14(): Runtimes
     {
-        if (!isset(self::$PYTHON314)) {
-            self::$PYTHON314 = new Runtimes('python-3.14');
+        if (!isset(self::$PYTHON3_14)) {
+            self::$PYTHON3_14 = new Runtimes('python-3.14');
         }
-        return self::$PYTHON314;
+        return self::$PYTHON3_14;
     }
-    public static function PYTHONML311(): Runtimes
+    public static function PYTHONML3_11(): Runtimes
     {
-        if (!isset(self::$PYTHONML311)) {
-            self::$PYTHONML311 = new Runtimes('python-ml-3.11');
+        if (!isset(self::$PYTHONML3_11)) {
+            self::$PYTHONML3_11 = new Runtimes('python-ml-3.11');
         }
-        return self::$PYTHONML311;
+        return self::$PYTHONML3_11;
     }
-    public static function PYTHONML312(): Runtimes
+    public static function PYTHONML3_12(): Runtimes
     {
-        if (!isset(self::$PYTHONML312)) {
-            self::$PYTHONML312 = new Runtimes('python-ml-3.12');
+        if (!isset(self::$PYTHONML3_12)) {
+            self::$PYTHONML3_12 = new Runtimes('python-ml-3.12');
         }
-        return self::$PYTHONML312;
+        return self::$PYTHONML3_12;
     }
-    public static function PYTHONML313(): Runtimes
+    public static function PYTHONML3_13(): Runtimes
     {
-        if (!isset(self::$PYTHONML313)) {
-            self::$PYTHONML313 = new Runtimes('python-ml-3.13');
+        if (!isset(self::$PYTHONML3_13)) {
+            self::$PYTHONML3_13 = new Runtimes('python-ml-3.13');
         }
-        return self::$PYTHONML313;
+        return self::$PYTHONML3_13;
     }
-    public static function DENO146(): Runtimes
+    public static function DENO1_46(): Runtimes
     {
-        if (!isset(self::$DENO146)) {
-            self::$DENO146 = new Runtimes('deno-1.46');
+        if (!isset(self::$DENO1_46)) {
+            self::$DENO1_46 = new Runtimes('deno-1.46');
         }
-        return self::$DENO146;
+        return self::$DENO1_46;
     }
-    public static function DENO20(): Runtimes
+    public static function DENO2_0(): Runtimes
     {
-        if (!isset(self::$DENO20)) {
-            self::$DENO20 = new Runtimes('deno-2.0');
+        if (!isset(self::$DENO2_0)) {
+            self::$DENO2_0 = new Runtimes('deno-2.0');
         }
-        return self::$DENO20;
+        return self::$DENO2_0;
     }
-    public static function DENO25(): Runtimes
+    public static function DENO2_5(): Runtimes
     {
-        if (!isset(self::$DENO25)) {
-            self::$DENO25 = new Runtimes('deno-2.5');
+        if (!isset(self::$DENO2_5)) {
+            self::$DENO2_5 = new Runtimes('deno-2.5');
         }
-        return self::$DENO25;
+        return self::$DENO2_5;
     }
-    public static function DENO26(): Runtimes
+    public static function DENO2_6(): Runtimes
     {
-        if (!isset(self::$DENO26)) {
-            self::$DENO26 = new Runtimes('deno-2.6');
+        if (!isset(self::$DENO2_6)) {
+            self::$DENO2_6 = new Runtimes('deno-2.6');
         }
-        return self::$DENO26;
+        return self::$DENO2_6;
     }
-    public static function DART218(): Runtimes
+    public static function DART2_18(): Runtimes
     {
-        if (!isset(self::$DART218)) {
-            self::$DART218 = new Runtimes('dart-2.18');
+        if (!isset(self::$DART2_18)) {
+            self::$DART2_18 = new Runtimes('dart-2.18');
         }
-        return self::$DART218;
+        return self::$DART2_18;
     }
-    public static function DART219(): Runtimes
+    public static function DART2_19(): Runtimes
     {
-        if (!isset(self::$DART219)) {
-            self::$DART219 = new Runtimes('dart-2.19');
+        if (!isset(self::$DART2_19)) {
+            self::$DART2_19 = new Runtimes('dart-2.19');
         }
-        return self::$DART219;
+        return self::$DART2_19;
     }
-    public static function DART30(): Runtimes
+    public static function DART3_0(): Runtimes
     {
-        if (!isset(self::$DART30)) {
-            self::$DART30 = new Runtimes('dart-3.0');
+        if (!isset(self::$DART3_0)) {
+            self::$DART3_0 = new Runtimes('dart-3.0');
         }
-        return self::$DART30;
+        return self::$DART3_0;
     }
-    public static function DART31(): Runtimes
+    public static function DART3_1(): Runtimes
     {
-        if (!isset(self::$DART31)) {
-            self::$DART31 = new Runtimes('dart-3.1');
+        if (!isset(self::$DART3_1)) {
+            self::$DART3_1 = new Runtimes('dart-3.1');
         }
-        return self::$DART31;
+        return self::$DART3_1;
     }
-    public static function DART33(): Runtimes
+    public static function DART3_3(): Runtimes
     {
-        if (!isset(self::$DART33)) {
-            self::$DART33 = new Runtimes('dart-3.3');
+        if (!isset(self::$DART3_3)) {
+            self::$DART3_3 = new Runtimes('dart-3.3');
         }
-        return self::$DART33;
+        return self::$DART3_3;
     }
-    public static function DART35(): Runtimes
+    public static function DART3_5(): Runtimes
     {
-        if (!isset(self::$DART35)) {
-            self::$DART35 = new Runtimes('dart-3.5');
+        if (!isset(self::$DART3_5)) {
+            self::$DART3_5 = new Runtimes('dart-3.5');
         }
-        return self::$DART35;
+        return self::$DART3_5;
     }
-    public static function DART38(): Runtimes
+    public static function DART3_8(): Runtimes
     {
-        if (!isset(self::$DART38)) {
-            self::$DART38 = new Runtimes('dart-3.8');
+        if (!isset(self::$DART3_8)) {
+            self::$DART3_8 = new Runtimes('dart-3.8');
         }
-        return self::$DART38;
+        return self::$DART3_8;
     }
-    public static function DART39(): Runtimes
+    public static function DART3_9(): Runtimes
     {
-        if (!isset(self::$DART39)) {
-            self::$DART39 = new Runtimes('dart-3.9');
+        if (!isset(self::$DART3_9)) {
+            self::$DART3_9 = new Runtimes('dart-3.9');
         }
-        return self::$DART39;
+        return self::$DART3_9;
     }
-    public static function DART310(): Runtimes
+    public static function DART3_10(): Runtimes
     {
-        if (!isset(self::$DART310)) {
-            self::$DART310 = new Runtimes('dart-3.10');
+        if (!isset(self::$DART3_10)) {
+            self::$DART3_10 = new Runtimes('dart-3.10');
         }
-        return self::$DART310;
+        return self::$DART3_10;
     }
-    public static function DOTNET80(): Runtimes
+    public static function DOTNET8_0(): Runtimes
     {
-        if (!isset(self::$DOTNET80)) {
-            self::$DOTNET80 = new Runtimes('dotnet-8.0');
+        if (!isset(self::$DOTNET8_0)) {
+            self::$DOTNET8_0 = new Runtimes('dotnet-8.0');
         }
-        return self::$DOTNET80;
+        return self::$DOTNET8_0;
     }
     public static function DOTNET10(): Runtimes
     {
@@ -368,33 +368,33 @@ class Runtimes implements JsonSerializable
         }
         return self::$DOTNET10;
     }
-    public static function JAVA80(): Runtimes
+    public static function JAVA8_0(): Runtimes
     {
-        if (!isset(self::$JAVA80)) {
-            self::$JAVA80 = new Runtimes('java-8.0');
+        if (!isset(self::$JAVA8_0)) {
+            self::$JAVA8_0 = new Runtimes('java-8.0');
         }
-        return self::$JAVA80;
+        return self::$JAVA8_0;
     }
-    public static function JAVA110(): Runtimes
+    public static function JAVA11_0(): Runtimes
     {
-        if (!isset(self::$JAVA110)) {
-            self::$JAVA110 = new Runtimes('java-11.0');
+        if (!isset(self::$JAVA11_0)) {
+            self::$JAVA11_0 = new Runtimes('java-11.0');
         }
-        return self::$JAVA110;
+        return self::$JAVA11_0;
     }
-    public static function JAVA170(): Runtimes
+    public static function JAVA17_0(): Runtimes
     {
-        if (!isset(self::$JAVA170)) {
-            self::$JAVA170 = new Runtimes('java-17.0');
+        if (!isset(self::$JAVA17_0)) {
+            self::$JAVA17_0 = new Runtimes('java-17.0');
         }
-        return self::$JAVA170;
+        return self::$JAVA17_0;
     }
-    public static function JAVA210(): Runtimes
+    public static function JAVA21_0(): Runtimes
     {
-        if (!isset(self::$JAVA210)) {
-            self::$JAVA210 = new Runtimes('java-21.0');
+        if (!isset(self::$JAVA21_0)) {
+            self::$JAVA21_0 = new Runtimes('java-21.0');
         }
-        return self::$JAVA210;
+        return self::$JAVA21_0;
     }
     public static function JAVA22(): Runtimes
     {
@@ -410,61 +410,61 @@ class Runtimes implements JsonSerializable
         }
         return self::$JAVA25;
     }
-    public static function SWIFT58(): Runtimes
+    public static function SWIFT5_8(): Runtimes
     {
-        if (!isset(self::$SWIFT58)) {
-            self::$SWIFT58 = new Runtimes('swift-5.8');
+        if (!isset(self::$SWIFT5_8)) {
+            self::$SWIFT5_8 = new Runtimes('swift-5.8');
         }
-        return self::$SWIFT58;
+        return self::$SWIFT5_8;
     }
-    public static function SWIFT59(): Runtimes
+    public static function SWIFT5_9(): Runtimes
     {
-        if (!isset(self::$SWIFT59)) {
-            self::$SWIFT59 = new Runtimes('swift-5.9');
+        if (!isset(self::$SWIFT5_9)) {
+            self::$SWIFT5_9 = new Runtimes('swift-5.9');
         }
-        return self::$SWIFT59;
+        return self::$SWIFT5_9;
     }
-    public static function SWIFT510(): Runtimes
+    public static function SWIFT5_10(): Runtimes
     {
-        if (!isset(self::$SWIFT510)) {
-            self::$SWIFT510 = new Runtimes('swift-5.10');
+        if (!isset(self::$SWIFT5_10)) {
+            self::$SWIFT5_10 = new Runtimes('swift-5.10');
         }
-        return self::$SWIFT510;
+        return self::$SWIFT5_10;
     }
-    public static function SWIFT62(): Runtimes
+    public static function SWIFT6_2(): Runtimes
     {
-        if (!isset(self::$SWIFT62)) {
-            self::$SWIFT62 = new Runtimes('swift-6.2');
+        if (!isset(self::$SWIFT6_2)) {
+            self::$SWIFT6_2 = new Runtimes('swift-6.2');
         }
-        return self::$SWIFT62;
+        return self::$SWIFT6_2;
     }
-    public static function KOTLIN18(): Runtimes
+    public static function KOTLIN1_8(): Runtimes
     {
-        if (!isset(self::$KOTLIN18)) {
-            self::$KOTLIN18 = new Runtimes('kotlin-1.8');
+        if (!isset(self::$KOTLIN1_8)) {
+            self::$KOTLIN1_8 = new Runtimes('kotlin-1.8');
         }
-        return self::$KOTLIN18;
+        return self::$KOTLIN1_8;
     }
-    public static function KOTLIN19(): Runtimes
+    public static function KOTLIN1_9(): Runtimes
     {
-        if (!isset(self::$KOTLIN19)) {
-            self::$KOTLIN19 = new Runtimes('kotlin-1.9');
+        if (!isset(self::$KOTLIN1_9)) {
+            self::$KOTLIN1_9 = new Runtimes('kotlin-1.9');
         }
-        return self::$KOTLIN19;
+        return self::$KOTLIN1_9;
     }
-    public static function KOTLIN20(): Runtimes
+    public static function KOTLIN2_0(): Runtimes
     {
-        if (!isset(self::$KOTLIN20)) {
-            self::$KOTLIN20 = new Runtimes('kotlin-2.0');
+        if (!isset(self::$KOTLIN2_0)) {
+            self::$KOTLIN2_0 = new Runtimes('kotlin-2.0');
         }
-        return self::$KOTLIN20;
+        return self::$KOTLIN2_0;
     }
-    public static function KOTLIN23(): Runtimes
+    public static function KOTLIN2_3(): Runtimes
     {
-        if (!isset(self::$KOTLIN23)) {
-            self::$KOTLIN23 = new Runtimes('kotlin-2.3');
+        if (!isset(self::$KOTLIN2_3)) {
+            self::$KOTLIN2_3 = new Runtimes('kotlin-2.3');
         }
-        return self::$KOTLIN23;
+        return self::$KOTLIN2_3;
     }
     public static function CPP17(): Runtimes
     {
@@ -487,61 +487,61 @@ class Runtimes implements JsonSerializable
         }
         return self::$CPP23;
     }
-    public static function BUN10(): Runtimes
+    public static function BUN1_0(): Runtimes
     {
-        if (!isset(self::$BUN10)) {
-            self::$BUN10 = new Runtimes('bun-1.0');
+        if (!isset(self::$BUN1_0)) {
+            self::$BUN1_0 = new Runtimes('bun-1.0');
         }
-        return self::$BUN10;
+        return self::$BUN1_0;
     }
-    public static function BUN11(): Runtimes
+    public static function BUN1_1(): Runtimes
     {
-        if (!isset(self::$BUN11)) {
-            self::$BUN11 = new Runtimes('bun-1.1');
+        if (!isset(self::$BUN1_1)) {
+            self::$BUN1_1 = new Runtimes('bun-1.1');
         }
-        return self::$BUN11;
+        return self::$BUN1_1;
     }
-    public static function BUN12(): Runtimes
+    public static function BUN1_2(): Runtimes
     {
-        if (!isset(self::$BUN12)) {
-            self::$BUN12 = new Runtimes('bun-1.2');
+        if (!isset(self::$BUN1_2)) {
+            self::$BUN1_2 = new Runtimes('bun-1.2');
         }
-        return self::$BUN12;
+        return self::$BUN1_2;
     }
-    public static function BUN13(): Runtimes
+    public static function BUN1_3(): Runtimes
     {
-        if (!isset(self::$BUN13)) {
-            self::$BUN13 = new Runtimes('bun-1.3');
+        if (!isset(self::$BUN1_3)) {
+            self::$BUN1_3 = new Runtimes('bun-1.3');
         }
-        return self::$BUN13;
+        return self::$BUN1_3;
     }
-    public static function GO123(): Runtimes
+    public static function GO1_23(): Runtimes
     {
-        if (!isset(self::$GO123)) {
-            self::$GO123 = new Runtimes('go-1.23');
+        if (!isset(self::$GO1_23)) {
+            self::$GO1_23 = new Runtimes('go-1.23');
         }
-        return self::$GO123;
+        return self::$GO1_23;
     }
-    public static function GO124(): Runtimes
+    public static function GO1_24(): Runtimes
     {
-        if (!isset(self::$GO124)) {
-            self::$GO124 = new Runtimes('go-1.24');
+        if (!isset(self::$GO1_24)) {
+            self::$GO1_24 = new Runtimes('go-1.24');
         }
-        return self::$GO124;
+        return self::$GO1_24;
     }
-    public static function GO125(): Runtimes
+    public static function GO1_25(): Runtimes
     {
-        if (!isset(self::$GO125)) {
-            self::$GO125 = new Runtimes('go-1.25');
+        if (!isset(self::$GO1_25)) {
+            self::$GO1_25 = new Runtimes('go-1.25');
         }
-        return self::$GO125;
+        return self::$GO1_25;
     }
-    public static function GO126(): Runtimes
+    public static function GO1_26(): Runtimes
     {
-        if (!isset(self::$GO126)) {
-            self::$GO126 = new Runtimes('go-1.26');
+        if (!isset(self::$GO1_26)) {
+            self::$GO1_26 = new Runtimes('go-1.26');
         }
-        return self::$GO126;
+        return self::$GO1_26;
     }
     public static function STATIC1(): Runtimes
     {
@@ -550,46 +550,46 @@ class Runtimes implements JsonSerializable
         }
         return self::$STATIC1;
     }
-    public static function FLUTTER324(): Runtimes
+    public static function FLUTTER3_24(): Runtimes
     {
-        if (!isset(self::$FLUTTER324)) {
-            self::$FLUTTER324 = new Runtimes('flutter-3.24');
+        if (!isset(self::$FLUTTER3_24)) {
+            self::$FLUTTER3_24 = new Runtimes('flutter-3.24');
         }
-        return self::$FLUTTER324;
+        return self::$FLUTTER3_24;
     }
-    public static function FLUTTER327(): Runtimes
+    public static function FLUTTER3_27(): Runtimes
     {
-        if (!isset(self::$FLUTTER327)) {
-            self::$FLUTTER327 = new Runtimes('flutter-3.27');
+        if (!isset(self::$FLUTTER3_27)) {
+            self::$FLUTTER3_27 = new Runtimes('flutter-3.27');
         }
-        return self::$FLUTTER327;
+        return self::$FLUTTER3_27;
     }
-    public static function FLUTTER329(): Runtimes
+    public static function FLUTTER3_29(): Runtimes
     {
-        if (!isset(self::$FLUTTER329)) {
-            self::$FLUTTER329 = new Runtimes('flutter-3.29');
+        if (!isset(self::$FLUTTER3_29)) {
+            self::$FLUTTER3_29 = new Runtimes('flutter-3.29');
         }
-        return self::$FLUTTER329;
+        return self::$FLUTTER3_29;
     }
-    public static function FLUTTER332(): Runtimes
+    public static function FLUTTER3_32(): Runtimes
     {
-        if (!isset(self::$FLUTTER332)) {
-            self::$FLUTTER332 = new Runtimes('flutter-3.32');
+        if (!isset(self::$FLUTTER3_32)) {
+            self::$FLUTTER3_32 = new Runtimes('flutter-3.32');
         }
-        return self::$FLUTTER332;
+        return self::$FLUTTER3_32;
     }
-    public static function FLUTTER335(): Runtimes
+    public static function FLUTTER3_35(): Runtimes
     {
-        if (!isset(self::$FLUTTER335)) {
-            self::$FLUTTER335 = new Runtimes('flutter-3.35');
+        if (!isset(self::$FLUTTER3_35)) {
+            self::$FLUTTER3_35 = new Runtimes('flutter-3.35');
         }
-        return self::$FLUTTER335;
+        return self::$FLUTTER3_35;
     }
-    public static function FLUTTER338(): Runtimes
+    public static function FLUTTER3_38(): Runtimes
     {
-        if (!isset(self::$FLUTTER338)) {
-            self::$FLUTTER338 = new Runtimes('flutter-3.38');
+        if (!isset(self::$FLUTTER3_38)) {
+            self::$FLUTTER3_38 = new Runtimes('flutter-3.38');
         }
-        return self::$FLUTTER338;
+        return self::$FLUTTER3_38;
     }
 }

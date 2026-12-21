@@ -171,7 +171,7 @@ final class PagesTest extends TestCase
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesList(): void
+    public function testMethodPagesList(): void
     {
 
         $data = array();
@@ -180,13 +180,13 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesList(
+        $response = $this->pages->pagesList(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesCreate(): void
+    public function testMethodPagesCreate(): void
     {
 
         $data = array();
@@ -195,14 +195,14 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesCreate(
+        $response = $this->pages->pagesCreate(
             "About us"
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesBundles(): void
+    public function testMethodPagesBundles(): void
     {
 
         $data = array();
@@ -211,13 +211,13 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesBundles(
+        $response = $this->pages->pagesBundles(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesPublishSourceTranslations(): void
+    public function testMethodPagesPublishSourceTranslations(): void
     {
 
         $data = array();
@@ -226,13 +226,13 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesPublishSourceTranslations(
+        $response = $this->pages->pagesPublishSourceTranslations(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesTrashEmpty(): void
+    public function testMethodPagesTrashEmpty(): void
     {
 
         $data = array();
@@ -241,13 +241,13 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesTrashEmpty(
+        $response = $this->pages->pagesTrashEmpty(
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesDelete(): void
+    public function testMethodPagesDelete(): void
     {
 
         $data = array();
@@ -256,14 +256,14 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesDelete(
+        $response = $this->pages->pagesDelete(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesGet(): void
+    public function testMethodPagesGet(): void
     {
 
         $data = array();
@@ -272,14 +272,14 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesGet(
+        $response = $this->pages->pagesGet(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesUpdate(): void
+    public function testMethodPagesUpdate(): void
     {
 
         $data = array();
@@ -288,14 +288,14 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesUpdate(
+        $response = $this->pages->pagesUpdate(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesDuplicate(): void
+    public function testMethodPagesDuplicate(): void
     {
 
         $data = array();
@@ -304,14 +304,14 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesDuplicate(
+        $response = $this->pages->pagesDuplicate(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesPurge(): void
+    public function testMethodPagesPurge(): void
     {
 
         $data = array();
@@ -320,14 +320,14 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesPurge(
+        $response = $this->pages->pagesPurge(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesRestore(): void
+    public function testMethodPagesRestore(): void
     {
 
         $data = array();
@@ -336,14 +336,14 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesRestore(
+        $response = $this->pages->pagesRestore(
             ""
         );
 
         $this->assertSame($data, $response);
     }
 
-    public function testMethodPagesPagesRevisions(): void
+    public function testMethodPagesRevisions(): void
     {
 
         $data = array();
@@ -352,7 +352,7 @@ final class PagesTest extends TestCase
             ->shouldReceive('call')->withAnyArgs()
             ->andReturn($data);
 
-        $response = $this->pages->pagesPagesRevisions(
+        $response = $this->pages->pagesRevisions(
             ""
         );
 
