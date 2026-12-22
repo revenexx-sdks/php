@@ -6,11 +6,17 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Advance;
-use Revenexx\Enums\Placement;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
-use Revenexx\Enums\HelpArticlesListAudience;
+use Revenexx\Enums\HelpStepWriteAdvance;
+use Revenexx\Enums\HelpStepWritePlacement;
+use Revenexx\Enums\HelpStepChangeAdvance;
+use Revenexx\Enums\HelpStepChangePlacement;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
+use Revenexx\Enums\HelpAudience;
+use Revenexx\Enums\HelpTourWriteAudience;
+use Revenexx\Enums\HelpTourWriteSurface;
+use Revenexx\Enums\HelpTourChangeAudience;
+use Revenexx\Enums\HelpTourChangeSurface;
 
 class HelpTours extends Service
 {
@@ -80,16 +86,16 @@ class HelpTours extends Service
      * @param string $anchor
      * @param ?array $title
      * @param string $tourId
-     * @param ?Advance $advance
-     * @param ?array $body
-     * @param ?string $xpath
-     * @param ?Placement $placement
-     * @param ?int $position
+     * @param ?HelpStepWriteAdvance $advance
+     * @param array|\Revenexx\Omitted|null $body
+     * @param string|\Revenexx\Omitted|null $xpath
+     * @param ?HelpStepWritePlacement $placement
+     * @param int|\Revenexx\Omitted|null $position
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpToursStepsCreate(string $anchor, ?array $title, string $tourId, ?Advance $advance = null, ?array $body = null, ?string $xpath = null, ?Placement $placement = null, ?int $position = null, ?string $idempotencyKey = null): array
+    public function helpToursStepsCreate(string $anchor, ?array $title, string $tourId, ?HelpStepWriteAdvance $advance = null, array|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $xpath = \Revenexx\Omitted::Value, ?HelpStepWritePlacement $placement = null, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -100,18 +106,22 @@ class HelpTours extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($advance)) {
             $apiParams['advance'] = $advance;
         }
         $apiParams['anchor'] = $anchor;
-        $apiParams['body'] = $body;
-        $apiParams['path'] = $xpath;
-
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
+        if ($xpath !== \Revenexx\Omitted::Value) {
+            $apiParams['path'] = $xpath;
+        }
         if (!is_null($placement)) {
             $apiParams['placement'] = $placement;
         }
-        $apiParams['position'] = $position;
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
         $apiParams['title'] = $title;
         $apiParams['tour_id'] = $tourId;
 
@@ -218,19 +228,19 @@ class HelpTours extends Service
      * languages.
      *
      * @param string $id
-     * @param ?Advance $advance
+     * @param ?HelpStepChangeAdvance $advance
      * @param ?string $anchor
-     * @param ?array $body
-     * @param ?string $xpath
-     * @param ?Placement $placement
-     * @param ?int $position
-     * @param ?array $title
+     * @param array|\Revenexx\Omitted|null $body
+     * @param string|\Revenexx\Omitted|null $xpath
+     * @param ?HelpStepChangePlacement $placement
+     * @param int|\Revenexx\Omitted|null $position
+     * @param array|\Revenexx\Omitted|null $title
      * @param ?string $tourId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpToursStepsUpdate(string $id, ?Advance $advance = null, ?string $anchor = null, ?array $body = null, ?string $xpath = null, ?Placement $placement = null, ?int $position = null, ?array $title = null, ?string $tourId = null, ?string $idempotencyKey = null): array
+    public function helpToursStepsUpdate(string $id, ?HelpStepChangeAdvance $advance = null, ?string $anchor = null, array|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $xpath = \Revenexx\Omitted::Value, ?HelpStepChangePlacement $placement = null, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, ?string $tourId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -241,23 +251,27 @@ class HelpTours extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($advance)) {
             $apiParams['advance'] = $advance;
         }
-
         if (!is_null($anchor)) {
             $apiParams['anchor'] = $anchor;
         }
-        $apiParams['body'] = $body;
-        $apiParams['path'] = $xpath;
-
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
+        if ($xpath !== \Revenexx\Omitted::Value) {
+            $apiParams['path'] = $xpath;
+        }
         if (!is_null($placement)) {
             $apiParams['placement'] = $placement;
         }
-        $apiParams['position'] = $position;
-        $apiParams['title'] = $title;
-
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
         if (!is_null($tourId)) {
             $apiParams['tour_id'] = $tourId;
         }
@@ -286,9 +300,9 @@ class HelpTours extends Service
     /**
      * The merchant's tours in every state.
      *
-     * @param ?HelpAnchorsListSurface $surface
-     * @param ?HelpArticlesListStatus $status
-     * @param ?HelpArticlesListAudience $audience
+     * @param ?HelpSurface $surface
+     * @param ?HelpStatus $status
+     * @param ?HelpAudience $audience
      * @param ?string $key
      * @param ?int $limit
      * @param ?int $offset
@@ -296,7 +310,7 @@ class HelpTours extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function helpToursList(?HelpAnchorsListSurface $surface = null, ?HelpArticlesListStatus $status = null, ?HelpArticlesListAudience $audience = null, ?string $key = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function helpToursList(?HelpSurface $surface = null, ?HelpStatus $status = null, ?HelpAudience $audience = null, ?string $key = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -351,18 +365,18 @@ class HelpTours extends Service
      *
      * @param string $key
      * @param ?array $title
-     * @param ?HelpArticlesListAudience $audience
-     * @param ?int $durationSeconds
-     * @param ?array $pages
-     * @param ?int $position
-     * @param ?string $startPath
-     * @param ?array $summary
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpTourWriteAudience $audience
+     * @param int|\Revenexx\Omitted|null $durationSeconds
+     * @param array|\Revenexx\Omitted|null $pages
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $startPath
+     * @param array|\Revenexx\Omitted|null $summary
+     * @param ?HelpTourWriteSurface $surface
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpToursCreate(string $key, ?array $title, ?HelpArticlesListAudience $audience = null, ?int $durationSeconds = null, ?array $pages = null, ?int $position = null, ?string $startPath = null, ?array $summary = null, ?HelpAnchorsListSurface $surface = null, ?string $idempotencyKey = null): array
+    public function helpToursCreate(string $key, ?array $title, ?HelpTourWriteAudience $audience = null, int|\Revenexx\Omitted|null $durationSeconds = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $pages = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startPath = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $summary = \Revenexx\Omitted::Value, ?HelpTourWriteSurface $surface = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -373,17 +387,25 @@ class HelpTours extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($audience)) {
             $apiParams['audience'] = $audience;
         }
-        $apiParams['duration_seconds'] = $durationSeconds;
+        if ($durationSeconds !== \Revenexx\Omitted::Value) {
+            $apiParams['duration_seconds'] = $durationSeconds;
+        }
         $apiParams['key'] = $key;
-        $apiParams['pages'] = $pages;
-        $apiParams['position'] = $position;
-        $apiParams['start_path'] = $startPath;
-        $apiParams['summary'] = $summary;
-
+        if ($pages !== \Revenexx\Omitted::Value) {
+            $apiParams['pages'] = $pages;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($startPath !== \Revenexx\Omitted::Value) {
+            $apiParams['start_path'] = $startPath;
+        }
+        if ($summary !== \Revenexx\Omitted::Value) {
+            $apiParams['summary'] = $summary;
+        }
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
@@ -492,20 +514,20 @@ class HelpTours extends Service
      * languages.
      *
      * @param string $id
-     * @param ?HelpArticlesListAudience $audience
-     * @param ?int $durationSeconds
+     * @param ?HelpTourChangeAudience $audience
+     * @param int|\Revenexx\Omitted|null $durationSeconds
      * @param ?string $key
-     * @param ?array $pages
-     * @param ?int $position
-     * @param ?string $startPath
-     * @param ?array $summary
-     * @param ?HelpAnchorsListSurface $surface
-     * @param ?array $title
+     * @param array|\Revenexx\Omitted|null $pages
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $startPath
+     * @param array|\Revenexx\Omitted|null $summary
+     * @param ?HelpTourChangeSurface $surface
+     * @param array|\Revenexx\Omitted|null $title
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpToursUpdate(string $id, ?HelpArticlesListAudience $audience = null, ?int $durationSeconds = null, ?string $key = null, ?array $pages = null, ?int $position = null, ?string $startPath = null, ?array $summary = null, ?HelpAnchorsListSurface $surface = null, ?array $title = null, ?string $idempotencyKey = null): array
+    public function helpToursUpdate(string $id, ?HelpTourChangeAudience $audience = null, int|\Revenexx\Omitted|null $durationSeconds = \Revenexx\Omitted::Value, ?string $key = null, array|\Revenexx\Omitted|null $pages = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startPath = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $summary = \Revenexx\Omitted::Value, ?HelpTourChangeSurface $surface = null, array|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -516,24 +538,33 @@ class HelpTours extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($audience)) {
             $apiParams['audience'] = $audience;
         }
-        $apiParams['duration_seconds'] = $durationSeconds;
-
+        if ($durationSeconds !== \Revenexx\Omitted::Value) {
+            $apiParams['duration_seconds'] = $durationSeconds;
+        }
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-        $apiParams['pages'] = $pages;
-        $apiParams['position'] = $position;
-        $apiParams['start_path'] = $startPath;
-        $apiParams['summary'] = $summary;
-
+        if ($pages !== \Revenexx\Omitted::Value) {
+            $apiParams['pages'] = $pages;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($startPath !== \Revenexx\Omitted::Value) {
+            $apiParams['start_path'] = $startPath;
+        }
+        if ($summary !== \Revenexx\Omitted::Value) {
+            $apiParams['summary'] = $summary;
+        }
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
-        $apiParams['title'] = $title;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

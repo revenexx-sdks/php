@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\BudgetType;
+use Revenexx\Enums\CostCenterUpdateRequestBudgetType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,7 +17,7 @@ $result = $costCenters->costCentersUpdate(
     id: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: BudgetType::MONETARY(), // optional
+    budgetType: CostCenterUpdateRequestBudgetType::MONETARY(), // optional
     code: '', // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional

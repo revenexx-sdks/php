@@ -6,12 +6,15 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\EligibilityRequestChannel;
 use Revenexx\Enums\Lang;
+use Revenexx\Enums\PreferenceLinksRequestChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListState;
-use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
+use Revenexx\Enums\MarketingConsentsLegalBasis;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListSource;
-use Revenexx\Enums\MarketingConsentsSubscriptionsRequestSource;
+use Revenexx\Enums\SubscriptionRequestChannel;
+use Revenexx\Enums\SubscriptionRequestSource;
 
 final class MarketingConsentsSubscriptionsTest extends TestCase
 {

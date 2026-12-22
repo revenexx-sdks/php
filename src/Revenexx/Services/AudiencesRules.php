@@ -6,9 +6,12 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\AudienceRuleWriteChannel;
+use Revenexx\Enums\AudienceRuleWriteKind;
+use Revenexx\Enums\AudienceRuleWriteMatchMode;
+use Revenexx\Enums\AudienceRulePatchChannel;
+use Revenexx\Enums\AudienceRulePatchKind;
+use Revenexx\Enums\AudienceRulePatchMatchMode;
 
 class AudiencesRules extends Service
 {
@@ -115,23 +118,23 @@ class AudiencesRules extends Service
 
     /**
      * @param string $audienceId
-     * @param ?AudiencesRulesCreateChannel $channel
-     * @param ?string $field
-     * @param ?AudiencesRulesCreateKind $kind
-     * @param ?MatchMode $matchMode
+     * @param AudienceRuleWriteChannel|\Revenexx\Omitted|null $channel
+     * @param string|\Revenexx\Omitted|null $field
+     * @param ?AudienceRuleWriteKind $kind
+     * @param AudienceRuleWriteMatchMode|\Revenexx\Omitted|null $matchMode
      * @param ?bool $negate
-     * @param ?string $operator
-     * @param ?string $parentId
+     * @param string|\Revenexx\Omitted|null $operator
+     * @param string|\Revenexx\Omitted|null $parentId
      * @param ?int $position
-     * @param ?string $subject
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?mixed $value
      * @param ?mixed $valueTo
-     * @param ?int $windowDays
+     * @param int|\Revenexx\Omitted|null $windowDays
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesRulesCreate(string $audienceId, ?AudiencesRulesCreateChannel $channel = null, ?string $field = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $operator = null, ?string $parentId = null, ?int $position = null, ?string $subject = null, mixed $value = null, mixed $valueTo = null, ?int $windowDays = null, ?string $idempotencyKey = null): array
+    public function audiencesRulesCreate(string $audienceId, AudienceRuleWriteChannel|\Revenexx\Omitted|null $channel = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $field = \Revenexx\Omitted::Value, ?AudienceRuleWriteKind $kind = null, AudienceRuleWriteMatchMode|\Revenexx\Omitted|null $matchMode = \Revenexx\Omitted::Value, ?bool $negate = null, string|\Revenexx\Omitted|null $operator = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, mixed $value = null, mixed $valueTo = null, int|\Revenexx\Omitted|null $windowDays = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -143,33 +146,42 @@ class AudiencesRules extends Service
 
         $apiParams = [];
         $apiParams['audience_id'] = $audienceId;
-        $apiParams['channel'] = $channel;
-        $apiParams['field'] = $field;
-
+        if ($channel !== \Revenexx\Omitted::Value) {
+            $apiParams['channel'] = $channel;
+        }
+        if ($field !== \Revenexx\Omitted::Value) {
+            $apiParams['field'] = $field;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['match_mode'] = $matchMode;
-
+        if ($matchMode !== \Revenexx\Omitted::Value) {
+            $apiParams['match_mode'] = $matchMode;
+        }
         if (!is_null($negate)) {
             $apiParams['negate'] = $negate;
         }
-        $apiParams['operator'] = $operator;
-        $apiParams['parent_id'] = $parentId;
-
+        if ($operator !== \Revenexx\Omitted::Value) {
+            $apiParams['operator'] = $operator;
+        }
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['subject'] = $subject;
-
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
         if (!is_null($value)) {
             $apiParams['value'] = $value;
         }
-
         if (!is_null($valueTo)) {
             $apiParams['value_to'] = $valueTo;
         }
-        $apiParams['window_days'] = $windowDays;
+        if ($windowDays !== \Revenexx\Omitted::Value) {
+            $apiParams['window_days'] = $windowDays;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -267,23 +279,23 @@ class AudiencesRules extends Service
     /**
      * @param string $id
      * @param ?string $audienceId
-     * @param ?AudiencesRulesCreateChannel $channel
-     * @param ?string $field
-     * @param ?AudiencesRulesCreateKind $kind
-     * @param ?MatchMode $matchMode
+     * @param AudienceRulePatchChannel|\Revenexx\Omitted|null $channel
+     * @param string|\Revenexx\Omitted|null $field
+     * @param ?AudienceRulePatchKind $kind
+     * @param AudienceRulePatchMatchMode|\Revenexx\Omitted|null $matchMode
      * @param ?bool $negate
-     * @param ?string $operator
-     * @param ?string $parentId
+     * @param string|\Revenexx\Omitted|null $operator
+     * @param string|\Revenexx\Omitted|null $parentId
      * @param ?int $position
-     * @param ?string $subject
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?mixed $value
      * @param ?mixed $valueTo
-     * @param ?int $windowDays
+     * @param int|\Revenexx\Omitted|null $windowDays
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesRulesUpdate(string $id, ?string $audienceId = null, ?AudiencesRulesCreateChannel $channel = null, ?string $field = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $operator = null, ?string $parentId = null, ?int $position = null, ?string $subject = null, mixed $value = null, mixed $valueTo = null, ?int $windowDays = null, ?string $idempotencyKey = null): array
+    public function audiencesRulesUpdate(string $id, ?string $audienceId = null, AudienceRulePatchChannel|\Revenexx\Omitted|null $channel = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $field = \Revenexx\Omitted::Value, ?AudienceRulePatchKind $kind = null, AudienceRulePatchMatchMode|\Revenexx\Omitted|null $matchMode = \Revenexx\Omitted::Value, ?bool $negate = null, string|\Revenexx\Omitted|null $operator = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, mixed $value = null, mixed $valueTo = null, int|\Revenexx\Omitted|null $windowDays = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -294,37 +306,45 @@ class AudiencesRules extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($audienceId)) {
             $apiParams['audience_id'] = $audienceId;
         }
-        $apiParams['channel'] = $channel;
-        $apiParams['field'] = $field;
-
+        if ($channel !== \Revenexx\Omitted::Value) {
+            $apiParams['channel'] = $channel;
+        }
+        if ($field !== \Revenexx\Omitted::Value) {
+            $apiParams['field'] = $field;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['match_mode'] = $matchMode;
-
+        if ($matchMode !== \Revenexx\Omitted::Value) {
+            $apiParams['match_mode'] = $matchMode;
+        }
         if (!is_null($negate)) {
             $apiParams['negate'] = $negate;
         }
-        $apiParams['operator'] = $operator;
-        $apiParams['parent_id'] = $parentId;
-
+        if ($operator !== \Revenexx\Omitted::Value) {
+            $apiParams['operator'] = $operator;
+        }
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['subject'] = $subject;
-
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
         if (!is_null($value)) {
             $apiParams['value'] = $value;
         }
-
         if (!is_null($valueTo)) {
             $apiParams['value_to'] = $valueTo;
         }
-        $apiParams['window_days'] = $windowDays;
+        if ($windowDays !== \Revenexx\Omitted::Value) {
+            $apiParams['window_days'] = $windowDays;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

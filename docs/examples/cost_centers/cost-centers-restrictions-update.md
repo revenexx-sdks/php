@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\CostCentersRestrictionsCreateType;
+use Revenexx\Enums\CostCenterRestrictionUpdateRequestType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,6 +18,6 @@ $result = $costCenters->costCentersRestrictionsUpdate(
     active: true, // optional
     costCenterId: '', // optional
     parameters: [], // optional
-    type: CostCentersRestrictionsCreateType::CONTACT(), // optional
+    type: CostCenterRestrictionUpdateRequestType::CONTACT(), // optional
     idempotencyKey: '' // optional
 );```

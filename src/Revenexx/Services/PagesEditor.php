@@ -77,12 +77,12 @@ class PagesEditor extends Service
      * back.
      *
      * @param ?array $actor
-     * @param ?array $items
+     * @param array|\Revenexx\Omitted|null $items
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorTranslate(?array $actor = null, ?array $items = null, ?string $idempotencyKey = null): array
+    public function pagesEditorTranslate(?array $actor = null, array|\Revenexx\Omitted|null $items = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -93,11 +93,12 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['items'] = $items;
+        if ($items !== \Revenexx\Omitted::Value) {
+            $apiParams['items'] = $items;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -162,12 +163,12 @@ class PagesEditor extends Service
      * send the whole bag.
      *
      * @param ?array $actor
-     * @param ?array $settings
+     * @param array|\Revenexx\Omitted|null $settings
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorUserSettingsPut(?array $actor = null, ?array $settings = null, ?string $idempotencyKey = null): array
+    public function pagesEditorUserSettingsPut(?array $actor = null, array|\Revenexx\Omitted|null $settings = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -178,11 +179,12 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['settings'] = $settings;
+        if ($settings !== \Revenexx\Omitted::Value) {
+            $apiParams['settings'] = $settings;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -216,12 +218,12 @@ class PagesEditor extends Service
      * @param string $pageId
      * @param int $index
      * @param ?array $actor
-     * @param ?string $langcode
+     * @param string|\Revenexx\Omitted|null $langcode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorHistory(string $pageId, int $index, ?array $actor = null, ?string $langcode = null, ?string $idempotencyKey = null): array
+    public function pagesEditorHistory(string $pageId, int $index, ?array $actor = null, string|\Revenexx\Omitted|null $langcode = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -232,12 +234,13 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
         $apiParams['index'] = $index;
-        $apiParams['langcode'] = $langcode;
+        if ($langcode !== \Revenexx\Omitted::Value) {
+            $apiParams['langcode'] = $langcode;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -308,12 +311,12 @@ class PagesEditor extends Service
      * @param bool $enabled
      * @param int $index
      * @param ?array $actor
-     * @param ?string $langcode
+     * @param string|\Revenexx\Omitted|null $langcode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorMutationStatus(string $pageId, bool $enabled, int $index, ?array $actor = null, ?string $langcode = null, ?string $idempotencyKey = null): array
+    public function pagesEditorMutationStatus(string $pageId, bool $enabled, int $index, ?array $actor = null, string|\Revenexx\Omitted|null $langcode = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -324,13 +327,14 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
         $apiParams['enabled'] = $enabled;
         $apiParams['index'] = $index;
-        $apiParams['langcode'] = $langcode;
+        if ($langcode !== \Revenexx\Omitted::Value) {
+            $apiParams['langcode'] = $langcode;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -366,13 +370,13 @@ class PagesEditor extends Service
      * @param string $pageId
      * @param string $plugin
      * @param ?array $actor
-     * @param ?string $langcode
-     * @param ?array $payload
+     * @param string|\Revenexx\Omitted|null $langcode
+     * @param array|\Revenexx\Omitted|null $payload
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorMutate(string $pageId, string $plugin, ?array $actor = null, ?string $langcode = null, ?array $payload = null, ?string $idempotencyKey = null): array
+    public function pagesEditorMutate(string $pageId, string $plugin, ?array $actor = null, string|\Revenexx\Omitted|null $langcode = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payload = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -383,12 +387,15 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['langcode'] = $langcode;
-        $apiParams['payload'] = $payload;
+        if ($langcode !== \Revenexx\Omitted::Value) {
+            $apiParams['langcode'] = $langcode;
+        }
+        if ($payload !== \Revenexx\Omitted::Value) {
+            $apiParams['payload'] = $payload;
+        }
         $apiParams['plugin'] = $plugin;
 
         $apiHeaders = [];
@@ -436,11 +443,9 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-
         if (!is_null($ttlHours)) {
             $apiParams['ttlHours'] = $ttlHours;
         }
@@ -481,14 +486,14 @@ class PagesEditor extends Service
      *
      * @param string $pageId
      * @param ?array $actor
-     * @param ?bool $force
-     * @param ?string $label
+     * @param bool|\Revenexx\Omitted|null $force
+     * @param string|\Revenexx\Omitted|null $label
      * @param ?bool $dryRun
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorPublish(string $pageId, ?array $actor = null, ?bool $force = null, ?string $label = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function pagesEditorPublish(string $pageId, ?array $actor = null, bool|\Revenexx\Omitted|null $force = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $label = \Revenexx\Omitted::Value, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -499,16 +504,18 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
-        $apiParams['force'] = $force;
-        $apiParams['label'] = $label;
+        if ($force !== \Revenexx\Omitted::Value) {
+            $apiParams['force'] = $force;
+        }
+        if ($label !== \Revenexx\Omitted::Value) {
+            $apiParams['label'] = $label;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -599,7 +606,6 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
@@ -732,15 +738,15 @@ class PagesEditor extends Service
      * @param string $label
      * @param array $uuids
      * @param ?array $actor
-     * @param ?string $description
-     * @param ?string $fieldName
-     * @param ?bool $isDefault
-     * @param ?string $pageBundle
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $fieldName
+     * @param bool|\Revenexx\Omitted|null $isDefault
+     * @param string|\Revenexx\Omitted|null $pageBundle
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorTemplatesCreate(string $pageId, string $label, array $uuids, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?string $pageBundle = null, ?string $idempotencyKey = null): array
+    public function pagesEditorTemplatesCreate(string $pageId, string $label, array $uuids, ?array $actor = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fieldName = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isDefault = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $pageBundle = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -751,15 +757,22 @@ class PagesEditor extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['description'] = $description;
-        $apiParams['fieldName'] = $fieldName;
-        $apiParams['isDefault'] = $isDefault;
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($fieldName !== \Revenexx\Omitted::Value) {
+            $apiParams['fieldName'] = $fieldName;
+        }
+        if ($isDefault !== \Revenexx\Omitted::Value) {
+            $apiParams['isDefault'] = $isDefault;
+        }
         $apiParams['label'] = $label;
-        $apiParams['pageBundle'] = $pageBundle;
+        if ($pageBundle !== \Revenexx\Omitted::Value) {
+            $apiParams['pageBundle'] = $pageBundle;
+        }
         $apiParams['uuids'] = $uuids;
 
         $apiHeaders = [];

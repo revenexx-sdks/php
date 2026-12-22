@@ -133,20 +133,16 @@ class ReviewsRequests extends Service
 
         $apiParams = [];
         $apiParams['contact_id'] = $contactId;
-
         if (!is_null($journeyRef)) {
             $apiParams['journey_ref'] = $journeyRef;
         }
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
         $apiParams['order_id'] = $orderId;
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
@@ -232,11 +228,9 @@ class ReviewsRequests extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($reviews)) {
             $apiParams['reviews'] = $reviews;
         }

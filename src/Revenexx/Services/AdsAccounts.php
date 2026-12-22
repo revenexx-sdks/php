@@ -7,8 +7,9 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\Platform;
-use Revenexx\Enums\Status;
+use Revenexx\Enums\AdAccountWritePlatform;
+use Revenexx\Enums\AdAccountPatchPlatform;
+use Revenexx\Enums\AccountStatusStatus;
 
 class AdsAccounts extends Service
 {
@@ -128,24 +129,24 @@ class AdsAccounts extends Service
     /**
      * @param string $externalAccountId
      * @param string $name
-     * @param Platform $platform
+     * @param AdAccountWritePlatform $platform
      * @param ?int $clicksTotal
-     * @param ?string $connectionRef
+     * @param string|\Revenexx\Omitted|null $connectionRef
      * @param ?float $conversionValueTotal
      * @param ?int $conversionsTotal
      * @param ?string $currency
      * @param ?mixed $externalRefs
-     * @param ?string $figuresAt
+     * @param string|\Revenexx\Omitted|null $figuresAt
      * @param ?mixed $metadata
-     * @param ?float $roas
+     * @param float|\Revenexx\Omitted|null $roas
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?float $spendTotal
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsCreate(string $externalAccountId, string $name, Platform $platform, ?int $clicksTotal = null, ?string $connectionRef = null, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, mixed $externalRefs = null, ?string $figuresAt = null, mixed $metadata = null, ?float $roas = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?float $spendTotal = null, ?string $idempotencyKey = null): array
+    public function adsAccountsCreate(string $externalAccountId, string $name, AdAccountWritePlatform $platform, ?int $clicksTotal = null, string|\Revenexx\Omitted|null $connectionRef = \Revenexx\Omitted::Value, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, mixed $externalRefs = null, string|\Revenexx\Omitted|null $figuresAt = \Revenexx\Omitted::Value, mixed $metadata = null, float|\Revenexx\Omitted|null $roas = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $spendTotal = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -156,42 +157,42 @@ class AdsAccounts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($clicksTotal)) {
             $apiParams['clicks_total'] = $clicksTotal;
         }
-        $apiParams['connection_ref'] = $connectionRef;
-
+        if ($connectionRef !== \Revenexx\Omitted::Value) {
+            $apiParams['connection_ref'] = $connectionRef;
+        }
         if (!is_null($conversionValueTotal)) {
             $apiParams['conversion_value_total'] = $conversionValueTotal;
         }
-
         if (!is_null($conversionsTotal)) {
             $apiParams['conversions_total'] = $conversionsTotal;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
         $apiParams['external_account_id'] = $externalAccountId;
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-        $apiParams['figures_at'] = $figuresAt;
-
+        if ($figuresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['figures_at'] = $figuresAt;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
         $apiParams['platform'] = $platform;
-        $apiParams['roas'] = $roas;
-
+        if ($roas !== \Revenexx\Omitted::Value) {
+            $apiParams['roas'] = $roas;
+        }
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($spendTotal)) {
             $apiParams['spend_total'] = $spendTotal;
         }
@@ -387,25 +388,25 @@ class AdsAccounts extends Service
     /**
      * @param string $id
      * @param ?int $clicksTotal
-     * @param ?string $connectionRef
+     * @param string|\Revenexx\Omitted|null $connectionRef
      * @param ?float $conversionValueTotal
      * @param ?int $conversionsTotal
      * @param ?string $currency
      * @param ?string $externalAccountId
      * @param ?mixed $externalRefs
-     * @param ?string $figuresAt
+     * @param string|\Revenexx\Omitted|null $figuresAt
      * @param ?mixed $metadata
      * @param ?string $name
-     * @param ?Platform $platform
-     * @param ?float $roas
+     * @param ?AdAccountPatchPlatform $platform
+     * @param float|\Revenexx\Omitted|null $roas
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?float $spendTotal
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsUpdate(string $id, ?int $clicksTotal = null, ?string $connectionRef = null, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, ?string $externalAccountId = null, mixed $externalRefs = null, ?string $figuresAt = null, mixed $metadata = null, ?string $name = null, ?Platform $platform = null, ?float $roas = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?float $spendTotal = null, ?string $idempotencyKey = null): array
+    public function adsAccountsUpdate(string $id, ?int $clicksTotal = null, string|\Revenexx\Omitted|null $connectionRef = \Revenexx\Omitted::Value, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, ?string $externalAccountId = null, mixed $externalRefs = null, string|\Revenexx\Omitted|null $figuresAt = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, ?AdAccountPatchPlatform $platform = null, float|\Revenexx\Omitted|null $roas = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $spendTotal = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -416,51 +417,48 @@ class AdsAccounts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($clicksTotal)) {
             $apiParams['clicks_total'] = $clicksTotal;
         }
-        $apiParams['connection_ref'] = $connectionRef;
-
+        if ($connectionRef !== \Revenexx\Omitted::Value) {
+            $apiParams['connection_ref'] = $connectionRef;
+        }
         if (!is_null($conversionValueTotal)) {
             $apiParams['conversion_value_total'] = $conversionValueTotal;
         }
-
         if (!is_null($conversionsTotal)) {
             $apiParams['conversions_total'] = $conversionsTotal;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($externalAccountId)) {
             $apiParams['external_account_id'] = $externalAccountId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-        $apiParams['figures_at'] = $figuresAt;
-
+        if ($figuresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['figures_at'] = $figuresAt;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($platform)) {
             $apiParams['platform'] = $platform;
         }
-        $apiParams['roas'] = $roas;
-
+        if ($roas !== \Revenexx\Omitted::Value) {
+            $apiParams['roas'] = $roas;
+        }
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($spendTotal)) {
             $apiParams['spend_total'] = $spendTotal;
         }
@@ -531,13 +529,13 @@ class AdsAccounts extends Service
      * Called by a connector workflow when a login expired or works again.
      *
      * @param string $id
-     * @param Status $status
+     * @param AccountStatusStatus $status
      * @param ?string $error
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsStatus(string $id, Status $status, ?string $error = null, ?string $idempotencyKey = null): array
+    public function adsAccountsStatus(string $id, AccountStatusStatus $status, ?string $error = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -548,7 +546,6 @@ class AdsAccounts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($error)) {
             $apiParams['error'] = $error;
         }

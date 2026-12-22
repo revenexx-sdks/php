@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRecords;
-use Revenexx\Enums\Action;
-use Revenexx\Enums\Surface;
+use Revenexx\Enums\ConsentRecordCreateRequestAction;
+use Revenexx\Enums\ConsentRecordCreateRequestSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,11 +15,11 @@ $client = (new Client())
 $consentManagerRecords = new ConsentManagerRecords($client);
 
 $result = $consentManagerRecords->consentManagerRecordsCreate(
-    action: Action::ACCEPTALL(),
+    action: ConsentRecordCreateRequestAction::ACCEPTALL(),
     consentId: '',
     locale: 'de',
     policyVersionId: '',
-    surface: Surface::FIRSTLAYER(),
+    surface: ConsentRecordCreateRequestSurface::FIRSTLAYER(),
     clientTs: '2026-01-01T12:00:00Z', // optional
     decisions: [], // optional
     pagePath: '/produkte/schrauben', // optional

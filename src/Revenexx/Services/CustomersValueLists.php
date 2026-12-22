@@ -6,7 +6,22 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\AddressTypeRowCreateRequestTone;
+use Revenexx\Enums\AddressTypeRowUpdateRequestTone;
+use Revenexx\Enums\ContactEventKindCreateRequestTone;
+use Revenexx\Enums\ContactEventKindUpdateRequestTone;
+use Revenexx\Enums\ContactLifecycleStageCreateRequestTone;
+use Revenexx\Enums\ContactLifecycleStageUpdateRequestTone;
+use Revenexx\Enums\ContactPointKindCreateRequestTone;
+use Revenexx\Enums\ContactPointKindUpdateRequestTone;
+use Revenexx\Enums\CustomerGroupCreateRequestTone;
+use Revenexx\Enums\CustomerGroupUpdateRequestTone;
+use Revenexx\Enums\LegalFormCreateRequestTone;
+use Revenexx\Enums\LegalFormUpdateRequestTone;
+use Revenexx\Enums\LifecycleStageCreateRequestTone;
+use Revenexx\Enums\LifecycleStageUpdateRequestTone;
+use Revenexx\Enums\PaymentTermCreateRequestTone;
+use Revenexx\Enums\PaymentTermUpdateRequestTone;
 use Revenexx\Enums\CustomersVocabulariesGetName;
 
 class CustomersValueLists extends Service
@@ -74,17 +89,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?AddressTypeRowCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAddressTypesCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersAddressTypesCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?AddressTypeRowCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -95,24 +110,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -236,18 +253,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?AddressTypeRowUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAddressTypesUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersAddressTypesUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?AddressTypeRowUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -258,26 +275,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -361,17 +379,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?ContactEventKindCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactEventKindsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersContactEventKindsCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?ContactEventKindCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -382,24 +400,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -523,18 +543,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?ContactEventKindUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactEventKindsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersContactEventKindsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?ContactEventKindUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -545,26 +565,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -650,17 +671,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?ContactLifecycleStageCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactLifecycleStagesCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersContactLifecycleStagesCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?ContactLifecycleStageCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -671,24 +692,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -813,18 +836,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?ContactLifecycleStageUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactLifecycleStagesUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersContactLifecycleStagesUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?ContactLifecycleStageUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -835,26 +858,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -938,17 +962,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?ContactPointKindCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactPointKindsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersContactPointKindsCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?ContactPointKindCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -959,24 +983,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -1100,18 +1126,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?ContactPointKindUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactPointKindsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersContactPointKindsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?ContactPointKindUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1122,26 +1148,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -1228,17 +1255,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?CustomerGroupCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersCustomerGroupsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersCustomerGroupsCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?CustomerGroupCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1249,24 +1276,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -1393,18 +1422,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?CustomerGroupUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersCustomerGroupsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersCustomerGroupsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?CustomerGroupUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1415,26 +1444,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -1566,17 +1596,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?LegalFormCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersLegalFormsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersLegalFormsCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?LegalFormCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1587,24 +1617,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -1728,18 +1760,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?LegalFormUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersLegalFormsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersLegalFormsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?LegalFormUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1750,26 +1782,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -1853,17 +1886,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?LifecycleStageCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersLifecycleStagesCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersLifecycleStagesCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?LifecycleStageCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1874,24 +1907,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -2014,18 +2049,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?LifecycleStageUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersLifecycleStagesUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersLifecycleStagesUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?LifecycleStageUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2036,26 +2071,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -2139,17 +2175,17 @@ class CustomersValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?PaymentTermCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersPaymentTermsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersPaymentTermsCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?PaymentTermCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2160,24 +2196,26 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -2300,18 +2338,18 @@ class CustomersValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?PaymentTermUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersPaymentTermsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersPaymentTermsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?PaymentTermUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2322,26 +2360,27 @@ class CustomersValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }

@@ -5,7 +5,7 @@ use Revenexx\Client;
 use Revenexx\Services\Visits;
 use Revenexx\Enums\VisitsListOrder;
 use Revenexx\Enums\VisitsListState;
-use Revenexx\Enums\ReportState;
+use Revenexx\Enums\VisitsListReportState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -25,6 +25,6 @@ $result = $visits->visitsList(
     purpose: '', // optional
     outcome: '', // optional
     appointmentId: '', // optional
-    reportState: ReportState::NONE(), // optional
+    reportState: VisitsListReportState::NONE(), // optional
     visitDate: '2026-01-01' // optional
 );```

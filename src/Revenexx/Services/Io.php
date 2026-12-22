@@ -8,12 +8,16 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\ListBulkJobsType;
 use Revenexx\Enums\ListBulkJobsStatus;
-use Revenexx\Enums\Format;
-use Revenexx\Enums\Mode;
+use Revenexx\Enums\CreateExportFormat;
+use Revenexx\Enums\CreateImportFormat;
+use Revenexx\Enums\CreateImportMode;
 use Revenexx\Enums\CreateImportTarget;
 use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\CreateProfileFormat;
-use Revenexx\Enums\ApplyMode;
+use Revenexx\Enums\CreateProfileApplyMode;
+use Revenexx\Enums\UpdateProfileDirection;
+use Revenexx\Enums\UpdateProfileFormat;
+use Revenexx\Enums\UpdateProfileApplyMode;
 
 class Io extends Service
 {
@@ -179,12 +183,12 @@ class Io extends Service
      * @param string $app
      * @param string $entity
      * @param string $vendor
-     * @param ?Format $format
+     * @param ?CreateExportFormat $format
      * @param ?string $profileId
      * @throws RevenexxException
      * @return array
      */
-    public function createExport(string $app, string $entity, string $vendor, ?Format $format = null, ?string $profileId = null): array
+    public function createExport(string $app, string $entity, string $vendor, ?CreateExportFormat $format = null, ?string $profileId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -197,11 +201,9 @@ class Io extends Service
         $apiParams = [];
         $apiParams['app'] = $app;
         $apiParams['entity'] = $entity;
-
         if (!is_null($format)) {
             $apiParams['format'] = $format;
         }
-
         if (!is_null($profileId)) {
             $apiParams['profile_id'] = $profileId;
         }
@@ -280,16 +282,16 @@ class Io extends Service
      * @param string $objectKey
      * @param string $vendor
      * @param ?bool $dryRun
-     * @param ?Format $format
+     * @param ?CreateImportFormat $format
      * @param ?array $keys
      * @param ?int $maxRejects
-     * @param ?Mode $mode
+     * @param ?CreateImportMode $mode
      * @param ?string $profileId
      * @param ?CreateImportTarget $target
      * @throws RevenexxException
      * @return array
      */
-    public function createImport(string $app, string $entity, string $objectKey, string $vendor, ?bool $dryRun = null, ?Format $format = null, ?array $keys = null, ?int $maxRejects = null, ?Mode $mode = null, ?string $profileId = null, ?CreateImportTarget $target = null): array
+    public function createImport(string $app, string $entity, string $objectKey, string $vendor, ?bool $dryRun = null, ?CreateImportFormat $format = null, ?array $keys = null, ?int $maxRejects = null, ?CreateImportMode $mode = null, ?string $profileId = null, ?CreateImportTarget $target = null): array
     {
         $apiPath = str_replace(
             [],
@@ -301,33 +303,26 @@ class Io extends Service
 
         $apiParams = [];
         $apiParams['app'] = $app;
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
         $apiParams['entity'] = $entity;
-
         if (!is_null($format)) {
             $apiParams['format'] = $format;
         }
-
         if (!is_null($keys)) {
             $apiParams['keys'] = $keys;
         }
-
         if (!is_null($maxRejects)) {
             $apiParams['max_rejects'] = $maxRejects;
         }
-
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
         $apiParams['object_key'] = $objectKey;
-
         if (!is_null($profileId)) {
             $apiParams['profile_id'] = $profileId;
         }
-
         if (!is_null($target)) {
             $apiParams['target'] = $target;
         }
@@ -452,14 +447,14 @@ class Io extends Service
      * @param CreateProfileFormat $format
      * @param string $name
      * @param string $vendor
-     * @param ?ApplyMode $applyMode
+     * @param ?CreateProfileApplyMode $applyMode
      * @param ?array $mapping
-     * @param ?array $markets
+     * @param array|\Revenexx\Omitted|null $markets
      * @param ?array $options
      * @throws RevenexxException
      * @return array
      */
-    public function createProfile(string $app, CreateProfileDirection $direction, string $entity, CreateProfileFormat $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
+    public function createProfile(string $app, CreateProfileDirection $direction, string $entity, CreateProfileFormat $format, string $name, string $vendor, ?CreateProfileApplyMode $applyMode = null, ?array $mapping = null, array|\Revenexx\Omitted|null $markets = \Revenexx\Omitted::Value, ?array $options = null): array
     {
         $apiPath = str_replace(
             [],
@@ -471,20 +466,19 @@ class Io extends Service
 
         $apiParams = [];
         $apiParams['app'] = $app;
-
         if (!is_null($applyMode)) {
             $apiParams['apply_mode'] = $applyMode;
         }
         $apiParams['direction'] = $direction;
         $apiParams['entity'] = $entity;
         $apiParams['format'] = $format;
-
         if (!is_null($mapping)) {
             $apiParams['mapping'] = $mapping;
         }
-        $apiParams['markets'] = $markets;
+        if ($markets !== \Revenexx\Omitted::Value) {
+            $apiParams['markets'] = $markets;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($options)) {
             $apiParams['options'] = $options;
         }
@@ -591,19 +585,19 @@ class Io extends Service
      *
      * @param string $id
      * @param string $app
-     * @param CreateProfileDirection $direction
+     * @param UpdateProfileDirection $direction
      * @param string $entity
-     * @param CreateProfileFormat $format
+     * @param UpdateProfileFormat $format
      * @param string $name
      * @param string $vendor
-     * @param ?ApplyMode $applyMode
+     * @param ?UpdateProfileApplyMode $applyMode
      * @param ?array $mapping
-     * @param ?array $markets
+     * @param array|\Revenexx\Omitted|null $markets
      * @param ?array $options
      * @throws RevenexxException
      * @return array
      */
-    public function updateProfile(string $id, string $app, CreateProfileDirection $direction, string $entity, CreateProfileFormat $format, string $name, string $vendor, ?ApplyMode $applyMode = null, ?array $mapping = null, ?array $markets = null, ?array $options = null): array
+    public function updateProfile(string $id, string $app, UpdateProfileDirection $direction, string $entity, UpdateProfileFormat $format, string $name, string $vendor, ?UpdateProfileApplyMode $applyMode = null, ?array $mapping = null, array|\Revenexx\Omitted|null $markets = \Revenexx\Omitted::Value, ?array $options = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -615,20 +609,19 @@ class Io extends Service
 
         $apiParams = [];
         $apiParams['app'] = $app;
-
         if (!is_null($applyMode)) {
             $apiParams['apply_mode'] = $applyMode;
         }
         $apiParams['direction'] = $direction;
         $apiParams['entity'] = $entity;
         $apiParams['format'] = $format;
-
         if (!is_null($mapping)) {
             $apiParams['mapping'] = $mapping;
         }
-        $apiParams['markets'] = $markets;
+        if ($markets !== \Revenexx\Omitted::Value) {
+            $apiParams['markets'] = $markets;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($options)) {
             $apiParams['options'] = $options;
         }
@@ -675,15 +668,12 @@ class Io extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
-
         if (!is_null($markets)) {
             $apiParams['markets'] = $markets;
         }
-
         if (!is_null($objectKey)) {
             $apiParams['object_key'] = $objectKey;
         }
@@ -728,7 +718,6 @@ class Io extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($extension)) {
             $apiParams['extension'] = $extension;
         }

@@ -6,12 +6,16 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Condition;
-use Revenexx\Enums\Effect;
-use Revenexx\Enums\ApproverType;
-use Revenexx\Enums\ProcurementPurchaseRequestItemsCreateType;
-use Revenexx\Enums\Unmatched;
-use Revenexx\Enums\BudgetBasis;
+use Revenexx\Enums\ApprovalRuleCreateRequestCondition;
+use Revenexx\Enums\ApprovalRuleCreateRequestEffect;
+use Revenexx\Enums\ApprovalRuleCreateRequestApproverType;
+use Revenexx\Enums\ApprovalRuleUpdateRequestApproverType;
+use Revenexx\Enums\ApprovalRuleUpdateRequestCondition;
+use Revenexx\Enums\ApprovalRuleUpdateRequestEffect;
+use Revenexx\Enums\PurchaseRequestItemCreateRequestType;
+use Revenexx\Enums\PurchaseRequestItemUpdateRequestType;
+use Revenexx\Enums\PurchaseRequestImportRequestUnmatched;
+use Revenexx\Enums\PurchaseRequestUpdateRequestBudgetBasis;
 use Revenexx\Enums\ProcurementVocabulariesGetName;
 
 class Procurement extends Service
@@ -67,24 +71,24 @@ class Procurement extends Service
     }
 
     /**
-     * @param Condition $condition
-     * @param Effect $effect
+     * @param ApprovalRuleCreateRequestCondition $condition
+     * @param ApprovalRuleCreateRequestEffect $effect
      * @param string $name
      * @param ?bool $active
-     * @param ?string $approverContactId
-     * @param ?string $approverRole
-     * @param ?ApproverType $approverType
-     * @param ?array $conditionParameters
-     * @param ?string $costCenterId
-     * @param ?array $effectParameters
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $approverContactId
+     * @param string|\Revenexx\Omitted|null $approverRole
+     * @param ?ApprovalRuleCreateRequestApproverType $approverType
+     * @param array|\Revenexx\Omitted|null $conditionParameters
+     * @param string|\Revenexx\Omitted|null $costCenterId
+     * @param array|\Revenexx\Omitted|null $effectParameters
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $sequence
      * @param ?bool $showCondition
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementApprovalRulesCreate(Condition $condition, Effect $effect, string $name, ?bool $active = null, ?string $approverContactId = null, ?string $approverRole = null, ?ApproverType $approverType = null, ?array $conditionParameters = null, ?string $costCenterId = null, ?array $effectParameters = null, ?array $metadata = null, ?int $sequence = null, ?bool $showCondition = null, ?string $idempotencyKey = null): array
+    public function procurementApprovalRulesCreate(ApprovalRuleCreateRequestCondition $condition, ApprovalRuleCreateRequestEffect $effect, string $name, ?bool $active = null, string|\Revenexx\Omitted|null $approverContactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $approverRole = \Revenexx\Omitted::Value, ?ApprovalRuleCreateRequestApproverType $approverType = null, array|\Revenexx\Omitted|null $conditionParameters = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $effectParameters = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $sequence = null, ?bool $showCondition = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -95,28 +99,36 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['approver_contact_id'] = $approverContactId;
-        $apiParams['approver_role'] = $approverRole;
-
+        if ($approverContactId !== \Revenexx\Omitted::Value) {
+            $apiParams['approver_contact_id'] = $approverContactId;
+        }
+        if ($approverRole !== \Revenexx\Omitted::Value) {
+            $apiParams['approver_role'] = $approverRole;
+        }
         if (!is_null($approverType)) {
             $apiParams['approver_type'] = $approverType;
         }
         $apiParams['condition'] = $condition;
-        $apiParams['condition_parameters'] = $conditionParameters;
-        $apiParams['cost_center_id'] = $costCenterId;
+        if ($conditionParameters !== \Revenexx\Omitted::Value) {
+            $apiParams['condition_parameters'] = $conditionParameters;
+        }
+        if ($costCenterId !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center_id'] = $costCenterId;
+        }
         $apiParams['effect'] = $effect;
-        $apiParams['effect_parameters'] = $effectParameters;
-        $apiParams['metadata'] = $metadata;
+        if ($effectParameters !== \Revenexx\Omitted::Value) {
+            $apiParams['effect_parameters'] = $effectParameters;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($sequence)) {
             $apiParams['sequence'] = $sequence;
         }
-
         if (!is_null($showCondition)) {
             $apiParams['show_condition'] = $showCondition;
         }
@@ -217,15 +229,15 @@ class Procurement extends Service
     /**
      * @param string $id
      * @param ?bool $active
-     * @param ?string $approverContactId
-     * @param ?string $approverRole
-     * @param ?ApproverType $approverType
-     * @param ?Condition $condition
-     * @param ?array $conditionParameters
-     * @param ?string $costCenterId
-     * @param ?Effect $effect
-     * @param ?array $effectParameters
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $approverContactId
+     * @param string|\Revenexx\Omitted|null $approverRole
+     * @param ?ApprovalRuleUpdateRequestApproverType $approverType
+     * @param ?ApprovalRuleUpdateRequestCondition $condition
+     * @param array|\Revenexx\Omitted|null $conditionParameters
+     * @param string|\Revenexx\Omitted|null $costCenterId
+     * @param ?ApprovalRuleUpdateRequestEffect $effect
+     * @param array|\Revenexx\Omitted|null $effectParameters
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?int $sequence
      * @param ?bool $showCondition
@@ -233,7 +245,7 @@ class Procurement extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function procurementApprovalRulesUpdate(string $id, ?bool $active = null, ?string $approverContactId = null, ?string $approverRole = null, ?ApproverType $approverType = null, ?Condition $condition = null, ?array $conditionParameters = null, ?string $costCenterId = null, ?Effect $effect = null, ?array $effectParameters = null, ?array $metadata = null, ?string $name = null, ?int $sequence = null, ?bool $showCondition = null, ?string $idempotencyKey = null): array
+    public function procurementApprovalRulesUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $approverContactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $approverRole = \Revenexx\Omitted::Value, ?ApprovalRuleUpdateRequestApproverType $approverType = null, ?ApprovalRuleUpdateRequestCondition $condition = null, array|\Revenexx\Omitted|null $conditionParameters = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, ?ApprovalRuleUpdateRequestEffect $effect = null, array|\Revenexx\Omitted|null $effectParameters = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?int $sequence = null, ?bool $showCondition = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -244,37 +256,42 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['approver_contact_id'] = $approverContactId;
-        $apiParams['approver_role'] = $approverRole;
-
+        if ($approverContactId !== \Revenexx\Omitted::Value) {
+            $apiParams['approver_contact_id'] = $approverContactId;
+        }
+        if ($approverRole !== \Revenexx\Omitted::Value) {
+            $apiParams['approver_role'] = $approverRole;
+        }
         if (!is_null($approverType)) {
             $apiParams['approver_type'] = $approverType;
         }
-
         if (!is_null($condition)) {
             $apiParams['condition'] = $condition;
         }
-        $apiParams['condition_parameters'] = $conditionParameters;
-        $apiParams['cost_center_id'] = $costCenterId;
-
+        if ($conditionParameters !== \Revenexx\Omitted::Value) {
+            $apiParams['condition_parameters'] = $conditionParameters;
+        }
+        if ($costCenterId !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center_id'] = $costCenterId;
+        }
         if (!is_null($effect)) {
             $apiParams['effect'] = $effect;
         }
-        $apiParams['effect_parameters'] = $effectParameters;
-        $apiParams['metadata'] = $metadata;
-
+        if ($effectParameters !== \Revenexx\Omitted::Value) {
+            $apiParams['effect_parameters'] = $effectParameters;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($sequence)) {
             $apiParams['sequence'] = $sequence;
         }
-
         if (!is_null($showCondition)) {
             $apiParams['show_condition'] = $showCondition;
         }
@@ -752,12 +769,12 @@ class Procurement extends Service
 
     /**
      * @param string $id
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPendingApprovalsApprove(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function procurementPendingApprovalsApprove(string $id, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -768,7 +785,9 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -793,12 +812,12 @@ class Procurement extends Service
 
     /**
      * @param string $id
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPendingApprovalsDecline(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function procurementPendingApprovalsDecline(string $id, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -809,7 +828,9 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -964,30 +985,30 @@ class Procurement extends Service
      * @param string $name
      * @param string $purchaseRequestId
      * @param float $quantity
-     * @param ?array $configuration
-     * @param ?string $costCenter
-     * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param array|\Revenexx\Omitted|null $configuration
+     * @param string|\Revenexx\Omitted|null $costCenter
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
      * @param ?float $lineTotal
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $position
-     * @param ?string $positionText
-     * @param ?array $product
-     * @param ?string $productId
-     * @param ?string $sku
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $positionText
+     * @param array|\Revenexx\Omitted|null $product
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?float $taxAmount
      * @param ?float $taxRate
-     * @param ?ProcurementPurchaseRequestItemsCreateType $type
-     * @param ?string $unit
+     * @param ?PurchaseRequestItemCreateRequestType $type
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?float $unitPrice
-     * @param ?array $userData
+     * @param array|\Revenexx\Omitted|null $userData
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestItemsCreate(string $name, string $purchaseRequestId, float $quantity, ?array $configuration = null, ?string $costCenter = null, ?string $externalId = null, ?array $externalRefs = null, ?float $lineTotal = null, ?array $metadata = null, ?int $position = null, ?string $positionText = null, ?array $product = null, ?string $productId = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxAmount = null, ?float $taxRate = null, ?ProcurementPurchaseRequestItemsCreateType $type = null, ?string $unit = null, ?float $unitPrice = null, ?array $userData = null, ?string $idempotencyKey = null): array
+    public function procurementPurchaseRequestItemsCreate(string $name, string $purchaseRequestId, float $quantity, array|\Revenexx\Omitted|null $configuration = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenter = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, ?float $lineTotal = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $positionText = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $product = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $taxAmount = null, ?float $taxRate = null, ?PurchaseRequestItemCreateRequestType $type = null, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?float $unitPrice = null, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -998,46 +1019,66 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['configuration'] = $configuration;
-        $apiParams['cost_center'] = $costCenter;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-
+        if ($configuration !== \Revenexx\Omitted::Value) {
+            $apiParams['configuration'] = $configuration;
+        }
+        if ($costCenter !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center'] = $costCenter;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
         if (!is_null($lineTotal)) {
             $apiParams['line_total'] = $lineTotal;
         }
-        $apiParams['metadata'] = $metadata;
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['position_text'] = $positionText;
-        $apiParams['product'] = $product;
-        $apiParams['product_id'] = $productId;
+        if ($positionText !== \Revenexx\Omitted::Value) {
+            $apiParams['position_text'] = $positionText;
+        }
+        if ($product !== \Revenexx\Omitted::Value) {
+            $apiParams['product'] = $product;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         $apiParams['purchase_request_id'] = $purchaseRequestId;
         $apiParams['quantity'] = $quantity;
-        $apiParams['sku'] = $sku;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($taxAmount)) {
             $apiParams['tax_amount'] = $taxAmount;
         }
-
         if (!is_null($taxRate)) {
             $apiParams['tax_rate'] = $taxRate;
         }
-
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-        $apiParams['unit'] = $unit;
-
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
         if (!is_null($unitPrice)) {
             $apiParams['unit_price'] = $unitPrice;
         }
-        $apiParams['user_data'] = $userData;
+        if ($userData !== \Revenexx\Omitted::Value) {
+            $apiParams['user_data'] = $userData;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1134,33 +1175,33 @@ class Procurement extends Service
 
     /**
      * @param string $id
-     * @param ?array $configuration
-     * @param ?string $costCenter
-     * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param array|\Revenexx\Omitted|null $configuration
+     * @param string|\Revenexx\Omitted|null $costCenter
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
      * @param ?float $lineTotal
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?int $position
-     * @param ?string $positionText
-     * @param ?array $product
-     * @param ?string $productId
+     * @param string|\Revenexx\Omitted|null $positionText
+     * @param array|\Revenexx\Omitted|null $product
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?string $purchaseRequestId
      * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?float $taxAmount
      * @param ?float $taxRate
-     * @param ?ProcurementPurchaseRequestItemsCreateType $type
-     * @param ?string $unit
+     * @param ?PurchaseRequestItemUpdateRequestType $type
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?float $unitPrice
-     * @param ?array $userData
+     * @param array|\Revenexx\Omitted|null $userData
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestItemsUpdate(string $id, ?array $configuration = null, ?string $costCenter = null, ?string $externalId = null, ?array $externalRefs = null, ?float $lineTotal = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $positionText = null, ?array $product = null, ?string $productId = null, ?string $purchaseRequestId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxAmount = null, ?float $taxRate = null, ?ProcurementPurchaseRequestItemsCreateType $type = null, ?string $unit = null, ?float $unitPrice = null, ?array $userData = null, ?string $idempotencyKey = null): array
+    public function procurementPurchaseRequestItemsUpdate(string $id, array|\Revenexx\Omitted|null $configuration = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenter = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, ?float $lineTotal = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, string|\Revenexx\Omitted|null $positionText = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $product = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?string $purchaseRequestId = null, ?float $quantity = null, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $taxAmount = null, ?float $taxRate = null, ?PurchaseRequestItemUpdateRequestType $type = null, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?float $unitPrice = null, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1171,55 +1212,72 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['configuration'] = $configuration;
-        $apiParams['cost_center'] = $costCenter;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-
+        if ($configuration !== \Revenexx\Omitted::Value) {
+            $apiParams['configuration'] = $configuration;
+        }
+        if ($costCenter !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center'] = $costCenter;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
         if (!is_null($lineTotal)) {
             $apiParams['line_total'] = $lineTotal;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['position_text'] = $positionText;
-        $apiParams['product'] = $product;
-        $apiParams['product_id'] = $productId;
-
+        if ($positionText !== \Revenexx\Omitted::Value) {
+            $apiParams['position_text'] = $positionText;
+        }
+        if ($product !== \Revenexx\Omitted::Value) {
+            $apiParams['product'] = $product;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($purchaseRequestId)) {
             $apiParams['purchase_request_id'] = $purchaseRequestId;
         }
-
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-        $apiParams['sku'] = $sku;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($taxAmount)) {
             $apiParams['tax_amount'] = $taxAmount;
         }
-
         if (!is_null($taxRate)) {
             $apiParams['tax_rate'] = $taxRate;
         }
-
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-        $apiParams['unit'] = $unit;
-
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
         if (!is_null($unitPrice)) {
             $apiParams['unit_price'] = $unitPrice;
         }
-        $apiParams['user_data'] = $userData;
+        if ($userData !== \Revenexx\Omitted::Value) {
+            $apiParams['user_data'] = $userData;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1311,12 +1369,12 @@ class Procurement extends Service
      *
      * @param array $rows
      * @param ?bool $dryRun
-     * @param ?Unmatched $unmatched
+     * @param ?PurchaseRequestImportRequestUnmatched $unmatched
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestsImport(array $rows, ?bool $dryRun = null, ?Unmatched $unmatched = null, ?string $idempotencyKey = null): array
+    public function procurementPurchaseRequestsImport(array $rows, ?bool $dryRun = null, ?PurchaseRequestImportRequestUnmatched $unmatched = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1327,12 +1385,10 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
         $apiParams['rows'] = $rows;
-
         if (!is_null($unmatched)) {
             $apiParams['unmatched'] = $unmatched;
         }
@@ -1438,40 +1494,40 @@ class Procurement extends Service
 
     /**
      * @param string $id
-     * @param ?array $billingAddress
-     * @param ?BudgetBasis $budgetBasis
-     * @param ?array $buyer
-     * @param ?string $cartId
-     * @param ?string $channelId
-     * @param ?string $contactId
+     * @param array|\Revenexx\Omitted|null $billingAddress
+     * @param PurchaseRequestUpdateRequestBudgetBasis|\Revenexx\Omitted|null $budgetBasis
+     * @param array|\Revenexx\Omitted|null $buyer
+     * @param string|\Revenexx\Omitted|null $cartId
+     * @param string|\Revenexx\Omitted|null $channelId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $currency
-     * @param ?string $customerOrderNumber
-     * @param ?bool $discountIncludesZeroRated
-     * @param ?array $discounts
-     * @param ?string $externalId
-     * @param ?string $externalRef
-     * @param ?array $externalRefs
+     * @param string|\Revenexx\Omitted|null $customerOrderNumber
+     * @param bool|\Revenexx\Omitted|null $discountIncludesZeroRated
+     * @param array|\Revenexx\Omitted|null $discounts
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param string|\Revenexx\Omitted|null $externalRef
+     * @param array|\Revenexx\Omitted|null $externalRefs
      * @param ?float $grandTotal
-     * @param ?string $importedAt
+     * @param string|\Revenexx\Omitted|null $importedAt
      * @param ?int $itemCount
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $number
-     * @param ?string $organizationId
-     * @param ?array $payment
-     * @param ?string $senderCountry
-     * @param ?array $shipping
-     * @param ?array $shippingAddress
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param array|\Revenexx\Omitted|null $payment
+     * @param string|\Revenexx\Omitted|null $senderCountry
+     * @param array|\Revenexx\Omitted|null $shipping
+     * @param array|\Revenexx\Omitted|null $shippingAddress
      * @param ?float $shippingTotal
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?float $subtotal
      * @param ?float $taxTotal
-     * @param ?array $userData
+     * @param array|\Revenexx\Omitted|null $userData
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestsUpdate(string $id, ?array $billingAddress = null, ?BudgetBasis $budgetBasis = null, ?array $buyer = null, ?string $cartId = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?bool $discountIncludesZeroRated = null, ?array $discounts = null, ?string $externalId = null, ?string $externalRef = null, ?array $externalRefs = null, ?float $grandTotal = null, ?string $importedAt = null, ?int $itemCount = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?array $payment = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?float $shippingTotal = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $subtotal = null, ?float $taxTotal = null, ?array $userData = null, ?string $idempotencyKey = null): array
+    public function procurementPurchaseRequestsUpdate(string $id, array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, PurchaseRequestUpdateRequestBudgetBasis|\Revenexx\Omitted|null $budgetBasis = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $buyer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $cartId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $discountIncludesZeroRated = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $discounts = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalRef = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, ?float $grandTotal = null, string|\Revenexx\Omitted|null $importedAt = \Revenexx\Omitted::Value, ?int $itemCount = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $number = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payment = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderCountry = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shippingAddress = \Revenexx\Omitted::Value, ?float $shippingTotal = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $subtotal = null, ?float $taxTotal = null, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1482,56 +1538,93 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['billing_address'] = $billingAddress;
-        $apiParams['budget_basis'] = $budgetBasis;
-        $apiParams['buyer'] = $buyer;
-        $apiParams['cart_id'] = $cartId;
-        $apiParams['channel_id'] = $channelId;
-        $apiParams['contact_id'] = $contactId;
-
+        if ($billingAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_address'] = $billingAddress;
+        }
+        if ($budgetBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['budget_basis'] = $budgetBasis;
+        }
+        if ($buyer !== \Revenexx\Omitted::Value) {
+            $apiParams['buyer'] = $buyer;
+        }
+        if ($cartId !== \Revenexx\Omitted::Value) {
+            $apiParams['cart_id'] = $cartId;
+        }
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['customer_order_number'] = $customerOrderNumber;
-        $apiParams['discount_includes_zero_rated'] = $discountIncludesZeroRated;
-        $apiParams['discounts'] = $discounts;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_ref'] = $externalRef;
-        $apiParams['external_refs'] = $externalRefs;
-
+        if ($customerOrderNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_order_number'] = $customerOrderNumber;
+        }
+        if ($discountIncludesZeroRated !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_includes_zero_rated'] = $discountIncludesZeroRated;
+        }
+        if ($discounts !== \Revenexx\Omitted::Value) {
+            $apiParams['discounts'] = $discounts;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRef !== \Revenexx\Omitted::Value) {
+            $apiParams['external_ref'] = $externalRef;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
         if (!is_null($grandTotal)) {
             $apiParams['grand_total'] = $grandTotal;
         }
-        $apiParams['imported_at'] = $importedAt;
-
+        if ($importedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['imported_at'] = $importedAt;
+        }
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($number)) {
             $apiParams['number'] = $number;
         }
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['payment'] = $payment;
-        $apiParams['sender_country'] = $senderCountry;
-        $apiParams['shipping'] = $shipping;
-        $apiParams['shipping_address'] = $shippingAddress;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($payment !== \Revenexx\Omitted::Value) {
+            $apiParams['payment'] = $payment;
+        }
+        if ($senderCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['sender_country'] = $senderCountry;
+        }
+        if ($shipping !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping'] = $shipping;
+        }
+        if ($shippingAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_address'] = $shippingAddress;
+        }
         if (!is_null($shippingTotal)) {
             $apiParams['shipping_total'] = $shippingTotal;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($subtotal)) {
             $apiParams['subtotal'] = $subtotal;
         }
-
         if (!is_null($taxTotal)) {
             $apiParams['tax_total'] = $taxTotal;
         }
-        $apiParams['user_data'] = $userData;
+        if ($userData !== \Revenexx\Omitted::Value) {
+            $apiParams['user_data'] = $userData;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1556,12 +1649,12 @@ class Procurement extends Service
 
     /**
      * @param string $id
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestsApprove(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function procurementPurchaseRequestsApprove(string $id, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1572,7 +1665,9 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1597,12 +1692,12 @@ class Procurement extends Service
 
     /**
      * @param string $id
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementPurchaseRequestsCancel(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function procurementPurchaseRequestsCancel(string $id, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1613,7 +1708,9 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1691,7 +1788,6 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($limit)) {
             $apiParams['limit'] = $limit;
         }
@@ -1720,25 +1816,25 @@ class Procurement extends Service
     /**
      * @param string $cartId
      * @param array $items
-     * @param ?array $billingAddress
-     * @param ?array $buyer
-     * @param ?string $channelId
-     * @param ?string $contactId
+     * @param array|\Revenexx\Omitted|null $billingAddress
+     * @param array|\Revenexx\Omitted|null $buyer
+     * @param string|\Revenexx\Omitted|null $channelId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $currency
-     * @param ?string $customerOrderNumber
-     * @param ?string $externalRef
-     * @param ?array $metadata
-     * @param ?string $organizationId
-     * @param ?array $payment
-     * @param ?string $senderCountry
-     * @param ?array $shipping
-     * @param ?array $shippingAddress
-     * @param ?array $userData
+     * @param string|\Revenexx\Omitted|null $customerOrderNumber
+     * @param string|\Revenexx\Omitted|null $externalRef
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param array|\Revenexx\Omitted|null $payment
+     * @param string|\Revenexx\Omitted|null $senderCountry
+     * @param array|\Revenexx\Omitted|null $shipping
+     * @param array|\Revenexx\Omitted|null $shippingAddress
+     * @param array|\Revenexx\Omitted|null $userData
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementSubmit(string $cartId, array $items, ?array $billingAddress = null, ?array $buyer = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?array $metadata = null, ?string $organizationId = null, ?array $payment = null, ?string $senderCountry = null, ?array $shipping = null, ?array $shippingAddress = null, ?array $userData = null, ?string $idempotencyKey = null): array
+    public function procurementSubmit(string $cartId, array $items, array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $buyer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalRef = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payment = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderCountry = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shippingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1749,25 +1845,50 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['billing_address'] = $billingAddress;
-        $apiParams['buyer'] = $buyer;
+        if ($billingAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_address'] = $billingAddress;
+        }
+        if ($buyer !== \Revenexx\Omitted::Value) {
+            $apiParams['buyer'] = $buyer;
+        }
         $apiParams['cart_id'] = $cartId;
-        $apiParams['channel_id'] = $channelId;
-        $apiParams['contact_id'] = $contactId;
-
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['customer_order_number'] = $customerOrderNumber;
-        $apiParams['external_ref'] = $externalRef;
+        if ($customerOrderNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_order_number'] = $customerOrderNumber;
+        }
+        if ($externalRef !== \Revenexx\Omitted::Value) {
+            $apiParams['external_ref'] = $externalRef;
+        }
         $apiParams['items'] = $items;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['payment'] = $payment;
-        $apiParams['sender_country'] = $senderCountry;
-        $apiParams['shipping'] = $shipping;
-        $apiParams['shipping_address'] = $shippingAddress;
-        $apiParams['user_data'] = $userData;
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($payment !== \Revenexx\Omitted::Value) {
+            $apiParams['payment'] = $payment;
+        }
+        if ($senderCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['sender_country'] = $senderCountry;
+        }
+        if ($shipping !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping'] = $shipping;
+        }
+        if ($shippingAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_address'] = $shippingAddress;
+        }
+        if ($userData !== \Revenexx\Omitted::Value) {
+            $apiParams['user_data'] = $userData;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1792,13 +1913,13 @@ class Procurement extends Service
 
     /**
      * @param string $cartId
-     * @param ?string $costCenterId
-     * @param ?string $customerOrderNumber
+     * @param string|\Revenexx\Omitted|null $costCenterId
+     * @param string|\Revenexx\Omitted|null $customerOrderNumber
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function procurementSubmitCart(string $cartId, ?string $costCenterId = null, ?string $customerOrderNumber = null, ?string $idempotencyKey = null): array
+    public function procurementSubmitCart(string $cartId, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1810,8 +1931,12 @@ class Procurement extends Service
 
         $apiParams = [];
         $apiParams['cart_id'] = $cartId;
-        $apiParams['cost_center_id'] = $costCenterId;
-        $apiParams['customer_order_number'] = $customerOrderNumber;
+        if ($costCenterId !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center_id'] = $costCenterId;
+        }
+        if ($customerOrderNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_order_number'] = $customerOrderNumber;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -6,7 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Destination;
+use Revenexx\Enums\FeedRefWriteDestination;
+use Revenexx\Enums\FeedRefPatchDestination;
 
 class AdsFeeds extends Service
 {
@@ -92,18 +93,18 @@ class AdsFeeds extends Service
     }
 
     /**
-     * @param Destination $destination
+     * @param FeedRefWriteDestination $destination
      * @param string $market
      * @param ?bool $active
-     * @param ?string $feedId
-     * @param ?string $feedUrl
-     * @param ?string $label
+     * @param string|\Revenexx\Omitted|null $feedId
+     * @param string|\Revenexx\Omitted|null $feedUrl
+     * @param string|\Revenexx\Omitted|null $label
      * @param ?mixed $metadata
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsFeedsCreate(Destination $destination, string $market, ?bool $active = null, ?string $feedId = null, ?string $feedUrl = null, ?string $label = null, mixed $metadata = null, ?string $idempotencyKey = null): array
+    public function adsFeedsCreate(FeedRefWriteDestination $destination, string $market, ?bool $active = null, string|\Revenexx\Omitted|null $feedId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $feedUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $label = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -114,16 +115,20 @@ class AdsFeeds extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['destination'] = $destination;
-        $apiParams['feed_id'] = $feedId;
-        $apiParams['feed_url'] = $feedUrl;
-        $apiParams['label'] = $label;
+        if ($feedId !== \Revenexx\Omitted::Value) {
+            $apiParams['feed_id'] = $feedId;
+        }
+        if ($feedUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['feed_url'] = $feedUrl;
+        }
+        if ($label !== \Revenexx\Omitted::Value) {
+            $apiParams['label'] = $label;
+        }
         $apiParams['market'] = $market;
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
@@ -224,17 +229,17 @@ class AdsFeeds extends Service
     /**
      * @param string $id
      * @param ?bool $active
-     * @param ?Destination $destination
-     * @param ?string $feedId
-     * @param ?string $feedUrl
-     * @param ?string $label
+     * @param ?FeedRefPatchDestination $destination
+     * @param string|\Revenexx\Omitted|null $feedId
+     * @param string|\Revenexx\Omitted|null $feedUrl
+     * @param string|\Revenexx\Omitted|null $label
      * @param ?string $market
      * @param ?mixed $metadata
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsFeedsUpdate(string $id, ?bool $active = null, ?Destination $destination = null, ?string $feedId = null, ?string $feedUrl = null, ?string $label = null, ?string $market = null, mixed $metadata = null, ?string $idempotencyKey = null): array
+    public function adsFeedsUpdate(string $id, ?bool $active = null, ?FeedRefPatchDestination $destination = null, string|\Revenexx\Omitted|null $feedId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $feedUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $label = \Revenexx\Omitted::Value, ?string $market = null, mixed $metadata = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -245,22 +250,24 @@ class AdsFeeds extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($destination)) {
             $apiParams['destination'] = $destination;
         }
-        $apiParams['feed_id'] = $feedId;
-        $apiParams['feed_url'] = $feedUrl;
-        $apiParams['label'] = $label;
-
+        if ($feedId !== \Revenexx\Omitted::Value) {
+            $apiParams['feed_id'] = $feedId;
+        }
+        if ($feedUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['feed_url'] = $feedUrl;
+        }
+        if ($label !== \Revenexx\Omitted::Value) {
+            $apiParams['label'] = $label;
+        }
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }

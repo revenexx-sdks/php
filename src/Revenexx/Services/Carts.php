@@ -9,7 +9,7 @@ use Revenexx\InputFile;
 use Revenexx\Enums\CartStatus;
 use Revenexx\Enums\CartMergeStrategy;
 use Revenexx\Enums\CartOrderingChannel;
-use Revenexx\Enums\Name;
+use Revenexx\Enums\CartsVocabulariesGetName;
 
 class Carts extends Service
 {
@@ -201,20 +201,20 @@ class Carts extends Service
      * current in the same call, which clears the flag on every sibling of the
      * same owner. Lines are added afterwards, one call each or one bulk replace.
      *
-     * @param ?array $attribution
-     * @param ?string $channelId
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?bool $isCurrent
-     * @param ?array $metadata
-     * @param ?string $name
-     * @param ?string $organizationId
-     * @param ?string $sessionKey
+     * @param array|\Revenexx\Omitted|null $attribution
+     * @param string|\Revenexx\Omitted|null $channelId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param bool|\Revenexx\Omitted|null $isCurrent
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $sessionKey
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsCreate(?array $attribution = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?bool $isCurrent = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $sessionKey = null, ?string $idempotencyKey = null): array
+    public function cartsCreate(array|\Revenexx\Omitted|null $attribution = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isCurrent = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sessionKey = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -225,15 +225,33 @@ class Carts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['attribution'] = $attribution;
-        $apiParams['channel_id'] = $channelId;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-        $apiParams['is_current'] = $isCurrent;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['name'] = $name;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['session_key'] = $sessionKey;
+        if ($attribution !== \Revenexx\Omitted::Value) {
+            $apiParams['attribution'] = $attribution;
+        }
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($isCurrent !== \Revenexx\Omitted::Value) {
+            $apiParams['is_current'] = $isCurrent;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($sessionKey !== \Revenexx\Omitted::Value) {
+            $apiParams['session_key'] = $sessionKey;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -274,14 +292,14 @@ class Carts extends Service
      *
      * @param string $contactId
      * @param string $sessionKey
-     * @param ?string $organizationId
-     * @param ?CartMergeStrategy $strategy
-     * @param ?string $targetCartId
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param CartMergeStrategy|\Revenexx\Omitted|null $strategy
+     * @param string|\Revenexx\Omitted|null $targetCartId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsClaim(string $contactId, string $sessionKey, ?string $organizationId = null, ?CartMergeStrategy $strategy = null, ?string $targetCartId = null, ?string $idempotencyKey = null): array
+    public function cartsClaim(string $contactId, string $sessionKey, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, CartMergeStrategy|\Revenexx\Omitted|null $strategy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $targetCartId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -293,10 +311,16 @@ class Carts extends Service
 
         $apiParams = [];
         $apiParams['contact_id'] = $contactId;
-        $apiParams['organization_id'] = $organizationId;
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         $apiParams['session_key'] = $sessionKey;
-        $apiParams['strategy'] = $strategy;
-        $apiParams['target_cart_id'] = $targetCartId;
+        if ($strategy !== \Revenexx\Omitted::Value) {
+            $apiParams['strategy'] = $strategy;
+        }
+        if ($targetCartId !== \Revenexx\Omitted::Value) {
+            $apiParams['target_cart_id'] = $targetCartId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -456,12 +480,12 @@ class Carts extends Service
      * nothing. The platform runs this per installed tenant on the schedule; it is
      * idempotent, so calling it by hand between ticks is safe.
      *
-     * @param ?bool $dryRun
+     * @param bool|\Revenexx\Omitted|null $dryRun
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsMaintenanceRun(?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function cartsMaintenanceRun(bool|\Revenexx\Omitted|null $dryRun = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -472,7 +496,9 @@ class Carts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['dry_run'] = $dryRun;
+        if ($dryRun !== \Revenexx\Omitted::Value) {
+            $apiParams['dry_run'] = $dryRun;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -573,16 +599,16 @@ class Carts extends Service
      *
      * @param string $contactId
      * @param ?CartOrderingChannel $channel
-     * @param ?string $channelId
-     * @param ?string $currency
-     * @param ?string $name
-     * @param ?string $note
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $channelId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsOnBehalf(string $contactId, ?CartOrderingChannel $channel = null, ?string $channelId = null, ?string $currency = null, ?string $name = null, ?string $note = null, ?string $organizationId = null, ?string $idempotencyKey = null): array
+    public function cartsOnBehalf(string $contactId, ?CartOrderingChannel $channel = null, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -593,16 +619,25 @@ class Carts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-        $apiParams['channel_id'] = $channelId;
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
         $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-        $apiParams['name'] = $name;
-        $apiParams['note'] = $note;
-        $apiParams['organization_id'] = $organizationId;
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -679,11 +714,11 @@ class Carts extends Service
      * stale data rather than a missing label. Names: io-apply-modes,
      * io-directions, io-entities, io-formats, item-types, statuses.
      *
-     * @param Name $name
+     * @param CartsVocabulariesGetName $name
      * @throws RevenexxException
      * @return array
      */
-    public function cartsVocabulariesGet(Name $name): array
+    public function cartsVocabulariesGet(CartsVocabulariesGetName $name): array
     {
         $apiPath = str_replace(
             ['{name}'],
@@ -848,21 +883,21 @@ class Carts extends Service
      *
      * @param string $id
      * @param ?string $sessionKey
-     * @param ?array $attribution
-     * @param ?string $channelId
+     * @param array|\Revenexx\Omitted|null $attribution
+     * @param string|\Revenexx\Omitted|null $channelId
      * @param ?string $currency
-     * @param ?array $discountLines
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $discountLines
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
-     * @param ?string $organizationId
-     * @param ?string $shippingMethod
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $shippingMethod
      * @param ?float $shippingTotal
-     * @param ?array $voucherCodes
+     * @param array|\Revenexx\Omitted|null $voucherCodes
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsUpdate(string $id, ?string $sessionKey = null, ?array $attribution = null, ?string $channelId = null, ?string $currency = null, ?array $discountLines = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $shippingMethod = null, ?float $shippingTotal = null, ?array $voucherCodes = null, ?string $idempotencyKey = null): array
+    public function cartsUpdate(string $id, ?string $sessionKey = null, array|\Revenexx\Omitted|null $attribution = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, ?string $currency = null, array|\Revenexx\Omitted|null $discountLines = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $shippingMethod = \Revenexx\Omitted::Value, ?float $shippingTotal = null, array|\Revenexx\Omitted|null $voucherCodes = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -876,25 +911,36 @@ class Carts extends Service
         }
 
         $apiParams = [];
-        $apiParams['attribution'] = $attribution;
-        $apiParams['channel_id'] = $channelId;
-
+        if ($attribution !== \Revenexx\Omitted::Value) {
+            $apiParams['attribution'] = $attribution;
+        }
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['discount_lines'] = $discountLines;
-        $apiParams['metadata'] = $metadata;
-
+        if ($discountLines !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_lines'] = $discountLines;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['shipping_method'] = $shippingMethod;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($shippingMethod !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_method'] = $shippingMethod;
+        }
         if (!is_null($shippingTotal)) {
             $apiParams['shipping_total'] = $shippingTotal;
         }
-        $apiParams['voucher_codes'] = $voucherCodes;
+        if ($voucherCodes !== \Revenexx\Omitted::Value) {
+            $apiParams['voucher_codes'] = $voucherCodes;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1150,12 +1196,12 @@ class Carts extends Service
      *
      * @param string $id
      * @param ?string $sessionKey
-     * @param ?string $orderRef
+     * @param string|\Revenexx\Omitted|null $orderRef
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsOrder(string $id, ?string $sessionKey = null, ?string $orderRef = null, ?string $idempotencyKey = null): array
+    public function cartsOrder(string $id, ?string $sessionKey = null, string|\Revenexx\Omitted|null $orderRef = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1169,7 +1215,9 @@ class Carts extends Service
         }
 
         $apiParams = [];
-        $apiParams['order_ref'] = $orderRef;
+        if ($orderRef !== \Revenexx\Omitted::Value) {
+            $apiParams['order_ref'] = $orderRef;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

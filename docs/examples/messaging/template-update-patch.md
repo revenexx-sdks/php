@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\MessageClass;
-use Revenexx\Enums\WhatsappCategory;
+use Revenexx\Enums\TemplateUpdatePatchMessageClass;
+use Revenexx\Enums\TemplateUpdatePatchWhatsappCategory;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -23,7 +23,7 @@ $result = $messaging->templateUpdatePatch(
     enabled: true, // optional
     layoutId: '', // optional
     markets: [], // optional
-    messageClass: MessageClass::TRANSACTIONAL(), // optional
+    messageClass: TemplateUpdatePatchMessageClass::TRANSACTIONAL(), // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -31,5 +31,5 @@ $result = $messaging->templateUpdatePatch(
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: WhatsappCategory::MARKETING() // optional
+    whatsappCategory: TemplateUpdatePatchWhatsappCategory::MARKETING() // optional
 );```

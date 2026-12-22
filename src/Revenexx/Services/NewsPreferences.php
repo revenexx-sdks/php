@@ -57,13 +57,13 @@ class NewsPreferences extends Service
      * person above all — is refused with 422.
      *
      * @param ?array $choices
-     * @param ?array $digest
-     * @param ?array $quietHours
+     * @param array|\Revenexx\Omitted|null $digest
+     * @param array|\Revenexx\Omitted|null $quietHours
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function newsPreferencesSet(?array $choices = null, ?array $digest = null, ?array $quietHours = null, ?string $idempotencyKey = null): array
+    public function newsPreferencesSet(?array $choices = null, array|\Revenexx\Omitted|null $digest = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $quietHours = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -74,12 +74,15 @@ class NewsPreferences extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($choices)) {
             $apiParams['choices'] = $choices;
         }
-        $apiParams['digest'] = $digest;
-        $apiParams['quiet_hours'] = $quietHours;
+        if ($digest !== \Revenexx\Omitted::Value) {
+            $apiParams['digest'] = $digest;
+        }
+        if ($quietHours !== \Revenexx\Omitted::Value) {
+            $apiParams['quiet_hours'] = $quietHours;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

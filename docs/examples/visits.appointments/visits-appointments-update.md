@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\VisitsAppointments;
-use Revenexx\Enums\VisitsAppointmentsListKind;
-use Revenexx\Enums\VisitsAppointmentsUpdateState;
+use Revenexx\Enums\AppointmentUpdateKind;
+use Revenexx\Enums\AppointmentUpdateState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,14 +21,14 @@ $result = $visitsAppointments->visitsAppointmentsUpdate(
     contactId: '', // optional
     contactName: '', // optional
     endsAt: '2026-01-01T12:00:00Z', // optional
-    kind: VisitsAppointmentsListKind::VISIT(), // optional
+    kind: AppointmentUpdateKind::VISIT(), // optional
     note: '', // optional
     organizationId: '', // optional
     owner: '', // optional
     placeLatitude: 9.99, // optional
     placeLongitude: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    state: VisitsAppointmentsUpdateState::PLANNED(), // optional
+    state: AppointmentUpdateState::PLANNED(), // optional
     street: '', // optional
     title: '', // optional
     version: 1, // optional

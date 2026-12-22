@@ -7,7 +7,7 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\DocumentsListSource;
-use Revenexx\Enums\Visibility;
+use Revenexx\Enums\DocumentsListVisibility;
 use Revenexx\Enums\DocumentTrashedMode;
 use Revenexx\Enums\DocumentSource;
 use Revenexx\Enums\DocumentVisibility;
@@ -61,7 +61,7 @@ class DocumentsRegister extends Service
      * @param ?string $dueDate
      * @param ?float $totalAmount
      * @param ?string $currency
-     * @param ?Visibility $visibility
+     * @param ?DocumentsListVisibility $visibility
      * @param ?string $externalId
      * @param ?string $sourceSyncedAt
      * @param ?string $createdAt
@@ -79,7 +79,7 @@ class DocumentsRegister extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsList(?string $id = null, ?string $entityType = null, ?string $entityId = null, ?string $organizationId = null, ?string $kind = null, ?string $number = null, ?DocumentsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $filename = null, ?string $contentType = null, ?int $byteSize = null, ?string $issuedAt = null, ?string $dueDate = null, ?float $totalAmount = null, ?string $currency = null, ?Visibility $visibility = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?DocumentTrashedMode $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function documentsList(?string $id = null, ?string $entityType = null, ?string $entityId = null, ?string $organizationId = null, ?string $kind = null, ?string $number = null, ?DocumentsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $filename = null, ?string $contentType = null, ?int $byteSize = null, ?string $issuedAt = null, ?string $dueDate = null, ?float $totalAmount = null, ?string $currency = null, ?DocumentsListVisibility $visibility = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?DocumentTrashedMode $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -230,29 +230,29 @@ class DocumentsRegister extends Service
      * @param string $entityType
      * @param string $filename
      * @param string $kind
-     * @param ?int $byteSize
-     * @param ?string $contentType
-     * @param ?string $currency
-     * @param ?string $deliveryPath
-     * @param ?string $dueDate
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $externalUrl
-     * @param ?string $issuedAt
-     * @param ?array $metadata
-     * @param ?string $number
-     * @param ?string $organizationId
+     * @param int|\Revenexx\Omitted|null $byteSize
+     * @param string|\Revenexx\Omitted|null $contentType
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $deliveryPath
+     * @param string|\Revenexx\Omitted|null $dueDate
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $externalUrl
+     * @param string|\Revenexx\Omitted|null $issuedAt
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $number
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?DocumentSource $source
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $storageAssetId
-     * @param ?float $totalAmount
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $storageAssetId
+     * @param float|\Revenexx\Omitted|null $totalAmount
      * @param ?DocumentVisibility $visibility
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsCreate(string $entityId, string $entityType, string $filename, string $kind, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $issuedAt = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
+    public function documentsCreate(string $entityId, string $entityType, string $filename, string $kind, int|\Revenexx\Omitted|null $byteSize = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contentType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deliveryPath = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueDate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $issuedAt = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $number = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?DocumentSource $source = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $storageAssetId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $totalAmount = \Revenexx\Omitted::Value, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -263,31 +263,61 @@ class DocumentsRegister extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['byte_size'] = $byteSize;
-        $apiParams['content_type'] = $contentType;
-        $apiParams['currency'] = $currency;
-        $apiParams['delivery_path'] = $deliveryPath;
-        $apiParams['due_date'] = $dueDate;
+        if ($byteSize !== \Revenexx\Omitted::Value) {
+            $apiParams['byte_size'] = $byteSize;
+        }
+        if ($contentType !== \Revenexx\Omitted::Value) {
+            $apiParams['content_type'] = $contentType;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($deliveryPath !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_path'] = $deliveryPath;
+        }
+        if ($dueDate !== \Revenexx\Omitted::Value) {
+            $apiParams['due_date'] = $dueDate;
+        }
         $apiParams['entity_id'] = $entityId;
         $apiParams['entity_type'] = $entityType;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['external_url'] = $externalUrl;
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($externalUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['external_url'] = $externalUrl;
+        }
         $apiParams['filename'] = $filename;
-        $apiParams['issued_at'] = $issuedAt;
+        if ($issuedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['issued_at'] = $issuedAt;
+        }
         $apiParams['kind'] = $kind;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['number'] = $number;
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($number !== \Revenexx\Omitted::Value) {
+            $apiParams['number'] = $number;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['storage_asset_id'] = $storageAssetId;
-        $apiParams['total_amount'] = $totalAmount;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($storageAssetId !== \Revenexx\Omitted::Value) {
+            $apiParams['storage_asset_id'] = $storageAssetId;
+        }
+        if ($totalAmount !== \Revenexx\Omitted::Value) {
+            $apiParams['total_amount'] = $totalAmount;
+        }
         if (!is_null($visibility)) {
             $apiParams['visibility'] = $visibility;
         }
@@ -539,33 +569,33 @@ class DocumentsRegister extends Service
      * here too.
      *
      * @param string $id
-     * @param ?int $byteSize
-     * @param ?string $contentType
-     * @param ?string $currency
-     * @param ?string $deliveryPath
-     * @param ?string $dueDate
+     * @param int|\Revenexx\Omitted|null $byteSize
+     * @param string|\Revenexx\Omitted|null $contentType
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $deliveryPath
+     * @param string|\Revenexx\Omitted|null $dueDate
      * @param ?string $entityId
      * @param ?string $entityType
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $externalUrl
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $externalUrl
      * @param ?string $filename
-     * @param ?string $issuedAt
+     * @param string|\Revenexx\Omitted|null $issuedAt
      * @param ?string $kind
-     * @param ?array $metadata
-     * @param ?string $number
-     * @param ?string $organizationId
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $number
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?DocumentSource $source
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $storageAssetId
-     * @param ?float $totalAmount
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $storageAssetId
+     * @param float|\Revenexx\Omitted|null $totalAmount
      * @param ?DocumentVisibility $visibility
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsUpdate(string $id, ?int $byteSize = null, ?string $contentType = null, ?string $currency = null, ?string $deliveryPath = null, ?string $dueDate = null, ?string $entityId = null, ?string $entityType = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $filename = null, ?string $issuedAt = null, ?string $kind = null, ?array $metadata = null, ?string $number = null, ?string $organizationId = null, ?DocumentSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?float $totalAmount = null, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
+    public function documentsUpdate(string $id, int|\Revenexx\Omitted|null $byteSize = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contentType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deliveryPath = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueDate = \Revenexx\Omitted::Value, ?string $entityId = null, ?string $entityType = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalUrl = \Revenexx\Omitted::Value, ?string $filename = null, string|\Revenexx\Omitted|null $issuedAt = \Revenexx\Omitted::Value, ?string $kind = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $number = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?DocumentSource $source = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $storageAssetId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $totalAmount = \Revenexx\Omitted::Value, ?DocumentVisibility $visibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -576,43 +606,69 @@ class DocumentsRegister extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['byte_size'] = $byteSize;
-        $apiParams['content_type'] = $contentType;
-        $apiParams['currency'] = $currency;
-        $apiParams['delivery_path'] = $deliveryPath;
-        $apiParams['due_date'] = $dueDate;
-
+        if ($byteSize !== \Revenexx\Omitted::Value) {
+            $apiParams['byte_size'] = $byteSize;
+        }
+        if ($contentType !== \Revenexx\Omitted::Value) {
+            $apiParams['content_type'] = $contentType;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($deliveryPath !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_path'] = $deliveryPath;
+        }
+        if ($dueDate !== \Revenexx\Omitted::Value) {
+            $apiParams['due_date'] = $dueDate;
+        }
         if (!is_null($entityId)) {
             $apiParams['entity_id'] = $entityId;
         }
-
         if (!is_null($entityType)) {
             $apiParams['entity_type'] = $entityType;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['external_url'] = $externalUrl;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($externalUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['external_url'] = $externalUrl;
+        }
         if (!is_null($filename)) {
             $apiParams['filename'] = $filename;
         }
-        $apiParams['issued_at'] = $issuedAt;
-
+        if ($issuedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['issued_at'] = $issuedAt;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['metadata'] = $metadata;
-        $apiParams['number'] = $number;
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($number !== \Revenexx\Omitted::Value) {
+            $apiParams['number'] = $number;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['storage_asset_id'] = $storageAssetId;
-        $apiParams['total_amount'] = $totalAmount;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($storageAssetId !== \Revenexx\Omitted::Value) {
+            $apiParams['storage_asset_id'] = $storageAssetId;
+        }
+        if ($totalAmount !== \Revenexx\Omitted::Value) {
+            $apiParams['total_amount'] = $totalAmount;
+        }
         if (!is_null($visibility)) {
             $apiParams['visibility'] = $visibility;
         }

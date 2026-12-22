@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpArticles;
-use Revenexx\Enums\HelpArticlesListAudience;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpArticleWriteAudience;
+use Revenexx\Enums\HelpArticleWriteSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,12 +17,12 @@ $helpArticles = new HelpArticles($client);
 $result = $helpArticles->helpArticlesCreate(
     key: '',
     title: [],
-    audience: HelpArticlesListAudience::EVERYONE(), // optional
+    audience: HelpArticleWriteAudience::EVERYONE(), // optional
     body: [], // optional
     keywords: [], // optional
     pages: [], // optional
     position: 1, // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpArticleWriteSurface::SHOP(), // optional
     tourKey: '', // optional
     idempotencyKey: '' // optional
 );```

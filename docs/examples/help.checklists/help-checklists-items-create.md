@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\DoneWhen;
+use Revenexx\Enums\HelpItemWriteDoneWhen;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $helpChecklists = new HelpChecklists($client);
 $result = $helpChecklists->helpChecklistsItemsCreate(
     checklistId: '',
     title: [],
-    doneWhen: DoneWhen::TOURCOMPLETED(), // optional
+    doneWhen: HelpItemWriteDoneWhen::TOURCOMPLETED(), // optional
     path: '', // optional
     position: 1, // optional
     tourId: '', // optional

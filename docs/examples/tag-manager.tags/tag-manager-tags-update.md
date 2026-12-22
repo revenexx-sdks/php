@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerTagsCreateKind;
-use Revenexx\Enums\Load;
+use Revenexx\Enums\TagManagerMarketingTagInputKind;
+use Revenexx\Enums\TagManagerMarketingTagInputLoad;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -22,8 +22,8 @@ $result = $tagManagerTags->tagManagerTagsUpdate(
     description: '', // optional
     eventMap: [], // optional
     isActive: true, // optional
-    kind: TagManagerTagsCreateKind::REGISTRY(), // optional
-    load: Load::IMMEDIATE(), // optional
+    kind: TagManagerMarketingTagInputKind::REGISTRY(), // optional
+    load: TagManagerMarketingTagInputLoad::IMMEDIATE(), // optional
     name: '', // optional
     purposeCode: '', // optional
     registryKey: '', // optional

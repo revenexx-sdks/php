@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyPrograms;
-use Revenexx\Enums\LoyaltyProgramsCreateKind;
-use Revenexx\Enums\Holder;
-use Revenexx\Enums\Period;
+use Revenexx\Enums\LoyaltyProgramWriteKind;
+use Revenexx\Enums\LoyaltyProgramWriteHolder;
+use Revenexx\Enums\LoyaltyProgramWritePeriod;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $client = (new Client())
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsCreate(
-    kind: LoyaltyProgramsCreateKind::POINTS(),
+    kind: LoyaltyProgramWriteKind::POINTS(),
     labels: null,
     active: true, // optional
     autoEnroll: true, // optional
@@ -25,9 +25,9 @@ $result = $loyaltyPrograms->loyaltyProgramsCreate(
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    holder: Holder::CONTACT(), // optional
+    holder: LoyaltyProgramWriteHolder::CONTACT(), // optional
     metadata: null, // optional
-    period: Period::CALENDARYEAR(), // optional
+    period: LoyaltyProgramWritePeriod::CALENDARYEAR(), // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional

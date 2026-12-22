@@ -10,7 +10,7 @@ List the documents filed against a transaction
 use Revenexx\Client;
 use Revenexx\Services\DocumentsRegister;
 use Revenexx\Enums\DocumentsListSource;
-use Revenexx\Enums\Visibility;
+use Revenexx\Enums\DocumentsListVisibility;
 use Revenexx\Enums\DocumentTrashedMode;
 
 $client = (new Client())
@@ -39,7 +39,7 @@ $result = $documentsRegister->documentsList(
     dueDate: '2026-09-28', // optional
     totalAmount: 1284.5, // optional
     currency: 'EUR', // optional
-    visibility: Visibility::INTERNAL(), // optional
+    visibility: DocumentsListVisibility::INTERNAL(), // optional
     externalId: 'BC-INV-000412', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional

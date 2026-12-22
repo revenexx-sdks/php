@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AdsAccounts;
-use Revenexx\Enums\Status;
+use Revenexx\Enums\AccountStatusStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $adsAccounts = new AdsAccounts($client);
 
 $result = $adsAccounts->adsAccountsStatus(
     id: '',
-    status: Status::CONNECTED(),
+    status: AccountStatusStatus::CONNECTED(),
     error: '', // optional
     idempotencyKey: '' // optional
 );```

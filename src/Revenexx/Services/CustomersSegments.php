@@ -6,13 +6,14 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Source;
+use Revenexx\Enums\CustomersSegmentMembersListSource;
 use Revenexx\Enums\SegmentMemberSource;
 use Revenexx\Enums\RuleMatch;
-use Revenexx\Enums\MemberType;
+use Revenexx\Enums\CustomersSegmentsListMemberType;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\SegmentRuleMatch;
-use Revenexx\Enums\Target;
+use Revenexx\Enums\SegmentRulePreviewRequestRuleMatch;
+use Revenexx\Enums\SegmentRulePreviewRequestTarget;
 
 class CustomersSegments extends Service
 {
@@ -34,7 +35,7 @@ class CustomersSegments extends Service
      * @param ?string $segmentId
      * @param ?string $organizationId
      * @param ?string $contactId
-     * @param ?Source $source
+     * @param ?CustomersSegmentMembersListSource $source
      * @param ?string $createdAt
      * @param ?int $limit
      * @param ?int $offset
@@ -42,7 +43,7 @@ class CustomersSegments extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersSegmentMembersList(?string $id = null, ?string $segmentId = null, ?string $organizationId = null, ?string $contactId = null, ?Source $source = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function customersSegmentMembersList(?string $id = null, ?string $segmentId = null, ?string $organizationId = null, ?string $contactId = null, ?CustomersSegmentMembersListSource $source = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -130,13 +131,11 @@ class CustomersSegments extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
         $apiParams['organization_id'] = $organizationId;
         $apiParams['segment_id'] = $segmentId;
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
@@ -279,15 +278,12 @@ class CustomersSegments extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($segmentId)) {
             $apiParams['segment_id'] = $segmentId;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
@@ -327,7 +323,7 @@ class CustomersSegments extends Service
      * @param ?int $position
      * @param ?bool $active
      * @param ?RuleMatch $ruleMatch
-     * @param ?MemberType $memberType
+     * @param ?CustomersSegmentsListMemberType $memberType
      * @param ?string $rulesComputedAt
      * @param ?string $externalId
      * @param ?string $sourceSyncedAt
@@ -346,7 +342,7 @@ class CustomersSegments extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersSegmentsList(?string $id = null, ?string $code = null, ?int $position = null, ?bool $active = null, ?RuleMatch $ruleMatch = null, ?MemberType $memberType = null, ?string $rulesComputedAt = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function customersSegmentsList(?string $id = null, ?string $code = null, ?int $position = null, ?bool $active = null, ?RuleMatch $ruleMatch = null, ?CustomersSegmentsListMemberType $memberType = null, ?string $rulesComputedAt = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -452,15 +448,15 @@ class CustomersSegments extends Service
      * @param ?bool $active
      * @param ?string $code
      * @param ?string $createdAt
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?SegmentRuleMatch $ruleMatch
-     * @param ?array $rules
+     * @param SegmentRuleMatch|\Revenexx\Omitted|null $ruleMatch
+     * @param array|\Revenexx\Omitted|null $rules
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersSegmentsCreate(?bool $active = null, ?string $code = null, ?string $createdAt = null, ?array $labels = null, ?int $position = null, ?SegmentRuleMatch $ruleMatch = null, ?array $rules = null, ?string $idempotencyKey = null): array
+    public function customersSegmentsCreate(?bool $active = null, ?string $code = null, ?string $createdAt = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, SegmentRuleMatch|\Revenexx\Omitted|null $ruleMatch = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $rules = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -471,25 +467,27 @@ class CustomersSegments extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['rule_match'] = $ruleMatch;
-        $apiParams['rules'] = $rules;
+        if ($ruleMatch !== \Revenexx\Omitted::Value) {
+            $apiParams['rule_match'] = $ruleMatch;
+        }
+        if ($rules !== \Revenexx\Omitted::Value) {
+            $apiParams['rules'] = $rules;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -707,15 +705,15 @@ class CustomersSegments extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?SegmentRuleMatch $ruleMatch
-     * @param ?array $rules
+     * @param SegmentRuleMatch|\Revenexx\Omitted|null $ruleMatch
+     * @param array|\Revenexx\Omitted|null $rules
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersSegmentsUpdate(string $id, ?bool $active = null, ?string $code = null, ?array $labels = null, ?int $position = null, ?SegmentRuleMatch $ruleMatch = null, ?array $rules = null, ?string $idempotencyKey = null): array
+    public function customersSegmentsUpdate(string $id, ?bool $active = null, ?string $code = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, SegmentRuleMatch|\Revenexx\Omitted|null $ruleMatch = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $rules = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -726,21 +724,24 @@ class CustomersSegments extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['rule_match'] = $ruleMatch;
-        $apiParams['rules'] = $rules;
+        if ($ruleMatch !== \Revenexx\Omitted::Value) {
+            $apiParams['rule_match'] = $ruleMatch;
+        }
+        if ($rules !== \Revenexx\Omitted::Value) {
+            $apiParams['rules'] = $rules;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -817,13 +818,13 @@ class CustomersSegments extends Service
      *
      * @param string $segmentId
      * @param array $conditions
-     * @param ?RuleMatch $ruleMatch
-     * @param ?Target $target
+     * @param SegmentRulePreviewRequestRuleMatch|\Revenexx\Omitted|null $ruleMatch
+     * @param SegmentRulePreviewRequestTarget|\Revenexx\Omitted|null $target
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersSegmentsRulesPreview(string $segmentId, array $conditions, ?RuleMatch $ruleMatch = null, ?Target $target = null, ?string $idempotencyKey = null): array
+    public function customersSegmentsRulesPreview(string $segmentId, array $conditions, SegmentRulePreviewRequestRuleMatch|\Revenexx\Omitted|null $ruleMatch = \Revenexx\Omitted::Value, SegmentRulePreviewRequestTarget|\Revenexx\Omitted|null $target = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{segment_id}'],
@@ -835,8 +836,12 @@ class CustomersSegments extends Service
 
         $apiParams = [];
         $apiParams['conditions'] = $conditions;
-        $apiParams['rule_match'] = $ruleMatch;
-        $apiParams['target'] = $target;
+        if ($ruleMatch !== \Revenexx\Omitted::Value) {
+            $apiParams['rule_match'] = $ruleMatch;
+        }
+        if ($target !== \Revenexx\Omitted::Value) {
+            $apiParams['target'] = $target;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -871,12 +876,12 @@ class CustomersSegments extends Service
      * segments.rules_computed_at is stamped only when the pass completes.
      *
      * @param string $segmentId
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersSegmentsRulesRecompute(string $segmentId, ?string $cursor = null, ?string $idempotencyKey = null): array
+    public function customersSegmentsRulesRecompute(string $segmentId, string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{segment_id}'],
@@ -887,7 +892,9 @@ class CustomersSegments extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

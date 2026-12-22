@@ -6,8 +6,10 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ValueBasis;
-use Revenexx\Enums\WonRule;
+use Revenexx\Enums\PipelineCreateValueBasis;
+use Revenexx\Enums\PipelineCreateWonRule;
+use Revenexx\Enums\PipelineUpdateValueBasis;
+use Revenexx\Enums\PipelineUpdateWonRule;
 
 class PipelinePipelines extends Service
 {
@@ -105,19 +107,19 @@ class PipelinePipelines extends Service
      * @param string $name
      * @param ?string $code
      * @param ?string $defaultCurrency
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?array $stages
      * @param ?int $staleAfterDays
-     * @param ?ValueBasis $valueBasis
-     * @param ?WonRule $wonRule
+     * @param ?PipelineCreateValueBasis $valueBasis
+     * @param ?PipelineCreateWonRule $wonRule
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelinePipelinesCreate(string $name, ?string $code = null, ?string $defaultCurrency = null, ?string $description = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?array $stages = null, ?int $staleAfterDays = null, ?ValueBasis $valueBasis = null, ?WonRule $wonRule = null, ?string $idempotencyKey = null): array
+    public function pipelinePipelinesCreate(string $name, ?string $code = null, ?string $defaultCurrency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?array $stages = null, ?int $staleAfterDays = null, ?PipelineCreateValueBasis $valueBasis = null, ?PipelineCreateWonRule $wonRule = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -128,38 +130,34 @@ class PipelinePipelines extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($defaultCurrency)) {
             $apiParams['default_currency'] = $defaultCurrency;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($stages)) {
             $apiParams['stages'] = $stages;
         }
-
         if (!is_null($staleAfterDays)) {
             $apiParams['stale_after_days'] = $staleAfterDays;
         }
-
         if (!is_null($valueBasis)) {
             $apiParams['value_basis'] = $valueBasis;
         }
-
         if (!is_null($wonRule)) {
             $apiParams['won_rule'] = $wonRule;
         }
@@ -271,19 +269,19 @@ class PipelinePipelines extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $defaultCurrency
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?string $name
      * @param ?int $position
      * @param ?int $staleAfterDays
-     * @param ?ValueBasis $valueBasis
-     * @param ?WonRule $wonRule
+     * @param ?PipelineUpdateValueBasis $valueBasis
+     * @param ?PipelineUpdateWonRule $wonRule
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelinePipelinesUpdate(string $id, ?bool $active = null, ?string $defaultCurrency = null, ?string $description = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?int $staleAfterDays = null, ?ValueBasis $valueBasis = null, ?WonRule $wonRule = null, ?string $idempotencyKey = null): array
+    public function pipelinePipelinesUpdate(string $id, ?bool $active = null, ?string $defaultCurrency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, ?int $staleAfterDays = null, ?PipelineUpdateValueBasis $valueBasis = null, ?PipelineUpdateWonRule $wonRule = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -294,37 +292,33 @@ class PipelinePipelines extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($defaultCurrency)) {
             $apiParams['default_currency'] = $defaultCurrency;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($staleAfterDays)) {
             $apiParams['stale_after_days'] = $staleAfterDays;
         }
-
         if (!is_null($valueBasis)) {
             $apiParams['value_basis'] = $valueBasis;
         }
-
         if (!is_null($wonRule)) {
             $apiParams['won_rule'] = $wonRule;
         }

@@ -6,8 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\CheckIn;
-use Revenexx\Enums\OnSwitchOff;
+use Revenexx\Enums\RecordingPolicyUpdateCheckIn;
+use Revenexx\Enums\RecordingPolicyUpdateOnSwitchOff;
 
 final class VisitsRecordingTest extends TestCase
 {

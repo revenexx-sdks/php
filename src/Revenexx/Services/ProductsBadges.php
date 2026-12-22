@@ -144,14 +144,14 @@ class ProductsBadges extends Service
      * @param string $productId
      * @param ?string $source
      * @param ?string $sourceRef
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?bool $whileInStock
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgeAssignmentsCreate(string $badgeId, string $productId, ?string $source = null, ?string $sourceRef = null, ?string $validFrom = null, ?string $validUntil = null, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
+    public function productsBadgeAssignmentsCreate(string $badgeId, string $productId, ?string $source = null, ?string $sourceRef = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -164,17 +164,18 @@ class ProductsBadges extends Service
         $apiParams = [];
         $apiParams['badge_id'] = $badgeId;
         $apiParams['product_id'] = $productId;
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($sourceRef)) {
             $apiParams['source_ref'] = $sourceRef;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
-
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
         if (!is_null($whileInStock)) {
             $apiParams['while_in_stock'] = $whileInStock;
         }
@@ -322,14 +323,14 @@ class ProductsBadges extends Service
      * @param ?string $productId
      * @param ?string $source
      * @param ?string $sourceRef
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?bool $whileInStock
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgeAssignmentsUpdate(string $id, ?string $badgeId = null, ?string $productId = null, ?string $source = null, ?string $sourceRef = null, ?string $validFrom = null, ?string $validUntil = null, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
+    public function productsBadgeAssignmentsUpdate(string $id, ?string $badgeId = null, ?string $productId = null, ?string $source = null, ?string $sourceRef = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -340,25 +341,24 @@ class ProductsBadges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($badgeId)) {
             $apiParams['badge_id'] = $badgeId;
         }
-
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($sourceRef)) {
             $apiParams['source_ref'] = $sourceRef;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
-
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
         if (!is_null($whileInStock)) {
             $apiParams['while_in_stock'] = $whileInStock;
         }
@@ -523,20 +523,20 @@ class ProductsBadges extends Service
      *
      * @param string $code
      * @param ?bool $active
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $icon
+     * @param string|\Revenexx\Omitted|null $icon
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?int $priority
-     * @param ?BadgesRuleMatch $ruleMatch
+     * @param BadgesRuleMatch|\Revenexx\Omitted|null $ruleMatch
      * @param ?mixed $rules
      * @param ?BadgesTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgesCreate(string $code, ?bool $active = null, ?string $externalId = null, mixed $externalRefs = null, ?string $icon = null, mixed $labels = null, mixed $metadata = null, ?int $priority = null, ?BadgesRuleMatch $ruleMatch = null, mixed $rules = null, ?BadgesTone $tone = null, ?string $idempotencyKey = null): array
+    public function productsBadgesCreate(string $code, ?bool $active = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $icon = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, ?int $priority = null, BadgesRuleMatch|\Revenexx\Omitted|null $ruleMatch = \Revenexx\Omitted::Value, mixed $rules = \Revenexx\Omitted::Value, ?BadgesTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -547,23 +547,34 @@ class ProductsBadges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['icon'] = $icon;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($icon !== \Revenexx\Omitted::Value) {
+            $apiParams['icon'] = $icon;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-        $apiParams['rule_match'] = $ruleMatch;
-        $apiParams['rules'] = $rules;
-
+        if ($ruleMatch !== \Revenexx\Omitted::Value) {
+            $apiParams['rule_match'] = $ruleMatch;
+        }
+        if ($rules !== \Revenexx\Omitted::Value) {
+            $apiParams['rules'] = $rules;
+        }
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -601,12 +612,12 @@ class ProductsBadges extends Service
      * every label is reached. A label that fails is reported in its entry and
      * does not stop the others. A pass that moves nothing writes nothing.
      *
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgesRecompute(?string $cursor = null, ?string $idempotencyKey = null): array
+    public function productsBadgesRecompute(string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -617,7 +628,9 @@ class ProductsBadges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -650,14 +663,14 @@ class ProductsBadges extends Service
      * comes from the search index reads the codes there instead (`badges`,
      * `badge_labels`).
      *
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $locale
      * @param ?array $productIds
      * @param ?array $skus
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgesResolve(?string $locale = null, ?array $productIds = null, ?array $skus = null, ?string $idempotencyKey = null): array
+    public function productsBadgesResolve(string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, ?array $productIds = null, ?array $skus = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -668,12 +681,12 @@ class ProductsBadges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['locale'] = $locale;
-
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-
         if (!is_null($skus)) {
             $apiParams['skus'] = $skus;
         }
@@ -820,20 +833,20 @@ class ProductsBadges extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $icon
+     * @param string|\Revenexx\Omitted|null $icon
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?int $priority
-     * @param ?BadgesRuleMatch $ruleMatch
+     * @param BadgesRuleMatch|\Revenexx\Omitted|null $ruleMatch
      * @param ?mixed $rules
      * @param ?BadgesTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, ?string $icon = null, mixed $labels = null, mixed $metadata = null, ?int $priority = null, ?BadgesRuleMatch $ruleMatch = null, mixed $rules = null, ?BadgesTone $tone = null, ?string $idempotencyKey = null): array
+    public function productsBadgesUpdate(string $id, ?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $icon = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, ?int $priority = null, BadgesRuleMatch|\Revenexx\Omitted|null $ruleMatch = \Revenexx\Omitted::Value, mixed $rules = \Revenexx\Omitted::Value, ?BadgesTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -844,26 +857,36 @@ class ProductsBadges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['icon'] = $icon;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($icon !== \Revenexx\Omitted::Value) {
+            $apiParams['icon'] = $icon;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-        $apiParams['rule_match'] = $ruleMatch;
-        $apiParams['rules'] = $rules;
-
+        if ($ruleMatch !== \Revenexx\Omitted::Value) {
+            $apiParams['rule_match'] = $ruleMatch;
+        }
+        if ($rules !== \Revenexx\Omitted::Value) {
+            $apiParams['rules'] = $rules;
+        }
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -913,14 +936,14 @@ class ProductsBadges extends Service
      * @param ?array $skus
      * @param ?string $source
      * @param ?string $sourceRef
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?bool $whileInStock
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgesAssign(string $id, ?array $productIds = null, ?bool $replace = null, ?array $skus = null, ?string $source = null, ?string $sourceRef = null, ?string $validFrom = null, ?string $validUntil = null, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
+    public function productsBadgesAssign(string $id, ?array $productIds = null, ?bool $replace = null, ?array $skus = null, ?string $source = null, ?string $sourceRef = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -931,29 +954,27 @@ class ProductsBadges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-
         if (!is_null($replace)) {
             $apiParams['replace'] = $replace;
         }
-
         if (!is_null($skus)) {
             $apiParams['skus'] = $skus;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($sourceRef)) {
             $apiParams['source_ref'] = $sourceRef;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
-
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
         if (!is_null($whileInStock)) {
             $apiParams['while_in_stock'] = $whileInStock;
         }
@@ -988,12 +1009,12 @@ class ProductsBadges extends Service
      *
      * @param string $id
      * @param array $conditions
-     * @param ?BadgeRuleMatch $ruleMatch
+     * @param BadgeRuleMatch|\Revenexx\Omitted|null $ruleMatch
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsBadgesRulesPreview(string $id, array $conditions, ?BadgeRuleMatch $ruleMatch = null, ?string $idempotencyKey = null): array
+    public function productsBadgesRulesPreview(string $id, array $conditions, BadgeRuleMatch|\Revenexx\Omitted|null $ruleMatch = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1005,7 +1026,9 @@ class ProductsBadges extends Service
 
         $apiParams = [];
         $apiParams['conditions'] = $conditions;
-        $apiParams['rule_match'] = $ruleMatch;
+        if ($ruleMatch !== \Revenexx\Omitted::Value) {
+            $apiParams['rule_match'] = $ruleMatch;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1054,19 +1077,15 @@ class ProductsBadges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-
         if (!is_null($skus)) {
             $apiParams['skus'] = $skus;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($sourceRef)) {
             $apiParams['source_ref'] = $sourceRef;
         }

@@ -6,9 +6,13 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
-use Revenexx\Enums\HelpArticlesListAudience;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
+use Revenexx\Enums\HelpAudience;
+use Revenexx\Enums\HelpArticleWriteAudience;
+use Revenexx\Enums\HelpArticleWriteSurface;
+use Revenexx\Enums\HelpArticleChangeAudience;
+use Revenexx\Enums\HelpArticleChangeSurface;
 
 class HelpArticles extends Service
 {
@@ -20,9 +24,9 @@ class HelpArticles extends Service
     /**
      * The merchant's articles in every state.
      *
-     * @param ?HelpAnchorsListSurface $surface
-     * @param ?HelpArticlesListStatus $status
-     * @param ?HelpArticlesListAudience $audience
+     * @param ?HelpSurface $surface
+     * @param ?HelpStatus $status
+     * @param ?HelpAudience $audience
      * @param ?string $key
      * @param ?int $limit
      * @param ?int $offset
@@ -30,7 +34,7 @@ class HelpArticles extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function helpArticlesList(?HelpAnchorsListSurface $surface = null, ?HelpArticlesListStatus $status = null, ?HelpArticlesListAudience $audience = null, ?string $key = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function helpArticlesList(?HelpSurface $surface = null, ?HelpStatus $status = null, ?HelpAudience $audience = null, ?string $key = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -85,18 +89,18 @@ class HelpArticles extends Service
      *
      * @param string $key
      * @param ?array $title
-     * @param ?HelpArticlesListAudience $audience
-     * @param ?array $body
-     * @param ?array $keywords
-     * @param ?array $pages
-     * @param ?int $position
-     * @param ?HelpAnchorsListSurface $surface
-     * @param ?string $tourKey
+     * @param ?HelpArticleWriteAudience $audience
+     * @param array|\Revenexx\Omitted|null $body
+     * @param array|\Revenexx\Omitted|null $keywords
+     * @param array|\Revenexx\Omitted|null $pages
+     * @param int|\Revenexx\Omitted|null $position
+     * @param ?HelpArticleWriteSurface $surface
+     * @param string|\Revenexx\Omitted|null $tourKey
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpArticlesCreate(string $key, ?array $title, ?HelpArticlesListAudience $audience = null, ?array $body = null, ?array $keywords = null, ?array $pages = null, ?int $position = null, ?HelpAnchorsListSurface $surface = null, ?string $tourKey = null, ?string $idempotencyKey = null): array
+    public function helpArticlesCreate(string $key, ?array $title, ?HelpArticleWriteAudience $audience = null, array|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $keywords = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $pages = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, ?HelpArticleWriteSurface $surface = null, string|\Revenexx\Omitted|null $tourKey = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -107,21 +111,29 @@ class HelpArticles extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($audience)) {
             $apiParams['audience'] = $audience;
         }
-        $apiParams['body'] = $body;
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
         $apiParams['key'] = $key;
-        $apiParams['keywords'] = $keywords;
-        $apiParams['pages'] = $pages;
-        $apiParams['position'] = $position;
-
+        if ($keywords !== \Revenexx\Omitted::Value) {
+            $apiParams['keywords'] = $keywords;
+        }
+        if ($pages !== \Revenexx\Omitted::Value) {
+            $apiParams['pages'] = $pages;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
         $apiParams['title'] = $title;
-        $apiParams['tour_key'] = $tourKey;
+        if ($tourKey !== \Revenexx\Omitted::Value) {
+            $apiParams['tour_key'] = $tourKey;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -226,20 +238,20 @@ class HelpArticles extends Service
      * languages.
      *
      * @param string $id
-     * @param ?HelpArticlesListAudience $audience
-     * @param ?array $body
+     * @param ?HelpArticleChangeAudience $audience
+     * @param array|\Revenexx\Omitted|null $body
      * @param ?string $key
-     * @param ?array $keywords
-     * @param ?array $pages
-     * @param ?int $position
-     * @param ?HelpAnchorsListSurface $surface
-     * @param ?array $title
-     * @param ?string $tourKey
+     * @param array|\Revenexx\Omitted|null $keywords
+     * @param array|\Revenexx\Omitted|null $pages
+     * @param int|\Revenexx\Omitted|null $position
+     * @param ?HelpArticleChangeSurface $surface
+     * @param array|\Revenexx\Omitted|null $title
+     * @param string|\Revenexx\Omitted|null $tourKey
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpArticlesUpdate(string $id, ?HelpArticlesListAudience $audience = null, ?array $body = null, ?string $key = null, ?array $keywords = null, ?array $pages = null, ?int $position = null, ?HelpAnchorsListSurface $surface = null, ?array $title = null, ?string $tourKey = null, ?string $idempotencyKey = null): array
+    public function helpArticlesUpdate(string $id, ?HelpArticleChangeAudience $audience = null, array|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, ?string $key = null, array|\Revenexx\Omitted|null $keywords = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $pages = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, ?HelpArticleChangeSurface $surface = null, array|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $tourKey = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -250,24 +262,33 @@ class HelpArticles extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($audience)) {
             $apiParams['audience'] = $audience;
         }
-        $apiParams['body'] = $body;
-
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-        $apiParams['keywords'] = $keywords;
-        $apiParams['pages'] = $pages;
-        $apiParams['position'] = $position;
-
+        if ($keywords !== \Revenexx\Omitted::Value) {
+            $apiParams['keywords'] = $keywords;
+        }
+        if ($pages !== \Revenexx\Omitted::Value) {
+            $apiParams['pages'] = $pages;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
-        $apiParams['title'] = $title;
-        $apiParams['tour_key'] = $tourKey;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
+        if ($tourKey !== \Revenexx\Omitted::Value) {
+            $apiParams['tour_key'] = $tourKey;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

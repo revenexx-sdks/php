@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\PaymentTermUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $customersValueLists->customersPaymentTermsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Net 30 days', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: PaymentTermUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

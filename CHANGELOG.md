@@ -1,3 +1,358 @@
+## v0.15.0
+
+Breaking release: 1 breaking change (All services). 1 new class, 1 new enum, 2173 compatible type
+changes.
+
+Arguments whose type includes `Omitted`: one you leave out is no longer sent; before, it went out as
+`null` and cleared the field. An explicit `null` is sent and clears the field. To keep a field as it
+is, leave the argument out or pass `Omitted::Value`.
+
+### Breaking
+**All services**
+- `Enum names`: 195 enums renamed, their cases are the same (SDK change: an enum is named after the
+  schema, App or method it belongs to). Migrate: use the new name from the list below; the cases are
+  the same.
+
+**Renamed enums**
+- `AbWinnerRule` → `MailingPatchAbWinnerRule` (`mailingsUpdate`), `MailingWriteAbWinnerRule`
+  (`mailingsCreate`)
+- `Acting` → `HelpMyGetActing`
+- `Action` → `ConsentManagerRecordsListAction` (`consentManagerRecordsList`),
+  `ConsentRecordCreateRequestAction` (`consentManagerRecordsCreate`)
+- `Adapter` → `SitesCreateAdapter` (`sitesCreate`), `SitesUpdateAdapter` (`sitesUpdate`)
+- `Advance` → `HelpStepChangeAdvance` (`helpToursStepsUpdate`), `HelpStepWriteAdvance`
+  (`helpToursStepsCreate`)
+- `Allocation` → `PromotionBundlePatchAllocation` (`promotionsBundlesUpdate`),
+  `PromotionBundleWriteAllocation` (`promotionsBundlesCreate`)
+- `ApplyMode` → `CreateProfileApplyMode` (`createProfile`), `UpdateProfileApplyMode`
+  (`updateProfile`)
+- `ApplyState` → `ProductsTextMappingsListApplyState`
+- `ApproverType` → `ApprovalRuleCreateRequestApproverType` (`procurementApprovalRulesCreate`),
+  `ApprovalRuleUpdateRequestApproverType` (`procurementApprovalRulesUpdate`)
+- `AppsGetDeploymentDownloadType` → `SitesGetDeploymentDownloadType` (`sitesGetDeploymentDownload`)
+- `AssetApp` → `CampaignAttachRequestAssetApp` (`campaignsAttach`), `CampaignDetachRequestAssetApp`
+  (`campaignsDetach`)
+- `AssetStoreVisibility` → `AssetUpdateVisibility` (`assetUpdate`), `StoreAssetRequestVisibility`
+  (`assetStore`)
+- `AttributionModel` → `CampaignPatchAttributionModel` (`campaignsUpdate`),
+  `CampaignWriteAttributionModel` (`campaignsCreate`)
+- `AudiencesRulesCreateChannel` → `AudienceRulePatchChannel` (`audiencesRulesUpdate`),
+  `AudienceRuleWriteChannel` (`audiencesRulesCreate`), `ConsentImportRequestChannel`
+  (`marketingConsentsImportsCreate`), `EligibilityRequestChannel`
+  (`marketingConsentsEligibilityCheck`), `MarketingConsentsChannel`
+  (`marketingConsentsConsentEventsList`, `marketingConsentsImportsList`,
+  `marketingConsentsSubscriptionsList`), `PreferenceLinksRequestChannel`
+  (`marketingConsentsPreferencesLinks`), `SubscriptionRequestChannel`
+  (`marketingConsentsSubscriptionsRequest`)
+- `AudiencesRulesCreateKind` → `AudienceRulePatchKind` (`audiencesRulesUpdate`),
+  `AudienceRuleWriteKind` (`audiencesRulesCreate`), `ConditionValidateRequestKind`
+  (`promotionsConditionsValidate`), `PromotionConditionPatchKind` (`promotionsConditionsUpdate`),
+  `PromotionConditionWriteKind` (`promotionsConditionsCreate`)
+- `BlobDefinitionVersion` → `IntegrationsCreateWorkflowBlobDefinitionVersion`
+  (`integrationsCreateWorkflow`), `IntegrationsUpdateWorkflowBlobDefinitionVersion`
+  (`integrationsUpdateWorkflow`)
+- `BudgetBasis` → `PurchaseRequestUpdateRequestBudgetBasis`
+- `BudgetType` → `CostCenterCreateRequestBudgetType` (`costCentersCreate`),
+  `CostCenterUpdateRequestBudgetType` (`costCentersUpdate`)
+- `BuildRuntime` → `SitesCreateBuildRuntime` (`sitesCreate`), `SitesUpdateBuildRuntime`
+  (`sitesUpdate`)
+- `CampaignsCreateStatus` → `CampaignPatchStatus` (`campaignsUpdate`), `CampaignWriteStatus`
+  (`campaignsCreate`)
+- `CampaignsPerformanceModel` → `CampaignsModel`
+- `Change` → `ClassificationsReleasesCompareChange`
+- `Channel` → `AudienceReachRequestChannel`
+- `Channels` → `SubscriptionTypeCreateRequestChannels`, `SubscriptionTypeUpdateRequestChannels`
+- `CheckIn` → `RecordingPolicyUpdateCheckIn`
+- `CheckState` → `ProductsProductClassificationsListCheckState`
+- `ClassificationsHiddenListKind` → `ClassificationsHiddenCreateKind`
+  (`classificationsHiddenCreate`), `ClassificationsLabelOverridesCreateKind`
+  (`classificationsLabelOverridesCreate`), `ClassificationsLabelOverridesListKind`
+  (`classificationsLabelOverridesList`), `ClassificationsMappingsCreateKind`
+  (`classificationsMappingsCreate`), `ClassificationsMappingsListKind`
+  (`classificationsMappingsList`)
+- `ClassificationsSystemsOptionsKind` → `ClassificationsUsedValuesListKind`
+  (`classificationsUsedValuesList`)
+- `Code` → `AvatarsGetBrowserCode`
+- `CodeAlphabet` → `LinksHostSettingsCodeAlphabet`
+- `Condition` → `ApprovalRuleCreateRequestCondition` (`procurementApprovalRulesCreate`),
+  `ApprovalRuleUpdateRequestCondition` (`procurementApprovalRulesUpdate`)
+- `ConditionMatch` → `PromotionPatchConditionMatch` (`promotionsUpdate`),
+  `PromotionWriteConditionMatch` (`promotionsCreate`)
+- `Conditions` → `EvaluateRequestConditions`
+- `ConsentManagerCookiesListKind` → `CookieCreateRequestKind` (`consentManagerCookiesCreate`),
+  `CookieUpdateRequestKind` (`consentManagerCookiesUpdate`)
+- `CostCentersRestrictionsCreateType` → `CostCenterRestrictionCreateRequestType`
+  (`costCentersRestrictionsCreate`), `CostCenterRestrictionUpdateRequestType`
+  (`costCentersRestrictionsUpdate`)
+- `Country` → `CustomersAddressFormatGetCountry`
+- `CreateProfileDirection` → `UpdateProfileDirection` (`updateProfile`)
+- `CreateProfileFormat` → `UpdateProfileFormat` (`updateProfile`)
+- `CreditLimitMode` → `OrganizationChangeCreditRequestCreditLimitMode`
+  (`customersOrganizationsChangeCredit`)
+- `CubesCreateVcsDeploymentType` → `IntegrationsCreatePackageVcsDeploymentType`
+  (`integrationsCreatePackageVcsDeployment`), `SitesCreateTemplateDeploymentType`
+  (`sitesCreateTemplateDeployment`), `SitesCreateVcsDeploymentType` (`sitesCreateVcsDeployment`)
+- `CustomersContactsCreateRegistrationStatus` → `ContactCreateRequestRegistrationStatus`
+- `CustomersOrganizationsBlockKind` → `OrganizationBlockRequestKind`
+- `CustomersOrganizationsBlockReason` → `OrganizationBlockRequestReason`
+- `CustomersOrganizationsChangeCreditReason` → `OrganizationChangeCreditRequestReason`
+- `DataType` → `ClassificationsCustomFeaturesCreateDataType`
+  (`classificationsCustomFeaturesCreate`), `ClassificationsCustomFeaturesListDataType`
+  (`classificationsCustomFeaturesList`), `ClassificationsCustomFeaturesUpdateDataType`
+  (`classificationsCustomFeaturesUpdate`)
+- `Deleted` → `PagesDeleted`
+- `DeliveryPointType` → `AddressCreateRequestDeliveryPointType` (`customersAddressesCreate`),
+  `AddressUpdateRequestDeliveryPointType` (`customersAddressesUpdate`),
+  `CustomersAddressesListDeliveryPointType` (`customersAddressesList`)
+- `Destination` → `FeedRefPatchDestination` (`adsFeedsUpdate`), `FeedRefWriteDestination`
+  (`adsFeedsCreate`)
+- `Device` → `MailingPreviewRequestDevice`
+- `Direction` → `IntegrationsDirection`
+- `Discarded` → `CostCentersBudgetsListDiscarded`
+- `DocumentsDocumentsListSource` → `ProductsAssetsListSource`
+- `DoneWhen` → `HelpItemChangeDoneWhen` (`helpChecklistsItemsUpdate`), `HelpItemWriteDoneWhen`
+  (`helpChecklistsItemsCreate`)
+- `Effect` → `ApprovalRuleCreateRequestEffect` (`procurementApprovalRulesCreate`),
+  `ApprovalRuleUpdateRequestEffect` (`procurementApprovalRulesUpdate`)
+- `Entity` → `CompanyListRevisionsEntity`
+- `EntityType` → `ProductsAttributeSchemaEntityType`
+- `Event` → `ConversionRulePatchEvent` (`adsRulesUpdate`), `ConversionRuleWriteEvent`
+  (`adsRulesCreate`)
+- `ExecutionMode` → `IntegrationsCreateWorkflowExecutionMode` (`integrationsCreateWorkflow`),
+  `IntegrationsUpdateWorkflowExecutionMode` (`integrationsUpdateWorkflow`)
+- `Factor` → `AuthMfaChallengeRequestFactor`
+- `Fields` → `IntegrationsListNodesFields`
+- `Format` → `CreateExportFormat` (`createExport`), `CreateImportFormat` (`createImport`)
+- `FormsSubmissionsPruneStatus` → `FormSubmissionPruneRequestStatus`
+- `Framework` → `SitesCreateFramework` (`sitesCreate`), `SitesUpdateFramework` (`sitesUpdate`)
+- `GoalMetric` → `CampaignPatchGoalMetric` (`campaignsUpdate`), `CampaignWriteGoalMetric`
+  (`campaignsCreate`)
+- `GoogleSignals` → `PurposeCreateRequestGoogleSignals`, `PurposeUpdateRequestGoogleSignals`
+- `HelpAnchorsListSurface` → `AnchorReportSurface` (`helpAnchorsReport`), `HelpAnchorChangeSurface`
+  (`helpAnchorsUpdate`), `HelpAnchorWriteSurface` (`helpAnchorsCreate`), `HelpArticleChangeSurface`
+  (`helpArticlesUpdate`), `HelpArticleWriteSurface` (`helpArticlesCreate`),
+  `HelpChecklistChangeSurface` (`helpChecklistsUpdate`), `HelpChecklistWriteSurface`
+  (`helpChecklistsCreate`), `HelpProgressSurface` (`helpMyProgress`), `HelpSurface`
+  (`helpAnchorsExpected`, `helpAnchorsList`, `helpArticlesList`, `helpChecklistsList`,
+  `helpMyArticle`, `helpMyGet`, `helpMySearch`, `helpMyTour`, `helpToursList`),
+  `HelpTourChangeSurface` (`helpToursUpdate`), `HelpTourWriteSurface` (`helpToursCreate`)
+- `HelpArticlesListAudience` → `HelpArticleChangeAudience` (`helpArticlesUpdate`),
+  `HelpArticleWriteAudience` (`helpArticlesCreate`), `HelpAudience` (`helpArticlesList`,
+  `helpToursList`), `HelpTourChangeAudience` (`helpToursUpdate`), `HelpTourWriteAudience`
+  (`helpToursCreate`)
+- `HelpArticlesListStatus` → `HelpStatus`
+- `HelpMyProgressKind` → `HelpProgressKind`
+- `HelpMyProgressState` → `HelpProgressState`
+- `Holder` → `LoyaltyProgramPatchHolder` (`loyaltyProgramsUpdate`), `LoyaltyProgramWriteHolder`
+  (`loyaltyProgramsCreate`)
+- `IncludeEnum` → `IntegrationsListTemplatesInclude`
+- `IncludePayloads` → `IntegrationsListRunStepsIncludePayloads`
+- `IntegrationsCreateTriggerType` → `IntegrationsUpdateTriggerType` (`integrationsUpdateTrigger`)
+- `IntegrationsListTenantRunsStatus` → `IntegrationsStatus`
+- `Kind` → `AudiencePatchKind` (`audiencesUpdate`), `AudienceWriteKind` (`audiencesCreate`)
+- `Lang` → `PriceCheckRequestLang` (`pricesCheck`)
+- `Layout` → `BannerDraftUpdateByIdRequestLayout` (`consentManagerBannerUpdateById`),
+  `BannerDraftUpdateRequestLayout` (`consentManagerBannerUpdate`)
+- `LegalBasis` → `ConsentManagerPurposesListLegalBasis` (`consentManagerPurposesList`),
+  `PurposeCreateRequestLegalBasis` (`consentManagerPurposesCreate`),
+  `PurposeUpdateRequestLegalBasis` (`consentManagerPurposesUpdate`)
+- `LegalBasisOverride` → `ConsentManagerVendorsListLegalBasisOverride`
+  (`consentManagerVendorsList`), `VendorCreateRequestLegalBasisOverride`
+  (`consentManagerVendorsCreate`), `VendorUpdateRequestLegalBasisOverride`
+  (`consentManagerVendorsUpdate`)
+- `License` → `ProductsAssetsListLicense`
+- `LinksLinkStoreKind` → `LinkInputKind`
+- `LinksLinkStoreStatus` → `LinkInputStatus`
+- `Load` → `TagManagerMarketingTagInputLoad`
+- `Locale` → `MarketingConsentsConsentTextsSuggestionLocale`
+- `Locales` → `SetupConsentTextsRequestLocales`
+- `LoyaltyMembershipsCreateStatus` → `LoyaltyMembershipPatchStatus` (`loyaltyMembershipsUpdate`),
+  `LoyaltyMembershipWriteStatus` (`loyaltyMembershipsCreate`)
+- `LoyaltyProgramsCreateKind` → `LoyaltyProgramPatchKind` (`loyaltyProgramsUpdate`),
+  `LoyaltyProgramWriteKind` (`loyaltyProgramsCreate`)
+- `MarketingConsentsConsentEventsListLegalBasis` → `MarketingConsentsLegalBasis`
+- `MarketingConsentsImportsListLegalBasis` → `ConsentImportRequestLegalBasis`
+  (`marketingConsentsImportsCreate`)
+- `MarketingConsentsSubscriptionsRequestSource` → `SubscriptionRequestSource`
+- `MarketsLocalesCreateStatus` → `MarketLocaleCreateRequestStatus`
+- `MatchEnum` → `LinkInputMatch`
+- `MatchMode` → `AudienceRulePatchMatchMode` (`audiencesRulesUpdate`), `AudienceRuleWriteMatchMode`
+  (`audiencesRulesCreate`), `ConditionValidateRequestMatchMode` (`promotionsConditionsValidate`),
+  `PromotionConditionPatchMatchMode` (`promotionsConditionsUpdate`),
+  `PromotionConditionWriteMatchMode` (`promotionsConditionsCreate`)
+- `MemberType` → `CustomersSegmentsListMemberType`
+- `MessageClass` → `TemplateStoreMessageClass` (`templateStore`), `TemplateUpdateMessageClass`
+  (`templateUpdate`), `TemplateUpdatePatchMessageClass` (`templateUpdatePatch`)
+- `Method` → `AppsCreateExecutionMethod`
+- `Mode` → `CreateImportMode`
+- `Model` → `AdsSpendRoasModel`
+- `Name` → `CartsVocabulariesGetName`
+- `OnSwitchOff` → `RecordingPolicyUpdateOnSwitchOff`
+- `Order` → `LoyaltyProgramsNearNextTierOrder`
+- `Origin` → `QuotesListOrigin`
+- `Output` → `AvatarsGetScreenshotOutput`
+- `PagesSeedMode` → `SeedRequestMode`
+- `Parts` → `PriceListCopyRequestParts`
+- `Period` → `LoyaltyProgramPatchPeriod` (`loyaltyProgramsUpdate`), `LoyaltyProgramWritePeriod`
+  (`loyaltyProgramsCreate`)
+- `Permissions` → `AvatarsGetScreenshotPermissions`
+- `Placement` → `HelpStepChangePlacement` (`helpToursStepsUpdate`), `HelpStepWritePlacement`
+  (`helpToursStepsCreate`)
+- `Platform` → `AdAccountPatchPlatform` (`adsAccountsUpdate`), `AdAccountWritePlatform`
+  (`adsAccountsCreate`)
+- `PriceReason` → `AddItemRequestPriceReason` (`quotesPricingAddItem`),
+  `PriceItemRequestPriceReason` (`quotesPricingItem`)
+- `PricingType` → `ShippingMethodsListPricingType`
+- `Priority` → `AnnouncementChangePriority` (`newsAnnouncementsUpdate`), `AnnouncementWritePriority`
+  (`newsAnnouncementsCreate`), `MessageWritePriority` (`newsMessagesSend`)
+- `ProcurementPurchaseRequestItemsCreateType` → `PurchaseRequestItemCreateRequestType`
+  (`procurementPurchaseRequestItemsCreate`), `PurchaseRequestItemUpdateRequestType`
+  (`procurementPurchaseRequestItemsUpdate`)
+- `ProductsChannelsAssignMode` → `ProductChannelsAssignRequestMode`
+- `ProductsCopyParts` → `ProductCopyRequestParts`
+- `ProductsListKind` → `ProductsKind`
+- `ProductsListTrashed` → `ProductsTrashed`
+- `PromotionsBatchesCreateStatus` → `VoucherBatchPatchStatus` (`promotionsBatchesUpdate`),
+  `VoucherBatchWriteStatus` (`promotionsBatchesCreate`), `VoucherPatchStatus`
+  (`promotionsVouchersUpdate`), `VoucherWriteStatus` (`promotionsVouchersCreate`)
+- `PromotionsCopyParts` → `PromotionCopyRequestParts`
+- `PromotionsCreateStatus` → `PromotionPatchStatus` (`promotionsUpdate`), `PromotionWriteStatus`
+  (`promotionsCreate`)
+- `PromotionsEffectsCreateKind` → `PromotionEffectPatchKind` (`promotionsEffectsUpdate`),
+  `PromotionEffectWriteKind` (`promotionsEffectsCreate`)
+- `PromotionsGroupsCreateMode` → `StackingGroupPatchMode` (`promotionsGroupsUpdate`),
+  `StackingGroupWriteMode` (`promotionsGroupsCreate`)
+- `PromotionsRedemptionsReleaseReason` → `PromotionReleaseRequestReason`
+- `Protocol` → `PunchoutFieldMappingImportRequestProtocol`
+- `Purpose` → `AnnouncementChangePurpose` (`newsAnnouncementsUpdate`), `AnnouncementWritePurpose`
+  (`newsAnnouncementsCreate`), `MessageWritePurpose` (`newsMessagesSend`),
+  `NewsAnnouncementsListPurpose` (`newsAnnouncementsList`)
+- `Queue` → `PipelineOpportunitiesListQueue`
+- `QuotesCopyParts` → `CopyQuoteRequestParts`
+- `QuotesTrailAttachDirection` → `AttachRequestDirection`
+- `Range` → `AppsRange`
+- `Reach` → `PromotionPatchReach` (`promotionsUpdate`), `PromotionWriteReach` (`promotionsCreate`)
+- `ReachedBy` → `StageCreateReachedBy` (`pipelineStagesCreate`), `StageUpdateReachedBy`
+  (`pipelineStagesUpdate`)
+- `Reason` → `ContactRevokeAccessRequestReason`
+- `RecurrenceKind` → `PromotionPatchRecurrenceKind` (`promotionsUpdate`),
+  `PromotionWriteRecurrenceKind` (`promotionsCreate`)
+- `RedirectStatus` → `LinkInputRedirectStatus`
+- `Relation` → `ClassificationsMappingsCreateRelation` (`classificationsMappingsCreate`),
+  `ClassificationsMappingsListRelation` (`classificationsMappingsList`),
+  `ClassificationsMappingsUpdateRelation` (`classificationsMappingsUpdate`)
+- `ReleaseMode` → `AppsCreateDeploymentReleaseMode` (`appsCreateDeployment`),
+  `CubesCreateDeploymentReleaseMode` (`cubesCreateDeployment`),
+  `IntegrationsCreatePackageDeploymentReleaseMode` (`integrationsCreatePackageDeployment`),
+  `SitesCreateDeploymentReleaseMode` (`sitesCreateDeployment`)
+- `ReportState` → `VisitsListReportState`
+- `ResourceType` → `AuditIndexResourceType`
+- `ReturnBehaviour` → `PromotionPatchReturnBehaviour` (`promotionsUpdate`),
+  `PromotionWriteReturnBehaviour` (`promotionsCreate`)
+- `ReviewsCreateSource` → `ReviewWriteSource`
+- `ReviewsCreateState` → `ReviewWriteState`
+- `RuleMatch` → `AudiencePatchRuleMatch` (`audiencesUpdate`), `AudiencePreviewRequestRuleMatch`
+  (`audiencesPreview`), `AudienceWriteRuleMatch` (`audiencesCreate`),
+  `SegmentRulePreviewRequestRuleMatch` (`customersSegmentsRulesPreview`)
+- `Runtime` → `AppsCreateRuntime` (`appsCreate`), `AppsUpdateRuntime` (`appsUpdate`)
+- `Runtimes` → `AppsListTemplatesRuntimes`
+- `SalesRepsRolesListScope` → `SalesRoleCreateRequestScope` (`salesRepsRolesCreate`),
+  `SalesRoleUpdateRequestScope` (`salesRepsRolesUpdate`)
+- `Scope` → `CampaignsCalendarReadScope`
+- `Scopes` → `AppsCreateScopes`, `AppsUpdateScopes`
+- `SearchEventsType` → `EventRequestType`
+- `ShopAccess` → `CustomersContactsListShopAccess`
+- `Site` → `MenuUpdateRequestSite` (`pagesMenusUpdate`), `PageUpdateRequestSite` (`pagesUpdate`)
+- `Slot` → `CompanySlot`
+- `Sort` → `IntegrationsSort`
+- `Source` → `CustomersSegmentMembersListSource`
+- `Starter` → `MailingPatchStarter` (`mailingsUpdate`), `MailingWriteStarter` (`mailingsCreate`)
+- `State` → `MarketingConsentsImportsListState`
+- `Status` → `AccountStatusStatus`
+- `SuppressionIndexReason` → `SuppressionStoreReason` (`suppressionStore`)
+- `SuppressionIndexScope` → `SuppressionStoreScope` (`suppressionStore`)
+- `Surface` → `ConsentManagerRecordsListSurface` (`consentManagerRecordsList`),
+  `ConsentRecordCreateRequestSurface` (`consentManagerRecordsCreate`)
+- `TagManagerTagsCreateKind` → `TagManagerMarketingTagInputKind`
+- `TagManagerTriggersCreateKind` → `TagManagerTriggerInputKind`
+- `TagManagerVariablesCreateKind` → `TagManagerVariableInputKind`
+- `Target` → `SegmentRulePreviewRequestTarget`
+- `TargetScope` → `PromotionEffectPatchTargetScope` (`promotionsEffectsUpdate`),
+  `PromotionEffectWriteTargetScope` (`promotionsEffectsCreate`)
+- `Theme` → `AvatarsGetScreenshotTheme`
+- `ThresholdKind` → `LoyaltyTierPatchThresholdKind` (`loyaltyTiersUpdate`),
+  `LoyaltyTierWriteThresholdKind` (`loyaltyTiersCreate`)
+- `Timezone` → `AvatarsGetScreenshotTimezone`
+- `TimezoneMode` → `MailingPatchTimezoneMode` (`mailingsUpdate`),
+  `MailingScheduleRequestTimezoneMode` (`mailingsSchedule`), `MailingWriteTimezoneMode`
+  (`mailingsCreate`)
+- `Tone` → `AddressTypeRowCreateRequestTone` (`customersAddressTypesCreate`),
+  `AddressTypeRowUpdateRequestTone` (`customersAddressTypesUpdate`),
+  `AssignmentRoleCreateRequestTone` (`salesRepsAssignmentRolesCreate`),
+  `AssignmentRoleUpdateRequestTone` (`salesRepsAssignmentRolesUpdate`),
+  `ContactEventKindCreateRequestTone` (`customersContactEventKindsCreate`),
+  `ContactEventKindUpdateRequestTone` (`customersContactEventKindsUpdate`),
+  `ContactLifecycleStageCreateRequestTone` (`customersContactLifecycleStagesCreate`),
+  `ContactLifecycleStageUpdateRequestTone` (`customersContactLifecycleStagesUpdate`),
+  `ContactPointKindCreateRequestTone` (`customersContactPointKindsCreate`),
+  `ContactPointKindUpdateRequestTone` (`customersContactPointKindsUpdate`),
+  `CustomerGroupCreateRequestTone` (`customersCustomerGroupsCreate`),
+  `CustomerGroupUpdateRequestTone` (`customersCustomerGroupsUpdate`), `LegalFormCreateRequestTone`
+  (`customersLegalFormsCreate`), `LegalFormUpdateRequestTone` (`customersLegalFormsUpdate`),
+  `LifecycleStageCreateRequestTone` (`customersLifecycleStagesCreate`),
+  `LifecycleStageUpdateRequestTone` (`customersLifecycleStagesUpdate`),
+  `PaymentTermCreateRequestTone` (`customersPaymentTermsCreate`), `PaymentTermUpdateRequestTone`
+  (`customersPaymentTermsUpdate`), `RoleUpdateRequestTone` (`customersRolesUpdate`),
+  `ShippingServiceLevelCreateRequestTone` (`shippingServiceLevelsCreate`),
+  `ShippingServiceLevelUpdateRequestTone` (`shippingServiceLevelsUpdate`),
+  `ShippingWeightUnitCreateRequestTone` (`shippingWeightUnitsCreate`),
+  `ShippingWeightUnitUpdateRequestTone` (`shippingWeightUnitsUpdate`)
+- `TriggerKind` → `JourneyPatchTriggerKind` (`journeysUpdate`), `JourneyWriteTriggerKind`
+  (`journeysCreate`)
+- `TriggerType` → `IntegrationsTriggerType`
+- `TurnoverSource` → `BonusAgreementPatchTurnoverSource`
+- `Type` → `AppsCreateTemplateDeploymentType`
+- `UnitChoice` → `PromotionEffectPatchUnitChoice` (`promotionsEffectsUpdate`),
+  `PromotionEffectWriteUnitChoice` (`promotionsEffectsCreate`)
+- `UnknownPath` → `LinksHostSettingsUnknownPath`
+- `Unmatched` → `PurchaseRequestImportRequestUnmatched`
+- `UploadStoreVisibility` → `CreateUploadRequestVisibility`
+- `UseCases` → `AppsListTemplatesUseCases`
+- `ValidationStatus` → `AddressCreateRequestValidationStatus` (`customersAddressesCreate`),
+  `AddressUpdateRequestValidationStatus` (`customersAddressesUpdate`),
+  `CustomersAddressesListValidationStatus` (`customersAddressesList`)
+- `ValueBasis` → `PipelineCreateValueBasis` (`pipelinePipelinesCreate`), `PipelineUpdateValueBasis`
+  (`pipelinePipelinesUpdate`)
+- `ValueSource` → `ConversionRulePatchValueSource` (`adsRulesUpdate`),
+  `ConversionRuleWriteValueSource` (`adsRulesCreate`)
+- `ValueType` → `PromotionEffectPatchValueType` (`promotionsEffectsUpdate`),
+  `PromotionEffectWriteValueType` (`promotionsEffectsCreate`)
+- `Variant` → `PaymentsLogosGetVariant`
+- `VcsTriggerMode` → `AppsCreateVcsTriggerMode` (`appsCreate`), `AppsUpdateVcsTriggerMode`
+  (`appsUpdate`), `CubesCreateVcsTriggerMode` (`cubesCreate`), `CubesUpdateVcsTriggerMode`
+  (`cubesUpdate`), `IntegrationsCreatePackageVcsTriggerMode` (`integrationsCreatePackage`),
+  `IntegrationsUpdatePackageVcsTriggerMode` (`integrationsUpdatePackage`),
+  `SitesCreateVcsTriggerMode` (`sitesCreate`), `SitesUpdateVcsTriggerMode` (`sitesUpdate`)
+- `Visibility` → `AttachRequestVisibility` (`quotesTrailAttach`), `DocumentsListVisibility`
+  (`documentsList`), `NoteRequestVisibility` (`quotesTrailNote`)
+- `VisitsActivitiesListKind` → `ActivityCreateKind` (`visitsActivitiesCreate`)
+- `VisitsAppointmentsListKind` → `AppointmentCreateKind` (`visitsAppointmentsCreate`),
+  `AppointmentUpdateKind` (`visitsAppointmentsUpdate`)
+- `VisitsAppointmentsUpdateState` → `AppointmentUpdateState`
+- `VisitsTasksCreateLinkKind` → `TaskCreateLinkKind` (`visitsTasksCreate`), `TaskUpdateLinkKind`
+  (`visitsTasksUpdate`)
+- `VisitsVocabularyValuesListVocabulary` → `VocabularyValueCreateVocabulary`
+  (`visitsVocabularyValuesCreate`), `VocabularyValueUpdateVocabulary`
+  (`visitsVocabularyValuesUpdate`)
+- `Vocabulary` → `PipelineVocabularyValuesListVocabulary` (`pipelineVocabularyValuesList`),
+  `ValueCreateVocabulary` (`pipelineVocabularyValuesCreate`)
+- `WhatsappCategory` → `TemplateStoreWhatsappCategory` (`templateStore`),
+  `TemplateUpdatePatchWhatsappCategory` (`templateUpdatePatch`), `TemplateUpdateWhatsappCategory`
+  (`templateUpdate`)
+- `When` → `PromotionEndRequestWhen`
+- `WonRule` → `PipelineCreateWonRule` (`pipelinePipelinesCreate`), `PipelineUpdateWonRule`
+  (`pipelinePipelinesUpdate`)
+
 ## v0.14.0
 
 Breaking release: 121 breaking changes in 15 areas. 8 new classes, 219 new methods, 4 new optional

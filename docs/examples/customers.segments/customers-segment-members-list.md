@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersSegments;
-use Revenexx\Enums\Source;
+use Revenexx\Enums\CustomersSegmentMembersListSource;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,7 +18,7 @@ $result = $customersSegments->customersSegmentMembersList(
     segmentId: '', // optional
     organizationId: '', // optional
     contactId: '', // optional
-    source: Source::MANUAL(), // optional
+    source: CustomersSegmentMembersListSource::MANUAL(), // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     limit: 1, // optional
     offset: 1, // optional

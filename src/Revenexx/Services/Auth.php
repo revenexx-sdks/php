@@ -43,11 +43,9 @@ class Auth extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($deviceId)) {
             $apiParams['device_id'] = $deviceId;
         }
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }

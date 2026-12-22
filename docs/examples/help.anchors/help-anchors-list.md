@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpAnchors;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 use Revenexx\Enums\HelpAnchorsListState;
 
 $client = (new Client())
@@ -15,7 +15,7 @@ $client = (new Client())
 $helpAnchors = new HelpAnchors($client);
 
 $result = $helpAnchors->helpAnchorsList(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpSurface::SHOP(), // optional
     state: HelpAnchorsListState::UNKNOWN(), // optional
     name: '', // optional
     limit: 1, // optional

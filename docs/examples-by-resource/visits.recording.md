@@ -52,8 +52,8 @@ Change the recording switches
 
 use Revenexx\Client;
 use Revenexx\Services\VisitsRecording;
-use Revenexx\Enums\CheckIn;
-use Revenexx\Enums\OnSwitchOff;
+use Revenexx\Enums\RecordingPolicyUpdateCheckIn;
+use Revenexx\Enums\RecordingPolicyUpdateOnSwitchOff;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -66,8 +66,8 @@ $visitsRecording = new VisitsRecording($client);
 $result = $visitsRecording->visitsRecordingUpdate(
     id: '',
     changedBy: '', // optional
-    checkIn: CheckIn::OFF(), // optional
-    onSwitchOff: OnSwitchOff::KEEP(), // optional
+    checkIn: RecordingPolicyUpdateCheckIn::OFF(), // optional
+    onSwitchOff: RecordingPolicyUpdateOnSwitchOff::KEEP(), // optional
     recordTimes: true, // optional
     retentionDays: 1, // optional
     storeCoordinates: true, // optional

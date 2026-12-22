@@ -50,9 +50,9 @@ Write a mailing down as a draft
 
 use Revenexx\Client;
 use Revenexx\Services\Mailings;
-use Revenexx\Enums\AbWinnerRule;
-use Revenexx\Enums\Starter;
-use Revenexx\Enums\TimezoneMode;
+use Revenexx\Enums\MailingWriteAbWinnerRule;
+use Revenexx\Enums\MailingWriteStarter;
+use Revenexx\Enums\MailingWriteTimezoneMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -66,7 +66,7 @@ $result = $mailings->mailingsCreate(
     name: '',
     abTestShare: 1, // optional
     abWaitHours: 1, // optional
-    abWinnerRule: AbWinnerRule::OPENRATE(), // optional
+    abWinnerRule: MailingWriteAbWinnerRule::OPENRATE(), // optional
     audienceId: '', // optional
     campaignRef: '', // optional
     currency: '', // optional
@@ -79,11 +79,11 @@ $result = $mailings->mailingsCreate(
     sendAt: '2026-01-01T12:00:00Z', // optional
     sender: '', // optional
     senderName: '', // optional
-    starter: Starter::BLANK(), // optional
+    starter: MailingWriteStarter::BLANK(), // optional
     subject: '', // optional
     subscriptionType: '', // optional
     templateKey: '', // optional
-    timezoneMode: TimezoneMode::TENANT(), // optional
+    timezoneMode: MailingWriteTimezoneMode::TENANT(), // optional
     voucherBatchId: '', // optional
     idempotencyKey: '' // optional
 );```
@@ -186,9 +186,9 @@ Change a mailing
 
 use Revenexx\Client;
 use Revenexx\Services\Mailings;
-use Revenexx\Enums\AbWinnerRule;
-use Revenexx\Enums\Starter;
-use Revenexx\Enums\TimezoneMode;
+use Revenexx\Enums\MailingPatchAbWinnerRule;
+use Revenexx\Enums\MailingPatchStarter;
+use Revenexx\Enums\MailingPatchTimezoneMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -202,7 +202,7 @@ $result = $mailings->mailingsUpdate(
     id: '',
     abTestShare: 1, // optional
     abWaitHours: 1, // optional
-    abWinnerRule: AbWinnerRule::OPENRATE(), // optional
+    abWinnerRule: MailingPatchAbWinnerRule::OPENRATE(), // optional
     audienceId: '', // optional
     campaignRef: '', // optional
     currency: '', // optional
@@ -216,11 +216,11 @@ $result = $mailings->mailingsUpdate(
     sendAt: '2026-01-01T12:00:00Z', // optional
     sender: '', // optional
     senderName: '', // optional
-    starter: Starter::BLANK(), // optional
+    starter: MailingPatchStarter::BLANK(), // optional
     subject: '', // optional
     subscriptionType: '', // optional
     templateKey: '', // optional
-    timezoneMode: TimezoneMode::TENANT(), // optional
+    timezoneMode: MailingPatchTimezoneMode::TENANT(), // optional
     voucherBatchId: '', // optional
     idempotencyKey: '' // optional
 );```
@@ -395,7 +395,7 @@ Render a mailing as one recipient sees it
 
 use Revenexx\Client;
 use Revenexx\Services\Mailings;
-use Revenexx\Enums\Device;
+use Revenexx\Enums\MailingPreviewRequestDevice;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -408,7 +408,7 @@ $mailings = new Mailings($client);
 $result = $mailings->mailingsPreview(
     id: '',
     contactId: '', // optional
-    device: Device::DESKTOP(), // optional
+    device: MailingPreviewRequestDevice::DESKTOP(), // optional
     email: '', // optional
     firstName: '', // optional
     lastName: '', // optional
@@ -472,7 +472,7 @@ Schedule a mailing, now or at a time
 
 use Revenexx\Client;
 use Revenexx\Services\Mailings;
-use Revenexx\Enums\TimezoneMode;
+use Revenexx\Enums\MailingScheduleRequestTimezoneMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -486,7 +486,7 @@ $result = $mailings->mailingsSchedule(
     id: '',
     sendAt: '', // optional
     start: true, // optional
-    timezoneMode: TimezoneMode::TENANT(), // optional
+    timezoneMode: MailingScheduleRequestTimezoneMode::TENANT(), // optional
     idempotencyKey: '' // optional
 );```
 

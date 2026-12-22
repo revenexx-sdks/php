@@ -34,7 +34,7 @@ Create an item
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\DoneWhen;
+use Revenexx\Enums\HelpItemWriteDoneWhen;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -47,7 +47,7 @@ $helpChecklists = new HelpChecklists($client);
 $result = $helpChecklists->helpChecklistsItemsCreate(
     checklistId: '',
     title: [],
-    doneWhen: DoneWhen::TOURCOMPLETED(), // optional
+    doneWhen: HelpItemWriteDoneWhen::TOURCOMPLETED(), // optional
     path: '', // optional
     position: 1, // optional
     tourId: '', // optional
@@ -108,7 +108,7 @@ Change an item
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\DoneWhen;
+use Revenexx\Enums\HelpItemChangeDoneWhen;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -121,7 +121,7 @@ $helpChecklists = new HelpChecklists($client);
 $result = $helpChecklists->helpChecklistsItemsUpdate(
     id: '',
     checklistId: '', // optional
-    doneWhen: DoneWhen::TOURCOMPLETED(), // optional
+    doneWhen: HelpItemChangeDoneWhen::TOURCOMPLETED(), // optional
     path: '', // optional
     position: 1, // optional
     title: [], // optional
@@ -138,8 +138,8 @@ List checklists
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -150,8 +150,8 @@ $client = (new Client())
 $helpChecklists = new HelpChecklists($client);
 
 $result = $helpChecklists->helpChecklistsList(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
-    status: HelpArticlesListStatus::DRAFT(), // optional
+    surface: HelpSurface::SHOP(), // optional
+    status: HelpStatus::DRAFT(), // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -167,7 +167,7 @@ Create a checklist
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpChecklistWriteSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -180,7 +180,7 @@ $helpChecklists = new HelpChecklists($client);
 $result = $helpChecklists->helpChecklistsCreate(
     key: '',
     title: [],
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpChecklistWriteSurface::SHOP(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -238,7 +238,7 @@ Change a checklist
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpChecklistChangeSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -251,7 +251,7 @@ $helpChecklists = new HelpChecklists($client);
 $result = $helpChecklists->helpChecklistsUpdate(
     id: '',
     key: '', // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpChecklistChangeSurface::SHOP(), // optional
     title: [], // optional
     idempotencyKey: '' // optional
 );```

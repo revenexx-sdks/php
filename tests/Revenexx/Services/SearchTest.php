@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\SearchEventsType;
+use Revenexx\Enums\EventRequestType;
 
 final class SearchTest extends TestCase
 {
@@ -115,7 +115,7 @@ final class SearchTest extends TestCase
 
         $response = $this->search->searchEvents(
             "",
-            SearchEventsType::CLICK()
+            EventRequestType::CLICK()
         );
 
         $this->assertSame($data, $response);

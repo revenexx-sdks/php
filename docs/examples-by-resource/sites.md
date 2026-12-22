@@ -33,10 +33,10 @@ Create site
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\BuildRuntime;
-use Revenexx\Enums\Framework;
-use Revenexx\Enums\Adapter;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\SitesCreateBuildRuntime;
+use Revenexx\Enums\SitesCreateFramework;
+use Revenexx\Enums\SitesCreateAdapter;
+use Revenexx\Enums\SitesCreateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -47,11 +47,11 @@ $client = (new Client())
 $sites = new Sites($client);
 
 $result = $sites->sitesCreate(
-    buildRuntime: BuildRuntime::NODE18_0(),
-    framework: Framework::ANALOG(),
+    buildRuntime: SitesCreateBuildRuntime::NODE18_0(),
+    framework: SitesCreateFramework::ANALOG(),
     name: '',
     siteId: '',
-    adapter: Adapter::STATIC(), // optional
+    adapter: SitesCreateAdapter::STATIC(), // optional
     buildCommand: 'npm run build', // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
@@ -66,7 +66,7 @@ $result = $sites->sitesCreate(
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: SitesCreateVcsTriggerMode::PUSH() // optional
 );```
 
 ## sites-list-frameworks
@@ -164,10 +164,10 @@ Update site
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\Framework;
-use Revenexx\Enums\Adapter;
-use Revenexx\Enums\BuildRuntime;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\SitesUpdateFramework;
+use Revenexx\Enums\SitesUpdateAdapter;
+use Revenexx\Enums\SitesUpdateBuildRuntime;
+use Revenexx\Enums\SitesUpdateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -179,11 +179,11 @@ $sites = new Sites($client);
 
 $result = $sites->sitesUpdate(
     siteId: '',
-    framework: Framework::ANALOG(),
+    framework: SitesUpdateFramework::ANALOG(),
     name: '',
-    adapter: Adapter::STATIC(), // optional
+    adapter: SitesUpdateAdapter::STATIC(), // optional
     buildCommand: 'npm run build', // optional
-    buildRuntime: BuildRuntime::NODE18_0(), // optional
+    buildRuntime: SitesUpdateBuildRuntime::NODE18_0(), // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
     installCommand: 'npm install', // optional
@@ -197,7 +197,7 @@ $result = $sites->sitesUpdate(
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: SitesUpdateVcsTriggerMode::PUSH() // optional
 );```
 
 ## sites-update-site-deployment
@@ -258,7 +258,7 @@ Create deployment
 use Revenexx\Client;
 use Revenexx\InputFile;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\SitesCreateDeploymentReleaseMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -275,7 +275,7 @@ $result = $sites->sitesCreateDeployment(
     buildCommand: '', // optional
     installCommand: '', // optional
     outputDirectory: '', // optional
-    releaseMode: ReleaseMode::DEPLOY() // optional
+    releaseMode: SitesCreateDeploymentReleaseMode::DEPLOY() // optional
 );```
 
 ## sites-create-duplicate-deployment
@@ -310,7 +310,7 @@ Create template deployment
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
+use Revenexx\Enums\SitesCreateTemplateDeploymentType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -326,7 +326,7 @@ $result = $sites->sitesCreateTemplateDeployment(
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: CubesCreateVcsDeploymentType::BRANCH(),
+    type: SitesCreateTemplateDeploymentType::BRANCH(),
     activate: true // optional
 );```
 
@@ -339,7 +339,7 @@ Create VCS deployment
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
+use Revenexx\Enums\SitesCreateVcsDeploymentType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -352,7 +352,7 @@ $sites = new Sites($client);
 $result = $sites->sitesCreateVcsDeployment(
     siteId: '',
     reference: 'main',
-    type: CubesCreateVcsDeploymentType::BRANCH(),
+    type: SitesCreateVcsDeploymentType::BRANCH(),
     activate: true // optional
 );```
 
@@ -411,7 +411,7 @@ Get deployment download
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\AppsGetDeploymentDownloadType;
+use Revenexx\Enums\SitesGetDeploymentDownloadType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -424,7 +424,7 @@ $sites = new Sites($client);
 $result = $sites->sitesGetDeploymentDownload(
     siteId: '',
     deploymentId: '',
-    type: AppsGetDeploymentDownloadType::SOURCE() // optional
+    type: SitesGetDeploymentDownloadType::SOURCE() // optional
 );```
 
 ## sites-update-deployment-status

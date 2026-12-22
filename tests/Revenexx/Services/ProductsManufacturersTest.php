@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ProductsListTrashed;
+use Revenexx\Enums\ProductsTrashed;
 
 final class ProductsManufacturersTest extends TestCase
 {

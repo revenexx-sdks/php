@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Markets;
-use Revenexx\Enums\MarketsLocalesCreateStatus;
+use Revenexx\Enums\MarketLocaleCreateRequestStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -20,6 +20,6 @@ $result = $markets->marketsLocalesCreate(
     isDefault: true, // optional
     language: 'de', // optional
     position: 0, // optional
-    status: MarketsLocalesCreateStatus::ACTIVE(), // optional
+    status: MarketLocaleCreateRequestStatus::ACTIVE(), // optional
     idempotencyKey: '' // optional
 );```

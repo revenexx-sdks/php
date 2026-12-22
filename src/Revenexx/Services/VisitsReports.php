@@ -135,15 +135,15 @@ class VisitsReports extends Service
      *
      * @param string $id
      * @param ?array $answers
-     * @param ?string $clientId
+     * @param string|\Revenexx\Omitted|null $clientId
      * @param ?array $photos
-     * @param ?string $summary
-     * @param ?string $templateId
+     * @param string|\Revenexx\Omitted|null $summary
+     * @param string|\Revenexx\Omitted|null $templateId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsReportsSave(string $id, ?array $answers = null, ?string $clientId = null, ?array $photos = null, ?string $summary = null, ?string $templateId = null, ?string $idempotencyKey = null): array
+    public function visitsReportsSave(string $id, ?array $answers = null, string|\Revenexx\Omitted|null $clientId = \Revenexx\Omitted::Value, ?array $photos = null, string|\Revenexx\Omitted|null $summary = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $templateId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -154,17 +154,21 @@ class VisitsReports extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($answers)) {
             $apiParams['answers'] = $answers;
         }
-        $apiParams['client_id'] = $clientId;
-
+        if ($clientId !== \Revenexx\Omitted::Value) {
+            $apiParams['client_id'] = $clientId;
+        }
         if (!is_null($photos)) {
             $apiParams['photos'] = $photos;
         }
-        $apiParams['summary'] = $summary;
-        $apiParams['template_id'] = $templateId;
+        if ($summary !== \Revenexx\Omitted::Value) {
+            $apiParams['summary'] = $summary;
+        }
+        if ($templateId !== \Revenexx\Omitted::Value) {
+            $apiParams['template_id'] = $templateId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

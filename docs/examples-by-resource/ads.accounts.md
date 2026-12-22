@@ -49,7 +49,7 @@ Add an ad account
 
 use Revenexx\Client;
 use Revenexx\Services\AdsAccounts;
-use Revenexx\Enums\Platform;
+use Revenexx\Enums\AdAccountWritePlatform;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -62,7 +62,7 @@ $adsAccounts = new AdsAccounts($client);
 $result = $adsAccounts->adsAccountsCreate(
     externalAccountId: '',
     name: '',
-    platform: Platform::META(),
+    platform: AdAccountWritePlatform::META(),
     clicksTotal: 1, // optional
     connectionRef: '', // optional
     conversionValueTotal: 9.99, // optional
@@ -176,7 +176,7 @@ Rename an ad account or change its connection
 
 use Revenexx\Client;
 use Revenexx\Services\AdsAccounts;
-use Revenexx\Enums\Platform;
+use Revenexx\Enums\AdAccountPatchPlatform;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -198,7 +198,7 @@ $result = $adsAccounts->adsAccountsUpdate(
     figuresAt: '2026-01-01T12:00:00Z', // optional
     metadata: null, // optional
     name: '', // optional
-    platform: Platform::META(), // optional
+    platform: AdAccountPatchPlatform::META(), // optional
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -238,7 +238,7 @@ Report the state of an ad account connection
 
 use Revenexx\Client;
 use Revenexx\Services\AdsAccounts;
-use Revenexx\Enums\Status;
+use Revenexx\Enums\AccountStatusStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -250,7 +250,7 @@ $adsAccounts = new AdsAccounts($client);
 
 $result = $adsAccounts->adsAccountsStatus(
     id: '',
-    status: Status::CONNECTED(),
+    status: AccountStatusStatus::CONNECTED(),
     error: '', // optional
     idempotencyKey: '' // optional
 );```

@@ -62,13 +62,13 @@ class VisitsCalendar extends Service
      * @param string $groupId
      * @param string $insideMailbox
      * @param string $outsideMailbox
-     * @param ?string $connectionId
-     * @param ?string $groupName
+     * @param string|\Revenexx\Omitted|null $connectionId
+     * @param string|\Revenexx\Omitted|null $groupName
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsCalendarConnect(string $groupId, string $insideMailbox, string $outsideMailbox, ?string $connectionId = null, ?string $groupName = null, ?string $idempotencyKey = null): array
+    public function visitsCalendarConnect(string $groupId, string $insideMailbox, string $outsideMailbox, string|\Revenexx\Omitted|null $connectionId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $groupName = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -79,9 +79,13 @@ class VisitsCalendar extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['connection_id'] = $connectionId;
+        if ($connectionId !== \Revenexx\Omitted::Value) {
+            $apiParams['connection_id'] = $connectionId;
+        }
         $apiParams['group_id'] = $groupId;
-        $apiParams['group_name'] = $groupName;
+        if ($groupName !== \Revenexx\Omitted::Value) {
+            $apiParams['group_name'] = $groupName;
+        }
         $apiParams['inside_mailbox'] = $insideMailbox;
         $apiParams['outside_mailbox'] = $outsideMailbox;
 

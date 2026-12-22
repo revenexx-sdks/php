@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\LoyaltyMembershipsCreateStatus;
+use Revenexx\Enums\LoyaltyMembershipWriteStatus;
+use Revenexx\Enums\LoyaltyMembershipPatchStatus;
 
 final class LoyaltyMembershipsTest extends TestCase
 {

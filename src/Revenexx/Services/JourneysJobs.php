@@ -35,7 +35,6 @@ class JourneysJobs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($budgetMs)) {
             $apiParams['budget_ms'] = $budgetMs;
         }
@@ -86,7 +85,6 @@ class JourneysJobs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($force)) {
             $apiParams['force'] = $force;
         }

@@ -6,13 +6,13 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Code;
+use Revenexx\Enums\AvatarsGetBrowserCode;
 use Revenexx\Enums\AvatarsGetCreditCardCode;
 use Revenexx\Enums\AvatarsGetFlagCode;
-use Revenexx\Enums\Theme;
-use Revenexx\Enums\Timezone;
-use Revenexx\Enums\Permissions;
-use Revenexx\Enums\Output;
+use Revenexx\Enums\AvatarsGetScreenshotTheme;
+use Revenexx\Enums\AvatarsGetScreenshotTimezone;
+use Revenexx\Enums\AvatarsGetScreenshotPermissions;
+use Revenexx\Enums\AvatarsGetScreenshotOutput;
 
 final class AvatarsTest extends TestCase
 {
@@ -39,7 +39,7 @@ final class AvatarsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->avatars->avatarsGetBrowser(
-            Code::AA()
+            AvatarsGetBrowserCode::AA()
         );
 
         $this->assertSame($data, $response);

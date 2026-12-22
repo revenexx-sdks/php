@@ -6,8 +6,11 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingServiceLevelCreateRequestTone;
+use Revenexx\Enums\ShippingServiceLevelUpdateRequestTone;
 use Revenexx\Enums\ShippingVocabulariesGetName;
+use Revenexx\Enums\ShippingWeightUnitCreateRequestTone;
+use Revenexx\Enums\ShippingWeightUnitUpdateRequestTone;
 
 class ShippingValueLists extends Service
 {
@@ -89,17 +92,17 @@ class ShippingValueLists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?ShippingServiceLevelCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingServiceLevelsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function shippingServiceLevelsCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?ShippingServiceLevelCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -110,24 +113,26 @@ class ShippingValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -257,18 +262,18 @@ class ShippingValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?ShippingServiceLevelUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingServiceLevelsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function shippingServiceLevelsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?ShippingServiceLevelUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -279,26 +284,27 @@ class ShippingValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -539,17 +545,17 @@ class ShippingValueLists extends Service
      * @param float $factor
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?Tone $tone
+     * @param ?ShippingWeightUnitCreateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingWeightUnitsCreate(string $code, float $factor, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function shippingWeightUnitsCreate(string $code, float $factor, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?ShippingWeightUnitCreateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -560,25 +566,27 @@ class ShippingValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         $apiParams['factor'] = $factor;
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -704,19 +712,19 @@ class ShippingValueLists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?float $factor
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?ShippingWeightUnitUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingWeightUnitsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?float $factor = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function shippingWeightUnitsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?float $factor = null, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?ShippingWeightUnitUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -727,30 +735,30 @@ class ShippingValueLists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($factor)) {
             $apiParams['factor'] = $factor;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }

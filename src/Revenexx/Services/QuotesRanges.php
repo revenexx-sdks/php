@@ -75,20 +75,20 @@ class QuotesRanges extends Service
      * @param ?bool $active
      * @param ?int $counter
      * @param ?string $createdAt
-     * @param ?array $labels
-     * @param ?string $nextNumber
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param string|\Revenexx\Omitted|null $nextNumber
      * @param ?int $padding
      * @param ?int $positionStep
      * @param ?string $prefix
      * @param ?int $step
      * @param ?string $suffix
-     * @param ?string $title
+     * @param string|\Revenexx\Omitted|null $title
      * @param ?string $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesCreate(string $code, ?bool $active = null, ?int $counter = null, ?string $createdAt = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function quotesRangesCreate(string $code, ?bool $active = null, ?int $counter = null, ?string $createdAt = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $nextNumber = \Revenexx\Omitted::Value, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, ?string $updatedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -99,43 +99,40 @@ class QuotesRanges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($counter)) {
             $apiParams['counter'] = $counter;
         }
-
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['next_number'] = $nextNumber;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($nextNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['next_number'] = $nextNumber;
+        }
         if (!is_null($padding)) {
             $apiParams['padding'] = $padding;
         }
-
         if (!is_null($positionStep)) {
             $apiParams['position_step'] = $positionStep;
         }
-
         if (!is_null($prefix)) {
             $apiParams['prefix'] = $prefix;
         }
-
         if (!is_null($step)) {
             $apiParams['step'] = $step;
         }
-
         if (!is_null($suffix)) {
             $apiParams['suffix'] = $suffix;
         }
-        $apiParams['title'] = $title;
-
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
         if (!is_null($updatedAt)) {
             $apiParams['updated_at'] = $updatedAt;
         }
@@ -298,20 +295,20 @@ class QuotesRanges extends Service
      * @param ?int $counter
      * @param ?string $createdAt
      * @param ?string $idBody
-     * @param ?array $labels
-     * @param ?string $nextNumber
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param string|\Revenexx\Omitted|null $nextNumber
      * @param ?int $padding
      * @param ?int $positionStep
      * @param ?string $prefix
      * @param ?int $step
      * @param ?string $suffix
-     * @param ?string $title
+     * @param string|\Revenexx\Omitted|null $title
      * @param ?string $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesRangesUpdate(string $id, ?bool $active = null, ?string $code = null, ?int $counter = null, ?string $createdAt = null, ?string $idBody = null, ?array $labels = null, ?string $nextNumber = null, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, ?string $title = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function quotesRangesUpdate(string $id, ?bool $active = null, ?string $code = null, ?int $counter = null, ?string $createdAt = null, ?string $idBody = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $nextNumber = \Revenexx\Omitted::Value, ?int $padding = null, ?int $positionStep = null, ?string $prefix = null, ?int $step = null, ?string $suffix = null, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, ?string $updatedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -322,50 +319,45 @@ class QuotesRanges extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($counter)) {
             $apiParams['counter'] = $counter;
         }
-
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
-
         if (!is_null($idBody)) {
             $apiParams['id'] = $idBody;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['next_number'] = $nextNumber;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($nextNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['next_number'] = $nextNumber;
+        }
         if (!is_null($padding)) {
             $apiParams['padding'] = $padding;
         }
-
         if (!is_null($positionStep)) {
             $apiParams['position_step'] = $positionStep;
         }
-
         if (!is_null($prefix)) {
             $apiParams['prefix'] = $prefix;
         }
-
         if (!is_null($step)) {
             $apiParams['step'] = $step;
         }
-
         if (!is_null($suffix)) {
             $apiParams['suffix'] = $suffix;
         }
-        $apiParams['title'] = $title;
-
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
         if (!is_null($updatedAt)) {
             $apiParams['updated_at'] = $updatedAt;
         }

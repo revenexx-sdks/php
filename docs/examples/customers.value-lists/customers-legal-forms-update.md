@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\LegalFormUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $customersValueLists->customersLegalFormsUpdate(
     ], // optional
     position: 1, // optional
     title: 'GmbH', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: LegalFormUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

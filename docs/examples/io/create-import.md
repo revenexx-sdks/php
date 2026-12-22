@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\Format;
-use Revenexx\Enums\Mode;
+use Revenexx\Enums\CreateImportFormat;
+use Revenexx\Enums\CreateImportMode;
 use Revenexx\Enums\CreateImportTarget;
 
 $client = (new Client())
@@ -21,10 +21,10 @@ $result = $io->createImport(
     objectKey: '',
     vendor: '',
     dryRun: true, // optional
-    format: Format::CSV(), // optional
+    format: CreateImportFormat::CSV(), // optional
     keys: [], // optional
     maxRejects: 1, // optional
-    mode: Mode::UPSERT(), // optional
+    mode: CreateImportMode::UPSERT(), // optional
     profileId: '', // optional
     target: CreateImportTarget::LIVE() // optional
 );```

@@ -127,16 +127,16 @@ class CampaignsTasks extends Service
     /**
      * @param string $campaignId
      * @param string $title
-     * @param ?string $assignee
-     * @param ?string $assigneeUserId
-     * @param ?string $doneAt
-     * @param ?string $dueAt
-     * @param ?string $notes
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $assigneeUserId
+     * @param string|\Revenexx\Omitted|null $doneAt
+     * @param string|\Revenexx\Omitted|null $dueAt
+     * @param string|\Revenexx\Omitted|null $notes
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsTasksCreate(string $campaignId, string $title, ?string $assignee = null, ?string $assigneeUserId = null, ?string $doneAt = null, ?string $dueAt = null, ?string $notes = null, ?string $idempotencyKey = null): array
+    public function campaignsTasksCreate(string $campaignId, string $title, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $assigneeUserId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $doneAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $notes = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -147,12 +147,22 @@ class CampaignsTasks extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['assignee'] = $assignee;
-        $apiParams['assignee_user_id'] = $assigneeUserId;
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($assigneeUserId !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee_user_id'] = $assigneeUserId;
+        }
         $apiParams['campaign_id'] = $campaignId;
-        $apiParams['done_at'] = $doneAt;
-        $apiParams['due_at'] = $dueAt;
-        $apiParams['notes'] = $notes;
+        if ($doneAt !== \Revenexx\Omitted::Value) {
+            $apiParams['done_at'] = $doneAt;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
+        if ($notes !== \Revenexx\Omitted::Value) {
+            $apiParams['notes'] = $notes;
+        }
         $apiParams['title'] = $title;
 
         $apiHeaders = [];
@@ -250,18 +260,18 @@ class CampaignsTasks extends Service
 
     /**
      * @param string $id
-     * @param ?string $assignee
-     * @param ?string $assigneeUserId
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $assigneeUserId
      * @param ?string $campaignId
-     * @param ?string $doneAt
-     * @param ?string $dueAt
-     * @param ?string $notes
+     * @param string|\Revenexx\Omitted|null $doneAt
+     * @param string|\Revenexx\Omitted|null $dueAt
+     * @param string|\Revenexx\Omitted|null $notes
      * @param ?string $title
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsTasksUpdate(string $id, ?string $assignee = null, ?string $assigneeUserId = null, ?string $campaignId = null, ?string $doneAt = null, ?string $dueAt = null, ?string $notes = null, ?string $title = null, ?string $idempotencyKey = null): array
+    public function campaignsTasksUpdate(string $id, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $assigneeUserId = \Revenexx\Omitted::Value, ?string $campaignId = null, string|\Revenexx\Omitted|null $doneAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $notes = \Revenexx\Omitted::Value, ?string $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -272,16 +282,24 @@ class CampaignsTasks extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['assignee'] = $assignee;
-        $apiParams['assignee_user_id'] = $assigneeUserId;
-
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($assigneeUserId !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee_user_id'] = $assigneeUserId;
+        }
         if (!is_null($campaignId)) {
             $apiParams['campaign_id'] = $campaignId;
         }
-        $apiParams['done_at'] = $doneAt;
-        $apiParams['due_at'] = $dueAt;
-        $apiParams['notes'] = $notes;
-
+        if ($doneAt !== \Revenexx\Omitted::Value) {
+            $apiParams['done_at'] = $doneAt;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
+        if ($notes !== \Revenexx\Omitted::Value) {
+            $apiParams['notes'] = $notes;
+        }
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }

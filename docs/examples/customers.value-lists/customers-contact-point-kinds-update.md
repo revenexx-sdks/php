@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactPointKindUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $customersValueLists->customersContactPointKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Invoice', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactPointKindUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

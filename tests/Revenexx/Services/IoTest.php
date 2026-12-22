@@ -8,12 +8,16 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\ListBulkJobsType;
 use Revenexx\Enums\ListBulkJobsStatus;
-use Revenexx\Enums\Format;
-use Revenexx\Enums\Mode;
+use Revenexx\Enums\CreateExportFormat;
+use Revenexx\Enums\CreateImportFormat;
+use Revenexx\Enums\CreateImportMode;
 use Revenexx\Enums\CreateImportTarget;
 use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\CreateProfileFormat;
-use Revenexx\Enums\ApplyMode;
+use Revenexx\Enums\CreateProfileApplyMode;
+use Revenexx\Enums\UpdateProfileDirection;
+use Revenexx\Enums\UpdateProfileFormat;
+use Revenexx\Enums\UpdateProfileApplyMode;
 
 final class IoTest extends TestCase
 {
@@ -225,9 +229,9 @@ final class IoTest extends TestCase
         $response = $this->io->updateProfile(
             "",
             "",
-            CreateProfileDirection::IMPORT(),
+            UpdateProfileDirection::IMPORT(),
             "",
-            CreateProfileFormat::CSV(),
+            UpdateProfileFormat::CSV(),
             "",
             ""
         );

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpChecklistChangeSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $helpChecklists = new HelpChecklists($client);
 $result = $helpChecklists->helpChecklistsUpdate(
     id: '',
     key: '', // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpChecklistChangeSurface::SHOP(), // optional
     title: [], // optional
     idempotencyKey: '' // optional
 );```

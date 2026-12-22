@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Forms;
-use Revenexx\Enums\FormsSubmissionsPruneStatus;
+use Revenexx\Enums\FormSubmissionPruneRequestStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,6 +18,6 @@ $result = $forms->formsSubmissionsPrune(
     formSlug: 'contact', // optional
     isPreview: true, // optional
     olderThanDays: 1, // optional
-    status: FormsSubmissionsPruneStatus::NEW(), // optional
+    status: FormSubmissionPruneRequestStatus::NEW(), // optional
     idempotencyKey: '' // optional
 );```

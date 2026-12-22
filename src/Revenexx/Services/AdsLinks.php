@@ -86,17 +86,17 @@ class AdsLinks extends Service
     /**
      * @param string $adAccountId
      * @param string $externalCampaignId
-     * @param ?string $campaignId
-     * @param ?string $externalName
+     * @param string|\Revenexx\Omitted|null $campaignId
+     * @param string|\Revenexx\Omitted|null $externalName
      * @param ?mixed $externalRefs
      * @param ?mixed $metadata
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsLinksCreate(string $adAccountId, string $externalCampaignId, ?string $campaignId = null, ?string $externalName = null, mixed $externalRefs = null, mixed $metadata = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function adsLinksCreate(string $adAccountId, string $externalCampaignId, string|\Revenexx\Omitted|null $campaignId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalName = \Revenexx\Omitted::Value, mixed $externalRefs = null, mixed $metadata = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -108,22 +108,25 @@ class AdsLinks extends Service
 
         $apiParams = [];
         $apiParams['ad_account_id'] = $adAccountId;
-        $apiParams['campaign_id'] = $campaignId;
+        if ($campaignId !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_id'] = $campaignId;
+        }
         $apiParams['external_campaign_id'] = $externalCampaignId;
-        $apiParams['external_name'] = $externalName;
-
+        if ($externalName !== \Revenexx\Omitted::Value) {
+            $apiParams['external_name'] = $externalName;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -221,18 +224,18 @@ class AdsLinks extends Service
     /**
      * @param string $id
      * @param ?string $adAccountId
-     * @param ?string $campaignId
+     * @param string|\Revenexx\Omitted|null $campaignId
      * @param ?string $externalCampaignId
-     * @param ?string $externalName
+     * @param string|\Revenexx\Omitted|null $externalName
      * @param ?mixed $externalRefs
      * @param ?mixed $metadata
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsLinksUpdate(string $id, ?string $adAccountId = null, ?string $campaignId = null, ?string $externalCampaignId = null, ?string $externalName = null, mixed $externalRefs = null, mixed $metadata = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function adsLinksUpdate(string $id, ?string $adAccountId = null, string|\Revenexx\Omitted|null $campaignId = \Revenexx\Omitted::Value, ?string $externalCampaignId = null, string|\Revenexx\Omitted|null $externalName = \Revenexx\Omitted::Value, mixed $externalRefs = null, mixed $metadata = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -243,29 +246,30 @@ class AdsLinks extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($adAccountId)) {
             $apiParams['ad_account_id'] = $adAccountId;
         }
-        $apiParams['campaign_id'] = $campaignId;
-
+        if ($campaignId !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_id'] = $campaignId;
+        }
         if (!is_null($externalCampaignId)) {
             $apiParams['external_campaign_id'] = $externalCampaignId;
         }
-        $apiParams['external_name'] = $externalName;
-
+        if ($externalName !== \Revenexx\Omitted::Value) {
+            $apiParams['external_name'] = $externalName;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

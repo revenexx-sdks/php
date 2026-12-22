@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\CampaignsPerformanceModel;
+use Revenexx\Enums\CampaignsModel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,5 +15,5 @@ $campaigns = new Campaigns($client);
 
 $result = $campaigns->campaignsPerformance(
     id: '',
-    model: CampaignsPerformanceModel::FIRSTTOUCH() // optional
+    model: CampaignsModel::FIRSTTOUCH() // optional
 );```

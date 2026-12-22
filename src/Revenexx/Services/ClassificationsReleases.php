@@ -8,7 +8,7 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\ClassificationsReleasesSwitchesStatus;
 use Revenexx\Enums\ClassificationsReleasesCompareKind;
-use Revenexx\Enums\Change;
+use Revenexx\Enums\ClassificationsReleasesCompareChange;
 
 class ClassificationsReleases extends Service
 {
@@ -259,7 +259,7 @@ class ClassificationsReleases extends Service
      * @param ?string $from
      * @param ?string $to
      * @param ?ClassificationsReleasesCompareKind $kind
-     * @param ?Change $change
+     * @param ?ClassificationsReleasesCompareChange $change
      * @param ?string $q
      * @param ?string $lang
      * @param ?int $page
@@ -267,7 +267,7 @@ class ClassificationsReleases extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsReleasesCompare(string $system, ?string $from = null, ?string $to = null, ?ClassificationsReleasesCompareKind $kind = null, ?Change $change = null, ?string $q = null, ?string $lang = null, ?int $page = null, ?int $perPage = null): array
+    public function classificationsReleasesCompare(string $system, ?string $from = null, ?string $to = null, ?ClassificationsReleasesCompareKind $kind = null, ?ClassificationsReleasesCompareChange $change = null, ?string $q = null, ?string $lang = null, ?int $page = null, ?int $perPage = null): array
     {
         $apiPath = str_replace(
             ['{system}'],

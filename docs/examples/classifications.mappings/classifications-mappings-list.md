@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsMappings;
-use Revenexx\Enums\ClassificationsHiddenListKind;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsListKind;
+use Revenexx\Enums\ClassificationsMappingsListRelation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,12 +16,12 @@ $classificationsMappings = new ClassificationsMappings($client);
 
 $result = $classificationsMappings->classificationsMappingsList(
     id: '', // optional
-    kind: ClassificationsHiddenListKind::CLASS_(), // optional
+    kind: ClassificationsMappingsListKind::CLASS_(), // optional
     fromSystem: '', // optional
     fromCode: '', // optional
     toSystem: '', // optional
     toCode: '', // optional
-    relation: Relation::EXACT(), // optional
+    relation: ClassificationsMappingsListRelation::EXACT(), // optional
     note: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional

@@ -6,12 +6,16 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Condition;
-use Revenexx\Enums\Effect;
-use Revenexx\Enums\ApproverType;
-use Revenexx\Enums\ProcurementPurchaseRequestItemsCreateType;
-use Revenexx\Enums\Unmatched;
-use Revenexx\Enums\BudgetBasis;
+use Revenexx\Enums\ApprovalRuleCreateRequestCondition;
+use Revenexx\Enums\ApprovalRuleCreateRequestEffect;
+use Revenexx\Enums\ApprovalRuleCreateRequestApproverType;
+use Revenexx\Enums\ApprovalRuleUpdateRequestApproverType;
+use Revenexx\Enums\ApprovalRuleUpdateRequestCondition;
+use Revenexx\Enums\ApprovalRuleUpdateRequestEffect;
+use Revenexx\Enums\PurchaseRequestItemCreateRequestType;
+use Revenexx\Enums\PurchaseRequestItemUpdateRequestType;
+use Revenexx\Enums\PurchaseRequestImportRequestUnmatched;
+use Revenexx\Enums\PurchaseRequestUpdateRequestBudgetBasis;
 use Revenexx\Enums\ProcurementVocabulariesGetName;
 
 final class ProcurementTest extends TestCase
@@ -54,8 +58,8 @@ final class ProcurementTest extends TestCase
             ->andReturn($data);
 
         $response = $this->procurement->procurementApprovalRulesCreate(
-            Condition::ALWAYS(),
-            Effect::PENDINGORDER(),
+            ApprovalRuleCreateRequestCondition::ALWAYS(),
+            ApprovalRuleCreateRequestEffect::PENDINGORDER(),
             ""
         );
 

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\PaymentTermCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $customersValueLists->customersPaymentTermsCreate(
         'en' => 'Net 30 days'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: PaymentTermCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

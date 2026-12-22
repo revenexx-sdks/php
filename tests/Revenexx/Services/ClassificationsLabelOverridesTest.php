@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ClassificationsHiddenListKind;
+use Revenexx\Enums\ClassificationsLabelOverridesListKind;
+use Revenexx\Enums\ClassificationsLabelOverridesCreateKind;
 
 final class ClassificationsLabelOverridesTest extends TestCase
 {
@@ -49,7 +50,7 @@ final class ClassificationsLabelOverridesTest extends TestCase
 
         $response = $this->classificationsLabelOverrides->classificationsLabelOverridesCreate(
             "EC000062",
-            ClassificationsHiddenListKind::CLASS_(),
+            ClassificationsLabelOverridesCreateKind::CLASS_(),
             array(),
             "ETIM"
         );

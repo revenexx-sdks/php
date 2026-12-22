@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\SuppressionIndexReason;
-use Revenexx\Enums\SuppressionIndexScope;
+use Revenexx\Enums\SuppressionStoreReason;
+use Revenexx\Enums\SuppressionStoreScope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,8 +17,8 @@ $messaging = new Messaging($client);
 $result = $messaging->suppressionStore(
     address: '',
     channel: '',
-    reason: SuppressionIndexReason::HARDBOUNCE(),
+    reason: SuppressionStoreReason::HARDBOUNCE(),
     expiresAt: '2026-01-01T12:00:00Z', // optional
     note: '', // optional
-    scope: SuppressionIndexScope::ALL() // optional
+    scope: SuppressionStoreScope::ALL() // optional
 );```

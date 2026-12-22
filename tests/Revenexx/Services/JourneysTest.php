@@ -7,7 +7,8 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\TriggerKind;
+use Revenexx\Enums\JourneyWriteTriggerKind;
+use Revenexx\Enums\JourneyPatchTriggerKind;
 use Revenexx\Enums\Lang;
 
 final class JourneysTest extends TestCase

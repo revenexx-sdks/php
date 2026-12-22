@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\LegalBasisOverride;
+use Revenexx\Enums\VendorCreateRequestLegalBasisOverride;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -26,14 +26,13 @@ $result = $consentManagerRegistry->consentManagerVendorsCreate(
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
-    description: null, // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
     hosts: [
         'www.google-analytics.com'
     ], // optional
     id: '', // optional
     isActive: true, // optional
-    legalBasisOverride: LegalBasisOverride::LEGITIMATEINTEREST(), // optional
+    legalBasisOverride: VendorCreateRequestLegalBasisOverride::LEGITIMATEINTEREST(), // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
     position: 1, // optional
     privacyPolicyUrl: 'https://policies.google.com/privacy', // optional
@@ -41,7 +40,6 @@ $result = $consentManagerRegistry->consentManagerVendorsCreate(
         'statistics'
     ], // optional
     registryKey: 'googleAnalytics', // optional
-    retentionNote: null, // optional
     thirdCountryTransfer: true, // optional
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
     updatedAt: '', // optional

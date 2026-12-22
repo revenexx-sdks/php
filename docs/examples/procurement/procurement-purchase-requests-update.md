@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\BudgetBasis;
+use Revenexx\Enums\PurchaseRequestUpdateRequestBudgetBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestsUpdate(
     id: '',
     billingAddress: [], // optional
-    budgetBasis: BudgetBasis::DISCOUNTED(), // optional
+    budgetBasis: PurchaseRequestUpdateRequestBudgetBasis::DISCOUNTED(), // optional
     buyer: [], // optional
     cartId: '', // optional
     channelId: '', // optional

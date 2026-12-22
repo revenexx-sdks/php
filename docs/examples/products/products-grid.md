@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsListKind;
+use Revenexx\Enums\ProductsKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,7 +18,7 @@ $result = $products->productsGrid(
     offset: 1, // optional
     order: 'created_at.desc', // optional
     q: 'cordless drill', // optional
-    kind: ProductsListKind::SIMPLE(), // optional
+    kind: ProductsKind::SIMPLE(), // optional
     enabled: true, // optional
     familyId: '' // optional
 );```

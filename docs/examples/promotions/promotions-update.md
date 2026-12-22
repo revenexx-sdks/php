@@ -3,11 +3,11 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\ConditionMatch;
-use Revenexx\Enums\Reach;
-use Revenexx\Enums\RecurrenceKind;
-use Revenexx\Enums\ReturnBehaviour;
-use Revenexx\Enums\PromotionsCreateStatus;
+use Revenexx\Enums\PromotionPatchConditionMatch;
+use Revenexx\Enums\PromotionPatchReach;
+use Revenexx\Enums\PromotionPatchRecurrenceKind;
+use Revenexx\Enums\PromotionPatchReturnBehaviour;
+use Revenexx\Enums\PromotionPatchStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -27,7 +27,7 @@ $result = $promotions->promotionsUpdate(
     campaignRef: '', // optional
     channelId: '', // optional
     code: '', // optional
-    conditionMatch: ConditionMatch::ALL(), // optional
+    conditionMatch: PromotionPatchConditionMatch::ALL(), // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: '', // optional
@@ -48,16 +48,16 @@ $result = $promotions->promotionsUpdate(
     productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
-    reach: Reach::AUTOMATIC(), // optional
+    reach: PromotionPatchReach::AUTOMATIC(), // optional
     recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
-    recurrenceKind: RecurrenceKind::NONE(), // optional
+    recurrenceKind: PromotionPatchRecurrenceKind::NONE(), // optional
     recurrenceUntil: '', // optional
     recurrenceWeekdays: null, // optional
-    returnBehaviour: ReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
+    returnBehaviour: PromotionPatchReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: PromotionsCreateStatus::DRAFT(), // optional
+    status: PromotionPatchStatus::DRAFT(), // optional
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional

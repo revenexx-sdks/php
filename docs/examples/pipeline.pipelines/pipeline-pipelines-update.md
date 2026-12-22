@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PipelinePipelines;
-use Revenexx\Enums\ValueBasis;
-use Revenexx\Enums\WonRule;
+use Revenexx\Enums\PipelineUpdateValueBasis;
+use Revenexx\Enums\PipelineUpdateWonRule;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -24,7 +24,7 @@ $result = $pipelinePipelines->pipelinePipelinesUpdate(
     name: '', // optional
     position: 1, // optional
     staleAfterDays: 1, // optional
-    valueBasis: ValueBasis::GOODSNET(), // optional
-    wonRule: WonRule::QUOTEACCEPTED(), // optional
+    valueBasis: PipelineUpdateValueBasis::GOODSNET(), // optional
+    wonRule: PipelineUpdateWonRule::QUOTEACCEPTED(), // optional
     idempotencyKey: '' // optional
 );```

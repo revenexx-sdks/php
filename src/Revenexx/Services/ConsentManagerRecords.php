@@ -6,8 +6,10 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Action;
-use Revenexx\Enums\Surface;
+use Revenexx\Enums\ConsentManagerRecordsListAction;
+use Revenexx\Enums\ConsentManagerRecordsListSurface;
+use Revenexx\Enums\ConsentRecordCreateRequestAction;
+use Revenexx\Enums\ConsentRecordCreateRequestSurface;
 
 class ConsentManagerRecords extends Service
 {
@@ -22,8 +24,8 @@ class ConsentManagerRecords extends Service
      *
      * @param ?string $id
      * @param ?string $consentId
-     * @param ?Action $action
-     * @param ?Surface $surface
+     * @param ?ConsentManagerRecordsListAction $action
+     * @param ?ConsentManagerRecordsListSurface $surface
      * @param ?string $policyVersionId
      * @param ?int $policyNumber
      * @param ?string $policySha256
@@ -42,7 +44,7 @@ class ConsentManagerRecords extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerRecordsList(?string $id = null, ?string $consentId = null, ?Action $action = null, ?Surface $surface = null, ?string $policyVersionId = null, ?int $policyNumber = null, ?string $policySha256 = null, ?string $locale = null, ?string $market = null, ?string $recordedAt = null, ?string $clientTs = null, ?string $expiresAt = null, ?string $userAgentClass = null, ?string $pagePath = null, ?string $contactId = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function consentManagerRecordsList(?string $id = null, ?string $consentId = null, ?ConsentManagerRecordsListAction $action = null, ?ConsentManagerRecordsListSurface $surface = null, ?string $policyVersionId = null, ?int $policyNumber = null, ?string $policySha256 = null, ?string $locale = null, ?string $market = null, ?string $recordedAt = null, ?string $clientTs = null, ?string $expiresAt = null, ?string $userAgentClass = null, ?string $pagePath = null, ?string $contactId = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -136,20 +138,20 @@ class ConsentManagerRecords extends Service
      * request carries. Two identical decisions in a row under one version answer
      * the existing record with 200 and `deduplicated: true`.
      *
-     * @param Action $action
+     * @param ConsentRecordCreateRequestAction $action
      * @param string $consentId
      * @param string $locale
      * @param string $policyVersionId
-     * @param Surface $surface
-     * @param ?string $clientTs
+     * @param ConsentRecordCreateRequestSurface $surface
+     * @param string|\Revenexx\Omitted|null $clientTs
      * @param ?array $decisions
-     * @param ?string $pagePath
-     * @param ?string $userAgentClass
+     * @param string|\Revenexx\Omitted|null $pagePath
+     * @param string|\Revenexx\Omitted|null $userAgentClass
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerRecordsCreate(Action $action, string $consentId, string $locale, string $policyVersionId, Surface $surface, ?string $clientTs = null, ?array $decisions = null, ?string $pagePath = null, ?string $userAgentClass = null, ?string $idempotencyKey = null): array
+    public function consentManagerRecordsCreate(ConsentRecordCreateRequestAction $action, string $consentId, string $locale, string $policyVersionId, ConsentRecordCreateRequestSurface $surface, string|\Revenexx\Omitted|null $clientTs = \Revenexx\Omitted::Value, ?array $decisions = null, string|\Revenexx\Omitted|null $pagePath = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $userAgentClass = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -161,17 +163,22 @@ class ConsentManagerRecords extends Service
 
         $apiParams = [];
         $apiParams['action'] = $action;
-        $apiParams['client_ts'] = $clientTs;
+        if ($clientTs !== \Revenexx\Omitted::Value) {
+            $apiParams['client_ts'] = $clientTs;
+        }
         $apiParams['consent_id'] = $consentId;
-
         if (!is_null($decisions)) {
             $apiParams['decisions'] = $decisions;
         }
         $apiParams['locale'] = $locale;
-        $apiParams['page_path'] = $pagePath;
+        if ($pagePath !== \Revenexx\Omitted::Value) {
+            $apiParams['page_path'] = $pagePath;
+        }
         $apiParams['policy_version_id'] = $policyVersionId;
         $apiParams['surface'] = $surface;
-        $apiParams['user_agent_class'] = $userAgentClass;
+        if ($userAgentClass !== \Revenexx\Omitted::Value) {
+            $apiParams['user_agent_class'] = $userAgentClass;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -312,7 +319,6 @@ class ConsentManagerRecords extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }

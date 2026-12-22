@@ -8,6 +8,8 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\SalesUserMembershipScope;
 use Revenexx\Enums\SalesRepsRolesListScope;
+use Revenexx\Enums\SalesRoleCreateRequestScope;
+use Revenexx\Enums\SalesRoleUpdateRequestScope;
 
 final class SalesRepsRightsTest extends TestCase
 {

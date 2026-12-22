@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\AppsGetDeploymentDownloadType;
+use Revenexx\Enums\SitesGetDeploymentDownloadType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,5 +16,5 @@ $sites = new Sites($client);
 $result = $sites->sitesGetDeploymentDownload(
     siteId: '',
     deploymentId: '',
-    type: AppsGetDeploymentDownloadType::SOURCE() // optional
+    type: SitesGetDeploymentDownloadType::SOURCE() // optional
 );```

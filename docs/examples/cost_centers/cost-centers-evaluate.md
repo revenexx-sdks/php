@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\Conditions;
+use Revenexx\Enums\EvaluateRequestConditions;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersEvaluate(
     amount: 9.99,
-    conditions: [Conditions::AVAILABLEBUDGET()], // optional
+    conditions: [EvaluateRequestConditions::AVAILABLEBUDGET()], // optional
     contactId: '', // optional
     costCenterId: '', // optional
     currency: '', // optional

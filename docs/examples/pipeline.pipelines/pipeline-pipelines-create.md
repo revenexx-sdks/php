@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PipelinePipelines;
-use Revenexx\Enums\ValueBasis;
-use Revenexx\Enums\WonRule;
+use Revenexx\Enums\PipelineCreateValueBasis;
+use Revenexx\Enums\PipelineCreateWonRule;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -24,7 +24,7 @@ $result = $pipelinePipelines->pipelinePipelinesCreate(
     position: 1, // optional
     stages: [], // optional
     staleAfterDays: 1, // optional
-    valueBasis: ValueBasis::GOODSNET(), // optional
-    wonRule: WonRule::QUOTEACCEPTED(), // optional
+    valueBasis: PipelineCreateValueBasis::GOODSNET(), // optional
+    wonRule: PipelineCreateWonRule::QUOTEACCEPTED(), // optional
     idempotencyKey: '' // optional
 );```

@@ -9,7 +9,7 @@ List manufacturers
 
 use Revenexx\Client;
 use Revenexx\Services\ProductsManufacturers;
-use Revenexx\Enums\ProductsListTrashed;
+use Revenexx\Enums\ProductsTrashed;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -23,7 +23,7 @@ $result = $productsManufacturers->productsManufacturersList(
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: ProductsListTrashed::ONLY(), // optional
+    trashed: ProductsTrashed::ONLY(), // optional
     id: '', // optional
     code: 'paul_horn', // optional
     name: 'Paul Horn', // optional

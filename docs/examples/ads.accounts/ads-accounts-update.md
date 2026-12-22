@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AdsAccounts;
-use Revenexx\Enums\Platform;
+use Revenexx\Enums\AdAccountPatchPlatform;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -25,7 +25,7 @@ $result = $adsAccounts->adsAccountsUpdate(
     figuresAt: '2026-01-01T12:00:00Z', // optional
     metadata: null, // optional
     name: '', // optional
-    platform: Platform::META(), // optional
+    platform: AdAccountPatchPlatform::META(), // optional
     roas: 9.99, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional

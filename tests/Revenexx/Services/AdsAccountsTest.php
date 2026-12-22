@@ -7,8 +7,9 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\Platform;
-use Revenexx\Enums\Status;
+use Revenexx\Enums\AdAccountWritePlatform;
+use Revenexx\Enums\AdAccountPatchPlatform;
+use Revenexx\Enums\AccountStatusStatus;
 
 final class AdsAccountsTest extends TestCase
 {
@@ -52,7 +53,7 @@ final class AdsAccountsTest extends TestCase
         $response = $this->adsAccounts->adsAccountsCreate(
             "",
             "",
-            Platform::META()
+            AdAccountWritePlatform::META()
         );
 
         $this->assertSame($data, $response);
@@ -167,7 +168,7 @@ final class AdsAccountsTest extends TestCase
 
         $response = $this->adsAccounts->adsAccountsStatus(
             "",
-            Status::CONNECTED()
+            AccountStatusStatus::CONNECTED()
         );
 
         $this->assertSame($data, $response);

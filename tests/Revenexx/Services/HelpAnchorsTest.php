@@ -6,8 +6,11 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 use Revenexx\Enums\HelpAnchorsListState;
+use Revenexx\Enums\HelpAnchorWriteSurface;
+use Revenexx\Enums\AnchorReportSurface;
+use Revenexx\Enums\HelpAnchorChangeSurface;
 
 final class HelpAnchorsTest extends TestCase
 {

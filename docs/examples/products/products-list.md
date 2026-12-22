@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsListTrashed;
-use Revenexx\Enums\ProductsListKind;
+use Revenexx\Enums\ProductsTrashed;
+use Revenexx\Enums\ProductsKind;
 use Revenexx\Enums\ProductsListStatus;
 
 $client = (new Client())
@@ -19,10 +19,10 @@ $result = $products->productsList(
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: ProductsListTrashed::ONLY(), // optional
+    trashed: ProductsTrashed::ONLY(), // optional
     id: '', // optional
     sku: 'ACME-4711-BLK', // optional
-    kind: ProductsListKind::SIMPLE(), // optional
+    kind: ProductsKind::SIMPLE(), // optional
     parentId: '', // optional
     familyId: '', // optional
     familyVariantId: '', // optional

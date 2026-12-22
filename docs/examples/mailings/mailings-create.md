@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Mailings;
-use Revenexx\Enums\AbWinnerRule;
-use Revenexx\Enums\Starter;
-use Revenexx\Enums\TimezoneMode;
+use Revenexx\Enums\MailingWriteAbWinnerRule;
+use Revenexx\Enums\MailingWriteStarter;
+use Revenexx\Enums\MailingWriteTimezoneMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,7 +19,7 @@ $result = $mailings->mailingsCreate(
     name: '',
     abTestShare: 1, // optional
     abWaitHours: 1, // optional
-    abWinnerRule: AbWinnerRule::OPENRATE(), // optional
+    abWinnerRule: MailingWriteAbWinnerRule::OPENRATE(), // optional
     audienceId: '', // optional
     campaignRef: '', // optional
     currency: '', // optional
@@ -32,11 +32,11 @@ $result = $mailings->mailingsCreate(
     sendAt: '2026-01-01T12:00:00Z', // optional
     sender: '', // optional
     senderName: '', // optional
-    starter: Starter::BLANK(), // optional
+    starter: MailingWriteStarter::BLANK(), // optional
     subject: '', // optional
     subscriptionType: '', // optional
     templateKey: '', // optional
-    timezoneMode: TimezoneMode::TENANT(), // optional
+    timezoneMode: MailingWriteTimezoneMode::TENANT(), // optional
     voucherBatchId: '', // optional
     idempotencyKey: '' // optional
 );```

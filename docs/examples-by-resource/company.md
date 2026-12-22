@@ -149,7 +149,7 @@ Take a picture out of the profile
 
 use Revenexx\Client;
 use Revenexx\Services\Company;
-use Revenexx\Enums\Slot;
+use Revenexx\Enums\CompanySlot;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -161,7 +161,7 @@ $company = new Company($client);
 
 $result = $company->companyDeleteBrandAsset(
     key: '',
-    slot: Slot::LOGOLIGHT(),
+    slot: CompanySlot::LOGOLIGHT(),
     ifMatch: ''
 );```
 
@@ -174,7 +174,7 @@ Upload a logo, a symbol or a favicon
 
 use Revenexx\Client;
 use Revenexx\Services\Company;
-use Revenexx\Enums\Slot;
+use Revenexx\Enums\CompanySlot;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -186,7 +186,7 @@ $company = new Company($client);
 
 $result = $company->companyPutBrandAsset(
     key: '',
-    slot: Slot::LOGOLIGHT(),
+    slot: CompanySlot::LOGOLIGHT(),
     data: '',
     ifMatch: ''
 );```
@@ -749,7 +749,7 @@ Who changed what, newest first, 50 a page
 
 use Revenexx\Client;
 use Revenexx\Services\Company;
-use Revenexx\Enums\Entity;
+use Revenexx\Enums\CompanyListRevisionsEntity;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -760,7 +760,7 @@ $client = (new Client())
 $company = new Company($client);
 
 $result = $company->companyListRevisions(
-    entity: Entity::LEGALENTITY(), // optional
+    entity: CompanyListRevisionsEntity::LEGALENTITY(), // optional
     key: '', // optional
     before: 1 // optional
 );```

@@ -34,14 +34,14 @@ class CustomersFollowUps extends Service
      * any other one is a 404, and nothing is written.
      *
      * @param string $id
-     * @param ?string $assignee
-     * @param ?string $doneAt
-     * @param ?string $dueAt
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $doneAt
+     * @param string|\Revenexx\Omitted|null $dueAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactEventsUpdate(string $id, ?string $assignee = null, ?string $doneAt = null, ?string $dueAt = null, ?string $idempotencyKey = null): array
+    public function customersContactEventsUpdate(string $id, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $doneAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -52,9 +52,15 @@ class CustomersFollowUps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['assignee'] = $assignee;
-        $apiParams['done_at'] = $doneAt;
-        $apiParams['due_at'] = $dueAt;
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($doneAt !== \Revenexx\Omitted::Value) {
+            $apiParams['done_at'] = $doneAt;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

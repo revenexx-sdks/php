@@ -3,10 +3,10 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\BuildRuntime;
-use Revenexx\Enums\Framework;
-use Revenexx\Enums\Adapter;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\SitesCreateBuildRuntime;
+use Revenexx\Enums\SitesCreateFramework;
+use Revenexx\Enums\SitesCreateAdapter;
+use Revenexx\Enums\SitesCreateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,11 +17,11 @@ $client = (new Client())
 $sites = new Sites($client);
 
 $result = $sites->sitesCreate(
-    buildRuntime: BuildRuntime::NODE18_0(),
-    framework: Framework::ANALOG(),
+    buildRuntime: SitesCreateBuildRuntime::NODE18_0(),
+    framework: SitesCreateFramework::ANALOG(),
     name: '',
     siteId: '',
-    adapter: Adapter::STATIC(), // optional
+    adapter: SitesCreateAdapter::STATIC(), // optional
     buildCommand: 'npm run build', // optional
     enabled: true, // optional
     fallbackFile: 'index.html', // optional
@@ -36,5 +36,5 @@ $result = $sites->sitesCreate(
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: SitesCreateVcsTriggerMode::PUSH() // optional
 );```

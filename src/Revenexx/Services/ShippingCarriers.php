@@ -104,26 +104,26 @@ class ShippingCarriers extends Service
      *
      * @param string $code
      * @param string $name
-     * @param ?array $countries
-     * @param ?string $cutoffTime
-     * @param ?int $etaDaysMax
-     * @param ?int $etaDaysMin
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?int $handlingDays
-     * @param ?array $labels
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $countries
+     * @param string|\Revenexx\Omitted|null $cutoffTime
+     * @param int|\Revenexx\Omitted|null $etaDaysMax
+     * @param int|\Revenexx\Omitted|null $etaDaysMin
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param int|\Revenexx\Omitted|null $handlingDays
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $position
      * @param ?string $serviceLevel
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?ShippingCarrierStatus $status
-     * @param ?string $trackingUrlTemplate
+     * @param string|\Revenexx\Omitted|null $trackingUrlTemplate
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingCarriersCreate(string $code, string $name, ?array $countries = null, ?string $cutoffTime = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?int $handlingDays = null, ?array $labels = null, ?array $metadata = null, ?int $position = null, ?string $serviceLevel = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ShippingCarrierStatus $status = null, ?string $trackingUrlTemplate = null, ?string $idempotencyKey = null): array
+    public function shippingCarriersCreate(string $code, string $name, array|\Revenexx\Omitted|null $countries = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $cutoffTime = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $etaDaysMax = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $etaDaysMin = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $handlingDays = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $position = null, ?string $serviceLevel = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?ShippingCarrierStatus $status = null, string|\Revenexx\Omitted|null $trackingUrlTemplate = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -135,31 +135,52 @@ class ShippingCarriers extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['countries'] = $countries;
-        $apiParams['cutoff_time'] = $cutoffTime;
-        $apiParams['eta_days_max'] = $etaDaysMax;
-        $apiParams['eta_days_min'] = $etaDaysMin;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['handling_days'] = $handlingDays;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
+        if ($countries !== \Revenexx\Omitted::Value) {
+            $apiParams['countries'] = $countries;
+        }
+        if ($cutoffTime !== \Revenexx\Omitted::Value) {
+            $apiParams['cutoff_time'] = $cutoffTime;
+        }
+        if ($etaDaysMax !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_max'] = $etaDaysMax;
+        }
+        if ($etaDaysMin !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_min'] = $etaDaysMin;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($handlingDays !== \Revenexx\Omitted::Value) {
+            $apiParams['handling_days'] = $handlingDays;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($serviceLevel)) {
             $apiParams['service_level'] = $serviceLevel;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['tracking_url_template'] = $trackingUrlTemplate;
+        if ($trackingUrlTemplate !== \Revenexx\Omitted::Value) {
+            $apiParams['tracking_url_template'] = $trackingUrlTemplate;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -390,27 +411,27 @@ class ShippingCarriers extends Service
      *
      * @param string $id
      * @param ?string $code
-     * @param ?array $countries
-     * @param ?string $cutoffTime
-     * @param ?int $etaDaysMax
-     * @param ?int $etaDaysMin
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?int $handlingDays
-     * @param ?array $labels
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $countries
+     * @param string|\Revenexx\Omitted|null $cutoffTime
+     * @param int|\Revenexx\Omitted|null $etaDaysMax
+     * @param int|\Revenexx\Omitted|null $etaDaysMin
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param int|\Revenexx\Omitted|null $handlingDays
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?int $position
      * @param ?string $serviceLevel
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?ShippingCarrierStatus $status
-     * @param ?string $trackingUrlTemplate
+     * @param string|\Revenexx\Omitted|null $trackingUrlTemplate
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingCarriersUpdate(string $id, ?string $code = null, ?array $countries = null, ?string $cutoffTime = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?int $handlingDays = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $serviceLevel = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ShippingCarrierStatus $status = null, ?string $trackingUrlTemplate = null, ?string $idempotencyKey = null): array
+    public function shippingCarriersUpdate(string $id, ?string $code = null, array|\Revenexx\Omitted|null $countries = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $cutoffTime = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $etaDaysMax = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $etaDaysMin = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $handlingDays = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, ?string $serviceLevel = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?ShippingCarrierStatus $status = null, string|\Revenexx\Omitted|null $trackingUrlTemplate = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -421,38 +442,57 @@ class ShippingCarriers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['countries'] = $countries;
-        $apiParams['cutoff_time'] = $cutoffTime;
-        $apiParams['eta_days_max'] = $etaDaysMax;
-        $apiParams['eta_days_min'] = $etaDaysMin;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['handling_days'] = $handlingDays;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($countries !== \Revenexx\Omitted::Value) {
+            $apiParams['countries'] = $countries;
+        }
+        if ($cutoffTime !== \Revenexx\Omitted::Value) {
+            $apiParams['cutoff_time'] = $cutoffTime;
+        }
+        if ($etaDaysMax !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_max'] = $etaDaysMax;
+        }
+        if ($etaDaysMin !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_min'] = $etaDaysMin;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($handlingDays !== \Revenexx\Omitted::Value) {
+            $apiParams['handling_days'] = $handlingDays;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($serviceLevel)) {
             $apiParams['service_level'] = $serviceLevel;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['tracking_url_template'] = $trackingUrlTemplate;
+        if ($trackingUrlTemplate !== \Revenexx\Omitted::Value) {
+            $apiParams['tracking_url_template'] = $trackingUrlTemplate;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -484,14 +524,14 @@ class ShippingCarriers extends Service
      * gated on carrier status: a retired carrier's old shipments stay resolvable.
      *
      * @param string $carrier
-     * @param ?string $country
-     * @param ?string $postalCode
-     * @param ?string $trackingCode
+     * @param string|\Revenexx\Omitted|null $country
+     * @param string|\Revenexx\Omitted|null $postalCode
+     * @param string|\Revenexx\Omitted|null $trackingCode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTracking(string $carrier, ?string $country = null, ?string $postalCode = null, ?string $trackingCode = null, ?string $idempotencyKey = null): array
+    public function shippingTracking(string $carrier, string|\Revenexx\Omitted|null $country = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $postalCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trackingCode = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -503,9 +543,15 @@ class ShippingCarriers extends Service
 
         $apiParams = [];
         $apiParams['carrier'] = $carrier;
-        $apiParams['country'] = $country;
-        $apiParams['postal_code'] = $postalCode;
-        $apiParams['tracking_code'] = $trackingCode;
+        if ($country !== \Revenexx\Omitted::Value) {
+            $apiParams['country'] = $country;
+        }
+        if ($postalCode !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_code'] = $postalCode;
+        }
+        if ($trackingCode !== \Revenexx\Omitted::Value) {
+            $apiParams['tracking_code'] = $trackingCode;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -6,11 +6,17 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ResourceType;
+use Revenexx\Enums\AuditIndexResourceType;
 use Revenexx\Enums\SuppressionIndexScope;
 use Revenexx\Enums\SuppressionIndexReason;
-use Revenexx\Enums\MessageClass;
-use Revenexx\Enums\WhatsappCategory;
+use Revenexx\Enums\SuppressionStoreReason;
+use Revenexx\Enums\SuppressionStoreScope;
+use Revenexx\Enums\TemplateStoreMessageClass;
+use Revenexx\Enums\TemplateStoreWhatsappCategory;
+use Revenexx\Enums\TemplateUpdatePatchMessageClass;
+use Revenexx\Enums\TemplateUpdatePatchWhatsappCategory;
+use Revenexx\Enums\TemplateUpdateMessageClass;
+use Revenexx\Enums\TemplateUpdateWhatsappCategory;
 
 class Messaging extends Service
 {
@@ -28,14 +34,14 @@ class Messaging extends Service
      * There is no write route and no delete route: an append-only log with an
      * editor is a log that says whatever the last editor wanted.
      *
-     * @param ?ResourceType $resourceType
+     * @param ?AuditIndexResourceType $resourceType
      * @param ?string $resourceId
      * @param ?string $subject
      * @param ?int $limit
      * @throws RevenexxException
      * @return array
      */
-    public function auditIndex(?ResourceType $resourceType = null, ?string $resourceId = null, ?string $subject = null, ?int $limit = null): array
+    public function auditIndex(?AuditIndexResourceType $resourceType = null, ?string $resourceId = null, ?string $subject = null, ?int $limit = null): array
     {
         $apiPath = str_replace(
             [],
@@ -132,11 +138,11 @@ class Messaging extends Service
      * @param string $templateKey
      * @param ?bool $enabled
      * @param ?int $fallbackOrder
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $locale
      * @throws RevenexxException
      * @return array
      */
-    public function bindingStore(string $channel, string $eventTopic, string $recipient, string $templateKey, ?bool $enabled = null, ?int $fallbackOrder = null, ?string $locale = null): array
+    public function bindingStore(string $channel, string $eventTopic, string $recipient, string $templateKey, ?bool $enabled = null, ?int $fallbackOrder = null, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -148,16 +154,16 @@ class Messaging extends Service
 
         $apiParams = [];
         $apiParams['channel'] = $channel;
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
         $apiParams['event_topic'] = $eventTopic;
-
         if (!is_null($fallbackOrder)) {
             $apiParams['fallback_order'] = $fallbackOrder;
         }
-        $apiParams['locale'] = $locale;
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         $apiParams['recipient'] = $recipient;
         $apiParams['template_key'] = $templateKey;
 
@@ -265,13 +271,13 @@ class Messaging extends Service
      * @param ?bool $enabled
      * @param ?string $eventTopic
      * @param ?int $fallbackOrder
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $locale
      * @param ?string $recipient
      * @param ?string $templateKey
      * @throws RevenexxException
      * @return array
      */
-    public function bindingUpdatePatch(string $id, ?string $channel = null, ?bool $enabled = null, ?string $eventTopic = null, ?int $fallbackOrder = null, ?string $locale = null, ?string $recipient = null, ?string $templateKey = null): array
+    public function bindingUpdatePatch(string $id, ?string $channel = null, ?bool $enabled = null, ?string $eventTopic = null, ?int $fallbackOrder = null, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, ?string $recipient = null, ?string $templateKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -282,28 +288,24 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($eventTopic)) {
             $apiParams['event_topic'] = $eventTopic;
         }
-
         if (!is_null($fallbackOrder)) {
             $apiParams['fallback_order'] = $fallbackOrder;
         }
-        $apiParams['locale'] = $locale;
-
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         if (!is_null($recipient)) {
             $apiParams['recipient'] = $recipient;
         }
-
         if (!is_null($templateKey)) {
             $apiParams['template_key'] = $templateKey;
         }
@@ -339,13 +341,13 @@ class Messaging extends Service
      * @param ?bool $enabled
      * @param ?string $eventTopic
      * @param ?int $fallbackOrder
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $locale
      * @param ?string $recipient
      * @param ?string $templateKey
      * @throws RevenexxException
      * @return array
      */
-    public function bindingUpdate(string $id, ?string $channel = null, ?bool $enabled = null, ?string $eventTopic = null, ?int $fallbackOrder = null, ?string $locale = null, ?string $recipient = null, ?string $templateKey = null): array
+    public function bindingUpdate(string $id, ?string $channel = null, ?bool $enabled = null, ?string $eventTopic = null, ?int $fallbackOrder = null, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, ?string $recipient = null, ?string $templateKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -356,28 +358,24 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($eventTopic)) {
             $apiParams['event_topic'] = $eventTopic;
         }
-
         if (!is_null($fallbackOrder)) {
             $apiParams['fallback_order'] = $fallbackOrder;
         }
-        $apiParams['locale'] = $locale;
-
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         if (!is_null($recipient)) {
             $apiParams['recipient'] = $recipient;
         }
-
         if (!is_null($templateKey)) {
             $apiParams['template_key'] = $templateKey;
         }
@@ -524,11 +522,11 @@ class Messaging extends Service
      *
      * @param string $channel
      * @param ?string $market
-     * @param ?string $driver
+     * @param string|\Revenexx\Omitted|null $driver
      * @throws RevenexxException
      * @return array
      */
-    public function channelCredentialUpdatePatch(string $channel, ?string $market = null, ?string $driver = null): array
+    public function channelCredentialUpdatePatch(string $channel, ?string $market = null, string|\Revenexx\Omitted|null $driver = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{channel}'],
@@ -542,7 +540,9 @@ class Messaging extends Service
         }
 
         $apiParams = [];
-        $apiParams['driver'] = $driver;
+        if ($driver !== \Revenexx\Omitted::Value) {
+            $apiParams['driver'] = $driver;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -587,11 +587,11 @@ class Messaging extends Service
      *
      * @param string $channel
      * @param ?string $market
-     * @param ?string $driver
+     * @param string|\Revenexx\Omitted|null $driver
      * @throws RevenexxException
      * @return array
      */
-    public function channelCredentialUpdate(string $channel, ?string $market = null, ?string $driver = null): array
+    public function channelCredentialUpdate(string $channel, ?string $market = null, string|\Revenexx\Omitted|null $driver = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{channel}'],
@@ -605,7 +605,9 @@ class Messaging extends Service
         }
 
         $apiParams = [];
-        $apiParams['driver'] = $driver;
+        if ($driver !== \Revenexx\Omitted::Value) {
+            $apiParams['driver'] = $driver;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -778,15 +780,15 @@ class Messaging extends Service
      *
      * This path answers on `PUT` and `PATCH`, both routed to the same action.
      *
-     * @param ?string $defaultLocale
-     * @param ?array $defaults
-     * @param ?string $product
-     * @param ?array $quietHours
-     * @param ?string $supportEmail
+     * @param string|\Revenexx\Omitted|null $defaultLocale
+     * @param array|\Revenexx\Omitted|null $defaults
+     * @param string|\Revenexx\Omitted|null $product
+     * @param array|\Revenexx\Omitted|null $quietHours
+     * @param string|\Revenexx\Omitted|null $supportEmail
      * @throws RevenexxException
      * @return array
      */
-    public function configUpdatePatch(?string $defaultLocale = null, ?array $defaults = null, ?string $product = null, ?array $quietHours = null, ?string $supportEmail = null): array
+    public function configUpdatePatch(string|\Revenexx\Omitted|null $defaultLocale = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $defaults = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $product = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $quietHours = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $supportEmail = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -797,11 +799,21 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['default_locale'] = $defaultLocale;
-        $apiParams['defaults'] = $defaults;
-        $apiParams['product'] = $product;
-        $apiParams['quiet_hours'] = $quietHours;
-        $apiParams['support_email'] = $supportEmail;
+        if ($defaultLocale !== \Revenexx\Omitted::Value) {
+            $apiParams['default_locale'] = $defaultLocale;
+        }
+        if ($defaults !== \Revenexx\Omitted::Value) {
+            $apiParams['defaults'] = $defaults;
+        }
+        if ($product !== \Revenexx\Omitted::Value) {
+            $apiParams['product'] = $product;
+        }
+        if ($quietHours !== \Revenexx\Omitted::Value) {
+            $apiParams['quiet_hours'] = $quietHours;
+        }
+        if ($supportEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['support_email'] = $supportEmail;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -841,15 +853,15 @@ class Messaging extends Service
      *
      * This path answers on `PUT` and `PATCH`, both routed to the same action.
      *
-     * @param ?string $defaultLocale
-     * @param ?array $defaults
-     * @param ?string $product
-     * @param ?array $quietHours
-     * @param ?string $supportEmail
+     * @param string|\Revenexx\Omitted|null $defaultLocale
+     * @param array|\Revenexx\Omitted|null $defaults
+     * @param string|\Revenexx\Omitted|null $product
+     * @param array|\Revenexx\Omitted|null $quietHours
+     * @param string|\Revenexx\Omitted|null $supportEmail
      * @throws RevenexxException
      * @return array
      */
-    public function configUpdate(?string $defaultLocale = null, ?array $defaults = null, ?string $product = null, ?array $quietHours = null, ?string $supportEmail = null): array
+    public function configUpdate(string|\Revenexx\Omitted|null $defaultLocale = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $defaults = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $product = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $quietHours = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $supportEmail = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -860,11 +872,21 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['default_locale'] = $defaultLocale;
-        $apiParams['defaults'] = $defaults;
-        $apiParams['product'] = $product;
-        $apiParams['quiet_hours'] = $quietHours;
-        $apiParams['support_email'] = $supportEmail;
+        if ($defaultLocale !== \Revenexx\Omitted::Value) {
+            $apiParams['default_locale'] = $defaultLocale;
+        }
+        if ($defaults !== \Revenexx\Omitted::Value) {
+            $apiParams['defaults'] = $defaults;
+        }
+        if ($product !== \Revenexx\Omitted::Value) {
+            $apiParams['product'] = $product;
+        }
+        if ($quietHours !== \Revenexx\Omitted::Value) {
+            $apiParams['quiet_hours'] = $quietHours;
+        }
+        if ($supportEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['support_email'] = $supportEmail;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1245,11 +1267,11 @@ class Messaging extends Service
      * @param string $channel
      * @param string $template
      * @param ?array $data
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $locale
      * @throws RevenexxException
      * @return array
      */
-    public function sendPreview(string $channel, string $template, ?array $data = null, ?string $locale = null): array
+    public function sendPreview(string $channel, string $template, ?array $data = null, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1261,11 +1283,12 @@ class Messaging extends Service
 
         $apiParams = [];
         $apiParams['channel'] = $channel;
-
         if (!is_null($data)) {
             $apiParams['data'] = $data;
         }
-        $apiParams['locale'] = $locale;
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         $apiParams['template'] = $template;
 
         $apiHeaders = [];
@@ -1436,11 +1459,11 @@ class Messaging extends Service
      * @param string $endpoint
      * @param array $keys
      * @param string $subscriberId
-     * @param ?string $userAgent
+     * @param string|\Revenexx\Omitted|null $userAgent
      * @throws RevenexxException
      * @return string
      */
-    public function pushSubscriptionStore(string $endpoint, array $keys, string $subscriberId, ?string $userAgent = null): string
+    public function pushSubscriptionStore(string $endpoint, array $keys, string $subscriberId, string|\Revenexx\Omitted|null $userAgent = \Revenexx\Omitted::Value): string
     {
         $apiPath = str_replace(
             [],
@@ -1454,7 +1477,9 @@ class Messaging extends Service
         $apiParams['endpoint'] = $endpoint;
         $apiParams['keys'] = $keys;
         $apiParams['subscriber_id'] = $subscriberId;
-        $apiParams['user_agent'] = $userAgent;
+        if ($userAgent !== \Revenexx\Omitted::Value) {
+            $apiParams['user_agent'] = $userAgent;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1503,14 +1528,14 @@ class Messaging extends Service
      * @param ?array $attachments
      * @param ?array $data
      * @param ?bool $draft
-     * @param ?string $locale
-     * @param ?string $market
-     * @param ?string $sendAt
+     * @param string|\Revenexx\Omitted|null $locale
+     * @param string|\Revenexx\Omitted|null $market
+     * @param string|\Revenexx\Omitted|null $sendAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function sendSend(string $channel, string $template, string $to, ?array $attachments = null, ?array $data = null, ?bool $draft = null, ?string $locale = null, ?string $market = null, ?string $sendAt = null, ?string $idempotencyKey = null): array
+    public function sendSend(string $channel, string $template, string $to, ?array $attachments = null, ?array $data = null, ?bool $draft = null, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $market = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sendAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1521,22 +1546,25 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($attachments)) {
             $apiParams['attachments'] = $attachments;
         }
         $apiParams['channel'] = $channel;
-
         if (!is_null($data)) {
             $apiParams['data'] = $data;
         }
-
         if (!is_null($draft)) {
             $apiParams['draft'] = $draft;
         }
-        $apiParams['locale'] = $locale;
-        $apiParams['market'] = $market;
-        $apiParams['send_at'] = $sendAt;
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
+        if ($market !== \Revenexx\Omitted::Value) {
+            $apiParams['market'] = $market;
+        }
+        if ($sendAt !== \Revenexx\Omitted::Value) {
+            $apiParams['send_at'] = $sendAt;
+        }
         $apiParams['template'] = $template;
         $apiParams['to'] = $to;
 
@@ -1704,14 +1732,14 @@ class Messaging extends Service
      *
      * @param string $address
      * @param string $channel
-     * @param SuppressionIndexReason $reason
-     * @param ?string $expiresAt
-     * @param ?string $note
-     * @param ?SuppressionIndexScope $scope
+     * @param SuppressionStoreReason $reason
+     * @param string|\Revenexx\Omitted|null $expiresAt
+     * @param string|\Revenexx\Omitted|null $note
+     * @param ?SuppressionStoreScope $scope
      * @throws RevenexxException
      * @return string
      */
-    public function suppressionStore(string $address, string $channel, SuppressionIndexReason $reason, ?string $expiresAt = null, ?string $note = null, ?SuppressionIndexScope $scope = null): string
+    public function suppressionStore(string $address, string $channel, SuppressionStoreReason $reason, string|\Revenexx\Omitted|null $expiresAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?SuppressionStoreScope $scope = null): string
     {
         $apiPath = str_replace(
             [],
@@ -1724,10 +1752,13 @@ class Messaging extends Service
         $apiParams = [];
         $apiParams['address'] = $address;
         $apiParams['channel'] = $channel;
-        $apiParams['expires_at'] = $expiresAt;
-        $apiParams['note'] = $note;
+        if ($expiresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expires_at'] = $expiresAt;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['reason'] = $reason;
-
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
         }
@@ -1889,27 +1920,27 @@ class Messaging extends Service
      *
      * @param string $channel
      * @param string $key
-     * @param ?string $bodyHtml
-     * @param ?string $bodyText
-     * @param ?string $contentSid
-     * @param ?array $design
+     * @param string|\Revenexx\Omitted|null $bodyHtml
+     * @param string|\Revenexx\Omitted|null $bodyText
+     * @param string|\Revenexx\Omitted|null $contentSid
+     * @param array|\Revenexx\Omitted|null $design
      * @param ?bool $enabled
-     * @param ?string $layoutId
+     * @param string|\Revenexx\Omitted|null $layoutId
      * @param ?string $locale
      * @param ?array $markets
-     * @param ?MessageClass $messageClass
-     * @param ?string $subject
+     * @param ?TemplateStoreMessageClass $messageClass
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?bool $testMode
-     * @param ?string $title
-     * @param ?string $validFrom
-     * @param ?string $validUntil
-     * @param ?array $variableDefaults
-     * @param ?array $variables
-     * @param ?WhatsappCategory $whatsappCategory
+     * @param string|\Revenexx\Omitted|null $title
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
+     * @param array|\Revenexx\Omitted|null $variableDefaults
+     * @param array|\Revenexx\Omitted|null $variables
+     * @param TemplateStoreWhatsappCategory|\Revenexx\Omitted|null $whatsappCategory
      * @throws RevenexxException
      * @return array
      */
-    public function templateStore(string $channel, string $key, ?string $bodyHtml = null, ?string $bodyText = null, ?string $contentSid = null, ?array $design = null, ?bool $enabled = null, ?string $layoutId = null, ?string $locale = null, ?array $markets = null, ?MessageClass $messageClass = null, ?string $subject = null, ?bool $testMode = null, ?string $title = null, ?string $validFrom = null, ?string $validUntil = null, ?array $variableDefaults = null, ?array $variables = null, ?WhatsappCategory $whatsappCategory = null): array
+    public function templateStore(string $channel, string $key, string|\Revenexx\Omitted|null $bodyHtml = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $bodyText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contentSid = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $design = \Revenexx\Omitted::Value, ?bool $enabled = null, string|\Revenexx\Omitted|null $layoutId = \Revenexx\Omitted::Value, ?string $locale = null, ?array $markets = null, ?TemplateStoreMessageClass $messageClass = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, ?bool $testMode = null, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $variableDefaults = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $variables = \Revenexx\Omitted::Value, TemplateStoreWhatsappCategory|\Revenexx\Omitted|null $whatsappCategory = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1920,40 +1951,59 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['body_html'] = $bodyHtml;
-        $apiParams['body_text'] = $bodyText;
+        if ($bodyHtml !== \Revenexx\Omitted::Value) {
+            $apiParams['body_html'] = $bodyHtml;
+        }
+        if ($bodyText !== \Revenexx\Omitted::Value) {
+            $apiParams['body_text'] = $bodyText;
+        }
         $apiParams['channel'] = $channel;
-        $apiParams['content_sid'] = $contentSid;
-        $apiParams['design'] = $design;
-
+        if ($contentSid !== \Revenexx\Omitted::Value) {
+            $apiParams['content_sid'] = $contentSid;
+        }
+        if ($design !== \Revenexx\Omitted::Value) {
+            $apiParams['design'] = $design;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
         $apiParams['key'] = $key;
-        $apiParams['layout_id'] = $layoutId;
-
+        if ($layoutId !== \Revenexx\Omitted::Value) {
+            $apiParams['layout_id'] = $layoutId;
+        }
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($markets)) {
             $apiParams['markets'] = $markets;
         }
-
         if (!is_null($messageClass)) {
             $apiParams['message_class'] = $messageClass;
         }
-        $apiParams['subject'] = $subject;
-
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
         if (!is_null($testMode)) {
             $apiParams['test_mode'] = $testMode;
         }
-        $apiParams['title'] = $title;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
-        $apiParams['variable_defaults'] = $variableDefaults;
-        $apiParams['variables'] = $variables;
-        $apiParams['whatsapp_category'] = $whatsappCategory;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
+        if ($variableDefaults !== \Revenexx\Omitted::Value) {
+            $apiParams['variable_defaults'] = $variableDefaults;
+        }
+        if ($variables !== \Revenexx\Omitted::Value) {
+            $apiParams['variables'] = $variables;
+        }
+        if ($whatsappCategory !== \Revenexx\Omitted::Value) {
+            $apiParams['whatsapp_category'] = $whatsappCategory;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2069,26 +2119,26 @@ class Messaging extends Service
      * This path answers on `PUT` and `PATCH`, both routed to the same action.
      *
      * @param string $id
-     * @param ?string $bodyHtml
-     * @param ?string $bodyText
-     * @param ?string $contentSid
-     * @param ?array $design
+     * @param string|\Revenexx\Omitted|null $bodyHtml
+     * @param string|\Revenexx\Omitted|null $bodyText
+     * @param string|\Revenexx\Omitted|null $contentSid
+     * @param array|\Revenexx\Omitted|null $design
      * @param ?bool $enabled
-     * @param ?string $layoutId
+     * @param string|\Revenexx\Omitted|null $layoutId
      * @param ?array $markets
-     * @param ?MessageClass $messageClass
-     * @param ?string $subject
+     * @param ?TemplateUpdatePatchMessageClass $messageClass
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?bool $testMode
-     * @param ?string $title
-     * @param ?string $validFrom
-     * @param ?string $validUntil
-     * @param ?array $variableDefaults
-     * @param ?array $variables
-     * @param ?WhatsappCategory $whatsappCategory
+     * @param string|\Revenexx\Omitted|null $title
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
+     * @param array|\Revenexx\Omitted|null $variableDefaults
+     * @param array|\Revenexx\Omitted|null $variables
+     * @param TemplateUpdatePatchWhatsappCategory|\Revenexx\Omitted|null $whatsappCategory
      * @throws RevenexxException
      * @return array
      */
-    public function templateUpdatePatch(string $id, ?string $bodyHtml = null, ?string $bodyText = null, ?string $contentSid = null, ?array $design = null, ?bool $enabled = null, ?string $layoutId = null, ?array $markets = null, ?MessageClass $messageClass = null, ?string $subject = null, ?bool $testMode = null, ?string $title = null, ?string $validFrom = null, ?string $validUntil = null, ?array $variableDefaults = null, ?array $variables = null, ?WhatsappCategory $whatsappCategory = null): array
+    public function templateUpdatePatch(string $id, string|\Revenexx\Omitted|null $bodyHtml = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $bodyText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contentSid = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $design = \Revenexx\Omitted::Value, ?bool $enabled = null, string|\Revenexx\Omitted|null $layoutId = \Revenexx\Omitted::Value, ?array $markets = null, ?TemplateUpdatePatchMessageClass $messageClass = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, ?bool $testMode = null, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $variableDefaults = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $variables = \Revenexx\Omitted::Value, TemplateUpdatePatchWhatsappCategory|\Revenexx\Omitted|null $whatsappCategory = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2099,34 +2149,54 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['body_html'] = $bodyHtml;
-        $apiParams['body_text'] = $bodyText;
-        $apiParams['content_sid'] = $contentSid;
-        $apiParams['design'] = $design;
-
+        if ($bodyHtml !== \Revenexx\Omitted::Value) {
+            $apiParams['body_html'] = $bodyHtml;
+        }
+        if ($bodyText !== \Revenexx\Omitted::Value) {
+            $apiParams['body_text'] = $bodyText;
+        }
+        if ($contentSid !== \Revenexx\Omitted::Value) {
+            $apiParams['content_sid'] = $contentSid;
+        }
+        if ($design !== \Revenexx\Omitted::Value) {
+            $apiParams['design'] = $design;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['layout_id'] = $layoutId;
-
+        if ($layoutId !== \Revenexx\Omitted::Value) {
+            $apiParams['layout_id'] = $layoutId;
+        }
         if (!is_null($markets)) {
             $apiParams['markets'] = $markets;
         }
-
         if (!is_null($messageClass)) {
             $apiParams['message_class'] = $messageClass;
         }
-        $apiParams['subject'] = $subject;
-
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
         if (!is_null($testMode)) {
             $apiParams['test_mode'] = $testMode;
         }
-        $apiParams['title'] = $title;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
-        $apiParams['variable_defaults'] = $variableDefaults;
-        $apiParams['variables'] = $variables;
-        $apiParams['whatsapp_category'] = $whatsappCategory;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
+        if ($variableDefaults !== \Revenexx\Omitted::Value) {
+            $apiParams['variable_defaults'] = $variableDefaults;
+        }
+        if ($variables !== \Revenexx\Omitted::Value) {
+            $apiParams['variables'] = $variables;
+        }
+        if ($whatsappCategory !== \Revenexx\Omitted::Value) {
+            $apiParams['whatsapp_category'] = $whatsappCategory;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2163,26 +2233,26 @@ class Messaging extends Service
      * This path answers on `PUT` and `PATCH`, both routed to the same action.
      *
      * @param string $id
-     * @param ?string $bodyHtml
-     * @param ?string $bodyText
-     * @param ?string $contentSid
-     * @param ?array $design
+     * @param string|\Revenexx\Omitted|null $bodyHtml
+     * @param string|\Revenexx\Omitted|null $bodyText
+     * @param string|\Revenexx\Omitted|null $contentSid
+     * @param array|\Revenexx\Omitted|null $design
      * @param ?bool $enabled
-     * @param ?string $layoutId
+     * @param string|\Revenexx\Omitted|null $layoutId
      * @param ?array $markets
-     * @param ?MessageClass $messageClass
-     * @param ?string $subject
+     * @param ?TemplateUpdateMessageClass $messageClass
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?bool $testMode
-     * @param ?string $title
-     * @param ?string $validFrom
-     * @param ?string $validUntil
-     * @param ?array $variableDefaults
-     * @param ?array $variables
-     * @param ?WhatsappCategory $whatsappCategory
+     * @param string|\Revenexx\Omitted|null $title
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
+     * @param array|\Revenexx\Omitted|null $variableDefaults
+     * @param array|\Revenexx\Omitted|null $variables
+     * @param TemplateUpdateWhatsappCategory|\Revenexx\Omitted|null $whatsappCategory
      * @throws RevenexxException
      * @return array
      */
-    public function templateUpdate(string $id, ?string $bodyHtml = null, ?string $bodyText = null, ?string $contentSid = null, ?array $design = null, ?bool $enabled = null, ?string $layoutId = null, ?array $markets = null, ?MessageClass $messageClass = null, ?string $subject = null, ?bool $testMode = null, ?string $title = null, ?string $validFrom = null, ?string $validUntil = null, ?array $variableDefaults = null, ?array $variables = null, ?WhatsappCategory $whatsappCategory = null): array
+    public function templateUpdate(string $id, string|\Revenexx\Omitted|null $bodyHtml = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $bodyText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contentSid = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $design = \Revenexx\Omitted::Value, ?bool $enabled = null, string|\Revenexx\Omitted|null $layoutId = \Revenexx\Omitted::Value, ?array $markets = null, ?TemplateUpdateMessageClass $messageClass = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, ?bool $testMode = null, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $variableDefaults = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $variables = \Revenexx\Omitted::Value, TemplateUpdateWhatsappCategory|\Revenexx\Omitted|null $whatsappCategory = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2193,34 +2263,54 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['body_html'] = $bodyHtml;
-        $apiParams['body_text'] = $bodyText;
-        $apiParams['content_sid'] = $contentSid;
-        $apiParams['design'] = $design;
-
+        if ($bodyHtml !== \Revenexx\Omitted::Value) {
+            $apiParams['body_html'] = $bodyHtml;
+        }
+        if ($bodyText !== \Revenexx\Omitted::Value) {
+            $apiParams['body_text'] = $bodyText;
+        }
+        if ($contentSid !== \Revenexx\Omitted::Value) {
+            $apiParams['content_sid'] = $contentSid;
+        }
+        if ($design !== \Revenexx\Omitted::Value) {
+            $apiParams['design'] = $design;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['layout_id'] = $layoutId;
-
+        if ($layoutId !== \Revenexx\Omitted::Value) {
+            $apiParams['layout_id'] = $layoutId;
+        }
         if (!is_null($markets)) {
             $apiParams['markets'] = $markets;
         }
-
         if (!is_null($messageClass)) {
             $apiParams['message_class'] = $messageClass;
         }
-        $apiParams['subject'] = $subject;
-
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
         if (!is_null($testMode)) {
             $apiParams['test_mode'] = $testMode;
         }
-        $apiParams['title'] = $title;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
-        $apiParams['variable_defaults'] = $variableDefaults;
-        $apiParams['variables'] = $variables;
-        $apiParams['whatsapp_category'] = $whatsappCategory;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
+        if ($variableDefaults !== \Revenexx\Omitted::Value) {
+            $apiParams['variable_defaults'] = $variableDefaults;
+        }
+        if ($variables !== \Revenexx\Omitted::Value) {
+            $apiParams['variables'] = $variables;
+        }
+        if ($whatsappCategory !== \Revenexx\Omitted::Value) {
+            $apiParams['whatsapp_category'] = $whatsappCategory;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2246,11 +2336,11 @@ class Messaging extends Service
      * whether its press did anything without diffing the payload.
      *
      * @param string $templateId
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $note
      * @throws RevenexxException
      * @return string
      */
-    public function templateVersionStore(string $templateId, ?string $note = null): string
+    public function templateVersionStore(string $templateId, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value): string
     {
         $apiPath = str_replace(
             ['{templateId}'],
@@ -2261,7 +2351,9 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['note'] = $note;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2391,7 +2483,6 @@ class Messaging extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($publish)) {
             $apiParams['publish'] = $publish;
         }

@@ -6,9 +6,12 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\DoneWhen;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
+use Revenexx\Enums\HelpItemWriteDoneWhen;
+use Revenexx\Enums\HelpItemChangeDoneWhen;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
+use Revenexx\Enums\HelpChecklistWriteSurface;
+use Revenexx\Enums\HelpChecklistChangeSurface;
 
 class HelpChecklists extends Service
 {
@@ -73,15 +76,15 @@ class HelpChecklists extends Service
      *
      * @param string $checklistId
      * @param ?array $title
-     * @param ?DoneWhen $doneWhen
-     * @param ?string $xpath
-     * @param ?int $position
-     * @param ?string $tourId
+     * @param ?HelpItemWriteDoneWhen $doneWhen
+     * @param string|\Revenexx\Omitted|null $xpath
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $tourId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpChecklistsItemsCreate(string $checklistId, ?array $title, ?DoneWhen $doneWhen = null, ?string $xpath = null, ?int $position = null, ?string $tourId = null, ?string $idempotencyKey = null): array
+    public function helpChecklistsItemsCreate(string $checklistId, ?array $title, ?HelpItemWriteDoneWhen $doneWhen = null, string|\Revenexx\Omitted|null $xpath = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $tourId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -93,14 +96,19 @@ class HelpChecklists extends Service
 
         $apiParams = [];
         $apiParams['checklist_id'] = $checklistId;
-
         if (!is_null($doneWhen)) {
             $apiParams['done_when'] = $doneWhen;
         }
-        $apiParams['path'] = $xpath;
-        $apiParams['position'] = $position;
+        if ($xpath !== \Revenexx\Omitted::Value) {
+            $apiParams['path'] = $xpath;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
         $apiParams['title'] = $title;
-        $apiParams['tour_id'] = $tourId;
+        if ($tourId !== \Revenexx\Omitted::Value) {
+            $apiParams['tour_id'] = $tourId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -206,16 +214,16 @@ class HelpChecklists extends Service
      *
      * @param string $id
      * @param ?string $checklistId
-     * @param ?DoneWhen $doneWhen
-     * @param ?string $xpath
-     * @param ?int $position
-     * @param ?array $title
-     * @param ?string $tourId
+     * @param ?HelpItemChangeDoneWhen $doneWhen
+     * @param string|\Revenexx\Omitted|null $xpath
+     * @param int|\Revenexx\Omitted|null $position
+     * @param array|\Revenexx\Omitted|null $title
+     * @param string|\Revenexx\Omitted|null $tourId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpChecklistsItemsUpdate(string $id, ?string $checklistId = null, ?DoneWhen $doneWhen = null, ?string $xpath = null, ?int $position = null, ?array $title = null, ?string $tourId = null, ?string $idempotencyKey = null): array
+    public function helpChecklistsItemsUpdate(string $id, ?string $checklistId = null, ?HelpItemChangeDoneWhen $doneWhen = null, string|\Revenexx\Omitted|null $xpath = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $tourId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -226,18 +234,24 @@ class HelpChecklists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($checklistId)) {
             $apiParams['checklist_id'] = $checklistId;
         }
-
         if (!is_null($doneWhen)) {
             $apiParams['done_when'] = $doneWhen;
         }
-        $apiParams['path'] = $xpath;
-        $apiParams['position'] = $position;
-        $apiParams['title'] = $title;
-        $apiParams['tour_id'] = $tourId;
+        if ($xpath !== \Revenexx\Omitted::Value) {
+            $apiParams['path'] = $xpath;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
+        if ($tourId !== \Revenexx\Omitted::Value) {
+            $apiParams['tour_id'] = $tourId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -263,8 +277,8 @@ class HelpChecklists extends Service
     /**
      * The merchant's checklists in every state.
      *
-     * @param ?HelpAnchorsListSurface $surface
-     * @param ?HelpArticlesListStatus $status
+     * @param ?HelpSurface $surface
+     * @param ?HelpStatus $status
      * @param ?string $key
      * @param ?int $limit
      * @param ?int $offset
@@ -272,7 +286,7 @@ class HelpChecklists extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function helpChecklistsList(?HelpAnchorsListSurface $surface = null, ?HelpArticlesListStatus $status = null, ?string $key = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function helpChecklistsList(?HelpSurface $surface = null, ?HelpStatus $status = null, ?string $key = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -324,12 +338,12 @@ class HelpChecklists extends Service
      *
      * @param string $key
      * @param ?array $title
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpChecklistWriteSurface $surface
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpChecklistsCreate(string $key, ?array $title, ?HelpAnchorsListSurface $surface = null, ?string $idempotencyKey = null): array
+    public function helpChecklistsCreate(string $key, ?array $title, ?HelpChecklistWriteSurface $surface = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -341,7 +355,6 @@ class HelpChecklists extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
@@ -451,13 +464,13 @@ class HelpChecklists extends Service
      *
      * @param string $id
      * @param ?string $key
-     * @param ?HelpAnchorsListSurface $surface
-     * @param ?array $title
+     * @param ?HelpChecklistChangeSurface $surface
+     * @param array|\Revenexx\Omitted|null $title
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpChecklistsUpdate(string $id, ?string $key = null, ?HelpAnchorsListSurface $surface = null, ?array $title = null, ?string $idempotencyKey = null): array
+    public function helpChecklistsUpdate(string $id, ?string $key = null, ?HelpChecklistChangeSurface $surface = null, array|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -468,15 +481,15 @@ class HelpChecklists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
-        $apiParams['title'] = $title;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -30,8 +30,8 @@ Change a host's link settings
 
 use Revenexx\Client;
 use Revenexx\Services\Links;
-use Revenexx\Enums\CodeAlphabet;
-use Revenexx\Enums\UnknownPath;
+use Revenexx\Enums\LinksHostSettingsCodeAlphabet;
+use Revenexx\Enums\LinksHostSettingsUnknownPath;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -43,11 +43,11 @@ $links = new Links($client);
 
 $result = $links->linksHostUpdate(
     host: '',
-    codeAlphabet: CodeAlphabet::PRINTSAFE(), // optional
+    codeAlphabet: LinksHostSettingsCodeAlphabet::PRINTSAFE(), // optional
     codeCaseSensitive: true, // optional
     codeLength: 4, // optional
     rootRedirect: '', // optional
-    unknownPath: UnknownPath::REDIRECTROOT() // optional
+    unknownPath: LinksHostSettingsUnknownPath::REDIRECTROOT() // optional
 );```
 
 ## links-link-index
@@ -84,10 +84,10 @@ Create a link on one of the tenant's hosts
 
 use Revenexx\Client;
 use Revenexx\Services\Links;
-use Revenexx\Enums\LinksLinkStoreKind;
-use Revenexx\Enums\MatchEnum;
-use Revenexx\Enums\RedirectStatus;
-use Revenexx\Enums\LinksLinkStoreStatus;
+use Revenexx\Enums\LinkInputKind;
+use Revenexx\Enums\LinkInputMatch;
+use Revenexx\Enums\LinkInputRedirectStatus;
+use Revenexx\Enums\LinkInputStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -101,12 +101,12 @@ $result = $links->linksLinkStore(
     campaignId: '', // optional
     expiresAt: '2026-01-01T12:00:00Z', // optional
     host: '', // optional
-    kind: LinksLinkStoreKind::SHORT(), // optional
-    match: MatchEnum::EXACT(), // optional
+    kind: LinkInputKind::SHORT(), // optional
+    match: LinkInputMatch::EXACT(), // optional
     passQuery: true, // optional
     path: '', // optional
-    redirectStatus: RedirectStatus::_301(), // optional
-    status: LinksLinkStoreStatus::ACTIVE(), // optional
+    redirectStatus: LinkInputRedirectStatus::_301(), // optional
+    status: LinkInputStatus::ACTIVE(), // optional
     tags: [], // optional
     targets: [], // optional
     title: '' // optional
@@ -165,10 +165,10 @@ Change a link
 
 use Revenexx\Client;
 use Revenexx\Services\Links;
-use Revenexx\Enums\LinksLinkStoreKind;
-use Revenexx\Enums\MatchEnum;
-use Revenexx\Enums\RedirectStatus;
-use Revenexx\Enums\LinksLinkStoreStatus;
+use Revenexx\Enums\LinkInputKind;
+use Revenexx\Enums\LinkInputMatch;
+use Revenexx\Enums\LinkInputRedirectStatus;
+use Revenexx\Enums\LinkInputStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -183,12 +183,12 @@ $result = $links->linksLinkUpdate(
     campaignId: '', // optional
     expiresAt: '2026-01-01T12:00:00Z', // optional
     host: '', // optional
-    kind: LinksLinkStoreKind::SHORT(), // optional
-    match: MatchEnum::EXACT(), // optional
+    kind: LinkInputKind::SHORT(), // optional
+    match: LinkInputMatch::EXACT(), // optional
     passQuery: true, // optional
     path: '', // optional
-    redirectStatus: RedirectStatus::_301(), // optional
-    status: LinksLinkStoreStatus::ACTIVE(), // optional
+    redirectStatus: LinkInputRedirectStatus::_301(), // optional
+    status: LinkInputStatus::ACTIVE(), // optional
     tags: [], // optional
     targets: [], // optional
     title: '' // optional

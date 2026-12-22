@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Avatars;
-use Revenexx\Enums\Code;
+use Revenexx\Enums\AvatarsGetBrowserCode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $avatars = new Avatars($client);
 
 $result = $avatars->avatarsGetBrowser(
-    code: Code::AA(),
+    code: AvatarsGetBrowserCode::AA(),
     width: 1, // optional
     height: 1, // optional
     quality: 1 // optional

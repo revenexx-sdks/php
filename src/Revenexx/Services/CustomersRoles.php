@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\RoleUpdateRequestTone;
 
 class CustomersRoles extends Service
 {
@@ -112,18 +112,18 @@ class CustomersRoles extends Service
      *
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
      * @param ?string $key
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?array $permissions
-     * @param ?int $position
+     * @param int|\Revenexx\Omitted|null $position
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesCreate(string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?string $key = null, ?array $labels = null, ?array $permissions = null, ?int $position = null, ?string $idempotencyKey = null): array
+    public function customersRolesCreate(string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, ?string $key = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?array $permissions = null, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -134,26 +134,30 @@ class CustomersRoles extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($permissions)) {
             $apiParams['permissions'] = $permissions;
         }
-        $apiParams['position'] = $position;
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
         $apiParams['title'] = $title;
 
         $apiHeaders = [];
@@ -237,18 +241,18 @@ class CustomersRoles extends Service
      *
      * @param string $key
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
-     * @param ?Tone $tone
+     * @param ?RoleUpdateRequestTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesUpdate(string $key, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?Tone $tone = null, ?string $idempotencyKey = null): array
+    public function customersRolesUpdate(string $key, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?RoleUpdateRequestTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -259,26 +263,27 @@ class CustomersRoles extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -313,13 +318,13 @@ class CustomersRoles extends Service
      *
      * @param string $key
      * @param string $title
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?string $keyBody
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRolesCopy(string $key, string $title, ?string $description = null, ?string $keyBody = null, ?string $idempotencyKey = null): array
+    public function customersRolesCopy(string $key, string $title, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?string $keyBody = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -330,8 +335,9 @@ class CustomersRoles extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($keyBody)) {
             $apiParams['key'] = $keyBody;
         }

@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Destination;
+use Revenexx\Enums\FeedRefWriteDestination;
+use Revenexx\Enums\FeedRefPatchDestination;
 
 final class AdsFeedsTest extends TestCase
 {
@@ -48,7 +49,7 @@ final class AdsFeedsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->adsFeeds->adsFeedsCreate(
-            Destination::GOOGLEMERCHANTCENTER(),
+            FeedRefWriteDestination::GOOGLEMERCHANTCENTER(),
             ""
         );
 

@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\BlobDefinitionVersion;
-use Revenexx\Enums\ExecutionMode;
+use Revenexx\Enums\IntegrationsUpdateWorkflowBlobDefinitionVersion;
+use Revenexx\Enums\IntegrationsUpdateWorkflowExecutionMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,8 +17,8 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsUpdateWorkflow(
     id: '',
     active: true,
-    blobDefinitionVersion: BlobDefinitionVersion::V0DRAFT(),
-    executionMode: ExecutionMode::ASYNCONLY(),
+    blobDefinitionVersion: IntegrationsUpdateWorkflowBlobDefinitionVersion::V0DRAFT(),
+    executionMode: IntegrationsUpdateWorkflowExecutionMode::ASYNCONLY(),
     name: '',
     blob: [], // optional
     description: '', // optional

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AudiencesMembers;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudienceReachRequestChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,6 +15,6 @@ $audiencesMembers = new AudiencesMembers($client);
 
 $result = $audiencesMembers->audiencesMembersReach(
     audienceIds: [],
-    channel: Channel::EMAIL(), // optional
+    channel: AudienceReachRequestChannel::EMAIL(), // optional
     idempotencyKey: '' // optional
 );```

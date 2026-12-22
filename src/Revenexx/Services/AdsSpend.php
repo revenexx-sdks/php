@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Model;
+use Revenexx\Enums\AdsSpendRoasModel;
 use Revenexx\Enums\Lang;
 
 class AdsSpend extends Service
@@ -107,11 +107,11 @@ class AdsSpend extends Service
      * booked here in the campaign's currency, with spend per platform.
      *
      * @param string $campaignId
-     * @param ?Model $model
+     * @param ?AdsSpendRoasModel $model
      * @throws RevenexxException
      * @return array
      */
-    public function adsSpendRoas(string $campaignId, ?Model $model = null): array
+    public function adsSpendRoas(string $campaignId, ?AdsSpendRoasModel $model = null): array
     {
         $apiPath = str_replace(
             ['{campaign_id}'],

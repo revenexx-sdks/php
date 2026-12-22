@@ -56,9 +56,9 @@ Write a campaign down
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\AttributionModel;
-use Revenexx\Enums\GoalMetric;
-use Revenexx\Enums\CampaignsCreateStatus;
+use Revenexx\Enums\CampaignWriteAttributionModel;
+use Revenexx\Enums\CampaignWriteGoalMetric;
+use Revenexx\Enums\CampaignWriteStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -70,7 +70,7 @@ $campaigns = new Campaigns($client);
 
 $result = $campaigns->campaignsCreate(
     name: '',
-    attributionModel: AttributionModel::FIRSTTOUCH(), // optional
+    attributionModel: CampaignWriteAttributionModel::FIRSTTOUCH(), // optional
     audienceIds: null, // optional
     code: '', // optional
     compareCampaignId: '', // optional
@@ -79,14 +79,14 @@ $result = $campaigns->campaignsCreate(
     endsAt: '2026-01-01T12:00:00Z', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    goalMetric: GoalMetric::REVENUE(), // optional
+    goalMetric: CampaignWriteGoalMetric::REVENUE(), // optional
     goalValue: 9.99, // optional
     metadata: null, // optional
     ownerId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: CampaignsCreateStatus::DRAFT(), // optional
+    status: CampaignWriteStatus::DRAFT(), // optional
     tags: null, // optional
     utmCampaign: '', // optional
     idempotencyKey: '' // optional
@@ -190,9 +190,9 @@ Correct a campaign
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\AttributionModel;
-use Revenexx\Enums\GoalMetric;
-use Revenexx\Enums\CampaignsCreateStatus;
+use Revenexx\Enums\CampaignPatchAttributionModel;
+use Revenexx\Enums\CampaignPatchGoalMetric;
+use Revenexx\Enums\CampaignPatchStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -204,7 +204,7 @@ $campaigns = new Campaigns($client);
 
 $result = $campaigns->campaignsUpdate(
     id: '',
-    attributionModel: AttributionModel::FIRSTTOUCH(), // optional
+    attributionModel: CampaignPatchAttributionModel::FIRSTTOUCH(), // optional
     audienceIds: null, // optional
     code: '', // optional
     compareCampaignId: '', // optional
@@ -213,7 +213,7 @@ $result = $campaigns->campaignsUpdate(
     endsAt: '2026-01-01T12:00:00Z', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    goalMetric: GoalMetric::REVENUE(), // optional
+    goalMetric: CampaignPatchGoalMetric::REVENUE(), // optional
     goalValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
@@ -221,7 +221,7 @@ $result = $campaigns->campaignsUpdate(
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: CampaignsCreateStatus::DRAFT(), // optional
+    status: CampaignPatchStatus::DRAFT(), // optional
     tags: null, // optional
     utmCampaign: '', // optional
     idempotencyKey: '' // optional
@@ -236,7 +236,7 @@ Attach an asset to a campaign
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\AssetApp;
+use Revenexx\Enums\CampaignAttachRequestAssetApp;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -249,7 +249,7 @@ $campaigns = new Campaigns($client);
 $result = $campaigns->campaignsAttach(
     id: '',
     adCampaignLinkId: '', // optional
-    assetApp: AssetApp::PROMOTIONS(), // optional
+    assetApp: CampaignAttachRequestAssetApp::PROMOTIONS(), // optional
     assetEntity: '', // optional
     assetId: '', // optional
     formId: '', // optional
@@ -295,7 +295,7 @@ Release an asset from a campaign
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\AssetApp;
+use Revenexx\Enums\CampaignDetachRequestAssetApp;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -308,7 +308,7 @@ $campaigns = new Campaigns($client);
 $result = $campaigns->campaignsDetach(
     id: '',
     adCampaignLinkId: '', // optional
-    assetApp: AssetApp::PROMOTIONS(), // optional
+    assetApp: CampaignDetachRequestAssetApp::PROMOTIONS(), // optional
     assetEntity: '', // optional
     assetId: '', // optional
     formId: '', // optional
@@ -358,7 +358,7 @@ Read what a campaign achieved against its goal
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\CampaignsPerformanceModel;
+use Revenexx\Enums\CampaignsModel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -370,7 +370,7 @@ $campaigns = new Campaigns($client);
 
 $result = $campaigns->campaignsPerformance(
     id: '',
-    model: CampaignsPerformanceModel::FIRSTTOUCH() // optional
+    model: CampaignsModel::FIRSTTOUCH() // optional
 );```
 
 ## campaigns-restore
@@ -405,7 +405,7 @@ Read the result of a campaign: one main figure, a comparison, revenue per euro o
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\CampaignsPerformanceModel;
+use Revenexx\Enums\CampaignsModel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -417,7 +417,7 @@ $campaigns = new Campaigns($client);
 
 $result = $campaigns->campaignsResults(
     id: '',
-    model: CampaignsPerformanceModel::FIRSTTOUCH() // optional
+    model: CampaignsModel::FIRSTTOUCH() // optional
 );```
 
 ## campaigns-workspace

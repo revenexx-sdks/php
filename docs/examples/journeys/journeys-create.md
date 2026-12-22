@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Journeys;
-use Revenexx\Enums\TriggerKind;
+use Revenexx\Enums\JourneyWriteTriggerKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -25,6 +25,6 @@ $result = $journeys->journeysCreate(
     reenrolGapDays: 1, // optional
     steps: [], // optional
     triggerConfig: null, // optional
-    triggerKind: TriggerKind::EVENT(), // optional
+    triggerKind: JourneyWriteTriggerKind::EVENT(), // optional
     idempotencyKey: '' // optional
 );```

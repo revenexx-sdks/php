@@ -9,7 +9,8 @@ use Revenexx\InputFile;
 use Revenexx\Enums\VisitsTasksListOrder;
 use Revenexx\Enums\VisitsTasksListState;
 use Revenexx\Enums\VisitsTasksListSource;
-use Revenexx\Enums\VisitsTasksCreateLinkKind;
+use Revenexx\Enums\TaskCreateLinkKind;
+use Revenexx\Enums\TaskUpdateLinkKind;
 
 class VisitsTasks extends Service
 {
@@ -113,21 +114,21 @@ class VisitsTasks extends Service
      * timeline.
      *
      * @param string $title
-     * @param ?string $assignee
-     * @param ?string $clientId
-     * @param ?string $contactId
-     * @param ?string $contactName
-     * @param ?string $dueAt
-     * @param ?string $linkId
-     * @param ?VisitsTasksCreateLinkKind $linkKind
-     * @param ?string $note
-     * @param ?string $organizationId
-     * @param ?string $remindAt
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $clientId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $contactName
+     * @param string|\Revenexx\Omitted|null $dueAt
+     * @param string|\Revenexx\Omitted|null $linkId
+     * @param TaskCreateLinkKind|\Revenexx\Omitted|null $linkKind
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $remindAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsTasksCreate(string $title, ?string $assignee = null, ?string $clientId = null, ?string $contactId = null, ?string $contactName = null, ?string $dueAt = null, ?string $linkId = null, ?VisitsTasksCreateLinkKind $linkKind = null, ?string $note = null, ?string $organizationId = null, ?string $remindAt = null, ?string $idempotencyKey = null): array
+    public function visitsTasksCreate(string $title, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $clientId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $linkId = \Revenexx\Omitted::Value, TaskCreateLinkKind|\Revenexx\Omitted|null $linkKind = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $remindAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -138,16 +139,36 @@ class VisitsTasks extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['assignee'] = $assignee;
-        $apiParams['client_id'] = $clientId;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['contact_name'] = $contactName;
-        $apiParams['due_at'] = $dueAt;
-        $apiParams['link_id'] = $linkId;
-        $apiParams['link_kind'] = $linkKind;
-        $apiParams['note'] = $note;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['remind_at'] = $remindAt;
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($clientId !== \Revenexx\Omitted::Value) {
+            $apiParams['client_id'] = $clientId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($contactName !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_name'] = $contactName;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
+        if ($linkId !== \Revenexx\Omitted::Value) {
+            $apiParams['link_id'] = $linkId;
+        }
+        if ($linkKind !== \Revenexx\Omitted::Value) {
+            $apiParams['link_kind'] = $linkKind;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($remindAt !== \Revenexx\Omitted::Value) {
+            $apiParams['remind_at'] = $remindAt;
+        }
         $apiParams['title'] = $title;
 
         $apiHeaders = [];
@@ -212,23 +233,23 @@ class VisitsTasks extends Service
      * is refused with 409 task_done: done wins.
      *
      * @param string $id
-     * @param ?string $assignee
-     * @param ?string $clientId
-     * @param ?string $contactId
-     * @param ?string $contactName
-     * @param ?string $dueAt
-     * @param ?string $linkId
-     * @param ?VisitsTasksCreateLinkKind $linkKind
-     * @param ?string $note
-     * @param ?string $organizationId
-     * @param ?string $remindAt
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $clientId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $contactName
+     * @param string|\Revenexx\Omitted|null $dueAt
+     * @param string|\Revenexx\Omitted|null $linkId
+     * @param TaskUpdateLinkKind|\Revenexx\Omitted|null $linkKind
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $remindAt
      * @param ?string $title
      * @param ?int $version
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsTasksUpdate(string $id, ?string $assignee = null, ?string $clientId = null, ?string $contactId = null, ?string $contactName = null, ?string $dueAt = null, ?string $linkId = null, ?VisitsTasksCreateLinkKind $linkKind = null, ?string $note = null, ?string $organizationId = null, ?string $remindAt = null, ?string $title = null, ?int $version = null, ?string $idempotencyKey = null): array
+    public function visitsTasksUpdate(string $id, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $clientId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $linkId = \Revenexx\Omitted::Value, TaskUpdateLinkKind|\Revenexx\Omitted|null $linkKind = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $remindAt = \Revenexx\Omitted::Value, ?string $title = null, ?int $version = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -239,21 +260,39 @@ class VisitsTasks extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['assignee'] = $assignee;
-        $apiParams['client_id'] = $clientId;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['contact_name'] = $contactName;
-        $apiParams['due_at'] = $dueAt;
-        $apiParams['link_id'] = $linkId;
-        $apiParams['link_kind'] = $linkKind;
-        $apiParams['note'] = $note;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['remind_at'] = $remindAt;
-
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($clientId !== \Revenexx\Omitted::Value) {
+            $apiParams['client_id'] = $clientId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($contactName !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_name'] = $contactName;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
+        if ($linkId !== \Revenexx\Omitted::Value) {
+            $apiParams['link_id'] = $linkId;
+        }
+        if ($linkKind !== \Revenexx\Omitted::Value) {
+            $apiParams['link_kind'] = $linkKind;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($remindAt !== \Revenexx\Omitted::Value) {
+            $apiParams['remind_at'] = $remindAt;
+        }
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($version)) {
             $apiParams['version'] = $version;
         }

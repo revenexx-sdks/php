@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\MarketsListStatus;
 use Revenexx\Enums\MarketStatus;
 use Revenexx\Enums\MarketsVocabularyName;
-use Revenexx\Enums\MarketsLocalesCreateStatus;
+use Revenexx\Enums\MarketLocaleCreateRequestStatus;
 
 final class MarketsTest extends TestCase
 {

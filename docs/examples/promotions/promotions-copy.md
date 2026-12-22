@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsCopyParts;
+use Revenexx\Enums\PromotionCopyRequestParts;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,6 +16,6 @@ $promotions = new Promotions($client);
 $result = $promotions->promotionsCopy(
     id: '',
     code: '',
-    parts: [PromotionsCopyParts::CONDITIONS()], // optional
+    parts: [PromotionCopyRequestParts::CONDITIONS()], // optional
     idempotencyKey: '' // optional
 );```

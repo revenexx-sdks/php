@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Factor;
+use Revenexx\Enums\AuthMfaChallengeRequestFactor;
 
 class Customers extends Service
 {
@@ -32,15 +32,15 @@ class Customers extends Service
      * switched off.
      *
      * @param string $handoffKey
-     * @param ?string $actingRep
-     * @param ?string $contactId
-     * @param ?string $email
-     * @param ?string $impersonationId
+     * @param string|\Revenexx\Omitted|null $actingRep
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $impersonationId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthHandoff(string $handoffKey, ?string $actingRep = null, ?string $contactId = null, ?string $email = null, ?string $impersonationId = null, ?string $idempotencyKey = null): array
+    public function customersAuthHandoff(string $handoffKey, string|\Revenexx\Omitted|null $actingRep = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $impersonationId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -51,11 +51,19 @@ class Customers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['acting_rep'] = $actingRep;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['email'] = $email;
+        if ($actingRep !== \Revenexx\Omitted::Value) {
+            $apiParams['acting_rep'] = $actingRep;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
         $apiParams['handoff_key'] = $handoffKey;
-        $apiParams['impersonation_id'] = $impersonationId;
+        if ($impersonationId !== \Revenexx\Omitted::Value) {
+            $apiParams['impersonation_id'] = $impersonationId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -106,11 +114,9 @@ class Customers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($email)) {
             $apiParams['email'] = $email;
         }
-
         if (!is_null($identifier)) {
             $apiParams['identifier'] = $identifier;
         }
@@ -354,12 +360,12 @@ class Customers extends Service
      * challenge.
      *
      * @param string $sessionSecret
-     * @param ?Factor $factor
+     * @param AuthMfaChallengeRequestFactor|\Revenexx\Omitted|null $factor
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthMfaChallenge(string $sessionSecret, ?Factor $factor = null, ?string $idempotencyKey = null): array
+    public function customersAuthMfaChallenge(string $sessionSecret, AuthMfaChallengeRequestFactor|\Revenexx\Omitted|null $factor = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -370,7 +376,9 @@ class Customers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['factor'] = $factor;
+        if ($factor !== \Revenexx\Omitted::Value) {
+            $apiParams['factor'] = $factor;
+        }
         $apiParams['session_secret'] = $sessionSecret;
 
         $apiHeaders = [];
@@ -403,12 +411,12 @@ class Customers extends Service
      * @param string $challengeId
      * @param string $code
      * @param string $sessionSecret
-     * @param ?string $userId
+     * @param string|\Revenexx\Omitted|null $userId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthMfaChallengeConfirm(string $challengeId, string $code, string $sessionSecret, ?string $userId = null, ?string $idempotencyKey = null): array
+    public function customersAuthMfaChallengeConfirm(string $challengeId, string $code, string $sessionSecret, string|\Revenexx\Omitted|null $userId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -422,7 +430,9 @@ class Customers extends Service
         $apiParams['challenge_id'] = $challengeId;
         $apiParams['code'] = $code;
         $apiParams['session_secret'] = $sessionSecret;
-        $apiParams['user_id'] = $userId;
+        if ($userId !== \Revenexx\Omitted::Value) {
+            $apiParams['user_id'] = $userId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -683,26 +693,26 @@ class Customers extends Service
      *
      * @param string $email
      * @param string $password
-     * @param ?array $billingAddress
-     * @param ?string $customerNumber
-     * @param ?string $firstName
-     * @param ?string $jobTitle
-     * @param ?string $lastName
-     * @param ?string $locale
-     * @param ?string $organizationId
-     * @param ?string $organizationName
-     * @param ?string $phone
-     * @param ?string $salutation
-     * @param ?string $url
-     * @param ?string $vatId
-     * @param ?string $verificationUrl
-     * @param ?string $customerGroup
-     * @param ?string $legalForm
+     * @param array|\Revenexx\Omitted|null $billingAddress
+     * @param string|\Revenexx\Omitted|null $customerNumber
+     * @param string|\Revenexx\Omitted|null $firstName
+     * @param string|\Revenexx\Omitted|null $jobTitle
+     * @param string|\Revenexx\Omitted|null $lastName
+     * @param string|\Revenexx\Omitted|null $locale
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationName
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param string|\Revenexx\Omitted|null $salutation
+     * @param string|\Revenexx\Omitted|null $url
+     * @param string|\Revenexx\Omitted|null $vatId
+     * @param string|\Revenexx\Omitted|null $verificationUrl
+     * @param string|\Revenexx\Omitted|null $customerGroup
+     * @param string|\Revenexx\Omitted|null $legalForm
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAuthRegister(string $email, string $password, ?array $billingAddress = null, ?string $customerNumber = null, ?string $firstName = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?string $organizationId = null, ?string $organizationName = null, ?string $phone = null, ?string $salutation = null, ?string $url = null, ?string $vatId = null, ?string $verificationUrl = null, ?string $customerGroup = null, ?string $legalForm = null, ?string $idempotencyKey = null): array
+    public function customersAuthRegister(string $email, string $password, array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $firstName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $jobTitle = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $lastName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $salutation = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $url = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $vatId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $verificationUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerGroup = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalForm = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -713,23 +723,53 @@ class Customers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['billing_address'] = $billingAddress;
-        $apiParams['customer_group'] = $customerGroup;
-        $apiParams['customer_number'] = $customerNumber;
+        if ($billingAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_address'] = $billingAddress;
+        }
+        if ($customerGroup !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_group'] = $customerGroup;
+        }
+        if ($customerNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_number'] = $customerNumber;
+        }
         $apiParams['email'] = $email;
-        $apiParams['first_name'] = $firstName;
-        $apiParams['job_title'] = $jobTitle;
-        $apiParams['last_name'] = $lastName;
-        $apiParams['legal_form'] = $legalForm;
-        $apiParams['locale'] = $locale;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['organization_name'] = $organizationName;
+        if ($firstName !== \Revenexx\Omitted::Value) {
+            $apiParams['first_name'] = $firstName;
+        }
+        if ($jobTitle !== \Revenexx\Omitted::Value) {
+            $apiParams['job_title'] = $jobTitle;
+        }
+        if ($lastName !== \Revenexx\Omitted::Value) {
+            $apiParams['last_name'] = $lastName;
+        }
+        if ($legalForm !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_form'] = $legalForm;
+        }
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($organizationName !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_name'] = $organizationName;
+        }
         $apiParams['password'] = $password;
-        $apiParams['phone'] = $phone;
-        $apiParams['salutation'] = $salutation;
-        $apiParams['url'] = $url;
-        $apiParams['vat_id'] = $vatId;
-        $apiParams['verification_url'] = $verificationUrl;
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
+        if ($salutation !== \Revenexx\Omitted::Value) {
+            $apiParams['salutation'] = $salutation;
+        }
+        if ($url !== \Revenexx\Omitted::Value) {
+            $apiParams['url'] = $url;
+        }
+        if ($vatId !== \Revenexx\Omitted::Value) {
+            $apiParams['vat_id'] = $vatId;
+        }
+        if ($verificationUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['verification_url'] = $verificationUrl;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -883,15 +923,12 @@ class Customers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($sessionId)) {
             $apiParams['session_id'] = $sessionId;
         }
-
         if (!is_null($userId)) {
             $apiParams['user_id'] = $userId;
         }

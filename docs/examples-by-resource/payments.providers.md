@@ -9,7 +9,7 @@ Serve a provider logo
 
 use Revenexx\Client;
 use Revenexx\Services\PaymentsProviders;
-use Revenexx\Enums\Variant;
+use Revenexx\Enums\PaymentsLogosGetVariant;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,7 +21,7 @@ $paymentsProviders = new PaymentsProviders($client);
 
 $result = $paymentsProviders->paymentsLogosGet(
     slug: 'stripe',
-    variant: Variant::LOGO() // optional
+    variant: PaymentsLogosGetVariant::LOGO() // optional
 );```
 
 ## payments-providers-list

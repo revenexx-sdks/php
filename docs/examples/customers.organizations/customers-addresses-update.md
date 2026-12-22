@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\DeliveryPointType;
-use Revenexx\Enums\ValidationStatus;
+use Revenexx\Enums\AddressUpdateRequestDeliveryPointType;
+use Revenexx\Enums\AddressUpdateRequestValidationStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,7 +28,7 @@ $result = $customersOrganizations->customersAddressesUpdate(
     country: 'DE', // optional
     countryCode: '', // optional
     deliveryPointId: '123', // optional
-    deliveryPointType: DeliveryPointType::PACKSTATION(), // optional
+    deliveryPointType: AddressUpdateRequestDeliveryPointType::PACKSTATION(), // optional
     dependentLocality: 'Copacabana', // optional
     email: 'wareneingang@example.com', // optional
     externalId: 'R_ADD000005', // optional
@@ -56,7 +56,7 @@ $result = $customersOrganizations->customersAddressesUpdate(
     type: 'shipping', // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
-    validationStatus: ValidationStatus::UNCHECKED(), // optional
+    validationStatus: AddressUpdateRequestValidationStatus::UNCHECKED(), // optional
     zip: '10115', // optional
     idempotencyKey: '' // optional
 );```

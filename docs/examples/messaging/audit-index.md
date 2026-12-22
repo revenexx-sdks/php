@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\ResourceType;
+use Revenexx\Enums\AuditIndexResourceType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $messaging = new Messaging($client);
 
 $result = $messaging->auditIndex(
-    resourceType: ResourceType::TEMPLATE(), // optional
+    resourceType: AuditIndexResourceType::TEMPLATE(), // optional
     resourceId: '', // optional
     subject: '', // optional
     limit: 1 // optional

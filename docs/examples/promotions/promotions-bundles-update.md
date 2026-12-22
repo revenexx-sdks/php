@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\Allocation;
+use Revenexx\Enums\PromotionBundlePatchAllocation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $promotions = new Promotions($client);
 
 $result = $promotions->promotionsBundlesUpdate(
     id: '',
-    allocation: Allocation::BESTFORBUYER(), // optional
+    allocation: PromotionBundlePatchAllocation::BESTFORBUYER(), // optional
     maxPerCart: 1, // optional
     name: '', // optional
     promotionId: '', // optional

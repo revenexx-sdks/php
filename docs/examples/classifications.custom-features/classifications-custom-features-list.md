@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsCustomFeatures;
-use Revenexx\Enums\DataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesListDataType;
 use Revenexx\Enums\ClassificationsCustomFeaturesListOrigin;
 
 $client = (new Client())
@@ -19,7 +19,7 @@ $result = $classificationsCustomFeatures->classificationsCustomFeaturesList(
     system: '', // optional
     classCode: '', // optional
     code: '', // optional
-    dataType: DataType::SELECT(), // optional
+    dataType: ClassificationsCustomFeaturesListDataType::SELECT(), // optional
     unit: '', // optional
     unitSymbol: '', // optional
     origin: ClassificationsCustomFeaturesListOrigin::OWN(), // optional

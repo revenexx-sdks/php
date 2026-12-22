@@ -50,7 +50,6 @@ class QuotesReleases extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($note)) {
             $apiParams['note'] = $note;
         }

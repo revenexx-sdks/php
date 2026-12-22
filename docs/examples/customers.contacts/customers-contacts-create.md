@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\CustomersContacts;
 use Revenexx\Enums\OrderApprovalMode;
-use Revenexx\Enums\CustomersContactsCreateRegistrationStatus;
+use Revenexx\Enums\ContactCreateRequestRegistrationStatus;
 use Revenexx\Enums\ContactStatus;
 
 $client = (new Client())
@@ -28,7 +28,7 @@ $result = $customersContacts->customersContactsCreate(
     orderApprovalMode: OrderApprovalMode::LIMITED(), // optional
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
-    registrationStatus: CustomersContactsCreateRegistrationStatus::PENDING(), // optional
+    registrationStatus: ContactCreateRequestRegistrationStatus::PENDING(), // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
     status: ContactStatus::INVITED(), // optional

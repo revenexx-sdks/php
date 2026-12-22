@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Storage;
-use Revenexx\Enums\UploadStoreVisibility;
+use Revenexx\Enums\CreateUploadRequestVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,5 +21,5 @@ $result = $storage->uploadStore(
     displayName: '', // optional
     folderId: '', // optional
     tags: [], // optional
-    visibility: UploadStoreVisibility::PUBLIC() // optional
+    visibility: CreateUploadRequestVisibility::PUBLIC() // optional
 );```

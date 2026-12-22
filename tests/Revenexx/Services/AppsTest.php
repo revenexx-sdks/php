@@ -6,17 +6,20 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Runtime;
-use Revenexx\Enums\Scopes;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\Runtimes;
-use Revenexx\Enums\UseCases;
-use Revenexx\Enums\Range;
-use Revenexx\Enums\ReleaseMode;
-use Revenexx\Enums\Type;
+use Revenexx\Enums\AppsCreateRuntime;
+use Revenexx\Enums\AppsCreateScopes;
+use Revenexx\Enums\AppsCreateVcsTriggerMode;
+use Revenexx\Enums\AppsListTemplatesRuntimes;
+use Revenexx\Enums\AppsListTemplatesUseCases;
+use Revenexx\Enums\AppsRange;
+use Revenexx\Enums\AppsUpdateRuntime;
+use Revenexx\Enums\AppsUpdateScopes;
+use Revenexx\Enums\AppsUpdateVcsTriggerMode;
+use Revenexx\Enums\AppsCreateDeploymentReleaseMode;
+use Revenexx\Enums\AppsCreateTemplateDeploymentType;
 use Revenexx\Enums\AppsCreateVcsDeploymentType;
 use Revenexx\Enums\AppsGetDeploymentDownloadType;
-use Revenexx\Enums\Method;
+use Revenexx\Enums\AppsCreateExecutionMethod;
 
 final class AppsTest extends TestCase
 {
@@ -92,7 +95,7 @@ final class AppsTest extends TestCase
         $response = $this->apps->appsCreate(
             "",
             "",
-            Runtime::NODE18_0()
+            AppsCreateRuntime::NODE18_0()
         );
 
         $this->assertSame($data, $response);
@@ -623,7 +626,7 @@ final class AppsTest extends TestCase
             "",
             "",
             "",
-            Type::COMMIT()
+            AppsCreateTemplateDeploymentType::COMMIT()
         );
 
         $this->assertSame($data, $response);

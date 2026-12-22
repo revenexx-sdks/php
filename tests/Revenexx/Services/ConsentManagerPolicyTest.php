@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Layout;
+use Revenexx\Enums\BannerDraftUpdateRequestLayout;
+use Revenexx\Enums\BannerDraftUpdateByIdRequestLayout;
 
 final class ConsentManagerPolicyTest extends TestCase
 {

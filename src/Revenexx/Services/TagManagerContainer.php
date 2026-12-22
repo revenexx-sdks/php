@@ -273,7 +273,6 @@ class TagManagerContainer extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($note)) {
             $apiParams['note'] = $note;
         }
@@ -488,7 +487,6 @@ class TagManagerContainer extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($ttlMinutes)) {
             $apiParams['ttl_minutes'] = $ttlMinutes;
         }

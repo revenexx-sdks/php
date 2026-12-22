@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Mailings;
-use Revenexx\Enums\TimezoneMode;
+use Revenexx\Enums\MailingScheduleRequestTimezoneMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,6 +17,6 @@ $result = $mailings->mailingsSchedule(
     id: '',
     sendAt: '', // optional
     start: true, // optional
-    timezoneMode: TimezoneMode::TENANT(), // optional
+    timezoneMode: MailingScheduleRequestTimezoneMode::TENANT(), // optional
     idempotencyKey: '' // optional
 );```

@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\CustomersSegments;
 use Revenexx\Enums\RuleMatch;
-use Revenexx\Enums\MemberType;
+use Revenexx\Enums\CustomersSegmentsListMemberType;
 use Revenexx\Enums\Trashed;
 
 $client = (new Client())
@@ -21,7 +21,7 @@ $result = $customersSegments->customersSegmentsList(
     position: 1, // optional
     active: true, // optional
     ruleMatch: RuleMatch::ALL(), // optional
-    memberType: MemberType::ORGANIZATION(), // optional
+    memberType: CustomersSegmentsListMemberType::ORGANIZATION(), // optional
     rulesComputedAt: '2026-01-01T12:00:00Z', // optional
     externalId: 'PREISGRUPPE-03', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional

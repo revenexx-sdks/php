@@ -8,8 +8,11 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\NewsAnnouncementsListState;
 use Revenexx\Enums\NewsAnnouncementsListKind;
-use Revenexx\Enums\Purpose;
-use Revenexx\Enums\Priority;
+use Revenexx\Enums\NewsAnnouncementsListPurpose;
+use Revenexx\Enums\AnnouncementWritePriority;
+use Revenexx\Enums\AnnouncementWritePurpose;
+use Revenexx\Enums\AnnouncementChangePriority;
+use Revenexx\Enums\AnnouncementChangePurpose;
 
 final class NewsAnnouncementsTest extends TestCase
 {

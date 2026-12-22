@@ -6,8 +6,11 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ClassificationsHiddenListKind;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsListKind;
+use Revenexx\Enums\ClassificationsMappingsListRelation;
+use Revenexx\Enums\ClassificationsMappingsCreateKind;
+use Revenexx\Enums\ClassificationsMappingsCreateRelation;
+use Revenexx\Enums\ClassificationsMappingsUpdateRelation;
 
 final class ClassificationsMappingsTest extends TestCase
 {

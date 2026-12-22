@@ -7,10 +7,11 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\PageSite;
-use Revenexx\Enums\Site;
+use Revenexx\Enums\MenuUpdateRequestSite;
 use Revenexx\Enums\PageStatus;
-use Revenexx\Enums\Deleted;
-use Revenexx\Enums\PagesSeedMode;
+use Revenexx\Enums\PagesDeleted;
+use Revenexx\Enums\PageUpdateRequestSite;
+use Revenexx\Enums\SeedRequestMode;
 use Revenexx\Enums\PagesVocabulariesGetName;
 
 final class PagesTest extends TestCase

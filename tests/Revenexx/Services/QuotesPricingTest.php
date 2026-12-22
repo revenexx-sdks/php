@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\PriceReason;
+use Revenexx\Enums\AddItemRequestPriceReason;
+use Revenexx\Enums\PriceItemRequestPriceReason;
 
 final class QuotesPricingTest extends TestCase
 {

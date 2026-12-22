@@ -6,12 +6,12 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\CodeAlphabet;
-use Revenexx\Enums\UnknownPath;
-use Revenexx\Enums\LinksLinkStoreKind;
-use Revenexx\Enums\MatchEnum;
-use Revenexx\Enums\RedirectStatus;
-use Revenexx\Enums\LinksLinkStoreStatus;
+use Revenexx\Enums\LinksHostSettingsCodeAlphabet;
+use Revenexx\Enums\LinksHostSettingsUnknownPath;
+use Revenexx\Enums\LinkInputKind;
+use Revenexx\Enums\LinkInputMatch;
+use Revenexx\Enums\LinkInputRedirectStatus;
+use Revenexx\Enums\LinkInputStatus;
 
 class Links extends Service
 {
@@ -59,15 +59,15 @@ class Links extends Service
      * Change a host's link settings. Administrator role.
      *
      * @param string $host
-     * @param ?CodeAlphabet $codeAlphabet
+     * @param ?LinksHostSettingsCodeAlphabet $codeAlphabet
      * @param ?bool $codeCaseSensitive
      * @param ?int $codeLength
-     * @param ?string $rootRedirect
-     * @param ?UnknownPath $unknownPath
+     * @param string|\Revenexx\Omitted|null $rootRedirect
+     * @param ?LinksHostSettingsUnknownPath $unknownPath
      * @throws RevenexxException
      * @return array
      */
-    public function linksHostUpdate(string $host, ?CodeAlphabet $codeAlphabet = null, ?bool $codeCaseSensitive = null, ?int $codeLength = null, ?string $rootRedirect = null, ?UnknownPath $unknownPath = null): array
+    public function linksHostUpdate(string $host, ?LinksHostSettingsCodeAlphabet $codeAlphabet = null, ?bool $codeCaseSensitive = null, ?int $codeLength = null, string|\Revenexx\Omitted|null $rootRedirect = \Revenexx\Omitted::Value, ?LinksHostSettingsUnknownPath $unknownPath = null): array
     {
         $apiPath = str_replace(
             ['{host}'],
@@ -78,20 +78,18 @@ class Links extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($codeAlphabet)) {
             $apiParams['code_alphabet'] = $codeAlphabet;
         }
-
         if (!is_null($codeCaseSensitive)) {
             $apiParams['code_case_sensitive'] = $codeCaseSensitive;
         }
-
         if (!is_null($codeLength)) {
             $apiParams['code_length'] = $codeLength;
         }
-        $apiParams['root_redirect'] = $rootRedirect;
-
+        if ($rootRedirect !== \Revenexx\Omitted::Value) {
+            $apiParams['root_redirect'] = $rootRedirect;
+        }
         if (!is_null($unknownPath)) {
             $apiParams['unknown_path'] = $unknownPath;
         }
@@ -168,22 +166,22 @@ class Links extends Service
     /**
      * Create a link on one of the tenant's hosts. Administrator role.
      *
-     * @param ?string $campaignId
-     * @param ?string $expiresAt
+     * @param string|\Revenexx\Omitted|null $campaignId
+     * @param string|\Revenexx\Omitted|null $expiresAt
      * @param ?string $host
-     * @param ?LinksLinkStoreKind $kind
-     * @param ?MatchEnum $match
+     * @param ?LinkInputKind $kind
+     * @param ?LinkInputMatch $match
      * @param ?bool $passQuery
      * @param ?string $xpath
-     * @param ?RedirectStatus $redirectStatus
-     * @param ?LinksLinkStoreStatus $status
+     * @param ?LinkInputRedirectStatus $redirectStatus
+     * @param ?LinkInputStatus $status
      * @param ?array $tags
      * @param ?array $targets
-     * @param ?string $title
+     * @param string|\Revenexx\Omitted|null $title
      * @throws RevenexxException
      * @return array
      */
-    public function linksLinkStore(?string $campaignId = null, ?string $expiresAt = null, ?string $host = null, ?LinksLinkStoreKind $kind = null, ?MatchEnum $match = null, ?bool $passQuery = null, ?string $xpath = null, ?RedirectStatus $redirectStatus = null, ?LinksLinkStoreStatus $status = null, ?array $tags = null, ?array $targets = null, ?string $title = null): array
+    public function linksLinkStore(string|\Revenexx\Omitted|null $campaignId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expiresAt = \Revenexx\Omitted::Value, ?string $host = null, ?LinkInputKind $kind = null, ?LinkInputMatch $match = null, ?bool $passQuery = null, ?string $xpath = null, ?LinkInputRedirectStatus $redirectStatus = null, ?LinkInputStatus $status = null, ?array $tags = null, ?array $targets = null, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -194,45 +192,42 @@ class Links extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['campaign_id'] = $campaignId;
-        $apiParams['expires_at'] = $expiresAt;
-
+        if ($campaignId !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_id'] = $campaignId;
+        }
+        if ($expiresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expires_at'] = $expiresAt;
+        }
         if (!is_null($host)) {
             $apiParams['host'] = $host;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($match)) {
             $apiParams['match'] = $match;
         }
-
         if (!is_null($passQuery)) {
             $apiParams['pass_query'] = $passQuery;
         }
-
         if (!is_null($xpath)) {
             $apiParams['path'] = $xpath;
         }
-
         if (!is_null($redirectStatus)) {
             $apiParams['redirect_status'] = $redirectStatus;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($tags)) {
             $apiParams['tags'] = $tags;
         }
-
         if (!is_null($targets)) {
             $apiParams['targets'] = $targets;
         }
-        $apiParams['title'] = $title;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -327,22 +322,22 @@ class Links extends Service
      * Change a link. Administrator role.
      *
      * @param string $link
-     * @param ?string $campaignId
-     * @param ?string $expiresAt
+     * @param string|\Revenexx\Omitted|null $campaignId
+     * @param string|\Revenexx\Omitted|null $expiresAt
      * @param ?string $host
-     * @param ?LinksLinkStoreKind $kind
-     * @param ?MatchEnum $match
+     * @param ?LinkInputKind $kind
+     * @param ?LinkInputMatch $match
      * @param ?bool $passQuery
      * @param ?string $xpath
-     * @param ?RedirectStatus $redirectStatus
-     * @param ?LinksLinkStoreStatus $status
+     * @param ?LinkInputRedirectStatus $redirectStatus
+     * @param ?LinkInputStatus $status
      * @param ?array $tags
      * @param ?array $targets
-     * @param ?string $title
+     * @param string|\Revenexx\Omitted|null $title
      * @throws RevenexxException
      * @return array
      */
-    public function linksLinkUpdate(string $link, ?string $campaignId = null, ?string $expiresAt = null, ?string $host = null, ?LinksLinkStoreKind $kind = null, ?MatchEnum $match = null, ?bool $passQuery = null, ?string $xpath = null, ?RedirectStatus $redirectStatus = null, ?LinksLinkStoreStatus $status = null, ?array $tags = null, ?array $targets = null, ?string $title = null): array
+    public function linksLinkUpdate(string $link, string|\Revenexx\Omitted|null $campaignId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expiresAt = \Revenexx\Omitted::Value, ?string $host = null, ?LinkInputKind $kind = null, ?LinkInputMatch $match = null, ?bool $passQuery = null, ?string $xpath = null, ?LinkInputRedirectStatus $redirectStatus = null, ?LinkInputStatus $status = null, ?array $tags = null, ?array $targets = null, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{link}'],
@@ -353,45 +348,42 @@ class Links extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['campaign_id'] = $campaignId;
-        $apiParams['expires_at'] = $expiresAt;
-
+        if ($campaignId !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_id'] = $campaignId;
+        }
+        if ($expiresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expires_at'] = $expiresAt;
+        }
         if (!is_null($host)) {
             $apiParams['host'] = $host;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($match)) {
             $apiParams['match'] = $match;
         }
-
         if (!is_null($passQuery)) {
             $apiParams['pass_query'] = $passQuery;
         }
-
         if (!is_null($xpath)) {
             $apiParams['path'] = $xpath;
         }
-
         if (!is_null($redirectStatus)) {
             $apiParams['redirect_status'] = $redirectStatus;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($tags)) {
             $apiParams['tags'] = $tags;
         }
-
         if (!is_null($targets)) {
             $apiParams['targets'] = $targets;
         }
-        $apiParams['title'] = $title;
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -943,7 +935,6 @@ class Links extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($logo)) {
             $apiParams['logo'] = $logo;
         }

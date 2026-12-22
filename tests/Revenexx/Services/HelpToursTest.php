@@ -6,11 +6,17 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Advance;
-use Revenexx\Enums\Placement;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
-use Revenexx\Enums\HelpArticlesListAudience;
+use Revenexx\Enums\HelpStepWriteAdvance;
+use Revenexx\Enums\HelpStepWritePlacement;
+use Revenexx\Enums\HelpStepChangeAdvance;
+use Revenexx\Enums\HelpStepChangePlacement;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
+use Revenexx\Enums\HelpAudience;
+use Revenexx\Enums\HelpTourWriteAudience;
+use Revenexx\Enums\HelpTourWriteSurface;
+use Revenexx\Enums\HelpTourChangeAudience;
+use Revenexx\Enums\HelpTourChangeSurface;
 
 final class HelpToursTest extends TestCase
 {

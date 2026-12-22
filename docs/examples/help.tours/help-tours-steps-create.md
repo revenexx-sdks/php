@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpTours;
-use Revenexx\Enums\Advance;
-use Revenexx\Enums\Placement;
+use Revenexx\Enums\HelpStepWriteAdvance;
+use Revenexx\Enums\HelpStepWritePlacement;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,10 +18,10 @@ $result = $helpTours->helpToursStepsCreate(
     anchor: '',
     title: [],
     tourId: '',
-    advance: Advance::NEXT(), // optional
+    advance: HelpStepWriteAdvance::NEXT(), // optional
     body: [], // optional
     path: '', // optional
-    placement: Placement::AUTO(), // optional
+    placement: HelpStepWritePlacement::AUTO(), // optional
     position: 1, // optional
     idempotencyKey: '' // optional
 );```

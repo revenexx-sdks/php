@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AudiencesRules;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\AudienceRuleWriteChannel;
+use Revenexx\Enums\AudienceRuleWriteKind;
+use Revenexx\Enums\AudienceRuleWriteMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,10 +17,10 @@ $audiencesRules = new AudiencesRules($client);
 
 $result = $audiencesRules->audiencesRulesCreate(
     audienceId: '',
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: AudienceRuleWriteChannel::EMAIL(), // optional
     field: '', // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: AudienceRuleWriteKind::GROUP(), // optional
+    matchMode: AudienceRuleWriteMatchMode::ALL(), // optional
     negate: true, // optional
     operator: '', // optional
     parentId: '', // optional

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\IntegrationsCreatePackageVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -24,5 +24,5 @@ $result = $integrations->integrationsCreatePackage(
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: IntegrationsCreatePackageVcsTriggerMode::PUSH() // optional
 );```

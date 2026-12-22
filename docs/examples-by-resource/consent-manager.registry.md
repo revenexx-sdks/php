@@ -91,7 +91,7 @@ Declare a cookie under a vendor
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\ConsentManagerCookiesListKind;
+use Revenexx\Enums\CookieCreateRequestKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -105,14 +105,13 @@ $result = $consentManagerRegistry->consentManagerCookiesCreate(
     name: '_ga',
     vendorId: '',
     createdAt: '', // optional
-    description: null, // optional
     duration: [
         'de' => '2 Jahre',
         'en' => '2 years'
     ], // optional
     host: 'first-party', // optional
     id: '', // optional
-    kind: ConsentManagerCookiesListKind::COOKIE(), // optional
+    kind: CookieCreateRequestKind::COOKIE(), // optional
     position: 1, // optional
     updatedAt: '', // optional
     idempotencyKey: '' // optional
@@ -172,7 +171,7 @@ Edit a cookie
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\ConsentManagerCookiesListKind;
+use Revenexx\Enums\CookieUpdateRequestKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -185,14 +184,13 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 $result = $consentManagerRegistry->consentManagerCookiesUpdate(
     id: '',
     createdAt: '', // optional
-    description: null, // optional
     duration: [
         'de' => '2 Jahre',
         'en' => '2 years'
     ], // optional
     host: 'first-party', // optional
     idBody: '', // optional
-    kind: ConsentManagerCookiesListKind::COOKIE(), // optional
+    kind: CookieUpdateRequestKind::COOKIE(), // optional
     name: '_ga', // optional
     position: 1, // optional
     updatedAt: '', // optional
@@ -232,7 +230,7 @@ List the purposes and their legal basis
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\LegalBasis;
+use Revenexx\Enums\ConsentManagerPurposesListLegalBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -245,7 +243,7 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 $result = $consentManagerRegistry->consentManagerPurposesList(
     id: '', // optional
     code: 'statistics', // optional
-    legalBasis: LegalBasis::CONSENT(), // optional
+    legalBasis: ConsentManagerPurposesListLegalBasis::CONSENT(), // optional
     position: 1, // optional
     isActive: true, // optional
     isSystem: true, // optional
@@ -265,8 +263,8 @@ Add a purpose
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\LegalBasis;
-use Revenexx\Enums\GoogleSignals;
+use Revenexx\Enums\PurposeCreateRequestLegalBasis;
+use Revenexx\Enums\PurposeCreateRequestGoogleSignals;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -278,14 +276,13 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 
 $result = $consentManagerRegistry->consentManagerPurposesCreate(
     code: 'statistics',
-    legalBasis: LegalBasis::CONSENT(),
+    legalBasis: PurposeCreateRequestLegalBasis::CONSENT(),
     name: [
         'de' => 'Statistik',
         'en' => 'Statistics'
     ],
     createdAt: '', // optional
-    description: null, // optional
-    googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
+    googleSignals: [PurposeCreateRequestGoogleSignals::ANALYTICSSTORAGE()], // optional
     id: '', // optional
     isActive: true, // optional
     position: 1, // optional
@@ -347,8 +344,8 @@ Edit a purpose; its code is fixed
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\GoogleSignals;
-use Revenexx\Enums\LegalBasis;
+use Revenexx\Enums\PurposeUpdateRequestGoogleSignals;
+use Revenexx\Enums\PurposeUpdateRequestLegalBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -362,11 +359,10 @@ $result = $consentManagerRegistry->consentManagerPurposesUpdate(
     id: '',
     code: 'statistics', // optional
     createdAt: '', // optional
-    description: null, // optional
-    googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
+    googleSignals: [PurposeUpdateRequestGoogleSignals::ANALYTICSSTORAGE()], // optional
     idBody: '', // optional
     isActive: true, // optional
-    legalBasis: LegalBasis::CONSENT(), // optional
+    legalBasis: PurposeUpdateRequestLegalBasis::CONSENT(), // optional
     name: [
         'de' => 'Statistik',
         'en' => 'Statistics'
@@ -385,7 +381,7 @@ List the vendors, flagged when the catalogue is newer
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\LegalBasisOverride;
+use Revenexx\Enums\ConsentManagerVendorsListLegalBasisOverride;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -409,7 +405,7 @@ $result = $consentManagerRegistry->consentManagerVendorsList(
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
     registryKey: 'googleAnalytics', // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
-    legalBasisOverride: LegalBasisOverride::CONSENT(), // optional
+    legalBasisOverride: ConsentManagerVendorsListLegalBasisOverride::CONSENT(), // optional
     catalogKey: 'google-analytics', // optional
     catalogVersion: '2026.10.1', // optional
     position: 1, // optional
@@ -430,7 +426,7 @@ Declare a vendor
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\LegalBasisOverride;
+use Revenexx\Enums\VendorCreateRequestLegalBasisOverride;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -453,14 +449,13 @@ $result = $consentManagerRegistry->consentManagerVendorsCreate(
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
-    description: null, // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
     hosts: [
         'www.google-analytics.com'
     ], // optional
     id: '', // optional
     isActive: true, // optional
-    legalBasisOverride: LegalBasisOverride::LEGITIMATEINTEREST(), // optional
+    legalBasisOverride: VendorCreateRequestLegalBasisOverride::LEGITIMATEINTEREST(), // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
     position: 1, // optional
     privacyPolicyUrl: 'https://policies.google.com/privacy', // optional
@@ -468,7 +463,6 @@ $result = $consentManagerRegistry->consentManagerVendorsCreate(
         'statistics'
     ], // optional
     registryKey: 'googleAnalytics', // optional
-    retentionNote: null, // optional
     thirdCountryTransfer: true, // optional
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
     updatedAt: '', // optional
@@ -529,7 +523,7 @@ Edit a vendor; its code is fixed
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\LegalBasisOverride;
+use Revenexx\Enums\VendorUpdateRequestLegalBasisOverride;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -552,14 +546,13 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
     company: 'Google Ireland Limited', // optional
     country: 'IE', // optional
     createdAt: '', // optional
-    description: null, // optional
     dpaUrl: 'https://business.safety.google/adsprocessorterms/', // optional
     hosts: [
         'www.google-analytics.com'
     ], // optional
     idBody: '', // optional
     isActive: true, // optional
-    legalBasisOverride: LegalBasisOverride::LEGITIMATEINTEREST(), // optional
+    legalBasisOverride: VendorUpdateRequestLegalBasisOverride::LEGITIMATEINTEREST(), // optional
     logo: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4=', // optional
     name: 'Google Analytics 4', // optional
     position: 1, // optional
@@ -568,7 +561,6 @@ $result = $consentManagerRegistry->consentManagerVendorsUpdate(
         'statistics'
     ], // optional
     registryKey: 'googleAnalytics', // optional
-    retentionNote: null, // optional
     thirdCountryTransfer: true, // optional
     transferBasis: 'EU-US Data Privacy Framework; standard contractual clauses', // optional
     updatedAt: '', // optional

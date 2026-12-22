@@ -9,7 +9,7 @@ List own features
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsCustomFeatures;
-use Revenexx\Enums\DataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesListDataType;
 use Revenexx\Enums\ClassificationsCustomFeaturesListOrigin;
 
 $client = (new Client())
@@ -25,7 +25,7 @@ $result = $classificationsCustomFeatures->classificationsCustomFeaturesList(
     system: '', // optional
     classCode: '', // optional
     code: '', // optional
-    dataType: DataType::SELECT(), // optional
+    dataType: ClassificationsCustomFeaturesListDataType::SELECT(), // optional
     unit: '', // optional
     unitSymbol: '', // optional
     origin: ClassificationsCustomFeaturesListOrigin::OWN(), // optional
@@ -46,7 +46,7 @@ Add an own feature to a class
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsCustomFeatures;
-use Revenexx\Enums\DataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesCreateDataType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -61,7 +61,7 @@ $result = $classificationsCustomFeatures->classificationsCustomFeaturesCreate(
     code: 'X-FINISH',
     system: 'ETIM',
     allowedValues: [], // optional
-    dataType: DataType::SELECT(), // optional
+    dataType: ClassificationsCustomFeaturesCreateDataType::SELECT(), // optional
     labels: [
         'de' => 'Leuchte',
         'en' => 'Luminaire'
@@ -148,7 +148,7 @@ Change an own feature
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsCustomFeatures;
-use Revenexx\Enums\DataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesUpdateDataType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -161,7 +161,7 @@ $classificationsCustomFeatures = new ClassificationsCustomFeatures($client);
 $result = $classificationsCustomFeatures->classificationsCustomFeaturesUpdate(
     id: '',
     allowedValues: [], // optional
-    dataType: DataType::SELECT(), // optional
+    dataType: ClassificationsCustomFeaturesUpdateDataType::SELECT(), // optional
     labels: [
         'de' => 'Leuchte',
         'en' => 'Luminaire'

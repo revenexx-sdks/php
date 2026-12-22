@@ -7,7 +7,7 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\DocumentsListSource;
-use Revenexx\Enums\Visibility;
+use Revenexx\Enums\DocumentsListVisibility;
 use Revenexx\Enums\DocumentTrashedMode;
 use Revenexx\Enums\DocumentSource;
 use Revenexx\Enums\DocumentVisibility;

@@ -6,8 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Slot;
-use Revenexx\Enums\Entity;
+use Revenexx\Enums\CompanySlot;
+use Revenexx\Enums\CompanyListRevisionsEntity;
 
 final class CompanyTest extends TestCase
 {
@@ -133,7 +133,7 @@ final class CompanyTest extends TestCase
 
         $response = $this->company->companyDeleteBrandAsset(
             "",
-            Slot::LOGOLIGHT(),
+            CompanySlot::LOGOLIGHT(),
             ""
         );
 
@@ -151,7 +151,7 @@ final class CompanyTest extends TestCase
 
         $response = $this->company->companyPutBrandAsset(
             "",
-            Slot::LOGOLIGHT(),
+            CompanySlot::LOGOLIGHT(),
             "",
             ""
         );

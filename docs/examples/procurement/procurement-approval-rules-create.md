@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\Condition;
-use Revenexx\Enums\Effect;
-use Revenexx\Enums\ApproverType;
+use Revenexx\Enums\ApprovalRuleCreateRequestCondition;
+use Revenexx\Enums\ApprovalRuleCreateRequestEffect;
+use Revenexx\Enums\ApprovalRuleCreateRequestApproverType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,13 +16,13 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementApprovalRulesCreate(
-    condition: Condition::ALWAYS(),
-    effect: Effect::PENDINGORDER(),
+    condition: ApprovalRuleCreateRequestCondition::ALWAYS(),
+    effect: ApprovalRuleCreateRequestEffect::PENDINGORDER(),
     name: '',
     active: true, // optional
     approverContactId: '', // optional
     approverRole: '', // optional
-    approverType: ApproverType::CONTACT(), // optional
+    approverType: ApprovalRuleCreateRequestApproverType::CONTACT(), // optional
     conditionParameters: [], // optional
     costCenterId: '', // optional
     effectParameters: [], // optional

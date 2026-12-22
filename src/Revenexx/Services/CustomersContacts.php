@@ -7,15 +7,15 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\CustomersContactsListStatus;
-use Revenexx\Enums\ShopAccess;
+use Revenexx\Enums\CustomersContactsListShopAccess;
 use Revenexx\Enums\OrderApprovalMode;
 use Revenexx\Enums\RegistrationStatus;
 use Revenexx\Enums\LeadSource;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\CustomersContactsCreateRegistrationStatus;
+use Revenexx\Enums\ContactCreateRequestRegistrationStatus;
 use Revenexx\Enums\ContactStatus;
 use Revenexx\Enums\ContactActivityKind;
-use Revenexx\Enums\Reason;
+use Revenexx\Enums\ContactRevokeAccessRequestReason;
 
 class CustomersContacts extends Service
 {
@@ -214,7 +214,7 @@ class CustomersContacts extends Service
      * @param ?string $salutation
      * @param ?string $role
      * @param ?CustomersContactsListStatus $status
-     * @param ?ShopAccess $shopAccess
+     * @param ?CustomersContactsListShopAccess $shopAccess
      * @param ?string $invitedAt
      * @param ?string $accessBlockedReason
      * @param ?OrderApprovalMode $orderApprovalMode
@@ -251,7 +251,7 @@ class CustomersContacts extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsList(?string $id = null, ?string $organizationId = null, ?string $email = null, ?string $username = null, ?string $firstName = null, ?string $lastName = null, ?string $phone = null, ?string $jobTitle = null, ?string $salutation = null, ?string $role = null, ?CustomersContactsListStatus $status = null, ?ShopAccess $shopAccess = null, ?string $invitedAt = null, ?string $accessBlockedReason = null, ?OrderApprovalMode $orderApprovalMode = null, ?float $orderApprovalLimit = null, ?RegistrationStatus $registrationStatus = null, ?string $registrationDecidedAt = null, ?string $registrationDecidedBy = null, ?string $registrationReason = null, ?string $locale = null, ?bool $consentMarketing = null, ?string $lifecycleStage = null, ?string $lifecycleChangedAt = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $ownerId = null, ?int $leadScore = null, ?string $consentMarketingSyncedAt = null, ?bool $isPrimary = null, ?string $externalUserId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function customersContactsList(?string $id = null, ?string $organizationId = null, ?string $email = null, ?string $username = null, ?string $firstName = null, ?string $lastName = null, ?string $phone = null, ?string $jobTitle = null, ?string $salutation = null, ?string $role = null, ?CustomersContactsListStatus $status = null, ?CustomersContactsListShopAccess $shopAccess = null, ?string $invitedAt = null, ?string $accessBlockedReason = null, ?OrderApprovalMode $orderApprovalMode = null, ?float $orderApprovalLimit = null, ?RegistrationStatus $registrationStatus = null, ?string $registrationDecidedAt = null, ?string $registrationDecidedBy = null, ?string $registrationReason = null, ?string $locale = null, ?bool $consentMarketing = null, ?string $lifecycleStage = null, ?string $lifecycleChangedAt = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $ownerId = null, ?int $leadScore = null, ?string $consentMarketingSyncedAt = null, ?bool $isPrimary = null, ?string $externalUserId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -440,25 +440,25 @@ class CustomersContacts extends Service
      *
      * @param string $email
      * @param ?string $createdAt
-     * @param ?string $externalId
-     * @param ?string $firstName
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param string|\Revenexx\Omitted|null $firstName
      * @param ?bool $isPrimary
-     * @param ?string $jobTitle
-     * @param ?string $lastName
-     * @param ?string $locale
-     * @param ?float $orderApprovalLimit
+     * @param string|\Revenexx\Omitted|null $jobTitle
+     * @param string|\Revenexx\Omitted|null $lastName
+     * @param string|\Revenexx\Omitted|null $locale
+     * @param float|\Revenexx\Omitted|null $orderApprovalLimit
      * @param ?OrderApprovalMode $orderApprovalMode
-     * @param ?string $organizationId
-     * @param ?string $phone
-     * @param ?CustomersContactsCreateRegistrationStatus $registrationStatus
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param ?ContactCreateRequestRegistrationStatus $registrationStatus
      * @param ?string $role
-     * @param ?string $salutation
+     * @param string|\Revenexx\Omitted|null $salutation
      * @param ?ContactStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsCreate(string $email, ?string $createdAt = null, ?string $externalId = null, ?string $firstName = null, ?bool $isPrimary = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?float $orderApprovalLimit = null, ?OrderApprovalMode $orderApprovalMode = null, ?string $organizationId = null, ?string $phone = null, ?CustomersContactsCreateRegistrationStatus $registrationStatus = null, ?string $role = null, ?string $salutation = null, ?ContactStatus $status = null, ?string $idempotencyKey = null): array
+    public function customersContactsCreate(string $email, ?string $createdAt = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $firstName = \Revenexx\Omitted::Value, ?bool $isPrimary = null, string|\Revenexx\Omitted|null $jobTitle = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $lastName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $orderApprovalLimit = \Revenexx\Omitted::Value, ?OrderApprovalMode $orderApprovalMode = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, ?ContactCreateRequestRegistrationStatus $registrationStatus = null, ?string $role = null, string|\Revenexx\Omitted|null $salutation = \Revenexx\Omitted::Value, ?ContactStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -469,37 +469,49 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
         $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['first_name'] = $firstName;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($firstName !== \Revenexx\Omitted::Value) {
+            $apiParams['first_name'] = $firstName;
+        }
         if (!is_null($isPrimary)) {
             $apiParams['is_primary'] = $isPrimary;
         }
-        $apiParams['job_title'] = $jobTitle;
-        $apiParams['last_name'] = $lastName;
-        $apiParams['locale'] = $locale;
-        $apiParams['order_approval_limit'] = $orderApprovalLimit;
-
+        if ($jobTitle !== \Revenexx\Omitted::Value) {
+            $apiParams['job_title'] = $jobTitle;
+        }
+        if ($lastName !== \Revenexx\Omitted::Value) {
+            $apiParams['last_name'] = $lastName;
+        }
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
+        if ($orderApprovalLimit !== \Revenexx\Omitted::Value) {
+            $apiParams['order_approval_limit'] = $orderApprovalLimit;
+        }
         if (!is_null($orderApprovalMode)) {
             $apiParams['order_approval_mode'] = $orderApprovalMode;
         }
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['phone'] = $phone;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
         if (!is_null($registrationStatus)) {
             $apiParams['registration_status'] = $registrationStatus;
         }
-
         if (!is_null($role)) {
             $apiParams['role'] = $role;
         }
-        $apiParams['salutation'] = $salutation;
-
+        if ($salutation !== \Revenexx\Omitted::Value) {
+            $apiParams['salutation'] = $salutation;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -582,17 +594,17 @@ class CustomersContacts extends Service
      *
      * @param string $contactId
      * @param string $subject
-     * @param ?string $actor
-     * @param ?string $assignee
-     * @param ?string $dueAt
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $dueAt
      * @param ?ContactActivityKind $kind
-     * @param ?string $note
-     * @param ?string $occurredAt
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $occurredAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsEventsCreate(string $contactId, string $subject, ?string $actor = null, ?string $assignee = null, ?string $dueAt = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null, ?string $idempotencyKey = null): array
+    public function customersContactsEventsCreate(string $contactId, string $subject, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, ?ContactActivityKind $kind = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $occurredAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -603,15 +615,24 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
-        $apiParams['assignee'] = $assignee;
-        $apiParams['due_at'] = $dueAt;
-
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['note'] = $note;
-        $apiParams['occurred_at'] = $occurredAt;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($occurredAt !== \Revenexx\Omitted::Value) {
+            $apiParams['occurred_at'] = $occurredAt;
+        }
         $apiParams['subject'] = $subject;
 
         $apiHeaders = [];
@@ -654,12 +675,12 @@ class CustomersContacts extends Service
      * invitation is for.
      *
      * @param string $contactId
-     * @param ?string $createdBy
+     * @param string|\Revenexx\Omitted|null $createdBy
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsIdentity(string $contactId, ?string $createdBy = null, ?string $idempotencyKey = null): array
+    public function customersContactsIdentity(string $contactId, string|\Revenexx\Omitted|null $createdBy = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -670,7 +691,9 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['created_by'] = $createdBy;
+        if ($createdBy !== \Revenexx\Omitted::Value) {
+            $apiParams['created_by'] = $createdBy;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -704,13 +727,13 @@ class CustomersContacts extends Service
      * the only message the person gets.
      *
      * @param string $contactId
-     * @param ?string $invitedBy
+     * @param string|\Revenexx\Omitted|null $invitedBy
      * @param ?string $url
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsInvite(string $contactId, ?string $invitedBy = null, ?string $url = null, ?string $idempotencyKey = null): array
+    public function customersContactsInvite(string $contactId, string|\Revenexx\Omitted|null $invitedBy = \Revenexx\Omitted::Value, ?string $url = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -721,8 +744,9 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['invited_by'] = $invitedBy;
-
+        if ($invitedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['invited_by'] = $invitedBy;
+        }
         if (!is_null($url)) {
             $apiParams['url'] = $url;
         }
@@ -796,12 +820,12 @@ class CustomersContacts extends Service
      * safe. Writes a contact_events row named 'registration.approved'.
      *
      * @param string $contactId
-     * @param ?string $decidedBy
+     * @param string|\Revenexx\Omitted|null $decidedBy
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRegistrationsApprove(string $contactId, ?string $decidedBy = null, ?string $idempotencyKey = null): array
+    public function customersRegistrationsApprove(string $contactId, string|\Revenexx\Omitted|null $decidedBy = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -812,7 +836,9 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['decided_by'] = $decidedBy;
+        if ($decidedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['decided_by'] = $decidedBy;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -846,12 +872,12 @@ class CustomersContacts extends Service
      *
      * @param string $contactId
      * @param string $reason
-     * @param ?string $decidedBy
+     * @param string|\Revenexx\Omitted|null $decidedBy
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersRegistrationsReject(string $contactId, string $reason, ?string $decidedBy = null, ?string $idempotencyKey = null): array
+    public function customersRegistrationsReject(string $contactId, string $reason, string|\Revenexx\Omitted|null $decidedBy = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -862,7 +888,9 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['decided_by'] = $decidedBy;
+        if ($decidedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['decided_by'] = $decidedBy;
+        }
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
@@ -908,7 +936,6 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($url)) {
             $apiParams['url'] = $url;
         }
@@ -940,12 +967,12 @@ class CustomersContacts extends Service
      * whose login stays off until approval.
      *
      * @param string $contactId
-     * @param ?string $actor
+     * @param string|\Revenexx\Omitted|null $actor
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsRestoreAccess(string $contactId, ?string $actor = null, ?string $idempotencyKey = null): array
+    public function customersContactsRestoreAccess(string $contactId, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -956,7 +983,9 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -986,14 +1015,14 @@ class CustomersContacts extends Service
      * the history stay.
      *
      * @param string $contactId
-     * @param Reason $reason
-     * @param ?string $actor
-     * @param ?string $note
+     * @param ContactRevokeAccessRequestReason $reason
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsRevokeAccess(string $contactId, Reason $reason, ?string $actor = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function customersContactsRevokeAccess(string $contactId, ContactRevokeAccessRequestReason $reason, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -1004,8 +1033,12 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
-        $apiParams['note'] = $note;
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
@@ -1149,24 +1182,24 @@ class CustomersContacts extends Service
      *
      * @param string $id
      * @param ?string $email
-     * @param ?string $externalId
-     * @param ?string $firstName
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param string|\Revenexx\Omitted|null $firstName
      * @param ?bool $isPrimary
-     * @param ?string $jobTitle
-     * @param ?string $lastName
-     * @param ?string $locale
-     * @param ?float $orderApprovalLimit
+     * @param string|\Revenexx\Omitted|null $jobTitle
+     * @param string|\Revenexx\Omitted|null $lastName
+     * @param string|\Revenexx\Omitted|null $locale
+     * @param float|\Revenexx\Omitted|null $orderApprovalLimit
      * @param ?OrderApprovalMode $orderApprovalMode
-     * @param ?string $organizationId
-     * @param ?string $phone
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $phone
      * @param ?string $role
-     * @param ?string $salutation
+     * @param string|\Revenexx\Omitted|null $salutation
      * @param ?ContactStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsUpdate(string $id, ?string $email = null, ?string $externalId = null, ?string $firstName = null, ?bool $isPrimary = null, ?string $jobTitle = null, ?string $lastName = null, ?string $locale = null, ?float $orderApprovalLimit = null, ?OrderApprovalMode $orderApprovalMode = null, ?string $organizationId = null, ?string $phone = null, ?string $role = null, ?string $salutation = null, ?ContactStatus $status = null, ?string $idempotencyKey = null): array
+    public function customersContactsUpdate(string $id, ?string $email = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $firstName = \Revenexx\Omitted::Value, ?bool $isPrimary = null, string|\Revenexx\Omitted|null $jobTitle = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $lastName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $orderApprovalLimit = \Revenexx\Omitted::Value, ?OrderApprovalMode $orderApprovalMode = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, ?string $role = null, string|\Revenexx\Omitted|null $salutation = \Revenexx\Omitted::Value, ?ContactStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1177,32 +1210,45 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($email)) {
             $apiParams['email'] = $email;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['first_name'] = $firstName;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($firstName !== \Revenexx\Omitted::Value) {
+            $apiParams['first_name'] = $firstName;
+        }
         if (!is_null($isPrimary)) {
             $apiParams['is_primary'] = $isPrimary;
         }
-        $apiParams['job_title'] = $jobTitle;
-        $apiParams['last_name'] = $lastName;
-        $apiParams['locale'] = $locale;
-        $apiParams['order_approval_limit'] = $orderApprovalLimit;
-
+        if ($jobTitle !== \Revenexx\Omitted::Value) {
+            $apiParams['job_title'] = $jobTitle;
+        }
+        if ($lastName !== \Revenexx\Omitted::Value) {
+            $apiParams['last_name'] = $lastName;
+        }
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
+        if ($orderApprovalLimit !== \Revenexx\Omitted::Value) {
+            $apiParams['order_approval_limit'] = $orderApprovalLimit;
+        }
         if (!is_null($orderApprovalMode)) {
             $apiParams['order_approval_mode'] = $orderApprovalMode;
         }
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['phone'] = $phone;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
         if (!is_null($role)) {
             $apiParams['role'] = $role;
         }
-        $apiParams['salutation'] = $salutation;
-
+        if ($salutation !== \Revenexx\Omitted::Value) {
+            $apiParams['salutation'] = $salutation;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -1417,18 +1463,18 @@ class CustomersContacts extends Service
      *
      * @param string $organizationId
      * @param string $subject
-     * @param ?string $actor
-     * @param ?string $assignee
-     * @param ?string $contactId
-     * @param ?string $dueAt
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $dueAt
      * @param ?ContactActivityKind $kind
-     * @param ?string $note
-     * @param ?string $occurredAt
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $occurredAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsEventsCreate(string $organizationId, string $subject, ?string $actor = null, ?string $assignee = null, ?string $contactId = null, ?string $dueAt = null, ?ContactActivityKind $kind = null, ?string $note = null, ?string $occurredAt = null, ?string $idempotencyKey = null): array
+    public function customersOrganizationsEventsCreate(string $organizationId, string $subject, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, ?ContactActivityKind $kind = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $occurredAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{organization_id}'],
@@ -1439,16 +1485,27 @@ class CustomersContacts extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
-        $apiParams['assignee'] = $assignee;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['due_at'] = $dueAt;
-
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['note'] = $note;
-        $apiParams['occurred_at'] = $occurredAt;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($occurredAt !== \Revenexx\Omitted::Value) {
+            $apiParams['occurred_at'] = $occurredAt;
+        }
         $apiParams['subject'] = $subject;
 
         $apiHeaders = [];

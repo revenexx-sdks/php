@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpMy;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $helpMy = new HelpMy($client);
 
 $result = $helpMy->helpMySearch(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpSurface::SHOP(), // optional
     lang: '', // optional
     q: '' // optional
 );```

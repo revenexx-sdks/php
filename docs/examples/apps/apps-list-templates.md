@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Runtimes;
-use Revenexx\Enums\UseCases;
+use Revenexx\Enums\AppsListTemplatesRuntimes;
+use Revenexx\Enums\AppsListTemplatesUseCases;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,8 +15,8 @@ $client = (new Client())
 $apps = new Apps($client);
 
 $result = $apps->appsListTemplates(
-    runtimes: [Runtimes::NODE18_0()], // optional
-    useCases: [UseCases::STARTER()], // optional
+    runtimes: [AppsListTemplatesRuntimes::NODE18_0()], // optional
+    useCases: [AppsListTemplatesUseCases::STARTER()], // optional
     limit: 1, // optional
     offset: 1, // optional
     total: true // optional

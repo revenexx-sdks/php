@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerTriggersCreateKind;
+use Revenexx\Enums\TagManagerTriggerInputKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,7 +17,7 @@ $result = $tagManagerTags->tagManagerTriggersCreate(
     code: '', // optional
     conditions: [], // optional
     eventName: '', // optional
-    kind: TagManagerTriggersCreateKind::PAGEVIEW(), // optional
+    kind: TagManagerTriggerInputKind::PAGEVIEW(), // optional
     name: '', // optional
     idempotencyKey: '' // optional
 );```

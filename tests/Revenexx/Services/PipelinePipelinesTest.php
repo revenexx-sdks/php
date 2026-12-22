@@ -6,8 +6,10 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ValueBasis;
-use Revenexx\Enums\WonRule;
+use Revenexx\Enums\PipelineCreateValueBasis;
+use Revenexx\Enums\PipelineCreateWonRule;
+use Revenexx\Enums\PipelineUpdateValueBasis;
+use Revenexx\Enums\PipelineUpdateWonRule;
 
 final class PipelinePipelinesTest extends TestCase
 {

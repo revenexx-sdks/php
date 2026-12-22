@@ -7,10 +7,14 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\AbWinnerRule;
-use Revenexx\Enums\Starter;
-use Revenexx\Enums\TimezoneMode;
-use Revenexx\Enums\Device;
+use Revenexx\Enums\MailingWriteAbWinnerRule;
+use Revenexx\Enums\MailingWriteStarter;
+use Revenexx\Enums\MailingWriteTimezoneMode;
+use Revenexx\Enums\MailingPatchAbWinnerRule;
+use Revenexx\Enums\MailingPatchStarter;
+use Revenexx\Enums\MailingPatchTimezoneMode;
+use Revenexx\Enums\MailingPreviewRequestDevice;
+use Revenexx\Enums\MailingScheduleRequestTimezoneMode;
 
 final class MailingsTest extends TestCase
 {

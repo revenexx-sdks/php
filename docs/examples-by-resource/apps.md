@@ -33,9 +33,9 @@ Create app
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Runtime;
-use Revenexx\Enums\Scopes;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\AppsCreateRuntime;
+use Revenexx\Enums\AppsCreateScopes;
+use Revenexx\Enums\AppsCreateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -48,7 +48,7 @@ $apps = new Apps($client);
 $result = $apps->appsCreate(
     functionId: '',
     name: '',
-    runtime: Runtime::NODE18_0(),
+    runtime: AppsCreateRuntime::NODE18_0(),
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional
@@ -63,11 +63,11 @@ $result = $apps->appsCreate(
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     schedule: '0 3 * * *', // optional
-    scopes: [Scopes::SESSIONSWRITE()], // optional
+    scopes: [AppsCreateScopes::SESSIONSWRITE()], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: AppsCreateVcsTriggerMode::PUSH() // optional
 );```
 
 ## apps-list-marketplace
@@ -192,8 +192,8 @@ List app templates
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Runtimes;
-use Revenexx\Enums\UseCases;
+use Revenexx\Enums\AppsListTemplatesRuntimes;
+use Revenexx\Enums\AppsListTemplatesUseCases;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -204,8 +204,8 @@ $client = (new Client())
 $apps = new Apps($client);
 
 $result = $apps->appsListTemplates(
-    runtimes: [Runtimes::NODE18_0()], // optional
-    useCases: [UseCases::STARTER()], // optional
+    runtimes: [AppsListTemplatesRuntimes::NODE18_0()], // optional
+    useCases: [AppsListTemplatesUseCases::STARTER()], // optional
     limit: 1, // optional
     offset: 1, // optional
     total: true // optional
@@ -242,7 +242,7 @@ List apps usage
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Range;
+use Revenexx\Enums\AppsRange;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -253,7 +253,7 @@ $client = (new Client())
 $apps = new Apps($client);
 
 $result = $apps->appsListUsage(
-    range: Range::_24H() // optional
+    range: AppsRange::_24H() // optional
 );```
 
 ## apps-delete
@@ -309,9 +309,9 @@ Update app
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Runtime;
-use Revenexx\Enums\Scopes;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\AppsUpdateRuntime;
+use Revenexx\Enums\AppsUpdateScopes;
+use Revenexx\Enums\AppsUpdateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -337,13 +337,13 @@ $result = $apps->appsUpdate(
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    runtime: Runtime::NODE18_0(), // optional
+    runtime: AppsUpdateRuntime::NODE18_0(), // optional
     schedule: '0 3 * * *', // optional
-    scopes: [Scopes::SESSIONSWRITE()], // optional
+    scopes: [AppsUpdateScopes::SESSIONSWRITE()], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: AppsUpdateVcsTriggerMode::PUSH() // optional
 );```
 
 ## apps-update-deployment
@@ -404,7 +404,7 @@ Create app deployment
 use Revenexx\Client;
 use Revenexx\InputFile;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\AppsCreateDeploymentReleaseMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -420,7 +420,7 @@ $result = $apps->appsCreateDeployment(
     code: InputFile::withPath('file.png'),
     commands: '', // optional
     entrypoint: '', // optional
-    releaseMode: ReleaseMode::DEPLOY() // optional
+    releaseMode: AppsCreateDeploymentReleaseMode::DEPLOY() // optional
 );```
 
 ## apps-create-duplicate-deployment
@@ -456,7 +456,7 @@ Create app template deployment
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Type;
+use Revenexx\Enums\AppsCreateTemplateDeploymentType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -472,7 +472,7 @@ $result = $apps->appsCreateTemplateDeployment(
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: Type::COMMIT(),
+    type: AppsCreateTemplateDeploymentType::COMMIT(),
     activate: true // optional
 );```
 
@@ -629,7 +629,7 @@ Create app execution
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Method;
+use Revenexx\Enums\AppsCreateExecutionMethod;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -644,7 +644,7 @@ $result = $apps->appsCreateExecution(
     async: true, // optional
     body: '', // optional
     headers: [], // optional
-    method: Method::GET(), // optional
+    method: AppsCreateExecutionMethod::GET(), // optional
     path: '/', // optional
     scheduledAt: '' // optional
 );```
@@ -816,7 +816,7 @@ Get app usage
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Range;
+use Revenexx\Enums\AppsRange;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -828,7 +828,7 @@ $apps = new Apps($client);
 
 $result = $apps->appsGetUsage(
     functionId: '',
-    range: Range::_24H() // optional
+    range: AppsRange::_24H() // optional
 );```
 
 ## apps-list-variables

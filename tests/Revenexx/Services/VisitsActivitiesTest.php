@@ -8,6 +8,7 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\VisitsActivitiesListOrder;
 use Revenexx\Enums\VisitsActivitiesListKind;
+use Revenexx\Enums\ActivityCreateKind;
 
 final class VisitsActivitiesTest extends TestCase
 {
@@ -49,7 +50,7 @@ final class VisitsActivitiesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->visitsActivities->visitsActivitiesCreate(
-            VisitsActivitiesListKind::NOTE(),
+            ActivityCreateKind::NOTE(),
             "",
             ""
         );

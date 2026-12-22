@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ShippingValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingServiceLevelCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $shippingValueLists->shippingServiceLevelsCreate(
         'en' => 'Night courier'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ShippingServiceLevelCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

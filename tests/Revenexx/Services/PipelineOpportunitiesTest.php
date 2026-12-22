@@ -8,7 +8,7 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\PipelineOpportunitiesListOrder;
 use Revenexx\Enums\PipelineOpportunitiesListStatus;
-use Revenexx\Enums\Queue;
+use Revenexx\Enums\PipelineOpportunitiesListQueue;
 
 final class PipelineOpportunitiesTest extends TestCase
 {

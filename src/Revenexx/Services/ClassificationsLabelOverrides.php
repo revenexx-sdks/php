@@ -6,7 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ClassificationsHiddenListKind;
+use Revenexx\Enums\ClassificationsLabelOverridesListKind;
+use Revenexx\Enums\ClassificationsLabelOverridesCreateKind;
 
 class ClassificationsLabelOverrides extends Service
 {
@@ -21,7 +22,7 @@ class ClassificationsLabelOverrides extends Service
      *
      * @param ?string $id
      * @param ?string $system
-     * @param ?ClassificationsHiddenListKind $kind
+     * @param ?ClassificationsLabelOverridesListKind $kind
      * @param ?string $code
      * @param ?string $note
      * @param ?string $createdAt
@@ -32,7 +33,7 @@ class ClassificationsLabelOverrides extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsLabelOverridesList(?string $id = null, ?string $system = null, ?ClassificationsHiddenListKind $kind = null, ?string $code = null, ?string $note = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function classificationsLabelOverridesList(?string $id = null, ?string $system = null, ?ClassificationsLabelOverridesListKind $kind = null, ?string $code = null, ?string $note = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -98,15 +99,15 @@ class ClassificationsLabelOverrides extends Service
      * standard: a label for a code the release does not hold changes no answer.
      *
      * @param string $code
-     * @param ClassificationsHiddenListKind $kind
+     * @param ClassificationsLabelOverridesCreateKind $kind
      * @param array $labels
      * @param string $system
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsLabelOverridesCreate(string $code, ClassificationsHiddenListKind $kind, array $labels, string $system, ?string $note = null, ?string $idempotencyKey = null): array
+    public function classificationsLabelOverridesCreate(string $code, ClassificationsLabelOverridesCreateKind $kind, array $labels, string $system, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -120,7 +121,9 @@ class ClassificationsLabelOverrides extends Service
         $apiParams['code'] = $code;
         $apiParams['kind'] = $kind;
         $apiParams['labels'] = $labels;
-        $apiParams['note'] = $note;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['system'] = $system;
 
         $apiHeaders = [];
@@ -227,12 +230,12 @@ class ClassificationsLabelOverrides extends Service
      *
      * @param string $id
      * @param ?array $labels
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsLabelOverridesUpdate(string $id, ?array $labels = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function classificationsLabelOverridesUpdate(string $id, ?array $labels = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -243,11 +246,12 @@ class ClassificationsLabelOverrides extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-        $apiParams['note'] = $note;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

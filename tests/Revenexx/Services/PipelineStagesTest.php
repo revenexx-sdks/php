@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ReachedBy;
+use Revenexx\Enums\StageCreateReachedBy;
+use Revenexx\Enums\StageUpdateReachedBy;
 
 final class PipelineStagesTest extends TestCase
 {

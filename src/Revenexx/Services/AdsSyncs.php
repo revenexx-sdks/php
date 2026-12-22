@@ -122,14 +122,14 @@ class AdsSyncs extends Service
      * @param string $audienceId
      * @param string $subscriptionType
      * @param ?bool $active
-     * @param ?string $audienceCode
-     * @param ?string $externalAudienceId
+     * @param string|\Revenexx\Omitted|null $audienceCode
+     * @param string|\Revenexx\Omitted|null $externalAudienceId
      * @param ?mixed $metadata
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsSyncsCreate(string $adAccountId, string $audienceId, string $subscriptionType, ?bool $active = null, ?string $audienceCode = null, ?string $externalAudienceId = null, mixed $metadata = null, ?string $idempotencyKey = null): array
+    public function adsSyncsCreate(string $adAccountId, string $audienceId, string $subscriptionType, ?bool $active = null, string|\Revenexx\Omitted|null $audienceCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalAudienceId = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -140,15 +140,17 @@ class AdsSyncs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['ad_account_id'] = $adAccountId;
-        $apiParams['audience_code'] = $audienceCode;
+        if ($audienceCode !== \Revenexx\Omitted::Value) {
+            $apiParams['audience_code'] = $audienceCode;
+        }
         $apiParams['audience_id'] = $audienceId;
-        $apiParams['external_audience_id'] = $externalAudienceId;
-
+        if ($externalAudienceId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_audience_id'] = $externalAudienceId;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
@@ -251,16 +253,16 @@ class AdsSyncs extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $adAccountId
-     * @param ?string $audienceCode
+     * @param string|\Revenexx\Omitted|null $audienceCode
      * @param ?string $audienceId
-     * @param ?string $externalAudienceId
+     * @param string|\Revenexx\Omitted|null $externalAudienceId
      * @param ?mixed $metadata
      * @param ?string $subscriptionType
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsSyncsUpdate(string $id, ?bool $active = null, ?string $adAccountId = null, ?string $audienceCode = null, ?string $audienceId = null, ?string $externalAudienceId = null, mixed $metadata = null, ?string $subscriptionType = null, ?string $idempotencyKey = null): array
+    public function adsSyncsUpdate(string $id, ?bool $active = null, ?string $adAccountId = null, string|\Revenexx\Omitted|null $audienceCode = \Revenexx\Omitted::Value, ?string $audienceId = null, string|\Revenexx\Omitted|null $externalAudienceId = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $subscriptionType = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -271,25 +273,24 @@ class AdsSyncs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($adAccountId)) {
             $apiParams['ad_account_id'] = $adAccountId;
         }
-        $apiParams['audience_code'] = $audienceCode;
-
+        if ($audienceCode !== \Revenexx\Omitted::Value) {
+            $apiParams['audience_code'] = $audienceCode;
+        }
         if (!is_null($audienceId)) {
             $apiParams['audience_id'] = $audienceId;
         }
-        $apiParams['external_audience_id'] = $externalAudienceId;
-
+        if ($externalAudienceId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_audience_id'] = $externalAudienceId;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($subscriptionType)) {
             $apiParams['subscription_type'] = $subscriptionType;
         }
@@ -429,31 +430,24 @@ class AdsSyncs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($error)) {
             $apiParams['error'] = $error;
         }
-
         if (!is_null($externalAudienceId)) {
             $apiParams['external_audience_id'] = $externalAudienceId;
         }
-
         if (!is_null($matchedCount)) {
             $apiParams['matched_count'] = $matchedCount;
         }
-
         if (!is_null($memberCount)) {
             $apiParams['member_count'] = $memberCount;
         }
-
         if (!is_null($ok)) {
             $apiParams['ok'] = $ok;
         }
-
         if (!is_null($skippedCount)) {
             $apiParams['skipped_count'] = $skippedCount;
         }
-
         if (!is_null($uploadedCount)) {
             $apiParams['uploaded_count'] = $uploadedCount;
         }

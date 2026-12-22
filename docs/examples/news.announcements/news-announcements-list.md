@@ -5,7 +5,7 @@ use Revenexx\Client;
 use Revenexx\Services\NewsAnnouncements;
 use Revenexx\Enums\NewsAnnouncementsListState;
 use Revenexx\Enums\NewsAnnouncementsListKind;
-use Revenexx\Enums\Purpose;
+use Revenexx\Enums\NewsAnnouncementsListPurpose;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -20,6 +20,6 @@ $result = $newsAnnouncements->newsAnnouncementsList(
     offset: 1, // optional
     state: NewsAnnouncementsListState::DRAFT(), // optional
     kind: NewsAnnouncementsListKind::ANNOUNCEMENT(), // optional
-    purpose: Purpose::SERVICE(), // optional
+    purpose: NewsAnnouncementsListPurpose::SERVICE(), // optional
     author: '' // optional
 );```

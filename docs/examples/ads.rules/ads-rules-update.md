@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AdsRules;
-use Revenexx\Enums\Event;
-use Revenexx\Enums\ValueSource;
+use Revenexx\Enums\ConversionRulePatchEvent;
+use Revenexx\Enums\ConversionRulePatchValueSource;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,11 +19,11 @@ $result = $adsRules->adsRulesUpdate(
     active: true, // optional
     adAccountId: '', // optional
     consentPurpose: '', // optional
-    event: Event::ORDERPLACED(), // optional
+    event: ConversionRulePatchEvent::ORDERPLACED(), // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
-    valueSource: ValueSource::ORDERNET(), // optional
+    valueSource: ConversionRulePatchValueSource::ORDERNET(), // optional
     idempotencyKey: '' // optional
 );```

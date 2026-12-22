@@ -7,6 +7,7 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\ClassificationsHiddenListKind;
+use Revenexx\Enums\ClassificationsHiddenCreateKind;
 
 final class ClassificationsHiddenTest extends TestCase
 {
@@ -49,7 +50,7 @@ final class ClassificationsHiddenTest extends TestCase
 
         $response = $this->classificationsHidden->classificationsHiddenCreate(
             "EV000081",
-            ClassificationsHiddenListKind::CLASS_(),
+            ClassificationsHiddenCreateKind::CLASS_(),
             "ETIM"
         );
 

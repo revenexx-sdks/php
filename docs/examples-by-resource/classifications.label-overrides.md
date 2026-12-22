@@ -9,7 +9,7 @@ List own labels
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsLabelOverrides;
-use Revenexx\Enums\ClassificationsHiddenListKind;
+use Revenexx\Enums\ClassificationsLabelOverridesListKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -22,7 +22,7 @@ $classificationsLabelOverrides = new ClassificationsLabelOverrides($client);
 $result = $classificationsLabelOverrides->classificationsLabelOverridesList(
     id: '', // optional
     system: '', // optional
-    kind: ClassificationsHiddenListKind::CLASS_(), // optional
+    kind: ClassificationsLabelOverridesListKind::CLASS_(), // optional
     code: '', // optional
     note: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
@@ -41,7 +41,7 @@ Give a class, feature or value an own label
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsLabelOverrides;
-use Revenexx\Enums\ClassificationsHiddenListKind;
+use Revenexx\Enums\ClassificationsLabelOverridesCreateKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -53,7 +53,7 @@ $classificationsLabelOverrides = new ClassificationsLabelOverrides($client);
 
 $result = $classificationsLabelOverrides->classificationsLabelOverridesCreate(
     code: 'EC000062',
-    kind: ClassificationsHiddenListKind::CLASS_(),
+    kind: ClassificationsLabelOverridesCreateKind::CLASS_(),
     labels: [
         'de' => 'Leuchte',
         'en' => 'Luminaire'

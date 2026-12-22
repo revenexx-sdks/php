@@ -83,15 +83,15 @@ class MailingsVariants extends Service
      * @param string $mailingId
      * @param ?string $label
      * @param ?int $position
-     * @param ?string $previewText
+     * @param string|\Revenexx\Omitted|null $previewText
      * @param ?int $share
-     * @param ?string $subject
-     * @param ?string $templateKey
+     * @param string|\Revenexx\Omitted|null $subject
+     * @param string|\Revenexx\Omitted|null $templateKey
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsVariantsCreate(string $mailingId, ?string $label = null, ?int $position = null, ?string $previewText = null, ?int $share = null, ?string $subject = null, ?string $templateKey = null, ?string $idempotencyKey = null): array
+    public function mailingsVariantsCreate(string $mailingId, ?string $label = null, ?int $position = null, string|\Revenexx\Omitted|null $previewText = \Revenexx\Omitted::Value, ?int $share = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $templateKey = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -102,22 +102,25 @@ class MailingsVariants extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
         $apiParams['mailing_id'] = $mailingId;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['preview_text'] = $previewText;
-
+        if ($previewText !== \Revenexx\Omitted::Value) {
+            $apiParams['preview_text'] = $previewText;
+        }
         if (!is_null($share)) {
             $apiParams['share'] = $share;
         }
-        $apiParams['subject'] = $subject;
-        $apiParams['template_key'] = $templateKey;
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
+        if ($templateKey !== \Revenexx\Omitted::Value) {
+            $apiParams['template_key'] = $templateKey;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -222,15 +225,15 @@ class MailingsVariants extends Service
      * @param string $id
      * @param ?string $label
      * @param ?int $position
-     * @param ?string $previewText
+     * @param string|\Revenexx\Omitted|null $previewText
      * @param ?int $share
-     * @param ?string $subject
-     * @param ?string $templateKey
+     * @param string|\Revenexx\Omitted|null $subject
+     * @param string|\Revenexx\Omitted|null $templateKey
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsVariantsUpdate(string $id, ?string $label = null, ?int $position = null, ?string $previewText = null, ?int $share = null, ?string $subject = null, ?string $templateKey = null, ?string $idempotencyKey = null): array
+    public function mailingsVariantsUpdate(string $id, ?string $label = null, ?int $position = null, string|\Revenexx\Omitted|null $previewText = \Revenexx\Omitted::Value, ?int $share = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $templateKey = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -241,21 +244,24 @@ class MailingsVariants extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['preview_text'] = $previewText;
-
+        if ($previewText !== \Revenexx\Omitted::Value) {
+            $apiParams['preview_text'] = $previewText;
+        }
         if (!is_null($share)) {
             $apiParams['share'] = $share;
         }
-        $apiParams['subject'] = $subject;
-        $apiParams['template_key'] = $templateKey;
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
+        if ($templateKey !== \Revenexx\Omitted::Value) {
+            $apiParams['template_key'] = $templateKey;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -33,9 +33,9 @@ Create a approval rule
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\Condition;
-use Revenexx\Enums\Effect;
-use Revenexx\Enums\ApproverType;
+use Revenexx\Enums\ApprovalRuleCreateRequestCondition;
+use Revenexx\Enums\ApprovalRuleCreateRequestEffect;
+use Revenexx\Enums\ApprovalRuleCreateRequestApproverType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -46,13 +46,13 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementApprovalRulesCreate(
-    condition: Condition::ALWAYS(),
-    effect: Effect::PENDINGORDER(),
+    condition: ApprovalRuleCreateRequestCondition::ALWAYS(),
+    effect: ApprovalRuleCreateRequestEffect::PENDINGORDER(),
     name: '',
     active: true, // optional
     approverContactId: '', // optional
     approverRole: '', // optional
-    approverType: ApproverType::CONTACT(), // optional
+    approverType: ApprovalRuleCreateRequestApproverType::CONTACT(), // optional
     conditionParameters: [], // optional
     costCenterId: '', // optional
     effectParameters: [], // optional
@@ -116,9 +116,9 @@ Update a approval rule
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\ApproverType;
-use Revenexx\Enums\Condition;
-use Revenexx\Enums\Effect;
+use Revenexx\Enums\ApprovalRuleUpdateRequestApproverType;
+use Revenexx\Enums\ApprovalRuleUpdateRequestCondition;
+use Revenexx\Enums\ApprovalRuleUpdateRequestEffect;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -133,11 +133,11 @@ $result = $procurement->procurementApprovalRulesUpdate(
     active: true, // optional
     approverContactId: '', // optional
     approverRole: '', // optional
-    approverType: ApproverType::CONTACT(), // optional
-    condition: Condition::ALWAYS(), // optional
+    approverType: ApprovalRuleUpdateRequestApproverType::CONTACT(), // optional
+    condition: ApprovalRuleUpdateRequestCondition::ALWAYS(), // optional
     conditionParameters: [], // optional
     costCenterId: '', // optional
-    effect: Effect::PENDINGORDER(), // optional
+    effect: ApprovalRuleUpdateRequestEffect::PENDINGORDER(), // optional
     effectParameters: [], // optional
     metadata: [], // optional
     name: '', // optional
@@ -531,7 +531,7 @@ Create a purchase request item
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\ProcurementPurchaseRequestItemsCreateType;
+use Revenexx\Enums\PurchaseRequestItemCreateRequestType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -569,7 +569,7 @@ $result = $procurement->procurementPurchaseRequestItemsCreate(
     sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
-    type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
+    type: PurchaseRequestItemCreateRequestType::PRODUCT(), // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
     userData: [], // optional
@@ -630,7 +630,7 @@ Update a purchase request item
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\ProcurementPurchaseRequestItemsCreateType;
+use Revenexx\Enums\PurchaseRequestItemUpdateRequestType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -669,7 +669,7 @@ $result = $procurement->procurementPurchaseRequestItemsUpdate(
     sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
-    type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
+    type: PurchaseRequestItemUpdateRequestType::PRODUCT(), // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
     userData: [], // optional
@@ -710,7 +710,7 @@ Import purchase-request corrections from a file — each row judged as PUT /proc
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\Unmatched;
+use Revenexx\Enums\PurchaseRequestImportRequestUnmatched;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -723,7 +723,7 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestsImport(
     rows: [],
     dryRun: true, // optional
-    unmatched: Unmatched::REJECT(), // optional
+    unmatched: PurchaseRequestImportRequestUnmatched::REJECT(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -781,7 +781,7 @@ Update a purchase request
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\BudgetBasis;
+use Revenexx\Enums\PurchaseRequestUpdateRequestBudgetBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -794,7 +794,7 @@ $procurement = new Procurement($client);
 $result = $procurement->procurementPurchaseRequestsUpdate(
     id: '',
     billingAddress: [], // optional
-    budgetBasis: BudgetBasis::DISCOUNTED(), // optional
+    budgetBasis: PurchaseRequestUpdateRequestBudgetBasis::DISCOUNTED(), // optional
     buyer: [], // optional
     cartId: '', // optional
     channelId: '', // optional

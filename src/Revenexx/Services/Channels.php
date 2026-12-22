@@ -151,7 +151,7 @@ class Channels extends Service
      * @param string $code
      * @param string $name
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?ChannelStatus $status
      * @param ?string $type
@@ -160,7 +160,7 @@ class Channels extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function channelsCreate(string $code, string $name, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?ChannelStatus $status = null, ?string $type = null, ?ChannelUnassignedVisibility $unassignedVisibility = null, ?string $idempotencyKey = null): array
+    public function channelsCreate(string $code, string $name, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?ChannelStatus $status = null, ?string $type = null, ?ChannelUnassignedVisibility $unassignedVisibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -172,25 +172,22 @@ class Channels extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-
         if (!is_null($unassignedVisibility)) {
             $apiParams['unassigned_visibility'] = $unassignedVisibility;
         }
@@ -431,17 +428,17 @@ class Channels extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?ChannelTypeTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function channelsTypesCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?ChannelTypeTone $tone = null, ?string $idempotencyKey = null): array
+    public function channelsTypesCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?ChannelTypeTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -452,24 +449,26 @@ class Channels extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -634,10 +633,10 @@ class Channels extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
      * @param ?ChannelTypeTone $tone
@@ -645,7 +644,7 @@ class Channels extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function channelsTypesUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?ChannelTypeTone $tone = null, ?string $idempotencyKey = null): array
+    public function channelsTypesUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?ChannelTypeTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -656,26 +655,27 @@ class Channels extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -732,7 +732,6 @@ class Channels extends Service
         }
 
         $apiParams = [];
-
         if (!is_null($channelBody)) {
             $apiParams['channel'] = $channelBody;
         }
@@ -982,7 +981,7 @@ class Channels extends Service
      * @param string $id
      * @param ?string $code
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?string $name
      * @param ?int $position
      * @param ?ChannelStatus $status
@@ -992,7 +991,7 @@ class Channels extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function channelsUpdate(string $id, ?string $code = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?ChannelStatus $status = null, ?string $type = null, ?ChannelUnassignedVisibility $unassignedVisibility = null, ?string $idempotencyKey = null): array
+    public function channelsUpdate(string $id, ?string $code = null, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, ?ChannelStatus $status = null, ?string $type = null, ?ChannelUnassignedVisibility $unassignedVisibility = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1003,32 +1002,27 @@ class Channels extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-
         if (!is_null($unassignedVisibility)) {
             $apiParams['unassigned_visibility'] = $unassignedVisibility;
         }

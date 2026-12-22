@@ -134,18 +134,18 @@ class DocumentsKinds extends Service
      *
      * @param string $code
      * @param string $title
-     * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
-     * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param bool|\Revenexx\Omitted|null $active
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
+     * @param bool|\Revenexx\Omitted|null $isDefault
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?DocumentKindTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsKindsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?DocumentKindTone $tone = null, ?string $idempotencyKey = null): array
+    public function documentsKindsCreate(string $code, string $title, bool|\Revenexx\Omitted|null $active = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isDefault = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?DocumentKindTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -156,18 +156,26 @@ class DocumentsKinds extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['active'] = $active;
+        if ($active !== \Revenexx\Omitted::Value) {
+            $apiParams['active'] = $active;
+        }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-        $apiParams['is_default'] = $isDefault;
-        $apiParams['labels'] = $labels;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
+        if ($isDefault !== \Revenexx\Omitted::Value) {
+            $apiParams['is_default'] = $isDefault;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -353,12 +361,12 @@ class DocumentsKinds extends Service
      * put the row there and grants it no protection.
      *
      * @param string $id
-     * @param ?bool $active
+     * @param bool|\Revenexx\Omitted|null $active
      * @param ?string $code
-     * @param ?string $description
-     * @param ?array $descriptions
-     * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
+     * @param bool|\Revenexx\Omitted|null $isDefault
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
      * @param ?DocumentKindTone $tone
@@ -366,7 +374,7 @@ class DocumentsKinds extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsKindsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?DocumentKindTone $tone = null, ?string $idempotencyKey = null): array
+    public function documentsKindsUpdate(string $id, bool|\Revenexx\Omitted|null $active = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isDefault = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?DocumentKindTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -377,24 +385,30 @@ class DocumentsKinds extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['active'] = $active;
-
+        if ($active !== \Revenexx\Omitted::Value) {
+            $apiParams['active'] = $active;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-        $apiParams['is_default'] = $isDefault;
-        $apiParams['labels'] = $labels;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
+        if ($isDefault !== \Revenexx\Omitted::Value) {
+            $apiParams['is_default'] = $isDefault;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }

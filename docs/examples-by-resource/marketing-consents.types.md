@@ -75,7 +75,7 @@ Read the suggested consent text
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsTypes;
-use Revenexx\Enums\Locale;
+use Revenexx\Enums\MarketingConsentsConsentTextsSuggestionLocale;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -86,7 +86,7 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsSuggestion(
-    locale: Locale::DE() // optional
+    locale: MarketingConsentsConsentTextsSuggestionLocale::DE() // optional
 );```
 
 ## marketing-consents-consent-texts-empty-trash
@@ -258,7 +258,7 @@ Draft the suggested consent text for a Verteiler
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsTypes;
-use Revenexx\Enums\Locales;
+use Revenexx\Enums\SetupConsentTextsRequestLocales;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -269,7 +269,7 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSetupConsentTexts(
-    locales: [Locales::DE()], // optional
+    locales: [SetupConsentTextsRequestLocales::DE()], // optional
     subscriptionTypeId: '', // optional
     idempotencyKey: '' // optional
 );```
@@ -325,7 +325,7 @@ Create a subscription type
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsTypes;
-use Revenexx\Enums\Channels;
+use Revenexx\Enums\SubscriptionTypeCreateRequestChannels;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -342,7 +342,7 @@ $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesCreate(
         'en' => 'Newsletter'
     ],
     allowsExistingCustomer: true, // optional
-    channels: [Channels::EMAIL(), Channels::SMS()], // optional
+    channels: [SubscriptionTypeCreateRequestChannels::EMAIL(), SubscriptionTypeCreateRequestChannels::SMS()], // optional
     descriptions: [], // optional
     position: 10, // optional
     requiresDoi: true, // optional
@@ -451,7 +451,7 @@ Edit a subscription type; its code is fixed
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsTypes;
-use Revenexx\Enums\Channels;
+use Revenexx\Enums\SubscriptionTypeUpdateRequestChannels;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -464,7 +464,7 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesUpdate(
     id: '',
     allowsExistingCustomer: true, // optional
-    channels: [Channels::EMAIL(), Channels::SMS()], // optional
+    channels: [SubscriptionTypeUpdateRequestChannels::EMAIL(), SubscriptionTypeUpdateRequestChannels::SMS()], // optional
     code: 'newsletter', // optional
     descriptions: [], // optional
     labels: [

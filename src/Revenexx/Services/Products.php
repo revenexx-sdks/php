@@ -6,17 +6,16 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ProductsListTrashed;
-use Revenexx\Enums\ProductsListKind;
-use Revenexx\Enums\ProductsListStatus;
+use Revenexx\Enums\ProductsTrashed;
 use Revenexx\Enums\ProductsKind;
+use Revenexx\Enums\ProductsListStatus;
 use Revenexx\Enums\ProductsStatus;
 use Revenexx\Enums\ProductsProductClassificationsListSource;
-use Revenexx\Enums\CheckState;
+use Revenexx\Enums\ProductsProductClassificationsListCheckState;
 use Revenexx\Enums\ProductClassificationsSource;
-use Revenexx\Enums\ApplyState;
-use Revenexx\Enums\ProductsChannelsAssignMode;
-use Revenexx\Enums\ProductsCopyParts;
+use Revenexx\Enums\ProductsTextMappingsListApplyState;
+use Revenexx\Enums\ProductChannelsAssignRequestMode;
+use Revenexx\Enums\ProductCopyRequestParts;
 
 class Products extends Service
 {
@@ -48,10 +47,10 @@ class Products extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
-     * @param ?ProductsListTrashed $trashed
+     * @param ?ProductsTrashed $trashed
      * @param ?string $id
      * @param ?string $sku
-     * @param ?ProductsListKind $kind
+     * @param ?ProductsKind $kind
      * @param ?string $parentId
      * @param ?string $familyId
      * @param ?string $familyVariantId
@@ -86,7 +85,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $sku = null, ?ProductsListKind $kind = null, ?string $parentId = null, ?string $familyId = null, ?string $familyVariantId = null, ?string $manufacturerId = null, ?bool $enabled = null, ?ProductsListStatus $status = null, ?string $statusChangedAt = null, ?string $channelRelease = null, ?string $channels = null, ?string $taxClass = null, ?string $baseValues = null, ?string $attributeValues = null, ?string $label = null, ?string $quantifiedAssociations = null, ?string $completeness = null, ?bool $manufacturerGpsrComplete = null, ?string $thumbnail = null, ?bool $classificationPending = null, ?string $highlightAttributes = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
+    public function productsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsTrashed $trashed = null, ?string $id = null, ?string $sku = null, ?ProductsKind $kind = null, ?string $parentId = null, ?string $familyId = null, ?string $familyVariantId = null, ?string $manufacturerId = null, ?bool $enabled = null, ?ProductsListStatus $status = null, ?string $statusChangedAt = null, ?string $channelRelease = null, ?string $channels = null, ?string $taxClass = null, ?string $baseValues = null, ?string $attributeValues = null, ?string $label = null, ?string $quantifiedAssociations = null, ?string $completeness = null, ?bool $manufacturerGpsrComplete = null, ?string $thumbnail = null, ?bool $classificationPending = null, ?string $highlightAttributes = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
     {
         $apiPath = str_replace(
             [],
@@ -261,32 +260,32 @@ class Products extends Service
      * @param ?mixed $channelRelease
      * @param ?array $channels
      * @param ?string $copyFrom
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
      * @param ?bool $enabled
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $familyId
-     * @param ?string $familyVariantId
+     * @param string|\Revenexx\Omitted|null $familyId
+     * @param string|\Revenexx\Omitted|null $familyVariantId
      * @param ?mixed $highlightAttributes
      * @param ?ProductsKind $kind
-     * @param ?string $manufacturerId
+     * @param string|\Revenexx\Omitted|null $manufacturerId
      * @param ?string $name
-     * @param ?string $parentId
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $parentId
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
      * @param ?mixed $quantifiedAssociations
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?ProductsStatus $status
-     * @param ?string $taxClass
-     * @param ?string $trashBatch
+     * @param string|\Revenexx\Omitted|null $taxClass
+     * @param string|\Revenexx\Omitted|null $trashBatch
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsCreate(string $sku, mixed $attributeValues = null, mixed $baseValues = null, ?string $categoryId = null, mixed $channelRelease = null, ?array $channels = null, ?string $copyFrom = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, mixed $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, mixed $highlightAttributes = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $name = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, mixed $quantifiedAssociations = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null, ?string $idempotencyKey = null): array
+    public function productsCreate(string $sku, mixed $attributeValues = null, mixed $baseValues = null, ?string $categoryId = null, mixed $channelRelease = \Revenexx\Omitted::Value, ?array $channels = null, ?string $copyFrom = null, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, ?bool $enabled = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $familyId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $familyVariantId = \Revenexx\Omitted::Value, mixed $highlightAttributes = \Revenexx\Omitted::Value, ?ProductsKind $kind = null, string|\Revenexx\Omitted|null $manufacturerId = \Revenexx\Omitted::Value, ?string $name = null, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, mixed $quantifiedAssociations = \Revenexx\Omitted::Value, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?ProductsStatus $status = null, string|\Revenexx\Omitted|null $taxClass = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -297,61 +296,88 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($attributeValues)) {
             $apiParams['attribute_values'] = $attributeValues;
         }
-
         if (!is_null($baseValues)) {
             $apiParams['base_values'] = $baseValues;
         }
-
         if (!is_null($categoryId)) {
             $apiParams['category_id'] = $categoryId;
         }
-        $apiParams['channel_release'] = $channelRelease;
-
+        if ($channelRelease !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_release'] = $channelRelease;
+        }
         if (!is_null($channels)) {
             $apiParams['channels'] = $channels;
         }
-
         if (!is_null($copyFrom)) {
             $apiParams['copy_from'] = $copyFrom;
         }
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['family_id'] = $familyId;
-        $apiParams['family_variant_id'] = $familyVariantId;
-        $apiParams['highlight_attributes'] = $highlightAttributes;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($familyId !== \Revenexx\Omitted::Value) {
+            $apiParams['family_id'] = $familyId;
+        }
+        if ($familyVariantId !== \Revenexx\Omitted::Value) {
+            $apiParams['family_variant_id'] = $familyVariantId;
+        }
+        if ($highlightAttributes !== \Revenexx\Omitted::Value) {
+            $apiParams['highlight_attributes'] = $highlightAttributes;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['manufacturer_id'] = $manufacturerId;
-
+        if ($manufacturerId !== \Revenexx\Omitted::Value) {
+            $apiParams['manufacturer_id'] = $manufacturerId;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['parent_id'] = $parentId;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['quantified_associations'] = $quantifiedAssociations;
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($quantifiedAssociations !== \Revenexx\Omitted::Value) {
+            $apiParams['quantified_associations'] = $quantifiedAssociations;
+        }
         $apiParams['sku'] = $sku;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['tax_class'] = $taxClass;
-        $apiParams['trash_batch'] = $trashBatch;
+        if ($taxClass !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_class'] = $taxClass;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -422,19 +448,15 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($badges)) {
             $apiParams['badges'] = $badges;
         }
-
         if (!is_null($full)) {
             $apiParams['full'] = $full;
         }
-
         if (!is_null($ids)) {
             $apiParams['ids'] = $ids;
         }
-
         if (!is_null($skus)) {
             $apiParams['skus'] = $skus;
         }
@@ -560,24 +582,19 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($correlationId)) {
             $apiParams['correlation_id'] = $correlationId;
         }
-
         if (!is_null($createAttributes)) {
             $apiParams['create_attributes'] = $createAttributes;
         }
-
         if (!is_null($createOwnFeatures)) {
             $apiParams['create_own_features'] = $createOwnFeatures;
         }
         $apiParams['items'] = $items;
-
         if (!is_null($language)) {
             $apiParams['language'] = $language;
         }
-
         if (!is_null($languages)) {
             $apiParams['languages'] = $languages;
         }
@@ -613,12 +630,12 @@ class Products extends Service
      * cannot be reached (`standards_reachable: false`). The nightly
      * `settle-classification-values` schedule runs the same pass.
      *
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsClassificationValuesSettle(?string $cursor = null, ?string $idempotencyKey = null): array
+    public function productsClassificationValuesSettle(string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -629,7 +646,9 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -675,13 +694,13 @@ class Products extends Service
      * @param ?int $offset
      * @param ?string $order
      * @param ?string $q
-     * @param ?ProductsListKind $kind
+     * @param ?ProductsKind $kind
      * @param ?bool $enabled
      * @param ?string $familyId
      * @throws RevenexxException
      * @return array
      */
-    public function productsGrid(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $q = null, ?ProductsListKind $kind = null, ?bool $enabled = null, ?string $familyId = null): array
+    public function productsGrid(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $q = null, ?ProductsKind $kind = null, ?bool $enabled = null, ?string $familyId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -781,15 +800,12 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($clearEmpty)) {
             $apiParams['clear_empty'] = $clearEmpty;
         }
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
-
         if (!is_null($prefer)) {
             $apiParams['prefer'] = $prefer;
         }
@@ -859,15 +875,12 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-
         if (!is_null($ids)) {
             $apiParams['ids'] = $ids;
         }
-
         if (!is_null($skus)) {
             $apiParams['skus'] = $skus;
         }
@@ -1011,12 +1024,12 @@ class Products extends Service
      * @param string $productId
      * @param string $targetProductId
      * @param ?int $position
-     * @param ?float $quantity
+     * @param float|\Revenexx\Omitted|null $quantity
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsProductAssociationsCreate(string $associationTypeId, string $productId, string $targetProductId, ?int $position = null, ?float $quantity = null, ?string $idempotencyKey = null): array
+    public function productsProductAssociationsCreate(string $associationTypeId, string $productId, string $targetProductId, ?int $position = null, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1028,12 +1041,13 @@ class Products extends Service
 
         $apiParams = [];
         $apiParams['association_type_id'] = $associationTypeId;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
         $apiParams['target_product_id'] = $targetProductId;
 
         $apiHeaders = [];
@@ -1178,13 +1192,13 @@ class Products extends Service
      * @param ?string $associationTypeId
      * @param ?int $position
      * @param ?string $productId
-     * @param ?float $quantity
+     * @param float|\Revenexx\Omitted|null $quantity
      * @param ?string $targetProductId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsProductAssociationsUpdate(string $id, ?string $associationTypeId = null, ?int $position = null, ?string $productId = null, ?float $quantity = null, ?string $targetProductId = null, ?string $idempotencyKey = null): array
+    public function productsProductAssociationsUpdate(string $id, ?string $associationTypeId = null, ?int $position = null, ?string $productId = null, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, ?string $targetProductId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1195,20 +1209,18 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($associationTypeId)) {
             $apiParams['association_type_id'] = $associationTypeId;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
-        $apiParams['quantity'] = $quantity;
-
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
         if (!is_null($targetProductId)) {
             $apiParams['target_product_id'] = $targetProductId;
         }
@@ -1271,7 +1283,7 @@ class Products extends Service
      * @param ?string $release
      * @param ?string $classCode
      * @param ?ProductsProductClassificationsListSource $source
-     * @param ?CheckState $checkState
+     * @param ?ProductsProductClassificationsListCheckState $checkState
      * @param ?string $completeness
      * @param ?int $position
      * @param ?string $createdAt
@@ -1279,7 +1291,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsProductClassificationsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $productId = null, ?string $system = null, ?string $release = null, ?string $classCode = null, ?ProductsProductClassificationsListSource $source = null, ?CheckState $checkState = null, ?string $completeness = null, ?int $position = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function productsProductClassificationsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $productId = null, ?string $system = null, ?string $release = null, ?string $classCode = null, ?ProductsProductClassificationsListSource $source = null, ?ProductsProductClassificationsListCheckState $checkState = null, ?string $completeness = null, ?int $position = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1392,16 +1404,13 @@ class Products extends Service
 
         $apiParams = [];
         $apiParams['class_code'] = $classCode;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['product_id'] = $productId;
-
         if (!is_null($release)) {
             $apiParams['release'] = $release;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
@@ -1574,27 +1583,21 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($classCode)) {
             $apiParams['class_code'] = $classCode;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
-
         if (!is_null($release)) {
             $apiParams['release'] = $release;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($system)) {
             $apiParams['system'] = $system;
         }
@@ -1643,13 +1646,13 @@ class Products extends Service
      * compare-and-set on all three conditions, so one moved in the meantime is
      * skipped, and a second run finds nothing to release.
      *
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?bool $dryRun
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsReleaseMigration(?string $cursor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function productsReleaseMigration(string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1660,8 +1663,9 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
-
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
@@ -1901,7 +1905,7 @@ class Products extends Service
      * @param ?string $valueCode
      * @param ?string $featureLabel
      * @param ?string $valueLabel
-     * @param ?ApplyState $applyState
+     * @param ?ProductsTextMappingsListApplyState $applyState
      * @param ?string $applyCursor
      * @param ?int $appliedProducts
      * @param ?string $appliedAt
@@ -1910,7 +1914,7 @@ class Products extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsTextMappingsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $system = null, ?string $feature = null, ?string $attributeCode = null, ?string $locale = null, ?string $text = null, ?string $textKey = null, ?string $valueCode = null, ?string $featureLabel = null, ?string $valueLabel = null, ?ApplyState $applyState = null, ?string $applyCursor = null, ?int $appliedProducts = null, ?string $appliedAt = null, ?string $createdAt = null, ?string $updatedAt = null): array
+    public function productsTextMappingsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $system = null, ?string $feature = null, ?string $attributeCode = null, ?string $locale = null, ?string $text = null, ?string $textKey = null, ?string $valueCode = null, ?string $featureLabel = null, ?string $valueLabel = null, ?ProductsTextMappingsListApplyState $applyState = null, ?string $applyCursor = null, ?int $appliedProducts = null, ?string $appliedAt = null, ?string $createdAt = null, ?string $updatedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2039,7 +2043,6 @@ class Products extends Service
 
         $apiParams = [];
         $apiParams['feature'] = $feature;
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
@@ -2216,23 +2219,18 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($feature)) {
             $apiParams['feature'] = $feature;
         }
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($system)) {
             $apiParams['system'] = $system;
         }
-
         if (!is_null($text)) {
             $apiParams['text'] = $text;
         }
-
         if (!is_null($valueCode)) {
             $apiParams['value_code'] = $valueCode;
         }
@@ -2284,7 +2282,6 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($restart)) {
             $apiParams['restart'] = $restart;
         }
@@ -2327,13 +2324,13 @@ class Products extends Service
      * Counts are per call. Idempotent: only a product whose stored thumbnail
      * differs is written, so a second pass writes nothing.
      *
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?bool $dryRun
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsThumbnailsRefresh(?string $cursor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function productsThumbnailsRefresh(string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2344,8 +2341,9 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
-
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
@@ -2639,32 +2637,32 @@ class Products extends Service
      * @param ?mixed $baseValues
      * @param ?mixed $channelRelease
      * @param ?array $channels
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
      * @param ?bool $enabled
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $familyId
-     * @param ?string $familyVariantId
+     * @param string|\Revenexx\Omitted|null $familyId
+     * @param string|\Revenexx\Omitted|null $familyVariantId
      * @param ?mixed $highlightAttributes
      * @param ?ProductsKind $kind
-     * @param ?string $manufacturerId
-     * @param ?string $parentId
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $manufacturerId
+     * @param string|\Revenexx\Omitted|null $parentId
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
      * @param ?mixed $quantifiedAssociations
      * @param ?string $sku
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?ProductsStatus $status
-     * @param ?string $taxClass
-     * @param ?string $trashBatch
+     * @param string|\Revenexx\Omitted|null $taxClass
+     * @param string|\Revenexx\Omitted|null $trashBatch
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsUpdate(string $id, mixed $attributeValues = null, mixed $baseValues = null, mixed $channelRelease = null, ?array $channels = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?bool $enabled = null, ?string $externalId = null, mixed $externalRefs = null, ?string $familyId = null, ?string $familyVariantId = null, mixed $highlightAttributes = null, ?ProductsKind $kind = null, ?string $manufacturerId = null, ?string $parentId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, mixed $quantifiedAssociations = null, ?string $sku = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ProductsStatus $status = null, ?string $taxClass = null, ?string $trashBatch = null, ?string $idempotencyKey = null): array
+    public function productsUpdate(string $id, mixed $attributeValues = null, mixed $baseValues = null, mixed $channelRelease = \Revenexx\Omitted::Value, ?array $channels = null, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, ?bool $enabled = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $familyId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $familyVariantId = \Revenexx\Omitted::Value, mixed $highlightAttributes = \Revenexx\Omitted::Value, ?ProductsKind $kind = null, string|\Revenexx\Omitted|null $manufacturerId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, mixed $quantifiedAssociations = \Revenexx\Omitted::Value, ?string $sku = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?ProductsStatus $status = null, string|\Revenexx\Omitted|null $taxClass = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2675,52 +2673,81 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($attributeValues)) {
             $apiParams['attribute_values'] = $attributeValues;
         }
-
         if (!is_null($baseValues)) {
             $apiParams['base_values'] = $baseValues;
         }
-        $apiParams['channel_release'] = $channelRelease;
-
+        if ($channelRelease !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_release'] = $channelRelease;
+        }
         if (!is_null($channels)) {
             $apiParams['channels'] = $channels;
         }
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['family_id'] = $familyId;
-        $apiParams['family_variant_id'] = $familyVariantId;
-        $apiParams['highlight_attributes'] = $highlightAttributes;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($familyId !== \Revenexx\Omitted::Value) {
+            $apiParams['family_id'] = $familyId;
+        }
+        if ($familyVariantId !== \Revenexx\Omitted::Value) {
+            $apiParams['family_variant_id'] = $familyVariantId;
+        }
+        if ($highlightAttributes !== \Revenexx\Omitted::Value) {
+            $apiParams['highlight_attributes'] = $highlightAttributes;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['manufacturer_id'] = $manufacturerId;
-        $apiParams['parent_id'] = $parentId;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['quantified_associations'] = $quantifiedAssociations;
-
+        if ($manufacturerId !== \Revenexx\Omitted::Value) {
+            $apiParams['manufacturer_id'] = $manufacturerId;
+        }
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($quantifiedAssociations !== \Revenexx\Omitted::Value) {
+            $apiParams['quantified_associations'] = $quantifiedAssociations;
+        }
         if (!is_null($sku)) {
             $apiParams['sku'] = $sku;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['tax_class'] = $taxClass;
-        $apiParams['trash_batch'] = $trashBatch;
+        if ($taxClass !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_class'] = $taxClass;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2770,7 +2797,6 @@ class Products extends Service
 
         $apiParams = [];
         $apiParams['attribute'] = $attribute;
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
@@ -2805,12 +2831,12 @@ class Products extends Service
      *
      * @param string $id
      * @param array $channels
-     * @param ?ProductsChannelsAssignMode $mode
+     * @param ?ProductChannelsAssignRequestMode $mode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsChannelsAssign(string $id, array $channels, ?ProductsChannelsAssignMode $mode = null, ?string $idempotencyKey = null): array
+    public function productsChannelsAssign(string $id, array $channels, ?ProductChannelsAssignRequestMode $mode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2822,7 +2848,6 @@ class Products extends Service
 
         $apiParams = [];
         $apiParams['channels'] = $channels;
-
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
@@ -2864,12 +2889,12 @@ class Products extends Service
      * @param string $id
      * @param string $classCode
      * @param string $system
-     * @param ?string $release
+     * @param string|\Revenexx\Omitted|null $release
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsClassificationChange(string $id, string $classCode, string $system, ?string $release = null, ?string $idempotencyKey = null): array
+    public function productsClassificationChange(string $id, string $classCode, string $system, string|\Revenexx\Omitted|null $release = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2881,7 +2906,9 @@ class Products extends Service
 
         $apiParams = [];
         $apiParams['class_code'] = $classCode;
-        $apiParams['release'] = $release;
+        if ($release !== \Revenexx\Omitted::Value) {
+            $apiParams['release'] = $release;
+        }
         $apiParams['system'] = $system;
 
         $apiHeaders = [];
@@ -3022,16 +3049,16 @@ class Products extends Service
      *
      * @param string $id
      * @param string $system
-     * @param ?string $classCode
+     * @param string|\Revenexx\Omitted|null $classCode
      * @param ?string $feature
      * @param ?mixed $value
-     * @param ?string $valueCode
+     * @param string|\Revenexx\Omitted|null $valueCode
      * @param ?array $values
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsClassificationValuesWrite(string $id, string $system, ?string $classCode = null, ?string $feature = null, mixed $value = null, ?string $valueCode = null, ?array $values = null, ?string $idempotencyKey = null): array
+    public function productsClassificationValuesWrite(string $id, string $system, string|\Revenexx\Omitted|null $classCode = \Revenexx\Omitted::Value, ?string $feature = null, mixed $value = null, string|\Revenexx\Omitted|null $valueCode = \Revenexx\Omitted::Value, ?array $values = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -3042,18 +3069,19 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['class_code'] = $classCode;
-
+        if ($classCode !== \Revenexx\Omitted::Value) {
+            $apiParams['class_code'] = $classCode;
+        }
         if (!is_null($feature)) {
             $apiParams['feature'] = $feature;
         }
         $apiParams['system'] = $system;
-
         if (!is_null($value)) {
             $apiParams['value'] = $value;
         }
-        $apiParams['value_code'] = $valueCode;
-
+        if ($valueCode !== \Revenexx\Omitted::Value) {
+            $apiParams['value_code'] = $valueCode;
+        }
         if (!is_null($values)) {
             $apiParams['values'] = $values;
         }
@@ -3156,7 +3184,6 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($parts)) {
             $apiParams['parts'] = $parts;
         }
@@ -3210,11 +3237,9 @@ class Products extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($familyCode)) {
             $apiParams['family_code'] = $familyCode;
         }
-
         if (!is_null($familyId)) {
             $apiParams['family_id'] = $familyId;
         }

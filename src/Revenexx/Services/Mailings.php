@@ -7,10 +7,14 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\AbWinnerRule;
-use Revenexx\Enums\Starter;
-use Revenexx\Enums\TimezoneMode;
-use Revenexx\Enums\Device;
+use Revenexx\Enums\MailingWriteAbWinnerRule;
+use Revenexx\Enums\MailingWriteStarter;
+use Revenexx\Enums\MailingWriteTimezoneMode;
+use Revenexx\Enums\MailingPatchAbWinnerRule;
+use Revenexx\Enums\MailingPatchStarter;
+use Revenexx\Enums\MailingPatchTimezoneMode;
+use Revenexx\Enums\MailingPreviewRequestDevice;
+use Revenexx\Enums\MailingScheduleRequestTimezoneMode;
 
 class Mailings extends Service
 {
@@ -143,30 +147,30 @@ class Mailings extends Service
      * @param string $name
      * @param ?int $abTestShare
      * @param ?int $abWaitHours
-     * @param ?AbWinnerRule $abWinnerRule
-     * @param ?string $audienceId
-     * @param ?string $campaignRef
+     * @param ?MailingWriteAbWinnerRule $abWinnerRule
+     * @param string|\Revenexx\Omitted|null $audienceId
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?string $currency
-     * @param ?array $excludeAudienceIds
+     * @param array|\Revenexx\Omitted|null $excludeAudienceIds
      * @param ?bool $graymail
-     * @param ?int $graymailSends
+     * @param int|\Revenexx\Omitted|null $graymailSends
      * @param ?mixed $metadata
-     * @param ?string $previewText
-     * @param ?string $replyTo
-     * @param ?string $sendAt
-     * @param ?string $sender
-     * @param ?string $senderName
-     * @param ?Starter $starter
-     * @param ?string $subject
-     * @param ?string $subscriptionType
-     * @param ?string $templateKey
-     * @param ?TimezoneMode $timezoneMode
-     * @param ?string $voucherBatchId
+     * @param string|\Revenexx\Omitted|null $previewText
+     * @param string|\Revenexx\Omitted|null $replyTo
+     * @param string|\Revenexx\Omitted|null $sendAt
+     * @param string|\Revenexx\Omitted|null $sender
+     * @param string|\Revenexx\Omitted|null $senderName
+     * @param ?MailingWriteStarter $starter
+     * @param string|\Revenexx\Omitted|null $subject
+     * @param string|\Revenexx\Omitted|null $subscriptionType
+     * @param string|\Revenexx\Omitted|null $templateKey
+     * @param ?MailingWriteTimezoneMode $timezoneMode
+     * @param string|\Revenexx\Omitted|null $voucherBatchId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsCreate(string $name, ?int $abTestShare = null, ?int $abWaitHours = null, ?AbWinnerRule $abWinnerRule = null, ?string $audienceId = null, ?string $campaignRef = null, ?string $currency = null, ?array $excludeAudienceIds = null, ?bool $graymail = null, ?int $graymailSends = null, mixed $metadata = null, ?string $previewText = null, ?string $replyTo = null, ?string $sendAt = null, ?string $sender = null, ?string $senderName = null, ?Starter $starter = null, ?string $subject = null, ?string $subscriptionType = null, ?string $templateKey = null, ?TimezoneMode $timezoneMode = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
+    public function mailingsCreate(string $name, ?int $abTestShare = null, ?int $abWaitHours = null, ?MailingWriteAbWinnerRule $abWinnerRule = null, string|\Revenexx\Omitted|null $audienceId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?string $currency = null, array|\Revenexx\Omitted|null $excludeAudienceIds = \Revenexx\Omitted::Value, ?bool $graymail = null, int|\Revenexx\Omitted|null $graymailSends = \Revenexx\Omitted::Value, mixed $metadata = null, string|\Revenexx\Omitted|null $previewText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $replyTo = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sendAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sender = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderName = \Revenexx\Omitted::Value, ?MailingWriteStarter $starter = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subscriptionType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $templateKey = \Revenexx\Omitted::Value, ?MailingWriteTimezoneMode $timezoneMode = null, string|\Revenexx\Omitted|null $voucherBatchId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -177,52 +181,70 @@ class Mailings extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($abTestShare)) {
             $apiParams['ab_test_share'] = $abTestShare;
         }
-
         if (!is_null($abWaitHours)) {
             $apiParams['ab_wait_hours'] = $abWaitHours;
         }
-
         if (!is_null($abWinnerRule)) {
             $apiParams['ab_winner_rule'] = $abWinnerRule;
         }
-        $apiParams['audience_id'] = $audienceId;
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($audienceId !== \Revenexx\Omitted::Value) {
+            $apiParams['audience_id'] = $audienceId;
+        }
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['exclude_audience_ids'] = $excludeAudienceIds;
-
+        if ($excludeAudienceIds !== \Revenexx\Omitted::Value) {
+            $apiParams['exclude_audience_ids'] = $excludeAudienceIds;
+        }
         if (!is_null($graymail)) {
             $apiParams['graymail'] = $graymail;
         }
-        $apiParams['graymail_sends'] = $graymailSends;
-
+        if ($graymailSends !== \Revenexx\Omitted::Value) {
+            $apiParams['graymail_sends'] = $graymailSends;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-        $apiParams['preview_text'] = $previewText;
-        $apiParams['reply_to'] = $replyTo;
-        $apiParams['send_at'] = $sendAt;
-        $apiParams['sender'] = $sender;
-        $apiParams['sender_name'] = $senderName;
-
+        if ($previewText !== \Revenexx\Omitted::Value) {
+            $apiParams['preview_text'] = $previewText;
+        }
+        if ($replyTo !== \Revenexx\Omitted::Value) {
+            $apiParams['reply_to'] = $replyTo;
+        }
+        if ($sendAt !== \Revenexx\Omitted::Value) {
+            $apiParams['send_at'] = $sendAt;
+        }
+        if ($sender !== \Revenexx\Omitted::Value) {
+            $apiParams['sender'] = $sender;
+        }
+        if ($senderName !== \Revenexx\Omitted::Value) {
+            $apiParams['sender_name'] = $senderName;
+        }
         if (!is_null($starter)) {
             $apiParams['starter'] = $starter;
         }
-        $apiParams['subject'] = $subject;
-        $apiParams['subscription_type'] = $subscriptionType;
-        $apiParams['template_key'] = $templateKey;
-
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
+        if ($subscriptionType !== \Revenexx\Omitted::Value) {
+            $apiParams['subscription_type'] = $subscriptionType;
+        }
+        if ($templateKey !== \Revenexx\Omitted::Value) {
+            $apiParams['template_key'] = $templateKey;
+        }
         if (!is_null($timezoneMode)) {
             $apiParams['timezone_mode'] = $timezoneMode;
         }
-        $apiParams['voucher_batch_id'] = $voucherBatchId;
+        if ($voucherBatchId !== \Revenexx\Omitted::Value) {
+            $apiParams['voucher_batch_id'] = $voucherBatchId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -417,31 +439,31 @@ class Mailings extends Service
      * @param string $id
      * @param ?int $abTestShare
      * @param ?int $abWaitHours
-     * @param ?AbWinnerRule $abWinnerRule
-     * @param ?string $audienceId
-     * @param ?string $campaignRef
+     * @param ?MailingPatchAbWinnerRule $abWinnerRule
+     * @param string|\Revenexx\Omitted|null $audienceId
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?string $currency
-     * @param ?array $excludeAudienceIds
+     * @param array|\Revenexx\Omitted|null $excludeAudienceIds
      * @param ?bool $graymail
-     * @param ?int $graymailSends
+     * @param int|\Revenexx\Omitted|null $graymailSends
      * @param ?mixed $metadata
      * @param ?string $name
-     * @param ?string $previewText
-     * @param ?string $replyTo
-     * @param ?string $sendAt
-     * @param ?string $sender
-     * @param ?string $senderName
-     * @param ?Starter $starter
-     * @param ?string $subject
-     * @param ?string $subscriptionType
-     * @param ?string $templateKey
-     * @param ?TimezoneMode $timezoneMode
-     * @param ?string $voucherBatchId
+     * @param string|\Revenexx\Omitted|null $previewText
+     * @param string|\Revenexx\Omitted|null $replyTo
+     * @param string|\Revenexx\Omitted|null $sendAt
+     * @param string|\Revenexx\Omitted|null $sender
+     * @param string|\Revenexx\Omitted|null $senderName
+     * @param ?MailingPatchStarter $starter
+     * @param string|\Revenexx\Omitted|null $subject
+     * @param string|\Revenexx\Omitted|null $subscriptionType
+     * @param string|\Revenexx\Omitted|null $templateKey
+     * @param ?MailingPatchTimezoneMode $timezoneMode
+     * @param string|\Revenexx\Omitted|null $voucherBatchId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsUpdate(string $id, ?int $abTestShare = null, ?int $abWaitHours = null, ?AbWinnerRule $abWinnerRule = null, ?string $audienceId = null, ?string $campaignRef = null, ?string $currency = null, ?array $excludeAudienceIds = null, ?bool $graymail = null, ?int $graymailSends = null, mixed $metadata = null, ?string $name = null, ?string $previewText = null, ?string $replyTo = null, ?string $sendAt = null, ?string $sender = null, ?string $senderName = null, ?Starter $starter = null, ?string $subject = null, ?string $subscriptionType = null, ?string $templateKey = null, ?TimezoneMode $timezoneMode = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
+    public function mailingsUpdate(string $id, ?int $abTestShare = null, ?int $abWaitHours = null, ?MailingPatchAbWinnerRule $abWinnerRule = null, string|\Revenexx\Omitted|null $audienceId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?string $currency = null, array|\Revenexx\Omitted|null $excludeAudienceIds = \Revenexx\Omitted::Value, ?bool $graymail = null, int|\Revenexx\Omitted|null $graymailSends = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, string|\Revenexx\Omitted|null $previewText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $replyTo = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sendAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sender = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderName = \Revenexx\Omitted::Value, ?MailingPatchStarter $starter = null, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subscriptionType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $templateKey = \Revenexx\Omitted::Value, ?MailingPatchTimezoneMode $timezoneMode = null, string|\Revenexx\Omitted|null $voucherBatchId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -452,55 +474,72 @@ class Mailings extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($abTestShare)) {
             $apiParams['ab_test_share'] = $abTestShare;
         }
-
         if (!is_null($abWaitHours)) {
             $apiParams['ab_wait_hours'] = $abWaitHours;
         }
-
         if (!is_null($abWinnerRule)) {
             $apiParams['ab_winner_rule'] = $abWinnerRule;
         }
-        $apiParams['audience_id'] = $audienceId;
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($audienceId !== \Revenexx\Omitted::Value) {
+            $apiParams['audience_id'] = $audienceId;
+        }
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['exclude_audience_ids'] = $excludeAudienceIds;
-
+        if ($excludeAudienceIds !== \Revenexx\Omitted::Value) {
+            $apiParams['exclude_audience_ids'] = $excludeAudienceIds;
+        }
         if (!is_null($graymail)) {
             $apiParams['graymail'] = $graymail;
         }
-        $apiParams['graymail_sends'] = $graymailSends;
-
+        if ($graymailSends !== \Revenexx\Omitted::Value) {
+            $apiParams['graymail_sends'] = $graymailSends;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['preview_text'] = $previewText;
-        $apiParams['reply_to'] = $replyTo;
-        $apiParams['send_at'] = $sendAt;
-        $apiParams['sender'] = $sender;
-        $apiParams['sender_name'] = $senderName;
-
+        if ($previewText !== \Revenexx\Omitted::Value) {
+            $apiParams['preview_text'] = $previewText;
+        }
+        if ($replyTo !== \Revenexx\Omitted::Value) {
+            $apiParams['reply_to'] = $replyTo;
+        }
+        if ($sendAt !== \Revenexx\Omitted::Value) {
+            $apiParams['send_at'] = $sendAt;
+        }
+        if ($sender !== \Revenexx\Omitted::Value) {
+            $apiParams['sender'] = $sender;
+        }
+        if ($senderName !== \Revenexx\Omitted::Value) {
+            $apiParams['sender_name'] = $senderName;
+        }
         if (!is_null($starter)) {
             $apiParams['starter'] = $starter;
         }
-        $apiParams['subject'] = $subject;
-        $apiParams['subscription_type'] = $subscriptionType;
-        $apiParams['template_key'] = $templateKey;
-
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
+        if ($subscriptionType !== \Revenexx\Omitted::Value) {
+            $apiParams['subscription_type'] = $subscriptionType;
+        }
+        if ($templateKey !== \Revenexx\Omitted::Value) {
+            $apiParams['template_key'] = $templateKey;
+        }
         if (!is_null($timezoneMode)) {
             $apiParams['timezone_mode'] = $timezoneMode;
         }
-        $apiParams['voucher_batch_id'] = $voucherBatchId;
+        if ($voucherBatchId !== \Revenexx\Omitted::Value) {
+            $apiParams['voucher_batch_id'] = $voucherBatchId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -822,7 +861,7 @@ class Mailings extends Service
      *
      * @param string $id
      * @param ?string $contactId
-     * @param ?Device $device
+     * @param ?MailingPreviewRequestDevice $device
      * @param ?string $email
      * @param ?string $firstName
      * @param ?string $lastName
@@ -833,7 +872,7 @@ class Mailings extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsPreview(string $id, ?string $contactId = null, ?Device $device = null, ?string $email = null, ?string $firstName = null, ?string $lastName = null, ?string $locale = null, ?string $market = null, ?string $variantId = null, ?string $idempotencyKey = null): array
+    public function mailingsPreview(string $id, ?string $contactId = null, ?MailingPreviewRequestDevice $device = null, ?string $email = null, ?string $firstName = null, ?string $lastName = null, ?string $locale = null, ?string $market = null, ?string $variantId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -844,35 +883,27 @@ class Mailings extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($device)) {
             $apiParams['device'] = $device;
         }
-
         if (!is_null($email)) {
             $apiParams['email'] = $email;
         }
-
         if (!is_null($firstName)) {
             $apiParams['first_name'] = $firstName;
         }
-
         if (!is_null($lastName)) {
             $apiParams['last_name'] = $lastName;
         }
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-
         if (!is_null($variantId)) {
             $apiParams['variant_id'] = $variantId;
         }
@@ -983,14 +1014,14 @@ class Mailings extends Service
      * sends then, in the shop or recipient time zone.
      *
      * @param string $id
-     * @param ?string $sendAt
+     * @param string|\Revenexx\Omitted|null $sendAt
      * @param ?bool $start
-     * @param ?TimezoneMode $timezoneMode
+     * @param ?MailingScheduleRequestTimezoneMode $timezoneMode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function mailingsSchedule(string $id, ?string $sendAt = null, ?bool $start = null, ?TimezoneMode $timezoneMode = null, ?string $idempotencyKey = null): array
+    public function mailingsSchedule(string $id, string|\Revenexx\Omitted|null $sendAt = \Revenexx\Omitted::Value, ?bool $start = null, ?MailingScheduleRequestTimezoneMode $timezoneMode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1001,12 +1032,12 @@ class Mailings extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['send_at'] = $sendAt;
-
+        if ($sendAt !== \Revenexx\Omitted::Value) {
+            $apiParams['send_at'] = $sendAt;
+        }
         if (!is_null($start)) {
             $apiParams['start'] = $start;
         }
-
         if (!is_null($timezoneMode)) {
             $apiParams['timezone_mode'] = $timezoneMode;
         }
@@ -1056,19 +1087,15 @@ class Mailings extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-
         if (!is_null($recipients)) {
             $apiParams['recipients'] = $recipients;
         }
-
         if (!is_null($variantId)) {
             $apiParams['variant_id'] = $variantId;
         }

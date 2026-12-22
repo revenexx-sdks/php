@@ -9,10 +9,10 @@ List the consent events
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsConsentEventsListKind;
 use Revenexx\Enums\MarketingConsentsConsentEventsListSource;
-use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
+use Revenexx\Enums\MarketingConsentsLegalBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -27,12 +27,12 @@ $result = $marketingConsentsEvidence->marketingConsentsConsentEventsList(
     subscriptionId: '', // optional
     contactId: '', // optional
     subscriptionTypeId: '', // optional
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: MarketingConsentsChannel::EMAIL(), // optional
     addressHash: '', // optional
     kind: MarketingConsentsConsentEventsListKind::REQUESTED(), // optional
     source: MarketingConsentsConsentEventsListSource::FORM(), // optional
     sourceRef: '', // optional
-    legalBasis: MarketingConsentsConsentEventsListLegalBasis::CONSENTDOI(), // optional
+    legalBasis: MarketingConsentsLegalBasis::CONSENTDOI(), // optional
     consentTextId: '', // optional
     campaignRef: '', // optional
     pageUrl: '', // optional
@@ -145,9 +145,9 @@ List the imports
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
-use Revenexx\Enums\State;
+use Revenexx\Enums\MarketingConsentsImportsListState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -160,14 +160,14 @@ $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 $result = $marketingConsentsEvidence->marketingConsentsImportsList(
     id: '', // optional
     subscriptionTypeId: '', // optional
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: MarketingConsentsChannel::EMAIL(), // optional
     legalBasis: MarketingConsentsImportsListLegalBasis::CONSENTSINGLE(), // optional
     fileRef: '', // optional
     proofNote: '', // optional
     rows: 1, // optional
     accepted: 1, // optional
     rejected: 1, // optional
-    state: State::RUNNING(), // optional
+    state: MarketingConsentsImportsListState::RUNNING(), // optional
     createdBy: '', // optional
     finishedAt: '2026-01-01T12:00:00Z', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
@@ -185,8 +185,8 @@ Import an existing list with its recorded basis
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\ConsentImportRequestLegalBasis;
+use Revenexx\Enums\ConsentImportRequestChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -197,11 +197,11 @@ $client = (new Client())
 $marketingConsentsEvidence = new MarketingConsentsEvidence($client);
 
 $result = $marketingConsentsEvidence->marketingConsentsImportsCreate(
-    legalBasis: MarketingConsentsImportsListLegalBasis::CONSENTSINGLE(),
+    legalBasis: ConsentImportRequestLegalBasis::CONSENTSINGLE(),
     proofNote: 'Altsystem Shopware, Double-Opt-in-Log 2019–2026',
     rows: [],
     subscriptionType: 'newsletter',
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: ConsentImportRequestChannel::EMAIL(), // optional
     fileRef: 'newsletter-export-2026-09.csv', // optional
     idempotencyKey: '' // optional
 );```

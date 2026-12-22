@@ -38,13 +38,13 @@ class ClassificationsDelivery extends Service
      *
      * @param array $productIds
      * @param ?bool $features
-     * @param ?string $locale
-     * @param ?array $target
+     * @param string|\Revenexx\Omitted|null $locale
+     * @param array|\Revenexx\Omitted|null $target
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsDeliveryDeliver(array $productIds, ?bool $features = null, ?string $locale = null, ?array $target = null, ?string $idempotencyKey = null): array
+    public function classificationsDeliveryDeliver(array $productIds, ?bool $features = null, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $target = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -55,13 +55,16 @@ class ClassificationsDelivery extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($features)) {
             $apiParams['features'] = $features;
         }
-        $apiParams['locale'] = $locale;
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         $apiParams['product_ids'] = $productIds;
-        $apiParams['target'] = $target;
+        if ($target !== \Revenexx\Omitted::Value) {
+            $apiParams['target'] = $target;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

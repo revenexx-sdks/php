@@ -9,7 +9,7 @@ The change log, newest first
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\ResourceType;
+use Revenexx\Enums\AuditIndexResourceType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -20,7 +20,7 @@ $client = (new Client())
 $messaging = new Messaging($client);
 
 $result = $messaging->auditIndex(
-    resourceType: ResourceType::TEMPLATE(), // optional
+    resourceType: AuditIndexResourceType::TEMPLATE(), // optional
     resourceId: '', // optional
     subject: '', // optional
     limit: 1 // optional
@@ -775,8 +775,8 @@ Suppress an address by hand
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\SuppressionIndexReason;
-use Revenexx\Enums\SuppressionIndexScope;
+use Revenexx\Enums\SuppressionStoreReason;
+use Revenexx\Enums\SuppressionStoreScope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -789,10 +789,10 @@ $messaging = new Messaging($client);
 $result = $messaging->suppressionStore(
     address: '',
     channel: '',
-    reason: SuppressionIndexReason::HARDBOUNCE(),
+    reason: SuppressionStoreReason::HARDBOUNCE(),
     expiresAt: '2026-01-01T12:00:00Z', // optional
     note: '', // optional
-    scope: SuppressionIndexScope::ALL() // optional
+    scope: SuppressionStoreScope::ALL() // optional
 );```
 
 ## suppression-destroy
@@ -871,8 +871,8 @@ Create a template
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\MessageClass;
-use Revenexx\Enums\WhatsappCategory;
+use Revenexx\Enums\TemplateStoreMessageClass;
+use Revenexx\Enums\TemplateStoreWhatsappCategory;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -893,7 +893,7 @@ $result = $messaging->templateStore(
     layoutId: '', // optional
     locale: '', // optional
     markets: [], // optional
-    messageClass: MessageClass::TRANSACTIONAL(), // optional
+    messageClass: TemplateStoreMessageClass::TRANSACTIONAL(), // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -901,7 +901,7 @@ $result = $messaging->templateStore(
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: WhatsappCategory::MARKETING() // optional
+    whatsappCategory: TemplateStoreWhatsappCategory::MARKETING() // optional
 );```
 
 ## template-destroy
@@ -957,8 +957,8 @@ Change a template's draft
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\MessageClass;
-use Revenexx\Enums\WhatsappCategory;
+use Revenexx\Enums\TemplateUpdatePatchMessageClass;
+use Revenexx\Enums\TemplateUpdatePatchWhatsappCategory;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -977,7 +977,7 @@ $result = $messaging->templateUpdatePatch(
     enabled: true, // optional
     layoutId: '', // optional
     markets: [], // optional
-    messageClass: MessageClass::TRANSACTIONAL(), // optional
+    messageClass: TemplateUpdatePatchMessageClass::TRANSACTIONAL(), // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -985,7 +985,7 @@ $result = $messaging->templateUpdatePatch(
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: WhatsappCategory::MARKETING() // optional
+    whatsappCategory: TemplateUpdatePatchWhatsappCategory::MARKETING() // optional
 );```
 
 ## template-update
@@ -997,8 +997,8 @@ Change a template's draft
 
 use Revenexx\Client;
 use Revenexx\Services\Messaging;
-use Revenexx\Enums\MessageClass;
-use Revenexx\Enums\WhatsappCategory;
+use Revenexx\Enums\TemplateUpdateMessageClass;
+use Revenexx\Enums\TemplateUpdateWhatsappCategory;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1017,7 +1017,7 @@ $result = $messaging->templateUpdate(
     enabled: true, // optional
     layoutId: '', // optional
     markets: [], // optional
-    messageClass: MessageClass::TRANSACTIONAL(), // optional
+    messageClass: TemplateUpdateMessageClass::TRANSACTIONAL(), // optional
     subject: '', // optional
     testMode: true, // optional
     title: '', // optional
@@ -1025,7 +1025,7 @@ $result = $messaging->templateUpdate(
     validUntil: '2026-01-01T12:00:00Z', // optional
     variableDefaults: [], // optional
     variables: [], // optional
-    whatsappCategory: WhatsappCategory::MARKETING() // optional
+    whatsappCategory: TemplateUpdateWhatsappCategory::MARKETING() // optional
 );```
 
 ## template-version-store

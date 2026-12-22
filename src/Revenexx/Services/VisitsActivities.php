@@ -8,6 +8,7 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\VisitsActivitiesListOrder;
 use Revenexx\Enums\VisitsActivitiesListKind;
+use Revenexx\Enums\ActivityCreateKind;
 
 class VisitsActivities extends Service
 {
@@ -97,20 +98,20 @@ class VisitsActivities extends Service
      * with the same client_id: the repeat answers the activity with 200 and files
      * what the first could not.
      *
-     * @param VisitsActivitiesListKind $kind
+     * @param ActivityCreateKind $kind
      * @param string $organizationId
      * @param string $text
-     * @param ?string $clientId
-     * @param ?string $contactId
-     * @param ?string $contactName
-     * @param ?array $followUp
-     * @param ?string $occurredAt
-     * @param ?string $owner
+     * @param string|\Revenexx\Omitted|null $clientId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $contactName
+     * @param array|\Revenexx\Omitted|null $followUp
+     * @param string|\Revenexx\Omitted|null $occurredAt
+     * @param string|\Revenexx\Omitted|null $owner
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsActivitiesCreate(VisitsActivitiesListKind $kind, string $organizationId, string $text, ?string $clientId = null, ?string $contactId = null, ?string $contactName = null, ?array $followUp = null, ?string $occurredAt = null, ?string $owner = null, ?string $idempotencyKey = null): array
+    public function visitsActivitiesCreate(ActivityCreateKind $kind, string $organizationId, string $text, string|\Revenexx\Omitted|null $clientId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactName = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $followUp = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $occurredAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $owner = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -121,14 +122,26 @@ class VisitsActivities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['client_id'] = $clientId;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['contact_name'] = $contactName;
-        $apiParams['follow_up'] = $followUp;
+        if ($clientId !== \Revenexx\Omitted::Value) {
+            $apiParams['client_id'] = $clientId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($contactName !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_name'] = $contactName;
+        }
+        if ($followUp !== \Revenexx\Omitted::Value) {
+            $apiParams['follow_up'] = $followUp;
+        }
         $apiParams['kind'] = $kind;
-        $apiParams['occurred_at'] = $occurredAt;
+        if ($occurredAt !== \Revenexx\Omitted::Value) {
+            $apiParams['occurred_at'] = $occurredAt;
+        }
         $apiParams['organization_id'] = $organizationId;
-        $apiParams['owner'] = $owner;
+        if ($owner !== \Revenexx\Omitted::Value) {
+            $apiParams['owner'] = $owner;
+        }
         $apiParams['text'] = $text;
 
         $apiHeaders = [];

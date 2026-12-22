@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\GoogleSignals;
-use Revenexx\Enums\LegalBasis;
+use Revenexx\Enums\PurposeUpdateRequestGoogleSignals;
+use Revenexx\Enums\PurposeUpdateRequestLegalBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,11 +18,10 @@ $result = $consentManagerRegistry->consentManagerPurposesUpdate(
     id: '',
     code: 'statistics', // optional
     createdAt: '', // optional
-    description: null, // optional
-    googleSignals: [GoogleSignals::ANALYTICSSTORAGE()], // optional
+    googleSignals: [PurposeUpdateRequestGoogleSignals::ANALYTICSSTORAGE()], // optional
     idBody: '', // optional
     isActive: true, // optional
-    legalBasis: LegalBasis::CONSENT(), // optional
+    legalBasis: PurposeUpdateRequestLegalBasis::CONSENT(), // optional
     name: [
         'de' => 'Statistik',
         'en' => 'Statistics'

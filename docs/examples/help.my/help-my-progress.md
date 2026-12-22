@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpMy;
-use Revenexx\Enums\HelpMyProgressKind;
-use Revenexx\Enums\HelpMyProgressState;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpProgressKind;
+use Revenexx\Enums\HelpProgressState;
+use Revenexx\Enums\HelpProgressSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,12 +16,12 @@ $client = (new Client())
 $helpMy = new HelpMy($client);
 
 $result = $helpMy->helpMyProgress(
-    kind: HelpMyProgressKind::WELCOME(),
+    kind: HelpProgressKind::WELCOME(),
     ref: '',
-    state: HelpMyProgressState::STARTED(),
+    state: HelpProgressState::STARTED(),
     acting: true, // optional
     counts: true, // optional
     step: 1, // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpProgressSurface::SHOP(), // optional
     idempotencyKey: '' // optional
 );```

@@ -30,7 +30,7 @@ Save the banner draft for this market
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerPolicy;
-use Revenexx\Enums\Layout;
+use Revenexx\Enums\BannerDraftUpdateRequestLayout;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -42,7 +42,7 @@ $consentManagerPolicy = new ConsentManagerPolicy($client);
 
 $result = $consentManagerPolicy->consentManagerBannerUpdate(
     imprintUrl: '/impressum', // optional
-    layout: Layout::BOX(), // optional
+    layout: BannerDraftUpdateRequestLayout::BOX(), // optional
     privacyUrl: '/datenschutz', // optional
     texts: [], // optional
     idempotencyKey: '' // optional
@@ -57,7 +57,7 @@ Save one banner draft by its id
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerPolicy;
-use Revenexx\Enums\Layout;
+use Revenexx\Enums\BannerDraftUpdateByIdRequestLayout;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -72,7 +72,7 @@ $result = $consentManagerPolicy->consentManagerBannerUpdateById(
     createdAt: '', // optional
     idBody: '', // optional
     imprintUrl: '/impressum', // optional
-    layout: Layout::BOX(), // optional
+    layout: BannerDraftUpdateByIdRequestLayout::BOX(), // optional
     market: 'de', // optional
     privacyUrl: '/datenschutz', // optional
     texts: [], // optional

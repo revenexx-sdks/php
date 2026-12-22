@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\PricingType;
+use Revenexx\Enums\ShippingMethodsListPricingType;
 use Revenexx\Enums\ShippingMethodMatrixBasis;
 use Revenexx\Enums\ShippingMethodPricingType;
 
@@ -33,7 +33,7 @@ class ShippingMethods extends Service
      * @param ?string $order
      * @param ?string $code
      * @param ?bool $enabled
-     * @param ?PricingType $pricingType
+     * @param ?ShippingMethodsListPricingType $pricingType
      * @param ?string $carrierId
      * @param ?string $carrier
      * @param ?string $externalId
@@ -41,7 +41,7 @@ class ShippingMethods extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $code = null, ?bool $enabled = null, ?PricingType $pricingType = null, ?string $carrierId = null, ?string $carrier = null, ?string $externalId = null, ?string $taxClass = null): array
+    public function shippingMethodsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $code = null, ?bool $enabled = null, ?ShippingMethodsListPricingType $pricingType = null, ?string $carrierId = null, ?string $carrier = null, ?string $externalId = null, ?string $taxClass = null): array
     {
         $apiPath = str_replace(
             [],
@@ -118,34 +118,34 @@ class ShippingMethods extends Service
      *
      * @param string $code
      * @param string $name
-     * @param ?string $carrier
-     * @param ?string $carrierId
-     * @param ?array $checkoutNotes
-     * @param ?array $countries
+     * @param string|\Revenexx\Omitted|null $carrier
+     * @param string|\Revenexx\Omitted|null $carrierId
+     * @param array|\Revenexx\Omitted|null $checkoutNotes
+     * @param array|\Revenexx\Omitted|null $countries
      * @param ?string $currency
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?bool $enabled
-     * @param ?int $etaDaysMax
-     * @param ?int $etaDaysMin
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?float $freeAbove
-     * @param ?array $labels
-     * @param ?string $matrixAttribute
-     * @param ?ShippingMethodMatrixBasis $matrixBasis
-     * @param ?array $metadata
+     * @param int|\Revenexx\Omitted|null $etaDaysMax
+     * @param int|\Revenexx\Omitted|null $etaDaysMin
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param float|\Revenexx\Omitted|null $freeAbove
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param string|\Revenexx\Omitted|null $matrixAttribute
+     * @param ShippingMethodMatrixBasis|\Revenexx\Omitted|null $matrixBasis
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $position
      * @param ?float $price
      * @param ?ShippingMethodPricingType $pricingType
-     * @param ?float $quoteAbove
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $taxClass
+     * @param float|\Revenexx\Omitted|null $quoteAbove
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $taxClass
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsCreate(string $code, string $name, ?string $carrier = null, ?string $carrierId = null, ?array $checkoutNotes = null, ?array $countries = null, ?string $currency = null, ?string $description = null, ?bool $enabled = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?float $freeAbove = null, ?array $labels = null, ?string $matrixAttribute = null, ?ShippingMethodMatrixBasis $matrixBasis = null, ?array $metadata = null, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, ?float $quoteAbove = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $taxClass = null, ?string $idempotencyKey = null): array
+    public function shippingMethodsCreate(string $code, string $name, string|\Revenexx\Omitted|null $carrier = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $carrierId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $checkoutNotes = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $countries = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?bool $enabled = null, int|\Revenexx\Omitted|null $etaDaysMax = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $etaDaysMin = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $freeAbove = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $matrixAttribute = \Revenexx\Omitted::Value, ShippingMethodMatrixBasis|\Revenexx\Omitted|null $matrixBasis = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, float|\Revenexx\Omitted|null $quoteAbove = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $taxClass = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -156,46 +156,77 @@ class ShippingMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['carrier'] = $carrier;
-        $apiParams['carrier_id'] = $carrierId;
-        $apiParams['checkout_notes'] = $checkoutNotes;
+        if ($carrier !== \Revenexx\Omitted::Value) {
+            $apiParams['carrier'] = $carrier;
+        }
+        if ($carrierId !== \Revenexx\Omitted::Value) {
+            $apiParams['carrier_id'] = $carrierId;
+        }
+        if ($checkoutNotes !== \Revenexx\Omitted::Value) {
+            $apiParams['checkout_notes'] = $checkoutNotes;
+        }
         $apiParams['code'] = $code;
-        $apiParams['countries'] = $countries;
-
+        if ($countries !== \Revenexx\Omitted::Value) {
+            $apiParams['countries'] = $countries;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['eta_days_max'] = $etaDaysMax;
-        $apiParams['eta_days_min'] = $etaDaysMin;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['free_above'] = $freeAbove;
-        $apiParams['labels'] = $labels;
-        $apiParams['matrix_attribute'] = $matrixAttribute;
-        $apiParams['matrix_basis'] = $matrixBasis;
-        $apiParams['metadata'] = $metadata;
+        if ($etaDaysMax !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_max'] = $etaDaysMax;
+        }
+        if ($etaDaysMin !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_min'] = $etaDaysMin;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($freeAbove !== \Revenexx\Omitted::Value) {
+            $apiParams['free_above'] = $freeAbove;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($matrixAttribute !== \Revenexx\Omitted::Value) {
+            $apiParams['matrix_attribute'] = $matrixAttribute;
+        }
+        if ($matrixBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['matrix_basis'] = $matrixBasis;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($price)) {
             $apiParams['price'] = $price;
         }
-
         if (!is_null($pricingType)) {
             $apiParams['pricing_type'] = $pricingType;
         }
-        $apiParams['quote_above'] = $quoteAbove;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['tax_class'] = $taxClass;
+        if ($quoteAbove !== \Revenexx\Omitted::Value) {
+            $apiParams['quote_above'] = $quoteAbove;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($taxClass !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_class'] = $taxClass;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -375,36 +406,36 @@ class ShippingMethods extends Service
      * share `code` or `external_id` — that is the 409.
      *
      * @param string $id
-     * @param ?string $carrier
-     * @param ?string $carrierId
-     * @param ?array $checkoutNotes
+     * @param string|\Revenexx\Omitted|null $carrier
+     * @param string|\Revenexx\Omitted|null $carrierId
+     * @param array|\Revenexx\Omitted|null $checkoutNotes
      * @param ?string $code
-     * @param ?array $countries
+     * @param array|\Revenexx\Omitted|null $countries
      * @param ?string $currency
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?bool $enabled
-     * @param ?int $etaDaysMax
-     * @param ?int $etaDaysMin
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?float $freeAbove
-     * @param ?array $labels
-     * @param ?string $matrixAttribute
-     * @param ?ShippingMethodMatrixBasis $matrixBasis
-     * @param ?array $metadata
+     * @param int|\Revenexx\Omitted|null $etaDaysMax
+     * @param int|\Revenexx\Omitted|null $etaDaysMin
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param float|\Revenexx\Omitted|null $freeAbove
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param string|\Revenexx\Omitted|null $matrixAttribute
+     * @param ShippingMethodMatrixBasis|\Revenexx\Omitted|null $matrixBasis
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?int $position
      * @param ?float $price
      * @param ?ShippingMethodPricingType $pricingType
-     * @param ?float $quoteAbove
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $taxClass
+     * @param float|\Revenexx\Omitted|null $quoteAbove
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $taxClass
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsUpdate(string $id, ?string $carrier = null, ?string $carrierId = null, ?array $checkoutNotes = null, ?string $code = null, ?array $countries = null, ?string $currency = null, ?string $description = null, ?bool $enabled = null, ?int $etaDaysMax = null, ?int $etaDaysMin = null, ?string $externalId = null, ?array $externalRefs = null, ?float $freeAbove = null, ?array $labels = null, ?string $matrixAttribute = null, ?ShippingMethodMatrixBasis $matrixBasis = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, ?float $quoteAbove = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $taxClass = null, ?string $idempotencyKey = null): array
+    public function shippingMethodsUpdate(string $id, string|\Revenexx\Omitted|null $carrier = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $carrierId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $checkoutNotes = \Revenexx\Omitted::Value, ?string $code = null, array|\Revenexx\Omitted|null $countries = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?bool $enabled = null, int|\Revenexx\Omitted|null $etaDaysMax = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $etaDaysMin = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $freeAbove = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $matrixAttribute = \Revenexx\Omitted::Value, ShippingMethodMatrixBasis|\Revenexx\Omitted|null $matrixBasis = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, ?float $price = null, ?ShippingMethodPricingType $pricingType = null, float|\Revenexx\Omitted|null $quoteAbove = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $taxClass = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -415,52 +446,81 @@ class ShippingMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['carrier'] = $carrier;
-        $apiParams['carrier_id'] = $carrierId;
-        $apiParams['checkout_notes'] = $checkoutNotes;
-
+        if ($carrier !== \Revenexx\Omitted::Value) {
+            $apiParams['carrier'] = $carrier;
+        }
+        if ($carrierId !== \Revenexx\Omitted::Value) {
+            $apiParams['carrier_id'] = $carrierId;
+        }
+        if ($checkoutNotes !== \Revenexx\Omitted::Value) {
+            $apiParams['checkout_notes'] = $checkoutNotes;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['countries'] = $countries;
-
+        if ($countries !== \Revenexx\Omitted::Value) {
+            $apiParams['countries'] = $countries;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['eta_days_max'] = $etaDaysMax;
-        $apiParams['eta_days_min'] = $etaDaysMin;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['free_above'] = $freeAbove;
-        $apiParams['labels'] = $labels;
-        $apiParams['matrix_attribute'] = $matrixAttribute;
-        $apiParams['matrix_basis'] = $matrixBasis;
-        $apiParams['metadata'] = $metadata;
-
+        if ($etaDaysMax !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_max'] = $etaDaysMax;
+        }
+        if ($etaDaysMin !== \Revenexx\Omitted::Value) {
+            $apiParams['eta_days_min'] = $etaDaysMin;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($freeAbove !== \Revenexx\Omitted::Value) {
+            $apiParams['free_above'] = $freeAbove;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($matrixAttribute !== \Revenexx\Omitted::Value) {
+            $apiParams['matrix_attribute'] = $matrixAttribute;
+        }
+        if ($matrixBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['matrix_basis'] = $matrixBasis;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($price)) {
             $apiParams['price'] = $price;
         }
-
         if (!is_null($pricingType)) {
             $apiParams['pricing_type'] = $pricingType;
         }
-        $apiParams['quote_above'] = $quoteAbove;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['tax_class'] = $taxClass;
+        if ($quoteAbove !== \Revenexx\Omitted::Value) {
+            $apiParams['quote_above'] = $quoteAbove;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($taxClass !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_class'] = $taxClass;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -578,15 +638,12 @@ class ShippingMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($fromValue)) {
             $apiParams['from_value'] = $fromValue;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($price)) {
             $apiParams['price'] = $price;
         }
@@ -670,14 +727,14 @@ class ShippingMethods extends Service
      * @param float $basePrice
      * @param float $step
      * @param float $toValue
-     * @param ?float $fromValue
-     * @param ?bool $replace
-     * @param ?float $stepPrice
+     * @param float|\Revenexx\Omitted|null $fromValue
+     * @param bool|\Revenexx\Omitted|null $replace
+     * @param float|\Revenexx\Omitted|null $stepPrice
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingTiersLadder(string $methodId, float $basePrice, float $step, float $toValue, ?float $fromValue = null, ?bool $replace = null, ?float $stepPrice = null, ?string $idempotencyKey = null): array
+    public function shippingTiersLadder(string $methodId, float $basePrice, float $step, float $toValue, float|\Revenexx\Omitted|null $fromValue = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $replace = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $stepPrice = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{method_id}'],
@@ -689,10 +746,16 @@ class ShippingMethods extends Service
 
         $apiParams = [];
         $apiParams['base_price'] = $basePrice;
-        $apiParams['from_value'] = $fromValue;
-        $apiParams['replace'] = $replace;
+        if ($fromValue !== \Revenexx\Omitted::Value) {
+            $apiParams['from_value'] = $fromValue;
+        }
+        if ($replace !== \Revenexx\Omitted::Value) {
+            $apiParams['replace'] = $replace;
+        }
         $apiParams['step'] = $step;
-        $apiParams['step_price'] = $stepPrice;
+        if ($stepPrice !== \Revenexx\Omitted::Value) {
+            $apiParams['step_price'] = $stepPrice;
+        }
         $apiParams['to_value'] = $toValue;
 
         $apiHeaders = [];
@@ -847,15 +910,12 @@ class ShippingMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($fromValue)) {
             $apiParams['from_value'] = $fromValue;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($price)) {
             $apiParams['price'] = $price;
         }
@@ -892,22 +952,22 @@ class ShippingMethods extends Service
      * reason. So is a tax rate that cannot be resolved — `tax.resolved: false`
      * means the rates are UNKNOWN, not untaxed.
      *
-     * @param ?string $at
-     * @param ?array $attributes
-     * @param ?string $country
-     * @param ?string $currency
-     * @param ?string $marketId
-     * @param ?float $orderValue
-     * @param ?float $orderValueGross
-     * @param ?float $orderValueNet
-     * @param ?float $quantity
-     * @param ?float $weight
-     * @param ?string $weightUnit
+     * @param string|\Revenexx\Omitted|null $at
+     * @param array|\Revenexx\Omitted|null $attributes
+     * @param string|\Revenexx\Omitted|null $country
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $marketId
+     * @param float|\Revenexx\Omitted|null $orderValue
+     * @param float|\Revenexx\Omitted|null $orderValueGross
+     * @param float|\Revenexx\Omitted|null $orderValueNet
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param float|\Revenexx\Omitted|null $weight
+     * @param string|\Revenexx\Omitted|null $weightUnit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function shippingRates(?string $at = null, ?array $attributes = null, ?string $country = null, ?string $currency = null, ?string $marketId = null, ?float $orderValue = null, ?float $orderValueGross = null, ?float $orderValueNet = null, ?float $quantity = null, ?float $weight = null, ?string $weightUnit = null, ?string $idempotencyKey = null): array
+    public function shippingRates(string|\Revenexx\Omitted|null $at = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $attributes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $country = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $marketId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $orderValue = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $orderValueGross = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $orderValueNet = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $weight = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $weightUnit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -918,17 +978,39 @@ class ShippingMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['at'] = $at;
-        $apiParams['attributes'] = $attributes;
-        $apiParams['country'] = $country;
-        $apiParams['currency'] = $currency;
-        $apiParams['market_id'] = $marketId;
-        $apiParams['order_value'] = $orderValue;
-        $apiParams['order_value_gross'] = $orderValueGross;
-        $apiParams['order_value_net'] = $orderValueNet;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['weight'] = $weight;
-        $apiParams['weight_unit'] = $weightUnit;
+        if ($at !== \Revenexx\Omitted::Value) {
+            $apiParams['at'] = $at;
+        }
+        if ($attributes !== \Revenexx\Omitted::Value) {
+            $apiParams['attributes'] = $attributes;
+        }
+        if ($country !== \Revenexx\Omitted::Value) {
+            $apiParams['country'] = $country;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($marketId !== \Revenexx\Omitted::Value) {
+            $apiParams['market_id'] = $marketId;
+        }
+        if ($orderValue !== \Revenexx\Omitted::Value) {
+            $apiParams['order_value'] = $orderValue;
+        }
+        if ($orderValueGross !== \Revenexx\Omitted::Value) {
+            $apiParams['order_value_gross'] = $orderValueGross;
+        }
+        if ($orderValueNet !== \Revenexx\Omitted::Value) {
+            $apiParams['order_value_net'] = $orderValueNet;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($weight !== \Revenexx\Omitted::Value) {
+            $apiParams['weight'] = $weight;
+        }
+        if ($weightUnit !== \Revenexx\Omitted::Value) {
+            $apiParams['weight_unit'] = $weightUnit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

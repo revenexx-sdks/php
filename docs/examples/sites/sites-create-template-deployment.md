@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
+use Revenexx\Enums\SitesCreateTemplateDeploymentType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,6 +19,6 @@ $result = $sites->sitesCreateTemplateDeployment(
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: CubesCreateVcsDeploymentType::BRANCH(),
+    type: SitesCreateTemplateDeploymentType::BRANCH(),
     activate: true // optional
 );```

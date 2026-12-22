@@ -7,11 +7,15 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\AttributionModel;
-use Revenexx\Enums\GoalMetric;
-use Revenexx\Enums\CampaignsCreateStatus;
-use Revenexx\Enums\AssetApp;
-use Revenexx\Enums\CampaignsPerformanceModel;
+use Revenexx\Enums\CampaignWriteAttributionModel;
+use Revenexx\Enums\CampaignWriteGoalMetric;
+use Revenexx\Enums\CampaignWriteStatus;
+use Revenexx\Enums\CampaignPatchAttributionModel;
+use Revenexx\Enums\CampaignPatchGoalMetric;
+use Revenexx\Enums\CampaignPatchStatus;
+use Revenexx\Enums\CampaignAttachRequestAssetApp;
+use Revenexx\Enums\CampaignDetachRequestAssetApp;
+use Revenexx\Enums\CampaignsModel;
 use Revenexx\Enums\Lang;
 
 class Campaigns extends Service
@@ -164,30 +168,30 @@ class Campaigns extends Service
 
     /**
      * @param string $name
-     * @param ?AttributionModel $attributionModel
+     * @param CampaignWriteAttributionModel|\Revenexx\Omitted|null $attributionModel
      * @param ?mixed $audienceIds
      * @param ?string $code
-     * @param ?string $compareCampaignId
+     * @param string|\Revenexx\Omitted|null $compareCampaignId
      * @param ?string $currency
-     * @param ?string $description
-     * @param ?string $endsAt
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $endsAt
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?GoalMetric $goalMetric
-     * @param ?float $goalValue
+     * @param CampaignWriteGoalMetric|\Revenexx\Omitted|null $goalMetric
+     * @param float|\Revenexx\Omitted|null $goalValue
      * @param ?mixed $metadata
-     * @param ?string $ownerId
+     * @param string|\Revenexx\Omitted|null $ownerId
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $startsAt
-     * @param ?CampaignsCreateStatus $status
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $startsAt
+     * @param ?CampaignWriteStatus $status
      * @param ?mixed $tags
-     * @param ?string $utmCampaign
+     * @param string|\Revenexx\Omitted|null $utmCampaign
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsCreate(string $name, ?AttributionModel $attributionModel = null, mixed $audienceIds = null, ?string $code = null, ?string $compareCampaignId = null, ?string $currency = null, ?string $description = null, ?string $endsAt = null, ?string $externalId = null, mixed $externalRefs = null, ?GoalMetric $goalMetric = null, ?float $goalValue = null, mixed $metadata = null, ?string $ownerId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $startsAt = null, ?CampaignsCreateStatus $status = null, mixed $tags = null, ?string $utmCampaign = null, ?string $idempotencyKey = null): array
+    public function campaignsCreate(string $name, CampaignWriteAttributionModel|\Revenexx\Omitted|null $attributionModel = \Revenexx\Omitted::Value, mixed $audienceIds = null, ?string $code = null, string|\Revenexx\Omitted|null $compareCampaignId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $endsAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, CampaignWriteGoalMetric|\Revenexx\Omitted|null $goalMetric = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $goalValue = \Revenexx\Omitted::Value, mixed $metadata = null, string|\Revenexx\Omitted|null $ownerId = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startsAt = \Revenexx\Omitted::Value, ?CampaignWriteStatus $status = null, mixed $tags = null, string|\Revenexx\Omitted|null $utmCampaign = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -198,50 +202,64 @@ class Campaigns extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['attribution_model'] = $attributionModel;
-
+        if ($attributionModel !== \Revenexx\Omitted::Value) {
+            $apiParams['attribution_model'] = $attributionModel;
+        }
         if (!is_null($audienceIds)) {
             $apiParams['audience_ids'] = $audienceIds;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['compare_campaign_id'] = $compareCampaignId;
-
+        if ($compareCampaignId !== \Revenexx\Omitted::Value) {
+            $apiParams['compare_campaign_id'] = $compareCampaignId;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-        $apiParams['ends_at'] = $endsAt;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($endsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ends_at'] = $endsAt;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-        $apiParams['goal_metric'] = $goalMetric;
-        $apiParams['goal_value'] = $goalValue;
-
+        if ($goalMetric !== \Revenexx\Omitted::Value) {
+            $apiParams['goal_metric'] = $goalMetric;
+        }
+        if ($goalValue !== \Revenexx\Omitted::Value) {
+            $apiParams['goal_value'] = $goalValue;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-        $apiParams['owner_id'] = $ownerId;
-
+        if ($ownerId !== \Revenexx\Omitted::Value) {
+            $apiParams['owner_id'] = $ownerId;
+        }
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['starts_at'] = $startsAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($startsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['starts_at'] = $startsAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($tags)) {
             $apiParams['tags'] = $tags;
         }
-        $apiParams['utm_campaign'] = $utmCampaign;
+        if ($utmCampaign !== \Revenexx\Omitted::Value) {
+            $apiParams['utm_campaign'] = $utmCampaign;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -430,31 +448,31 @@ class Campaigns extends Service
 
     /**
      * @param string $id
-     * @param ?AttributionModel $attributionModel
+     * @param CampaignPatchAttributionModel|\Revenexx\Omitted|null $attributionModel
      * @param ?mixed $audienceIds
      * @param ?string $code
-     * @param ?string $compareCampaignId
+     * @param string|\Revenexx\Omitted|null $compareCampaignId
      * @param ?string $currency
-     * @param ?string $description
-     * @param ?string $endsAt
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $endsAt
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?GoalMetric $goalMetric
-     * @param ?float $goalValue
+     * @param CampaignPatchGoalMetric|\Revenexx\Omitted|null $goalMetric
+     * @param float|\Revenexx\Omitted|null $goalValue
      * @param ?mixed $metadata
      * @param ?string $name
-     * @param ?string $ownerId
+     * @param string|\Revenexx\Omitted|null $ownerId
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $startsAt
-     * @param ?CampaignsCreateStatus $status
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $startsAt
+     * @param ?CampaignPatchStatus $status
      * @param ?mixed $tags
-     * @param ?string $utmCampaign
+     * @param string|\Revenexx\Omitted|null $utmCampaign
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsUpdate(string $id, ?AttributionModel $attributionModel = null, mixed $audienceIds = null, ?string $code = null, ?string $compareCampaignId = null, ?string $currency = null, ?string $description = null, ?string $endsAt = null, ?string $externalId = null, mixed $externalRefs = null, ?GoalMetric $goalMetric = null, ?float $goalValue = null, mixed $metadata = null, ?string $name = null, ?string $ownerId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $startsAt = null, ?CampaignsCreateStatus $status = null, mixed $tags = null, ?string $utmCampaign = null, ?string $idempotencyKey = null): array
+    public function campaignsUpdate(string $id, CampaignPatchAttributionModel|\Revenexx\Omitted|null $attributionModel = \Revenexx\Omitted::Value, mixed $audienceIds = null, ?string $code = null, string|\Revenexx\Omitted|null $compareCampaignId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $endsAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, CampaignPatchGoalMetric|\Revenexx\Omitted|null $goalMetric = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $goalValue = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, string|\Revenexx\Omitted|null $ownerId = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startsAt = \Revenexx\Omitted::Value, ?CampaignPatchStatus $status = null, mixed $tags = null, string|\Revenexx\Omitted|null $utmCampaign = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -465,53 +483,66 @@ class Campaigns extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['attribution_model'] = $attributionModel;
-
+        if ($attributionModel !== \Revenexx\Omitted::Value) {
+            $apiParams['attribution_model'] = $attributionModel;
+        }
         if (!is_null($audienceIds)) {
             $apiParams['audience_ids'] = $audienceIds;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['compare_campaign_id'] = $compareCampaignId;
-
+        if ($compareCampaignId !== \Revenexx\Omitted::Value) {
+            $apiParams['compare_campaign_id'] = $compareCampaignId;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-        $apiParams['ends_at'] = $endsAt;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($endsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ends_at'] = $endsAt;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-        $apiParams['goal_metric'] = $goalMetric;
-        $apiParams['goal_value'] = $goalValue;
-
+        if ($goalMetric !== \Revenexx\Omitted::Value) {
+            $apiParams['goal_metric'] = $goalMetric;
+        }
+        if ($goalValue !== \Revenexx\Omitted::Value) {
+            $apiParams['goal_value'] = $goalValue;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['owner_id'] = $ownerId;
-
+        if ($ownerId !== \Revenexx\Omitted::Value) {
+            $apiParams['owner_id'] = $ownerId;
+        }
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['starts_at'] = $startsAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($startsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['starts_at'] = $startsAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($tags)) {
             $apiParams['tags'] = $tags;
         }
-        $apiParams['utm_campaign'] = $utmCampaign;
+        if ($utmCampaign !== \Revenexx\Omitted::Value) {
+            $apiParams['utm_campaign'] = $utmCampaign;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -542,7 +573,7 @@ class Campaigns extends Service
      *
      * @param string $id
      * @param ?string $adCampaignLinkId
-     * @param ?AssetApp $assetApp
+     * @param ?CampaignAttachRequestAssetApp $assetApp
      * @param ?string $assetEntity
      * @param ?string $assetId
      * @param ?string $formId
@@ -556,7 +587,7 @@ class Campaigns extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsAttach(string $id, ?string $adCampaignLinkId = null, ?AssetApp $assetApp = null, ?string $assetEntity = null, ?string $assetId = null, ?string $formId = null, ?string $journeyId = null, ?string $label = null, ?string $libraryItemId = null, ?string $mailingId = null, ?string $pageId = null, ?string $promotionId = null, ?string $idempotencyKey = null): array
+    public function campaignsAttach(string $id, ?string $adCampaignLinkId = null, ?CampaignAttachRequestAssetApp $assetApp = null, ?string $assetEntity = null, ?string $assetId = null, ?string $formId = null, ?string $journeyId = null, ?string $label = null, ?string $libraryItemId = null, ?string $mailingId = null, ?string $pageId = null, ?string $promotionId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -567,47 +598,36 @@ class Campaigns extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($adCampaignLinkId)) {
             $apiParams['ad_campaign_link_id'] = $adCampaignLinkId;
         }
-
         if (!is_null($assetApp)) {
             $apiParams['asset_app'] = $assetApp;
         }
-
         if (!is_null($assetEntity)) {
             $apiParams['asset_entity'] = $assetEntity;
         }
-
         if (!is_null($assetId)) {
             $apiParams['asset_id'] = $assetId;
         }
-
         if (!is_null($formId)) {
             $apiParams['form_id'] = $formId;
         }
-
         if (!is_null($journeyId)) {
             $apiParams['journey_id'] = $journeyId;
         }
-
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-
         if (!is_null($libraryItemId)) {
             $apiParams['library_item_id'] = $libraryItemId;
         }
-
         if (!is_null($mailingId)) {
             $apiParams['mailing_id'] = $mailingId;
         }
-
         if (!is_null($pageId)) {
             $apiParams['page_id'] = $pageId;
         }
-
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
@@ -688,7 +708,7 @@ class Campaigns extends Service
      *
      * @param string $id
      * @param ?string $adCampaignLinkId
-     * @param ?AssetApp $assetApp
+     * @param ?CampaignDetachRequestAssetApp $assetApp
      * @param ?string $assetEntity
      * @param ?string $assetId
      * @param ?string $formId
@@ -702,7 +722,7 @@ class Campaigns extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsDetach(string $id, ?string $adCampaignLinkId = null, ?AssetApp $assetApp = null, ?string $assetEntity = null, ?string $assetId = null, ?string $formId = null, ?string $journeyId = null, ?string $label = null, ?string $libraryItemId = null, ?string $mailingId = null, ?string $pageId = null, ?string $promotionId = null, ?string $idempotencyKey = null): array
+    public function campaignsDetach(string $id, ?string $adCampaignLinkId = null, ?CampaignDetachRequestAssetApp $assetApp = null, ?string $assetEntity = null, ?string $assetId = null, ?string $formId = null, ?string $journeyId = null, ?string $label = null, ?string $libraryItemId = null, ?string $mailingId = null, ?string $pageId = null, ?string $promotionId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -713,47 +733,36 @@ class Campaigns extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($adCampaignLinkId)) {
             $apiParams['ad_campaign_link_id'] = $adCampaignLinkId;
         }
-
         if (!is_null($assetApp)) {
             $apiParams['asset_app'] = $assetApp;
         }
-
         if (!is_null($assetEntity)) {
             $apiParams['asset_entity'] = $assetEntity;
         }
-
         if (!is_null($assetId)) {
             $apiParams['asset_id'] = $assetId;
         }
-
         if (!is_null($formId)) {
             $apiParams['form_id'] = $formId;
         }
-
         if (!is_null($journeyId)) {
             $apiParams['journey_id'] = $journeyId;
         }
-
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-
         if (!is_null($libraryItemId)) {
             $apiParams['library_item_id'] = $libraryItemId;
         }
-
         if (!is_null($mailingId)) {
             $apiParams['mailing_id'] = $mailingId;
         }
-
         if (!is_null($pageId)) {
             $apiParams['page_id'] = $pageId;
         }
-
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
@@ -806,16 +815,13 @@ class Campaigns extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($content)) {
             $apiParams['content'] = $content;
         }
         $apiParams['medium'] = $medium;
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($term)) {
             $apiParams['term'] = $term;
         }
@@ -856,11 +862,11 @@ class Campaigns extends Service
      * clicks, redemptions, sign-ups and credited orders per day.
      *
      * @param string $id
-     * @param ?CampaignsPerformanceModel $model
+     * @param ?CampaignsModel $model
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsPerformance(string $id, ?CampaignsPerformanceModel $model = null): array
+    public function campaignsPerformance(string $id, ?CampaignsModel $model = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -951,11 +957,11 @@ class Campaigns extends Service
      * worded in the caller language.
      *
      * @param string $id
-     * @param ?CampaignsPerformanceModel $model
+     * @param ?CampaignsModel $model
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsResults(string $id, ?CampaignsPerformanceModel $model = null): array
+    public function campaignsResults(string $id, ?CampaignsModel $model = null): array
     {
         $apiPath = str_replace(
             ['{id}'],

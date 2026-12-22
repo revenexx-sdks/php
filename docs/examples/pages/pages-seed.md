@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
-use Revenexx\Enums\PagesSeedMode;
+use Revenexx\Enums\SeedRequestMode;
 use Revenexx\Enums\PageSite;
 
 $client = (new Client())
@@ -18,7 +18,7 @@ $result = $pages->pagesSeed(
     actor: [], // optional
     library: [], // optional
     menus: [], // optional
-    mode: PagesSeedMode::FILL(), // optional
+    mode: SeedRequestMode::FILL(), // optional
     pages: [], // optional
     settings: [], // optional
     site: PageSite::SHOP(), // optional

@@ -67,8 +67,8 @@ Create a marketing tag
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerTagsCreateKind;
-use Revenexx\Enums\Load;
+use Revenexx\Enums\TagManagerMarketingTagInputKind;
+use Revenexx\Enums\TagManagerMarketingTagInputLoad;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -85,8 +85,8 @@ $result = $tagManagerTags->tagManagerTagsCreate(
     description: '', // optional
     eventMap: [], // optional
     isActive: true, // optional
-    kind: TagManagerTagsCreateKind::REGISTRY(), // optional
-    load: Load::IMMEDIATE(), // optional
+    kind: TagManagerMarketingTagInputKind::REGISTRY(), // optional
+    load: TagManagerMarketingTagInputLoad::IMMEDIATE(), // optional
     name: '', // optional
     purposeCode: '', // optional
     registryKey: '', // optional
@@ -149,8 +149,8 @@ Edit a marketing tag
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerTagsCreateKind;
-use Revenexx\Enums\Load;
+use Revenexx\Enums\TagManagerMarketingTagInputKind;
+use Revenexx\Enums\TagManagerMarketingTagInputLoad;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -168,8 +168,8 @@ $result = $tagManagerTags->tagManagerTagsUpdate(
     description: '', // optional
     eventMap: [], // optional
     isActive: true, // optional
-    kind: TagManagerTagsCreateKind::REGISTRY(), // optional
-    load: Load::IMMEDIATE(), // optional
+    kind: TagManagerMarketingTagInputKind::REGISTRY(), // optional
+    load: TagManagerMarketingTagInputLoad::IMMEDIATE(), // optional
     name: '', // optional
     purposeCode: '', // optional
     registryKey: '', // optional
@@ -309,7 +309,7 @@ Create a trigger
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerTriggersCreateKind;
+use Revenexx\Enums\TagManagerTriggerInputKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -323,7 +323,7 @@ $result = $tagManagerTags->tagManagerTriggersCreate(
     code: '', // optional
     conditions: [], // optional
     eventName: '', // optional
-    kind: TagManagerTriggersCreateKind::PAGEVIEW(), // optional
+    kind: TagManagerTriggerInputKind::PAGEVIEW(), // optional
     name: '', // optional
     idempotencyKey: '' // optional
 );```
@@ -382,7 +382,7 @@ Edit a trigger
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerTriggersCreateKind;
+use Revenexx\Enums\TagManagerTriggerInputKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -397,7 +397,7 @@ $result = $tagManagerTags->tagManagerTriggersUpdate(
     code: '', // optional
     conditions: [], // optional
     eventName: '', // optional
-    kind: TagManagerTriggersCreateKind::PAGEVIEW(), // optional
+    kind: TagManagerTriggerInputKind::PAGEVIEW(), // optional
     name: '', // optional
     idempotencyKey: '' // optional
 );```
@@ -442,7 +442,7 @@ Create a variable
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerVariablesCreateKind;
+use Revenexx\Enums\TagManagerVariableInputKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -455,7 +455,7 @@ $tagManagerTags = new TagManagerTags($client);
 $result = $tagManagerTags->tagManagerVariablesCreate(
     code: '', // optional
     constantValue: null, // optional
-    kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
+    kind: TagManagerVariableInputKind::EVENTFIELD(), // optional
     name: '', // optional
     path: '', // optional
     idempotencyKey: '' // optional
@@ -515,7 +515,7 @@ Edit a variable
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerVariablesCreateKind;
+use Revenexx\Enums\TagManagerVariableInputKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -529,7 +529,7 @@ $result = $tagManagerTags->tagManagerVariablesUpdate(
     id: '',
     code: '', // optional
     constantValue: null, // optional
-    kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
+    kind: TagManagerVariableInputKind::EVENTFIELD(), // optional
     name: '', // optional
     path: '', // optional
     idempotencyKey: '' // optional

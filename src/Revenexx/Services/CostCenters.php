@@ -6,10 +6,12 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Discarded;
-use Revenexx\Enums\BudgetType;
-use Revenexx\Enums\Conditions;
-use Revenexx\Enums\CostCentersRestrictionsCreateType;
+use Revenexx\Enums\CostCentersBudgetsListDiscarded;
+use Revenexx\Enums\CostCenterCreateRequestBudgetType;
+use Revenexx\Enums\CostCenterUpdateRequestBudgetType;
+use Revenexx\Enums\EvaluateRequestConditions;
+use Revenexx\Enums\CostCenterRestrictionCreateRequestType;
+use Revenexx\Enums\CostCenterRestrictionUpdateRequestType;
 use Revenexx\Enums\CostCentersVocabularyName;
 
 class CostCenters extends Service
@@ -102,11 +104,11 @@ class CostCenters extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
-     * @param ?Discarded $discarded
+     * @param ?CostCentersBudgetsListDiscarded $discarded
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?Discarded $discarded = null): array
+    public function costCentersBudgetsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?CostCentersBudgetsListDiscarded $discarded = null): array
     {
         $apiPath = str_replace(
             [],
@@ -152,17 +154,17 @@ class CostCenters extends Service
      * @param string $name
      * @param ?bool $active
      * @param ?float $initialValue
-     * @param ?array $metadata
-     * @param ?int $periodLength
-     * @param ?string $periodStart
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param int|\Revenexx\Omitted|null $periodLength
+     * @param string|\Revenexx\Omitted|null $periodStart
      * @param ?bool $recurring
      * @param ?int $sequence
-     * @param ?array $takeover
+     * @param array|\Revenexx\Omitted|null $takeover
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsCreate(string $costCenterId, string $name, ?bool $active = null, ?float $initialValue = null, ?array $metadata = null, ?int $periodLength = null, ?string $periodStart = null, ?bool $recurring = null, ?int $sequence = null, ?array $takeover = null, ?string $idempotencyKey = null): array
+    public function costCentersBudgetsCreate(string $costCenterId, string $name, ?bool $active = null, ?float $initialValue = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $periodLength = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $periodStart = \Revenexx\Omitted::Value, ?bool $recurring = null, ?int $sequence = null, array|\Revenexx\Omitted|null $takeover = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -173,28 +175,32 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['cost_center_id'] = $costCenterId;
-
         if (!is_null($initialValue)) {
             $apiParams['initial_value'] = $initialValue;
         }
-        $apiParams['metadata'] = $metadata;
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['period_length'] = $periodLength;
-        $apiParams['period_start'] = $periodStart;
-
+        if ($periodLength !== \Revenexx\Omitted::Value) {
+            $apiParams['period_length'] = $periodLength;
+        }
+        if ($periodStart !== \Revenexx\Omitted::Value) {
+            $apiParams['period_start'] = $periodStart;
+        }
         if (!is_null($recurring)) {
             $apiParams['recurring'] = $recurring;
         }
-
         if (!is_null($sequence)) {
             $apiParams['sequence'] = $sequence;
         }
-        $apiParams['takeover'] = $takeover;
+        if ($takeover !== \Revenexx\Omitted::Value) {
+            $apiParams['takeover'] = $takeover;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -218,12 +224,12 @@ class CostCenters extends Service
     }
 
     /**
-     * @param ?string $today
+     * @param string|\Revenexx\Omitted|null $today
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsRollover(?string $today = null, ?string $idempotencyKey = null): array
+    public function costCentersBudgetsRollover(string|\Revenexx\Omitted|null $today = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -234,7 +240,9 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['today'] = $today;
+        if ($today !== \Revenexx\Omitted::Value) {
+            $apiParams['today'] = $today;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -296,18 +304,18 @@ class CostCenters extends Service
      * @param ?bool $active
      * @param ?string $costCenterId
      * @param ?float $initialValue
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
-     * @param ?int $periodLength
-     * @param ?string $periodStart
+     * @param int|\Revenexx\Omitted|null $periodLength
+     * @param string|\Revenexx\Omitted|null $periodStart
      * @param ?bool $recurring
      * @param ?int $sequence
-     * @param ?array $takeover
+     * @param array|\Revenexx\Omitted|null $takeover
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?float $initialValue = null, ?array $metadata = null, ?string $name = null, ?int $periodLength = null, ?string $periodStart = null, ?bool $recurring = null, ?int $sequence = null, ?array $takeover = null, ?string $idempotencyKey = null): array
+    public function costCentersBudgetsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?float $initialValue = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, int|\Revenexx\Omitted|null $periodLength = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $periodStart = \Revenexx\Omitted::Value, ?bool $recurring = null, ?int $sequence = null, array|\Revenexx\Omitted|null $takeover = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -318,34 +326,36 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($costCenterId)) {
             $apiParams['cost_center_id'] = $costCenterId;
         }
-
         if (!is_null($initialValue)) {
             $apiParams['initial_value'] = $initialValue;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['period_length'] = $periodLength;
-        $apiParams['period_start'] = $periodStart;
-
+        if ($periodLength !== \Revenexx\Omitted::Value) {
+            $apiParams['period_length'] = $periodLength;
+        }
+        if ($periodStart !== \Revenexx\Omitted::Value) {
+            $apiParams['period_start'] = $periodStart;
+        }
         if (!is_null($recurring)) {
             $apiParams['recurring'] = $recurring;
         }
-
         if (!is_null($sequence)) {
             $apiParams['sequence'] = $sequence;
         }
-        $apiParams['takeover'] = $takeover;
+        if ($takeover !== \Revenexx\Omitted::Value) {
+            $apiParams['takeover'] = $takeover;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -371,15 +381,15 @@ class CostCenters extends Service
     /**
      * @param string $id
      * @param string $actor
-     * @param ?float $amount
-     * @param ?string $currency
-     * @param ?string $note
-     * @param ?float $target
+     * @param float|\Revenexx\Omitted|null $amount
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $note
+     * @param float|\Revenexx\Omitted|null $target
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsAdjust(string $id, string $actor, ?float $amount = null, ?string $currency = null, ?string $note = null, ?float $target = null, ?string $idempotencyKey = null): array
+    public function costCentersBudgetsAdjust(string $id, string $actor, float|\Revenexx\Omitted|null $amount = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $target = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -391,10 +401,18 @@ class CostCenters extends Service
 
         $apiParams = [];
         $apiParams['actor'] = $actor;
-        $apiParams['amount'] = $amount;
-        $apiParams['currency'] = $currency;
-        $apiParams['note'] = $note;
-        $apiParams['target'] = $target;
+        if ($amount !== \Revenexx\Omitted::Value) {
+            $apiParams['amount'] = $amount;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($target !== \Revenexx\Omitted::Value) {
+            $apiParams['target'] = $target;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -419,13 +437,13 @@ class CostCenters extends Service
 
     /**
      * @param string $id
-     * @param ?string $actor
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersBudgetsDiscard(string $id, ?string $actor = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function costCentersBudgetsDiscard(string $id, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -436,8 +454,12 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
-        $apiParams['note'] = $note;
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -462,16 +484,16 @@ class CostCenters extends Service
 
     /**
      * @param array $allocations
-     * @param ?string $contactId
-     * @param ?string $currency
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
      * @param ?bool $dryRun
-     * @param ?string $note
-     * @param ?string $orderId
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $orderId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCommit(array $allocations, ?string $contactId = null, ?string $currency = null, ?bool $dryRun = null, ?string $note = null, ?string $orderId = null, ?string $idempotencyKey = null): array
+    public function costCentersCommit(array $allocations, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, ?bool $dryRun = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $orderId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -483,14 +505,21 @@ class CostCenters extends Service
 
         $apiParams = [];
         $apiParams['allocations'] = $allocations;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
-        $apiParams['note'] = $note;
-        $apiParams['order_id'] = $orderId;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($orderId !== \Revenexx\Omitted::Value) {
+            $apiParams['order_id'] = $orderId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -516,14 +545,14 @@ class CostCenters extends Service
     /**
      * @param string $purchaseRequestId
      * @param ?array $allocations
-     * @param ?string $currency
-     * @param ?string $note
-     * @param ?string $orderId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $orderId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersConfirm(string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null, ?string $orderId = null, ?string $idempotencyKey = null): array
+    public function costCentersConfirm(string $purchaseRequestId, ?array $allocations = null, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $orderId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -534,13 +563,18 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($allocations)) {
             $apiParams['allocations'] = $allocations;
         }
-        $apiParams['currency'] = $currency;
-        $apiParams['note'] = $note;
-        $apiParams['order_id'] = $orderId;
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($orderId !== \Revenexx\Omitted::Value) {
+            $apiParams['order_id'] = $orderId;
+        }
         $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         $apiHeaders = [];
@@ -612,13 +646,13 @@ class CostCenters extends Service
     /**
      * @param string $contactId
      * @param ?string $currency
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?float $monetaryLimit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersContactLimitsCreate(string $contactId, ?string $currency = null, ?array $metadata = null, ?float $monetaryLimit = null, ?string $idempotencyKey = null): array
+    public function costCentersContactLimitsCreate(string $contactId, ?string $currency = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?float $monetaryLimit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -630,12 +664,12 @@ class CostCenters extends Service
 
         $apiParams = [];
         $apiParams['contact_id'] = $contactId;
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($monetaryLimit)) {
             $apiParams['monetary_limit'] = $monetaryLimit;
         }
@@ -737,13 +771,13 @@ class CostCenters extends Service
      * @param string $id
      * @param ?string $contactId
      * @param ?string $currency
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?float $monetaryLimit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersContactLimitsUpdate(string $id, ?string $contactId = null, ?string $currency = null, ?array $metadata = null, ?float $monetaryLimit = null, ?string $idempotencyKey = null): array
+    public function costCentersContactLimitsUpdate(string $id, ?string $contactId = null, ?string $currency = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?float $monetaryLimit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -754,16 +788,15 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($monetaryLimit)) {
             $apiParams['monetary_limit'] = $monetaryLimit;
         }
@@ -846,20 +879,20 @@ class CostCenters extends Service
      * @param string $code
      * @param string $name
      * @param string $organizationId
-     * @param ?string $accountableContactId
+     * @param string|\Revenexx\Omitted|null $accountableContactId
      * @param ?bool $active
-     * @param ?BudgetType $budgetType
+     * @param ?CostCenterCreateRequestBudgetType $budgetType
      * @param ?string $currency
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?array $metadata
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersCreate(string $code, string $name, string $organizationId, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function costCentersCreate(string $code, string $name, string $organizationId, string|\Revenexx\Omitted|null $accountableContactId = \Revenexx\Omitted::Value, ?bool $active = null, ?CostCenterCreateRequestBudgetType $budgetType = null, ?string $currency = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -870,27 +903,36 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['accountable_contact_id'] = $accountableContactId;
-
+        if ($accountableContactId !== \Revenexx\Omitted::Value) {
+            $apiParams['accountable_contact_id'] = $accountableContactId;
+        }
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($budgetType)) {
             $apiParams['budget_type'] = $budgetType;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['metadata'] = $metadata;
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
         $apiParams['organization_id'] = $organizationId;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -987,23 +1029,23 @@ class CostCenters extends Service
 
     /**
      * @param string $id
-     * @param ?string $accountableContactId
+     * @param string|\Revenexx\Omitted|null $accountableContactId
      * @param ?bool $active
-     * @param ?BudgetType $budgetType
+     * @param ?CostCenterUpdateRequestBudgetType $budgetType
      * @param ?string $code
      * @param ?string $currency
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?string $organizationId
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersUpdate(string $id, ?string $accountableContactId = null, ?bool $active = null, ?BudgetType $budgetType = null, ?string $code = null, ?string $currency = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function costCentersUpdate(string $id, string|\Revenexx\Omitted|null $accountableContactId = \Revenexx\Omitted::Value, ?bool $active = null, ?CostCenterUpdateRequestBudgetType $budgetType = null, ?string $code = null, ?string $currency = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?string $organizationId = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1014,36 +1056,42 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['accountable_contact_id'] = $accountableContactId;
-
+        if ($accountableContactId !== \Revenexx\Omitted::Value) {
+            $apiParams['accountable_contact_id'] = $accountableContactId;
+        }
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($budgetType)) {
             $apiParams['budget_type'] = $budgetType;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['metadata'] = $metadata;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1107,16 +1155,16 @@ class CostCenters extends Service
     /**
      * @param string $id
      * @param float $amount
-     * @param ?string $actor
-     * @param ?string $currency
-     * @param ?string $note
-     * @param ?string $orderId
-     * @param ?string $purchaseRequestId
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $orderId
+     * @param string|\Revenexx\Omitted|null $purchaseRequestId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersConsume(string $id, float $amount, ?string $actor = null, ?string $currency = null, ?string $note = null, ?string $orderId = null, ?string $purchaseRequestId = null, ?string $idempotencyKey = null): array
+    public function costCentersConsume(string $id, float $amount, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $orderId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purchaseRequestId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1127,12 +1175,22 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
         $apiParams['amount'] = $amount;
-        $apiParams['currency'] = $currency;
-        $apiParams['note'] = $note;
-        $apiParams['order_id'] = $orderId;
-        $apiParams['purchase_request_id'] = $purchaseRequestId;
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($orderId !== \Revenexx\Omitted::Value) {
+            $apiParams['order_id'] = $orderId;
+        }
+        if ($purchaseRequestId !== \Revenexx\Omitted::Value) {
+            $apiParams['purchase_request_id'] = $purchaseRequestId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1158,15 +1216,15 @@ class CostCenters extends Service
     /**
      * @param float $amount
      * @param ?array $conditions
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $costCenterId
-     * @param ?string $currency
-     * @param ?string $punchoutAccountCode
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $punchoutAccountCode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersEvaluate(float $amount, ?array $conditions = null, ?string $contactId = null, ?string $costCenterId = null, ?string $currency = null, ?string $punchoutAccountCode = null, ?string $idempotencyKey = null): array
+    public function costCentersEvaluate(float $amount, ?array $conditions = null, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $costCenterId = null, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $punchoutAccountCode = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1178,17 +1236,21 @@ class CostCenters extends Service
 
         $apiParams = [];
         $apiParams['amount'] = $amount;
-
         if (!is_null($conditions)) {
             $apiParams['conditions'] = $conditions;
         }
-        $apiParams['contact_id'] = $contactId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($costCenterId)) {
             $apiParams['cost_center_id'] = $costCenterId;
         }
-        $apiParams['currency'] = $currency;
-        $apiParams['punchout_account_code'] = $punchoutAccountCode;
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($punchoutAccountCode !== \Revenexx\Omitted::Value) {
+            $apiParams['punchout_account_code'] = $punchoutAccountCode;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1215,14 +1277,14 @@ class CostCenters extends Service
      * @param string $key
      * @param string $orderId
      * @param ?array $allocations
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersRelease(string $key, string $orderId, ?array $allocations = null, ?string $contactId = null, ?string $currency = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function costCentersRelease(string $key, string $orderId, ?array $allocations = null, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1233,14 +1295,19 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($allocations)) {
             $apiParams['allocations'] = $allocations;
         }
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
         $apiParams['key'] = $key;
-        $apiParams['note'] = $note;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['order_id'] = $orderId;
 
         $apiHeaders = [];
@@ -1266,16 +1333,16 @@ class CostCenters extends Service
 
     /**
      * @param array $allocations
-     * @param ?string $contactId
-     * @param ?string $currency
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
      * @param ?bool $dryRun
-     * @param ?string $note
-     * @param ?string $purchaseRequestId
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $purchaseRequestId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersReserve(array $allocations, ?string $contactId = null, ?string $currency = null, ?bool $dryRun = null, ?string $note = null, ?string $purchaseRequestId = null, ?string $idempotencyKey = null): array
+    public function costCentersReserve(array $allocations, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, ?bool $dryRun = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purchaseRequestId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1287,14 +1354,21 @@ class CostCenters extends Service
 
         $apiParams = [];
         $apiParams['allocations'] = $allocations;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
-        $apiParams['note'] = $note;
-        $apiParams['purchase_request_id'] = $purchaseRequestId;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($purchaseRequestId !== \Revenexx\Omitted::Value) {
+            $apiParams['purchase_request_id'] = $purchaseRequestId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1320,14 +1394,14 @@ class CostCenters extends Service
     /**
      * @param array $allocations
      * @param string $purchaseRequestId
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersReserveAdjust(array $allocations, string $purchaseRequestId, ?string $contactId = null, ?string $currency = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function costCentersReserveAdjust(array $allocations, string $purchaseRequestId, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1339,9 +1413,15 @@ class CostCenters extends Service
 
         $apiParams = [];
         $apiParams['allocations'] = $allocations;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-        $apiParams['note'] = $note;
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         $apiHeaders = [];
@@ -1413,13 +1493,13 @@ class CostCenters extends Service
     /**
      * @param string $costCenterId
      * @param array $parameters
-     * @param CostCentersRestrictionsCreateType $type
+     * @param CostCenterRestrictionCreateRequestType $type
      * @param ?bool $active
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersRestrictionsCreate(string $costCenterId, array $parameters, CostCentersRestrictionsCreateType $type, ?bool $active = null, ?string $idempotencyKey = null): array
+    public function costCentersRestrictionsCreate(string $costCenterId, array $parameters, CostCenterRestrictionCreateRequestType $type, ?bool $active = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1430,7 +1510,6 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
@@ -1536,12 +1615,12 @@ class CostCenters extends Service
      * @param ?bool $active
      * @param ?string $costCenterId
      * @param ?array $parameters
-     * @param ?CostCentersRestrictionsCreateType $type
+     * @param ?CostCenterRestrictionUpdateRequestType $type
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersRestrictionsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?array $parameters = null, ?CostCentersRestrictionsCreateType $type = null, ?string $idempotencyKey = null): array
+    public function costCentersRestrictionsUpdate(string $id, ?bool $active = null, ?string $costCenterId = null, ?array $parameters = null, ?CostCenterRestrictionUpdateRequestType $type = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1552,19 +1631,15 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($costCenterId)) {
             $apiParams['cost_center_id'] = $costCenterId;
         }
-
         if (!is_null($parameters)) {
             $apiParams['parameters'] = $parameters;
         }
-
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
@@ -1593,14 +1668,14 @@ class CostCenters extends Service
     /**
      * @param array $lines
      * @param string $organizationId
-     * @param ?string $contactId
-     * @param ?string $punchoutAccountCode
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $punchoutAccountCode
      * @param ?array $roles
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersUsable(array $lines, string $organizationId, ?string $contactId = null, ?string $punchoutAccountCode = null, ?array $roles = null, ?string $idempotencyKey = null): array
+    public function costCentersUsable(array $lines, string $organizationId, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $punchoutAccountCode = \Revenexx\Omitted::Value, ?array $roles = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1611,11 +1686,14 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         $apiParams['lines'] = $lines;
         $apiParams['organization_id'] = $organizationId;
-        $apiParams['punchout_account_code'] = $punchoutAccountCode;
-
+        if ($punchoutAccountCode !== \Revenexx\Omitted::Value) {
+            $apiParams['punchout_account_code'] = $punchoutAccountCode;
+        }
         if (!is_null($roles)) {
             $apiParams['roles'] = $roles;
         }
@@ -1711,13 +1789,13 @@ class CostCenters extends Service
     /**
      * @param string $purchaseRequestId
      * @param ?array $allocations
-     * @param ?string $currency
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function costCentersWithdraw(string $purchaseRequestId, ?array $allocations = null, ?string $currency = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function costCentersWithdraw(string $purchaseRequestId, ?array $allocations = null, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1728,12 +1806,15 @@ class CostCenters extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($allocations)) {
             $apiParams['allocations'] = $allocations;
         }
-        $apiParams['currency'] = $currency;
-        $apiParams['note'] = $note;
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['purchase_request_id'] = $purchaseRequestId;
 
         $apiHeaders = [];

@@ -8,7 +8,7 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\VisitsListOrder;
 use Revenexx\Enums\VisitsListState;
-use Revenexx\Enums\ReportState;
+use Revenexx\Enums\VisitsListReportState;
 use Revenexx\Enums\VisitsCheckInKind;
 
 class Visits extends Service
@@ -30,12 +30,12 @@ class Visits extends Service
      * @param ?string $purpose
      * @param ?string $outcome
      * @param ?string $appointmentId
-     * @param ?ReportState $reportState
+     * @param ?VisitsListReportState $reportState
      * @param ?string $visitDate
      * @throws RevenexxException
      * @return array
      */
-    public function visitsList(?int $limit = null, ?int $offset = null, ?VisitsListOrder $order = null, ?string $owner = null, ?string $organizationId = null, ?VisitsListState $state = null, ?string $purpose = null, ?string $outcome = null, ?string $appointmentId = null, ?ReportState $reportState = null, ?string $visitDate = null): array
+    public function visitsList(?int $limit = null, ?int $offset = null, ?VisitsListOrder $order = null, ?string $owner = null, ?string $organizationId = null, ?VisitsListState $state = null, ?string $purpose = null, ?string $outcome = null, ?string $appointmentId = null, ?VisitsListReportState $reportState = null, ?string $visitDate = null): array
     {
         $apiPath = str_replace(
             [],
@@ -104,19 +104,19 @@ class Visits extends Service
      *
      * @param array $contacts
      * @param string $purpose
-     * @param ?string $appointmentId
-     * @param ?string $clientId
-     * @param ?string $organizationId
-     * @param ?string $owner
-     * @param ?float $placeLatitude
-     * @param ?float $placeLongitude
-     * @param ?string $startedAt
-     * @param ?string $visitDate
+     * @param string|\Revenexx\Omitted|null $appointmentId
+     * @param string|\Revenexx\Omitted|null $clientId
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $owner
+     * @param float|\Revenexx\Omitted|null $placeLatitude
+     * @param float|\Revenexx\Omitted|null $placeLongitude
+     * @param string|\Revenexx\Omitted|null $startedAt
+     * @param string|\Revenexx\Omitted|null $visitDate
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsStart(array $contacts, string $purpose, ?string $appointmentId = null, ?string $clientId = null, ?string $organizationId = null, ?string $owner = null, ?float $placeLatitude = null, ?float $placeLongitude = null, ?string $startedAt = null, ?string $visitDate = null, ?string $idempotencyKey = null): array
+    public function visitsStart(array $contacts, string $purpose, string|\Revenexx\Omitted|null $appointmentId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $clientId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $owner = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $placeLatitude = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $placeLongitude = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $visitDate = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -127,16 +127,32 @@ class Visits extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['appointment_id'] = $appointmentId;
-        $apiParams['client_id'] = $clientId;
+        if ($appointmentId !== \Revenexx\Omitted::Value) {
+            $apiParams['appointment_id'] = $appointmentId;
+        }
+        if ($clientId !== \Revenexx\Omitted::Value) {
+            $apiParams['client_id'] = $clientId;
+        }
         $apiParams['contacts'] = $contacts;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['owner'] = $owner;
-        $apiParams['place_latitude'] = $placeLatitude;
-        $apiParams['place_longitude'] = $placeLongitude;
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($owner !== \Revenexx\Omitted::Value) {
+            $apiParams['owner'] = $owner;
+        }
+        if ($placeLatitude !== \Revenexx\Omitted::Value) {
+            $apiParams['place_latitude'] = $placeLatitude;
+        }
+        if ($placeLongitude !== \Revenexx\Omitted::Value) {
+            $apiParams['place_longitude'] = $placeLongitude;
+        }
         $apiParams['purpose'] = $purpose;
-        $apiParams['started_at'] = $startedAt;
-        $apiParams['visit_date'] = $visitDate;
+        if ($startedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['started_at'] = $startedAt;
+        }
+        if ($visitDate !== \Revenexx\Omitted::Value) {
+            $apiParams['visit_date'] = $visitDate;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -199,12 +215,12 @@ class Visits extends Service
      * Cancels a visit opened by mistake; refused once its report is submitted.
      *
      * @param string $id
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsCancel(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function visitsCancel(string $id, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -215,7 +231,9 @@ class Visits extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -283,16 +301,16 @@ class Visits extends Service
      *
      * @param string $id
      * @param VisitsCheckInKind $kind
-     * @param ?float $accuracyM
-     * @param ?string $at
-     * @param ?string $clientId
-     * @param ?float $latitude
-     * @param ?float $longitude
+     * @param float|\Revenexx\Omitted|null $accuracyM
+     * @param string|\Revenexx\Omitted|null $at
+     * @param string|\Revenexx\Omitted|null $clientId
+     * @param float|\Revenexx\Omitted|null $latitude
+     * @param float|\Revenexx\Omitted|null $longitude
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsCheckIn(string $id, VisitsCheckInKind $kind, ?float $accuracyM = null, ?string $at = null, ?string $clientId = null, ?float $latitude = null, ?float $longitude = null, ?string $idempotencyKey = null): array
+    public function visitsCheckIn(string $id, VisitsCheckInKind $kind, float|\Revenexx\Omitted|null $accuracyM = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $at = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $clientId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $latitude = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $longitude = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -303,12 +321,22 @@ class Visits extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['accuracy_m'] = $accuracyM;
-        $apiParams['at'] = $at;
-        $apiParams['client_id'] = $clientId;
+        if ($accuracyM !== \Revenexx\Omitted::Value) {
+            $apiParams['accuracy_m'] = $accuracyM;
+        }
+        if ($at !== \Revenexx\Omitted::Value) {
+            $apiParams['at'] = $at;
+        }
+        if ($clientId !== \Revenexx\Omitted::Value) {
+            $apiParams['client_id'] = $clientId;
+        }
         $apiParams['kind'] = $kind;
-        $apiParams['latitude'] = $latitude;
-        $apiParams['longitude'] = $longitude;
+        if ($latitude !== \Revenexx\Omitted::Value) {
+            $apiParams['latitude'] = $latitude;
+        }
+        if ($longitude !== \Revenexx\Omitted::Value) {
+            $apiParams['longitude'] = $longitude;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -337,13 +365,13 @@ class Visits extends Service
      * report_required while the tenant requires a submitted report.
      *
      * @param string $id
-     * @param ?string $endedAt
-     * @param ?string $outcome
+     * @param string|\Revenexx\Omitted|null $endedAt
+     * @param string|\Revenexx\Omitted|null $outcome
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsComplete(string $id, ?string $endedAt = null, ?string $outcome = null, ?string $idempotencyKey = null): array
+    public function visitsComplete(string $id, string|\Revenexx\Omitted|null $endedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $outcome = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -354,8 +382,12 @@ class Visits extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['ended_at'] = $endedAt;
-        $apiParams['outcome'] = $outcome;
+        if ($endedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ended_at'] = $endedAt;
+        }
+        if ($outcome !== \Revenexx\Omitted::Value) {
+            $apiParams['outcome'] = $outcome;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

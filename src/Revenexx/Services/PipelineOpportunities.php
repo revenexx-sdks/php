@@ -8,7 +8,7 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\PipelineOpportunitiesListOrder;
 use Revenexx\Enums\PipelineOpportunitiesListStatus;
-use Revenexx\Enums\Queue;
+use Revenexx\Enums\PipelineOpportunitiesListQueue;
 
 class PipelineOpportunities extends Service
 {
@@ -32,13 +32,13 @@ class PipelineOpportunities extends Service
      * @param ?string $owner
      * @param ?string $organizationId
      * @param ?string $contactId
-     * @param ?Queue $queue
+     * @param ?PipelineOpportunitiesListQueue $queue
      * @param ?string $closeFrom
      * @param ?string $closeTo
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineOpportunitiesList(?int $limit = null, ?int $offset = null, ?PipelineOpportunitiesListOrder $order = null, ?string $pipelineId = null, ?string $stageId = null, ?PipelineOpportunitiesListStatus $status = null, ?string $owner = null, ?string $organizationId = null, ?string $contactId = null, ?Queue $queue = null, ?string $closeFrom = null, ?string $closeTo = null): array
+    public function pipelineOpportunitiesList(?int $limit = null, ?int $offset = null, ?PipelineOpportunitiesListOrder $order = null, ?string $pipelineId = null, ?string $stageId = null, ?PipelineOpportunitiesListStatus $status = null, ?string $owner = null, ?string $organizationId = null, ?string $contactId = null, ?PipelineOpportunitiesListQueue $queue = null, ?string $closeFrom = null, ?string $closeTo = null): array
     {
         $apiPath = str_replace(
             [],
@@ -112,23 +112,23 @@ class PipelineOpportunities extends Service
      * backwards.
      *
      * @param string $title
-     * @param ?string $clientId
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?float $estimate
-     * @param ?string $expectedCloseOn
-     * @param ?string $nextStep
-     * @param ?string $organizationId
-     * @param ?string $owner
-     * @param ?string $ownerName
-     * @param ?string $pipelineId
-     * @param ?string $source
-     * @param ?string $stageId
+     * @param string|\Revenexx\Omitted|null $clientId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param float|\Revenexx\Omitted|null $estimate
+     * @param string|\Revenexx\Omitted|null $expectedCloseOn
+     * @param string|\Revenexx\Omitted|null $nextStep
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $owner
+     * @param string|\Revenexx\Omitted|null $ownerName
+     * @param string|\Revenexx\Omitted|null $pipelineId
+     * @param string|\Revenexx\Omitted|null $source
+     * @param string|\Revenexx\Omitted|null $stageId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineOpportunitiesCreate(string $title, ?string $clientId = null, ?string $contactId = null, ?string $currency = null, ?float $estimate = null, ?string $expectedCloseOn = null, ?string $nextStep = null, ?string $organizationId = null, ?string $owner = null, ?string $ownerName = null, ?string $pipelineId = null, ?string $source = null, ?string $stageId = null, ?string $idempotencyKey = null): array
+    public function pipelineOpportunitiesCreate(string $title, string|\Revenexx\Omitted|null $clientId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $estimate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expectedCloseOn = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $nextStep = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $owner = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $ownerName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $pipelineId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $source = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $stageId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -139,18 +139,42 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['client_id'] = $clientId;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-        $apiParams['estimate'] = $estimate;
-        $apiParams['expected_close_on'] = $expectedCloseOn;
-        $apiParams['next_step'] = $nextStep;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['owner'] = $owner;
-        $apiParams['owner_name'] = $ownerName;
-        $apiParams['pipeline_id'] = $pipelineId;
-        $apiParams['source'] = $source;
-        $apiParams['stage_id'] = $stageId;
+        if ($clientId !== \Revenexx\Omitted::Value) {
+            $apiParams['client_id'] = $clientId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($estimate !== \Revenexx\Omitted::Value) {
+            $apiParams['estimate'] = $estimate;
+        }
+        if ($expectedCloseOn !== \Revenexx\Omitted::Value) {
+            $apiParams['expected_close_on'] = $expectedCloseOn;
+        }
+        if ($nextStep !== \Revenexx\Omitted::Value) {
+            $apiParams['next_step'] = $nextStep;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($owner !== \Revenexx\Omitted::Value) {
+            $apiParams['owner'] = $owner;
+        }
+        if ($ownerName !== \Revenexx\Omitted::Value) {
+            $apiParams['owner_name'] = $ownerName;
+        }
+        if ($pipelineId !== \Revenexx\Omitted::Value) {
+            $apiParams['pipeline_id'] = $pipelineId;
+        }
+        if ($source !== \Revenexx\Omitted::Value) {
+            $apiParams['source'] = $source;
+        }
+        if ($stageId !== \Revenexx\Omitted::Value) {
+            $apiParams['stage_id'] = $stageId;
+        }
         $apiParams['title'] = $title;
 
         $apiHeaders = [];
@@ -259,21 +283,21 @@ class PipelineOpportunities extends Service
      *
      * @param string $id
      * @param ?int $baseVersion
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?float $estimate
-     * @param ?string $expectedCloseOn
-     * @param ?string $nextStep
-     * @param ?string $organizationId
-     * @param ?string $pipelineId
-     * @param ?string $source
-     * @param ?string $stageId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param float|\Revenexx\Omitted|null $estimate
+     * @param string|\Revenexx\Omitted|null $expectedCloseOn
+     * @param string|\Revenexx\Omitted|null $nextStep
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $pipelineId
+     * @param string|\Revenexx\Omitted|null $source
+     * @param string|\Revenexx\Omitted|null $stageId
      * @param ?string $title
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineOpportunitiesUpdate(string $id, ?int $baseVersion = null, ?string $contactId = null, ?string $currency = null, ?float $estimate = null, ?string $expectedCloseOn = null, ?string $nextStep = null, ?string $organizationId = null, ?string $pipelineId = null, ?string $source = null, ?string $stageId = null, ?string $title = null, ?string $idempotencyKey = null): array
+    public function pipelineOpportunitiesUpdate(string $id, ?int $baseVersion = null, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $estimate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expectedCloseOn = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $nextStep = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $pipelineId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $source = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $stageId = \Revenexx\Omitted::Value, ?string $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -284,20 +308,36 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-        $apiParams['estimate'] = $estimate;
-        $apiParams['expected_close_on'] = $expectedCloseOn;
-        $apiParams['next_step'] = $nextStep;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['pipeline_id'] = $pipelineId;
-        $apiParams['source'] = $source;
-        $apiParams['stage_id'] = $stageId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($estimate !== \Revenexx\Omitted::Value) {
+            $apiParams['estimate'] = $estimate;
+        }
+        if ($expectedCloseOn !== \Revenexx\Omitted::Value) {
+            $apiParams['expected_close_on'] = $expectedCloseOn;
+        }
+        if ($nextStep !== \Revenexx\Omitted::Value) {
+            $apiParams['next_step'] = $nextStep;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($pipelineId !== \Revenexx\Omitted::Value) {
+            $apiParams['pipeline_id'] = $pipelineId;
+        }
+        if ($source !== \Revenexx\Omitted::Value) {
+            $apiParams['source'] = $source;
+        }
+        if ($stageId !== \Revenexx\Omitted::Value) {
+            $apiParams['stage_id'] = $stageId;
+        }
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
@@ -331,12 +371,12 @@ class PipelineOpportunities extends Service
      * @param string $id
      * @param ?string $owner
      * @param ?int $baseVersion
-     * @param ?string $ownerName
+     * @param string|\Revenexx\Omitted|null $ownerName
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineOpportunitiesAssign(string $id, ?string $owner, ?int $baseVersion = null, ?string $ownerName = null, ?string $idempotencyKey = null): array
+    public function pipelineOpportunitiesAssign(string $id, ?string $owner, ?int $baseVersion = null, string|\Revenexx\Omitted|null $ownerName = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -347,12 +387,13 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
         $apiParams['owner'] = $owner;
-        $apiParams['owner_name'] = $ownerName;
+        if ($ownerName !== \Revenexx\Omitted::Value) {
+            $apiParams['owner_name'] = $ownerName;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -471,7 +512,6 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
@@ -505,14 +545,14 @@ class PipelineOpportunities extends Service
      *
      * @param string $id
      * @param ?int $baseVersion
-     * @param ?string $lostNote
-     * @param ?string $lostReason
+     * @param string|\Revenexx\Omitted|null $lostNote
+     * @param string|\Revenexx\Omitted|null $lostReason
      * @param ?string $stageId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineOpportunitiesLose(string $id, ?int $baseVersion = null, ?string $lostNote = null, ?string $lostReason = null, ?string $stageId = null, ?string $idempotencyKey = null): array
+    public function pipelineOpportunitiesLose(string $id, ?int $baseVersion = null, string|\Revenexx\Omitted|null $lostNote = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $lostReason = \Revenexx\Omitted::Value, ?string $stageId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -523,13 +563,15 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
-        $apiParams['lost_note'] = $lostNote;
-        $apiParams['lost_reason'] = $lostReason;
-
+        if ($lostNote !== \Revenexx\Omitted::Value) {
+            $apiParams['lost_note'] = $lostNote;
+        }
+        if ($lostReason !== \Revenexx\Omitted::Value) {
+            $apiParams['lost_reason'] = $lostReason;
+        }
         if (!is_null($stageId)) {
             $apiParams['stage_id'] = $stageId;
         }
@@ -579,7 +621,6 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
@@ -666,7 +707,6 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
@@ -756,7 +796,6 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
@@ -788,12 +827,12 @@ class PipelineOpportunities extends Service
      *
      * @param string $id
      * @param ?int $baseVersion
-     * @param ?string $stageId
+     * @param string|\Revenexx\Omitted|null $stageId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineOpportunitiesReopen(string $id, ?int $baseVersion = null, ?string $stageId = null, ?string $idempotencyKey = null): array
+    public function pipelineOpportunitiesReopen(string $id, ?int $baseVersion = null, string|\Revenexx\Omitted|null $stageId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -804,11 +843,12 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
-        $apiParams['stage_id'] = $stageId;
+        if ($stageId !== \Revenexx\Omitted::Value) {
+            $apiParams['stage_id'] = $stageId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -895,11 +935,9 @@ class PipelineOpportunities extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseVersion)) {
             $apiParams['base_version'] = $baseVersion;
         }
-
         if (!is_null($stageId)) {
             $apiParams['stage_id'] = $stageId;
         }

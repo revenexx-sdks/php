@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
-use Revenexx\Enums\Deleted;
+use Revenexx\Enums\PagesDeleted;
 use Revenexx\Enums\PageSite;
 
 $client = (new Client())
@@ -17,6 +17,6 @@ $pages = new Pages($client);
 $result = $pages->pagesBundles(
     limit: 1, // optional
     offset: 1, // optional
-    deleted: Deleted::ONLY(), // optional
+    deleted: PagesDeleted::ONLY(), // optional
     site: PageSite::SHOP() // optional
 );```

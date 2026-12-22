@@ -6,8 +6,9 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\CubesCreateVcsTriggerMode;
+use Revenexx\Enums\CubesUpdateVcsTriggerMode;
+use Revenexx\Enums\CubesCreateDeploymentReleaseMode;
 use Revenexx\Enums\CubesCreateVcsDeploymentType;
 
 final class CubesTest extends TestCase

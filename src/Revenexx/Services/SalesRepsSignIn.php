@@ -79,12 +79,10 @@ class SalesRepsSignIn extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
         $apiParams['decision'] = $decision;
-
         if (!is_null($number)) {
             $apiParams['number'] = $number;
         }
@@ -182,7 +180,6 @@ class SalesRepsSignIn extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($password)) {
             $apiParams['password'] = $password;
         }
@@ -338,7 +335,6 @@ class SalesRepsSignIn extends Service
 
         $apiParams = [];
         $apiParams['email'] = $email;
-
         if (!is_null($url)) {
             $apiParams['url'] = $url;
         }
@@ -493,12 +489,10 @@ class SalesRepsSignIn extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($ip)) {
             $apiParams['ip'] = $ip;
         }
         $apiParams['session_secret'] = $sessionSecret;
-
         if (!is_null($userAgent)) {
             $apiParams['user_agent'] = $userAgent;
         }
@@ -601,11 +595,9 @@ class SalesRepsSignIn extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($challengeId)) {
             $apiParams['challenge_id'] = $challengeId;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
@@ -668,15 +660,12 @@ class SalesRepsSignIn extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($challengeId)) {
             $apiParams['challenge_id'] = $challengeId;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($sessionSecret)) {
             $apiParams['session_secret'] = $sessionSecret;
         }
@@ -734,7 +723,6 @@ class SalesRepsSignIn extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($sessionSecret)) {
             $apiParams['session_secret'] = $sessionSecret;
         }
@@ -786,7 +774,6 @@ class SalesRepsSignIn extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($factor)) {
             $apiParams['factor'] = $factor;
         }
@@ -999,7 +986,6 @@ class SalesRepsSignIn extends Service
 
         $apiParams = [];
         $apiParams['email'] = $email;
-
         if (!is_null($url)) {
             $apiParams['url'] = $url;
         }
@@ -1144,15 +1130,12 @@ class SalesRepsSignIn extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($inviter)) {
             $apiParams['inviter'] = $inviter;
         }
-
         if (!is_null($team)) {
             $apiParams['team'] = $team;
         }
-
         if (!is_null($url)) {
             $apiParams['url'] = $url;
         }

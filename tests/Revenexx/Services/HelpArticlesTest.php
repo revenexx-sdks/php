@@ -6,9 +6,13 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
-use Revenexx\Enums\HelpArticlesListAudience;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
+use Revenexx\Enums\HelpAudience;
+use Revenexx\Enums\HelpArticleWriteAudience;
+use Revenexx\Enums\HelpArticleWriteSurface;
+use Revenexx\Enums\HelpArticleChangeAudience;
+use Revenexx\Enums\HelpArticleChangeSurface;
 
 final class HelpArticlesTest extends TestCase
 {

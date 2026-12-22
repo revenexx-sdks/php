@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Search;
-use Revenexx\Enums\SearchEventsType;
+use Revenexx\Enums\EventRequestType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $search = new Search($client);
 
 $result = $search->searchEvents(
     collection: '',
-    type: SearchEventsType::CLICK(),
+    type: EventRequestType::CLICK(),
     docId: '', // optional
     position: 1, // optional
     q: '', // optional

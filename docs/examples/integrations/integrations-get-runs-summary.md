@@ -3,10 +3,10 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsListTenantRunsStatus;
-use Revenexx\Enums\TriggerType;
-use Revenexx\Enums\Sort;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\IntegrationsStatus;
+use Revenexx\Enums\IntegrationsTriggerType;
+use Revenexx\Enums\IntegrationsSort;
+use Revenexx\Enums\IntegrationsDirection;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,14 +17,14 @@ $client = (new Client())
 $integrations = new Integrations($client);
 
 $result = $integrations->integrationsGetRunsSummary(
-    status: [IntegrationsListTenantRunsStatus::PENDING()], // optional
+    status: [IntegrationsStatus::PENDING()], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
     page: 1, // optional
     perPage: 1, // optional
-    triggerType: TriggerType::MANUAL(), // optional
+    triggerType: IntegrationsTriggerType::MANUAL(), // optional
     search: '', // optional
-    sort: Sort::CREATEDAT(), // optional
-    direction: Direction::ASC() // optional
+    sort: IntegrationsSort::CREATEDAT(), // optional
+    direction: IntegrationsDirection::ASC() // optional
 );```

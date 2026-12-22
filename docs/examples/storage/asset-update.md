@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Storage;
-use Revenexx\Enums\AssetStoreVisibility;
+use Revenexx\Enums\AssetUpdateVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,5 +21,5 @@ $result = $storage->assetUpdate(
     folderId: '', // optional
     name: '', // optional
     tags: [], // optional
-    visibility: AssetStoreVisibility::PUBLIC() // optional
+    visibility: AssetUpdateVisibility::PUBLIC() // optional
 );```

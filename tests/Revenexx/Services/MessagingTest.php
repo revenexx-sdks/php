@@ -6,11 +6,17 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ResourceType;
+use Revenexx\Enums\AuditIndexResourceType;
 use Revenexx\Enums\SuppressionIndexScope;
 use Revenexx\Enums\SuppressionIndexReason;
-use Revenexx\Enums\MessageClass;
-use Revenexx\Enums\WhatsappCategory;
+use Revenexx\Enums\SuppressionStoreReason;
+use Revenexx\Enums\SuppressionStoreScope;
+use Revenexx\Enums\TemplateStoreMessageClass;
+use Revenexx\Enums\TemplateStoreWhatsappCategory;
+use Revenexx\Enums\TemplateUpdatePatchMessageClass;
+use Revenexx\Enums\TemplateUpdatePatchWhatsappCategory;
+use Revenexx\Enums\TemplateUpdateMessageClass;
+use Revenexx\Enums\TemplateUpdateWhatsappCategory;
 
 final class MessagingTest extends TestCase
 {
@@ -547,7 +553,7 @@ final class MessagingTest extends TestCase
         $response = $this->messaging->suppressionStore(
             "",
             "",
-            SuppressionIndexReason::HARDBOUNCE()
+            SuppressionStoreReason::HARDBOUNCE()
         );
 
         $this->assertSame($data, $response);

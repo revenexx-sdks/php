@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\InputFile;
 use Revenexx\Services\Sites;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\SitesCreateDeploymentReleaseMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,5 +21,5 @@ $result = $sites->sitesCreateDeployment(
     buildCommand: '', // optional
     installCommand: '', // optional
     outputDirectory: '', // optional
-    releaseMode: ReleaseMode::DEPLOY() // optional
+    releaseMode: SitesCreateDeploymentReleaseMode::DEPLOY() // optional
 );```

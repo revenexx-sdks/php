@@ -49,52 +49,40 @@ class PromotionsEvaluation extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
         $apiParams['currency'] = $currency;
-
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
         }
-
         if (!is_null($lines)) {
             $apiParams['lines'] = $lines;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($paymentFee)) {
             $apiParams['payment_fee'] = $paymentFee;
         }
-
         if (!is_null($precision)) {
             $apiParams['precision'] = $precision;
         }
-
         if (!is_null($rounding)) {
             $apiParams['rounding'] = $rounding;
         }
-
         if (!is_null($shipping)) {
             $apiParams['shipping'] = $shipping;
         }
-
         if (!is_null($subtotal)) {
             $apiParams['subtotal'] = $subtotal;
         }
-
         if (!is_null($taxIncluded)) {
             $apiParams['tax_included'] = $taxIncluded;
         }
@@ -145,7 +133,6 @@ class PromotionsEvaluation extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
@@ -211,60 +198,46 @@ class PromotionsEvaluation extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-
         if (!is_null($codes)) {
             $apiParams['codes'] = $codes;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
         $apiParams['currency'] = $currency;
-
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
         }
-
         if (!is_null($lines)) {
             $apiParams['lines'] = $lines;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($paymentFee)) {
             $apiParams['payment_fee'] = $paymentFee;
         }
-
         if (!is_null($precision)) {
             $apiParams['precision'] = $precision;
         }
-
         if (!is_null($previewPromotionIds)) {
             $apiParams['preview_promotion_ids'] = $previewPromotionIds;
         }
-
         if (!is_null($rounding)) {
             $apiParams['rounding'] = $rounding;
         }
-
         if (!is_null($shipping)) {
             $apiParams['shipping'] = $shipping;
         }
-
         if (!is_null($subtotal)) {
             $apiParams['subtotal'] = $subtotal;
         }
-
         if (!is_null($taxIncluded)) {
             $apiParams['tax_included'] = $taxIncluded;
         }

@@ -3,10 +3,10 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsEvidence;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsConsentEventsListKind;
 use Revenexx\Enums\MarketingConsentsConsentEventsListSource;
-use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
+use Revenexx\Enums\MarketingConsentsLegalBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,12 +21,12 @@ $result = $marketingConsentsEvidence->marketingConsentsConsentEventsList(
     subscriptionId: '', // optional
     contactId: '', // optional
     subscriptionTypeId: '', // optional
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: MarketingConsentsChannel::EMAIL(), // optional
     addressHash: '', // optional
     kind: MarketingConsentsConsentEventsListKind::REQUESTED(), // optional
     source: MarketingConsentsConsentEventsListSource::FORM(), // optional
     sourceRef: '', // optional
-    legalBasis: MarketingConsentsConsentEventsListLegalBasis::CONSENTDOI(), // optional
+    legalBasis: MarketingConsentsLegalBasis::CONSENTDOI(), // optional
     consentTextId: '', // optional
     campaignRef: '', // optional
     pageUrl: '', // optional

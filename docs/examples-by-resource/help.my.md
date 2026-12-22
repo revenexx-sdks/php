@@ -9,8 +9,8 @@ Read the help of the caller on one surface
 
 use Revenexx\Client;
 use Revenexx\Services\HelpMy;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\Acting;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpMyGetActing;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,9 +21,9 @@ $client = (new Client())
 $helpMy = new HelpMy($client);
 
 $result = $helpMy->helpMyGet(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpSurface::SHOP(), // optional
     lang: '', // optional
-    acting: Acting::_0() // optional
+    acting: HelpMyGetActing::_0() // optional
 );```
 
 ## help-my-article
@@ -35,7 +35,7 @@ Read one article
 
 use Revenexx\Client;
 use Revenexx\Services\HelpMy;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -47,7 +47,7 @@ $helpMy = new HelpMy($client);
 
 $result = $helpMy->helpMyArticle(
     key: '',
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpSurface::SHOP(), // optional
     lang: '' // optional
 );```
 
@@ -60,9 +60,9 @@ Record what the caller did
 
 use Revenexx\Client;
 use Revenexx\Services\HelpMy;
-use Revenexx\Enums\HelpMyProgressKind;
-use Revenexx\Enums\HelpMyProgressState;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpProgressKind;
+use Revenexx\Enums\HelpProgressState;
+use Revenexx\Enums\HelpProgressSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -73,13 +73,13 @@ $client = (new Client())
 $helpMy = new HelpMy($client);
 
 $result = $helpMy->helpMyProgress(
-    kind: HelpMyProgressKind::WELCOME(),
+    kind: HelpProgressKind::WELCOME(),
     ref: '',
-    state: HelpMyProgressState::STARTED(),
+    state: HelpProgressState::STARTED(),
     acting: true, // optional
     counts: true, // optional
     step: 1, // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpProgressSurface::SHOP(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -92,7 +92,7 @@ Read one tour with its steps
 
 use Revenexx\Client;
 use Revenexx\Services\HelpMy;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -104,7 +104,7 @@ $helpMy = new HelpMy($client);
 
 $result = $helpMy->helpMyTour(
     key: '',
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpSurface::SHOP(), // optional
     lang: '', // optional
     preview: '' // optional
 );```
@@ -118,7 +118,7 @@ Search articles and tours
 
 use Revenexx\Client;
 use Revenexx\Services\HelpMy;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -129,7 +129,7 @@ $client = (new Client())
 $helpMy = new HelpMy($client);
 
 $result = $helpMy->helpMySearch(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpSurface::SHOP(), // optional
     lang: '', // optional
     q: '' // optional
 );```

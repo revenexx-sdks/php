@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Protocol;
+use Revenexx\Enums\PunchoutFieldMappingImportRequestProtocol;
 use Revenexx\Enums\PunchoutVocabulariesGetName;
 
 class Punchout extends Service
@@ -70,35 +70,35 @@ class Punchout extends Service
      * @param string $code
      * @param string $name
      * @param string $protocol
-     * @param ?string $authStrategy
-     * @param ?array $classificationTarget
-     * @param ?string $credentialDomain
-     * @param ?string $credentialIdentity
-     * @param ?string $credentialSecret
-     * @param ?bool $echoEntryParameters
-     * @param ?bool $enabled
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $fallbackContactId
-     * @param ?string $frameAncestors
-     * @param ?string $idsCustomerName
-     * @param ?string $loginToken
-     * @param ?array $metadata
-     * @param ?string $organizationId
-     * @param ?string $protocolVersion
-     * @param ?string $purchaseMode
-     * @param ?bool $secureOci
-     * @param ?int $sessionTtlOverrideMinutes
-     * @param ?string $sharedSecret
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $startPageUrl
-     * @param ?string $unknownUserPolicy
+     * @param string|\Revenexx\Omitted|null $authStrategy
+     * @param array|\Revenexx\Omitted|null $classificationTarget
+     * @param string|\Revenexx\Omitted|null $credentialDomain
+     * @param string|\Revenexx\Omitted|null $credentialIdentity
+     * @param string|\Revenexx\Omitted|null $credentialSecret
+     * @param bool|\Revenexx\Omitted|null $echoEntryParameters
+     * @param bool|\Revenexx\Omitted|null $enabled
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $fallbackContactId
+     * @param string|\Revenexx\Omitted|null $frameAncestors
+     * @param string|\Revenexx\Omitted|null $idsCustomerName
+     * @param string|\Revenexx\Omitted|null $loginToken
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $protocolVersion
+     * @param string|\Revenexx\Omitted|null $purchaseMode
+     * @param bool|\Revenexx\Omitted|null $secureOci
+     * @param int|\Revenexx\Omitted|null $sessionTtlOverrideMinutes
+     * @param string|\Revenexx\Omitted|null $sharedSecret
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $startPageUrl
+     * @param string|\Revenexx\Omitted|null $unknownUserPolicy
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, ?string $authStrategy = null, ?array $classificationTarget = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $organizationId = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null, ?string $idempotencyKey = null): array
+    public function punchoutAccountsCreate(string $channelCode, string $code, string $name, string $protocol, string|\Revenexx\Omitted|null $authStrategy = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $classificationTarget = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $credentialDomain = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $credentialIdentity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $credentialSecret = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $echoEntryParameters = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $enabled = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fallbackContactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $frameAncestors = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idsCustomerName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $loginToken = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $protocolVersion = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purchaseMode = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $secureOci = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $sessionTtlOverrideMinutes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sharedSecret = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startPageUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unknownUserPolicy = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -109,34 +109,82 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['auth_strategy'] = $authStrategy;
+        if ($authStrategy !== \Revenexx\Omitted::Value) {
+            $apiParams['auth_strategy'] = $authStrategy;
+        }
         $apiParams['channel_code'] = $channelCode;
-        $apiParams['classification_target'] = $classificationTarget;
+        if ($classificationTarget !== \Revenexx\Omitted::Value) {
+            $apiParams['classification_target'] = $classificationTarget;
+        }
         $apiParams['code'] = $code;
-        $apiParams['credential_domain'] = $credentialDomain;
-        $apiParams['credential_identity'] = $credentialIdentity;
-        $apiParams['credential_secret'] = $credentialSecret;
-        $apiParams['echo_entry_parameters'] = $echoEntryParameters;
-        $apiParams['enabled'] = $enabled;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['fallback_contact_id'] = $fallbackContactId;
-        $apiParams['frame_ancestors'] = $frameAncestors;
-        $apiParams['ids_customer_name'] = $idsCustomerName;
-        $apiParams['login_token'] = $loginToken;
-        $apiParams['metadata'] = $metadata;
+        if ($credentialDomain !== \Revenexx\Omitted::Value) {
+            $apiParams['credential_domain'] = $credentialDomain;
+        }
+        if ($credentialIdentity !== \Revenexx\Omitted::Value) {
+            $apiParams['credential_identity'] = $credentialIdentity;
+        }
+        if ($credentialSecret !== \Revenexx\Omitted::Value) {
+            $apiParams['credential_secret'] = $credentialSecret;
+        }
+        if ($echoEntryParameters !== \Revenexx\Omitted::Value) {
+            $apiParams['echo_entry_parameters'] = $echoEntryParameters;
+        }
+        if ($enabled !== \Revenexx\Omitted::Value) {
+            $apiParams['enabled'] = $enabled;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($fallbackContactId !== \Revenexx\Omitted::Value) {
+            $apiParams['fallback_contact_id'] = $fallbackContactId;
+        }
+        if ($frameAncestors !== \Revenexx\Omitted::Value) {
+            $apiParams['frame_ancestors'] = $frameAncestors;
+        }
+        if ($idsCustomerName !== \Revenexx\Omitted::Value) {
+            $apiParams['ids_customer_name'] = $idsCustomerName;
+        }
+        if ($loginToken !== \Revenexx\Omitted::Value) {
+            $apiParams['login_token'] = $loginToken;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['organization_id'] = $organizationId;
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         $apiParams['protocol'] = $protocol;
-        $apiParams['protocol_version'] = $protocolVersion;
-        $apiParams['purchase_mode'] = $purchaseMode;
-        $apiParams['secure_oci'] = $secureOci;
-        $apiParams['session_ttl_override_minutes'] = $sessionTtlOverrideMinutes;
-        $apiParams['shared_secret'] = $sharedSecret;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['start_page_url'] = $startPageUrl;
-        $apiParams['unknown_user_policy'] = $unknownUserPolicy;
+        if ($protocolVersion !== \Revenexx\Omitted::Value) {
+            $apiParams['protocol_version'] = $protocolVersion;
+        }
+        if ($purchaseMode !== \Revenexx\Omitted::Value) {
+            $apiParams['purchase_mode'] = $purchaseMode;
+        }
+        if ($secureOci !== \Revenexx\Omitted::Value) {
+            $apiParams['secure_oci'] = $secureOci;
+        }
+        if ($sessionTtlOverrideMinutes !== \Revenexx\Omitted::Value) {
+            $apiParams['session_ttl_override_minutes'] = $sessionTtlOverrideMinutes;
+        }
+        if ($sharedSecret !== \Revenexx\Omitted::Value) {
+            $apiParams['shared_secret'] = $sharedSecret;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($startPageUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['start_page_url'] = $startPageUrl;
+        }
+        if ($unknownUserPolicy !== \Revenexx\Omitted::Value) {
+            $apiParams['unknown_user_policy'] = $unknownUserPolicy;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -233,39 +281,39 @@ class Punchout extends Service
 
     /**
      * @param string $id
-     * @param ?string $authStrategy
+     * @param string|\Revenexx\Omitted|null $authStrategy
      * @param ?string $channelCode
-     * @param ?array $classificationTarget
+     * @param array|\Revenexx\Omitted|null $classificationTarget
      * @param ?string $code
-     * @param ?string $credentialDomain
-     * @param ?string $credentialIdentity
-     * @param ?string $credentialSecret
-     * @param ?bool $echoEntryParameters
-     * @param ?bool $enabled
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $fallbackContactId
-     * @param ?string $frameAncestors
-     * @param ?string $idsCustomerName
-     * @param ?string $loginToken
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $credentialDomain
+     * @param string|\Revenexx\Omitted|null $credentialIdentity
+     * @param string|\Revenexx\Omitted|null $credentialSecret
+     * @param bool|\Revenexx\Omitted|null $echoEntryParameters
+     * @param bool|\Revenexx\Omitted|null $enabled
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $fallbackContactId
+     * @param string|\Revenexx\Omitted|null $frameAncestors
+     * @param string|\Revenexx\Omitted|null $idsCustomerName
+     * @param string|\Revenexx\Omitted|null $loginToken
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $protocol
-     * @param ?string $protocolVersion
-     * @param ?string $purchaseMode
-     * @param ?bool $secureOci
-     * @param ?int $sessionTtlOverrideMinutes
-     * @param ?string $sharedSecret
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $startPageUrl
-     * @param ?string $unknownUserPolicy
+     * @param string|\Revenexx\Omitted|null $protocolVersion
+     * @param string|\Revenexx\Omitted|null $purchaseMode
+     * @param bool|\Revenexx\Omitted|null $secureOci
+     * @param int|\Revenexx\Omitted|null $sessionTtlOverrideMinutes
+     * @param string|\Revenexx\Omitted|null $sharedSecret
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $startPageUrl
+     * @param string|\Revenexx\Omitted|null $unknownUserPolicy
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutAccountsUpdate(string $id, ?string $authStrategy = null, ?string $channelCode = null, ?array $classificationTarget = null, ?string $code = null, ?string $credentialDomain = null, ?string $credentialIdentity = null, ?string $credentialSecret = null, ?bool $echoEntryParameters = null, ?bool $enabled = null, ?string $externalId = null, ?array $externalRefs = null, ?string $fallbackContactId = null, ?string $frameAncestors = null, ?string $idsCustomerName = null, ?string $loginToken = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $protocol = null, ?string $protocolVersion = null, ?string $purchaseMode = null, ?bool $secureOci = null, ?int $sessionTtlOverrideMinutes = null, ?string $sharedSecret = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $startPageUrl = null, ?string $unknownUserPolicy = null, ?string $idempotencyKey = null): array
+    public function punchoutAccountsUpdate(string $id, string|\Revenexx\Omitted|null $authStrategy = \Revenexx\Omitted::Value, ?string $channelCode = null, array|\Revenexx\Omitted|null $classificationTarget = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $credentialDomain = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $credentialIdentity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $credentialSecret = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $echoEntryParameters = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $enabled = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fallbackContactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $frameAncestors = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idsCustomerName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $loginToken = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $protocol = null, string|\Revenexx\Omitted|null $protocolVersion = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purchaseMode = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $secureOci = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $sessionTtlOverrideMinutes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sharedSecret = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startPageUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unknownUserPolicy = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -276,46 +324,90 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['auth_strategy'] = $authStrategy;
-
+        if ($authStrategy !== \Revenexx\Omitted::Value) {
+            $apiParams['auth_strategy'] = $authStrategy;
+        }
         if (!is_null($channelCode)) {
             $apiParams['channel_code'] = $channelCode;
         }
-        $apiParams['classification_target'] = $classificationTarget;
-
+        if ($classificationTarget !== \Revenexx\Omitted::Value) {
+            $apiParams['classification_target'] = $classificationTarget;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['credential_domain'] = $credentialDomain;
-        $apiParams['credential_identity'] = $credentialIdentity;
-        $apiParams['credential_secret'] = $credentialSecret;
-        $apiParams['echo_entry_parameters'] = $echoEntryParameters;
-        $apiParams['enabled'] = $enabled;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['fallback_contact_id'] = $fallbackContactId;
-        $apiParams['frame_ancestors'] = $frameAncestors;
-        $apiParams['ids_customer_name'] = $idsCustomerName;
-        $apiParams['login_token'] = $loginToken;
-        $apiParams['metadata'] = $metadata;
-
+        if ($credentialDomain !== \Revenexx\Omitted::Value) {
+            $apiParams['credential_domain'] = $credentialDomain;
+        }
+        if ($credentialIdentity !== \Revenexx\Omitted::Value) {
+            $apiParams['credential_identity'] = $credentialIdentity;
+        }
+        if ($credentialSecret !== \Revenexx\Omitted::Value) {
+            $apiParams['credential_secret'] = $credentialSecret;
+        }
+        if ($echoEntryParameters !== \Revenexx\Omitted::Value) {
+            $apiParams['echo_entry_parameters'] = $echoEntryParameters;
+        }
+        if ($enabled !== \Revenexx\Omitted::Value) {
+            $apiParams['enabled'] = $enabled;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($fallbackContactId !== \Revenexx\Omitted::Value) {
+            $apiParams['fallback_contact_id'] = $fallbackContactId;
+        }
+        if ($frameAncestors !== \Revenexx\Omitted::Value) {
+            $apiParams['frame_ancestors'] = $frameAncestors;
+        }
+        if ($idsCustomerName !== \Revenexx\Omitted::Value) {
+            $apiParams['ids_customer_name'] = $idsCustomerName;
+        }
+        if ($loginToken !== \Revenexx\Omitted::Value) {
+            $apiParams['login_token'] = $loginToken;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($protocol)) {
             $apiParams['protocol'] = $protocol;
         }
-        $apiParams['protocol_version'] = $protocolVersion;
-        $apiParams['purchase_mode'] = $purchaseMode;
-        $apiParams['secure_oci'] = $secureOci;
-        $apiParams['session_ttl_override_minutes'] = $sessionTtlOverrideMinutes;
-        $apiParams['shared_secret'] = $sharedSecret;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['start_page_url'] = $startPageUrl;
-        $apiParams['unknown_user_policy'] = $unknownUserPolicy;
+        if ($protocolVersion !== \Revenexx\Omitted::Value) {
+            $apiParams['protocol_version'] = $protocolVersion;
+        }
+        if ($purchaseMode !== \Revenexx\Omitted::Value) {
+            $apiParams['purchase_mode'] = $purchaseMode;
+        }
+        if ($secureOci !== \Revenexx\Omitted::Value) {
+            $apiParams['secure_oci'] = $secureOci;
+        }
+        if ($sessionTtlOverrideMinutes !== \Revenexx\Omitted::Value) {
+            $apiParams['session_ttl_override_minutes'] = $sessionTtlOverrideMinutes;
+        }
+        if ($sharedSecret !== \Revenexx\Omitted::Value) {
+            $apiParams['shared_secret'] = $sharedSecret;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($startPageUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['start_page_url'] = $startPageUrl;
+        }
+        if ($unknownUserPolicy !== \Revenexx\Omitted::Value) {
+            $apiParams['unknown_user_policy'] = $unknownUserPolicy;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -613,24 +705,19 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($bodyB64)) {
             $apiParams['body_b64'] = $bodyB64;
         }
-
         if (!is_null($clientIp)) {
             $apiParams['client_ip'] = $clientIp;
         }
-
         if (!is_null($contentType)) {
             $apiParams['content_type'] = $contentType;
         }
-
         if (!is_null($headers)) {
             $apiParams['headers'] = $headers;
         }
         $apiParams['method'] = $method;
-
         if (!is_null($query)) {
             $apiParams['query'] = $query;
         }
@@ -693,24 +780,19 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($bodyB64)) {
             $apiParams['body_b64'] = $bodyB64;
         }
-
         if (!is_null($clientIp)) {
             $apiParams['client_ip'] = $clientIp;
         }
-
         if (!is_null($contentType)) {
             $apiParams['content_type'] = $contentType;
         }
-
         if (!is_null($headers)) {
             $apiParams['headers'] = $headers;
         }
         $apiParams['method'] = $method;
-
         if (!is_null($query)) {
             $apiParams['query'] = $query;
         }
@@ -774,24 +856,19 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($bodyB64)) {
             $apiParams['body_b64'] = $bodyB64;
         }
-
         if (!is_null($clientIp)) {
             $apiParams['client_ip'] = $clientIp;
         }
-
         if (!is_null($contentType)) {
             $apiParams['content_type'] = $contentType;
         }
-
         if (!is_null($headers)) {
             $apiParams['headers'] = $headers;
         }
         $apiParams['method'] = $method;
-
         if (!is_null($query)) {
             $apiParams['query'] = $query;
         }
@@ -890,37 +967,29 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
         }
-
         if (!is_null($document)) {
             $apiParams['document'] = $document;
         }
-
         if (!is_null($emit)) {
             $apiParams['emit'] = $emit;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($mutators)) {
             $apiParams['mutators'] = $mutators;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['protocol'] = $protocol;
-
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
         }
         $apiParams['source'] = $source;
-
         if (!is_null($sourceConfig)) {
             $apiParams['source_config'] = $sourceConfig;
         }
@@ -1000,12 +1069,12 @@ class Punchout extends Service
      *
      * @param string $accountId
      * @param array $configuration
-     * @param ?Protocol $protocol
+     * @param ?PunchoutFieldMappingImportRequestProtocol $protocol
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function punchoutFieldMappingsImport(string $accountId, array $configuration, ?Protocol $protocol = null, ?string $idempotencyKey = null): array
+    public function punchoutFieldMappingsImport(string $accountId, array $configuration, ?PunchoutFieldMappingImportRequestProtocol $protocol = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1018,7 +1087,6 @@ class Punchout extends Service
         $apiParams = [];
         $apiParams['account_id'] = $accountId;
         $apiParams['configuration'] = $configuration;
-
         if (!is_null($protocol)) {
             $apiParams['protocol'] = $protocol;
         }
@@ -1145,51 +1213,39 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
         }
-
         if (!is_null($document)) {
             $apiParams['document'] = $document;
         }
-
         if (!is_null($emit)) {
             $apiParams['emit'] = $emit;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($mutators)) {
             $apiParams['mutators'] = $mutators;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($protocol)) {
             $apiParams['protocol'] = $protocol;
         }
-
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($sourceConfig)) {
             $apiParams['source_config'] = $sourceConfig;
         }
-
         if (!is_null($target)) {
             $apiParams['target'] = $target;
         }
-
         if (!is_null($targetKind)) {
             $apiParams['target_kind'] = $targetKind;
         }
@@ -1305,99 +1361,76 @@ class Punchout extends Service
 
         $apiParams = [];
         $apiParams['account_id'] = $accountId;
-
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
         $apiParams['channel_code'] = $channelCode;
-
         if (!is_null($claimedAt)) {
             $apiParams['claimed_at'] = $claimedAt;
         }
-
         if (!is_null($closedReason)) {
             $apiParams['closed_reason'] = $closedReason;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($correlationKey)) {
             $apiParams['correlation_key'] = $correlationKey;
         }
-
         if (!is_null($entryAction)) {
             $apiParams['entry_action'] = $entryAction;
         }
-
         if (!is_null($entryIntent)) {
             $apiParams['entry_intent'] = $entryIntent;
         }
-
         if (!is_null($entryPayload)) {
             $apiParams['entry_payload'] = $entryPayload;
         }
         $apiParams['expires_at'] = $expiresAt;
-
         if (!is_null($externalUserId)) {
             $apiParams['external_user_id'] = $externalUserId;
         }
-
         if (!is_null($orderId)) {
             $apiParams['order_id'] = $orderId;
         }
-
         if (!is_null($orderNumber)) {
             $apiParams['order_number'] = $orderNumber;
         }
-
         if (!is_null($orderStatus)) {
             $apiParams['order_status'] = $orderStatus;
         }
-
         if (!is_null($orderedAt)) {
             $apiParams['ordered_at'] = $orderedAt;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($origin)) {
             $apiParams['origin'] = $origin;
         }
         $apiParams['protocol'] = $protocol;
         $apiParams['psid'] = $psid;
-
         if (!is_null($purchaseMode)) {
             $apiParams['purchase_mode'] = $purchaseMode;
         }
-
         if (!is_null($returnMethod)) {
             $apiParams['return_method'] = $returnMethod;
         }
-
         if (!is_null($returnUrl)) {
             $apiParams['return_url'] = $returnUrl;
         }
-
         if (!is_null($secureSessionId)) {
             $apiParams['secure_session_id'] = $secureSessionId;
         }
-
         if (!is_null($secureSessionUsedAt)) {
             $apiParams['secure_session_used_at'] = $secureSessionUsedAt;
         }
-
         if (!is_null($secureTransmissionId)) {
             $apiParams['secure_transmission_id'] = $secureTransmissionId;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($transferredAt)) {
             $apiParams['transferred_at'] = $transferredAt;
         }
@@ -1540,115 +1573,87 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
         }
-
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
-
         if (!is_null($channelCode)) {
             $apiParams['channel_code'] = $channelCode;
         }
-
         if (!is_null($claimedAt)) {
             $apiParams['claimed_at'] = $claimedAt;
         }
-
         if (!is_null($closedReason)) {
             $apiParams['closed_reason'] = $closedReason;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($correlationKey)) {
             $apiParams['correlation_key'] = $correlationKey;
         }
-
         if (!is_null($entryAction)) {
             $apiParams['entry_action'] = $entryAction;
         }
-
         if (!is_null($entryIntent)) {
             $apiParams['entry_intent'] = $entryIntent;
         }
-
         if (!is_null($entryPayload)) {
             $apiParams['entry_payload'] = $entryPayload;
         }
-
         if (!is_null($expiresAt)) {
             $apiParams['expires_at'] = $expiresAt;
         }
-
         if (!is_null($externalUserId)) {
             $apiParams['external_user_id'] = $externalUserId;
         }
-
         if (!is_null($orderId)) {
             $apiParams['order_id'] = $orderId;
         }
-
         if (!is_null($orderNumber)) {
             $apiParams['order_number'] = $orderNumber;
         }
-
         if (!is_null($orderStatus)) {
             $apiParams['order_status'] = $orderStatus;
         }
-
         if (!is_null($orderedAt)) {
             $apiParams['ordered_at'] = $orderedAt;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($origin)) {
             $apiParams['origin'] = $origin;
         }
-
         if (!is_null($protocol)) {
             $apiParams['protocol'] = $protocol;
         }
-
         if (!is_null($psid)) {
             $apiParams['psid'] = $psid;
         }
-
         if (!is_null($purchaseMode)) {
             $apiParams['purchase_mode'] = $purchaseMode;
         }
-
         if (!is_null($returnMethod)) {
             $apiParams['return_method'] = $returnMethod;
         }
-
         if (!is_null($returnUrl)) {
             $apiParams['return_url'] = $returnUrl;
         }
-
         if (!is_null($secureSessionId)) {
             $apiParams['secure_session_id'] = $secureSessionId;
         }
-
         if (!is_null($secureSessionUsedAt)) {
             $apiParams['secure_session_used_at'] = $secureSessionUsedAt;
         }
-
         if (!is_null($secureTransmissionId)) {
             $apiParams['secure_transmission_id'] = $secureTransmissionId;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($transferredAt)) {
             $apiParams['transferred_at'] = $transferredAt;
         }
@@ -1952,50 +1957,39 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($externalRef)) {
             $apiParams['external_ref'] = $externalRef;
         }
-
         if (!is_null($lineGross)) {
             $apiParams['line_gross'] = $lineGross;
         }
-
         if (!is_null($lineNet)) {
             $apiParams['line_net'] = $lineNet;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
         $apiParams['quantity'] = $quantity;
-
         if (!is_null($sku)) {
             $apiParams['sku'] = $sku;
         }
-
         if (!is_null($taxRate)) {
             $apiParams['tax_rate'] = $taxRate;
         }
         $apiParams['transfer_id'] = $transferId;
-
         if (!is_null($unit)) {
             $apiParams['unit'] = $unit;
         }
-
         if (!is_null($unitPrice)) {
             $apiParams['unit_price'] = $unitPrice;
         }
@@ -2138,74 +2132,57 @@ class Punchout extends Service
 
         $apiParams = [];
         $apiParams['account_id'] = $accountId;
-
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
         $apiParams['correlation_key'] = $correlationKey;
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
         }
-
         if (!is_null($matchedAt)) {
             $apiParams['matched_at'] = $matchedAt;
         }
-
         if (!is_null($matchedOrderId)) {
             $apiParams['matched_order_id'] = $matchedOrderId;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($payload)) {
             $apiParams['payload'] = $payload;
         }
-
         if (!is_null($problems)) {
             $apiParams['problems'] = $problems;
         }
         $apiParams['protocol'] = $protocol;
         $apiParams['session_id'] = $sessionId;
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-
         if (!is_null($sourceSyncedAt)) {
             $apiParams['source_synced_at'] = $sourceSyncedAt;
         }
-
         if (!is_null($targetUrl)) {
             $apiParams['target_url'] = $targetUrl;
         }
-
         if (!is_null($totalGross)) {
             $apiParams['total_gross'] = $totalGross;
         }
-
         if (!is_null($totalNet)) {
             $apiParams['total_net'] = $totalNet;
         }
-
         if (!is_null($transferredAt)) {
             $apiParams['transferred_at'] = $transferredAt;
         }
@@ -2303,87 +2280,66 @@ class Punchout extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($accountId)) {
             $apiParams['account_id'] = $accountId;
         }
-
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($correlationKey)) {
             $apiParams['correlation_key'] = $correlationKey;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($itemCount)) {
             $apiParams['item_count'] = $itemCount;
         }
-
         if (!is_null($matchedAt)) {
             $apiParams['matched_at'] = $matchedAt;
         }
-
         if (!is_null($matchedOrderId)) {
             $apiParams['matched_order_id'] = $matchedOrderId;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($payload)) {
             $apiParams['payload'] = $payload;
         }
-
         if (!is_null($problems)) {
             $apiParams['problems'] = $problems;
         }
-
         if (!is_null($protocol)) {
             $apiParams['protocol'] = $protocol;
         }
-
         if (!is_null($sessionId)) {
             $apiParams['session_id'] = $sessionId;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-
         if (!is_null($sourceSyncedAt)) {
             $apiParams['source_synced_at'] = $sourceSyncedAt;
         }
-
         if (!is_null($targetUrl)) {
             $apiParams['target_url'] = $targetUrl;
         }
-
         if (!is_null($totalGross)) {
             $apiParams['total_gross'] = $totalGross;
         }
-
         if (!is_null($totalNet)) {
             $apiParams['total_net'] = $totalNet;
         }
-
         if (!is_null($transferredAt)) {
             $apiParams['transferred_at'] = $transferredAt;
         }

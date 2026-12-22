@@ -41,8 +41,8 @@ Add a conversion rule
 
 use Revenexx\Client;
 use Revenexx\Services\AdsRules;
-use Revenexx\Enums\Event;
-use Revenexx\Enums\ValueSource;
+use Revenexx\Enums\ConversionRuleWriteEvent;
+use Revenexx\Enums\ConversionRuleWriteValueSource;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -54,14 +54,14 @@ $adsRules = new AdsRules($client);
 
 $result = $adsRules->adsRulesCreate(
     adAccountId: '',
-    event: Event::ORDERPLACED(),
+    event: ConversionRuleWriteEvent::ORDERPLACED(),
     name: '',
     active: true, // optional
     consentPurpose: '', // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
-    valueSource: ValueSource::ORDERNET(), // optional
+    valueSource: ConversionRuleWriteValueSource::ORDERNET(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -119,8 +119,8 @@ Correct a conversion rule
 
 use Revenexx\Client;
 use Revenexx\Services\AdsRules;
-use Revenexx\Enums\Event;
-use Revenexx\Enums\ValueSource;
+use Revenexx\Enums\ConversionRulePatchEvent;
+use Revenexx\Enums\ConversionRulePatchValueSource;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -135,11 +135,11 @@ $result = $adsRules->adsRulesUpdate(
     active: true, // optional
     adAccountId: '', // optional
     consentPurpose: '', // optional
-    event: Event::ORDERPLACED(), // optional
+    event: ConversionRulePatchEvent::ORDERPLACED(), // optional
     externalConversionRef: '', // optional
     fixedValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
-    valueSource: ValueSource::ORDERNET(), // optional
+    valueSource: ConversionRulePatchValueSource::ORDERNET(), // optional
     idempotencyKey: '' // optional
 );```

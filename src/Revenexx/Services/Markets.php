@@ -9,7 +9,7 @@ use Revenexx\InputFile;
 use Revenexx\Enums\MarketsListStatus;
 use Revenexx\Enums\MarketStatus;
 use Revenexx\Enums\MarketsVocabularyName;
-use Revenexx\Enums\MarketsLocalesCreateStatus;
+use Revenexx\Enums\MarketLocaleCreateRequestStatus;
 
 class Markets extends Service
 {
@@ -136,17 +136,17 @@ class Markets extends Service
      * @param string $name
      * @param ?string $currency
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?string $shipFromCountry
+     * @param string|\Revenexx\Omitted|null $shipFromCountry
      * @param ?bool $shipFromCountryReview
      * @param ?MarketStatus $status
-     * @param ?string $seller
+     * @param string|\Revenexx\Omitted|null $seller
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsCreate(string $code, string $name, ?string $currency = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null, ?string $seller = null, ?string $idempotencyKey = null): array
+    public function marketsCreate(string $code, string $name, ?string $currency = null, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $shipFromCountry = \Revenexx\Omitted::Value, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null, string|\Revenexx\Omitted|null $seller = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -158,27 +158,28 @@ class Markets extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['seller'] = $seller;
-        $apiParams['ship_from_country'] = $shipFromCountry;
-
+        if ($seller !== \Revenexx\Omitted::Value) {
+            $apiParams['seller'] = $seller;
+        }
+        if ($shipFromCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['ship_from_country'] = $shipFromCountry;
+        }
         if (!is_null($shipFromCountryReview)) {
             $apiParams['ship_from_country_review'] = $shipFromCountryReview;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -508,18 +509,18 @@ class Markets extends Service
      * @param ?string $code
      * @param ?string $currency
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?string $name
      * @param ?int $position
-     * @param ?string $shipFromCountry
+     * @param string|\Revenexx\Omitted|null $shipFromCountry
      * @param ?bool $shipFromCountryReview
      * @param ?MarketStatus $status
-     * @param ?string $seller
+     * @param string|\Revenexx\Omitted|null $seller
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsUpdate(string $id, ?string $code = null, ?string $currency = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?string $shipFromCountry = null, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null, ?string $seller = null, ?string $idempotencyKey = null): array
+    public function marketsUpdate(string $id, ?string $code = null, ?string $currency = null, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, string|\Revenexx\Omitted|null $shipFromCountry = \Revenexx\Omitted::Value, ?bool $shipFromCountryReview = null, ?MarketStatus $status = null, string|\Revenexx\Omitted|null $seller = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -530,34 +531,33 @@ class Markets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['seller'] = $seller;
-        $apiParams['ship_from_country'] = $shipFromCountry;
-
+        if ($seller !== \Revenexx\Omitted::Value) {
+            $apiParams['seller'] = $seller;
+        }
+        if ($shipFromCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['ship_from_country'] = $shipFromCountry;
+        }
         if (!is_null($shipFromCountryReview)) {
             $apiParams['ship_from_country_review'] = $shipFromCountryReview;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -662,16 +662,13 @@ class Markets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($currencies)) {
             $apiParams['currencies'] = $currencies;
         }
-
         if (!is_null($locales)) {
             $apiParams['locales'] = $locales;
         }
         $apiParams['source'] = $source;
-
         if (!is_null($taxClasses)) {
             $apiParams['tax_classes'] = $taxClasses;
         }
@@ -712,13 +709,13 @@ class Markets extends Service
      * @param ?bool $copyTaxClasses
      * @param ?string $currency
      * @param ?string $name
-     * @param ?string $shipFromCountry
+     * @param string|\Revenexx\Omitted|null $shipFromCountry
      * @param ?MarketStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsClone(string $id, string $code, ?bool $copyCurrencies = null, ?bool $copyLocales = null, ?bool $copyTaxClasses = null, ?string $currency = null, ?string $name = null, ?string $shipFromCountry = null, ?MarketStatus $status = null, ?string $idempotencyKey = null): array
+    public function marketsClone(string $id, string $code, ?bool $copyCurrencies = null, ?bool $copyLocales = null, ?bool $copyTaxClasses = null, ?string $currency = null, ?string $name = null, string|\Revenexx\Omitted|null $shipFromCountry = \Revenexx\Omitted::Value, ?MarketStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -730,28 +727,24 @@ class Markets extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($copyCurrencies)) {
             $apiParams['copy_currencies'] = $copyCurrencies;
         }
-
         if (!is_null($copyLocales)) {
             $apiParams['copy_locales'] = $copyLocales;
         }
-
         if (!is_null($copyTaxClasses)) {
             $apiParams['copy_tax_classes'] = $copyTaxClasses;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['ship_from_country'] = $shipFromCountry;
-
+        if ($shipFromCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['ship_from_country'] = $shipFromCountry;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -1072,16 +1065,13 @@ class Markets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -1211,19 +1201,15 @@ class Markets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -1350,12 +1336,12 @@ class Markets extends Service
      * @param ?bool $isDefault
      * @param ?string $language
      * @param ?int $position
-     * @param ?MarketsLocalesCreateStatus $status
+     * @param ?MarketLocaleCreateRequestStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsLocalesCreate(string $marketId, string $code, ?string $country = null, ?bool $isDefault = null, ?string $language = null, ?int $position = null, ?MarketsLocalesCreateStatus $status = null, ?string $idempotencyKey = null): array
+    public function marketsLocalesCreate(string $marketId, string $code, ?string $country = null, ?bool $isDefault = null, ?string $language = null, ?int $position = null, ?MarketLocaleCreateRequestStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}'],
@@ -1367,23 +1353,18 @@ class Markets extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($country)) {
             $apiParams['country'] = $country;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($language)) {
             $apiParams['language'] = $language;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -1515,27 +1496,21 @@ class Markets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($country)) {
             $apiParams['country'] = $country;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($language)) {
             $apiParams['language'] = $language;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -1665,14 +1640,14 @@ class Markets extends Service
      * @param string $name
      * @param ?bool $active
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?float $rate
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketsTaxClassesCreate(string $marketId, string $code, string $name, ?bool $active = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?float $rate = null, ?string $idempotencyKey = null): array
+    public function marketsTaxClassesCreate(string $marketId, string $code, string $name, ?bool $active = null, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?float $rate = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}'],
@@ -1683,22 +1658,20 @@ class Markets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($rate)) {
             $apiParams['rate'] = $rate;
         }
@@ -1821,7 +1794,7 @@ class Markets extends Service
      * @param ?bool $active
      * @param ?string $code
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?string $name
      * @param ?int $position
      * @param ?float $rate
@@ -1829,7 +1802,7 @@ class Markets extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function marketsTaxClassesUpdate(string $marketId, string $id, ?bool $active = null, ?string $code = null, ?bool $isDefault = null, ?array $labels = null, ?string $name = null, ?int $position = null, ?float $rate = null, ?string $idempotencyKey = null): array
+    public function marketsTaxClassesUpdate(string $marketId, string $id, ?bool $active = null, ?string $code = null, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, ?float $rate = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{market_id}', '{id}'],
@@ -1840,28 +1813,24 @@ class Markets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($rate)) {
             $apiParams['rate'] = $rate;
         }

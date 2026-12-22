@@ -6,12 +6,14 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsConsentEventsListKind;
 use Revenexx\Enums\MarketingConsentsConsentEventsListSource;
-use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
+use Revenexx\Enums\MarketingConsentsLegalBasis;
 use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
-use Revenexx\Enums\State;
+use Revenexx\Enums\MarketingConsentsImportsListState;
+use Revenexx\Enums\ConsentImportRequestLegalBasis;
+use Revenexx\Enums\ConsentImportRequestChannel;
 
 final class MarketingConsentsEvidenceTest extends TestCase
 {
@@ -133,7 +135,7 @@ final class MarketingConsentsEvidenceTest extends TestCase
             ->andReturn($data);
 
         $response = $this->marketingConsentsEvidence->marketingConsentsImportsCreate(
-            MarketingConsentsImportsListLegalBasis::CONSENTSINGLE(),
+            ConsentImportRequestLegalBasis::CONSENTSINGLE(),
             "Altsystem Shopware, Double-Opt-in-Log 2019–2026",
             array(),
             "newsletter"

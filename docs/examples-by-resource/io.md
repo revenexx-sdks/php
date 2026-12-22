@@ -81,7 +81,7 @@ Export a tenant's entity to object storage
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\Format;
+use Revenexx\Enums\CreateExportFormat;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -95,7 +95,7 @@ $result = $io->createExport(
     app: '',
     entity: '',
     vendor: '',
-    format: Format::CSV(), // optional
+    format: CreateExportFormat::CSV(), // optional
     profileId: '' // optional
 );```
 
@@ -130,8 +130,8 @@ Register an uploaded object as an import job
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\Format;
-use Revenexx\Enums\Mode;
+use Revenexx\Enums\CreateImportFormat;
+use Revenexx\Enums\CreateImportMode;
 use Revenexx\Enums\CreateImportTarget;
 
 $client = (new Client())
@@ -148,10 +148,10 @@ $result = $io->createImport(
     objectKey: '',
     vendor: '',
     dryRun: true, // optional
-    format: Format::CSV(), // optional
+    format: CreateImportFormat::CSV(), // optional
     keys: [], // optional
     maxRejects: 1, // optional
-    mode: Mode::UPSERT(), // optional
+    mode: CreateImportMode::UPSERT(), // optional
     profileId: '', // optional
     target: CreateImportTarget::LIVE() // optional
 );```
@@ -210,7 +210,7 @@ use Revenexx\Client;
 use Revenexx\Services\Io;
 use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\CreateProfileFormat;
-use Revenexx\Enums\ApplyMode;
+use Revenexx\Enums\CreateProfileApplyMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -227,7 +227,7 @@ $result = $io->createProfile(
     format: CreateProfileFormat::CSV(),
     name: '',
     vendor: '',
-    applyMode: ApplyMode::UPSERT(), // optional
+    applyMode: CreateProfileApplyMode::UPSERT(), // optional
     mapping: [], // optional
     markets: [], // optional
     options: [] // optional
@@ -286,9 +286,9 @@ Update an import/export profile
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\CreateProfileDirection;
-use Revenexx\Enums\CreateProfileFormat;
-use Revenexx\Enums\ApplyMode;
+use Revenexx\Enums\UpdateProfileDirection;
+use Revenexx\Enums\UpdateProfileFormat;
+use Revenexx\Enums\UpdateProfileApplyMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -301,12 +301,12 @@ $io = new Io($client);
 $result = $io->updateProfile(
     id: '',
     app: '',
-    direction: CreateProfileDirection::IMPORT(),
+    direction: UpdateProfileDirection::IMPORT(),
     entity: '',
-    format: CreateProfileFormat::CSV(),
+    format: UpdateProfileFormat::CSV(),
     name: '',
     vendor: '',
-    applyMode: ApplyMode::UPSERT(), // optional
+    applyMode: UpdateProfileApplyMode::UPSERT(), // optional
     mapping: [], // optional
     markets: [], // optional
     options: [] // optional

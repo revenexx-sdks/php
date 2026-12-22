@@ -101,14 +101,14 @@ class ClassificationsCustomClasses extends Service
      * @param array $labels
      * @param string $parentCode
      * @param string $system
-     * @param ?array $definitions
-     * @param ?string $kind
-     * @param ?array $synonyms
+     * @param array|\Revenexx\Omitted|null $definitions
+     * @param string|\Revenexx\Omitted|null $kind
+     * @param array|\Revenexx\Omitted|null $synonyms
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsCustomClassesCreate(string $code, array $labels, string $parentCode, string $system, ?array $definitions = null, ?string $kind = null, ?array $synonyms = null, ?string $idempotencyKey = null): array
+    public function classificationsCustomClassesCreate(string $code, array $labels, string $parentCode, string $system, array|\Revenexx\Omitted|null $definitions = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $kind = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $synonyms = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -120,11 +120,17 @@ class ClassificationsCustomClasses extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['definitions'] = $definitions;
-        $apiParams['kind'] = $kind;
+        if ($definitions !== \Revenexx\Omitted::Value) {
+            $apiParams['definitions'] = $definitions;
+        }
+        if ($kind !== \Revenexx\Omitted::Value) {
+            $apiParams['kind'] = $kind;
+        }
         $apiParams['labels'] = $labels;
         $apiParams['parent_code'] = $parentCode;
-        $apiParams['synonyms'] = $synonyms;
+        if ($synonyms !== \Revenexx\Omitted::Value) {
+            $apiParams['synonyms'] = $synonyms;
+        }
         $apiParams['system'] = $system;
 
         $apiHeaders = [];
@@ -230,16 +236,16 @@ class ClassificationsCustomClasses extends Service
      * (checked like a create). System and code are fixed.
      *
      * @param string $id
-     * @param ?array $definitions
+     * @param array|\Revenexx\Omitted|null $definitions
      * @param ?string $kind
      * @param ?array $labels
      * @param ?string $parentCode
-     * @param ?array $synonyms
+     * @param array|\Revenexx\Omitted|null $synonyms
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsCustomClassesUpdate(string $id, ?array $definitions = null, ?string $kind = null, ?array $labels = null, ?string $parentCode = null, ?array $synonyms = null, ?string $idempotencyKey = null): array
+    public function classificationsCustomClassesUpdate(string $id, array|\Revenexx\Omitted|null $definitions = \Revenexx\Omitted::Value, ?string $kind = null, ?array $labels = null, ?string $parentCode = null, array|\Revenexx\Omitted|null $synonyms = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -250,20 +256,21 @@ class ClassificationsCustomClasses extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['definitions'] = $definitions;
-
+        if ($definitions !== \Revenexx\Omitted::Value) {
+            $apiParams['definitions'] = $definitions;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($parentCode)) {
             $apiParams['parent_code'] = $parentCode;
         }
-        $apiParams['synonyms'] = $synonyms;
+        if ($synonyms !== \Revenexx\Omitted::Value) {
+            $apiParams['synonyms'] = $synonyms;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

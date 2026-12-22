@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyMemberships;
-use Revenexx\Enums\LoyaltyMembershipsCreateStatus;
+use Revenexx\Enums\LoyaltyMembershipWriteStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -23,6 +23,6 @@ $result = $loyaltyMemberships->loyaltyMembershipsCreate(
     organizationId: '', // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    status: LoyaltyMembershipsCreateStatus::ACTIVE(), // optional
+    status: LoyaltyMembershipWriteStatus::ACTIVE(), // optional
     idempotencyKey: '' // optional
 );```

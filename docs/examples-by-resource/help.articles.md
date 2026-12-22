@@ -9,9 +9,9 @@ List articles
 
 use Revenexx\Client;
 use Revenexx\Services\HelpArticles;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
-use Revenexx\Enums\HelpArticlesListAudience;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
+use Revenexx\Enums\HelpAudience;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -22,9 +22,9 @@ $client = (new Client())
 $helpArticles = new HelpArticles($client);
 
 $result = $helpArticles->helpArticlesList(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
-    status: HelpArticlesListStatus::DRAFT(), // optional
-    audience: HelpArticlesListAudience::EVERYONE(), // optional
+    surface: HelpSurface::SHOP(), // optional
+    status: HelpStatus::DRAFT(), // optional
+    audience: HelpAudience::EVERYONE(), // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -40,8 +40,8 @@ Create an article
 
 use Revenexx\Client;
 use Revenexx\Services\HelpArticles;
-use Revenexx\Enums\HelpArticlesListAudience;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpArticleWriteAudience;
+use Revenexx\Enums\HelpArticleWriteSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -54,12 +54,12 @@ $helpArticles = new HelpArticles($client);
 $result = $helpArticles->helpArticlesCreate(
     key: '',
     title: [],
-    audience: HelpArticlesListAudience::EVERYONE(), // optional
+    audience: HelpArticleWriteAudience::EVERYONE(), // optional
     body: [], // optional
     keywords: [], // optional
     pages: [], // optional
     position: 1, // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpArticleWriteSurface::SHOP(), // optional
     tourKey: '', // optional
     idempotencyKey: '' // optional
 );```
@@ -118,8 +118,8 @@ Change an article
 
 use Revenexx\Client;
 use Revenexx\Services\HelpArticles;
-use Revenexx\Enums\HelpArticlesListAudience;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpArticleChangeAudience;
+use Revenexx\Enums\HelpArticleChangeSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -131,13 +131,13 @@ $helpArticles = new HelpArticles($client);
 
 $result = $helpArticles->helpArticlesUpdate(
     id: '',
-    audience: HelpArticlesListAudience::EVERYONE(), // optional
+    audience: HelpArticleChangeAudience::EVERYONE(), // optional
     body: [], // optional
     key: '', // optional
     keywords: [], // optional
     pages: [], // optional
     position: 1, // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpArticleChangeSurface::SHOP(), // optional
     title: [], // optional
     tourKey: '', // optional
     idempotencyKey: '' // optional

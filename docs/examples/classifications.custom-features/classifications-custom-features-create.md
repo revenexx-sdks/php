@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsCustomFeatures;
-use Revenexx\Enums\DataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesCreateDataType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,7 +18,7 @@ $result = $classificationsCustomFeatures->classificationsCustomFeaturesCreate(
     code: 'X-FINISH',
     system: 'ETIM',
     allowedValues: [], // optional
-    dataType: DataType::SELECT(), // optional
+    dataType: ClassificationsCustomFeaturesCreateDataType::SELECT(), // optional
     labels: [
         'de' => 'Leuchte',
         'en' => 'Luminaire'

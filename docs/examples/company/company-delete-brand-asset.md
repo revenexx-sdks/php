@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Company;
-use Revenexx\Enums\Slot;
+use Revenexx\Enums\CompanySlot;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,6 +15,6 @@ $company = new Company($client);
 
 $result = $company->companyDeleteBrandAsset(
     key: '',
-    slot: Slot::LOGOLIGHT(),
+    slot: CompanySlot::LOGOLIGHT(),
     ifMatch: ''
 );```

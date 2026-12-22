@@ -6,9 +6,9 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ProductsListTrashed;
-use Revenexx\Enums\DocumentsDocumentsListSource;
-use Revenexx\Enums\License;
+use Revenexx\Enums\ProductsTrashed;
+use Revenexx\Enums\ProductsAssetsListSource;
+use Revenexx\Enums\ProductsAssetsListLicense;
 use Revenexx\Enums\AssetsLicense;
 use Revenexx\Enums\AssetsSource;
 
@@ -44,11 +44,11 @@ class ProductsAssets extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
-     * @param ?ProductsListTrashed $trashed
+     * @param ?ProductsTrashed $trashed
      * @param ?string $id
      * @param ?string $assetFamilyId
      * @param ?string $code
-     * @param ?DocumentsDocumentsListSource $source
+     * @param ?ProductsAssetsListSource $source
      * @param ?string $storageAssetId
      * @param ?string $deliveryPath
      * @param ?string $externalUrl
@@ -57,7 +57,7 @@ class ProductsAssets extends Service
      * @param ?int $fileSize
      * @param ?string $fileSizeLabel
      * @param ?string $rightsHolder
-     * @param ?License $license
+     * @param ?ProductsAssetsListLicense $license
      * @param ?string $usageRights
      * @param ?string $licenseValidFrom
      * @param ?string $licenseValidUntil
@@ -79,7 +79,7 @@ class ProductsAssets extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $assetFamilyId = null, ?string $code = null, ?DocumentsDocumentsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $fileName = null, ?string $fileFormat = null, ?int $fileSize = null, ?string $fileSizeLabel = null, ?string $rightsHolder = null, ?License $license = null, ?string $usageRights = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $copyrightNotice = null, ?string $rightsOrigin = null, ?string $attributeValues = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
+    public function productsAssetsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsTrashed $trashed = null, ?string $id = null, ?string $assetFamilyId = null, ?string $code = null, ?ProductsAssetsListSource $source = null, ?string $storageAssetId = null, ?string $deliveryPath = null, ?string $externalUrl = null, ?string $fileName = null, ?string $fileFormat = null, ?int $fileSize = null, ?string $fileSizeLabel = null, ?string $rightsHolder = null, ?ProductsAssetsListLicense $license = null, ?string $usageRights = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $copyrightNotice = null, ?string $rightsOrigin = null, ?string $attributeValues = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
     {
         $apiPath = str_replace(
             [],
@@ -236,35 +236,35 @@ class ProductsAssets extends Service
      * @param string $assetFamilyId
      * @param string $code
      * @param ?mixed $attributeValues
-     * @param ?string $copyrightNotice
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
-     * @param ?string $deliveryPath
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $copyrightNotice
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
+     * @param string|\Revenexx\Omitted|null $deliveryPath
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $externalUrl
-     * @param ?string $fileFormat
-     * @param ?string $fileName
-     * @param ?int $fileSize
-     * @param ?AssetsLicense $license
-     * @param ?string $licenseValidFrom
-     * @param ?string $licenseValidUntil
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
-     * @param ?string $rightsHolder
-     * @param ?string $rightsOrigin
+     * @param string|\Revenexx\Omitted|null $externalUrl
+     * @param string|\Revenexx\Omitted|null $fileFormat
+     * @param string|\Revenexx\Omitted|null $fileName
+     * @param int|\Revenexx\Omitted|null $fileSize
+     * @param AssetsLicense|\Revenexx\Omitted|null $license
+     * @param string|\Revenexx\Omitted|null $licenseValidFrom
+     * @param string|\Revenexx\Omitted|null $licenseValidUntil
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $rightsHolder
+     * @param string|\Revenexx\Omitted|null $rightsOrigin
      * @param ?AssetsSource $source
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $storageAssetId
-     * @param ?string $trashBatch
-     * @param ?string $usageRights
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $storageAssetId
+     * @param string|\Revenexx\Omitted|null $trashBatch
+     * @param string|\Revenexx\Omitted|null $usageRights
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsCreate(string $assetFamilyId, string $code, mixed $attributeValues = null, ?string $copyrightNotice = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $deliveryPath = null, ?string $externalId = null, mixed $externalRefs = null, ?string $externalUrl = null, ?string $fileFormat = null, ?string $fileName = null, ?int $fileSize = null, ?AssetsLicense $license = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $rightsHolder = null, ?string $rightsOrigin = null, ?AssetsSource $source = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?string $trashBatch = null, ?string $usageRights = null, ?string $idempotencyKey = null): array
+    public function productsAssetsCreate(string $assetFamilyId, string $code, mixed $attributeValues = null, string|\Revenexx\Omitted|null $copyrightNotice = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deliveryPath = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fileFormat = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fileName = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $fileSize = \Revenexx\Omitted::Value, AssetsLicense|\Revenexx\Omitted|null $license = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $licenseValidFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $licenseValidUntil = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $rightsHolder = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $rightsOrigin = \Revenexx\Omitted::Value, ?AssetsSource $source = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $storageAssetId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $usageRights = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -276,38 +276,82 @@ class ProductsAssets extends Service
 
         $apiParams = [];
         $apiParams['asset_family_id'] = $assetFamilyId;
-
         if (!is_null($attributeValues)) {
             $apiParams['attribute_values'] = $attributeValues;
         }
         $apiParams['code'] = $code;
-        $apiParams['copyright_notice'] = $copyrightNotice;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-        $apiParams['delivery_path'] = $deliveryPath;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['external_url'] = $externalUrl;
-        $apiParams['file_format'] = $fileFormat;
-        $apiParams['file_name'] = $fileName;
-        $apiParams['file_size'] = $fileSize;
-        $apiParams['license'] = $license;
-        $apiParams['license_valid_from'] = $licenseValidFrom;
-        $apiParams['license_valid_until'] = $licenseValidUntil;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['rights_holder'] = $rightsHolder;
-        $apiParams['rights_origin'] = $rightsOrigin;
-
+        if ($copyrightNotice !== \Revenexx\Omitted::Value) {
+            $apiParams['copyright_notice'] = $copyrightNotice;
+        }
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
+        if ($deliveryPath !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_path'] = $deliveryPath;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($externalUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['external_url'] = $externalUrl;
+        }
+        if ($fileFormat !== \Revenexx\Omitted::Value) {
+            $apiParams['file_format'] = $fileFormat;
+        }
+        if ($fileName !== \Revenexx\Omitted::Value) {
+            $apiParams['file_name'] = $fileName;
+        }
+        if ($fileSize !== \Revenexx\Omitted::Value) {
+            $apiParams['file_size'] = $fileSize;
+        }
+        if ($license !== \Revenexx\Omitted::Value) {
+            $apiParams['license'] = $license;
+        }
+        if ($licenseValidFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['license_valid_from'] = $licenseValidFrom;
+        }
+        if ($licenseValidUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['license_valid_until'] = $licenseValidUntil;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($rightsHolder !== \Revenexx\Omitted::Value) {
+            $apiParams['rights_holder'] = $rightsHolder;
+        }
+        if ($rightsOrigin !== \Revenexx\Omitted::Value) {
+            $apiParams['rights_origin'] = $rightsOrigin;
+        }
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['storage_asset_id'] = $storageAssetId;
-        $apiParams['trash_batch'] = $trashBatch;
-        $apiParams['usage_rights'] = $usageRights;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($storageAssetId !== \Revenexx\Omitted::Value) {
+            $apiParams['storage_asset_id'] = $storageAssetId;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
+        if ($usageRights !== \Revenexx\Omitted::Value) {
+            $apiParams['usage_rights'] = $usageRights;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -504,35 +548,35 @@ class ProductsAssets extends Service
      * @param ?string $assetFamilyId
      * @param ?mixed $attributeValues
      * @param ?string $code
-     * @param ?string $copyrightNotice
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
-     * @param ?string $deliveryPath
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $copyrightNotice
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
+     * @param string|\Revenexx\Omitted|null $deliveryPath
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $externalUrl
-     * @param ?string $fileFormat
-     * @param ?string $fileName
-     * @param ?int $fileSize
-     * @param ?AssetsLicense $license
-     * @param ?string $licenseValidFrom
-     * @param ?string $licenseValidUntil
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
-     * @param ?string $rightsHolder
-     * @param ?string $rightsOrigin
+     * @param string|\Revenexx\Omitted|null $externalUrl
+     * @param string|\Revenexx\Omitted|null $fileFormat
+     * @param string|\Revenexx\Omitted|null $fileName
+     * @param int|\Revenexx\Omitted|null $fileSize
+     * @param AssetsLicense|\Revenexx\Omitted|null $license
+     * @param string|\Revenexx\Omitted|null $licenseValidFrom
+     * @param string|\Revenexx\Omitted|null $licenseValidUntil
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $rightsHolder
+     * @param string|\Revenexx\Omitted|null $rightsOrigin
      * @param ?AssetsSource $source
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $storageAssetId
-     * @param ?string $trashBatch
-     * @param ?string $usageRights
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $storageAssetId
+     * @param string|\Revenexx\Omitted|null $trashBatch
+     * @param string|\Revenexx\Omitted|null $usageRights
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetsUpdate(string $id, ?string $assetFamilyId = null, mixed $attributeValues = null, ?string $code = null, ?string $copyrightNotice = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $deliveryPath = null, ?string $externalId = null, mixed $externalRefs = null, ?string $externalUrl = null, ?string $fileFormat = null, ?string $fileName = null, ?int $fileSize = null, ?AssetsLicense $license = null, ?string $licenseValidFrom = null, ?string $licenseValidUntil = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $rightsHolder = null, ?string $rightsOrigin = null, ?AssetsSource $source = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?string $trashBatch = null, ?string $usageRights = null, ?string $idempotencyKey = null): array
+    public function productsAssetsUpdate(string $id, ?string $assetFamilyId = null, mixed $attributeValues = null, ?string $code = null, string|\Revenexx\Omitted|null $copyrightNotice = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deliveryPath = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fileFormat = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fileName = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $fileSize = \Revenexx\Omitted::Value, AssetsLicense|\Revenexx\Omitted|null $license = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $licenseValidFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $licenseValidUntil = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $rightsHolder = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $rightsOrigin = \Revenexx\Omitted::Value, ?AssetsSource $source = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $storageAssetId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $usageRights = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -543,45 +587,87 @@ class ProductsAssets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($assetFamilyId)) {
             $apiParams['asset_family_id'] = $assetFamilyId;
         }
-
         if (!is_null($attributeValues)) {
             $apiParams['attribute_values'] = $attributeValues;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['copyright_notice'] = $copyrightNotice;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-        $apiParams['delivery_path'] = $deliveryPath;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['external_url'] = $externalUrl;
-        $apiParams['file_format'] = $fileFormat;
-        $apiParams['file_name'] = $fileName;
-        $apiParams['file_size'] = $fileSize;
-        $apiParams['license'] = $license;
-        $apiParams['license_valid_from'] = $licenseValidFrom;
-        $apiParams['license_valid_until'] = $licenseValidUntil;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['rights_holder'] = $rightsHolder;
-        $apiParams['rights_origin'] = $rightsOrigin;
-
+        if ($copyrightNotice !== \Revenexx\Omitted::Value) {
+            $apiParams['copyright_notice'] = $copyrightNotice;
+        }
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
+        if ($deliveryPath !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_path'] = $deliveryPath;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($externalUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['external_url'] = $externalUrl;
+        }
+        if ($fileFormat !== \Revenexx\Omitted::Value) {
+            $apiParams['file_format'] = $fileFormat;
+        }
+        if ($fileName !== \Revenexx\Omitted::Value) {
+            $apiParams['file_name'] = $fileName;
+        }
+        if ($fileSize !== \Revenexx\Omitted::Value) {
+            $apiParams['file_size'] = $fileSize;
+        }
+        if ($license !== \Revenexx\Omitted::Value) {
+            $apiParams['license'] = $license;
+        }
+        if ($licenseValidFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['license_valid_from'] = $licenseValidFrom;
+        }
+        if ($licenseValidUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['license_valid_until'] = $licenseValidUntil;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($rightsHolder !== \Revenexx\Omitted::Value) {
+            $apiParams['rights_holder'] = $rightsHolder;
+        }
+        if ($rightsOrigin !== \Revenexx\Omitted::Value) {
+            $apiParams['rights_origin'] = $rightsOrigin;
+        }
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['storage_asset_id'] = $storageAssetId;
-        $apiParams['trash_batch'] = $trashBatch;
-        $apiParams['usage_rights'] = $usageRights;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($storageAssetId !== \Revenexx\Omitted::Value) {
+            $apiParams['storage_asset_id'] = $storageAssetId;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
+        if ($usageRights !== \Revenexx\Omitted::Value) {
+            $apiParams['usage_rights'] = $usageRights;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\CreateProfileDirection;
-use Revenexx\Enums\CreateProfileFormat;
-use Revenexx\Enums\ApplyMode;
+use Revenexx\Enums\UpdateProfileDirection;
+use Revenexx\Enums\UpdateProfileFormat;
+use Revenexx\Enums\UpdateProfileApplyMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,12 +18,12 @@ $io = new Io($client);
 $result = $io->updateProfile(
     id: '',
     app: '',
-    direction: CreateProfileDirection::IMPORT(),
+    direction: UpdateProfileDirection::IMPORT(),
     entity: '',
-    format: CreateProfileFormat::CSV(),
+    format: UpdateProfileFormat::CSV(),
     name: '',
     vendor: '',
-    applyMode: ApplyMode::UPSERT(), // optional
+    applyMode: UpdateProfileApplyMode::UPSERT(), // optional
     mapping: [], // optional
     markets: [], // optional
     options: [] // optional

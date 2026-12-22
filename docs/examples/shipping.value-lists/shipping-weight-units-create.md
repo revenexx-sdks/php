@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ShippingValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingWeightUnitCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -29,6 +29,6 @@ $result = $shippingValueLists->shippingWeightUnitsCreate(
         'en' => 'Tonne'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ShippingWeightUnitCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

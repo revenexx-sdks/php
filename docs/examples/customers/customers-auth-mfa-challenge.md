@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Customers;
-use Revenexx\Enums\Factor;
+use Revenexx\Enums\AuthMfaChallengeRequestFactor;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,6 +15,6 @@ $customers = new Customers($client);
 
 $result = $customers->customersAuthMfaChallenge(
     sessionSecret: '',
-    factor: Factor::EMAIL(), // optional
+    factor: AuthMfaChallengeRequestFactor::EMAIL(), // optional
     idempotencyKey: '' // optional
 );```

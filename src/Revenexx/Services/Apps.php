@@ -6,17 +6,20 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Runtime;
-use Revenexx\Enums\Scopes;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\Runtimes;
-use Revenexx\Enums\UseCases;
-use Revenexx\Enums\Range;
-use Revenexx\Enums\ReleaseMode;
-use Revenexx\Enums\Type;
+use Revenexx\Enums\AppsCreateRuntime;
+use Revenexx\Enums\AppsCreateScopes;
+use Revenexx\Enums\AppsCreateVcsTriggerMode;
+use Revenexx\Enums\AppsListTemplatesRuntimes;
+use Revenexx\Enums\AppsListTemplatesUseCases;
+use Revenexx\Enums\AppsRange;
+use Revenexx\Enums\AppsUpdateRuntime;
+use Revenexx\Enums\AppsUpdateScopes;
+use Revenexx\Enums\AppsUpdateVcsTriggerMode;
+use Revenexx\Enums\AppsCreateDeploymentReleaseMode;
+use Revenexx\Enums\AppsCreateTemplateDeploymentType;
 use Revenexx\Enums\AppsCreateVcsDeploymentType;
 use Revenexx\Enums\AppsGetDeploymentDownloadType;
-use Revenexx\Enums\Method;
+use Revenexx\Enums\AppsCreateExecutionMethod;
 
 class Apps extends Service
 {
@@ -82,7 +85,7 @@ class Apps extends Service
      *
      * @param string $functionId
      * @param string $name
-     * @param Runtime $runtime
+     * @param AppsCreateRuntime $runtime
      * @param ?string $commands
      * @param ?bool $enabled
      * @param ?string $entrypoint
@@ -99,11 +102,11 @@ class Apps extends Service
      * @param ?string $specification
      * @param ?int $timeout
      * @param ?bool $vcsPreviewsEnabled
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?AppsCreateVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function appsCreate(string $functionId, string $name, Runtime $runtime, ?string $commands = null, ?bool $enabled = null, ?string $entrypoint = null, ?array $events = null, ?array $execute = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?string $schedule = null, ?array $scopes = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function appsCreate(string $functionId, string $name, AppsCreateRuntime $runtime, ?string $commands = null, ?bool $enabled = null, ?string $entrypoint = null, ?array $events = null, ?array $execute = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?string $schedule = null, ?array $scopes = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?AppsCreateVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             [],
@@ -114,74 +117,57 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($commands)) {
             $apiParams['commands'] = $commands;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($entrypoint)) {
             $apiParams['entrypoint'] = $entrypoint;
         }
-
         if (!is_null($events)) {
             $apiParams['events'] = $events;
         }
-
         if (!is_null($execute)) {
             $apiParams['execute'] = $execute;
         }
         $apiParams['functionId'] = $functionId;
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
         $apiParams['runtime'] = $runtime;
-
         if (!is_null($schedule)) {
             $apiParams['schedule'] = $schedule;
         }
-
         if (!is_null($scopes)) {
             $apiParams['scopes'] = $scopes;
         }
-
         if (!is_null($specification)) {
             $apiParams['specification'] = $specification;
         }
-
         if (!is_null($timeout)) {
             $apiParams['timeout'] = $timeout;
         }
-
         if (!is_null($vcsPreviewsEnabled)) {
             $apiParams['vcsPreviewsEnabled'] = $vcsPreviewsEnabled;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -318,7 +304,6 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($commit)) {
             $apiParams['commit'] = $commit;
         }
@@ -511,11 +496,11 @@ class Apps extends Service
      * Get aggregated usage stats across all Apps in the project for the requested
      * time range.
      *
-     * @param ?Range $range
+     * @param ?AppsRange $range
      * @throws RevenexxException
      * @return array
      */
-    public function appsListUsage(?Range $range = null): array
+    public function appsListUsage(?AppsRange $range = null): array
     {
         $apiPath = str_replace(
             [],
@@ -636,17 +621,17 @@ class Apps extends Service
      * @param ?string $providerRepositoryId
      * @param ?string $providerRootDirectory
      * @param ?bool $providerSilentMode
-     * @param ?Runtime $runtime
+     * @param ?AppsUpdateRuntime $runtime
      * @param ?string $schedule
      * @param ?array $scopes
      * @param ?string $specification
      * @param ?int $timeout
      * @param ?bool $vcsPreviewsEnabled
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?AppsUpdateVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function appsUpdate(string $functionId, string $name, ?string $commands = null, ?bool $enabled = null, ?string $entrypoint = null, ?array $events = null, ?array $execute = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?Runtime $runtime = null, ?string $schedule = null, ?array $scopes = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function appsUpdate(string $functionId, string $name, ?string $commands = null, ?bool $enabled = null, ?string $entrypoint = null, ?array $events = null, ?array $execute = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?AppsUpdateRuntime $runtime = null, ?string $schedule = null, ?array $scopes = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?AppsUpdateVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             ['{functionId}'],
@@ -657,76 +642,58 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($commands)) {
             $apiParams['commands'] = $commands;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($entrypoint)) {
             $apiParams['entrypoint'] = $entrypoint;
         }
-
         if (!is_null($events)) {
             $apiParams['events'] = $events;
         }
-
         if (!is_null($execute)) {
             $apiParams['execute'] = $execute;
         }
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
-
         if (!is_null($runtime)) {
             $apiParams['runtime'] = $runtime;
         }
-
         if (!is_null($schedule)) {
             $apiParams['schedule'] = $schedule;
         }
-
         if (!is_null($scopes)) {
             $apiParams['scopes'] = $scopes;
         }
-
         if (!is_null($specification)) {
             $apiParams['specification'] = $specification;
         }
-
         if (!is_null($timeout)) {
             $apiParams['timeout'] = $timeout;
         }
-
         if (!is_null($vcsPreviewsEnabled)) {
             $apiParams['vcsPreviewsEnabled'] = $vcsPreviewsEnabled;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -848,11 +815,11 @@ class Apps extends Service
      * @param InputFile $code
      * @param ?string $commands
      * @param ?string $entrypoint
-     * @param ?ReleaseMode $releaseMode
+     * @param ?AppsCreateDeploymentReleaseMode $releaseMode
      * @throws RevenexxException
      * @return array
      */
-    public function appsCreateDeployment(string $functionId, bool $activate, InputFile $code, ?string $commands = null, ?string $entrypoint = null, ?ReleaseMode $releaseMode = null, ?callable $onProgress = null): array
+    public function appsCreateDeployment(string $functionId, bool $activate, InputFile $code, ?string $commands = null, ?string $entrypoint = null, ?AppsCreateDeploymentReleaseMode $releaseMode = null, ?callable $onProgress = null): array
     {
         $apiPath = str_replace(
             ['{functionId}'],
@@ -865,15 +832,12 @@ class Apps extends Service
         $apiParams = [];
         $apiParams['activate'] = $activate;
         $apiParams['code'] = $code;
-
         if (!is_null($commands)) {
             $apiParams['commands'] = $commands;
         }
-
         if (!is_null($entrypoint)) {
             $apiParams['entrypoint'] = $entrypoint;
         }
-
         if (!is_null($releaseMode)) {
             $apiParams['releaseMode'] = $releaseMode;
         }
@@ -927,7 +891,6 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($buildId)) {
             $apiParams['buildId'] = $buildId;
         }
@@ -959,12 +922,12 @@ class Apps extends Service
      * @param string $reference
      * @param string $repository
      * @param string $rootDirectory
-     * @param Type $type
+     * @param AppsCreateTemplateDeploymentType $type
      * @param ?bool $activate
      * @throws RevenexxException
      * @return array
      */
-    public function appsCreateTemplateDeployment(string $functionId, string $owner, string $reference, string $repository, string $rootDirectory, Type $type, ?bool $activate = null): array
+    public function appsCreateTemplateDeployment(string $functionId, string $owner, string $reference, string $repository, string $rootDirectory, AppsCreateTemplateDeploymentType $type, ?bool $activate = null): array
     {
         $apiPath = str_replace(
             ['{functionId}'],
@@ -975,7 +938,6 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
@@ -1024,7 +986,6 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
@@ -1254,13 +1215,13 @@ class Apps extends Service
      * @param ?bool $async
      * @param ?string $body
      * @param ?array $headers
-     * @param ?Method $method
+     * @param ?AppsCreateExecutionMethod $method
      * @param ?string $xpath
      * @param ?string $scheduledAt
      * @throws RevenexxException
      * @return array
      */
-    public function appsCreateExecution(string $functionId, ?bool $async = null, ?string $body = null, ?array $headers = null, ?Method $method = null, ?string $xpath = null, ?string $scheduledAt = null): array
+    public function appsCreateExecution(string $functionId, ?bool $async = null, ?string $body = null, ?array $headers = null, ?AppsCreateExecutionMethod $method = null, ?string $xpath = null, ?string $scheduledAt = null): array
     {
         $apiPath = str_replace(
             ['{functionId}'],
@@ -1271,27 +1232,21 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($async)) {
             $apiParams['async'] = $async;
         }
-
         if (!is_null($body)) {
             $apiParams['body'] = $body;
         }
-
         if (!is_null($headers)) {
             $apiParams['headers'] = $headers;
         }
-
         if (!is_null($method)) {
             $apiParams['method'] = $method;
         }
-
         if (!is_null($xpath)) {
             $apiParams['path'] = $xpath;
         }
-
         if (!is_null($scheduledAt)) {
             $apiParams['scheduledAt'] = $scheduledAt;
         }
@@ -1568,11 +1523,9 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($rc)) {
             $apiParams['rc'] = $rc;
         }
-
         if (!is_null($version)) {
             $apiParams['version'] = $version;
         }
@@ -1600,11 +1553,11 @@ class Apps extends Service
      * Get usage stats for a single App over the requested time range.
      *
      * @param string $functionId
-     * @param ?Range $range
+     * @param ?AppsRange $range
      * @throws RevenexxException
      * @return array
      */
-    public function appsGetUsage(string $functionId, ?Range $range = null): array
+    public function appsGetUsage(string $functionId, ?AppsRange $range = null): array
     {
         $apiPath = str_replace(
             ['{functionId}'],
@@ -1695,7 +1648,6 @@ class Apps extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-
         if (!is_null($secret)) {
             $apiParams['secret'] = $secret;
         }
@@ -1815,11 +1767,9 @@ class Apps extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-
         if (!is_null($secret)) {
             $apiParams['secret'] = $secret;
         }
-
         if (!is_null($value)) {
             $apiParams['value'] = $value;
         }
@@ -1985,11 +1935,9 @@ class Apps extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($rc)) {
             $apiParams['rc'] = $rc;
         }
-
         if (!is_null($version)) {
             $apiParams['version'] = $version;
         }

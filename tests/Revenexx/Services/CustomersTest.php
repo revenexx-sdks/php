@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Factor;
+use Revenexx\Enums\AuthMfaChallengeRequestFactor;
 
 final class CustomersTest extends TestCase
 {

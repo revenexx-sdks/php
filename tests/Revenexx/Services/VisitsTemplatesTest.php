@@ -8,6 +8,8 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\VisitsVocabulariesGetName;
 use Revenexx\Enums\VisitsVocabularyValuesListVocabulary;
+use Revenexx\Enums\VocabularyValueCreateVocabulary;
+use Revenexx\Enums\VocabularyValueUpdateVocabulary;
 
 final class VisitsTemplatesTest extends TestCase
 {
@@ -176,7 +178,7 @@ final class VisitsTemplatesTest extends TestCase
 
         $response = $this->visitsTemplates->visitsVocabularyValuesCreate(
             "",
-            VisitsVocabularyValuesListVocabulary::PURPOSE()
+            VocabularyValueCreateVocabulary::PURPOSE()
         );
 
         $this->assertSame($data, $response);

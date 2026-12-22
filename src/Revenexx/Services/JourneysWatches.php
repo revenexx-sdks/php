@@ -118,27 +118,21 @@ class JourneysWatches extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($email)) {
             $apiParams['email'] = $email;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
-
         if (!is_null($sku)) {
             $apiParams['sku'] = $sku;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }

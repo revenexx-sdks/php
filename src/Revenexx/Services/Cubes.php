@@ -6,8 +6,9 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\CubesCreateVcsTriggerMode;
+use Revenexx\Enums\CubesUpdateVcsTriggerMode;
+use Revenexx\Enums\CubesCreateDeploymentReleaseMode;
 use Revenexx\Enums\CubesCreateVcsDeploymentType;
 
 class Cubes extends Service
@@ -77,11 +78,11 @@ class Cubes extends Service
      * @param ?string $providerRepositoryId
      * @param ?string $providerRootDirectory
      * @param ?bool $providerSilentMode
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?CubesCreateVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function cubesCreate(string $cubeId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function cubesCreate(string $cubeId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?CubesCreateVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             [],
@@ -93,36 +94,28 @@ class Cubes extends Service
 
         $apiParams = [];
         $apiParams['cubeId'] = $cubeId;
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -228,11 +221,11 @@ class Cubes extends Service
      * @param ?string $providerRepositoryId
      * @param ?string $providerRootDirectory
      * @param ?bool $providerSilentMode
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?CubesUpdateVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function cubesUpdate(string $cubeId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function cubesUpdate(string $cubeId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?CubesUpdateVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             ['{cubeId}'],
@@ -243,36 +236,28 @@ class Cubes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -354,11 +339,11 @@ class Cubes extends Service
      * @param string $cubeId
      * @param InputFile $code
      * @param ?bool $activate
-     * @param ?ReleaseMode $releaseMode
+     * @param ?CubesCreateDeploymentReleaseMode $releaseMode
      * @throws RevenexxException
      * @return array
      */
-    public function cubesCreateDeployment(string $cubeId, InputFile $code, ?bool $activate = null, ?ReleaseMode $releaseMode = null, ?callable $onProgress = null): array
+    public function cubesCreateDeployment(string $cubeId, InputFile $code, ?bool $activate = null, ?CubesCreateDeploymentReleaseMode $releaseMode = null, ?callable $onProgress = null): array
     {
         $apiPath = str_replace(
             ['{cubeId}'],
@@ -369,12 +354,10 @@ class Cubes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($releaseMode)) {
             $apiParams['releaseMode'] = $releaseMode;
         }
@@ -430,7 +413,6 @@ class Cubes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
@@ -556,11 +538,9 @@ class Cubes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($rc)) {
             $apiParams['rc'] = $rc;
         }
-
         if (!is_null($version)) {
             $apiParams['version'] = $version;
         }
@@ -608,11 +588,9 @@ class Cubes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($commit)) {
             $apiParams['commit'] = $commit;
         }
-
         if (!is_null($deploymentId)) {
             $apiParams['deploymentId'] = $deploymentId;
         }

@@ -50,9 +50,9 @@ Create a loyalty programme
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyPrograms;
-use Revenexx\Enums\LoyaltyProgramsCreateKind;
-use Revenexx\Enums\Holder;
-use Revenexx\Enums\Period;
+use Revenexx\Enums\LoyaltyProgramWriteKind;
+use Revenexx\Enums\LoyaltyProgramWriteHolder;
+use Revenexx\Enums\LoyaltyProgramWritePeriod;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -63,7 +63,7 @@ $client = (new Client())
 $loyaltyPrograms = new LoyaltyPrograms($client);
 
 $result = $loyaltyPrograms->loyaltyProgramsCreate(
-    kind: LoyaltyProgramsCreateKind::POINTS(),
+    kind: LoyaltyProgramWriteKind::POINTS(),
     labels: null,
     active: true, // optional
     autoEnroll: true, // optional
@@ -72,9 +72,9 @@ $result = $loyaltyPrograms->loyaltyProgramsCreate(
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    holder: Holder::CONTACT(), // optional
+    holder: LoyaltyProgramWriteHolder::CONTACT(), // optional
     metadata: null, // optional
-    period: Period::CALENDARYEAR(), // optional
+    period: LoyaltyProgramWritePeriod::CALENDARYEAR(), // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional
@@ -178,9 +178,9 @@ Correct a programme
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyPrograms;
-use Revenexx\Enums\Holder;
-use Revenexx\Enums\LoyaltyProgramsCreateKind;
-use Revenexx\Enums\Period;
+use Revenexx\Enums\LoyaltyProgramPatchHolder;
+use Revenexx\Enums\LoyaltyProgramPatchKind;
+use Revenexx\Enums\LoyaltyProgramPatchPeriod;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -199,11 +199,11 @@ $result = $loyaltyPrograms->loyaltyProgramsUpdate(
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    holder: Holder::CONTACT(), // optional
-    kind: LoyaltyProgramsCreateKind::POINTS(), // optional
+    holder: LoyaltyProgramPatchHolder::CONTACT(), // optional
+    kind: LoyaltyProgramPatchKind::POINTS(), // optional
     labels: null, // optional
     metadata: null, // optional
-    period: Period::CALENDARYEAR(), // optional
+    period: LoyaltyProgramPatchPeriod::CALENDARYEAR(), // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional
@@ -262,7 +262,7 @@ List the holders just below their next tier
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyPrograms;
-use Revenexx\Enums\Order;
+use Revenexx\Enums\LoyaltyProgramsNearNextTierOrder;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -278,7 +278,7 @@ $result = $loyaltyPrograms->loyaltyProgramsNearNextTier(
     gap: 5000, // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: Order::GAPASC() // optional
+    order: LoyaltyProgramsNearNextTierOrder::GAPASC() // optional
 );```
 
 ## loyalty-programs-open-period

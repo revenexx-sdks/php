@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyBonus;
-use Revenexx\Enums\TurnoverSource;
+use Revenexx\Enums\BonusAgreementPatchTurnoverSource;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,6 +18,6 @@ $result = $loyaltyBonus->loyaltyBonusUpdate(
     baseTurnover: 9.99, // optional
     documentRef: '', // optional
     metadata: null, // optional
-    turnoverSource: TurnoverSource::ORDERS(), // optional
+    turnoverSource: BonusAgreementPatchTurnoverSource::ORDERS(), // optional
     idempotencyKey: '' // optional
 );```

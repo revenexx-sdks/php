@@ -142,24 +142,24 @@ class CartsItems extends Service
      *
      * @param string $cartId
      * @param ?string $sessionKey
-     * @param ?array $configuration
-     * @param ?string $currency
-     * @param ?array $metadata
-     * @param ?string $name
-     * @param ?int $position
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?array $snapshot
-     * @param ?float $taxRate
+     * @param array|\Revenexx\Omitted|null $configuration
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $name
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $snapshot
+     * @param float|\Revenexx\Omitted|null $taxRate
      * @param ?CartItemType $type
-     * @param ?string $unit
-     * @param ?float $unitPrice
+     * @param string|\Revenexx\Omitted|null $unit
+     * @param float|\Revenexx\Omitted|null $unitPrice
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsCreate(string $cartId, ?string $sessionKey = null, ?array $configuration = null, ?string $currency = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $snapshot = null, ?float $taxRate = null, ?CartItemType $type = null, ?string $unit = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
+    public function cartsItemsCreate(string $cartId, ?string $sessionKey = null, array|\Revenexx\Omitted|null $configuration = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $snapshot = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $taxRate = \Revenexx\Omitted::Value, ?CartItemType $type = null, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $unitPrice = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}'],
@@ -173,22 +173,45 @@ class CartsItems extends Service
         }
 
         $apiParams = [];
-        $apiParams['configuration'] = $configuration;
-        $apiParams['currency'] = $currency;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['name'] = $name;
-        $apiParams['position'] = $position;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['sku'] = $sku;
-        $apiParams['snapshot'] = $snapshot;
-        $apiParams['tax_rate'] = $taxRate;
-
+        if ($configuration !== \Revenexx\Omitted::Value) {
+            $apiParams['configuration'] = $configuration;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($snapshot !== \Revenexx\Omitted::Value) {
+            $apiParams['snapshot'] = $snapshot;
+        }
+        if ($taxRate !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_rate'] = $taxRate;
+        }
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-        $apiParams['unit'] = $unit;
-        $apiParams['unit_price'] = $unitPrice;
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
+        if ($unitPrice !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_price'] = $unitPrice;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -284,16 +307,16 @@ class CartsItems extends Service
      *
      * @param string $cartId
      * @param ?string $sessionKey
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?float $taxRate
-     * @param ?float $unitPrice
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param float|\Revenexx\Omitted|null $taxRate
+     * @param float|\Revenexx\Omitted|null $unitPrice
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsPriced(string $cartId, ?string $sessionKey = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?float $taxRate = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
+    public function cartsItemsPriced(string $cartId, ?string $sessionKey = null, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $taxRate = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $unitPrice = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}'],
@@ -307,11 +330,21 @@ class CartsItems extends Service
         }
 
         $apiParams = [];
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['sku'] = $sku;
-        $apiParams['tax_rate'] = $taxRate;
-        $apiParams['unit_price'] = $unitPrice;
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($taxRate !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_rate'] = $taxRate;
+        }
+        if ($unitPrice !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_price'] = $unitPrice;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -452,24 +485,24 @@ class CartsItems extends Service
      * @param string $cartId
      * @param string $id
      * @param ?string $sessionKey
-     * @param ?array $configuration
-     * @param ?string $currency
-     * @param ?array $metadata
-     * @param ?string $name
-     * @param ?int $position
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?array $snapshot
-     * @param ?float $taxRate
+     * @param array|\Revenexx\Omitted|null $configuration
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $name
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $snapshot
+     * @param float|\Revenexx\Omitted|null $taxRate
      * @param ?CartItemType $type
-     * @param ?string $unit
-     * @param ?float $unitPrice
+     * @param string|\Revenexx\Omitted|null $unit
+     * @param float|\Revenexx\Omitted|null $unitPrice
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsItemsUpdate(string $cartId, string $id, ?string $sessionKey = null, ?array $configuration = null, ?string $currency = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $snapshot = null, ?float $taxRate = null, ?CartItemType $type = null, ?string $unit = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
+    public function cartsItemsUpdate(string $cartId, string $id, ?string $sessionKey = null, array|\Revenexx\Omitted|null $configuration = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $snapshot = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $taxRate = \Revenexx\Omitted::Value, ?CartItemType $type = null, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $unitPrice = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{cart_id}', '{id}'],
@@ -483,22 +516,45 @@ class CartsItems extends Service
         }
 
         $apiParams = [];
-        $apiParams['configuration'] = $configuration;
-        $apiParams['currency'] = $currency;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['name'] = $name;
-        $apiParams['position'] = $position;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['sku'] = $sku;
-        $apiParams['snapshot'] = $snapshot;
-        $apiParams['tax_rate'] = $taxRate;
-
+        if ($configuration !== \Revenexx\Omitted::Value) {
+            $apiParams['configuration'] = $configuration;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($snapshot !== \Revenexx\Omitted::Value) {
+            $apiParams['snapshot'] = $snapshot;
+        }
+        if ($taxRate !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_rate'] = $taxRate;
+        }
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-        $apiParams['unit'] = $unit;
-        $apiParams['unit_price'] = $unitPrice;
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
+        if ($unitPrice !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_price'] = $unitPrice;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

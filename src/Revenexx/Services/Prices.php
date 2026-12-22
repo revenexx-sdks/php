@@ -6,13 +6,13 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Lang;
+use Revenexx\Enums\PriceCheckRequestLang;
 use Revenexx\Enums\PriceEntryType;
 use Revenexx\Enums\PriceListStatus;
 use Revenexx\Enums\PriceListKind;
 use Revenexx\Enums\PriceListTaxBasis;
 use Revenexx\Enums\PriceListTrashed;
-use Revenexx\Enums\Parts;
+use Revenexx\Enums\PriceListCopyRequestParts;
 use Revenexx\Enums\PriceEndingRule;
 use Revenexx\Enums\PriceEntriesBulkMode;
 use Revenexx\Enums\PricesVocabulariesGetName;
@@ -45,7 +45,7 @@ class Prices extends Service
      * @param ?string $channelId
      * @param ?string $contactId
      * @param ?string $currency
-     * @param ?Lang $lang
+     * @param ?PriceCheckRequestLang $lang
      * @param ?string $market
      * @param ?string $organizationId
      * @param ?string $productId
@@ -56,7 +56,7 @@ class Prices extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pricesCheck(?string $at = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?Lang $lang = null, ?string $market = null, ?string $organizationId = null, ?string $productId = null, ?float $quantity = null, ?array $segmentCodes = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function pricesCheck(?string $at = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?PriceCheckRequestLang $lang = null, ?string $market = null, ?string $organizationId = null, ?string $productId = null, ?float $quantity = null, ?array $segmentCodes = null, ?string $sku = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -67,47 +67,36 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($at)) {
             $apiParams['at'] = $at;
         }
-
         if (!is_null($channelId)) {
             $apiParams['channel_id'] = $channelId;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($lang)) {
             $apiParams['lang'] = $lang;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
-
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-
         if (!is_null($segmentCodes)) {
             $apiParams['segment_codes'] = $segmentCodes;
         }
-
         if (!is_null($sku)) {
             $apiParams['sku'] = $sku;
         }
@@ -146,25 +135,25 @@ class Prices extends Service
      * `unit_price` default of 0 warned about on the nested add applies here too.
      *
      * @param string $priceListId
-     * @param ?string $description
-     * @param ?float $discountPercent
-     * @param ?array $metadata
-     * @param ?float $priceQuantity
-     * @param ?string $priceQuantityUnit
+     * @param string|\Revenexx\Omitted|null $description
+     * @param float|\Revenexx\Omitted|null $discountPercent
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param float|\Revenexx\Omitted|null $priceQuantity
+     * @param string|\Revenexx\Omitted|null $priceQuantityUnit
      * @param ?PriceEntryType $priceType
-     * @param ?string $productId
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantityMin
-     * @param ?float $referencePrice
-     * @param ?string $sku
-     * @param ?string $unit
+     * @param float|\Revenexx\Omitted|null $referencePrice
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?float $unitPrice
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntryCreate(string $priceListId, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function pricesEntryCreate(string $priceListId, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $discountPercent = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $priceQuantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $priceQuantityUnit = \Revenexx\Omitted::Value, ?PriceEntryType $priceType = null, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantityMin = null, float|\Revenexx\Omitted|null $referencePrice = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?float $unitPrice = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -175,30 +164,49 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['description'] = $description;
-        $apiParams['discount_percent'] = $discountPercent;
-        $apiParams['metadata'] = $metadata;
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($discountPercent !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_percent'] = $discountPercent;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['price_list_id'] = $priceListId;
-        $apiParams['price_quantity'] = $priceQuantity;
-        $apiParams['price_quantity_unit'] = $priceQuantityUnit;
-
+        if ($priceQuantity !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity'] = $priceQuantity;
+        }
+        if ($priceQuantityUnit !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity_unit'] = $priceQuantityUnit;
+        }
         if (!is_null($priceType)) {
             $apiParams['price_type'] = $priceType;
         }
-        $apiParams['product_id'] = $productId;
-
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantityMin)) {
             $apiParams['quantity_min'] = $quantityMin;
         }
-        $apiParams['reference_price'] = $referencePrice;
-        $apiParams['sku'] = $sku;
-        $apiParams['unit'] = $unit;
-
+        if ($referencePrice !== \Revenexx\Omitted::Value) {
+            $apiParams['reference_price'] = $referencePrice;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
         if (!is_null($unitPrice)) {
             $apiParams['unit_price'] = $unitPrice;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -245,13 +253,13 @@ class Prices extends Service
      * `link_products`) per list it linked rungs of: a resolve by product id finds
      * those rungs from now on.
      *
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?bool $dryRun
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesMigrateProducts(?string $cursor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function pricesEntriesMigrateProducts(string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -262,8 +270,9 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
-
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
@@ -348,26 +357,26 @@ class Prices extends Service
      * reinterpret it.
      *
      * @param string $id
-     * @param ?string $description
-     * @param ?float $discountPercent
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $description
+     * @param float|\Revenexx\Omitted|null $discountPercent
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $priceListId
-     * @param ?float $priceQuantity
-     * @param ?string $priceQuantityUnit
+     * @param float|\Revenexx\Omitted|null $priceQuantity
+     * @param string|\Revenexx\Omitted|null $priceQuantityUnit
      * @param ?PriceEntryType $priceType
-     * @param ?string $productId
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantityMin
-     * @param ?float $referencePrice
-     * @param ?string $sku
-     * @param ?string $unit
+     * @param float|\Revenexx\Omitted|null $referencePrice
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?float $unitPrice
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntryUpdate(string $id, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?string $priceListId = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function pricesEntryUpdate(string $id, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $discountPercent = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $priceListId = null, float|\Revenexx\Omitted|null $priceQuantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $priceQuantityUnit = \Revenexx\Omitted::Value, ?PriceEntryType $priceType = null, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantityMin = null, float|\Revenexx\Omitted|null $referencePrice = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?float $unitPrice = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -378,33 +387,51 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['description'] = $description;
-        $apiParams['discount_percent'] = $discountPercent;
-        $apiParams['metadata'] = $metadata;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($discountPercent !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_percent'] = $discountPercent;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($priceListId)) {
             $apiParams['price_list_id'] = $priceListId;
         }
-        $apiParams['price_quantity'] = $priceQuantity;
-        $apiParams['price_quantity_unit'] = $priceQuantityUnit;
-
+        if ($priceQuantity !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity'] = $priceQuantity;
+        }
+        if ($priceQuantityUnit !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity_unit'] = $priceQuantityUnit;
+        }
         if (!is_null($priceType)) {
             $apiParams['price_type'] = $priceType;
         }
-        $apiParams['product_id'] = $productId;
-
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantityMin)) {
             $apiParams['quantity_min'] = $quantityMin;
         }
-        $apiParams['reference_price'] = $referencePrice;
-        $apiParams['sku'] = $sku;
-        $apiParams['unit'] = $unit;
-
+        if ($referencePrice !== \Revenexx\Omitted::Value) {
+            $apiParams['reference_price'] = $referencePrice;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
         if (!is_null($unitPrice)) {
             $apiParams['unit_price'] = $unitPrice;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -612,28 +639,28 @@ class Prices extends Service
      *
      * @param string $code
      * @param string $name
-     * @param ?string $channelId
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $channelId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $currency
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?bool $isDefault
      * @param ?PriceListKind $kind
-     * @param ?array $labels
-     * @param ?array $metadata
-     * @param ?string $organizationId
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?int $priority
      * @param ?bool $requiresAuth
-     * @param ?string $segmentCode
+     * @param string|\Revenexx\Omitted|null $segmentCode
      * @param ?PriceListStatus $status
-     * @param ?PriceListTaxBasis $taxBasis
+     * @param PriceListTaxBasis|\Revenexx\Omitted|null $taxBasis
      * @param ?bool $taxIncluded
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesListsCreate(string $code, string $name, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $description = null, ?bool $isDefault = null, ?PriceListKind $kind = null, ?array $labels = null, ?array $metadata = null, ?string $organizationId = null, ?int $priority = null, ?bool $requiresAuth = null, ?string $segmentCode = null, ?PriceListStatus $status = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function pricesListsCreate(string $code, string $name, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?bool $isDefault = null, ?PriceListKind $kind = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?int $priority = null, ?bool $requiresAuth = null, string|\Revenexx\Omitted|null $segmentCode = \Revenexx\Omitted::Value, ?PriceListStatus $status = null, PriceListTaxBasis|\Revenexx\Omitted|null $taxBasis = \Revenexx\Omitted::Value, ?bool $taxIncluded = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -644,46 +671,59 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['channel_id'] = $channelId;
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
         $apiParams['code'] = $code;
-        $apiParams['contact_id'] = $contactId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($requiresAuth)) {
             $apiParams['requires_auth'] = $requiresAuth;
         }
-        $apiParams['segment_code'] = $segmentCode;
-
+        if ($segmentCode !== \Revenexx\Omitted::Value) {
+            $apiParams['segment_code'] = $segmentCode;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['tax_basis'] = $taxBasis;
-
+        if ($taxBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_basis'] = $taxBasis;
+        }
         if (!is_null($taxIncluded)) {
             $apiParams['tax_included'] = $taxIncluded;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -932,30 +972,30 @@ class Prices extends Service
      * changes, so a list stored before a rule existed can be saved back as it is.
      *
      * @param string $id
-     * @param ?string $channelId
+     * @param string|\Revenexx\Omitted|null $channelId
      * @param ?string $code
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $currency
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?bool $isDefault
      * @param ?PriceListKind $kind
-     * @param ?array $labels
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?int $priority
      * @param ?bool $requiresAuth
-     * @param ?string $segmentCode
+     * @param string|\Revenexx\Omitted|null $segmentCode
      * @param ?PriceListStatus $status
-     * @param ?PriceListTaxBasis $taxBasis
+     * @param PriceListTaxBasis|\Revenexx\Omitted|null $taxBasis
      * @param ?bool $taxIncluded
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesListsUpdate(string $id, ?string $channelId = null, ?string $code = null, ?string $contactId = null, ?string $currency = null, ?string $description = null, ?bool $isDefault = null, ?PriceListKind $kind = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?int $priority = null, ?bool $requiresAuth = null, ?string $segmentCode = null, ?PriceListStatus $status = null, ?PriceListTaxBasis $taxBasis = null, ?bool $taxIncluded = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function pricesListsUpdate(string $id, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?bool $isDefault = null, ?PriceListKind $kind = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?int $priority = null, ?bool $requiresAuth = null, string|\Revenexx\Omitted|null $segmentCode = \Revenexx\Omitted::Value, ?PriceListStatus $status = null, PriceListTaxBasis|\Revenexx\Omitted|null $taxBasis = \Revenexx\Omitted::Value, ?bool $taxIncluded = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -966,52 +1006,63 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['channel_id'] = $channelId;
-
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['contact_id'] = $contactId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($requiresAuth)) {
             $apiParams['requires_auth'] = $requiresAuth;
         }
-        $apiParams['segment_code'] = $segmentCode;
-
+        if ($segmentCode !== \Revenexx\Omitted::Value) {
+            $apiParams['segment_code'] = $segmentCode;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['tax_basis'] = $taxBasis;
-
+        if ($taxBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_basis'] = $taxBasis;
+        }
         if (!is_null($taxIncluded)) {
             $apiParams['tax_included'] = $taxIncluded;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1063,7 +1114,6 @@ class Prices extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($parts)) {
             $apiParams['parts'] = $parts;
         }
@@ -1295,25 +1345,25 @@ class Prices extends Service
      * rather than attaching a price to nothing.
      *
      * @param string $listId
-     * @param ?string $description
-     * @param ?float $discountPercent
-     * @param ?array $metadata
-     * @param ?float $priceQuantity
-     * @param ?string $priceQuantityUnit
+     * @param string|\Revenexx\Omitted|null $description
+     * @param float|\Revenexx\Omitted|null $discountPercent
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param float|\Revenexx\Omitted|null $priceQuantity
+     * @param string|\Revenexx\Omitted|null $priceQuantityUnit
      * @param ?PriceEntryType $priceType
-     * @param ?string $productId
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantityMin
-     * @param ?float $referencePrice
-     * @param ?string $sku
-     * @param ?string $unit
+     * @param float|\Revenexx\Omitted|null $referencePrice
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?float $unitPrice
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesCreate(string $listId, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function pricesEntriesCreate(string $listId, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $discountPercent = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $priceQuantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $priceQuantityUnit = \Revenexx\Omitted::Value, ?PriceEntryType $priceType = null, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantityMin = null, float|\Revenexx\Omitted|null $referencePrice = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?float $unitPrice = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
@@ -1324,29 +1374,48 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['description'] = $description;
-        $apiParams['discount_percent'] = $discountPercent;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['price_quantity'] = $priceQuantity;
-        $apiParams['price_quantity_unit'] = $priceQuantityUnit;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($discountPercent !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_percent'] = $discountPercent;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($priceQuantity !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity'] = $priceQuantity;
+        }
+        if ($priceQuantityUnit !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity_unit'] = $priceQuantityUnit;
+        }
         if (!is_null($priceType)) {
             $apiParams['price_type'] = $priceType;
         }
-        $apiParams['product_id'] = $productId;
-
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantityMin)) {
             $apiParams['quantity_min'] = $quantityMin;
         }
-        $apiParams['reference_price'] = $referencePrice;
-        $apiParams['sku'] = $sku;
-        $apiParams['unit'] = $unit;
-
+        if ($referencePrice !== \Revenexx\Omitted::Value) {
+            $apiParams['reference_price'] = $referencePrice;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
         if (!is_null($unitPrice)) {
             $apiParams['unit_price'] = $unitPrice;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1446,16 +1515,16 @@ class Prices extends Service
      * Cockpit dialog shows before it commits.
      *
      * @param string $listId
-     * @param ?float $amount
-     * @param ?bool $dryRun
-     * @param ?float $percent
-     * @param ?PriceEndingRule $rounding
-     * @param ?string $skuPrefix
+     * @param float|\Revenexx\Omitted|null $amount
+     * @param bool|\Revenexx\Omitted|null $dryRun
+     * @param float|\Revenexx\Omitted|null $percent
+     * @param PriceEndingRule|\Revenexx\Omitted|null $rounding
+     * @param string|\Revenexx\Omitted|null $skuPrefix
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesAdjust(string $listId, ?float $amount = null, ?bool $dryRun = null, ?float $percent = null, ?PriceEndingRule $rounding = null, ?string $skuPrefix = null, ?string $idempotencyKey = null): array
+    public function pricesEntriesAdjust(string $listId, float|\Revenexx\Omitted|null $amount = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $dryRun = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $percent = \Revenexx\Omitted::Value, PriceEndingRule|\Revenexx\Omitted|null $rounding = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $skuPrefix = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
@@ -1466,11 +1535,21 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['amount'] = $amount;
-        $apiParams['dry_run'] = $dryRun;
-        $apiParams['percent'] = $percent;
-        $apiParams['rounding'] = $rounding;
-        $apiParams['sku_prefix'] = $skuPrefix;
+        if ($amount !== \Revenexx\Omitted::Value) {
+            $apiParams['amount'] = $amount;
+        }
+        if ($dryRun !== \Revenexx\Omitted::Value) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+        if ($percent !== \Revenexx\Omitted::Value) {
+            $apiParams['percent'] = $percent;
+        }
+        if ($rounding !== \Revenexx\Omitted::Value) {
+            $apiParams['rounding'] = $rounding;
+        }
+        if ($skuPrefix !== \Revenexx\Omitted::Value) {
+            $apiParams['sku_prefix'] = $skuPrefix;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1510,12 +1589,12 @@ class Prices extends Service
      *
      * @param string $listId
      * @param array $entries
-     * @param ?PriceEntriesBulkMode $mode
+     * @param PriceEntriesBulkMode|\Revenexx\Omitted|null $mode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesBulk(string $listId, array $entries, ?PriceEntriesBulkMode $mode = null, ?string $idempotencyKey = null): array
+    public function pricesEntriesBulk(string $listId, array $entries, PriceEntriesBulkMode|\Revenexx\Omitted|null $mode = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
@@ -1527,7 +1606,9 @@ class Prices extends Service
 
         $apiParams = [];
         $apiParams['entries'] = $entries;
-        $apiParams['mode'] = $mode;
+        if ($mode !== \Revenexx\Omitted::Value) {
+            $apiParams['mode'] = $mode;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1560,18 +1641,18 @@ class Prices extends Service
      *
      * @param string $listId
      * @param float $basePrice
-     * @param ?float $discountPercent
-     * @param ?string $productId
+     * @param float|\Revenexx\Omitted|null $discountPercent
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?mixed $quantities
-     * @param ?bool $replace
-     * @param ?PriceEndingRule $rounding
-     * @param ?string $sku
-     * @param ?string $unit
+     * @param bool|\Revenexx\Omitted|null $replace
+     * @param PriceEndingRule|\Revenexx\Omitted|null $rounding
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesLadder(string $listId, float $basePrice, ?float $discountPercent = null, ?string $productId = null, mixed $quantities = null, ?bool $replace = null, ?PriceEndingRule $rounding = null, ?string $sku = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function pricesEntriesLadder(string $listId, float $basePrice, float|\Revenexx\Omitted|null $discountPercent = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, mixed $quantities = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $replace = \Revenexx\Omitted::Value, PriceEndingRule|\Revenexx\Omitted|null $rounding = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
@@ -1583,13 +1664,27 @@ class Prices extends Service
 
         $apiParams = [];
         $apiParams['base_price'] = $basePrice;
-        $apiParams['discount_percent'] = $discountPercent;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantities'] = $quantities;
-        $apiParams['replace'] = $replace;
-        $apiParams['rounding'] = $rounding;
-        $apiParams['sku'] = $sku;
-        $apiParams['unit'] = $unit;
+        if ($discountPercent !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_percent'] = $discountPercent;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantities !== \Revenexx\Omitted::Value) {
+            $apiParams['quantities'] = $quantities;
+        }
+        if ($replace !== \Revenexx\Omitted::Value) {
+            $apiParams['replace'] = $replace;
+        }
+        if ($rounding !== \Revenexx\Omitted::Value) {
+            $apiParams['rounding'] = $rounding;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1734,25 +1829,25 @@ class Prices extends Service
      *
      * @param string $listId
      * @param string $id
-     * @param ?string $description
-     * @param ?float $discountPercent
-     * @param ?array $metadata
-     * @param ?float $priceQuantity
-     * @param ?string $priceQuantityUnit
+     * @param string|\Revenexx\Omitted|null $description
+     * @param float|\Revenexx\Omitted|null $discountPercent
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param float|\Revenexx\Omitted|null $priceQuantity
+     * @param string|\Revenexx\Omitted|null $priceQuantityUnit
      * @param ?PriceEntryType $priceType
-     * @param ?string $productId
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantityMin
-     * @param ?float $referencePrice
-     * @param ?string $sku
-     * @param ?string $unit
+     * @param float|\Revenexx\Omitted|null $referencePrice
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?float $unitPrice
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesEntriesUpdate(string $listId, string $id, ?string $description = null, ?float $discountPercent = null, ?array $metadata = null, ?float $priceQuantity = null, ?string $priceQuantityUnit = null, ?PriceEntryType $priceType = null, ?string $productId = null, ?float $quantityMin = null, ?float $referencePrice = null, ?string $sku = null, ?string $unit = null, ?float $unitPrice = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function pricesEntriesUpdate(string $listId, string $id, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $discountPercent = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $priceQuantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $priceQuantityUnit = \Revenexx\Omitted::Value, ?PriceEntryType $priceType = null, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantityMin = null, float|\Revenexx\Omitted|null $referencePrice = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?float $unitPrice = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
@@ -1763,29 +1858,48 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['description'] = $description;
-        $apiParams['discount_percent'] = $discountPercent;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['price_quantity'] = $priceQuantity;
-        $apiParams['price_quantity_unit'] = $priceQuantityUnit;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($discountPercent !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_percent'] = $discountPercent;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($priceQuantity !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity'] = $priceQuantity;
+        }
+        if ($priceQuantityUnit !== \Revenexx\Omitted::Value) {
+            $apiParams['price_quantity_unit'] = $priceQuantityUnit;
+        }
         if (!is_null($priceType)) {
             $apiParams['price_type'] = $priceType;
         }
-        $apiParams['product_id'] = $productId;
-
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantityMin)) {
             $apiParams['quantity_min'] = $quantityMin;
         }
-        $apiParams['reference_price'] = $referencePrice;
-        $apiParams['sku'] = $sku;
-        $apiParams['unit'] = $unit;
-
+        if ($referencePrice !== \Revenexx\Omitted::Value) {
+            $apiParams['reference_price'] = $referencePrice;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
         if (!is_null($unitPrice)) {
             $apiParams['unit_price'] = $unitPrice;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1956,18 +2070,18 @@ class Prices extends Service
      * (400). A buyer is not asked for the key.
      *
      * @param array $items
-     * @param ?string $at
-     * @param ?string $channelId
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?string $marketId
-     * @param ?string $organizationId
-     * @param ?array $segmentCodes
+     * @param string|\Revenexx\Omitted|null $at
+     * @param string|\Revenexx\Omitted|null $channelId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $marketId
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param array|\Revenexx\Omitted|null $segmentCodes
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pricesResolve(array $items, ?string $at = null, ?string $channelId = null, ?string $contactId = null, ?string $currency = null, ?string $marketId = null, ?string $organizationId = null, ?array $segmentCodes = null, ?string $idempotencyKey = null): array
+    public function pricesResolve(array $items, string|\Revenexx\Omitted|null $at = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $marketId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $segmentCodes = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1978,14 +2092,28 @@ class Prices extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['at'] = $at;
-        $apiParams['channel_id'] = $channelId;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
+        if ($at !== \Revenexx\Omitted::Value) {
+            $apiParams['at'] = $at;
+        }
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
         $apiParams['items'] = $items;
-        $apiParams['market_id'] = $marketId;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['segment_codes'] = $segmentCodes;
+        if ($marketId !== \Revenexx\Omitted::Value) {
+            $apiParams['market_id'] = $marketId;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($segmentCodes !== \Revenexx\Omitted::Value) {
+            $apiParams['segment_codes'] = $segmentCodes;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

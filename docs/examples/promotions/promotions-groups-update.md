@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsGroupsCreateMode;
+use Revenexx\Enums\StackingGroupPatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,7 +19,7 @@ $result = $promotions->promotionsGroupsUpdate(
     code: '', // optional
     labels: null, // optional
     metadata: null, // optional
-    mode: PromotionsGroupsCreateMode::STACK(), // optional
+    mode: StackingGroupPatchMode::STACK(), // optional
     name: '', // optional
     parentId: '', // optional
     position: 1, // optional

@@ -6,8 +6,9 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\AssetStoreVisibility;
-use Revenexx\Enums\UploadStoreVisibility;
+use Revenexx\Enums\StoreAssetRequestVisibility;
+use Revenexx\Enums\AssetUpdateVisibility;
+use Revenexx\Enums\CreateUploadRequestVisibility;
 
 final class StorageTest extends TestCase
 {

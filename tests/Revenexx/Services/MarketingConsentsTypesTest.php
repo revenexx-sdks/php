@@ -7,9 +7,10 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\Locale;
-use Revenexx\Enums\Locales;
-use Revenexx\Enums\Channels;
+use Revenexx\Enums\MarketingConsentsConsentTextsSuggestionLocale;
+use Revenexx\Enums\SetupConsentTextsRequestLocales;
+use Revenexx\Enums\SubscriptionTypeCreateRequestChannels;
+use Revenexx\Enums\SubscriptionTypeUpdateRequestChannels;
 use Revenexx\Enums\MarketingConsentsVocabulariesGetName;
 
 final class MarketingConsentsTypesTest extends TestCase

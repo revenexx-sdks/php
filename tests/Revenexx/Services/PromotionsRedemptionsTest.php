@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\PromotionsRedemptionsReleaseReason;
+use Revenexx\Enums\PromotionReleaseRequestReason;
 
 final class PromotionsRedemptionsTest extends TestCase
 {

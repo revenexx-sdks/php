@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
-use Revenexx\Enums\Site;
+use Revenexx\Enums\MenuUpdateRequestSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $pages->pagesMenusUpdate(
     purgeBlockedReason: 'this record is still referenced by other records', // optional
     tenantId: '', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    site: Site::SHOP(), // optional
+    site: MenuUpdateRequestSite::SHOP(), // optional
     idempotencyKey: '' // optional
 );```

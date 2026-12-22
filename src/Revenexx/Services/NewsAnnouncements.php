@@ -8,8 +8,11 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\NewsAnnouncementsListState;
 use Revenexx\Enums\NewsAnnouncementsListKind;
-use Revenexx\Enums\Purpose;
-use Revenexx\Enums\Priority;
+use Revenexx\Enums\NewsAnnouncementsListPurpose;
+use Revenexx\Enums\AnnouncementWritePriority;
+use Revenexx\Enums\AnnouncementWritePurpose;
+use Revenexx\Enums\AnnouncementChangePriority;
+use Revenexx\Enums\AnnouncementChangePurpose;
 
 class NewsAnnouncements extends Service
 {
@@ -27,12 +30,12 @@ class NewsAnnouncements extends Service
      * @param ?int $offset
      * @param ?NewsAnnouncementsListState $state
      * @param ?NewsAnnouncementsListKind $kind
-     * @param ?Purpose $purpose
+     * @param ?NewsAnnouncementsListPurpose $purpose
      * @param ?string $author
      * @throws RevenexxException
      * @return array
      */
-    public function newsAnnouncementsList(?int $limit = null, ?int $offset = null, ?NewsAnnouncementsListState $state = null, ?NewsAnnouncementsListKind $kind = null, ?Purpose $purpose = null, ?string $author = null): array
+    public function newsAnnouncementsList(?int $limit = null, ?int $offset = null, ?NewsAnnouncementsListState $state = null, ?NewsAnnouncementsListKind $kind = null, ?NewsAnnouncementsListPurpose $purpose = null, ?string $author = null): array
     {
         $apiPath = str_replace(
             [],
@@ -88,25 +91,25 @@ class NewsAnnouncements extends Service
      * @param string $title
      * @param ?array $attachments
      * @param ?array $audience
-     * @param ?string $body
-     * @param ?string $imageUrl
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $body
+     * @param string|\Revenexx\Omitted|null $imageUrl
+     * @param string|\Revenexx\Omitted|null $locale
      * @param ?bool $notifyEmail
      * @param ?bool $notifyPush
-     * @param ?string $pinnedUntil
-     * @param ?Priority $priority
+     * @param string|\Revenexx\Omitted|null $pinnedUntil
+     * @param ?AnnouncementWritePriority $priority
      * @param ?array $productIds
-     * @param ?string $publishAt
-     * @param ?Purpose $purpose
+     * @param string|\Revenexx\Omitted|null $publishAt
+     * @param ?AnnouncementWritePurpose $purpose
      * @param ?bool $requiresAck
-     * @param ?array $translations
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param array|\Revenexx\Omitted|null $translations
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function newsAnnouncementsCreate(string $title, ?array $attachments = null, ?array $audience = null, ?string $body = null, ?string $imageUrl = null, ?string $locale = null, ?bool $notifyEmail = null, ?bool $notifyPush = null, ?string $pinnedUntil = null, ?Priority $priority = null, ?array $productIds = null, ?string $publishAt = null, ?Purpose $purpose = null, ?bool $requiresAck = null, ?array $translations = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function newsAnnouncementsCreate(string $title, ?array $attachments = null, ?array $audience = null, string|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $imageUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, ?bool $notifyEmail = null, ?bool $notifyPush = null, string|\Revenexx\Omitted|null $pinnedUntil = \Revenexx\Omitted::Value, ?AnnouncementWritePriority $priority = null, ?array $productIds = null, string|\Revenexx\Omitted|null $publishAt = \Revenexx\Omitted::Value, ?AnnouncementWritePurpose $purpose = null, ?bool $requiresAck = null, array|\Revenexx\Omitted|null $translations = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -117,47 +120,55 @@ class NewsAnnouncements extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($attachments)) {
             $apiParams['attachments'] = $attachments;
         }
-
         if (!is_null($audience)) {
             $apiParams['audience'] = $audience;
         }
-        $apiParams['body'] = $body;
-        $apiParams['image_url'] = $imageUrl;
-        $apiParams['locale'] = $locale;
-
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
+        if ($imageUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['image_url'] = $imageUrl;
+        }
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         if (!is_null($notifyEmail)) {
             $apiParams['notify_email'] = $notifyEmail;
         }
-
         if (!is_null($notifyPush)) {
             $apiParams['notify_push'] = $notifyPush;
         }
-        $apiParams['pinned_until'] = $pinnedUntil;
-
+        if ($pinnedUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['pinned_until'] = $pinnedUntil;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-        $apiParams['publish_at'] = $publishAt;
-
+        if ($publishAt !== \Revenexx\Omitted::Value) {
+            $apiParams['publish_at'] = $publishAt;
+        }
         if (!is_null($purpose)) {
             $apiParams['purpose'] = $purpose;
         }
-
         if (!is_null($requiresAck)) {
             $apiParams['requires_ack'] = $requiresAck;
         }
         $apiParams['title'] = $title;
-        $apiParams['translations'] = $translations;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($translations !== \Revenexx\Omitted::Value) {
+            $apiParams['translations'] = $translations;
+        }
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -226,26 +237,26 @@ class NewsAnnouncements extends Service
      * @param string $id
      * @param ?array $attachments
      * @param ?array $audience
-     * @param ?string $body
-     * @param ?string $imageUrl
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $body
+     * @param string|\Revenexx\Omitted|null $imageUrl
+     * @param string|\Revenexx\Omitted|null $locale
      * @param ?bool $notifyEmail
      * @param ?bool $notifyPush
-     * @param ?string $pinnedUntil
-     * @param ?Priority $priority
+     * @param string|\Revenexx\Omitted|null $pinnedUntil
+     * @param ?AnnouncementChangePriority $priority
      * @param ?array $productIds
-     * @param ?string $publishAt
-     * @param ?Purpose $purpose
+     * @param string|\Revenexx\Omitted|null $publishAt
+     * @param ?AnnouncementChangePurpose $purpose
      * @param ?bool $requiresAck
      * @param ?string $title
-     * @param ?array $translations
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param array|\Revenexx\Omitted|null $translations
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function newsAnnouncementsUpdate(string $id, ?array $attachments = null, ?array $audience = null, ?string $body = null, ?string $imageUrl = null, ?string $locale = null, ?bool $notifyEmail = null, ?bool $notifyPush = null, ?string $pinnedUntil = null, ?Priority $priority = null, ?array $productIds = null, ?string $publishAt = null, ?Purpose $purpose = null, ?bool $requiresAck = null, ?string $title = null, ?array $translations = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function newsAnnouncementsUpdate(string $id, ?array $attachments = null, ?array $audience = null, string|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $imageUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, ?bool $notifyEmail = null, ?bool $notifyPush = null, string|\Revenexx\Omitted|null $pinnedUntil = \Revenexx\Omitted::Value, ?AnnouncementChangePriority $priority = null, ?array $productIds = null, string|\Revenexx\Omitted|null $publishAt = \Revenexx\Omitted::Value, ?AnnouncementChangePurpose $purpose = null, ?bool $requiresAck = null, ?string $title = null, array|\Revenexx\Omitted|null $translations = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -256,50 +267,57 @@ class NewsAnnouncements extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($attachments)) {
             $apiParams['attachments'] = $attachments;
         }
-
         if (!is_null($audience)) {
             $apiParams['audience'] = $audience;
         }
-        $apiParams['body'] = $body;
-        $apiParams['image_url'] = $imageUrl;
-        $apiParams['locale'] = $locale;
-
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
+        if ($imageUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['image_url'] = $imageUrl;
+        }
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         if (!is_null($notifyEmail)) {
             $apiParams['notify_email'] = $notifyEmail;
         }
-
         if (!is_null($notifyPush)) {
             $apiParams['notify_push'] = $notifyPush;
         }
-        $apiParams['pinned_until'] = $pinnedUntil;
-
+        if ($pinnedUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['pinned_until'] = $pinnedUntil;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-        $apiParams['publish_at'] = $publishAt;
-
+        if ($publishAt !== \Revenexx\Omitted::Value) {
+            $apiParams['publish_at'] = $publishAt;
+        }
         if (!is_null($purpose)) {
             $apiParams['purpose'] = $purpose;
         }
-
         if (!is_null($requiresAck)) {
             $apiParams['requires_ack'] = $requiresAck;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-        $apiParams['translations'] = $translations;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($translations !== \Revenexx\Omitted::Value) {
+            $apiParams['translations'] = $translations;
+        }
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -367,12 +385,12 @@ class NewsAnnouncements extends Service
      * sales user publishes at most the daily limit (429 `daily_limit_reached`).
      *
      * @param string $id
-     * @param ?string $publishAt
+     * @param string|\Revenexx\Omitted|null $publishAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function newsAnnouncementsPublish(string $id, ?string $publishAt = null, ?string $idempotencyKey = null): array
+    public function newsAnnouncementsPublish(string $id, string|\Revenexx\Omitted|null $publishAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -383,7 +401,9 @@ class NewsAnnouncements extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['publish_at'] = $publishAt;
+        if ($publishAt !== \Revenexx\Omitted::Value) {
+            $apiParams['publish_at'] = $publishAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

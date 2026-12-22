@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsLabelOverrides;
-use Revenexx\Enums\ClassificationsHiddenListKind;
+use Revenexx\Enums\ClassificationsLabelOverridesCreateKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $classificationsLabelOverrides = new ClassificationsLabelOverrides($client);
 
 $result = $classificationsLabelOverrides->classificationsLabelOverridesCreate(
     code: 'EC000062',
-    kind: ClassificationsHiddenListKind::CLASS_(),
+    kind: ClassificationsLabelOverridesCreateKind::CLASS_(),
     labels: [
         'de' => 'Leuchte',
         'en' => 'Luminaire'

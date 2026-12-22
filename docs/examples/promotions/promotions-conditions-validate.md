@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\ConditionValidateRequestKind;
+use Revenexx\Enums\ConditionValidateRequestMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,8 +19,8 @@ $result = $promotions->promotionsConditionsValidate(
     compareValueTo: null, // optional
     comparison: '', // optional
     depth: 1, // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: ConditionValidateRequestKind::GROUP(), // optional
+    matchMode: ConditionValidateRequestMatchMode::ALL(), // optional
     rightSubject: '', // optional
     subject: '', // optional
     idempotencyKey: '' // optional

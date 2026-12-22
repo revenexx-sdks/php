@@ -24,12 +24,12 @@ class VisitsVoice extends Service
      * @param string $audio
      * @param string $mimeType
      * @param string $visitId
-     * @param ?string $language
+     * @param string|\Revenexx\Omitted|null $language
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsVoiceTranscribe(string $audio, string $mimeType, string $visitId, ?string $language = null, ?string $idempotencyKey = null): array
+    public function visitsVoiceTranscribe(string $audio, string $mimeType, string $visitId, string|\Revenexx\Omitted|null $language = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -41,7 +41,9 @@ class VisitsVoice extends Service
 
         $apiParams = [];
         $apiParams['audio'] = $audio;
-        $apiParams['language'] = $language;
+        if ($language !== \Revenexx\Omitted::Value) {
+            $apiParams['language'] = $language;
+        }
         $apiParams['mime_type'] = $mimeType;
         $apiParams['visit_id'] = $visitId;
 

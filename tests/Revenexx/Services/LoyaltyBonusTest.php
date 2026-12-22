@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\TurnoverSource;
+use Revenexx\Enums\BonusAgreementPatchTurnoverSource;
 
 final class LoyaltyBonusTest extends TestCase
 {

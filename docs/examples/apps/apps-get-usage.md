@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Range;
+use Revenexx\Enums\AppsRange;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,5 +15,5 @@ $apps = new Apps($client);
 
 $result = $apps->appsGetUsage(
     functionId: '',
-    range: Range::_24H() // optional
+    range: AppsRange::_24H() // optional
 );```

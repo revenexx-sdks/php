@@ -7,7 +7,8 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\TriggerKind;
+use Revenexx\Enums\JourneyWriteTriggerKind;
+use Revenexx\Enums\JourneyPatchTriggerKind;
 use Revenexx\Enums\Lang;
 
 class Journeys extends Service
@@ -161,22 +162,22 @@ class Journeys extends Service
      * what stands between the draft and going live.
      *
      * @param string $name
-     * @param ?string $campaignRef
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?string $currency
-     * @param ?string $description
-     * @param ?string $entry
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $entry
      * @param ?mixed $goalConfig
      * @param ?mixed $metadata
      * @param ?bool $reenrol
-     * @param ?int $reenrolGapDays
+     * @param int|\Revenexx\Omitted|null $reenrolGapDays
      * @param ?array $steps
      * @param ?mixed $triggerConfig
-     * @param ?TriggerKind $triggerKind
+     * @param ?JourneyWriteTriggerKind $triggerKind
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysCreate(string $name, ?string $campaignRef = null, ?string $currency = null, ?string $description = null, ?string $entry = null, mixed $goalConfig = null, mixed $metadata = null, ?bool $reenrol = null, ?int $reenrolGapDays = null, ?array $steps = null, mixed $triggerConfig = null, ?TriggerKind $triggerKind = null, ?string $idempotencyKey = null): array
+    public function journeysCreate(string $name, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $entry = \Revenexx\Omitted::Value, mixed $goalConfig = null, mixed $metadata = null, ?bool $reenrol = null, int|\Revenexx\Omitted|null $reenrolGapDays = \Revenexx\Omitted::Value, ?array $steps = null, mixed $triggerConfig = null, ?JourneyWriteTriggerKind $triggerKind = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -187,36 +188,37 @@ class Journeys extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-        $apiParams['entry'] = $entry;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($entry !== \Revenexx\Omitted::Value) {
+            $apiParams['entry'] = $entry;
+        }
         if (!is_null($goalConfig)) {
             $apiParams['goal_config'] = $goalConfig;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($reenrol)) {
             $apiParams['reenrol'] = $reenrol;
         }
-        $apiParams['reenrol_gap_days'] = $reenrolGapDays;
-
+        if ($reenrolGapDays !== \Revenexx\Omitted::Value) {
+            $apiParams['reenrol_gap_days'] = $reenrolGapDays;
+        }
         if (!is_null($steps)) {
             $apiParams['steps'] = $steps;
         }
-
         if (!is_null($triggerConfig)) {
             $apiParams['trigger_config'] = $triggerConfig;
         }
-
         if (!is_null($triggerKind)) {
             $apiParams['trigger_kind'] = $triggerKind;
         }
@@ -412,21 +414,21 @@ class Journeys extends Service
      * pause, resume and archive.
      *
      * @param string $id
-     * @param ?string $campaignRef
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?string $currency
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?mixed $goalConfig
      * @param ?mixed $metadata
      * @param ?string $name
      * @param ?bool $reenrol
-     * @param ?int $reenrolGapDays
+     * @param int|\Revenexx\Omitted|null $reenrolGapDays
      * @param ?mixed $triggerConfig
-     * @param ?TriggerKind $triggerKind
+     * @param ?JourneyPatchTriggerKind $triggerKind
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysUpdate(string $id, ?string $campaignRef = null, ?string $currency = null, ?string $description = null, mixed $goalConfig = null, mixed $metadata = null, ?string $name = null, ?bool $reenrol = null, ?int $reenrolGapDays = null, mixed $triggerConfig = null, ?TriggerKind $triggerKind = null, ?string $idempotencyKey = null): array
+    public function journeysUpdate(string $id, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, mixed $goalConfig = null, mixed $metadata = null, ?string $name = null, ?bool $reenrol = null, int|\Revenexx\Omitted|null $reenrolGapDays = \Revenexx\Omitted::Value, mixed $triggerConfig = null, ?JourneyPatchTriggerKind $triggerKind = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -437,34 +439,33 @@ class Journeys extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($goalConfig)) {
             $apiParams['goal_config'] = $goalConfig;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($reenrol)) {
             $apiParams['reenrol'] = $reenrol;
         }
-        $apiParams['reenrol_gap_days'] = $reenrolGapDays;
-
+        if ($reenrolGapDays !== \Revenexx\Omitted::Value) {
+            $apiParams['reenrol_gap_days'] = $reenrolGapDays;
+        }
         if (!is_null($triggerConfig)) {
             $apiParams['trigger_config'] = $triggerConfig;
         }
-
         if (!is_null($triggerKind)) {
             $apiParams['trigger_kind'] = $triggerKind;
         }
@@ -559,23 +560,18 @@ class Journeys extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($data)) {
             $apiParams['data'] = $data;
         }
-
         if (!is_null($email)) {
             $apiParams['email'] = $email;
         }
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
@@ -649,13 +645,13 @@ class Journeys extends Service
      *
      * @param string $id
      * @param array $steps
-     * @param ?string $entry
+     * @param string|\Revenexx\Omitted|null $entry
      * @param ?string $notes
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysSaveGraph(string $id, array $steps, ?string $entry = null, ?string $notes = null, ?string $idempotencyKey = null): array
+    public function journeysSaveGraph(string $id, array $steps, string|\Revenexx\Omitted|null $entry = \Revenexx\Omitted::Value, ?string $notes = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -666,8 +662,9 @@ class Journeys extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['entry'] = $entry;
-
+        if ($entry !== \Revenexx\Omitted::Value) {
+            $apiParams['entry'] = $entry;
+        }
         if (!is_null($notes)) {
             $apiParams['notes'] = $notes;
         }

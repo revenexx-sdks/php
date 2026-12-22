@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRecords;
-use Revenexx\Enums\Action;
-use Revenexx\Enums\Surface;
+use Revenexx\Enums\ConsentManagerRecordsListAction;
+use Revenexx\Enums\ConsentManagerRecordsListSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,8 +17,8 @@ $consentManagerRecords = new ConsentManagerRecords($client);
 $result = $consentManagerRecords->consentManagerRecordsList(
     id: '', // optional
     consentId: '', // optional
-    action: Action::ACCEPTALL(), // optional
-    surface: Surface::FIRSTLAYER(), // optional
+    action: ConsentManagerRecordsListAction::ACCEPTALL(), // optional
+    surface: ConsentManagerRecordsListSurface::FIRSTLAYER(), // optional
     policyVersionId: '', // optional
     policyNumber: 7, // optional
     policySha256: 'e903c6b98c176311018c0f737505ecd7cd992728f71b48ec65a2074c79572472', // optional

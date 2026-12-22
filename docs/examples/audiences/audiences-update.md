@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Audiences;
-use Revenexx\Enums\Kind;
-use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\AudiencePatchKind;
+use Revenexx\Enums\AudiencePatchRuleMatch;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,10 +21,10 @@ $result = $audiences->audiencesUpdate(
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    kind: Kind::ACTIVE(), // optional
+    kind: AudiencePatchKind::ACTIVE(), // optional
     labels: null, // optional
     metadata: null, // optional
-    ruleMatch: RuleMatch::ALL(), // optional
+    ruleMatch: AudiencePatchRuleMatch::ALL(), // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional

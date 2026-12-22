@@ -6,7 +6,10 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\PromotionsBatchesCreateStatus;
+use Revenexx\Enums\VoucherBatchWriteStatus;
+use Revenexx\Enums\VoucherBatchPatchStatus;
+use Revenexx\Enums\VoucherWriteStatus;
+use Revenexx\Enums\VoucherPatchStatus;
 
 final class PromotionsVouchersTest extends TestCase
 {

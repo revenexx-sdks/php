@@ -7,9 +7,16 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\ConsentManagerCookiesListKind;
-use Revenexx\Enums\LegalBasis;
-use Revenexx\Enums\GoogleSignals;
-use Revenexx\Enums\LegalBasisOverride;
+use Revenexx\Enums\CookieCreateRequestKind;
+use Revenexx\Enums\CookieUpdateRequestKind;
+use Revenexx\Enums\ConsentManagerPurposesListLegalBasis;
+use Revenexx\Enums\PurposeCreateRequestLegalBasis;
+use Revenexx\Enums\PurposeCreateRequestGoogleSignals;
+use Revenexx\Enums\PurposeUpdateRequestGoogleSignals;
+use Revenexx\Enums\PurposeUpdateRequestLegalBasis;
+use Revenexx\Enums\ConsentManagerVendorsListLegalBasisOverride;
+use Revenexx\Enums\VendorCreateRequestLegalBasisOverride;
+use Revenexx\Enums\VendorUpdateRequestLegalBasisOverride;
 use Revenexx\Enums\ConsentManagerVocabulariesGetName;
 
 class ConsentManagerRegistry extends Service
@@ -90,11 +97,9 @@ class ConsentManagerRegistry extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-
         if (!is_null($purposes)) {
             $apiParams['purposes'] = $purposes;
         }
-
         if (!is_null($refresh)) {
             $apiParams['refresh'] = $refresh;
         }
@@ -204,19 +209,19 @@ class ConsentManagerRegistry extends Service
      *
      * @param string $name
      * @param string $vendorId
-     * @param ?string $createdAt
+     * @param string|\Revenexx\Omitted|null $createdAt
      * @param ?mixed $description
      * @param ?mixed $duration
-     * @param ?string $host
-     * @param ?string $id
-     * @param ?ConsentManagerCookiesListKind $kind
-     * @param ?int $position
-     * @param ?string $updatedAt
+     * @param string|\Revenexx\Omitted|null $host
+     * @param string|\Revenexx\Omitted|null $id
+     * @param CookieCreateRequestKind|\Revenexx\Omitted|null $kind
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerCookiesCreate(string $name, string $vendorId, ?string $createdAt = null, mixed $description = null, mixed $duration = null, ?string $host = null, ?string $id = null, ?ConsentManagerCookiesListKind $kind = null, ?int $position = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function consentManagerCookiesCreate(string $name, string $vendorId, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, mixed $description = \Revenexx\Omitted::Value, mixed $duration = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $host = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $id = \Revenexx\Omitted::Value, CookieCreateRequestKind|\Revenexx\Omitted|null $kind = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -227,15 +232,31 @@ class ConsentManagerRegistry extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['description'] = $description;
-        $apiParams['duration'] = $duration;
-        $apiParams['host'] = $host;
-        $apiParams['id'] = $id;
-        $apiParams['kind'] = $kind;
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($duration !== \Revenexx\Omitted::Value) {
+            $apiParams['duration'] = $duration;
+        }
+        if ($host !== \Revenexx\Omitted::Value) {
+            $apiParams['host'] = $host;
+        }
+        if ($id !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $id;
+        }
+        if ($kind !== \Revenexx\Omitted::Value) {
+            $apiParams['kind'] = $kind;
+        }
         $apiParams['name'] = $name;
-        $apiParams['position'] = $position;
-        $apiParams['updated_at'] = $updatedAt;
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
         $apiParams['vendor_id'] = $vendorId;
 
         $apiHeaders = [];
@@ -340,21 +361,21 @@ class ConsentManagerRegistry extends Service
      * for a field with a default restores the default.
      *
      * @param string $id
-     * @param ?string $createdAt
+     * @param string|\Revenexx\Omitted|null $createdAt
      * @param ?mixed $description
      * @param ?mixed $duration
-     * @param ?string $host
-     * @param ?string $idBody
-     * @param ?ConsentManagerCookiesListKind $kind
+     * @param string|\Revenexx\Omitted|null $host
+     * @param string|\Revenexx\Omitted|null $idBody
+     * @param CookieUpdateRequestKind|\Revenexx\Omitted|null $kind
      * @param ?string $name
-     * @param ?int $position
-     * @param ?string $updatedAt
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $updatedAt
      * @param ?string $vendorId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerCookiesUpdate(string $id, ?string $createdAt = null, mixed $description = null, mixed $duration = null, ?string $host = null, ?string $idBody = null, ?ConsentManagerCookiesListKind $kind = null, ?string $name = null, ?int $position = null, ?string $updatedAt = null, ?string $vendorId = null, ?string $idempotencyKey = null): array
+    public function consentManagerCookiesUpdate(string $id, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, mixed $description = \Revenexx\Omitted::Value, mixed $duration = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $host = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idBody = \Revenexx\Omitted::Value, CookieUpdateRequestKind|\Revenexx\Omitted|null $kind = \Revenexx\Omitted::Value, ?string $name = null, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, ?string $vendorId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -365,19 +386,33 @@ class ConsentManagerRegistry extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['description'] = $description;
-        $apiParams['duration'] = $duration;
-        $apiParams['host'] = $host;
-        $apiParams['id'] = $idBody;
-        $apiParams['kind'] = $kind;
-
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($duration !== \Revenexx\Omitted::Value) {
+            $apiParams['duration'] = $duration;
+        }
+        if ($host !== \Revenexx\Omitted::Value) {
+            $apiParams['host'] = $host;
+        }
+        if ($idBody !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $idBody;
+        }
+        if ($kind !== \Revenexx\Omitted::Value) {
+            $apiParams['kind'] = $kind;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['position'] = $position;
-        $apiParams['updated_at'] = $updatedAt;
-
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
         if (!is_null($vendorId)) {
             $apiParams['vendor_id'] = $vendorId;
         }
@@ -459,7 +494,7 @@ class ConsentManagerRegistry extends Service
      *
      * @param ?string $id
      * @param ?string $code
-     * @param ?LegalBasis $legalBasis
+     * @param ?ConsentManagerPurposesListLegalBasis $legalBasis
      * @param ?int $position
      * @param ?bool $isActive
      * @param ?bool $isSystem
@@ -471,7 +506,7 @@ class ConsentManagerRegistry extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerPurposesList(?string $id = null, ?string $code = null, ?LegalBasis $legalBasis = null, ?int $position = null, ?bool $isActive = null, ?bool $isSystem = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function consentManagerPurposesList(?string $id = null, ?string $code = null, ?ConsentManagerPurposesListLegalBasis $legalBasis = null, ?int $position = null, ?bool $isActive = null, ?bool $isSystem = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -538,20 +573,20 @@ class ConsentManagerRegistry extends Service
      * are owed; the code is fixed once created.
      *
      * @param string $code
-     * @param ?LegalBasis $legalBasis
+     * @param ?PurposeCreateRequestLegalBasis $legalBasis
      * @param ?mixed $name
-     * @param ?string $createdAt
+     * @param string|\Revenexx\Omitted|null $createdAt
      * @param ?mixed $description
-     * @param ?array $googleSignals
-     * @param ?string $id
-     * @param ?bool $isActive
-     * @param ?int $position
-     * @param ?string $updatedAt
+     * @param array|\Revenexx\Omitted|null $googleSignals
+     * @param string|\Revenexx\Omitted|null $id
+     * @param bool|\Revenexx\Omitted|null $isActive
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerPurposesCreate(string $code, ?LegalBasis $legalBasis, mixed $name, ?string $createdAt = null, mixed $description = null, ?array $googleSignals = null, ?string $id = null, ?bool $isActive = null, ?int $position = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function consentManagerPurposesCreate(string $code, ?PurposeCreateRequestLegalBasis $legalBasis, mixed $name, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, mixed $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $googleSignals = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $id = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isActive = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -563,15 +598,29 @@ class ConsentManagerRegistry extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['description'] = $description;
-        $apiParams['google_signals'] = $googleSignals;
-        $apiParams['id'] = $id;
-        $apiParams['is_active'] = $isActive;
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($googleSignals !== \Revenexx\Omitted::Value) {
+            $apiParams['google_signals'] = $googleSignals;
+        }
+        if ($id !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $id;
+        }
+        if ($isActive !== \Revenexx\Omitted::Value) {
+            $apiParams['is_active'] = $isActive;
+        }
         $apiParams['legal_basis'] = $legalBasis;
         $apiParams['name'] = $name;
-        $apiParams['position'] = $position;
-        $apiParams['updated_at'] = $updatedAt;
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -678,20 +727,20 @@ class ConsentManagerRegistry extends Service
      *
      * @param string $id
      * @param ?string $code
-     * @param ?string $createdAt
+     * @param string|\Revenexx\Omitted|null $createdAt
      * @param ?mixed $description
-     * @param ?array $googleSignals
-     * @param ?string $idBody
-     * @param ?bool $isActive
-     * @param ?LegalBasis $legalBasis
+     * @param array|\Revenexx\Omitted|null $googleSignals
+     * @param string|\Revenexx\Omitted|null $idBody
+     * @param bool|\Revenexx\Omitted|null $isActive
+     * @param PurposeUpdateRequestLegalBasis|\Revenexx\Omitted|null $legalBasis
      * @param ?mixed $name
-     * @param ?int $position
-     * @param ?string $updatedAt
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerPurposesUpdate(string $id, ?string $code = null, ?string $createdAt = null, mixed $description = null, ?array $googleSignals = null, ?string $idBody = null, ?bool $isActive = null, ?LegalBasis $legalBasis = null, mixed $name = null, ?int $position = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function consentManagerPurposesUpdate(string $id, ?string $code = null, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, mixed $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $googleSignals = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idBody = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isActive = \Revenexx\Omitted::Value, PurposeUpdateRequestLegalBasis|\Revenexx\Omitted|null $legalBasis = \Revenexx\Omitted::Value, mixed $name = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -702,19 +751,36 @@ class ConsentManagerRegistry extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['description'] = $description;
-        $apiParams['google_signals'] = $googleSignals;
-        $apiParams['id'] = $idBody;
-        $apiParams['is_active'] = $isActive;
-        $apiParams['legal_basis'] = $legalBasis;
-        $apiParams['name'] = $name;
-        $apiParams['position'] = $position;
-        $apiParams['updated_at'] = $updatedAt;
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($googleSignals !== \Revenexx\Omitted::Value) {
+            $apiParams['google_signals'] = $googleSignals;
+        }
+        if ($idBody !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $idBody;
+        }
+        if ($isActive !== \Revenexx\Omitted::Value) {
+            $apiParams['is_active'] = $isActive;
+        }
+        if ($legalBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_basis'] = $legalBasis;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -755,7 +821,7 @@ class ConsentManagerRegistry extends Service
      * @param ?string $transferBasis
      * @param ?string $registryKey
      * @param ?string $logo
-     * @param ?LegalBasisOverride $legalBasisOverride
+     * @param ?ConsentManagerVendorsListLegalBasisOverride $legalBasisOverride
      * @param ?string $catalogKey
      * @param ?string $catalogVersion
      * @param ?int $position
@@ -768,7 +834,7 @@ class ConsentManagerRegistry extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerVendorsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $category = null, ?string $company = null, ?string $address = null, ?string $country = null, ?string $privacyPolicyUrl = null, ?string $dpaUrl = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null, ?string $registryKey = null, ?string $logo = null, ?LegalBasisOverride $legalBasisOverride = null, ?string $catalogKey = null, ?string $catalogVersion = null, ?int $position = null, ?bool $isActive = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function consentManagerVendorsList(?string $id = null, ?string $code = null, ?string $name = null, ?string $category = null, ?string $company = null, ?string $address = null, ?string $country = null, ?string $privacyPolicyUrl = null, ?string $dpaUrl = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null, ?string $registryKey = null, ?string $logo = null, ?ConsentManagerVendorsListLegalBasisOverride $legalBasisOverride = null, ?string $catalogKey = null, ?string $catalogVersion = null, ?int $position = null, ?bool $isActive = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -873,34 +939,34 @@ class ConsentManagerRegistry extends Service
      *
      * @param string $code
      * @param string $name
-     * @param ?string $address
-     * @param ?string $catalogKey
-     * @param ?string $catalogVersion
-     * @param ?string $category
-     * @param ?array $chains
-     * @param ?string $company
-     * @param ?string $country
-     * @param ?string $createdAt
+     * @param string|\Revenexx\Omitted|null $address
+     * @param string|\Revenexx\Omitted|null $catalogKey
+     * @param string|\Revenexx\Omitted|null $catalogVersion
+     * @param string|\Revenexx\Omitted|null $category
+     * @param array|\Revenexx\Omitted|null $chains
+     * @param string|\Revenexx\Omitted|null $company
+     * @param string|\Revenexx\Omitted|null $country
+     * @param string|\Revenexx\Omitted|null $createdAt
      * @param ?mixed $description
-     * @param ?string $dpaUrl
-     * @param ?array $hosts
-     * @param ?string $id
-     * @param ?bool $isActive
-     * @param ?LegalBasisOverride $legalBasisOverride
-     * @param ?string $logo
-     * @param ?int $position
-     * @param ?string $privacyPolicyUrl
-     * @param ?array $purposes
-     * @param ?string $registryKey
+     * @param string|\Revenexx\Omitted|null $dpaUrl
+     * @param array|\Revenexx\Omitted|null $hosts
+     * @param string|\Revenexx\Omitted|null $id
+     * @param bool|\Revenexx\Omitted|null $isActive
+     * @param VendorCreateRequestLegalBasisOverride|\Revenexx\Omitted|null $legalBasisOverride
+     * @param string|\Revenexx\Omitted|null $logo
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $privacyPolicyUrl
+     * @param array|\Revenexx\Omitted|null $purposes
+     * @param string|\Revenexx\Omitted|null $registryKey
      * @param ?mixed $retentionNote
-     * @param ?bool $thirdCountryTransfer
-     * @param ?string $transferBasis
-     * @param ?string $updatedAt
+     * @param bool|\Revenexx\Omitted|null $thirdCountryTransfer
+     * @param string|\Revenexx\Omitted|null $transferBasis
+     * @param string|\Revenexx\Omitted|null $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerVendorsCreate(string $code, string $name, ?string $address = null, ?string $catalogKey = null, ?string $catalogVersion = null, ?string $category = null, ?array $chains = null, ?string $company = null, ?string $country = null, ?string $createdAt = null, mixed $description = null, ?string $dpaUrl = null, ?array $hosts = null, ?string $id = null, ?bool $isActive = null, ?LegalBasisOverride $legalBasisOverride = null, ?string $logo = null, ?int $position = null, ?string $privacyPolicyUrl = null, ?array $purposes = null, ?string $registryKey = null, mixed $retentionNote = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function consentManagerVendorsCreate(string $code, string $name, string|\Revenexx\Omitted|null $address = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $catalogKey = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $catalogVersion = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $category = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $chains = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $company = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $country = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, mixed $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dpaUrl = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $hosts = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $id = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isActive = \Revenexx\Omitted::Value, VendorCreateRequestLegalBasisOverride|\Revenexx\Omitted|null $legalBasisOverride = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $logo = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyPolicyUrl = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $purposes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $registryKey = \Revenexx\Omitted::Value, mixed $retentionNote = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $thirdCountryTransfer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $transferBasis = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -911,31 +977,77 @@ class ConsentManagerRegistry extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address'] = $address;
-        $apiParams['catalog_key'] = $catalogKey;
-        $apiParams['catalog_version'] = $catalogVersion;
-        $apiParams['category'] = $category;
-        $apiParams['chains'] = $chains;
+        if ($address !== \Revenexx\Omitted::Value) {
+            $apiParams['address'] = $address;
+        }
+        if ($catalogKey !== \Revenexx\Omitted::Value) {
+            $apiParams['catalog_key'] = $catalogKey;
+        }
+        if ($catalogVersion !== \Revenexx\Omitted::Value) {
+            $apiParams['catalog_version'] = $catalogVersion;
+        }
+        if ($category !== \Revenexx\Omitted::Value) {
+            $apiParams['category'] = $category;
+        }
+        if ($chains !== \Revenexx\Omitted::Value) {
+            $apiParams['chains'] = $chains;
+        }
         $apiParams['code'] = $code;
-        $apiParams['company'] = $company;
-        $apiParams['country'] = $country;
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['description'] = $description;
-        $apiParams['dpa_url'] = $dpaUrl;
-        $apiParams['hosts'] = $hosts;
-        $apiParams['id'] = $id;
-        $apiParams['is_active'] = $isActive;
-        $apiParams['legal_basis_override'] = $legalBasisOverride;
-        $apiParams['logo'] = $logo;
+        if ($company !== \Revenexx\Omitted::Value) {
+            $apiParams['company'] = $company;
+        }
+        if ($country !== \Revenexx\Omitted::Value) {
+            $apiParams['country'] = $country;
+        }
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($dpaUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['dpa_url'] = $dpaUrl;
+        }
+        if ($hosts !== \Revenexx\Omitted::Value) {
+            $apiParams['hosts'] = $hosts;
+        }
+        if ($id !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $id;
+        }
+        if ($isActive !== \Revenexx\Omitted::Value) {
+            $apiParams['is_active'] = $isActive;
+        }
+        if ($legalBasisOverride !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_basis_override'] = $legalBasisOverride;
+        }
+        if ($logo !== \Revenexx\Omitted::Value) {
+            $apiParams['logo'] = $logo;
+        }
         $apiParams['name'] = $name;
-        $apiParams['position'] = $position;
-        $apiParams['privacy_policy_url'] = $privacyPolicyUrl;
-        $apiParams['purposes'] = $purposes;
-        $apiParams['registry_key'] = $registryKey;
-        $apiParams['retention_note'] = $retentionNote;
-        $apiParams['third_country_transfer'] = $thirdCountryTransfer;
-        $apiParams['transfer_basis'] = $transferBasis;
-        $apiParams['updated_at'] = $updatedAt;
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($privacyPolicyUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_policy_url'] = $privacyPolicyUrl;
+        }
+        if ($purposes !== \Revenexx\Omitted::Value) {
+            $apiParams['purposes'] = $purposes;
+        }
+        if ($registryKey !== \Revenexx\Omitted::Value) {
+            $apiParams['registry_key'] = $registryKey;
+        }
+        if ($retentionNote !== \Revenexx\Omitted::Value) {
+            $apiParams['retention_note'] = $retentionNote;
+        }
+        if ($thirdCountryTransfer !== \Revenexx\Omitted::Value) {
+            $apiParams['third_country_transfer'] = $thirdCountryTransfer;
+        }
+        if ($transferBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['transfer_basis'] = $transferBasis;
+        }
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1043,36 +1155,36 @@ class ConsentManagerRegistry extends Service
      * is accepted, and a null for a field with a default restores the default.
      *
      * @param string $id
-     * @param ?string $address
-     * @param ?string $catalogKey
-     * @param ?string $catalogVersion
-     * @param ?string $category
-     * @param ?array $chains
+     * @param string|\Revenexx\Omitted|null $address
+     * @param string|\Revenexx\Omitted|null $catalogKey
+     * @param string|\Revenexx\Omitted|null $catalogVersion
+     * @param string|\Revenexx\Omitted|null $category
+     * @param array|\Revenexx\Omitted|null $chains
      * @param ?string $code
-     * @param ?string $company
-     * @param ?string $country
-     * @param ?string $createdAt
+     * @param string|\Revenexx\Omitted|null $company
+     * @param string|\Revenexx\Omitted|null $country
+     * @param string|\Revenexx\Omitted|null $createdAt
      * @param ?mixed $description
-     * @param ?string $dpaUrl
-     * @param ?array $hosts
-     * @param ?string $idBody
-     * @param ?bool $isActive
-     * @param ?LegalBasisOverride $legalBasisOverride
-     * @param ?string $logo
+     * @param string|\Revenexx\Omitted|null $dpaUrl
+     * @param array|\Revenexx\Omitted|null $hosts
+     * @param string|\Revenexx\Omitted|null $idBody
+     * @param bool|\Revenexx\Omitted|null $isActive
+     * @param VendorUpdateRequestLegalBasisOverride|\Revenexx\Omitted|null $legalBasisOverride
+     * @param string|\Revenexx\Omitted|null $logo
      * @param ?string $name
-     * @param ?int $position
-     * @param ?string $privacyPolicyUrl
-     * @param ?array $purposes
-     * @param ?string $registryKey
+     * @param int|\Revenexx\Omitted|null $position
+     * @param string|\Revenexx\Omitted|null $privacyPolicyUrl
+     * @param array|\Revenexx\Omitted|null $purposes
+     * @param string|\Revenexx\Omitted|null $registryKey
      * @param ?mixed $retentionNote
-     * @param ?bool $thirdCountryTransfer
-     * @param ?string $transferBasis
-     * @param ?string $updatedAt
+     * @param bool|\Revenexx\Omitted|null $thirdCountryTransfer
+     * @param string|\Revenexx\Omitted|null $transferBasis
+     * @param string|\Revenexx\Omitted|null $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerVendorsUpdate(string $id, ?string $address = null, ?string $catalogKey = null, ?string $catalogVersion = null, ?string $category = null, ?array $chains = null, ?string $code = null, ?string $company = null, ?string $country = null, ?string $createdAt = null, mixed $description = null, ?string $dpaUrl = null, ?array $hosts = null, ?string $idBody = null, ?bool $isActive = null, ?LegalBasisOverride $legalBasisOverride = null, ?string $logo = null, ?string $name = null, ?int $position = null, ?string $privacyPolicyUrl = null, ?array $purposes = null, ?string $registryKey = null, mixed $retentionNote = null, ?bool $thirdCountryTransfer = null, ?string $transferBasis = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function consentManagerVendorsUpdate(string $id, string|\Revenexx\Omitted|null $address = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $catalogKey = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $catalogVersion = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $category = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $chains = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $company = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $country = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, mixed $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dpaUrl = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $hosts = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idBody = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isActive = \Revenexx\Omitted::Value, VendorUpdateRequestLegalBasisOverride|\Revenexx\Omitted|null $legalBasisOverride = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $logo = \Revenexx\Omitted::Value, ?string $name = null, int|\Revenexx\Omitted|null $position = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyPolicyUrl = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $purposes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $registryKey = \Revenexx\Omitted::Value, mixed $retentionNote = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $thirdCountryTransfer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $transferBasis = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1083,37 +1195,81 @@ class ConsentManagerRegistry extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address'] = $address;
-        $apiParams['catalog_key'] = $catalogKey;
-        $apiParams['catalog_version'] = $catalogVersion;
-        $apiParams['category'] = $category;
-        $apiParams['chains'] = $chains;
-
+        if ($address !== \Revenexx\Omitted::Value) {
+            $apiParams['address'] = $address;
+        }
+        if ($catalogKey !== \Revenexx\Omitted::Value) {
+            $apiParams['catalog_key'] = $catalogKey;
+        }
+        if ($catalogVersion !== \Revenexx\Omitted::Value) {
+            $apiParams['catalog_version'] = $catalogVersion;
+        }
+        if ($category !== \Revenexx\Omitted::Value) {
+            $apiParams['category'] = $category;
+        }
+        if ($chains !== \Revenexx\Omitted::Value) {
+            $apiParams['chains'] = $chains;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['company'] = $company;
-        $apiParams['country'] = $country;
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['description'] = $description;
-        $apiParams['dpa_url'] = $dpaUrl;
-        $apiParams['hosts'] = $hosts;
-        $apiParams['id'] = $idBody;
-        $apiParams['is_active'] = $isActive;
-        $apiParams['legal_basis_override'] = $legalBasisOverride;
-        $apiParams['logo'] = $logo;
-
+        if ($company !== \Revenexx\Omitted::Value) {
+            $apiParams['company'] = $company;
+        }
+        if ($country !== \Revenexx\Omitted::Value) {
+            $apiParams['country'] = $country;
+        }
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($dpaUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['dpa_url'] = $dpaUrl;
+        }
+        if ($hosts !== \Revenexx\Omitted::Value) {
+            $apiParams['hosts'] = $hosts;
+        }
+        if ($idBody !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $idBody;
+        }
+        if ($isActive !== \Revenexx\Omitted::Value) {
+            $apiParams['is_active'] = $isActive;
+        }
+        if ($legalBasisOverride !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_basis_override'] = $legalBasisOverride;
+        }
+        if ($logo !== \Revenexx\Omitted::Value) {
+            $apiParams['logo'] = $logo;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['position'] = $position;
-        $apiParams['privacy_policy_url'] = $privacyPolicyUrl;
-        $apiParams['purposes'] = $purposes;
-        $apiParams['registry_key'] = $registryKey;
-        $apiParams['retention_note'] = $retentionNote;
-        $apiParams['third_country_transfer'] = $thirdCountryTransfer;
-        $apiParams['transfer_basis'] = $transferBasis;
-        $apiParams['updated_at'] = $updatedAt;
+        if ($position !== \Revenexx\Omitted::Value) {
+            $apiParams['position'] = $position;
+        }
+        if ($privacyPolicyUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_policy_url'] = $privacyPolicyUrl;
+        }
+        if ($purposes !== \Revenexx\Omitted::Value) {
+            $apiParams['purposes'] = $purposes;
+        }
+        if ($registryKey !== \Revenexx\Omitted::Value) {
+            $apiParams['registry_key'] = $registryKey;
+        }
+        if ($retentionNote !== \Revenexx\Omitted::Value) {
+            $apiParams['retention_note'] = $retentionNote;
+        }
+        if ($thirdCountryTransfer !== \Revenexx\Omitted::Value) {
+            $apiParams['third_country_transfer'] = $thirdCountryTransfer;
+        }
+        if ($transferBasis !== \Revenexx\Omitted::Value) {
+            $apiParams['transfer_basis'] = $transferBasis;
+        }
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

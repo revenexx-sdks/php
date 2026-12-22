@@ -9,7 +9,7 @@ Browse segment memberships
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersSegments;
-use Revenexx\Enums\Source;
+use Revenexx\Enums\CustomersSegmentMembersListSource;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -24,7 +24,7 @@ $result = $customersSegments->customersSegmentMembersList(
     segmentId: '', // optional
     organizationId: '', // optional
     contactId: '', // optional
-    source: Source::MANUAL(), // optional
+    source: CustomersSegmentMembersListSource::MANUAL(), // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     limit: 1, // optional
     offset: 1, // optional
@@ -140,7 +140,7 @@ Browse the customer segments
 use Revenexx\Client;
 use Revenexx\Services\CustomersSegments;
 use Revenexx\Enums\RuleMatch;
-use Revenexx\Enums\MemberType;
+use Revenexx\Enums\CustomersSegmentsListMemberType;
 use Revenexx\Enums\Trashed;
 
 $client = (new Client())
@@ -157,7 +157,7 @@ $result = $customersSegments->customersSegmentsList(
     position: 1, // optional
     active: true, // optional
     ruleMatch: RuleMatch::ALL(), // optional
-    memberType: MemberType::ORGANIZATION(), // optional
+    memberType: CustomersSegmentsListMemberType::ORGANIZATION(), // optional
     rulesComputedAt: '2026-01-01T12:00:00Z', // optional
     externalId: 'PREISGRUPPE-03', // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
@@ -363,8 +363,8 @@ Preview a segment rule
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersSegments;
-use Revenexx\Enums\RuleMatch;
-use Revenexx\Enums\Target;
+use Revenexx\Enums\SegmentRulePreviewRequestRuleMatch;
+use Revenexx\Enums\SegmentRulePreviewRequestTarget;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -377,8 +377,8 @@ $customersSegments = new CustomersSegments($client);
 $result = $customersSegments->customersSegmentsRulesPreview(
     segmentId: '',
     conditions: [],
-    ruleMatch: RuleMatch::ALL(), // optional
-    target: Target::ORGANIZATIONS(), // optional
+    ruleMatch: SegmentRulePreviewRequestRuleMatch::ALL(), // optional
+    target: SegmentRulePreviewRequestTarget::ORGANIZATIONS(), // optional
     idempotencyKey: '' // optional
 );```
 

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsChannelsAssignMode;
+use Revenexx\Enums\ProductChannelsAssignRequestMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,6 +19,6 @@ $result = $products->productsChannelsAssign(
         'webshop-de',
         'punchout'
     ],
-    mode: ProductsChannelsAssignMode::ADD(), // optional
+    mode: ProductChannelsAssignRequestMode::ADD(), // optional
     idempotencyKey: '' // optional
 );```

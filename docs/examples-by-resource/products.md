@@ -9,8 +9,8 @@ List products
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsListTrashed;
-use Revenexx\Enums\ProductsListKind;
+use Revenexx\Enums\ProductsTrashed;
+use Revenexx\Enums\ProductsKind;
 use Revenexx\Enums\ProductsListStatus;
 
 $client = (new Client())
@@ -25,10 +25,10 @@ $result = $products->productsList(
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: ProductsListTrashed::ONLY(), // optional
+    trashed: ProductsTrashed::ONLY(), // optional
     id: '', // optional
     sku: 'ACME-4711-BLK', // optional
-    kind: ProductsListKind::SIMPLE(), // optional
+    kind: ProductsKind::SIMPLE(), // optional
     parentId: '', // optional
     familyId: '', // optional
     familyVariantId: '', // optional
@@ -285,7 +285,7 @@ Browse the product grid
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsListKind;
+use Revenexx\Enums\ProductsKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -300,7 +300,7 @@ $result = $products->productsGrid(
     offset: 1, // optional
     order: 'created_at.desc', // optional
     q: 'cordless drill', // optional
-    kind: ProductsListKind::SIMPLE(), // optional
+    kind: ProductsKind::SIMPLE(), // optional
     enabled: true, // optional
     familyId: '' // optional
 );```
@@ -500,7 +500,7 @@ List product classifications
 use Revenexx\Client;
 use Revenexx\Services\Products;
 use Revenexx\Enums\ProductsProductClassificationsListSource;
-use Revenexx\Enums\CheckState;
+use Revenexx\Enums\ProductsProductClassificationsListCheckState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -520,7 +520,7 @@ $result = $products->productsProductClassificationsList(
     release: '10.0', // optional
     classCode: 'EC000062', // optional
     source: ProductsProductClassificationsListSource::IMPORT(), // optional
-    checkState: CheckState::VERIFIED(), // optional
+    checkState: ProductsProductClassificationsListCheckState::VERIFIED(), // optional
     completeness: '{}', // optional
     position: 1, // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
@@ -753,7 +753,7 @@ List text mappings
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ApplyState;
+use Revenexx\Enums\ProductsTextMappingsListApplyState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -777,7 +777,7 @@ $result = $products->productsTextMappingsList(
     valueCode: 'EV000154', // optional
     featureLabel: '{}', // optional
     valueLabel: '{}', // optional
-    applyState: ApplyState::PENDING(), // optional
+    applyState: ProductsTextMappingsListApplyState::PENDING(), // optional
     applyCursor: '', // optional
     appliedProducts: 1, // optional
     appliedAt: '2026-01-01T12:00:00Z', // optional
@@ -1190,7 +1190,7 @@ Assign sales channels to a product
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsChannelsAssignMode;
+use Revenexx\Enums\ProductChannelsAssignRequestMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1206,7 +1206,7 @@ $result = $products->productsChannelsAssign(
         'webshop-de',
         'punchout'
     ],
-    mode: ProductsChannelsAssignMode::ADD(), // optional
+    mode: ProductChannelsAssignRequestMode::ADD(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -1349,7 +1349,7 @@ Copy a product
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsCopyParts;
+use Revenexx\Enums\ProductCopyRequestParts;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1362,7 +1362,7 @@ $products = new Products($client);
 $result = $products->productsCopy(
     id: '',
     sku: 'ACME-4712-BLK',
-    parts: [ProductsCopyParts::ATTRIBUTES(), ProductsCopyParts::IMAGES()], // optional
+    parts: [ProductCopyRequestParts::ATTRIBUTES(), ProductCopyRequestParts::IMAGES()], // optional
     idempotencyKey: '' // optional
 );```
 

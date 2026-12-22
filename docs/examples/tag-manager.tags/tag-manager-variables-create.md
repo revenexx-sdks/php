@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\TagManagerTags;
-use Revenexx\Enums\TagManagerVariablesCreateKind;
+use Revenexx\Enums\TagManagerVariableInputKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $tagManagerTags = new TagManagerTags($client);
 $result = $tagManagerTags->tagManagerVariablesCreate(
     code: '', // optional
     constantValue: null, // optional
-    kind: TagManagerVariablesCreateKind::EVENTFIELD(), // optional
+    kind: TagManagerVariableInputKind::EVENTFIELD(), // optional
     name: '', // optional
     path: '', // optional
     idempotencyKey: '' // optional

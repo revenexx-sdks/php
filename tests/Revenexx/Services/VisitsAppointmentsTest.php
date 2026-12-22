@@ -9,7 +9,9 @@ use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\VisitsAppointmentsListOrder;
 use Revenexx\Enums\VisitsAppointmentsListState;
 use Revenexx\Enums\VisitsAppointmentsListKind;
-use Revenexx\Enums\VisitsAppointmentsUpdateState;
+use Revenexx\Enums\AppointmentCreateKind;
+use Revenexx\Enums\AppointmentUpdateKind;
+use Revenexx\Enums\AppointmentUpdateState;
 
 final class VisitsAppointmentsTest extends TestCase
 {

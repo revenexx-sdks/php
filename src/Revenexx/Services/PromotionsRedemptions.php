@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\PromotionsRedemptionsReleaseReason;
+use Revenexx\Enums\PromotionReleaseRequestReason;
 
 class PromotionsRedemptions extends Service
 {
@@ -48,44 +48,34 @@ class PromotionsRedemptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
         $apiParams['order_id'] = $orderId;
-
         if (!is_null($orderNumber)) {
             $apiParams['order_number'] = $orderNumber;
         }
-
         if (!is_null($orderValue)) {
             $apiParams['order_value'] = $orderValue;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($promotions)) {
             $apiParams['promotions'] = $promotions;
         }
-
         if (!is_null($redeemedBy)) {
             $apiParams['redeemed_by'] = $redeemedBy;
         }
-
         if (!is_null($terms)) {
             $apiParams['terms'] = $terms;
         }
@@ -293,12 +283,12 @@ class PromotionsRedemptions extends Service
      *
      * @param ?string $cartId
      * @param ?string $orderId
-     * @param ?PromotionsRedemptionsReleaseReason $reason
+     * @param ?PromotionReleaseRequestReason $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsRedemptionsRelease(?string $cartId = null, ?string $orderId = null, ?PromotionsRedemptionsReleaseReason $reason = null, ?string $idempotencyKey = null): array
+    public function promotionsRedemptionsRelease(?string $cartId = null, ?string $orderId = null, ?PromotionReleaseRequestReason $reason = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -309,15 +299,12 @@ class PromotionsRedemptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
-
         if (!is_null($orderId)) {
             $apiParams['order_id'] = $orderId;
         }
-
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;
         }
@@ -373,27 +360,21 @@ class PromotionsRedemptions extends Service
 
         $apiParams = [];
         $apiParams['cart_id'] = $cartId;
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($fromCartId)) {
             $apiParams['from_cart_id'] = $fromCartId;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($promotions)) {
             $apiParams['promotions'] = $promotions;
         }
-
         if (!is_null($redeemedBy)) {
             $apiParams['redeemed_by'] = $redeemedBy;
         }
@@ -447,24 +428,19 @@ class PromotionsRedemptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($all)) {
             $apiParams['all'] = $all;
         }
-
         if (!is_null($lines)) {
             $apiParams['lines'] = $lines;
         }
         $apiParams['order_id'] = $orderId;
-
         if (!is_null($remainingAmounts)) {
             $apiParams['remaining_amounts'] = $remainingAmounts;
         }
-
         if (!is_null($remainingLines)) {
             $apiParams['remaining_lines'] = $remainingLines;
         }
-
         if (!is_null($returnRef)) {
             $apiParams['return_ref'] = $returnRef;
         }

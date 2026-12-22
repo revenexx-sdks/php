@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Prices;
-use Revenexx\Enums\Parts;
+use Revenexx\Enums\PriceListCopyRequestParts;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,6 +16,6 @@ $prices = new Prices($client);
 $result = $prices->pricesListsCopy(
     id: '',
     code: 'dealer-de-2027',
-    parts: [Parts::PRICES()], // optional
+    parts: [PriceListCopyRequestParts::PRICES()], // optional
     idempotencyKey: '' // optional
 );```

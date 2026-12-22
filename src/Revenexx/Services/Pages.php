@@ -7,10 +7,11 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\PageSite;
-use Revenexx\Enums\Site;
+use Revenexx\Enums\MenuUpdateRequestSite;
 use Revenexx\Enums\PageStatus;
-use Revenexx\Enums\Deleted;
-use Revenexx\Enums\PagesSeedMode;
+use Revenexx\Enums\PagesDeleted;
+use Revenexx\Enums\PageUpdateRequestSite;
+use Revenexx\Enums\SeedRequestMode;
 use Revenexx\Enums\PagesVocabulariesGetName;
 
 class Pages extends Service
@@ -200,23 +201,18 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-
         if (!is_null($bundle)) {
             $apiParams['bundle'] = $bundle;
         }
-
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($tree)) {
             $apiParams['tree'] = $tree;
         }
@@ -312,12 +308,12 @@ class Pages extends Service
      * @param string $menuKey
      * @param ?array $actor
      * @param ?array $items
-     * @param ?PageSite $site
+     * @param PageSite|\Revenexx\Omitted|null $site
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesMenusUpsert(string $label, string $menuKey, ?array $actor = null, ?array $items = null, ?PageSite $site = null, ?string $idempotencyKey = null): array
+    public function pagesMenusUpsert(string $label, string $menuKey, ?array $actor = null, ?array $items = null, PageSite|\Revenexx\Omitted|null $site = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -328,17 +324,17 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
         $apiParams['label'] = $label;
         $apiParams['menuKey'] = $menuKey;
-        $apiParams['site'] = $site;
+        if ($site !== \Revenexx\Omitted::Value) {
+            $apiParams['site'] = $site;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -461,24 +457,24 @@ class Pages extends Service
      *
      * @param string $id
      * @param ?array $actor
-     * @param ?string $createdAt
-     * @param ?string $createdBy
-     * @param ?string $deletedAt
-     * @param ?string $idBody
+     * @param string|\Revenexx\Omitted|null $createdAt
+     * @param string|\Revenexx\Omitted|null $createdBy
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $idBody
      * @param ?array $items
      * @param ?string $label
-     * @param ?string $menuKey
-     * @param ?array $metadata
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
-     * @param ?string $tenantId
-     * @param ?string $updatedAt
-     * @param ?Site $site
+     * @param string|\Revenexx\Omitted|null $menuKey
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $tenantId
+     * @param string|\Revenexx\Omitted|null $updatedAt
+     * @param MenuUpdateRequestSite|\Revenexx\Omitted|null $site
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesMenusUpdate(string $id, ?array $actor = null, ?string $createdAt = null, ?string $createdBy = null, ?string $deletedAt = null, ?string $idBody = null, ?array $items = null, ?string $label = null, ?string $menuKey = null, ?array $metadata = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $tenantId = null, ?string $updatedAt = null, ?Site $site = null, ?string $idempotencyKey = null): array
+    public function pagesMenusUpdate(string $id, ?array $actor = null, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $createdBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idBody = \Revenexx\Omitted::Value, ?array $items = null, ?string $label = null, string|\Revenexx\Omitted|null $menuKey = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $tenantId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, MenuUpdateRequestSite|\Revenexx\Omitted|null $site = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -489,29 +485,48 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['created_by'] = $createdBy;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['id'] = $idBody;
-
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($createdBy !== \Revenexx\Omitted::Value) {
+            $apiParams['created_by'] = $createdBy;
+        }
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($idBody !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $idBody;
+        }
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-        $apiParams['menu_key'] = $menuKey;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['site'] = $site;
-        $apiParams['tenant_id'] = $tenantId;
-        $apiParams['updated_at'] = $updatedAt;
+        if ($menuKey !== \Revenexx\Omitted::Value) {
+            $apiParams['menu_key'] = $menuKey;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($site !== \Revenexx\Omitted::Value) {
+            $apiParams['site'] = $site;
+        }
+        if ($tenantId !== \Revenexx\Omitted::Value) {
+            $apiParams['tenant_id'] = $tenantId;
+        }
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -553,12 +568,12 @@ class Pages extends Service
      * @param ?string $bundle
      * @param ?PageStatus $status
      * @param ?string $q
-     * @param ?Deleted $deleted
+     * @param ?PagesDeleted $deleted
      * @param ?PageSite $site
      * @throws RevenexxException
      * @return array
      */
-    public function pagesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $bundle = null, ?PageStatus $status = null, ?string $q = null, ?Deleted $deleted = null, ?PageSite $site = null): array
+    public function pagesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $bundle = null, ?PageStatus $status = null, ?string $q = null, ?PagesDeleted $deleted = null, ?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -623,19 +638,19 @@ class Pages extends Service
      *
      * @param string $title
      * @param ?array $actor
-     * @param ?string $bundle
-     * @param ?array $hostOptions
-     * @param ?array $meta
-     * @param ?string $route
-     * @param ?string $slug
-     * @param ?string $sourceLanguage
-     * @param ?string $templateId
-     * @param ?PageSite $site
+     * @param string|\Revenexx\Omitted|null $bundle
+     * @param array|\Revenexx\Omitted|null $hostOptions
+     * @param array|\Revenexx\Omitted|null $meta
+     * @param string|\Revenexx\Omitted|null $route
+     * @param string|\Revenexx\Omitted|null $slug
+     * @param string|\Revenexx\Omitted|null $sourceLanguage
+     * @param string|\Revenexx\Omitted|null $templateId
+     * @param PageSite|\Revenexx\Omitted|null $site
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesCreate(string $title, ?array $actor = null, ?string $bundle = null, ?array $hostOptions = null, ?array $meta = null, ?string $route = null, ?string $slug = null, ?string $sourceLanguage = null, ?string $templateId = null, ?PageSite $site = null, ?string $idempotencyKey = null): array
+    public function pagesCreate(string $title, ?array $actor = null, string|\Revenexx\Omitted|null $bundle = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $hostOptions = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $meta = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $route = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $slug = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceLanguage = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $templateId = \Revenexx\Omitted::Value, PageSite|\Revenexx\Omitted|null $site = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -646,18 +661,33 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['bundle'] = $bundle;
-        $apiParams['hostOptions'] = $hostOptions;
-        $apiParams['meta'] = $meta;
-        $apiParams['route'] = $route;
-        $apiParams['site'] = $site;
-        $apiParams['slug'] = $slug;
-        $apiParams['sourceLanguage'] = $sourceLanguage;
-        $apiParams['templateId'] = $templateId;
+        if ($bundle !== \Revenexx\Omitted::Value) {
+            $apiParams['bundle'] = $bundle;
+        }
+        if ($hostOptions !== \Revenexx\Omitted::Value) {
+            $apiParams['hostOptions'] = $hostOptions;
+        }
+        if ($meta !== \Revenexx\Omitted::Value) {
+            $apiParams['meta'] = $meta;
+        }
+        if ($route !== \Revenexx\Omitted::Value) {
+            $apiParams['route'] = $route;
+        }
+        if ($site !== \Revenexx\Omitted::Value) {
+            $apiParams['site'] = $site;
+        }
+        if ($slug !== \Revenexx\Omitted::Value) {
+            $apiParams['slug'] = $slug;
+        }
+        if ($sourceLanguage !== \Revenexx\Omitted::Value) {
+            $apiParams['sourceLanguage'] = $sourceLanguage;
+        }
+        if ($templateId !== \Revenexx\Omitted::Value) {
+            $apiParams['templateId'] = $templateId;
+        }
         $apiParams['title'] = $title;
 
         $apiHeaders = [];
@@ -692,12 +722,12 @@ class Pages extends Service
      *
      * @param ?int $limit
      * @param ?int $offset
-     * @param ?Deleted $deleted
+     * @param ?PagesDeleted $deleted
      * @param ?PageSite $site
      * @throws RevenexxException
      * @return array
      */
-    public function pagesBundles(?int $limit = null, ?int $offset = null, ?Deleted $deleted = null, ?PageSite $site = null): array
+    public function pagesBundles(?int $limit = null, ?int $offset = null, ?PagesDeleted $deleted = null, ?PageSite $site = null): array
     {
         $apiPath = str_replace(
             [],
@@ -767,11 +797,9 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
@@ -823,7 +851,6 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
@@ -964,32 +991,32 @@ class Pages extends Service
      *
      * @param string $id
      * @param ?array $actor
-     * @param ?array $analyzeIgnored
+     * @param array|\Revenexx\Omitted|null $analyzeIgnored
      * @param ?string $bundle
-     * @param ?string $createdAt
-     * @param ?string $createdBy
-     * @param ?string $deletedAt
-     * @param ?array $hostOptions
-     * @param ?string $idBody
+     * @param string|\Revenexx\Omitted|null $createdAt
+     * @param string|\Revenexx\Omitted|null $createdBy
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param array|\Revenexx\Omitted|null $hostOptions
+     * @param string|\Revenexx\Omitted|null $idBody
      * @param ?array $meta
-     * @param ?string $publishedRevisionId
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
-     * @param ?string $route
-     * @param ?string $searchText
-     * @param ?string $slug
-     * @param ?string $sourceLanguage
+     * @param string|\Revenexx\Omitted|null $publishedRevisionId
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $route
+     * @param string|\Revenexx\Omitted|null $searchText
+     * @param string|\Revenexx\Omitted|null $slug
+     * @param string|\Revenexx\Omitted|null $sourceLanguage
      * @param ?PageStatus $status
-     * @param ?string $tenantId
+     * @param string|\Revenexx\Omitted|null $tenantId
      * @param ?string $title
-     * @param ?string $updatedAt
-     * @param ?string $updatedBy
-     * @param ?Site $site
+     * @param string|\Revenexx\Omitted|null $updatedAt
+     * @param string|\Revenexx\Omitted|null $updatedBy
+     * @param PageUpdateRequestSite|\Revenexx\Omitted|null $site
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesUpdate(string $id, ?array $actor = null, ?array $analyzeIgnored = null, ?string $bundle = null, ?string $createdAt = null, ?string $createdBy = null, ?string $deletedAt = null, ?array $hostOptions = null, ?string $idBody = null, ?array $meta = null, ?string $publishedRevisionId = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $route = null, ?string $searchText = null, ?string $slug = null, ?string $sourceLanguage = null, ?PageStatus $status = null, ?string $tenantId = null, ?string $title = null, ?string $updatedAt = null, ?string $updatedBy = null, ?Site $site = null, ?string $idempotencyKey = null): array
+    public function pagesUpdate(string $id, ?array $actor = null, array|\Revenexx\Omitted|null $analyzeIgnored = \Revenexx\Omitted::Value, ?string $bundle = null, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $createdBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $hostOptions = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idBody = \Revenexx\Omitted::Value, ?array $meta = null, string|\Revenexx\Omitted|null $publishedRevisionId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $route = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $searchText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $slug = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceLanguage = \Revenexx\Omitted::Value, ?PageStatus $status = null, string|\Revenexx\Omitted|null $tenantId = \Revenexx\Omitted::Value, ?string $title = null, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $updatedBy = \Revenexx\Omitted::Value, PageUpdateRequestSite|\Revenexx\Omitted|null $site = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1000,43 +1027,72 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['analyze_ignored'] = $analyzeIgnored;
-
+        if ($analyzeIgnored !== \Revenexx\Omitted::Value) {
+            $apiParams['analyze_ignored'] = $analyzeIgnored;
+        }
         if (!is_null($bundle)) {
             $apiParams['bundle'] = $bundle;
         }
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['created_by'] = $createdBy;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['host_options'] = $hostOptions;
-        $apiParams['id'] = $idBody;
-
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($createdBy !== \Revenexx\Omitted::Value) {
+            $apiParams['created_by'] = $createdBy;
+        }
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($hostOptions !== \Revenexx\Omitted::Value) {
+            $apiParams['host_options'] = $hostOptions;
+        }
+        if ($idBody !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $idBody;
+        }
         if (!is_null($meta)) {
             $apiParams['meta'] = $meta;
         }
-        $apiParams['published_revision_id'] = $publishedRevisionId;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['route'] = $route;
-        $apiParams['search_text'] = $searchText;
-        $apiParams['site'] = $site;
-        $apiParams['slug'] = $slug;
-        $apiParams['source_language'] = $sourceLanguage;
-
+        if ($publishedRevisionId !== \Revenexx\Omitted::Value) {
+            $apiParams['published_revision_id'] = $publishedRevisionId;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($route !== \Revenexx\Omitted::Value) {
+            $apiParams['route'] = $route;
+        }
+        if ($searchText !== \Revenexx\Omitted::Value) {
+            $apiParams['search_text'] = $searchText;
+        }
+        if ($site !== \Revenexx\Omitted::Value) {
+            $apiParams['site'] = $site;
+        }
+        if ($slug !== \Revenexx\Omitted::Value) {
+            $apiParams['slug'] = $slug;
+        }
+        if ($sourceLanguage !== \Revenexx\Omitted::Value) {
+            $apiParams['source_language'] = $sourceLanguage;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['tenant_id'] = $tenantId;
-
+        if ($tenantId !== \Revenexx\Omitted::Value) {
+            $apiParams['tenant_id'] = $tenantId;
+        }
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-        $apiParams['updated_at'] = $updatedAt;
-        $apiParams['updated_by'] = $updatedBy;
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
+        if ($updatedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_by'] = $updatedBy;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1073,13 +1129,13 @@ class Pages extends Service
      *
      * @param string $id
      * @param ?array $actor
-     * @param ?string $slug
+     * @param string|\Revenexx\Omitted|null $slug
      * @param ?string $title
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesDuplicate(string $id, ?array $actor = null, ?string $slug = null, ?string $title = null, ?string $idempotencyKey = null): array
+    public function pagesDuplicate(string $id, ?array $actor = null, string|\Revenexx\Omitted|null $slug = \Revenexx\Omitted::Value, ?string $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1090,12 +1146,12 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['slug'] = $slug;
-
+        if ($slug !== \Revenexx\Omitted::Value) {
+            $apiParams['slug'] = $slug;
+        }
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
@@ -1146,7 +1202,6 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
@@ -1348,7 +1403,7 @@ class Pages extends Service
      *
      * @param string $label
      * @param ?array $actor
-     * @param ?string $campaignRef
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?array $metadata
      * @param ?array $popup
      * @param ?array $tree
@@ -1356,7 +1411,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPopupsCreate(string $label, ?array $actor = null, ?string $campaignRef = null, ?array $metadata = null, ?array $popup = null, ?array $tree = null, ?string $idempotencyKey = null): array
+    public function pagesPopupsCreate(string $label, ?array $actor = null, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?array $metadata = null, ?array $popup = null, ?array $tree = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1367,21 +1422,19 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['campaign_ref'] = $campaignRef;
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         $apiParams['label'] = $label;
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($popup)) {
             $apiParams['popup'] = $popup;
         }
-
         if (!is_null($tree)) {
             $apiParams['tree'] = $tree;
         }
@@ -1414,7 +1467,7 @@ class Pages extends Service
      *
      * @param string $id
      * @param ?array $actor
-     * @param ?string $campaignRef
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?string $label
      * @param ?array $metadata
      * @param ?array $popup
@@ -1423,7 +1476,7 @@ class Pages extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function pagesPopupsUpdate(string $id, ?array $actor = null, ?string $campaignRef = null, ?string $label = null, ?array $metadata = null, ?array $popup = null, ?array $tree = null, ?string $idempotencyKey = null): array
+    public function pagesPopupsUpdate(string $id, ?array $actor = null, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?string $label = null, ?array $metadata = null, ?array $popup = null, ?array $tree = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1434,24 +1487,21 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($popup)) {
             $apiParams['popup'] = $popup;
         }
-
         if (!is_null($tree)) {
             $apiParams['tree'] = $tree;
         }
@@ -1495,17 +1545,17 @@ class Pages extends Service
      * that activates with invisible pages looks broken.
      *
      * @param ?array $actor
-     * @param ?array $library
-     * @param ?array $menus
-     * @param ?PagesSeedMode $mode
-     * @param ?array $pages
-     * @param ?array $settings
-     * @param ?PageSite $site
+     * @param array|\Revenexx\Omitted|null $library
+     * @param array|\Revenexx\Omitted|null $menus
+     * @param ?SeedRequestMode $mode
+     * @param array|\Revenexx\Omitted|null $pages
+     * @param array|\Revenexx\Omitted|null $settings
+     * @param PageSite|\Revenexx\Omitted|null $site
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesSeed(?array $actor = null, ?array $library = null, ?array $menus = null, ?PagesSeedMode $mode = null, ?array $pages = null, ?array $settings = null, ?PageSite $site = null, ?string $idempotencyKey = null): array
+    public function pagesSeed(?array $actor = null, array|\Revenexx\Omitted|null $library = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $menus = \Revenexx\Omitted::Value, ?SeedRequestMode $mode = null, array|\Revenexx\Omitted|null $pages = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $settings = \Revenexx\Omitted::Value, PageSite|\Revenexx\Omitted|null $site = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1516,19 +1566,27 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['library'] = $library;
-        $apiParams['menus'] = $menus;
-
+        if ($library !== \Revenexx\Omitted::Value) {
+            $apiParams['library'] = $library;
+        }
+        if ($menus !== \Revenexx\Omitted::Value) {
+            $apiParams['menus'] = $menus;
+        }
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
-        $apiParams['pages'] = $pages;
-        $apiParams['settings'] = $settings;
-        $apiParams['site'] = $site;
+        if ($pages !== \Revenexx\Omitted::Value) {
+            $apiParams['pages'] = $pages;
+        }
+        if ($settings !== \Revenexx\Omitted::Value) {
+            $apiParams['settings'] = $settings;
+        }
+        if ($site !== \Revenexx\Omitted::Value) {
+            $apiParams['site'] = $site;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1716,7 +1774,6 @@ class Pages extends Service
         }
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
@@ -1872,7 +1929,6 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
@@ -2089,18 +2145,18 @@ class Pages extends Service
      *
      * @param string $id
      * @param ?array $actor
-     * @param ?string $description
-     * @param ?string $fieldName
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $fieldName
      * @param ?bool $isDefault
-     * @param ?bool $isPageDefault
+     * @param bool|\Revenexx\Omitted|null $isPageDefault
      * @param ?string $label
-     * @param ?string $pageBundle
+     * @param string|\Revenexx\Omitted|null $pageBundle
      * @param ?array $tree
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesTemplatesPatch(string $id, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?bool $isPageDefault = null, ?string $label = null, ?string $pageBundle = null, ?array $tree = null, ?string $idempotencyKey = null): array
+    public function pagesTemplatesPatch(string $id, ?array $actor = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fieldName = \Revenexx\Omitted::Value, ?bool $isDefault = null, bool|\Revenexx\Omitted|null $isPageDefault = \Revenexx\Omitted::Value, ?string $label = null, string|\Revenexx\Omitted|null $pageBundle = \Revenexx\Omitted::Value, ?array $tree = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2111,23 +2167,27 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['description'] = $description;
-        $apiParams['field_name'] = $fieldName;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($fieldName !== \Revenexx\Omitted::Value) {
+            $apiParams['field_name'] = $fieldName;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['is_page_default'] = $isPageDefault;
-
+        if ($isPageDefault !== \Revenexx\Omitted::Value) {
+            $apiParams['is_page_default'] = $isPageDefault;
+        }
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-        $apiParams['page_bundle'] = $pageBundle;
-
+        if ($pageBundle !== \Revenexx\Omitted::Value) {
+            $apiParams['page_bundle'] = $pageBundle;
+        }
         if (!is_null($tree)) {
             $apiParams['tree'] = $tree;
         }
@@ -2167,18 +2227,18 @@ class Pages extends Service
      *
      * @param string $id
      * @param ?array $actor
-     * @param ?string $description
-     * @param ?string $fieldName
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $fieldName
      * @param ?bool $isDefault
-     * @param ?bool $isPageDefault
+     * @param bool|\Revenexx\Omitted|null $isPageDefault
      * @param ?string $label
-     * @param ?string $pageBundle
+     * @param string|\Revenexx\Omitted|null $pageBundle
      * @param ?array $tree
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesTemplatesUpdate(string $id, ?array $actor = null, ?string $description = null, ?string $fieldName = null, ?bool $isDefault = null, ?bool $isPageDefault = null, ?string $label = null, ?string $pageBundle = null, ?array $tree = null, ?string $idempotencyKey = null): array
+    public function pagesTemplatesUpdate(string $id, ?array $actor = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $fieldName = \Revenexx\Omitted::Value, ?bool $isDefault = null, bool|\Revenexx\Omitted|null $isPageDefault = \Revenexx\Omitted::Value, ?string $label = null, string|\Revenexx\Omitted|null $pageBundle = \Revenexx\Omitted::Value, ?array $tree = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2189,23 +2249,27 @@ class Pages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['description'] = $description;
-        $apiParams['field_name'] = $fieldName;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($fieldName !== \Revenexx\Omitted::Value) {
+            $apiParams['field_name'] = $fieldName;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['is_page_default'] = $isPageDefault;
-
+        if ($isPageDefault !== \Revenexx\Omitted::Value) {
+            $apiParams['is_page_default'] = $isPageDefault;
+        }
         if (!is_null($label)) {
             $apiParams['label'] = $label;
         }
-        $apiParams['page_bundle'] = $pageBundle;
-
+        if ($pageBundle !== \Revenexx\Omitted::Value) {
+            $apiParams['page_bundle'] = $pageBundle;
+        }
         if (!is_null($tree)) {
             $apiParams['tree'] = $tree;
         }

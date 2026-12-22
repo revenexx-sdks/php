@@ -244,7 +244,7 @@ Count the tenant's missed firings
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsListDeadLettersStatus;
+use Revenexx\Enums\IntegrationsGetDeadLettersSummaryStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -255,7 +255,7 @@ $client = (new Client())
 $integrations = new Integrations($client);
 
 $result = $integrations->integrationsGetDeadLettersSummary(
-    status: [IntegrationsListDeadLettersStatus::PENDING()], // optional
+    status: [IntegrationsGetDeadLettersSummaryStatus::PENDING()], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
@@ -317,7 +317,7 @@ List nodes
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\Fields;
+use Revenexx\Enums\IntegrationsListNodesFields;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -330,7 +330,7 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsListNodes(
     namespace: '', // optional
     fields: '', // optional
-    fieldsBody: Fields::SUMMARY() // optional
+    fieldsBody: IntegrationsListNodesFields::SUMMARY() // optional
 );```
 
 ## integrations-list-node-versions
@@ -434,7 +434,7 @@ Create integration
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\IntegrationsCreatePackageVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -455,7 +455,7 @@ $result = $integrations->integrationsCreatePackage(
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: IntegrationsCreatePackageVcsTriggerMode::PUSH() // optional
 );```
 
 ## integrations-delete-package
@@ -511,7 +511,7 @@ Update integration
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\IntegrationsUpdatePackageVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -532,7 +532,7 @@ $result = $integrations->integrationsUpdatePackage(
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: IntegrationsUpdatePackageVcsTriggerMode::PUSH() // optional
 );```
 
 ## integrations-list-package-deployments
@@ -570,7 +570,7 @@ Create deployment
 use Revenexx\Client;
 use Revenexx\InputFile;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\IntegrationsCreatePackageDeploymentReleaseMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -584,7 +584,7 @@ $result = $integrations->integrationsCreatePackageDeployment(
     packageId: '',
     code: InputFile::withPath('file.png'),
     activate: true, // optional
-    releaseMode: ReleaseMode::DEPLOY() // optional
+    releaseMode: IntegrationsCreatePackageDeploymentReleaseMode::DEPLOY() // optional
 );```
 
 ## integrations-create-package-vcs-deployment
@@ -596,7 +596,7 @@ Create VCS deployment
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
+use Revenexx\Enums\IntegrationsCreatePackageVcsDeploymentType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -609,7 +609,7 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsCreatePackageVcsDeployment(
     packageId: '',
     reference: '',
-    type: CubesCreateVcsDeploymentType::BRANCH(),
+    type: IntegrationsCreatePackageVcsDeploymentType::BRANCH(),
     activate: true // optional
 );```
 
@@ -715,10 +715,10 @@ List the tenant's runs
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsListTenantRunsStatus;
-use Revenexx\Enums\TriggerType;
-use Revenexx\Enums\Sort;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\IntegrationsStatus;
+use Revenexx\Enums\IntegrationsTriggerType;
+use Revenexx\Enums\IntegrationsSort;
+use Revenexx\Enums\IntegrationsDirection;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -729,16 +729,16 @@ $client = (new Client())
 $integrations = new Integrations($client);
 
 $result = $integrations->integrationsListTenantRuns(
-    status: [IntegrationsListTenantRunsStatus::PENDING()], // optional
+    status: [IntegrationsStatus::PENDING()], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
     page: 1, // optional
     perPage: 1, // optional
-    triggerType: TriggerType::MANUAL(), // optional
+    triggerType: IntegrationsTriggerType::MANUAL(), // optional
     search: '', // optional
-    sort: Sort::CREATEDAT(), // optional
-    direction: Direction::ASC() // optional
+    sort: IntegrationsSort::CREATEDAT(), // optional
+    direction: IntegrationsDirection::ASC() // optional
 );```
 
 ## integrations-list-latest-runs
@@ -771,10 +771,10 @@ Count the tenant's runs
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsListTenantRunsStatus;
-use Revenexx\Enums\TriggerType;
-use Revenexx\Enums\Sort;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\IntegrationsStatus;
+use Revenexx\Enums\IntegrationsTriggerType;
+use Revenexx\Enums\IntegrationsSort;
+use Revenexx\Enums\IntegrationsDirection;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -785,16 +785,16 @@ $client = (new Client())
 $integrations = new Integrations($client);
 
 $result = $integrations->integrationsGetRunsSummary(
-    status: [IntegrationsListTenantRunsStatus::PENDING()], // optional
+    status: [IntegrationsStatus::PENDING()], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional
     page: 1, // optional
     perPage: 1, // optional
-    triggerType: TriggerType::MANUAL(), // optional
+    triggerType: IntegrationsTriggerType::MANUAL(), // optional
     search: '', // optional
-    sort: Sort::CREATEDAT(), // optional
-    direction: Direction::ASC() // optional
+    sort: IntegrationsSort::CREATEDAT(), // optional
+    direction: IntegrationsDirection::ASC() // optional
 );```
 
 ## integrations-list-schedules
@@ -919,7 +919,7 @@ List templates
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IncludeEnum;
+use Revenexx\Enums\IntegrationsListTemplatesInclude;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -932,7 +932,7 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsListTemplates(
     include: '', // optional
     slugs: '', // optional
-    includeBody: IncludeEnum::DEFINITION(), // optional
+    includeBody: IntegrationsListTemplatesInclude::DEFINITION(), // optional
     slugsBody: '' // optional
 );```
 
@@ -1034,8 +1034,8 @@ Create a workflow
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\BlobDefinitionVersion;
-use Revenexx\Enums\ExecutionMode;
+use Revenexx\Enums\IntegrationsCreateWorkflowBlobDefinitionVersion;
+use Revenexx\Enums\IntegrationsCreateWorkflowExecutionMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1046,12 +1046,12 @@ $client = (new Client())
 $integrations = new Integrations($client);
 
 $result = $integrations->integrationsCreateWorkflow(
-    blobDefinitionVersion: BlobDefinitionVersion::V0DRAFT(),
+    blobDefinitionVersion: IntegrationsCreateWorkflowBlobDefinitionVersion::V0DRAFT(),
     name: '',
     active: true, // optional
     blob: [], // optional
     description: '', // optional
-    executionMode: ExecutionMode::ASYNCONLY(), // optional
+    executionMode: IntegrationsCreateWorkflowExecutionMode::ASYNCONLY(), // optional
     triggers: [] // optional
 );```
 
@@ -1108,8 +1108,8 @@ Replace a workflow
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\BlobDefinitionVersion;
-use Revenexx\Enums\ExecutionMode;
+use Revenexx\Enums\IntegrationsUpdateWorkflowBlobDefinitionVersion;
+use Revenexx\Enums\IntegrationsUpdateWorkflowExecutionMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1122,8 +1122,8 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsUpdateWorkflow(
     id: '',
     active: true,
-    blobDefinitionVersion: BlobDefinitionVersion::V0DRAFT(),
-    executionMode: ExecutionMode::ASYNCONLY(),
+    blobDefinitionVersion: IntegrationsUpdateWorkflowBlobDefinitionVersion::V0DRAFT(),
+    executionMode: IntegrationsUpdateWorkflowExecutionMode::ASYNCONLY(),
     name: '',
     blob: [], // optional
     description: '', // optional
@@ -1163,10 +1163,10 @@ List runs for a workflow
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsListTenantRunsStatus;
-use Revenexx\Enums\TriggerType;
-use Revenexx\Enums\Sort;
-use Revenexx\Enums\Direction;
+use Revenexx\Enums\IntegrationsStatus;
+use Revenexx\Enums\IntegrationsTriggerType;
+use Revenexx\Enums\IntegrationsSort;
+use Revenexx\Enums\IntegrationsDirection;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1180,10 +1180,10 @@ $result = $integrations->integrationsListRuns(
     workflowId: '',
     page: 1, // optional
     perPage: 1, // optional
-    status: [IntegrationsListTenantRunsStatus::PENDING()], // optional
-    triggerType: TriggerType::MANUAL(), // optional
-    sort: Sort::CREATEDAT(), // optional
-    direction: Direction::ASC(), // optional
+    status: [IntegrationsStatus::PENDING()], // optional
+    triggerType: IntegrationsTriggerType::MANUAL(), // optional
+    sort: IntegrationsSort::CREATEDAT(), // optional
+    direction: IntegrationsDirection::ASC(), // optional
     workflowIdQuery: '', // optional
     since: '', // optional
     until: '', // optional
@@ -1389,7 +1389,7 @@ Get the per-node steps of a workflow run
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IncludePayloads;
+use Revenexx\Enums\IntegrationsListRunStepsIncludePayloads;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1402,7 +1402,7 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsListRunSteps(
     workflowId: '',
     runId: '',
-    includePayloads: IncludePayloads::TRUE() // optional
+    includePayloads: IntegrationsListRunStepsIncludePayloads::TRUE() // optional
 );```
 
 ## integrations-terminate-run
@@ -1535,7 +1535,7 @@ Update a trigger
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsCreateTriggerType;
+use Revenexx\Enums\IntegrationsUpdateTriggerType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1549,7 +1549,7 @@ $result = $integrations->integrationsUpdateTrigger(
     workflowId: '',
     triggerId: '',
     active: true,
-    type: IntegrationsCreateTriggerType::MANUAL(),
+    type: IntegrationsUpdateTriggerType::MANUAL(),
     config: [], // optional
     name: '' // optional
 );```

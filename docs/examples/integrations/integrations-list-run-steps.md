@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IncludePayloads;
+use Revenexx\Enums\IntegrationsListRunStepsIncludePayloads;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,5 +16,5 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsListRunSteps(
     workflowId: '',
     runId: '',
-    includePayloads: IncludePayloads::TRUE() // optional
+    includePayloads: IntegrationsListRunStepsIncludePayloads::TRUE() // optional
 );```

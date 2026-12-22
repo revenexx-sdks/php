@@ -7,10 +7,13 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\LoyaltyProgramsCreateKind;
-use Revenexx\Enums\Holder;
-use Revenexx\Enums\Period;
-use Revenexx\Enums\Order;
+use Revenexx\Enums\LoyaltyProgramWriteKind;
+use Revenexx\Enums\LoyaltyProgramWriteHolder;
+use Revenexx\Enums\LoyaltyProgramWritePeriod;
+use Revenexx\Enums\LoyaltyProgramPatchHolder;
+use Revenexx\Enums\LoyaltyProgramPatchKind;
+use Revenexx\Enums\LoyaltyProgramPatchPeriod;
+use Revenexx\Enums\LoyaltyProgramsNearNextTierOrder;
 use Revenexx\Enums\Lang;
 
 class LoyaltyPrograms extends Service
@@ -133,25 +136,25 @@ class LoyaltyPrograms extends Service
     }
 
     /**
-     * @param LoyaltyProgramsCreateKind $kind
+     * @param LoyaltyProgramWriteKind $kind
      * @param mixed $labels
      * @param ?bool $active
      * @param ?bool $autoEnroll
      * @param ?string $code
      * @param ?string $currency
-     * @param ?string $description
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?Holder $holder
+     * @param ?LoyaltyProgramWriteHolder $holder
      * @param ?mixed $metadata
-     * @param ?Period $period
+     * @param ?LoyaltyProgramWritePeriod $period
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyProgramsCreate(LoyaltyProgramsCreateKind $kind, mixed $labels, ?bool $active = null, ?bool $autoEnroll = null, ?string $code = null, ?string $currency = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Holder $holder = null, mixed $metadata = null, ?Period $period = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function loyaltyProgramsCreate(LoyaltyProgramWriteKind $kind, mixed $labels, ?bool $active = null, ?bool $autoEnroll = null, ?string $code = null, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, ?LoyaltyProgramWriteHolder $holder = null, mixed $metadata = null, ?LoyaltyProgramWritePeriod $period = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -162,47 +165,44 @@ class LoyaltyPrograms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($autoEnroll)) {
             $apiParams['auto_enroll'] = $autoEnroll;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($holder)) {
             $apiParams['holder'] = $holder;
         }
         $apiParams['kind'] = $kind;
         $apiParams['labels'] = $labels;
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($period)) {
             $apiParams['period'] = $period;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -395,21 +395,21 @@ class LoyaltyPrograms extends Service
      * @param ?bool $autoEnroll
      * @param ?string $code
      * @param ?string $currency
-     * @param ?string $description
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?Holder $holder
-     * @param ?LoyaltyProgramsCreateKind $kind
+     * @param ?LoyaltyProgramPatchHolder $holder
+     * @param ?LoyaltyProgramPatchKind $kind
      * @param ?mixed $labels
      * @param ?mixed $metadata
-     * @param ?Period $period
+     * @param ?LoyaltyProgramPatchPeriod $period
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyProgramsUpdate(string $id, ?bool $active = null, ?bool $autoEnroll = null, ?string $code = null, ?string $currency = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Holder $holder = null, ?LoyaltyProgramsCreateKind $kind = null, mixed $labels = null, mixed $metadata = null, ?Period $period = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function loyaltyProgramsUpdate(string $id, ?bool $active = null, ?bool $autoEnroll = null, ?string $code = null, ?string $currency = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, ?LoyaltyProgramPatchHolder $holder = null, ?LoyaltyProgramPatchKind $kind = null, mixed $labels = null, mixed $metadata = null, ?LoyaltyProgramPatchPeriod $period = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -420,53 +420,48 @@ class LoyaltyPrograms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($autoEnroll)) {
             $apiParams['auto_enroll'] = $autoEnroll;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($holder)) {
             $apiParams['holder'] = $holder;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($period)) {
             $apiParams['period'] = $period;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -582,11 +577,11 @@ class LoyaltyPrograms extends Service
      * @param ?float $gap
      * @param ?int $limit
      * @param ?int $offset
-     * @param ?Order $order
+     * @param ?LoyaltyProgramsNearNextTierOrder $order
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyProgramsNearNextTier(string $id, ?string $period = null, ?float $gap = null, ?int $limit = null, ?int $offset = null, ?Order $order = null): array
+    public function loyaltyProgramsNearNextTier(string $id, ?string $period = null, ?float $gap = null, ?int $limit = null, ?int $offset = null, ?LoyaltyProgramsNearNextTierOrder $order = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -652,7 +647,6 @@ class LoyaltyPrograms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($period)) {
             $apiParams['period'] = $period;
         }

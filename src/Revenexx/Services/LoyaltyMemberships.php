@@ -6,7 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\LoyaltyMembershipsCreateStatus;
+use Revenexx\Enums\LoyaltyMembershipWriteStatus;
+use Revenexx\Enums\LoyaltyMembershipPatchStatus;
 
 class LoyaltyMemberships extends Service
 {
@@ -121,20 +122,20 @@ class LoyaltyMemberships extends Service
 
     /**
      * @param string $programId
-     * @param ?string $contactId
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $market
+     * @param string|\Revenexx\Omitted|null $market
      * @param ?mixed $metadata
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?LoyaltyMembershipsCreateStatus $status
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param ?LoyaltyMembershipWriteStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyMembershipsCreate(string $programId, ?string $contactId = null, ?string $externalId = null, mixed $externalRefs = null, ?string $market = null, mixed $metadata = null, ?string $organizationId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?LoyaltyMembershipsCreateStatus $status = null, ?string $idempotencyKey = null): array
+    public function loyaltyMembershipsCreate(string $programId, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, string|\Revenexx\Omitted|null $market = \Revenexx\Omitted::Value, mixed $metadata = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?LoyaltyMembershipWriteStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -145,25 +146,31 @@ class LoyaltyMemberships extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['external_id'] = $externalId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-        $apiParams['market'] = $market;
-
+        if ($market !== \Revenexx\Omitted::Value) {
+            $apiParams['market'] = $market;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-        $apiParams['organization_id'] = $organizationId;
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         $apiParams['program_id'] = $programId;
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -309,21 +316,21 @@ class LoyaltyMemberships extends Service
 
     /**
      * @param string $id
-     * @param ?string $contactId
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $market
+     * @param string|\Revenexx\Omitted|null $market
      * @param ?mixed $metadata
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $programId
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?LoyaltyMembershipsCreateStatus $status
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param ?LoyaltyMembershipPatchStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyMembershipsUpdate(string $id, ?string $contactId = null, ?string $externalId = null, mixed $externalRefs = null, ?string $market = null, mixed $metadata = null, ?string $organizationId = null, ?string $programId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?LoyaltyMembershipsCreateStatus $status = null, ?string $idempotencyKey = null): array
+    public function loyaltyMembershipsUpdate(string $id, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, string|\Revenexx\Omitted|null $market = \Revenexx\Omitted::Value, mixed $metadata = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $programId = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?LoyaltyMembershipPatchStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -334,28 +341,33 @@ class LoyaltyMemberships extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['external_id'] = $externalId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-        $apiParams['market'] = $market;
-
+        if ($market !== \Revenexx\Omitted::Value) {
+            $apiParams['market'] = $market;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($programId)) {
             $apiParams['program_id'] = $programId;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -404,7 +416,6 @@ class LoyaltyMemberships extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
@@ -493,7 +504,6 @@ class LoyaltyMemberships extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }

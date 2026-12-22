@@ -5,7 +5,7 @@ use Revenexx\Client;
 use Revenexx\Services\Io;
 use Revenexx\Enums\CreateProfileDirection;
 use Revenexx\Enums\CreateProfileFormat;
-use Revenexx\Enums\ApplyMode;
+use Revenexx\Enums\CreateProfileApplyMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -22,7 +22,7 @@ $result = $io->createProfile(
     format: CreateProfileFormat::CSV(),
     name: '',
     vendor: '',
-    applyMode: ApplyMode::UPSERT(), // optional
+    applyMode: CreateProfileApplyMode::UPSERT(), // optional
     mapping: [], // optional
     markets: [], // optional
     options: [] // optional

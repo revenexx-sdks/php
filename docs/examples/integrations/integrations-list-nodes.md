@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\Fields;
+use Revenexx\Enums\IntegrationsListNodesFields;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,5 +16,5 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsListNodes(
     namespace: '', // optional
     fields: '', // optional
-    fieldsBody: Fields::SUMMARY() // optional
+    fieldsBody: IntegrationsListNodesFields::SUMMARY() // optional
 );```

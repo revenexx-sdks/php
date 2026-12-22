@@ -38,7 +38,6 @@ class Connect extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-
         if (!is_null($scopes)) {
             $apiParams['scopes'] = $scopes;
         }

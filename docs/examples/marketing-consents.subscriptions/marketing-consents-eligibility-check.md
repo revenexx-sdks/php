@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\EligibilityRequestChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,6 +16,6 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 $result = $marketingConsentsSubscriptions->marketingConsentsEligibilityCheck(
     recipients: [],
     subscriptionType: 'newsletter',
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: EligibilityRequestChannel::EMAIL(), // optional
     idempotencyKey: '' // optional
 );```

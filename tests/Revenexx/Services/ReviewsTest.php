@@ -7,8 +7,8 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\ReviewsCreateSource;
-use Revenexx\Enums\ReviewsCreateState;
+use Revenexx\Enums\ReviewWriteSource;
+use Revenexx\Enums\ReviewWriteState;
 
 final class ReviewsTest extends TestCase
 {

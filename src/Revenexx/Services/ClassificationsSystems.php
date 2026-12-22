@@ -102,14 +102,14 @@ class ClassificationsSystems extends Service
      *
      * @param string $system
      * @param ?array $codes
-     * @param ?bool $includeHidden
-     * @param ?array $languages
-     * @param ?string $release
+     * @param bool|\Revenexx\Omitted|null $includeHidden
+     * @param array|\Revenexx\Omitted|null $languages
+     * @param string|\Revenexx\Omitted|null $release
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsSystemsClassesBatch(string $system, ?array $codes = null, ?bool $includeHidden = null, ?array $languages = null, ?string $release = null, ?string $idempotencyKey = null): array
+    public function classificationsSystemsClassesBatch(string $system, ?array $codes = null, bool|\Revenexx\Omitted|null $includeHidden = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $languages = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $release = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{system}'],
@@ -120,13 +120,18 @@ class ClassificationsSystems extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($codes)) {
             $apiParams['codes'] = $codes;
         }
-        $apiParams['include_hidden'] = $includeHidden;
-        $apiParams['languages'] = $languages;
-        $apiParams['release'] = $release;
+        if ($includeHidden !== \Revenexx\Omitted::Value) {
+            $apiParams['include_hidden'] = $includeHidden;
+        }
+        if ($languages !== \Revenexx\Omitted::Value) {
+            $apiParams['languages'] = $languages;
+        }
+        if ($release !== \Revenexx\Omitted::Value) {
+            $apiParams['release'] = $release;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -346,15 +351,15 @@ class ClassificationsSystems extends Service
      * @param string $system
      * @param ?array $classes
      * @param ?array $features
-     * @param ?array $languages
-     * @param ?string $release
+     * @param array|\Revenexx\Omitted|null $languages
+     * @param string|\Revenexx\Omitted|null $release
      * @param ?array $units
      * @param ?array $values
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsSystemsResolve(string $system, ?array $classes = null, ?array $features = null, ?array $languages = null, ?string $release = null, ?array $units = null, ?array $values = null, ?string $idempotencyKey = null): array
+    public function classificationsSystemsResolve(string $system, ?array $classes = null, ?array $features = null, array|\Revenexx\Omitted|null $languages = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $release = \Revenexx\Omitted::Value, ?array $units = null, ?array $values = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{system}'],
@@ -365,21 +370,21 @@ class ClassificationsSystems extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($classes)) {
             $apiParams['classes'] = $classes;
         }
-
         if (!is_null($features)) {
             $apiParams['features'] = $features;
         }
-        $apiParams['languages'] = $languages;
-        $apiParams['release'] = $release;
-
+        if ($languages !== \Revenexx\Omitted::Value) {
+            $apiParams['languages'] = $languages;
+        }
+        if ($release !== \Revenexx\Omitted::Value) {
+            $apiParams['release'] = $release;
+        }
         if (!is_null($units)) {
             $apiParams['units'] = $units;
         }
-
         if (!is_null($values)) {
             $apiParams['values'] = $values;
         }

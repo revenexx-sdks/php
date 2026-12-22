@@ -7,11 +7,15 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\AttributionModel;
-use Revenexx\Enums\GoalMetric;
-use Revenexx\Enums\CampaignsCreateStatus;
-use Revenexx\Enums\AssetApp;
-use Revenexx\Enums\CampaignsPerformanceModel;
+use Revenexx\Enums\CampaignWriteAttributionModel;
+use Revenexx\Enums\CampaignWriteGoalMetric;
+use Revenexx\Enums\CampaignWriteStatus;
+use Revenexx\Enums\CampaignPatchAttributionModel;
+use Revenexx\Enums\CampaignPatchGoalMetric;
+use Revenexx\Enums\CampaignPatchStatus;
+use Revenexx\Enums\CampaignAttachRequestAssetApp;
+use Revenexx\Enums\CampaignDetachRequestAssetApp;
+use Revenexx\Enums\CampaignsModel;
 use Revenexx\Enums\Lang;
 
 final class CampaignsTest extends TestCase

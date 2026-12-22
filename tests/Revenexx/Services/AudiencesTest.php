@@ -7,8 +7,11 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\Kind;
-use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\AudienceWriteKind;
+use Revenexx\Enums\AudienceWriteRuleMatch;
+use Revenexx\Enums\AudiencePatchKind;
+use Revenexx\Enums\AudiencePatchRuleMatch;
+use Revenexx\Enums\AudiencePreviewRequestRuleMatch;
 use Revenexx\Enums\Lang;
 
 final class AudiencesTest extends TestCase

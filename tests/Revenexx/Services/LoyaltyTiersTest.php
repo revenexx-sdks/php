@@ -7,7 +7,8 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\ThresholdKind;
+use Revenexx\Enums\LoyaltyTierWriteThresholdKind;
+use Revenexx\Enums\LoyaltyTierPatchThresholdKind;
 
 final class LoyaltyTiersTest extends TestCase
 {

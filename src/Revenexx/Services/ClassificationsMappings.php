@@ -6,8 +6,11 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ClassificationsHiddenListKind;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsListKind;
+use Revenexx\Enums\ClassificationsMappingsListRelation;
+use Revenexx\Enums\ClassificationsMappingsCreateKind;
+use Revenexx\Enums\ClassificationsMappingsCreateRelation;
+use Revenexx\Enums\ClassificationsMappingsUpdateRelation;
 
 class ClassificationsMappings extends Service
 {
@@ -21,12 +24,12 @@ class ClassificationsMappings extends Service
      * page with limit and offset.
      *
      * @param ?string $id
-     * @param ?ClassificationsHiddenListKind $kind
+     * @param ?ClassificationsMappingsListKind $kind
      * @param ?string $fromSystem
      * @param ?string $fromCode
      * @param ?string $toSystem
      * @param ?string $toCode
-     * @param ?Relation $relation
+     * @param ?ClassificationsMappingsListRelation $relation
      * @param ?string $note
      * @param ?string $createdAt
      * @param ?string $updatedAt
@@ -36,7 +39,7 @@ class ClassificationsMappings extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsMappingsList(?string $id = null, ?ClassificationsHiddenListKind $kind = null, ?string $fromSystem = null, ?string $fromCode = null, ?string $toSystem = null, ?string $toCode = null, ?Relation $relation = null, ?string $note = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function classificationsMappingsList(?string $id = null, ?ClassificationsMappingsListKind $kind = null, ?string $fromSystem = null, ?string $fromCode = null, ?string $toSystem = null, ?string $toCode = null, ?ClassificationsMappingsListRelation $relation = null, ?string $note = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -113,14 +116,14 @@ class ClassificationsMappings extends Service
      * @param string $fromSystem
      * @param string $toCode
      * @param string $toSystem
-     * @param ?ClassificationsHiddenListKind $kind
-     * @param ?string $note
-     * @param ?Relation $relation
+     * @param ?ClassificationsMappingsCreateKind $kind
+     * @param string|\Revenexx\Omitted|null $note
+     * @param ?ClassificationsMappingsCreateRelation $relation
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsMappingsCreate(string $fromCode, string $fromSystem, string $toCode, string $toSystem, ?ClassificationsHiddenListKind $kind = null, ?string $note = null, ?Relation $relation = null, ?string $idempotencyKey = null): array
+    public function classificationsMappingsCreate(string $fromCode, string $fromSystem, string $toCode, string $toSystem, ?ClassificationsMappingsCreateKind $kind = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?ClassificationsMappingsCreateRelation $relation = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -133,12 +136,12 @@ class ClassificationsMappings extends Service
         $apiParams = [];
         $apiParams['from_code'] = $fromCode;
         $apiParams['from_system'] = $fromSystem;
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['note'] = $note;
-
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         if (!is_null($relation)) {
             $apiParams['relation'] = $relation;
         }
@@ -246,13 +249,13 @@ class ClassificationsMappings extends Service
      * Change the relation or the note. Both ends are fixed.
      *
      * @param string $id
-     * @param ?string $note
-     * @param ?Relation $relation
+     * @param string|\Revenexx\Omitted|null $note
+     * @param ?ClassificationsMappingsUpdateRelation $relation
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsMappingsUpdate(string $id, ?string $note = null, ?Relation $relation = null, ?string $idempotencyKey = null): array
+    public function classificationsMappingsUpdate(string $id, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?ClassificationsMappingsUpdateRelation $relation = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -263,8 +266,9 @@ class ClassificationsMappings extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['note'] = $note;
-
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         if (!is_null($relation)) {
             $apiParams['relation'] = $relation;
         }

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsTypes;
-use Revenexx\Enums\Locales;
+use Revenexx\Enums\SetupConsentTextsRequestLocales;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsSetupConsentTexts(
-    locales: [Locales::DE()], // optional
+    locales: [SetupConsentTextsRequestLocales::DE()], // optional
     subscriptionTypeId: '', // optional
     idempotencyKey: '' // optional
 );```

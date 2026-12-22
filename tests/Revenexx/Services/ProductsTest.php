@@ -6,17 +6,16 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ProductsListTrashed;
-use Revenexx\Enums\ProductsListKind;
-use Revenexx\Enums\ProductsListStatus;
+use Revenexx\Enums\ProductsTrashed;
 use Revenexx\Enums\ProductsKind;
+use Revenexx\Enums\ProductsListStatus;
 use Revenexx\Enums\ProductsStatus;
 use Revenexx\Enums\ProductsProductClassificationsListSource;
-use Revenexx\Enums\CheckState;
+use Revenexx\Enums\ProductsProductClassificationsListCheckState;
 use Revenexx\Enums\ProductClassificationsSource;
-use Revenexx\Enums\ApplyState;
-use Revenexx\Enums\ProductsChannelsAssignMode;
-use Revenexx\Enums\ProductsCopyParts;
+use Revenexx\Enums\ProductsTextMappingsListApplyState;
+use Revenexx\Enums\ProductChannelsAssignRequestMode;
+use Revenexx\Enums\ProductCopyRequestParts;
 
 final class ProductsTest extends TestCase
 {

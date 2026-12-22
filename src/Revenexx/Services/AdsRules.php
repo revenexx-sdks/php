@@ -6,8 +6,10 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Event;
-use Revenexx\Enums\ValueSource;
+use Revenexx\Enums\ConversionRuleWriteEvent;
+use Revenexx\Enums\ConversionRuleWriteValueSource;
+use Revenexx\Enums\ConversionRulePatchEvent;
+use Revenexx\Enums\ConversionRulePatchValueSource;
 
 class AdsRules extends Service
 {
@@ -97,19 +99,19 @@ class AdsRules extends Service
 
     /**
      * @param string $adAccountId
-     * @param Event $event
+     * @param ConversionRuleWriteEvent $event
      * @param string $name
      * @param ?bool $active
      * @param ?string $consentPurpose
-     * @param ?string $externalConversionRef
-     * @param ?float $fixedValue
+     * @param string|\Revenexx\Omitted|null $externalConversionRef
+     * @param float|\Revenexx\Omitted|null $fixedValue
      * @param ?mixed $metadata
-     * @param ?ValueSource $valueSource
+     * @param ?ConversionRuleWriteValueSource $valueSource
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsRulesCreate(string $adAccountId, Event $event, string $name, ?bool $active = null, ?string $consentPurpose = null, ?string $externalConversionRef = null, ?float $fixedValue = null, mixed $metadata = null, ?ValueSource $valueSource = null, ?string $idempotencyKey = null): array
+    public function adsRulesCreate(string $adAccountId, ConversionRuleWriteEvent $event, string $name, ?bool $active = null, ?string $consentPurpose = null, string|\Revenexx\Omitted|null $externalConversionRef = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $fixedValue = \Revenexx\Omitted::Value, mixed $metadata = null, ?ConversionRuleWriteValueSource $valueSource = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -120,24 +122,24 @@ class AdsRules extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['ad_account_id'] = $adAccountId;
-
         if (!is_null($consentPurpose)) {
             $apiParams['consent_purpose'] = $consentPurpose;
         }
         $apiParams['event'] = $event;
-        $apiParams['external_conversion_ref'] = $externalConversionRef;
-        $apiParams['fixed_value'] = $fixedValue;
-
+        if ($externalConversionRef !== \Revenexx\Omitted::Value) {
+            $apiParams['external_conversion_ref'] = $externalConversionRef;
+        }
+        if ($fixedValue !== \Revenexx\Omitted::Value) {
+            $apiParams['fixed_value'] = $fixedValue;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($valueSource)) {
             $apiParams['value_source'] = $valueSource;
         }
@@ -240,17 +242,17 @@ class AdsRules extends Service
      * @param ?bool $active
      * @param ?string $adAccountId
      * @param ?string $consentPurpose
-     * @param ?Event $event
-     * @param ?string $externalConversionRef
-     * @param ?float $fixedValue
+     * @param ?ConversionRulePatchEvent $event
+     * @param string|\Revenexx\Omitted|null $externalConversionRef
+     * @param float|\Revenexx\Omitted|null $fixedValue
      * @param ?mixed $metadata
      * @param ?string $name
-     * @param ?ValueSource $valueSource
+     * @param ?ConversionRulePatchValueSource $valueSource
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function adsRulesUpdate(string $id, ?bool $active = null, ?string $adAccountId = null, ?string $consentPurpose = null, ?Event $event = null, ?string $externalConversionRef = null, ?float $fixedValue = null, mixed $metadata = null, ?string $name = null, ?ValueSource $valueSource = null, ?string $idempotencyKey = null): array
+    public function adsRulesUpdate(string $id, ?bool $active = null, ?string $adAccountId = null, ?string $consentPurpose = null, ?ConversionRulePatchEvent $event = null, string|\Revenexx\Omitted|null $externalConversionRef = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $fixedValue = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, ?ConversionRulePatchValueSource $valueSource = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -261,33 +263,30 @@ class AdsRules extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($adAccountId)) {
             $apiParams['ad_account_id'] = $adAccountId;
         }
-
         if (!is_null($consentPurpose)) {
             $apiParams['consent_purpose'] = $consentPurpose;
         }
-
         if (!is_null($event)) {
             $apiParams['event'] = $event;
         }
-        $apiParams['external_conversion_ref'] = $externalConversionRef;
-        $apiParams['fixed_value'] = $fixedValue;
-
+        if ($externalConversionRef !== \Revenexx\Omitted::Value) {
+            $apiParams['external_conversion_ref'] = $externalConversionRef;
+        }
+        if ($fixedValue !== \Revenexx\Omitted::Value) {
+            $apiParams['fixed_value'] = $fixedValue;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($valueSource)) {
             $apiParams['value_source'] = $valueSource;
         }

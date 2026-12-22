@@ -6,10 +6,11 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\Acting;
-use Revenexx\Enums\HelpMyProgressKind;
-use Revenexx\Enums\HelpMyProgressState;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpMyGetActing;
+use Revenexx\Enums\HelpProgressKind;
+use Revenexx\Enums\HelpProgressState;
+use Revenexx\Enums\HelpProgressSurface;
 
 final class HelpMyTest extends TestCase
 {
@@ -67,9 +68,9 @@ final class HelpMyTest extends TestCase
             ->andReturn($data);
 
         $response = $this->helpMy->helpMyProgress(
-            HelpMyProgressKind::WELCOME(),
+            HelpProgressKind::WELCOME(),
             "",
-            HelpMyProgressState::STARTED()
+            HelpProgressState::STARTED()
         );
 
         $this->assertSame($data, $response);

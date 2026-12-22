@@ -9,7 +9,8 @@ use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\VisitsTasksListOrder;
 use Revenexx\Enums\VisitsTasksListState;
 use Revenexx\Enums\VisitsTasksListSource;
-use Revenexx\Enums\VisitsTasksCreateLinkKind;
+use Revenexx\Enums\TaskCreateLinkKind;
+use Revenexx\Enums\TaskUpdateLinkKind;
 
 final class VisitsTasksTest extends TestCase
 {

@@ -231,13 +231,13 @@ class PagesCollaboration extends Service
      * @param string $pageId
      * @param string $body
      * @param ?array $actor
-     * @param ?array $blockUuids
-     * @param ?string $parentUuid
+     * @param array|\Revenexx\Omitted|null $blockUuids
+     * @param string|\Revenexx\Omitted|null $parentUuid
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pagesEditorCommentsCreate(string $pageId, string $body, ?array $actor = null, ?array $blockUuids = null, ?string $parentUuid = null, ?string $idempotencyKey = null): array
+    public function pagesEditorCommentsCreate(string $pageId, string $body, ?array $actor = null, array|\Revenexx\Omitted|null $blockUuids = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $parentUuid = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{page_id}'],
@@ -248,13 +248,16 @@ class PagesCollaboration extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
-        $apiParams['blockUuids'] = $blockUuids;
+        if ($blockUuids !== \Revenexx\Omitted::Value) {
+            $apiParams['blockUuids'] = $blockUuids;
+        }
         $apiParams['body'] = $body;
-        $apiParams['parentUuid'] = $parentUuid;
+        if ($parentUuid !== \Revenexx\Omitted::Value) {
+            $apiParams['parentUuid'] = $parentUuid;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -349,7 +352,6 @@ class PagesCollaboration extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }
@@ -448,7 +450,6 @@ class PagesCollaboration extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($actor)) {
             $apiParams['_actor'] = $actor;
         }

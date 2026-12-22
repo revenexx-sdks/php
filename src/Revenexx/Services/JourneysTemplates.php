@@ -184,13 +184,13 @@ class JourneysTemplates extends Service
 
     /**
      * @param string $code
-     * @param ?string $campaignRef
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?string $name
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function journeysTemplatesCopy(string $code, ?string $campaignRef = null, ?string $name = null, ?string $idempotencyKey = null): array
+    public function journeysTemplatesCopy(string $code, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?string $name = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{code}'],
@@ -201,8 +201,9 @@ class JourneysTemplates extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }

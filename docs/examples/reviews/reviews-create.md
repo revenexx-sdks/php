@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Reviews;
-use Revenexx\Enums\ReviewsCreateSource;
-use Revenexx\Enums\ReviewsCreateState;
+use Revenexx\Enums\ReviewWriteSource;
+use Revenexx\Enums\ReviewWriteState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -29,10 +29,10 @@ $result = $reviews->reviewsCreate(
     productName: '', // optional
     publishedAt: '2026-01-01T12:00:00Z', // optional
     sku: '', // optional
-    source: ReviewsCreateSource::ADMIN(), // optional
+    source: ReviewWriteSource::ADMIN(), // optional
     sourceData: [], // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    state: ReviewsCreateState::PENDING(), // optional
+    state: ReviewWriteState::PENDING(), // optional
     title: '', // optional
     idempotencyKey: '' // optional
 );```

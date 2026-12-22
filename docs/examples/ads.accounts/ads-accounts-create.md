@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AdsAccounts;
-use Revenexx\Enums\Platform;
+use Revenexx\Enums\AdAccountWritePlatform;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $adsAccounts = new AdsAccounts($client);
 $result = $adsAccounts->adsAccountsCreate(
     externalAccountId: '',
     name: '',
-    platform: Platform::META(),
+    platform: AdAccountWritePlatform::META(),
     clicksTotal: 1, // optional
     connectionRef: '', // optional
     conversionValueTotal: 9.99, // optional

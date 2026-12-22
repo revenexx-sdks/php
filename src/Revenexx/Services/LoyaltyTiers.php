@@ -7,7 +7,8 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\ThresholdKind;
+use Revenexx\Enums\LoyaltyTierWriteThresholdKind;
+use Revenexx\Enums\LoyaltyTierPatchThresholdKind;
 
 class LoyaltyTiers extends Service
 {
@@ -118,21 +119,21 @@ class LoyaltyTiers extends Service
      * @param ?bool $active
      * @param ?float $bonusPercent
      * @param ?string $code
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $metadata
      * @param ?mixed $perks
      * @param ?float $pointsMultiplier
      * @param ?int $position
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?ThresholdKind $thresholdKind
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param ?LoyaltyTierWriteThresholdKind $thresholdKind
      * @param ?float $thresholdValue
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersCreate(mixed $labels, string $programId, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null, ?string $idempotencyKey = null): array
+    public function loyaltyTiersCreate(mixed $labels, string $programId, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?LoyaltyTierWriteThresholdKind $thresholdKind = null, ?float $thresholdValue = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -143,51 +144,44 @@ class LoyaltyTiers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($bonusPercent)) {
             $apiParams['bonus_percent'] = $bonusPercent;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['external_id'] = $externalId;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
         $apiParams['labels'] = $labels;
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($perks)) {
             $apiParams['perks'] = $perks;
         }
-
         if (!is_null($pointsMultiplier)) {
             $apiParams['points_multiplier'] = $pointsMultiplier;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['program_id'] = $programId;
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($thresholdKind)) {
             $apiParams['threshold_kind'] = $thresholdKind;
         }
-
         if (!is_null($thresholdValue)) {
             $apiParams['threshold_value'] = $thresholdValue;
         }
@@ -381,7 +375,7 @@ class LoyaltyTiers extends Service
      * @param ?bool $active
      * @param ?float $bonusPercent
      * @param ?string $code
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $labels
      * @param ?mixed $metadata
@@ -390,14 +384,14 @@ class LoyaltyTiers extends Service
      * @param ?int $position
      * @param ?string $programId
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?ThresholdKind $thresholdKind
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param ?LoyaltyTierPatchThresholdKind $thresholdKind
      * @param ?float $thresholdValue
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyTiersUpdate(string $id, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, ?string $programId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?ThresholdKind $thresholdKind = null, ?float $thresholdValue = null, ?string $idempotencyKey = null): array
+    public function loyaltyTiersUpdate(string $id, ?bool $active = null, ?float $bonusPercent = null, ?string $code = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, mixed $perks = null, ?float $pointsMultiplier = null, ?int $position = null, ?string $programId = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?LoyaltyTierPatchThresholdKind $thresholdKind = null, ?float $thresholdValue = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -408,57 +402,48 @@ class LoyaltyTiers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($bonusPercent)) {
             $apiParams['bonus_percent'] = $bonusPercent;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['external_id'] = $externalId;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($perks)) {
             $apiParams['perks'] = $perks;
         }
-
         if (!is_null($pointsMultiplier)) {
             $apiParams['points_multiplier'] = $pointsMultiplier;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($programId)) {
             $apiParams['program_id'] = $programId;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($thresholdKind)) {
             $apiParams['threshold_kind'] = $thresholdKind;
         }
-
         if (!is_null($thresholdValue)) {
             $apiParams['threshold_value'] = $thresholdValue;
         }

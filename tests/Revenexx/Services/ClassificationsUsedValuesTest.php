@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\ClassificationsSystemsOptionsKind;
+use Revenexx\Enums\ClassificationsUsedValuesListKind;
 use Revenexx\Enums\ClassificationsUsedValuesListOrigin;
 
 final class ClassificationsUsedValuesTest extends TestCase

@@ -6,8 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Priority;
-use Revenexx\Enums\Purpose;
+use Revenexx\Enums\MessageWritePriority;
+use Revenexx\Enums\MessageWritePurpose;
 
 class NewsMessages extends Service
 {
@@ -25,25 +25,25 @@ class NewsMessages extends Service
      * @param array $audience
      * @param string $title
      * @param ?array $attachments
-     * @param ?string $body
-     * @param ?string $imageUrl
-     * @param ?string $locale
+     * @param string|\Revenexx\Omitted|null $body
+     * @param string|\Revenexx\Omitted|null $imageUrl
+     * @param string|\Revenexx\Omitted|null $locale
      * @param ?bool $notifyEmail
      * @param ?bool $notifyPush
-     * @param ?string $pinnedUntil
-     * @param ?Priority $priority
+     * @param string|\Revenexx\Omitted|null $pinnedUntil
+     * @param ?MessageWritePriority $priority
      * @param ?array $productIds
-     * @param ?string $publishAt
-     * @param ?Purpose $purpose
+     * @param string|\Revenexx\Omitted|null $publishAt
+     * @param ?MessageWritePurpose $purpose
      * @param ?bool $requiresAck
-     * @param ?array $translations
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param array|\Revenexx\Omitted|null $translations
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function newsMessagesSend(array $audience, string $title, ?array $attachments = null, ?string $body = null, ?string $imageUrl = null, ?string $locale = null, ?bool $notifyEmail = null, ?bool $notifyPush = null, ?string $pinnedUntil = null, ?Priority $priority = null, ?array $productIds = null, ?string $publishAt = null, ?Purpose $purpose = null, ?bool $requiresAck = null, ?array $translations = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function newsMessagesSend(array $audience, string $title, ?array $attachments = null, string|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $imageUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, ?bool $notifyEmail = null, ?bool $notifyPush = null, string|\Revenexx\Omitted|null $pinnedUntil = \Revenexx\Omitted::Value, ?MessageWritePriority $priority = null, ?array $productIds = null, string|\Revenexx\Omitted|null $publishAt = \Revenexx\Omitted::Value, ?MessageWritePurpose $purpose = null, ?bool $requiresAck = null, array|\Revenexx\Omitted|null $translations = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -54,44 +54,53 @@ class NewsMessages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($attachments)) {
             $apiParams['attachments'] = $attachments;
         }
         $apiParams['audience'] = $audience;
-        $apiParams['body'] = $body;
-        $apiParams['image_url'] = $imageUrl;
-        $apiParams['locale'] = $locale;
-
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
+        if ($imageUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['image_url'] = $imageUrl;
+        }
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
         if (!is_null($notifyEmail)) {
             $apiParams['notify_email'] = $notifyEmail;
         }
-
         if (!is_null($notifyPush)) {
             $apiParams['notify_push'] = $notifyPush;
         }
-        $apiParams['pinned_until'] = $pinnedUntil;
-
+        if ($pinnedUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['pinned_until'] = $pinnedUntil;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-        $apiParams['publish_at'] = $publishAt;
-
+        if ($publishAt !== \Revenexx\Omitted::Value) {
+            $apiParams['publish_at'] = $publishAt;
+        }
         if (!is_null($purpose)) {
             $apiParams['purpose'] = $purpose;
         }
-
         if (!is_null($requiresAck)) {
             $apiParams['requires_ack'] = $requiresAck;
         }
         $apiParams['title'] = $title;
-        $apiParams['translations'] = $translations;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($translations !== \Revenexx\Omitted::Value) {
+            $apiParams['translations'] = $translations;
+        }
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

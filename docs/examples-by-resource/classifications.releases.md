@@ -119,7 +119,7 @@ Compare two releases of a standard, with the tenant's products per class
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsReleases;
 use Revenexx\Enums\ClassificationsReleasesCompareKind;
-use Revenexx\Enums\Change;
+use Revenexx\Enums\ClassificationsReleasesCompareChange;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -134,7 +134,7 @@ $result = $classificationsReleases->classificationsReleasesCompare(
     from: '9.0', // optional
     to: '10.0', // optional
     kind: ClassificationsReleasesCompareKind::CLASSES(), // optional
-    change: Change::NEW(), // optional
+    change: ClassificationsReleasesCompareChange::NEW(), // optional
     q: '', // optional
     lang: '', // optional
     page: 1, // optional

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Prices;
-use Revenexx\Enums\Lang;
+use Revenexx\Enums\PriceCheckRequestLang;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,7 +18,7 @@ $result = $prices->pricesCheck(
     channelId: '', // optional
     contactId: '', // optional
     currency: 'EUR', // optional
-    lang: Lang::DE(), // optional
+    lang: PriceCheckRequestLang::DE(), // optional
     market: 'de', // optional
     organizationId: '', // optional
     productId: '', // optional

@@ -75,7 +75,6 @@ class DocumentsCatalogs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
@@ -167,15 +166,12 @@ class DocumentsCatalogs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($patterns)) {
             $apiParams['patterns'] = $patterns;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
@@ -278,21 +274,21 @@ class DocumentsCatalogs extends Service
      * @param string $title
      * @param ?CatalogAccess $access
      * @param ?bool $active
-     * @param ?array $customerGroups
-     * @param ?string $description
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $customerGroups
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $position
-     * @param ?string $printOrderSku
-     * @param ?string $profileId
-     * @param ?string $section
+     * @param string|\Revenexx\Omitted|null $printOrderSku
+     * @param string|\Revenexx\Omitted|null $profileId
+     * @param string|\Revenexx\Omitted|null $section
      * @param ?string $slug
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsCatalogsCreate(string $title, ?CatalogAccess $access = null, ?bool $active = null, ?array $customerGroups = null, ?string $description = null, ?array $metadata = null, ?int $position = null, ?string $printOrderSku = null, ?string $profileId = null, ?string $section = null, ?string $slug = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function documentsCatalogsCreate(string $title, ?CatalogAccess $access = null, ?bool $active = null, array|\Revenexx\Omitted|null $customerGroups = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $printOrderSku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $profileId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $section = \Revenexx\Omitted::Value, ?string $slug = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -303,31 +299,43 @@ class DocumentsCatalogs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($access)) {
             $apiParams['access'] = $access;
         }
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['customer_groups'] = $customerGroups;
-        $apiParams['description'] = $description;
-        $apiParams['metadata'] = $metadata;
-
+        if ($customerGroups !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_groups'] = $customerGroups;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['print_order_sku'] = $printOrderSku;
-        $apiParams['profile_id'] = $profileId;
-        $apiParams['section'] = $section;
-
+        if ($printOrderSku !== \Revenexx\Omitted::Value) {
+            $apiParams['print_order_sku'] = $printOrderSku;
+        }
+        if ($profileId !== \Revenexx\Omitted::Value) {
+            $apiParams['profile_id'] = $profileId;
+        }
+        if ($section !== \Revenexx\Omitted::Value) {
+            $apiParams['section'] = $section;
+        }
         if (!is_null($slug)) {
             $apiParams['slug'] = $slug;
         }
         $apiParams['title'] = $title;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -582,22 +590,22 @@ class DocumentsCatalogs extends Service
      * @param string $id
      * @param ?CatalogAccess $access
      * @param ?bool $active
-     * @param ?array $customerGroups
-     * @param ?string $description
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $customerGroups
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $position
-     * @param ?string $printOrderSku
-     * @param ?string $profileId
-     * @param ?string $section
+     * @param string|\Revenexx\Omitted|null $printOrderSku
+     * @param string|\Revenexx\Omitted|null $profileId
+     * @param string|\Revenexx\Omitted|null $section
      * @param ?string $slug
      * @param ?string $title
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsCatalogsUpdate(string $id, ?CatalogAccess $access = null, ?bool $active = null, ?array $customerGroups = null, ?string $description = null, ?array $metadata = null, ?int $position = null, ?string $printOrderSku = null, ?string $profileId = null, ?string $section = null, ?string $slug = null, ?string $title = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function documentsCatalogsUpdate(string $id, ?CatalogAccess $access = null, ?bool $active = null, array|\Revenexx\Omitted|null $customerGroups = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $printOrderSku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $profileId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $section = \Revenexx\Omitted::Value, ?string $slug = null, ?string $title = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -608,34 +616,45 @@ class DocumentsCatalogs extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($access)) {
             $apiParams['access'] = $access;
         }
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['customer_groups'] = $customerGroups;
-        $apiParams['description'] = $description;
-        $apiParams['metadata'] = $metadata;
-
+        if ($customerGroups !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_groups'] = $customerGroups;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['print_order_sku'] = $printOrderSku;
-        $apiParams['profile_id'] = $profileId;
-        $apiParams['section'] = $section;
-
+        if ($printOrderSku !== \Revenexx\Omitted::Value) {
+            $apiParams['print_order_sku'] = $printOrderSku;
+        }
+        if ($profileId !== \Revenexx\Omitted::Value) {
+            $apiParams['profile_id'] = $profileId;
+        }
+        if ($section !== \Revenexx\Omitted::Value) {
+            $apiParams['section'] = $section;
+        }
         if (!is_null($slug)) {
             $apiParams['slug'] = $slug;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -691,7 +710,6 @@ class DocumentsCatalogs extends Service
         }
 
         $apiParams = [];
-
         if (!is_null($versionId)) {
             $apiParams['version_id'] = $versionId;
         }

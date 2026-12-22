@@ -55,7 +55,7 @@ Read the return on ad spend of a campaign
 
 use Revenexx\Client;
 use Revenexx\Services\AdsSpend;
-use Revenexx\Enums\Model;
+use Revenexx\Enums\AdsSpendRoasModel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -67,7 +67,7 @@ $adsSpend = new AdsSpend($client);
 
 $result = $adsSpend->adsSpendRoas(
     campaignId: '',
-    model: Model::FIRSTTOUCH() // optional
+    model: AdsSpendRoasModel::FIRSTTOUCH() // optional
 );```
 
 ## ads-spend-campaign

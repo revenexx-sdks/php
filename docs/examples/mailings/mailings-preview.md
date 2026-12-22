@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Mailings;
-use Revenexx\Enums\Device;
+use Revenexx\Enums\MailingPreviewRequestDevice;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $mailings = new Mailings($client);
 $result = $mailings->mailingsPreview(
     id: '',
     contactId: '', // optional
-    device: Device::DESKTOP(), // optional
+    device: MailingPreviewRequestDevice::DESKTOP(), // optional
     email: '', // optional
     firstName: '', // optional
     lastName: '', // optional

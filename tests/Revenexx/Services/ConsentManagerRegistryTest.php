@@ -7,9 +7,16 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\ConsentManagerCookiesListKind;
-use Revenexx\Enums\LegalBasis;
-use Revenexx\Enums\GoogleSignals;
-use Revenexx\Enums\LegalBasisOverride;
+use Revenexx\Enums\CookieCreateRequestKind;
+use Revenexx\Enums\CookieUpdateRequestKind;
+use Revenexx\Enums\ConsentManagerPurposesListLegalBasis;
+use Revenexx\Enums\PurposeCreateRequestLegalBasis;
+use Revenexx\Enums\PurposeCreateRequestGoogleSignals;
+use Revenexx\Enums\PurposeUpdateRequestGoogleSignals;
+use Revenexx\Enums\PurposeUpdateRequestLegalBasis;
+use Revenexx\Enums\ConsentManagerVendorsListLegalBasisOverride;
+use Revenexx\Enums\VendorCreateRequestLegalBasisOverride;
+use Revenexx\Enums\VendorUpdateRequestLegalBasisOverride;
 use Revenexx\Enums\ConsentManagerVocabulariesGetName;
 
 final class ConsentManagerRegistryTest extends TestCase
@@ -180,7 +187,7 @@ final class ConsentManagerRegistryTest extends TestCase
 
         $response = $this->consentManagerRegistry->consentManagerPurposesCreate(
             "statistics",
-            LegalBasis::CONSENT(),
+            PurposeCreateRequestLegalBasis::CONSENT(),
             null
         );
 

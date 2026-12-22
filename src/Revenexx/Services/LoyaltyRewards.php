@@ -250,19 +250,19 @@ class LoyaltyRewards extends Service
      * @param string $programId
      * @param string $promotionId
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $metadata
-     * @param ?string $minTierId
+     * @param string|\Revenexx\Omitted|null $minTierId
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $voucherBatchId
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $voucherBatchId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsCreate(string $code, mixed $labels, int $pointsCost, string $programId, string $promotionId, ?bool $active = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, mixed $metadata = null, ?string $minTierId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
+    public function loyaltyRewardsCreate(string $code, mixed $labels, int $pointsCost, string $programId, string $promotionId, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, mixed $metadata = null, string|\Revenexx\Omitted|null $minTierId = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $voucherBatchId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -273,32 +273,38 @@ class LoyaltyRewards extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
         $apiParams['labels'] = $labels;
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-        $apiParams['min_tier_id'] = $minTierId;
+        if ($minTierId !== \Revenexx\Omitted::Value) {
+            $apiParams['min_tier_id'] = $minTierId;
+        }
         $apiParams['points_cost'] = $pointsCost;
         $apiParams['program_id'] = $programId;
         $apiParams['promotion_id'] = $promotionId;
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['voucher_batch_id'] = $voucherBatchId;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($voucherBatchId !== \Revenexx\Omitted::Value) {
+            $apiParams['voucher_batch_id'] = $voucherBatchId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -488,23 +494,23 @@ class LoyaltyRewards extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $description
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $labels
      * @param ?mixed $metadata
-     * @param ?string $minTierId
+     * @param string|\Revenexx\Omitted|null $minTierId
      * @param ?int $pointsCost
      * @param ?string $programId
      * @param ?string $promotionId
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $voucherBatchId
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $voucherBatchId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyRewardsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, ?string $minTierId = null, ?int $pointsCost = null, ?string $programId = null, ?string $promotionId = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $voucherBatchId = null, ?string $idempotencyKey = null): array
+    public function loyaltyRewardsUpdate(string $id, ?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, string|\Revenexx\Omitted|null $minTierId = \Revenexx\Omitted::Value, ?int $pointsCost = null, ?string $programId = null, ?string $promotionId = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $voucherBatchId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -515,47 +521,48 @@ class LoyaltyRewards extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-        $apiParams['min_tier_id'] = $minTierId;
-
+        if ($minTierId !== \Revenexx\Omitted::Value) {
+            $apiParams['min_tier_id'] = $minTierId;
+        }
         if (!is_null($pointsCost)) {
             $apiParams['points_cost'] = $pointsCost;
         }
-
         if (!is_null($programId)) {
             $apiParams['program_id'] = $programId;
         }
-
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['voucher_batch_id'] = $voucherBatchId;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($voucherBatchId !== \Revenexx\Omitted::Value) {
+            $apiParams['voucher_batch_id'] = $voucherBatchId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -603,19 +610,15 @@ class LoyaltyRewards extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-
         if (!is_null($membershipId)) {
             $apiParams['membership_id'] = $membershipId;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }

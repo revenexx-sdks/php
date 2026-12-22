@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpChecklists;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,8 +15,8 @@ $client = (new Client())
 $helpChecklists = new HelpChecklists($client);
 
 $result = $helpChecklists->helpChecklistsList(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
-    status: HelpArticlesListStatus::DRAFT(), // optional
+    surface: HelpSurface::SHOP(), // optional
+    status: HelpStatus::DRAFT(), // optional
     key: '', // optional
     limit: 1, // optional
     offset: 1, // optional

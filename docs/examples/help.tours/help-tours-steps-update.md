@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpTours;
-use Revenexx\Enums\Advance;
-use Revenexx\Enums\Placement;
+use Revenexx\Enums\HelpStepChangeAdvance;
+use Revenexx\Enums\HelpStepChangePlacement;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,11 +16,11 @@ $helpTours = new HelpTours($client);
 
 $result = $helpTours->helpToursStepsUpdate(
     id: '',
-    advance: Advance::NEXT(), // optional
+    advance: HelpStepChangeAdvance::NEXT(), // optional
     anchor: '', // optional
     body: [], // optional
     path: '', // optional
-    placement: Placement::AUTO(), // optional
+    placement: HelpStepChangePlacement::AUTO(), // optional
     position: 1, // optional
     title: [], // optional
     tourId: '', // optional

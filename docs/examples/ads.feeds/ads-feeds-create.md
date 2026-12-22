@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\AdsFeeds;
-use Revenexx\Enums\Destination;
+use Revenexx\Enums\FeedRefWriteDestination;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $adsFeeds = new AdsFeeds($client);
 
 $result = $adsFeeds->adsFeedsCreate(
-    destination: Destination::GOOGLEMERCHANTCENTER(),
+    destination: FeedRefWriteDestination::GOOGLEMERCHANTCENTER(),
     market: '',
     active: true, // optional
     feedId: '', // optional

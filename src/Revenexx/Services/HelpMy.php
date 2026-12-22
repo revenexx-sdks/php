@@ -6,10 +6,11 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\Acting;
-use Revenexx\Enums\HelpMyProgressKind;
-use Revenexx\Enums\HelpMyProgressState;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpMyGetActing;
+use Revenexx\Enums\HelpProgressKind;
+use Revenexx\Enums\HelpProgressState;
+use Revenexx\Enums\HelpProgressSurface;
 
 class HelpMy extends Service
 {
@@ -25,13 +26,13 @@ class HelpMy extends Service
      * requests. A guest has no checklist and no welcome. `visible: false` means
      * the surface draws no help.
      *
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpSurface $surface
      * @param ?string $lang
-     * @param ?Acting $acting
+     * @param ?HelpMyGetActing $acting
      * @throws RevenexxException
      * @return array
      */
-    public function helpMyGet(?HelpAnchorsListSurface $surface = null, ?string $lang = null, ?Acting $acting = null): array
+    public function helpMyGet(?HelpSurface $surface = null, ?string $lang = null, ?HelpMyGetActing $acting = null): array
     {
         $apiPath = str_replace(
             [],
@@ -74,12 +75,12 @@ class HelpMy extends Service
      * Never markup.
      *
      * @param string $key
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpSurface $surface
      * @param ?string $lang
      * @throws RevenexxException
      * @return array
      */
-    public function helpMyArticle(string $key, ?HelpAnchorsListSurface $surface = null, ?string $lang = null): array
+    public function helpMyArticle(string $key, ?HelpSurface $surface = null, ?string $lang = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -118,18 +119,18 @@ class HelpMy extends Service
      * A guest, and a sales user showing the shop as a buyer without `counts`,
      * store nothing and get `stored: false`. A completed tour stays completed.
      *
-     * @param HelpMyProgressKind $kind
+     * @param HelpProgressKind $kind
      * @param string $ref
-     * @param HelpMyProgressState $state
+     * @param HelpProgressState $state
      * @param ?bool $acting
      * @param ?bool $counts
-     * @param ?int $step
-     * @param ?HelpAnchorsListSurface $surface
+     * @param int|\Revenexx\Omitted|null $step
+     * @param ?HelpProgressSurface $surface
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpMyProgress(HelpMyProgressKind $kind, string $ref, HelpMyProgressState $state, ?bool $acting = null, ?bool $counts = null, ?int $step = null, ?HelpAnchorsListSurface $surface = null, ?string $idempotencyKey = null): array
+    public function helpMyProgress(HelpProgressKind $kind, string $ref, HelpProgressState $state, ?bool $acting = null, ?bool $counts = null, int|\Revenexx\Omitted|null $step = \Revenexx\Omitted::Value, ?HelpProgressSurface $surface = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -140,19 +141,18 @@ class HelpMy extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($acting)) {
             $apiParams['acting'] = $acting;
         }
-
         if (!is_null($counts)) {
             $apiParams['counts'] = $counts;
         }
         $apiParams['kind'] = $kind;
         $apiParams['ref'] = $ref;
         $apiParams['state'] = $state;
-        $apiParams['step'] = $step;
-
+        if ($step !== \Revenexx\Omitted::Value) {
+            $apiParams['step'] = $step;
+        }
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
@@ -183,13 +183,13 @@ class HelpMy extends Service
      * token.
      *
      * @param string $key
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpSurface $surface
      * @param ?string $lang
      * @param ?string $preview
      * @throws RevenexxException
      * @return array
      */
-    public function helpMyTour(string $key, ?HelpAnchorsListSurface $surface = null, ?string $lang = null, ?string $preview = null): array
+    public function helpMyTour(string $key, ?HelpSurface $surface = null, ?string $lang = null, ?string $preview = null): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -231,13 +231,13 @@ class HelpMy extends Service
      * Every word has to be found. A hit in the title comes first. From two
      * characters, at most 20 hits, and only what the caller may read.
      *
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpSurface $surface
      * @param ?string $lang
      * @param ?string $q
      * @throws RevenexxException
      * @return array
      */
-    public function helpMySearch(?HelpAnchorsListSurface $surface = null, ?string $lang = null, ?string $q = null): array
+    public function helpMySearch(?HelpSurface $surface = null, ?string $lang = null, ?string $q = null): array
     {
         $apiPath = str_replace(
             [],

@@ -6,17 +6,22 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Country;
-use Revenexx\Enums\DeliveryPointType;
-use Revenexx\Enums\ValidationStatus;
+use Revenexx\Enums\CustomersAddressFormatGetCountry;
+use Revenexx\Enums\CustomersAddressesListDeliveryPointType;
+use Revenexx\Enums\CustomersAddressesListValidationStatus;
+use Revenexx\Enums\AddressCreateRequestDeliveryPointType;
+use Revenexx\Enums\AddressCreateRequestValidationStatus;
+use Revenexx\Enums\AddressUpdateRequestDeliveryPointType;
+use Revenexx\Enums\AddressUpdateRequestValidationStatus;
 use Revenexx\Enums\CustomersOrganizationsListStatus;
 use Revenexx\Enums\CreditLimitMode;
 use Revenexx\Enums\ShippingAdvice;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\OrganizationStatus;
-use Revenexx\Enums\CustomersOrganizationsBlockReason;
-use Revenexx\Enums\CustomersOrganizationsBlockKind;
-use Revenexx\Enums\CustomersOrganizationsChangeCreditReason;
+use Revenexx\Enums\OrganizationBlockRequestReason;
+use Revenexx\Enums\OrganizationBlockRequestKind;
+use Revenexx\Enums\OrganizationChangeCreditRequestReason;
+use Revenexx\Enums\OrganizationChangeCreditRequestCreditLimitMode;
 
 final class CustomersOrganizationsTest extends TestCase
 {
@@ -58,7 +63,7 @@ final class CustomersOrganizationsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->customersOrganizations->customersAddressFormatGet(
-            Country::AC()
+            CustomersAddressFormatGetCountry::AC()
         );
 
         $this->assertSame($data, $response);
@@ -419,7 +424,7 @@ final class CustomersOrganizationsTest extends TestCase
 
         $response = $this->customersOrganizations->customersOrganizationsBlock(
             "",
-            CustomersOrganizationsBlockReason::PAYMENTOVERDUE()
+            OrganizationBlockRequestReason::PAYMENTOVERDUE()
         );
 
         $this->assertSame($data, $response);
@@ -452,7 +457,7 @@ final class CustomersOrganizationsTest extends TestCase
 
         $response = $this->customersOrganizations->customersOrganizationsChangeCredit(
             "",
-            CustomersOrganizationsChangeCreditReason::RATINGCHANGED()
+            OrganizationChangeCreditRequestReason::RATINGCHANGED()
         );
 
         $this->assertSame($data, $response);

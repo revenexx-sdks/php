@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\SalesRepsCoverage;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\AssignmentRoleCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -29,6 +29,6 @@ $result = $salesRepsCoverage->salesRepsAssignmentRolesCreate(
         'en' => 'Field sales'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: AssignmentRoleCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

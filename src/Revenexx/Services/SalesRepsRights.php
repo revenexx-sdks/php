@@ -8,6 +8,8 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\SalesUserMembershipScope;
 use Revenexx\Enums\SalesRepsRolesListScope;
+use Revenexx\Enums\SalesRoleCreateRequestScope;
+use Revenexx\Enums\SalesRoleUpdateRequestScope;
 
 class SalesRepsRights extends Service
 {
@@ -223,19 +225,19 @@ class SalesRepsRights extends Service
      *
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?string $key
-     * @param ?array $labels
-     * @param ?array $limits
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $limits
      * @param ?array $permissions
      * @param ?int $position
-     * @param ?SalesRepsRolesListScope $scope
+     * @param ?SalesRoleCreateRequestScope $scope
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesCreate(string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?string $key = null, ?array $labels = null, ?array $limits = null, ?array $permissions = null, ?int $position = null, ?SalesRepsRolesListScope $scope = null, ?string $idempotencyKey = null): array
+    public function salesRepsRolesCreate(string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?string $key = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $limits = \Revenexx\Omitted::Value, ?array $permissions = null, ?int $position = null, ?SalesRoleCreateRequestScope $scope = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -246,27 +248,30 @@ class SalesRepsRights extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['limits'] = $limits;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($limits !== \Revenexx\Omitted::Value) {
+            $apiParams['limits'] = $limits;
+        }
         if (!is_null($permissions)) {
             $apiParams['permissions'] = $permissions;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
         }
@@ -445,20 +450,20 @@ class SalesRepsRights extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?string $key
-     * @param ?array $labels
-     * @param ?array $limits
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $limits
      * @param ?array $permissions
      * @param ?int $position
-     * @param ?SalesRepsRolesListScope $scope
+     * @param ?SalesRoleUpdateRequestScope $scope
      * @param ?string $title
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsRolesUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?string $key = null, ?array $labels = null, ?array $limits = null, ?array $permissions = null, ?int $position = null, ?SalesRepsRolesListScope $scope = null, ?string $title = null, ?string $idempotencyKey = null): array
+    public function salesRepsRolesUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?string $key = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $limits = \Revenexx\Omitted::Value, ?array $permissions = null, ?int $position = null, ?SalesRoleUpdateRequestScope $scope = null, ?string $title = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -469,31 +474,33 @@ class SalesRepsRights extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['limits'] = $limits;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($limits !== \Revenexx\Omitted::Value) {
+            $apiParams['limits'] = $limits;
+        }
         if (!is_null($permissions)) {
             $apiParams['permissions'] = $permissions;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($scope)) {
             $apiParams['scope'] = $scope;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
@@ -546,7 +553,6 @@ class SalesRepsRights extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
@@ -705,12 +711,12 @@ class SalesRepsRights extends Service
      *
      * @param string $code
      * @param string $name
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsTeamsCreate(string $code, string $name, ?string $description = null, ?string $idempotencyKey = null): array
+    public function salesRepsTeamsCreate(string $code, string $name, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -722,7 +728,9 @@ class SalesRepsRights extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         $apiParams['name'] = $name;
 
         $apiHeaders = [];
@@ -834,13 +842,13 @@ class SalesRepsRights extends Service
      *
      * @param string $id
      * @param ?string $code
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?string $name
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsTeamsUpdate(string $id, ?string $code = null, ?string $description = null, ?string $name = null, ?string $idempotencyKey = null): array
+    public function salesRepsTeamsUpdate(string $id, ?string $code = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?string $name = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -851,12 +859,12 @@ class SalesRepsRights extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }

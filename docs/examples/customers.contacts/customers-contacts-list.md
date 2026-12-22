@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\CustomersContacts;
 use Revenexx\Enums\CustomersContactsListStatus;
-use Revenexx\Enums\ShopAccess;
+use Revenexx\Enums\CustomersContactsListShopAccess;
 use Revenexx\Enums\OrderApprovalMode;
 use Revenexx\Enums\RegistrationStatus;
 use Revenexx\Enums\LeadSource;
@@ -30,7 +30,7 @@ $result = $customersContacts->customersContactsList(
     salutation: 'Frau', // optional
     role: 'buyer', // optional
     status: CustomersContactsListStatus::INVITED(), // optional
-    shopAccess: ShopAccess::CANORDER(), // optional
+    shopAccess: CustomersContactsListShopAccess::CANORDER(), // optional
     invitedAt: '2026-01-01T12:00:00Z', // optional
     accessBlockedReason: '', // optional
     orderApprovalMode: OrderApprovalMode::NONE(), // optional

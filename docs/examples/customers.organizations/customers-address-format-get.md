@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\Country;
+use Revenexx\Enums\CustomersAddressFormatGetCountry;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,5 +14,5 @@ $client = (new Client())
 $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersAddressFormatGet(
-    country: Country::AC()
+    country: CustomersAddressFormatGetCountry::AC()
 );```

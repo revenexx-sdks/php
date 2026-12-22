@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerRegistry;
-use Revenexx\Enums\LegalBasis;
+use Revenexx\Enums\ConsentManagerPurposesListLegalBasis;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $consentManagerRegistry = new ConsentManagerRegistry($client);
 $result = $consentManagerRegistry->consentManagerPurposesList(
     id: '', // optional
     code: 'statistics', // optional
-    legalBasis: LegalBasis::CONSENT(), // optional
+    legalBasis: ConsentManagerPurposesListLegalBasis::CONSENT(), // optional
     position: 1, // optional
     isActive: true, // optional
     isSystem: true, // optional

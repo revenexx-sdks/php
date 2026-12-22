@@ -95,7 +95,6 @@ class ReviewsAggregates extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }

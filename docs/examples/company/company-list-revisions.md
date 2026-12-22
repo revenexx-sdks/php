@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Company;
-use Revenexx\Enums\Entity;
+use Revenexx\Enums\CompanyListRevisionsEntity;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $company = new Company($client);
 
 $result = $company->companyListRevisions(
-    entity: Entity::LEGALENTITY(), // optional
+    entity: CompanyListRevisionsEntity::LEGALENTITY(), // optional
     key: '', // optional
     before: 1 // optional
 );```

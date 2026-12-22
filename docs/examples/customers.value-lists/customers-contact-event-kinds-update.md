@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactEventKindUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $customersValueLists->customersContactEventKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Phone call', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactEventKindUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

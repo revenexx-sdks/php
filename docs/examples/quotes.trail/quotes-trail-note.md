@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\QuotesTrail;
-use Revenexx\Enums\Visibility;
+use Revenexx\Enums\NoteRequestVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,6 +17,6 @@ $result = $quotesTrail->quotesTrailNote(
     id: '',
     body: '',
     actor: '', // optional
-    visibility: Visibility::INTERNAL(), // optional
+    visibility: NoteRequestVisibility::INTERNAL(), // optional
     idempotencyKey: '' // optional
 );```

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\CustomerGroupCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $customersValueLists->customersCustomerGroupsCreate(
         'en' => 'Electrical installer'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: CustomerGroupCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

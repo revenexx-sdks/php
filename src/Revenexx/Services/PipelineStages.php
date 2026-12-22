@@ -6,7 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ReachedBy;
+use Revenexx\Enums\StageCreateReachedBy;
+use Revenexx\Enums\StageUpdateReachedBy;
 
 class PipelineStages extends Service
 {
@@ -22,15 +23,15 @@ class PipelineStages extends Service
      * @param string $id
      * @param string $name
      * @param int $probability
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
-     * @param ?ReachedBy $reachedBy
-     * @param ?int $staleAfterDays
+     * @param StageCreateReachedBy|\Revenexx\Omitted|null $reachedBy
+     * @param int|\Revenexx\Omitted|null $staleAfterDays
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineStagesCreate(string $id, string $name, int $probability, ?array $labels = null, ?int $position = null, ?ReachedBy $reachedBy = null, ?int $staleAfterDays = null, ?string $idempotencyKey = null): array
+    public function pipelineStagesCreate(string $id, string $name, int $probability, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, StageCreateReachedBy|\Revenexx\Omitted|null $reachedBy = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $staleAfterDays = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -41,15 +42,20 @@ class PipelineStages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['probability'] = $probability;
-        $apiParams['reached_by'] = $reachedBy;
-        $apiParams['stale_after_days'] = $staleAfterDays;
+        if ($reachedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['reached_by'] = $reachedBy;
+        }
+        if ($staleAfterDays !== \Revenexx\Omitted::Value) {
+            $apiParams['stale_after_days'] = $staleAfterDays;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -167,16 +173,16 @@ class PipelineStages extends Service
      * @param string $id
      * @param string $stageId
      * @param ?bool $active
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?string $name
      * @param ?int $probability
-     * @param ?ReachedBy $reachedBy
-     * @param ?int $staleAfterDays
+     * @param StageUpdateReachedBy|\Revenexx\Omitted|null $reachedBy
+     * @param int|\Revenexx\Omitted|null $staleAfterDays
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineStagesUpdate(string $id, string $stageId, ?bool $active = null, ?array $labels = null, ?string $name = null, ?int $probability = null, ?ReachedBy $reachedBy = null, ?int $staleAfterDays = null, ?string $idempotencyKey = null): array
+    public function pipelineStagesUpdate(string $id, string $stageId, ?bool $active = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?string $name = null, ?int $probability = null, StageUpdateReachedBy|\Revenexx\Omitted|null $reachedBy = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $staleAfterDays = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}', '{stage_id}'],
@@ -187,21 +193,24 @@ class PipelineStages extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($probability)) {
             $apiParams['probability'] = $probability;
         }
-        $apiParams['reached_by'] = $reachedBy;
-        $apiParams['stale_after_days'] = $staleAfterDays;
+        if ($reachedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['reached_by'] = $reachedBy;
+        }
+        if ($staleAfterDays !== \Revenexx\Omitted::Value) {
+            $apiParams['stale_after_days'] = $staleAfterDays;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

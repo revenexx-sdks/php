@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\VisitsTemplates;
-use Revenexx\Enums\VisitsVocabularyValuesListVocabulary;
+use Revenexx\Enums\VocabularyValueCreateVocabulary;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $visitsTemplates = new VisitsTemplates($client);
 
 $result = $visitsTemplates->visitsVocabularyValuesCreate(
     code: '',
-    vocabulary: VisitsVocabularyValuesListVocabulary::PURPOSE(),
+    vocabulary: VocabularyValueCreateVocabulary::PURPOSE(),
     active: true, // optional
     labels: [], // optional
     position: 1, // optional

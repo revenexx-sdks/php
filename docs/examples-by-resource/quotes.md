@@ -34,7 +34,7 @@ List quotes
 
 use Revenexx\Client;
 use Revenexx\Services\Quotes;
-use Revenexx\Enums\Origin;
+use Revenexx\Enums\QuotesListOrigin;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -49,7 +49,7 @@ $result = $quotes->quotesList(
     offset: 0, // optional
     order: 'created_at.desc', // optional
     status: '', // optional
-    origin: Origin::BUYER(), // optional
+    origin: QuotesListOrigin::BUYER(), // optional
     organizationId: '', // optional
     contactId: '', // optional
     ownerId: '', // optional
@@ -135,7 +135,7 @@ Copy a quote as a new one
 
 use Revenexx\Client;
 use Revenexx\Services\Quotes;
-use Revenexx\Enums\QuotesCopyParts;
+use Revenexx\Enums\CopyQuoteRequestParts;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -147,7 +147,7 @@ $quotes = new Quotes($client);
 
 $result = $quotes->quotesCopy(
     id: '',
-    parts: [QuotesCopyParts::ITEMS()], // optional
+    parts: [CopyQuoteRequestParts::ITEMS()], // optional
     idempotencyKey: '' // optional
 );```
 

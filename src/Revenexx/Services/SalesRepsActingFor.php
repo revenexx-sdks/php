@@ -131,14 +131,14 @@ class SalesRepsActingFor extends Service
      * @param string $contactId
      * @param string $organizationId
      * @param string $repCode
-     * @param ?string $endedAt
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $endedAt
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $startedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsImpersonationsCreate(string $contactId, string $organizationId, string $repCode, ?string $endedAt = null, ?string $reason = null, ?string $startedAt = null, ?string $idempotencyKey = null): array
+    public function salesRepsImpersonationsCreate(string $contactId, string $organizationId, string $repCode, string|\Revenexx\Omitted|null $endedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $startedAt = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -150,11 +150,14 @@ class SalesRepsActingFor extends Service
 
         $apiParams = [];
         $apiParams['contact_id'] = $contactId;
-        $apiParams['ended_at'] = $endedAt;
+        if ($endedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ended_at'] = $endedAt;
+        }
         $apiParams['organization_id'] = $organizationId;
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
         $apiParams['rep_code'] = $repCode;
-
         if (!is_null($startedAt)) {
             $apiParams['started_at'] = $startedAt;
         }

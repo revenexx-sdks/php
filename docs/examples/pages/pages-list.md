@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PageStatus;
-use Revenexx\Enums\Deleted;
+use Revenexx\Enums\PagesDeleted;
 use Revenexx\Enums\PageSite;
 
 $client = (new Client())
@@ -22,6 +22,6 @@ $result = $pages->pagesList(
     bundle: 'standard', // optional
     status: PageStatus::DRAFT(), // optional
     q: 'contact', // optional
-    deleted: Deleted::ONLY(), // optional
+    deleted: PagesDeleted::ONLY(), // optional
     site: PageSite::SHOP() // optional
 );```

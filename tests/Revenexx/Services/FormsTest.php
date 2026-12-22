@@ -8,7 +8,7 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\FormStatus;
 use Revenexx\Enums\FormSubmissionStatus;
-use Revenexx\Enums\FormsSubmissionsPruneStatus;
+use Revenexx\Enums\FormSubmissionPruneRequestStatus;
 use Revenexx\Enums\Lang;
 use Revenexx\Enums\FormsVocabulariesGetName;
 

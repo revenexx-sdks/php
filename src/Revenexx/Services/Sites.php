@@ -6,13 +6,18 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\BuildRuntime;
-use Revenexx\Enums\Framework;
-use Revenexx\Enums\Adapter;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\ReleaseMode;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
-use Revenexx\Enums\AppsGetDeploymentDownloadType;
+use Revenexx\Enums\SitesCreateBuildRuntime;
+use Revenexx\Enums\SitesCreateFramework;
+use Revenexx\Enums\SitesCreateAdapter;
+use Revenexx\Enums\SitesCreateVcsTriggerMode;
+use Revenexx\Enums\SitesUpdateFramework;
+use Revenexx\Enums\SitesUpdateAdapter;
+use Revenexx\Enums\SitesUpdateBuildRuntime;
+use Revenexx\Enums\SitesUpdateVcsTriggerMode;
+use Revenexx\Enums\SitesCreateDeploymentReleaseMode;
+use Revenexx\Enums\SitesCreateTemplateDeploymentType;
+use Revenexx\Enums\SitesCreateVcsDeploymentType;
+use Revenexx\Enums\SitesGetDeploymentDownloadType;
 
 class Sites extends Service
 {
@@ -72,11 +77,11 @@ class Sites extends Service
     /**
      * Create a new site.
      *
-     * @param BuildRuntime $buildRuntime
-     * @param Framework $framework
+     * @param SitesCreateBuildRuntime $buildRuntime
+     * @param SitesCreateFramework $framework
      * @param string $name
      * @param string $siteId
-     * @param ?Adapter $adapter
+     * @param ?SitesCreateAdapter $adapter
      * @param ?string $buildCommand
      * @param ?bool $enabled
      * @param ?string $fallbackFile
@@ -91,11 +96,11 @@ class Sites extends Service
      * @param ?string $specification
      * @param ?int $timeout
      * @param ?bool $vcsPreviewsEnabled
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?SitesCreateVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function sitesCreate(BuildRuntime $buildRuntime, Framework $framework, string $name, string $siteId, ?Adapter $adapter = null, ?string $buildCommand = null, ?bool $enabled = null, ?string $fallbackFile = null, ?string $installCommand = null, ?string $installationId = null, ?bool $logging = null, ?string $outputDirectory = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function sitesCreate(SitesCreateBuildRuntime $buildRuntime, SitesCreateFramework $framework, string $name, string $siteId, ?SitesCreateAdapter $adapter = null, ?string $buildCommand = null, ?bool $enabled = null, ?string $fallbackFile = null, ?string $installCommand = null, ?string $installationId = null, ?bool $logging = null, ?string $outputDirectory = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?SitesCreateVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             [],
@@ -106,71 +111,55 @@ class Sites extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($adapter)) {
             $apiParams['adapter'] = $adapter;
         }
-
         if (!is_null($buildCommand)) {
             $apiParams['buildCommand'] = $buildCommand;
         }
         $apiParams['buildRuntime'] = $buildRuntime;
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($fallbackFile)) {
             $apiParams['fallbackFile'] = $fallbackFile;
         }
         $apiParams['framework'] = $framework;
-
         if (!is_null($installCommand)) {
             $apiParams['installCommand'] = $installCommand;
         }
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($outputDirectory)) {
             $apiParams['outputDirectory'] = $outputDirectory;
         }
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
         $apiParams['siteId'] = $siteId;
-
         if (!is_null($specification)) {
             $apiParams['specification'] = $specification;
         }
-
         if (!is_null($timeout)) {
             $apiParams['timeout'] = $timeout;
         }
-
         if (!is_null($vcsPreviewsEnabled)) {
             $apiParams['vcsPreviewsEnabled'] = $vcsPreviewsEnabled;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -339,11 +328,11 @@ class Sites extends Service
      * Update site by its unique ID.
      *
      * @param string $siteId
-     * @param Framework $framework
+     * @param SitesUpdateFramework $framework
      * @param string $name
-     * @param ?Adapter $adapter
+     * @param ?SitesUpdateAdapter $adapter
      * @param ?string $buildCommand
-     * @param ?BuildRuntime $buildRuntime
+     * @param ?SitesUpdateBuildRuntime $buildRuntime
      * @param ?bool $enabled
      * @param ?string $fallbackFile
      * @param ?string $installCommand
@@ -357,11 +346,11 @@ class Sites extends Service
      * @param ?string $specification
      * @param ?int $timeout
      * @param ?bool $vcsPreviewsEnabled
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?SitesUpdateVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function sitesUpdate(string $siteId, Framework $framework, string $name, ?Adapter $adapter = null, ?string $buildCommand = null, ?BuildRuntime $buildRuntime = null, ?bool $enabled = null, ?string $fallbackFile = null, ?string $installCommand = null, ?string $installationId = null, ?bool $logging = null, ?string $outputDirectory = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function sitesUpdate(string $siteId, SitesUpdateFramework $framework, string $name, ?SitesUpdateAdapter $adapter = null, ?string $buildCommand = null, ?SitesUpdateBuildRuntime $buildRuntime = null, ?bool $enabled = null, ?string $fallbackFile = null, ?string $installCommand = null, ?string $installationId = null, ?bool $logging = null, ?string $outputDirectory = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?string $specification = null, ?int $timeout = null, ?bool $vcsPreviewsEnabled = null, ?SitesUpdateVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             ['{siteId}'],
@@ -372,73 +361,56 @@ class Sites extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($adapter)) {
             $apiParams['adapter'] = $adapter;
         }
-
         if (!is_null($buildCommand)) {
             $apiParams['buildCommand'] = $buildCommand;
         }
-
         if (!is_null($buildRuntime)) {
             $apiParams['buildRuntime'] = $buildRuntime;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($fallbackFile)) {
             $apiParams['fallbackFile'] = $fallbackFile;
         }
         $apiParams['framework'] = $framework;
-
         if (!is_null($installCommand)) {
             $apiParams['installCommand'] = $installCommand;
         }
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($outputDirectory)) {
             $apiParams['outputDirectory'] = $outputDirectory;
         }
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
-
         if (!is_null($specification)) {
             $apiParams['specification'] = $specification;
         }
-
         if (!is_null($timeout)) {
             $apiParams['timeout'] = $timeout;
         }
-
         if (!is_null($vcsPreviewsEnabled)) {
             $apiParams['vcsPreviewsEnabled'] = $vcsPreviewsEnabled;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -561,11 +533,11 @@ class Sites extends Service
      * @param ?string $buildCommand
      * @param ?string $installCommand
      * @param ?string $outputDirectory
-     * @param ?ReleaseMode $releaseMode
+     * @param ?SitesCreateDeploymentReleaseMode $releaseMode
      * @throws RevenexxException
      * @return array
      */
-    public function sitesCreateDeployment(string $siteId, bool $activate, InputFile $code, ?string $buildCommand = null, ?string $installCommand = null, ?string $outputDirectory = null, ?ReleaseMode $releaseMode = null, ?callable $onProgress = null): array
+    public function sitesCreateDeployment(string $siteId, bool $activate, InputFile $code, ?string $buildCommand = null, ?string $installCommand = null, ?string $outputDirectory = null, ?SitesCreateDeploymentReleaseMode $releaseMode = null, ?callable $onProgress = null): array
     {
         $apiPath = str_replace(
             ['{siteId}'],
@@ -577,20 +549,16 @@ class Sites extends Service
 
         $apiParams = [];
         $apiParams['activate'] = $activate;
-
         if (!is_null($buildCommand)) {
             $apiParams['buildCommand'] = $buildCommand;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($installCommand)) {
             $apiParams['installCommand'] = $installCommand;
         }
-
         if (!is_null($outputDirectory)) {
             $apiParams['outputDirectory'] = $outputDirectory;
         }
-
         if (!is_null($releaseMode)) {
             $apiParams['releaseMode'] = $releaseMode;
         }
@@ -679,12 +647,12 @@ class Sites extends Service
      * @param string $reference
      * @param string $repository
      * @param string $rootDirectory
-     * @param CubesCreateVcsDeploymentType $type
+     * @param SitesCreateTemplateDeploymentType $type
      * @param ?bool $activate
      * @throws RevenexxException
      * @return array
      */
-    public function sitesCreateTemplateDeployment(string $siteId, string $owner, string $reference, string $repository, string $rootDirectory, CubesCreateVcsDeploymentType $type, ?bool $activate = null): array
+    public function sitesCreateTemplateDeployment(string $siteId, string $owner, string $reference, string $repository, string $rootDirectory, SitesCreateTemplateDeploymentType $type, ?bool $activate = null): array
     {
         $apiPath = str_replace(
             ['{siteId}'],
@@ -695,7 +663,6 @@ class Sites extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
@@ -730,12 +697,12 @@ class Sites extends Service
      *
      * @param string $siteId
      * @param string $reference
-     * @param CubesCreateVcsDeploymentType $type
+     * @param SitesCreateVcsDeploymentType $type
      * @param ?bool $activate
      * @throws RevenexxException
      * @return array
      */
-    public function sitesCreateVcsDeployment(string $siteId, string $reference, CubesCreateVcsDeploymentType $type, ?bool $activate = null): array
+    public function sitesCreateVcsDeployment(string $siteId, string $reference, SitesCreateVcsDeploymentType $type, ?bool $activate = null): array
     {
         $apiPath = str_replace(
             ['{siteId}'],
@@ -746,7 +713,6 @@ class Sites extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
@@ -851,11 +817,11 @@ class Sites extends Service
      *
      * @param string $siteId
      * @param string $deploymentId
-     * @param ?AppsGetDeploymentDownloadType $type
+     * @param ?SitesGetDeploymentDownloadType $type
      * @throws RevenexxException
      * @return string
      */
-    public function sitesGetDeploymentDownload(string $siteId, string $deploymentId, ?AppsGetDeploymentDownloadType $type = null): string
+    public function sitesGetDeploymentDownload(string $siteId, string $deploymentId, ?SitesGetDeploymentDownloadType $type = null): string
     {
         $apiPath = str_replace(
             ['{siteId}', '{deploymentId}'],
@@ -1104,7 +1070,6 @@ class Sites extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-
         if (!is_null($secret)) {
             $apiParams['secret'] = $secret;
         }
@@ -1224,11 +1189,9 @@ class Sites extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-
         if (!is_null($secret)) {
             $apiParams['secret'] = $secret;
         }
-
         if (!is_null($value)) {
             $apiParams['value'] = $value;
         }

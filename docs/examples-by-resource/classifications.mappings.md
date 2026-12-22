@@ -9,8 +9,8 @@ List own mappings
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsMappings;
-use Revenexx\Enums\ClassificationsHiddenListKind;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsListKind;
+use Revenexx\Enums\ClassificationsMappingsListRelation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -22,12 +22,12 @@ $classificationsMappings = new ClassificationsMappings($client);
 
 $result = $classificationsMappings->classificationsMappingsList(
     id: '', // optional
-    kind: ClassificationsHiddenListKind::CLASS_(), // optional
+    kind: ClassificationsMappingsListKind::CLASS_(), // optional
     fromSystem: '', // optional
     fromCode: '', // optional
     toSystem: '', // optional
     toCode: '', // optional
-    relation: Relation::EXACT(), // optional
+    relation: ClassificationsMappingsListRelation::EXACT(), // optional
     note: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
@@ -45,8 +45,8 @@ Map a code of one system to a code of another
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsMappings;
-use Revenexx\Enums\ClassificationsHiddenListKind;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsCreateKind;
+use Revenexx\Enums\ClassificationsMappingsCreateRelation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -61,9 +61,9 @@ $result = $classificationsMappings->classificationsMappingsCreate(
     fromSystem: 'ETIM',
     toCode: '39111800',
     toSystem: 'UNSPSC',
-    kind: ClassificationsHiddenListKind::CLASS_(), // optional
+    kind: ClassificationsMappingsCreateKind::CLASS_(), // optional
     note: '', // optional
-    relation: Relation::EXACT(), // optional
+    relation: ClassificationsMappingsCreateRelation::EXACT(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -121,7 +121,7 @@ Change how a mapping relates
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsMappings;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsUpdateRelation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -134,6 +134,6 @@ $classificationsMappings = new ClassificationsMappings($client);
 $result = $classificationsMappings->classificationsMappingsUpdate(
     id: '',
     note: '', // optional
-    relation: Relation::EXACT(), // optional
+    relation: ClassificationsMappingsUpdateRelation::EXACT(), // optional
     idempotencyKey: '' // optional
 );```

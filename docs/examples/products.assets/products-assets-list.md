@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ProductsAssets;
-use Revenexx\Enums\ProductsListTrashed;
-use Revenexx\Enums\DocumentsDocumentsListSource;
-use Revenexx\Enums\License;
+use Revenexx\Enums\ProductsTrashed;
+use Revenexx\Enums\ProductsAssetsListSource;
+use Revenexx\Enums\ProductsAssetsListLicense;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,11 +19,11 @@ $result = $productsAssets->productsAssetsList(
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: ProductsListTrashed::ONLY(), // optional
+    trashed: ProductsTrashed::ONLY(), // optional
     id: '', // optional
     assetFamilyId: '', // optional
     code: 'acme-4711-blk_packshot_1', // optional
-    source: DocumentsDocumentsListSource::STORAGE(), // optional
+    source: ProductsAssetsListSource::STORAGE(), // optional
     storageAssetId: 'ast_01J8ZQ0000000000000000', // optional
     deliveryPath: 'packshots/acme-4711-blk_1.jpg', // optional
     externalUrl: 'https://cdn.example.com/packshots/acme-4711-blk_1.jpg', // optional
@@ -32,7 +32,7 @@ $result = $productsAssets->productsAssetsList(
     fileSize: 1, // optional
     fileSizeLabel: '2,2 MB', // optional
     rightsHolder: 'Studio Weiss, Stuttgart', // optional
-    license: License::OWN(), // optional
+    license: ProductsAssetsListLicense::OWN(), // optional
     usageRights: 'Online-Shop und Print-Katalog, nur DACH, keine Social-Media-Werbung.', // optional
     licenseValidFrom: '2026-01-01', // optional
     licenseValidUntil: '2026-01-01', // optional

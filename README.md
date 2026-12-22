@@ -73,6 +73,32 @@ $product = $products->productsGet(
 );
 ```
 
+### Leave a Field Out or Clear It
+An update sends only the fields you pass. Name the arguments, and leave out every field you do not want to change. Pass `null` to clear a field that may be empty:
+
+```php
+$company = new Company($client);
+
+// Changes `sameAs` and keeps the description.
+$company->companyUpdateProfile(ifMatch: '<ETAG>', sameAs: [
+    ['network' => 'linkedin', 'url' => 'https://www.linkedin.com/company/example'],
+]);
+
+// Clears the description.
+$company->companyUpdateProfile(ifMatch: '<ETAG>', description: null);
+```
+
+A field you leave out has the default `Revenexx\Omitted::Value`. Pass it yourself when a value is only sometimes set:
+
+```php
+use Revenexx\Omitted;
+
+$company->companyUpdateProfile(
+    ifMatch: '<ETAG>',
+    description: $changed ? $description : Omitted::Value
+);
+```
+
 ### Error Handling
 The Revenexx PHP SDK raises a `RevenexxException` with `message`, `code` and `response` properties. You can handle any errors by catching `RevenexxException` and present the `message` to the user or handle it yourself based on the provided error information. Below is an example.
 

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ProductsCategories;
-use Revenexx\Enums\ProductsListTrashed;
+use Revenexx\Enums\ProductsTrashed;
 use Revenexx\Enums\RuleMatch;
 
 $client = (new Client())
@@ -18,7 +18,7 @@ $result = $productsCategories->productsCategoriesList(
     limit: 1, // optional
     offset: 1, // optional
     order: 'created_at.desc', // optional
-    trashed: ProductsListTrashed::ONLY(), // optional
+    trashed: ProductsTrashed::ONLY(), // optional
     id: '', // optional
     code: 'cordless_drills', // optional
     parentId: '', // optional

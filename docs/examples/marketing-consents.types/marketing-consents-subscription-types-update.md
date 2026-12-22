@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsTypes;
-use Revenexx\Enums\Channels;
+use Revenexx\Enums\SubscriptionTypeUpdateRequestChannels;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $marketingConsentsTypes = new MarketingConsentsTypes($client);
 $result = $marketingConsentsTypes->marketingConsentsSubscriptionTypesUpdate(
     id: '',
     allowsExistingCustomer: true, // optional
-    channels: [Channels::EMAIL(), Channels::SMS()], // optional
+    channels: [SubscriptionTypeUpdateRequestChannels::EMAIL(), SubscriptionTypeUpdateRequestChannels::SMS()], // optional
     code: 'newsletter', // optional
     descriptions: [], // optional
     labels: [

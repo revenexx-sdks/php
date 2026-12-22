@@ -76,15 +76,15 @@ class CustomersLeads extends Service
      *
      * @param string $contactId
      * @param string $ownerId
-     * @param ?string $actor
-     * @param ?string $dueAt
-     * @param ?string $note
-     * @param ?string $subject
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param string|\Revenexx\Omitted|null $dueAt
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsHandover(string $contactId, string $ownerId, ?string $actor = null, ?string $dueAt = null, ?string $note = null, ?string $subject = null, ?string $idempotencyKey = null): array
+    public function customersContactsHandover(string $contactId, string $ownerId, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dueAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -95,11 +95,19 @@ class CustomersLeads extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
-        $apiParams['due_at'] = $dueAt;
-        $apiParams['note'] = $note;
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        if ($dueAt !== \Revenexx\Omitted::Value) {
+            $apiParams['due_at'] = $dueAt;
+        }
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['owner_id'] = $ownerId;
-        $apiParams['subject'] = $subject;
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -138,15 +146,15 @@ class CustomersLeads extends Service
      *
      * @param string $contactId
      * @param string $stage
-     * @param ?string $actor
-     * @param ?LeadSource $leadSource
-     * @param ?string $leadSourceRef
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param LeadSource|\Revenexx\Omitted|null $leadSource
+     * @param string|\Revenexx\Omitted|null $leadSourceRef
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsLifecycle(string $contactId, string $stage, ?string $actor = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function customersContactsLifecycle(string $contactId, string $stage, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, LeadSource|\Revenexx\Omitted|null $leadSource = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $leadSourceRef = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{contact_id}'],
@@ -157,10 +165,18 @@ class CustomersLeads extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
-        $apiParams['lead_source'] = $leadSource;
-        $apiParams['lead_source_ref'] = $leadSourceRef;
-        $apiParams['reason'] = $reason;
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        if ($leadSource !== \Revenexx\Omitted::Value) {
+            $apiParams['lead_source'] = $leadSource;
+        }
+        if ($leadSourceRef !== \Revenexx\Omitted::Value) {
+            $apiParams['lead_source_ref'] = $leadSourceRef;
+        }
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
         $apiParams['stage'] = $stage;
 
         $apiHeaders = [];

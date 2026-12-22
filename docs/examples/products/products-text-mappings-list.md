@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ApplyState;
+use Revenexx\Enums\ProductsTextMappingsListApplyState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -27,7 +27,7 @@ $result = $products->productsTextMappingsList(
     valueCode: 'EV000154', // optional
     featureLabel: '{}', // optional
     valueLabel: '{}', // optional
-    applyState: ApplyState::PENDING(), // optional
+    applyState: ProductsTextMappingsListApplyState::PENDING(), // optional
     applyCursor: '', // optional
     appliedProducts: 1, // optional
     appliedAt: '2026-01-01T12:00:00Z', // optional

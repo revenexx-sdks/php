@@ -53,8 +53,8 @@ Create a pipeline
 
 use Revenexx\Client;
 use Revenexx\Services\PipelinePipelines;
-use Revenexx\Enums\ValueBasis;
-use Revenexx\Enums\WonRule;
+use Revenexx\Enums\PipelineCreateValueBasis;
+use Revenexx\Enums\PipelineCreateWonRule;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -74,8 +74,8 @@ $result = $pipelinePipelines->pipelinePipelinesCreate(
     position: 1, // optional
     stages: [], // optional
     staleAfterDays: 1, // optional
-    valueBasis: ValueBasis::GOODSNET(), // optional
-    wonRule: WonRule::QUOTEACCEPTED(), // optional
+    valueBasis: PipelineCreateValueBasis::GOODSNET(), // optional
+    wonRule: PipelineCreateWonRule::QUOTEACCEPTED(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -133,8 +133,8 @@ Change a pipeline
 
 use Revenexx\Client;
 use Revenexx\Services\PipelinePipelines;
-use Revenexx\Enums\ValueBasis;
-use Revenexx\Enums\WonRule;
+use Revenexx\Enums\PipelineUpdateValueBasis;
+use Revenexx\Enums\PipelineUpdateWonRule;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -154,8 +154,8 @@ $result = $pipelinePipelines->pipelinePipelinesUpdate(
     name: '', // optional
     position: 1, // optional
     staleAfterDays: 1, // optional
-    valueBasis: ValueBasis::GOODSNET(), // optional
-    wonRule: WonRule::QUOTEACCEPTED(), // optional
+    valueBasis: PipelineUpdateValueBasis::GOODSNET(), // optional
+    wonRule: PipelineUpdateWonRule::QUOTEACCEPTED(), // optional
     idempotencyKey: '' // optional
 );```
 

@@ -6,8 +6,9 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\AssetStoreVisibility;
-use Revenexx\Enums\UploadStoreVisibility;
+use Revenexx\Enums\StoreAssetRequestVisibility;
+use Revenexx\Enums\AssetUpdateVisibility;
+use Revenexx\Enums\CreateUploadRequestVisibility;
 
 class Storage extends Service
 {
@@ -80,18 +81,18 @@ class Storage extends Service
      * several.
      *
      * @param InputFile $file
-     * @param ?string $altText
-     * @param ?string $description
-     * @param ?string $displayName
-     * @param ?string $folderId
-     * @param ?bool $keepArchive
-     * @param ?array $tags
-     * @param ?bool $unpack
-     * @param ?AssetStoreVisibility $visibility
+     * @param string|\Revenexx\Omitted|null $altText
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $displayName
+     * @param string|\Revenexx\Omitted|null $folderId
+     * @param bool|\Revenexx\Omitted|null $keepArchive
+     * @param array|\Revenexx\Omitted|null $tags
+     * @param bool|\Revenexx\Omitted|null $unpack
+     * @param StoreAssetRequestVisibility|\Revenexx\Omitted|null $visibility
      * @throws RevenexxException
      * @return array
      */
-    public function assetStore(InputFile $file, ?string $altText = null, ?string $description = null, ?string $displayName = null, ?string $folderId = null, ?bool $keepArchive = null, ?array $tags = null, ?bool $unpack = null, ?AssetStoreVisibility $visibility = null, ?callable $onProgress = null): array
+    public function assetStore(InputFile $file, string|\Revenexx\Omitted|null $altText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $displayName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $folderId = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $keepArchive = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $tags = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $unpack = \Revenexx\Omitted::Value, StoreAssetRequestVisibility|\Revenexx\Omitted|null $visibility = \Revenexx\Omitted::Value, ?callable $onProgress = null): array
     {
         $apiPath = str_replace(
             [],
@@ -102,15 +103,31 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['alt_text'] = $altText;
-        $apiParams['description'] = $description;
-        $apiParams['display_name'] = $displayName;
+        if ($altText !== \Revenexx\Omitted::Value) {
+            $apiParams['alt_text'] = $altText;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($displayName !== \Revenexx\Omitted::Value) {
+            $apiParams['display_name'] = $displayName;
+        }
         $apiParams['file'] = $file;
-        $apiParams['folder_id'] = $folderId;
-        $apiParams['keep_archive'] = $keepArchive;
-        $apiParams['tags'] = $tags;
-        $apiParams['unpack'] = $unpack;
-        $apiParams['visibility'] = $visibility;
+        if ($folderId !== \Revenexx\Omitted::Value) {
+            $apiParams['folder_id'] = $folderId;
+        }
+        if ($keepArchive !== \Revenexx\Omitted::Value) {
+            $apiParams['keep_archive'] = $keepArchive;
+        }
+        if ($tags !== \Revenexx\Omitted::Value) {
+            $apiParams['tags'] = $tags;
+        }
+        if ($unpack !== \Revenexx\Omitted::Value) {
+            $apiParams['unpack'] = $unpack;
+        }
+        if ($visibility !== \Revenexx\Omitted::Value) {
+            $apiParams['visibility'] = $visibility;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'multipart/form-data';
@@ -169,11 +186,9 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($folderId)) {
             $apiParams['folder_id'] = $folderId;
         }
-
         if (!is_null($visibility)) {
             $apiParams['visibility'] = $visibility;
         }
@@ -289,17 +304,17 @@ class Storage extends Service
      * upload a new asset.
      *
      * @param string $id
-     * @param ?string $altText
-     * @param ?string $description
-     * @param ?string $displayName
-     * @param ?string $folderId
-     * @param ?string $name
-     * @param ?array $tags
-     * @param ?AssetStoreVisibility $visibility
+     * @param string|\Revenexx\Omitted|null $altText
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $displayName
+     * @param string|\Revenexx\Omitted|null $folderId
+     * @param string|\Revenexx\Omitted|null $name
+     * @param array|\Revenexx\Omitted|null $tags
+     * @param AssetUpdateVisibility|\Revenexx\Omitted|null $visibility
      * @throws RevenexxException
      * @return array
      */
-    public function assetUpdate(string $id, ?string $altText = null, ?string $description = null, ?string $displayName = null, ?string $folderId = null, ?string $name = null, ?array $tags = null, ?AssetStoreVisibility $visibility = null): array
+    public function assetUpdate(string $id, string|\Revenexx\Omitted|null $altText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $displayName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $folderId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $tags = \Revenexx\Omitted::Value, AssetUpdateVisibility|\Revenexx\Omitted|null $visibility = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -310,13 +325,27 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['alt_text'] = $altText;
-        $apiParams['description'] = $description;
-        $apiParams['display_name'] = $displayName;
-        $apiParams['folder_id'] = $folderId;
-        $apiParams['name'] = $name;
-        $apiParams['tags'] = $tags;
-        $apiParams['visibility'] = $visibility;
+        if ($altText !== \Revenexx\Omitted::Value) {
+            $apiParams['alt_text'] = $altText;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($displayName !== \Revenexx\Omitted::Value) {
+            $apiParams['display_name'] = $displayName;
+        }
+        if ($folderId !== \Revenexx\Omitted::Value) {
+            $apiParams['folder_id'] = $folderId;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($tags !== \Revenexx\Omitted::Value) {
+            $apiParams['tags'] = $tags;
+        }
+        if ($visibility !== \Revenexx\Omitted::Value) {
+            $apiParams['visibility'] = $visibility;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -595,11 +624,11 @@ class Storage extends Service
      * carries an unsigned delivery URL on its record and does not need this.
      *
      * @param string $id
-     * @param ?int $ttlSeconds
+     * @param int|\Revenexx\Omitted|null $ttlSeconds
      * @throws RevenexxException
      * @return array
      */
-    public function assetSign(string $id, ?int $ttlSeconds = null): array
+    public function assetSign(string $id, int|\Revenexx\Omitted|null $ttlSeconds = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -610,7 +639,9 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['ttl_seconds'] = $ttlSeconds;
+        if ($ttlSeconds !== \Revenexx\Omitted::Value) {
+            $apiParams['ttl_seconds'] = $ttlSeconds;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -646,12 +677,12 @@ class Storage extends Service
      * inline with `unpack`.
      *
      * @param string $id
-     * @param ?bool $keepArchive
-     * @param ?string $targetFolderId
+     * @param bool|\Revenexx\Omitted|null $keepArchive
+     * @param string|\Revenexx\Omitted|null $targetFolderId
      * @throws RevenexxException
      * @return array
      */
-    public function assetUnpack(string $id, ?bool $keepArchive = null, ?string $targetFolderId = null): array
+    public function assetUnpack(string $id, bool|\Revenexx\Omitted|null $keepArchive = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $targetFolderId = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -662,8 +693,12 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['keep_archive'] = $keepArchive;
-        $apiParams['target_folder_id'] = $targetFolderId;
+        if ($keepArchive !== \Revenexx\Omitted::Value) {
+            $apiParams['keep_archive'] = $keepArchive;
+        }
+        if ($targetFolderId !== \Revenexx\Omitted::Value) {
+            $apiParams['target_folder_id'] = $targetFolderId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -734,11 +769,11 @@ class Storage extends Service
      * `folder_id` on upload or with `PATCH /assets/{id}`.
      *
      * @param string $name
-     * @param ?string $parentId
+     * @param string|\Revenexx\Omitted|null $parentId
      * @throws RevenexxException
      * @return array
      */
-    public function folderStore(string $name, ?string $parentId = null): array
+    public function folderStore(string $name, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -750,7 +785,9 @@ class Storage extends Service
 
         $apiParams = [];
         $apiParams['name'] = $name;
-        $apiParams['parent_id'] = $parentId;
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -870,12 +907,12 @@ class Storage extends Service
      * among its new siblings.
      *
      * @param string $id
-     * @param ?string $name
-     * @param ?string $parentId
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $parentId
      * @throws RevenexxException
      * @return array
      */
-    public function folderUpdate(string $id, ?string $name = null, ?string $parentId = null): array
+    public function folderUpdate(string $id, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -886,8 +923,12 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['name'] = $name;
-        $apiParams['parent_id'] = $parentId;
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -968,14 +1009,14 @@ class Storage extends Service
      *
      * @param string $sftpAccountId
      * @param string $sourcePath
-     * @param ?bool $enabled
-     * @param ?array $options
-     * @param ?string $schedule
-     * @param ?string $targetFolderId
+     * @param bool|\Revenexx\Omitted|null $enabled
+     * @param array|\Revenexx\Omitted|null $options
+     * @param string|\Revenexx\Omitted|null $schedule
+     * @param string|\Revenexx\Omitted|null $targetFolderId
      * @throws RevenexxException
      * @return array
      */
-    public function syncRuleStore(string $sftpAccountId, string $sourcePath, ?bool $enabled = null, ?array $options = null, ?string $schedule = null, ?string $targetFolderId = null): array
+    public function syncRuleStore(string $sftpAccountId, string $sourcePath, bool|\Revenexx\Omitted|null $enabled = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $options = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $schedule = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $targetFolderId = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -986,12 +1027,20 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['enabled'] = $enabled;
-        $apiParams['options'] = $options;
-        $apiParams['schedule'] = $schedule;
+        if ($enabled !== \Revenexx\Omitted::Value) {
+            $apiParams['enabled'] = $enabled;
+        }
+        if ($options !== \Revenexx\Omitted::Value) {
+            $apiParams['options'] = $options;
+        }
+        if ($schedule !== \Revenexx\Omitted::Value) {
+            $apiParams['schedule'] = $schedule;
+        }
         $apiParams['sftp_account_id'] = $sftpAccountId;
         $apiParams['source_path'] = $sourcePath;
-        $apiParams['target_folder_id'] = $targetFolderId;
+        if ($targetFolderId !== \Revenexx\Omitted::Value) {
+            $apiParams['target_folder_id'] = $targetFolderId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1105,16 +1154,16 @@ class Storage extends Service
      * Requires the elevated (admin) tier.
      *
      * @param string $id
-     * @param ?bool $enabled
-     * @param ?array $options
-     * @param ?string $schedule
+     * @param bool|\Revenexx\Omitted|null $enabled
+     * @param array|\Revenexx\Omitted|null $options
+     * @param string|\Revenexx\Omitted|null $schedule
      * @param ?string $sftpAccountId
      * @param ?string $sourcePath
-     * @param ?string $targetFolderId
+     * @param string|\Revenexx\Omitted|null $targetFolderId
      * @throws RevenexxException
      * @return array
      */
-    public function syncRuleUpdate(string $id, ?bool $enabled = null, ?array $options = null, ?string $schedule = null, ?string $sftpAccountId = null, ?string $sourcePath = null, ?string $targetFolderId = null): array
+    public function syncRuleUpdate(string $id, bool|\Revenexx\Omitted|null $enabled = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $options = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $schedule = \Revenexx\Omitted::Value, ?string $sftpAccountId = null, ?string $sourcePath = null, string|\Revenexx\Omitted|null $targetFolderId = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1125,18 +1174,24 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['enabled'] = $enabled;
-        $apiParams['options'] = $options;
-        $apiParams['schedule'] = $schedule;
-
+        if ($enabled !== \Revenexx\Omitted::Value) {
+            $apiParams['enabled'] = $enabled;
+        }
+        if ($options !== \Revenexx\Omitted::Value) {
+            $apiParams['options'] = $options;
+        }
+        if ($schedule !== \Revenexx\Omitted::Value) {
+            $apiParams['schedule'] = $schedule;
+        }
         if (!is_null($sftpAccountId)) {
             $apiParams['sftp_account_id'] = $sftpAccountId;
         }
-
         if (!is_null($sourcePath)) {
             $apiParams['source_path'] = $sourcePath;
         }
-        $apiParams['target_folder_id'] = $targetFolderId;
+        if ($targetFolderId !== \Revenexx\Omitted::Value) {
+            $apiParams['target_folder_id'] = $targetFolderId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1481,16 +1536,16 @@ class Storage extends Service
      *
      * @param string $fileName
      * @param int $sizeBytes
-     * @param ?string $altText
-     * @param ?string $description
-     * @param ?string $displayName
-     * @param ?string $folderId
-     * @param ?array $tags
-     * @param ?UploadStoreVisibility $visibility
+     * @param string|\Revenexx\Omitted|null $altText
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $displayName
+     * @param string|\Revenexx\Omitted|null $folderId
+     * @param array|\Revenexx\Omitted|null $tags
+     * @param CreateUploadRequestVisibility|\Revenexx\Omitted|null $visibility
      * @throws RevenexxException
      * @return array
      */
-    public function uploadStore(string $fileName, int $sizeBytes, ?string $altText = null, ?string $description = null, ?string $displayName = null, ?string $folderId = null, ?array $tags = null, ?UploadStoreVisibility $visibility = null): array
+    public function uploadStore(string $fileName, int $sizeBytes, string|\Revenexx\Omitted|null $altText = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $displayName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $folderId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $tags = \Revenexx\Omitted::Value, CreateUploadRequestVisibility|\Revenexx\Omitted|null $visibility = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1501,14 +1556,26 @@ class Storage extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['alt_text'] = $altText;
-        $apiParams['description'] = $description;
-        $apiParams['display_name'] = $displayName;
+        if ($altText !== \Revenexx\Omitted::Value) {
+            $apiParams['alt_text'] = $altText;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($displayName !== \Revenexx\Omitted::Value) {
+            $apiParams['display_name'] = $displayName;
+        }
         $apiParams['file_name'] = $fileName;
-        $apiParams['folder_id'] = $folderId;
+        if ($folderId !== \Revenexx\Omitted::Value) {
+            $apiParams['folder_id'] = $folderId;
+        }
         $apiParams['size_bytes'] = $sizeBytes;
-        $apiParams['tags'] = $tags;
-        $apiParams['visibility'] = $visibility;
+        if ($tags !== \Revenexx\Omitted::Value) {
+            $apiParams['tags'] = $tags;
+        }
+        if ($visibility !== \Revenexx\Omitted::Value) {
+            $apiParams['visibility'] = $visibility;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

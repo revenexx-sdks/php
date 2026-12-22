@@ -495,7 +495,7 @@ Read an account's mapping configuration off the old platform into this vocabular
 
 use Revenexx\Client;
 use Revenexx\Services\Punchout;
-use Revenexx\Enums\Protocol;
+use Revenexx\Enums\PunchoutFieldMappingImportRequestProtocol;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -508,7 +508,7 @@ $punchout = new Punchout($client);
 $result = $punchout->punchoutFieldMappingsImport(
     accountId: '',
     configuration: [],
-    protocol: Protocol::OCI(), // optional
+    protocol: PunchoutFieldMappingImportRequestProtocol::OCI(), // optional
     idempotencyKey: '' // optional
 );```
 

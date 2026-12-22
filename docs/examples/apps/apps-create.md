@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Runtime;
-use Revenexx\Enums\Scopes;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\AppsCreateRuntime;
+use Revenexx\Enums\AppsCreateScopes;
+use Revenexx\Enums\AppsCreateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,7 +18,7 @@ $apps = new Apps($client);
 $result = $apps->appsCreate(
     functionId: '',
     name: '',
-    runtime: Runtime::NODE18_0(),
+    runtime: AppsCreateRuntime::NODE18_0(),
     commands: 'npm install', // optional
     enabled: true, // optional
     entrypoint: 'src/main.js', // optional
@@ -33,9 +33,9 @@ $result = $apps->appsCreate(
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
     schedule: '0 3 * * *', // optional
-    scopes: [Scopes::SESSIONSWRITE()], // optional
+    scopes: [AppsCreateScopes::SESSIONSWRITE()], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: AppsCreateVcsTriggerMode::PUSH() // optional
 );```

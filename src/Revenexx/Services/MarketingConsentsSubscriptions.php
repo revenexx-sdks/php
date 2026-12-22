@@ -6,12 +6,15 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\EligibilityRequestChannel;
 use Revenexx\Enums\Lang;
+use Revenexx\Enums\PreferenceLinksRequestChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListState;
-use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
+use Revenexx\Enums\MarketingConsentsLegalBasis;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListSource;
-use Revenexx\Enums\MarketingConsentsSubscriptionsRequestSource;
+use Revenexx\Enums\SubscriptionRequestChannel;
+use Revenexx\Enums\SubscriptionRequestSource;
 
 class MarketingConsentsSubscriptions extends Service
 {
@@ -45,15 +48,12 @@ class MarketingConsentsSubscriptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($ip)) {
             $apiParams['ip'] = $ip;
         }
-
         if (!is_null($pageUrl)) {
             $apiParams['page_url'] = $pageUrl;
         }
-
         if (!is_null($userAgent)) {
             $apiParams['user_agent'] = $userAgent;
         }
@@ -135,12 +135,12 @@ class MarketingConsentsSubscriptions extends Service
      *
      * @param array $recipients
      * @param string $subscriptionType
-     * @param ?AudiencesRulesCreateChannel $channel
+     * @param ?EligibilityRequestChannel $channel
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsEligibilityCheck(array $recipients, string $subscriptionType, ?AudiencesRulesCreateChannel $channel = null, ?string $idempotencyKey = null): array
+    public function marketingConsentsEligibilityCheck(array $recipients, string $subscriptionType, ?EligibilityRequestChannel $channel = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -151,7 +151,6 @@ class MarketingConsentsSubscriptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
@@ -233,12 +232,12 @@ class MarketingConsentsSubscriptions extends Service
      * time. At most 500 per call.
      *
      * @param array $recipients
-     * @param ?AudiencesRulesCreateChannel $channel
+     * @param ?PreferenceLinksRequestChannel $channel
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsPreferencesLinks(array $recipients, ?AudiencesRulesCreateChannel $channel = null, ?string $idempotencyKey = null): array
+    public function marketingConsentsPreferencesLinks(array $recipients, ?PreferenceLinksRequestChannel $channel = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -249,7 +248,6 @@ class MarketingConsentsSubscriptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
@@ -346,23 +344,18 @@ class MarketingConsentsSubscriptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($choices)) {
             $apiParams['choices'] = $choices;
         }
-
         if (!is_null($ip)) {
             $apiParams['ip'] = $ip;
         }
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($unsubscribeAll)) {
             $apiParams['unsubscribe_all'] = $unsubscribeAll;
         }
-
         if (!is_null($userAgent)) {
             $apiParams['user_agent'] = $userAgent;
         }
@@ -394,12 +387,12 @@ class MarketingConsentsSubscriptions extends Service
      *
      * @param ?string $id
      * @param ?string $contactId
-     * @param ?AudiencesRulesCreateChannel $channel
+     * @param ?MarketingConsentsChannel $channel
      * @param ?string $address
      * @param ?string $addressHash
      * @param ?string $subscriptionTypeId
      * @param ?MarketingConsentsSubscriptionsListState $state
-     * @param ?MarketingConsentsConsentEventsListLegalBasis $legalBasis
+     * @param ?MarketingConsentsLegalBasis $legalBasis
      * @param ?string $consentTextId
      * @param ?string $locale
      * @param ?string $market
@@ -424,7 +417,7 @@ class MarketingConsentsSubscriptions extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsSubscriptionsList(?string $id = null, ?string $contactId = null, ?AudiencesRulesCreateChannel $channel = null, ?string $address = null, ?string $addressHash = null, ?string $subscriptionTypeId = null, ?MarketingConsentsSubscriptionsListState $state = null, ?MarketingConsentsConsentEventsListLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $locale = null, ?string $market = null, ?string $campaignRef = null, ?MarketingConsentsSubscriptionsListSource $source = null, ?string $sourceRef = null, ?string $requestedAt = null, ?string $confirmationSentAt = null, ?string $confirmedAt = null, ?string $withdrawnAt = null, ?string $lapseAt = null, ?string $erasedAt = null, ?string $suppressionWrittenAt = null, ?string $suppressionRef = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function marketingConsentsSubscriptionsList(?string $id = null, ?string $contactId = null, ?MarketingConsentsChannel $channel = null, ?string $address = null, ?string $addressHash = null, ?string $subscriptionTypeId = null, ?MarketingConsentsSubscriptionsListState $state = null, ?MarketingConsentsLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $locale = null, ?string $market = null, ?string $campaignRef = null, ?MarketingConsentsSubscriptionsListSource $source = null, ?string $sourceRef = null, ?string $requestedAt = null, ?string $confirmationSentAt = null, ?string $confirmedAt = null, ?string $withdrawnAt = null, ?string $lapseAt = null, ?string $erasedAt = null, ?string $suppressionWrittenAt = null, ?string $suppressionRef = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -551,9 +544,9 @@ class MarketingConsentsSubscriptions extends Service
      *
      * @param string $subscriptionType
      * @param ?string $address
-     * @param ?array $attribution
+     * @param array|\Revenexx\Omitted|null $attribution
      * @param ?string $campaignRef
-     * @param ?AudiencesRulesCreateChannel $channel
+     * @param ?SubscriptionRequestChannel $channel
      * @param ?string $consentTextId
      * @param ?string $contactId
      * @param ?string $email
@@ -563,14 +556,14 @@ class MarketingConsentsSubscriptions extends Service
      * @param ?string $locale
      * @param ?string $pageUrl
      * @param ?string $phone
-     * @param ?MarketingConsentsSubscriptionsRequestSource $source
+     * @param ?SubscriptionRequestSource $source
      * @param ?string $sourceRef
      * @param ?string $userAgent
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsSubscriptionsRequest(string $subscriptionType, ?string $address = null, ?array $attribution = null, ?string $campaignRef = null, ?AudiencesRulesCreateChannel $channel = null, ?string $consentTextId = null, ?string $contactId = null, ?string $email = null, ?string $firstName = null, ?string $ip = null, ?string $lastName = null, ?string $locale = null, ?string $pageUrl = null, ?string $phone = null, ?MarketingConsentsSubscriptionsRequestSource $source = null, ?string $sourceRef = null, ?string $userAgent = null, ?string $idempotencyKey = null): array
+    public function marketingConsentsSubscriptionsRequest(string $subscriptionType, ?string $address = null, array|\Revenexx\Omitted|null $attribution = \Revenexx\Omitted::Value, ?string $campaignRef = null, ?SubscriptionRequestChannel $channel = null, ?string $consentTextId = null, ?string $contactId = null, ?string $email = null, ?string $firstName = null, ?string $ip = null, ?string $lastName = null, ?string $locale = null, ?string $pageUrl = null, ?string $phone = null, ?SubscriptionRequestSource $source = null, ?string $sourceRef = null, ?string $userAgent = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -581,65 +574,52 @@ class MarketingConsentsSubscriptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($address)) {
             $apiParams['address'] = $address;
         }
-        $apiParams['attribution'] = $attribution;
-
+        if ($attribution !== \Revenexx\Omitted::Value) {
+            $apiParams['attribution'] = $attribution;
+        }
         if (!is_null($campaignRef)) {
             $apiParams['campaign_ref'] = $campaignRef;
         }
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-
         if (!is_null($consentTextId)) {
             $apiParams['consent_text_id'] = $consentTextId;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($email)) {
             $apiParams['email'] = $email;
         }
-
         if (!is_null($firstName)) {
             $apiParams['first_name'] = $firstName;
         }
-
         if (!is_null($ip)) {
             $apiParams['ip'] = $ip;
         }
-
         if (!is_null($lastName)) {
             $apiParams['last_name'] = $lastName;
         }
-
         if (!is_null($locale)) {
             $apiParams['locale'] = $locale;
         }
-
         if (!is_null($pageUrl)) {
             $apiParams['page_url'] = $pageUrl;
         }
-
         if (!is_null($phone)) {
             $apiParams['phone'] = $phone;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-
         if (!is_null($sourceRef)) {
             $apiParams['source_ref'] = $sourceRef;
         }
         $apiParams['subscription_type'] = $subscriptionType;
-
         if (!is_null($userAgent)) {
             $apiParams['user_agent'] = $userAgent;
         }
@@ -729,15 +709,12 @@ class MarketingConsentsSubscriptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($firstName)) {
             $apiParams['first_name'] = $firstName;
         }
-
         if (!is_null($lastName)) {
             $apiParams['last_name'] = $lastName;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
@@ -833,7 +810,6 @@ class MarketingConsentsSubscriptions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;
         }

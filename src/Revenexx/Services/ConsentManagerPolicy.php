@@ -6,7 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Layout;
+use Revenexx\Enums\BannerDraftUpdateRequestLayout;
+use Revenexx\Enums\BannerDraftUpdateByIdRequestLayout;
 
 class ConsentManagerPolicy extends Service
 {
@@ -57,15 +58,15 @@ class ConsentManagerPolicy extends Service
      * market's first save starts from a copy of the shop's draft. Nothing a
      * visitor sees changes until the next publish.
      *
-     * @param ?string $imprintUrl
-     * @param ?Layout $layout
-     * @param ?string $privacyUrl
+     * @param string|\Revenexx\Omitted|null $imprintUrl
+     * @param BannerDraftUpdateRequestLayout|\Revenexx\Omitted|null $layout
+     * @param string|\Revenexx\Omitted|null $privacyUrl
      * @param ?array $texts
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerBannerUpdate(?string $imprintUrl = null, ?Layout $layout = null, ?string $privacyUrl = null, ?array $texts = null, ?string $idempotencyKey = null): array
+    public function consentManagerBannerUpdate(string|\Revenexx\Omitted|null $imprintUrl = \Revenexx\Omitted::Value, BannerDraftUpdateRequestLayout|\Revenexx\Omitted|null $layout = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyUrl = \Revenexx\Omitted::Value, ?array $texts = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -76,10 +77,15 @@ class ConsentManagerPolicy extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['imprint_url'] = $imprintUrl;
-        $apiParams['layout'] = $layout;
-        $apiParams['privacy_url'] = $privacyUrl;
-
+        if ($imprintUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['imprint_url'] = $imprintUrl;
+        }
+        if ($layout !== \Revenexx\Omitted::Value) {
+            $apiParams['layout'] = $layout;
+        }
+        if ($privacyUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_url'] = $privacyUrl;
+        }
         if (!is_null($texts)) {
             $apiParams['texts'] = $texts;
         }
@@ -112,19 +118,19 @@ class ConsentManagerPolicy extends Service
      * Nothing a visitor sees changes until the next publish.
      *
      * @param string $id
-     * @param ?string $createdAt
-     * @param ?string $idBody
-     * @param ?string $imprintUrl
-     * @param ?Layout $layout
-     * @param ?string $market
-     * @param ?string $privacyUrl
+     * @param string|\Revenexx\Omitted|null $createdAt
+     * @param string|\Revenexx\Omitted|null $idBody
+     * @param string|\Revenexx\Omitted|null $imprintUrl
+     * @param BannerDraftUpdateByIdRequestLayout|\Revenexx\Omitted|null $layout
+     * @param string|\Revenexx\Omitted|null $market
+     * @param string|\Revenexx\Omitted|null $privacyUrl
      * @param ?array $texts
-     * @param ?string $updatedAt
+     * @param string|\Revenexx\Omitted|null $updatedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function consentManagerBannerUpdateById(string $id, ?string $createdAt = null, ?string $idBody = null, ?string $imprintUrl = null, ?Layout $layout = null, ?string $market = null, ?string $privacyUrl = null, ?array $texts = null, ?string $updatedAt = null, ?string $idempotencyKey = null): array
+    public function consentManagerBannerUpdateById(string $id, string|\Revenexx\Omitted|null $createdAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idBody = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $imprintUrl = \Revenexx\Omitted::Value, BannerDraftUpdateByIdRequestLayout|\Revenexx\Omitted|null $layout = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $market = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyUrl = \Revenexx\Omitted::Value, ?array $texts = null, string|\Revenexx\Omitted|null $updatedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -135,17 +141,30 @@ class ConsentManagerPolicy extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['created_at'] = $createdAt;
-        $apiParams['id'] = $idBody;
-        $apiParams['imprint_url'] = $imprintUrl;
-        $apiParams['layout'] = $layout;
-        $apiParams['market'] = $market;
-        $apiParams['privacy_url'] = $privacyUrl;
-
+        if ($createdAt !== \Revenexx\Omitted::Value) {
+            $apiParams['created_at'] = $createdAt;
+        }
+        if ($idBody !== \Revenexx\Omitted::Value) {
+            $apiParams['id'] = $idBody;
+        }
+        if ($imprintUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['imprint_url'] = $imprintUrl;
+        }
+        if ($layout !== \Revenexx\Omitted::Value) {
+            $apiParams['layout'] = $layout;
+        }
+        if ($market !== \Revenexx\Omitted::Value) {
+            $apiParams['market'] = $market;
+        }
+        if ($privacyUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_url'] = $privacyUrl;
+        }
         if (!is_null($texts)) {
             $apiParams['texts'] = $texts;
         }
-        $apiParams['updated_at'] = $updatedAt;
+        if ($updatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['updated_at'] = $updatedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -315,7 +334,6 @@ class ConsentManagerPolicy extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($ttlHours)) {
             $apiParams['ttl_hours'] = $ttlHours;
         }
@@ -366,11 +384,9 @@ class ConsentManagerPolicy extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($material)) {
             $apiParams['material'] = $material;
         }
-
         if (!is_null($note)) {
             $apiParams['note'] = $note;
         }

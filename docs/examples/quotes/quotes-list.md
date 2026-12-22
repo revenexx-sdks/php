@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Quotes;
-use Revenexx\Enums\Origin;
+use Revenexx\Enums\QuotesListOrigin;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,7 +18,7 @@ $result = $quotes->quotesList(
     offset: 0, // optional
     order: 'created_at.desc', // optional
     status: '', // optional
-    origin: Origin::BUYER(), // optional
+    origin: QuotesListOrigin::BUYER(), // optional
     organizationId: '', // optional
     contactId: '', // optional
     ownerId: '', // optional

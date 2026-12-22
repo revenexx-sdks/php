@@ -7,8 +7,11 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\Kind;
-use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\AudienceWriteKind;
+use Revenexx\Enums\AudienceWriteRuleMatch;
+use Revenexx\Enums\AudiencePatchKind;
+use Revenexx\Enums\AudiencePatchRuleMatch;
+use Revenexx\Enums\AudiencePreviewRequestRuleMatch;
 use Revenexx\Enums\Lang;
 
 class Audiences extends Service
@@ -121,20 +124,20 @@ class Audiences extends Service
     /**
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $description
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?Kind $kind
+     * @param ?AudienceWriteKind $kind
      * @param ?mixed $labels
      * @param ?mixed $metadata
-     * @param ?RuleMatch $ruleMatch
+     * @param ?AudienceWriteRuleMatch $ruleMatch
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesCreate(?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function audiencesCreate(?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, ?AudienceWriteKind $kind = null, mixed $labels = null, mixed $metadata = null, ?AudienceWriteRuleMatch $ruleMatch = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -145,41 +148,39 @@ class Audiences extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($ruleMatch)) {
             $apiParams['rule_match'] = $ruleMatch;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -411,20 +412,20 @@ class Audiences extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $description
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?Kind $kind
+     * @param ?AudiencePatchKind $kind
      * @param ?mixed $labels
      * @param ?mixed $metadata
-     * @param ?RuleMatch $ruleMatch
+     * @param ?AudiencePatchRuleMatch $ruleMatch
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?string $externalId = null, mixed $externalRefs = null, ?Kind $kind = null, mixed $labels = null, mixed $metadata = null, ?RuleMatch $ruleMatch = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function audiencesUpdate(string $id, ?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = null, ?AudiencePatchKind $kind = null, mixed $labels = null, mixed $metadata = null, ?AudiencePatchRuleMatch $ruleMatch = null, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -435,41 +436,39 @@ class Audiences extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($ruleMatch)) {
             $apiParams['rule_match'] = $ruleMatch;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -518,19 +517,15 @@ class Audiences extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($description)) {
             $apiParams['description'] = $description;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($targetId)) {
             $apiParams['target_id'] = $targetId;
         }
@@ -563,13 +558,13 @@ class Audiences extends Service
      * says how many were examined and estimates the rest. Nothing is written.
      *
      * @param string $id
-     * @param ?RuleMatch $ruleMatch
+     * @param ?AudiencePreviewRequestRuleMatch $ruleMatch
      * @param ?array $rules
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesPreview(string $id, ?RuleMatch $ruleMatch = null, ?array $rules = null, ?string $idempotencyKey = null): array
+    public function audiencesPreview(string $id, ?AudiencePreviewRequestRuleMatch $ruleMatch = null, ?array $rules = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -580,11 +575,9 @@ class Audiences extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($ruleMatch)) {
             $apiParams['rule_match'] = $ruleMatch;
         }
-
         if (!is_null($rules)) {
             $apiParams['rules'] = $rules;
         }
@@ -674,7 +667,6 @@ class Audiences extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($restart)) {
             $apiParams['restart'] = $restart;
         }

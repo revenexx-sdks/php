@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ClassificationsSystemsOptionsKind;
+use Revenexx\Enums\ClassificationsUsedValuesListKind;
 use Revenexx\Enums\ClassificationsUsedValuesListOrigin;
 
 class ClassificationsUsedValues extends Service
@@ -24,7 +24,7 @@ class ClassificationsUsedValues extends Service
      *
      * @param ?string $id
      * @param ?string $system
-     * @param ?ClassificationsSystemsOptionsKind $kind
+     * @param ?ClassificationsUsedValuesListKind $kind
      * @param ?string $code
      * @param ?ClassificationsUsedValuesListOrigin $origin
      * @param ?string $dataType
@@ -41,7 +41,7 @@ class ClassificationsUsedValues extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsUsedValuesList(?string $id = null, ?string $system = null, ?ClassificationsSystemsOptionsKind $kind = null, ?string $code = null, ?ClassificationsUsedValuesListOrigin $origin = null, ?string $dataType = null, ?string $symbol = null, ?string $release = null, ?bool $verified = null, ?bool $missing = null, ?string $checkedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function classificationsUsedValuesList(?string $id = null, ?string $system = null, ?ClassificationsUsedValuesListKind $kind = null, ?string $code = null, ?ClassificationsUsedValuesListOrigin $origin = null, ?string $dataType = null, ?string $symbol = null, ?string $release = null, ?bool $verified = null, ?bool $missing = null, ?string $checkedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],

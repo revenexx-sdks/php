@@ -8,7 +8,7 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\ClassificationsReleasesSwitchesStatus;
 use Revenexx\Enums\ClassificationsReleasesCompareKind;
-use Revenexx\Enums\Change;
+use Revenexx\Enums\ClassificationsReleasesCompareChange;
 
 final class ClassificationsReleasesTest extends TestCase
 {

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IncludeEnum;
+use Revenexx\Enums\IntegrationsListTemplatesInclude;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,6 +16,6 @@ $integrations = new Integrations($client);
 $result = $integrations->integrationsListTemplates(
     include: '', // optional
     slugs: '', // optional
-    includeBody: IncludeEnum::DEFINITION(), // optional
+    includeBody: IntegrationsListTemplatesInclude::DEFINITION(), // optional
     slugsBody: '' // optional
 );```

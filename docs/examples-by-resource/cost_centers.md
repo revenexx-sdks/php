@@ -55,7 +55,7 @@ List Budget
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\Discarded;
+use Revenexx\Enums\CostCentersBudgetsListDiscarded;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -69,7 +69,7 @@ $result = $costCenters->costCentersBudgetsList(
     limit: 1, // optional
     offset: 1, // optional
     order: '', // optional
-    discarded: Discarded::INCLUDE() // optional
+    discarded: CostCentersBudgetsListDiscarded::INCLUDE() // optional
 );```
 
 ## cost-centers-budgets-create
@@ -447,7 +447,7 @@ Create a cost centre
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\BudgetType;
+use Revenexx\Enums\CostCenterCreateRequestBudgetType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -463,7 +463,7 @@ $result = $costCenters->costCentersCreate(
     organizationId: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: BudgetType::MONETARY(), // optional
+    budgetType: CostCenterCreateRequestBudgetType::MONETARY(), // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional
     externalRefs: [
@@ -537,7 +537,7 @@ Update a cost centre
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\BudgetType;
+use Revenexx\Enums\CostCenterUpdateRequestBudgetType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -551,7 +551,7 @@ $result = $costCenters->costCentersUpdate(
     id: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: BudgetType::MONETARY(), // optional
+    budgetType: CostCenterUpdateRequestBudgetType::MONETARY(), // optional
     code: '', // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional
@@ -635,7 +635,7 @@ Evaluate budget-aware conditions (availableBudget, personalLimit) for a spend; r
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\Conditions;
+use Revenexx\Enums\EvaluateRequestConditions;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -647,7 +647,7 @@ $costCenters = new CostCenters($client);
 
 $result = $costCenters->costCentersEvaluate(
     amount: 9.99,
-    conditions: [Conditions::AVAILABLEBUDGET()], // optional
+    conditions: [EvaluateRequestConditions::AVAILABLEBUDGET()], // optional
     contactId: '', // optional
     costCenterId: '', // optional
     currency: '', // optional
@@ -771,7 +771,7 @@ Create a restriction
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\CostCentersRestrictionsCreateType;
+use Revenexx\Enums\CostCenterRestrictionCreateRequestType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -784,7 +784,7 @@ $costCenters = new CostCenters($client);
 $result = $costCenters->costCentersRestrictionsCreate(
     costCenterId: '',
     parameters: [],
-    type: CostCentersRestrictionsCreateType::CONTACT(),
+    type: CostCenterRestrictionCreateRequestType::CONTACT(),
     active: true, // optional
     idempotencyKey: '' // optional
 );```
@@ -843,7 +843,7 @@ Update a restriction
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\CostCentersRestrictionsCreateType;
+use Revenexx\Enums\CostCenterRestrictionUpdateRequestType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -858,7 +858,7 @@ $result = $costCenters->costCentersRestrictionsUpdate(
     active: true, // optional
     costCenterId: '', // optional
     parameters: [], // optional
-    type: CostCentersRestrictionsCreateType::CONTACT(), // optional
+    type: CostCenterRestrictionUpdateRequestType::CONTACT(), // optional
     idempotencyKey: '' // optional
 );```
 

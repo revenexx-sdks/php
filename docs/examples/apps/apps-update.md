@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Runtime;
-use Revenexx\Enums\Scopes;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\AppsUpdateRuntime;
+use Revenexx\Enums\AppsUpdateScopes;
+use Revenexx\Enums\AppsUpdateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -31,11 +31,11 @@ $result = $apps->appsUpdate(
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    runtime: Runtime::NODE18_0(), // optional
+    runtime: AppsUpdateRuntime::NODE18_0(), // optional
     schedule: '0 3 * * *', // optional
-    scopes: [Scopes::SESSIONSWRITE()], // optional
+    scopes: [AppsUpdateScopes::SESSIONSWRITE()], // optional
     specification: 's-1vcpu-512mb', // optional
     timeout: 1, // optional
     vcsPreviewsEnabled: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: AppsUpdateVcsTriggerMode::PUSH() // optional
 );```

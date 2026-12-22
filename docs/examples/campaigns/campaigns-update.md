@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\AttributionModel;
-use Revenexx\Enums\GoalMetric;
-use Revenexx\Enums\CampaignsCreateStatus;
+use Revenexx\Enums\CampaignPatchAttributionModel;
+use Revenexx\Enums\CampaignPatchGoalMetric;
+use Revenexx\Enums\CampaignPatchStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,7 +17,7 @@ $campaigns = new Campaigns($client);
 
 $result = $campaigns->campaignsUpdate(
     id: '',
-    attributionModel: AttributionModel::FIRSTTOUCH(), // optional
+    attributionModel: CampaignPatchAttributionModel::FIRSTTOUCH(), // optional
     audienceIds: null, // optional
     code: '', // optional
     compareCampaignId: '', // optional
@@ -26,7 +26,7 @@ $result = $campaigns->campaignsUpdate(
     endsAt: '2026-01-01T12:00:00Z', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    goalMetric: GoalMetric::REVENUE(), // optional
+    goalMetric: CampaignPatchGoalMetric::REVENUE(), // optional
     goalValue: 9.99, // optional
     metadata: null, // optional
     name: '', // optional
@@ -34,7 +34,7 @@ $result = $campaigns->campaignsUpdate(
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: CampaignsCreateStatus::DRAFT(), // optional
+    status: CampaignPatchStatus::DRAFT(), // optional
     tags: null, // optional
     utmCampaign: '', // optional
     idempotencyKey: '' // optional

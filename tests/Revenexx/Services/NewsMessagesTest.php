@@ -6,8 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Priority;
-use Revenexx\Enums\Purpose;
+use Revenexx\Enums\MessageWritePriority;
+use Revenexx\Enums\MessageWritePurpose;
 
 final class NewsMessagesTest extends TestCase
 {

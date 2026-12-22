@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\CustomersOrganizationsChangeCreditReason;
-use Revenexx\Enums\CreditLimitMode;
+use Revenexx\Enums\OrganizationChangeCreditRequestReason;
+use Revenexx\Enums\OrganizationChangeCreditRequestCreditLimitMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,9 +16,9 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsChangeCredit(
     id: '',
-    reason: CustomersOrganizationsChangeCreditReason::RATINGCHANGED(),
+    reason: OrganizationChangeCreditRequestReason::RATINGCHANGED(),
     creditLimit: 9.99, // optional
-    creditLimitMode: CreditLimitMode::UNSET(), // optional
+    creditLimitMode: OrganizationChangeCreditRequestCreditLimitMode::UNSET(), // optional
     note: '', // optional
     idempotencyKey: '' // optional
 );```

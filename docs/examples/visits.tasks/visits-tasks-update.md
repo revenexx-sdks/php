@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\VisitsTasks;
-use Revenexx\Enums\VisitsTasksCreateLinkKind;
+use Revenexx\Enums\TaskUpdateLinkKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,7 +21,7 @@ $result = $visitsTasks->visitsTasksUpdate(
     contactName: '', // optional
     dueAt: '2026-01-01T12:00:00Z', // optional
     linkId: '', // optional
-    linkKind: VisitsTasksCreateLinkKind::VISIT(), // optional
+    linkKind: TaskUpdateLinkKind::VISIT(), // optional
     note: '', // optional
     organizationId: '', // optional
     remindAt: '2026-01-01T12:00:00Z', // optional

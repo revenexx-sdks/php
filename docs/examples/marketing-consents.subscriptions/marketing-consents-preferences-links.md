@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\PreferenceLinksRequestChannel;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,6 +15,6 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsPreferencesLinks(
     recipients: [],
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: PreferenceLinksRequestChannel::EMAIL(), // optional
     idempotencyKey: '' // optional
 );```

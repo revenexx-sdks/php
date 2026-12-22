@@ -93,14 +93,14 @@ class CampaignsBudgets extends Service
      * @param string $campaignId
      * @param string $line
      * @param ?string $currency
-     * @param ?string $notes
+     * @param string|\Revenexx\Omitted|null $notes
      * @param ?float $planned
      * @param ?float $spent
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsBudgetsCreate(string $campaignId, string $line, ?string $currency = null, ?string $notes = null, ?float $planned = null, ?float $spent = null, ?string $idempotencyKey = null): array
+    public function campaignsBudgetsCreate(string $campaignId, string $line, ?string $currency = null, string|\Revenexx\Omitted|null $notes = \Revenexx\Omitted::Value, ?float $planned = null, ?float $spent = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -112,17 +112,16 @@ class CampaignsBudgets extends Service
 
         $apiParams = [];
         $apiParams['campaign_id'] = $campaignId;
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
         $apiParams['line'] = $line;
-        $apiParams['notes'] = $notes;
-
+        if ($notes !== \Revenexx\Omitted::Value) {
+            $apiParams['notes'] = $notes;
+        }
         if (!is_null($planned)) {
             $apiParams['planned'] = $planned;
         }
-
         if (!is_null($spent)) {
             $apiParams['spent'] = $spent;
         }
@@ -225,14 +224,14 @@ class CampaignsBudgets extends Service
      * @param ?string $campaignId
      * @param ?string $currency
      * @param ?string $line
-     * @param ?string $notes
+     * @param string|\Revenexx\Omitted|null $notes
      * @param ?float $planned
      * @param ?float $spent
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsBudgetsUpdate(string $id, ?string $campaignId = null, ?string $currency = null, ?string $line = null, ?string $notes = null, ?float $planned = null, ?float $spent = null, ?string $idempotencyKey = null): array
+    public function campaignsBudgetsUpdate(string $id, ?string $campaignId = null, ?string $currency = null, ?string $line = null, string|\Revenexx\Omitted|null $notes = \Revenexx\Omitted::Value, ?float $planned = null, ?float $spent = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -243,24 +242,21 @@ class CampaignsBudgets extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($campaignId)) {
             $apiParams['campaign_id'] = $campaignId;
         }
-
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-
         if (!is_null($line)) {
             $apiParams['line'] = $line;
         }
-        $apiParams['notes'] = $notes;
-
+        if ($notes !== \Revenexx\Omitted::Value) {
+            $apiParams['notes'] = $notes;
+        }
         if (!is_null($planned)) {
             $apiParams['planned'] = $planned;
         }
-
         if (!is_null($spent)) {
             $apiParams['spent'] = $spent;
         }

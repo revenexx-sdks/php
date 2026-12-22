@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
-use Revenexx\Enums\MarketingConsentsSubscriptionsRequestSource;
+use Revenexx\Enums\SubscriptionRequestChannel;
+use Revenexx\Enums\SubscriptionRequestSource;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -29,7 +29,7 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsRequest
         'utm_source' => 'google'
     ], // optional
     campaignRef: '7a8b9c0d-0000-4000-8000-000000000000', // optional
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: SubscriptionRequestChannel::EMAIL(), // optional
     consentTextId: '', // optional
     contactId: '', // optional
     email: 'anna.berger@example.com', // optional
@@ -39,7 +39,7 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsRequest
     locale: 'de', // optional
     pageUrl: 'https://shop.example.com/newsletter', // optional
     phone: '+4915112345678', // optional
-    source: MarketingConsentsSubscriptionsRequestSource::FORM(), // optional
+    source: SubscriptionRequestSource::FORM(), // optional
     sourceRef: 'form:5e6f7a8b-0000-4000-8000-000000000000', // optional
     userAgent: '', // optional
     idempotencyKey: '' // optional

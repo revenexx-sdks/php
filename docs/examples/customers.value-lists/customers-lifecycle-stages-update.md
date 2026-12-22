@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\LifecycleStageUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -28,6 +28,6 @@ $result = $customersValueLists->customersLifecycleStagesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Customer', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: LifecycleStageUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

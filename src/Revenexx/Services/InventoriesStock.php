@@ -31,18 +31,18 @@ class InventoriesStock extends Service
      * item are refused. A reason is mandatory unless movement_reason_required is
      * 'none'.
      *
-     * @param ?string $externalRef
+     * @param string|\Revenexx\Omitted|null $externalRef
      * @param ?array $items
-     * @param ?string $locationCode
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?string $reason
-     * @param ?string $sku
+     * @param string|\Revenexx\Omitted|null $locationCode
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param string|\Revenexx\Omitted|null $reason
+     * @param string|\Revenexx\Omitted|null $sku
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesAdjust(?string $externalRef = null, ?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function inventoriesAdjust(string|\Revenexx\Omitted|null $externalRef = \Revenexx\Omitted::Value, ?array $items = null, string|\Revenexx\Omitted|null $locationCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -53,16 +53,27 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['external_ref'] = $externalRef;
-
+        if ($externalRef !== \Revenexx\Omitted::Value) {
+            $apiParams['external_ref'] = $externalRef;
+        }
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-        $apiParams['location_code'] = $locationCode;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['reason'] = $reason;
-        $apiParams['sku'] = $sku;
+        if ($locationCode !== \Revenexx\Omitted::Value) {
+            $apiParams['location_code'] = $locationCode;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -115,15 +126,15 @@ class InventoriesStock extends Service
      * kind `rep` there too.
      *
      * @param ?array $items
-     * @param ?string $locationCode
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?string $sku
+     * @param string|\Revenexx\Omitted|null $locationCode
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param string|\Revenexx\Omitted|null $sku
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesAvailability(?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function inventoriesAvailability(?array $items = null, string|\Revenexx\Omitted|null $locationCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -134,14 +145,21 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-        $apiParams['location_code'] = $locationCode;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['sku'] = $sku;
+        if ($locationCode !== \Revenexx\Omitted::Value) {
+            $apiParams['location_code'] = $locationCode;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -311,11 +329,11 @@ class InventoriesStock extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
      * @param ?bool $isSystem
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?bool $orderable
      * @param ?int $position
      * @param ?AvailabilityStateTone $tone
@@ -323,7 +341,7 @@ class InventoriesStock extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesAvailabilityStatesCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?bool $isSystem = null, ?array $labels = null, ?bool $orderable = null, ?int $position = null, ?AvailabilityStateTone $tone = null, ?string $idempotencyKey = null): array
+    public function inventoriesAvailabilityStatesCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, ?bool $isSystem = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?bool $orderable = null, ?int $position = null, ?AvailabilityStateTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -334,32 +352,32 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($isSystem)) {
             $apiParams['is_system'] = $isSystem;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($orderable)) {
             $apiParams['orderable'] = $orderable;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -518,11 +536,11 @@ class InventoriesStock extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
      * @param ?bool $isSystem
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?bool $orderable
      * @param ?int $position
      * @param ?string $title
@@ -531,7 +549,7 @@ class InventoriesStock extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesAvailabilityStatesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?bool $isSystem = null, ?array $labels = null, ?bool $orderable = null, ?int $position = null, ?string $title = null, ?AvailabilityStateTone $tone = null, ?string $idempotencyKey = null): array
+    public function inventoriesAvailabilityStatesUpdate(string $id, ?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, ?bool $isSystem = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?bool $orderable = null, ?int $position = null, ?string $title = null, ?AvailabilityStateTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -542,38 +560,36 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($isSystem)) {
             $apiParams['is_system'] = $isSystem;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($orderable)) {
             $apiParams['orderable'] = $orderable;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -752,18 +768,18 @@ class InventoriesStock extends Service
      * is new. A reason is optional unless movement_reason_required is 'all'.
      * Takes a batch or one item inline.
      *
-     * @param ?string $externalRef
+     * @param string|\Revenexx\Omitted|null $externalRef
      * @param ?array $items
-     * @param ?string $locationCode
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?string $reason
-     * @param ?string $sku
+     * @param string|\Revenexx\Omitted|null $locationCode
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param string|\Revenexx\Omitted|null $reason
+     * @param string|\Revenexx\Omitted|null $sku
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesReceive(?string $externalRef = null, ?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function inventoriesReceive(string|\Revenexx\Omitted|null $externalRef = \Revenexx\Omitted::Value, ?array $items = null, string|\Revenexx\Omitted|null $locationCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -774,16 +790,27 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['external_ref'] = $externalRef;
-
+        if ($externalRef !== \Revenexx\Omitted::Value) {
+            $apiParams['external_ref'] = $externalRef;
+        }
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-        $apiParams['location_code'] = $locationCode;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['reason'] = $reason;
-        $apiParams['sku'] = $sku;
+        if ($locationCode !== \Revenexx\Omitted::Value) {
+            $apiParams['location_code'] = $locationCode;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -906,20 +933,20 @@ class InventoriesStock extends Service
      * because no stock moved. That branch is why this route answers 200 and its
      * sibling `receive` answers 201: a restock may legitimately create nothing.
      *
-     * @param ?string $externalRef
+     * @param string|\Revenexx\Omitted|null $externalRef
      * @param ?array $items
-     * @param ?string $locationCode
-     * @param ?string $orderRef
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?string $reason
-     * @param ?bool $restock
-     * @param ?string $sku
+     * @param string|\Revenexx\Omitted|null $locationCode
+     * @param string|\Revenexx\Omitted|null $orderRef
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param string|\Revenexx\Omitted|null $reason
+     * @param bool|\Revenexx\Omitted|null $restock
+     * @param string|\Revenexx\Omitted|null $sku
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesRestock(?string $externalRef = null, ?array $items = null, ?string $locationCode = null, ?string $orderRef = null, ?string $productId = null, ?float $quantity = null, ?string $reason = null, ?bool $restock = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function inventoriesRestock(string|\Revenexx\Omitted|null $externalRef = \Revenexx\Omitted::Value, ?array $items = null, string|\Revenexx\Omitted|null $locationCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $orderRef = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $restock = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -930,18 +957,33 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['external_ref'] = $externalRef;
-
+        if ($externalRef !== \Revenexx\Omitted::Value) {
+            $apiParams['external_ref'] = $externalRef;
+        }
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-        $apiParams['location_code'] = $locationCode;
-        $apiParams['order_ref'] = $orderRef;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['reason'] = $reason;
-        $apiParams['restock'] = $restock;
-        $apiParams['sku'] = $sku;
+        if ($locationCode !== \Revenexx\Omitted::Value) {
+            $apiParams['location_code'] = $locationCode;
+        }
+        if ($orderRef !== \Revenexx\Omitted::Value) {
+            $apiParams['order_ref'] = $orderRef;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
+        if ($restock !== \Revenexx\Omitted::Value) {
+            $apiParams['restock'] = $restock;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1124,17 +1166,17 @@ class InventoriesStock extends Service
      * between two simultaneous creates.
      *
      * @param string $locationId
-     * @param ?string $availabilityCode
-     * @param ?string $expectedAt
-     * @param ?array $metadata
-     * @param ?string $productId
-     * @param ?float $reorderPoint
-     * @param ?string $sku
+     * @param string|\Revenexx\Omitted|null $availabilityCode
+     * @param string|\Revenexx\Omitted|null $expectedAt
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $reorderPoint
+     * @param string|\Revenexx\Omitted|null $sku
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesStockCreate(string $locationId, ?string $availabilityCode = null, ?string $expectedAt = null, ?array $metadata = null, ?string $productId = null, ?float $reorderPoint = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function inventoriesStockCreate(string $locationId, string|\Revenexx\Omitted|null $availabilityCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expectedAt = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $reorderPoint = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1145,13 +1187,25 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['availability_code'] = $availabilityCode;
-        $apiParams['expected_at'] = $expectedAt;
+        if ($availabilityCode !== \Revenexx\Omitted::Value) {
+            $apiParams['availability_code'] = $availabilityCode;
+        }
+        if ($expectedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expected_at'] = $expectedAt;
+        }
         $apiParams['location_id'] = $locationId;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['product_id'] = $productId;
-        $apiParams['reorder_point'] = $reorderPoint;
-        $apiParams['sku'] = $sku;
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($reorderPoint !== \Revenexx\Omitted::Value) {
+            $apiParams['reorder_point'] = $reorderPoint;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1205,13 +1259,13 @@ class InventoriesStock extends Service
      * Every linked stock row is an update, so it publishes `stock_level.updated`
      * like any other.
      *
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?bool $dryRun
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesStockMigrateProducts(?string $cursor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function inventoriesStockMigrateProducts(string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1222,8 +1276,9 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
-
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
@@ -1383,18 +1438,18 @@ class InventoriesStock extends Service
      * of the same location already tracks.
      *
      * @param string $id
-     * @param ?string $availabilityCode
-     * @param ?string $expectedAt
+     * @param string|\Revenexx\Omitted|null $availabilityCode
+     * @param string|\Revenexx\Omitted|null $expectedAt
      * @param ?string $locationId
-     * @param ?array $metadata
-     * @param ?string $productId
-     * @param ?float $reorderPoint
-     * @param ?string $sku
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $reorderPoint
+     * @param string|\Revenexx\Omitted|null $sku
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesStockUpdate(string $id, ?string $availabilityCode = null, ?string $expectedAt = null, ?string $locationId = null, ?array $metadata = null, ?string $productId = null, ?float $reorderPoint = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function inventoriesStockUpdate(string $id, string|\Revenexx\Omitted|null $availabilityCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expectedAt = \Revenexx\Omitted::Value, ?string $locationId = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $reorderPoint = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1405,16 +1460,27 @@ class InventoriesStock extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['availability_code'] = $availabilityCode;
-        $apiParams['expected_at'] = $expectedAt;
-
+        if ($availabilityCode !== \Revenexx\Omitted::Value) {
+            $apiParams['availability_code'] = $availabilityCode;
+        }
+        if ($expectedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expected_at'] = $expectedAt;
+        }
         if (!is_null($locationId)) {
             $apiParams['location_id'] = $locationId;
         }
-        $apiParams['metadata'] = $metadata;
-        $apiParams['product_id'] = $productId;
-        $apiParams['reorder_point'] = $reorderPoint;
-        $apiParams['sku'] = $sku;
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($reorderPoint !== \Revenexx\Omitted::Value) {
+            $apiParams['reorder_point'] = $reorderPoint;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1450,12 +1516,12 @@ class InventoriesStock extends Service
      *
      * @param string $id
      * @param float $quantity
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesStockAdjust(string $id, float $quantity, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function inventoriesStockAdjust(string $id, float $quantity, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1467,7 +1533,9 @@ class InventoriesStock extends Service
 
         $apiParams = [];
         $apiParams['quantity'] = $quantity;
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

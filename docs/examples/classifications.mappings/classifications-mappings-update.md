@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsMappings;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsUpdateRelation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,6 +16,6 @@ $classificationsMappings = new ClassificationsMappings($client);
 $result = $classificationsMappings->classificationsMappingsUpdate(
     id: '',
     note: '', // optional
-    relation: Relation::EXACT(), // optional
+    relation: ClassificationsMappingsUpdateRelation::EXACT(), // optional
     idempotencyKey: '' // optional
 );```

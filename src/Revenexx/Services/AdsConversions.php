@@ -180,15 +180,12 @@ class AdsConversions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($error)) {
             $apiParams['error'] = $error;
         }
-
         if (!is_null($externalRef)) {
             $apiParams['external_ref'] = $externalRef;
         }
-
         if (!is_null($ok)) {
             $apiParams['ok'] = $ok;
         }

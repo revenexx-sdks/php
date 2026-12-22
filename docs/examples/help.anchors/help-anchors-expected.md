@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpAnchors;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,5 +14,5 @@ $client = (new Client())
 $helpAnchors = new HelpAnchors($client);
 
 $result = $helpAnchors->helpAnchorsExpected(
-    surface: HelpAnchorsListSurface::SHOP() // optional
+    surface: HelpSurface::SHOP() // optional
 );```

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Campaigns;
-use Revenexx\Enums\AssetApp;
+use Revenexx\Enums\CampaignDetachRequestAssetApp;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $campaigns = new Campaigns($client);
 $result = $campaigns->campaignsDetach(
     id: '',
     adCampaignLinkId: '', // optional
-    assetApp: AssetApp::PROMOTIONS(), // optional
+    assetApp: CampaignDetachRequestAssetApp::PROMOTIONS(), // optional
     assetEntity: '', // optional
     assetId: '', // optional
     formId: '', // optional

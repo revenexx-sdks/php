@@ -11,7 +11,7 @@ use Revenexx\Client;
 use Revenexx\Services\NewsAnnouncements;
 use Revenexx\Enums\NewsAnnouncementsListState;
 use Revenexx\Enums\NewsAnnouncementsListKind;
-use Revenexx\Enums\Purpose;
+use Revenexx\Enums\NewsAnnouncementsListPurpose;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -26,7 +26,7 @@ $result = $newsAnnouncements->newsAnnouncementsList(
     offset: 1, // optional
     state: NewsAnnouncementsListState::DRAFT(), // optional
     kind: NewsAnnouncementsListKind::ANNOUNCEMENT(), // optional
-    purpose: Purpose::SERVICE(), // optional
+    purpose: NewsAnnouncementsListPurpose::SERVICE(), // optional
     author: '' // optional
 );```
 
@@ -39,8 +39,8 @@ Write an announcement as a draft
 
 use Revenexx\Client;
 use Revenexx\Services\NewsAnnouncements;
-use Revenexx\Enums\Priority;
-use Revenexx\Enums\Purpose;
+use Revenexx\Enums\AnnouncementWritePriority;
+use Revenexx\Enums\AnnouncementWritePurpose;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -60,10 +60,10 @@ $result = $newsAnnouncements->newsAnnouncementsCreate(
     notifyEmail: true, // optional
     notifyPush: true, // optional
     pinnedUntil: '2026-01-01T12:00:00Z', // optional
-    priority: Priority::NORMAL(), // optional
+    priority: AnnouncementWritePriority::NORMAL(), // optional
     productIds: [], // optional
     publishAt: '2026-01-01T12:00:00Z', // optional
-    purpose: Purpose::SERVICE(), // optional
+    purpose: AnnouncementWritePurpose::SERVICE(), // optional
     requiresAck: true, // optional
     translations: [], // optional
     validFrom: '2026-01-01T12:00:00Z', // optional
@@ -102,8 +102,8 @@ Change an announcement
 
 use Revenexx\Client;
 use Revenexx\Services\NewsAnnouncements;
-use Revenexx\Enums\Priority;
-use Revenexx\Enums\Purpose;
+use Revenexx\Enums\AnnouncementChangePriority;
+use Revenexx\Enums\AnnouncementChangePurpose;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -123,10 +123,10 @@ $result = $newsAnnouncements->newsAnnouncementsUpdate(
     notifyEmail: true, // optional
     notifyPush: true, // optional
     pinnedUntil: '2026-01-01T12:00:00Z', // optional
-    priority: Priority::NORMAL(), // optional
+    priority: AnnouncementChangePriority::NORMAL(), // optional
     productIds: [], // optional
     publishAt: '2026-01-01T12:00:00Z', // optional
-    purpose: Purpose::SERVICE(), // optional
+    purpose: AnnouncementChangePurpose::SERVICE(), // optional
     requiresAck: true, // optional
     title: '', // optional
     translations: [], // optional

@@ -6,13 +6,18 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\BuildRuntime;
-use Revenexx\Enums\Framework;
-use Revenexx\Enums\Adapter;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\ReleaseMode;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
-use Revenexx\Enums\AppsGetDeploymentDownloadType;
+use Revenexx\Enums\SitesCreateBuildRuntime;
+use Revenexx\Enums\SitesCreateFramework;
+use Revenexx\Enums\SitesCreateAdapter;
+use Revenexx\Enums\SitesCreateVcsTriggerMode;
+use Revenexx\Enums\SitesUpdateFramework;
+use Revenexx\Enums\SitesUpdateAdapter;
+use Revenexx\Enums\SitesUpdateBuildRuntime;
+use Revenexx\Enums\SitesUpdateVcsTriggerMode;
+use Revenexx\Enums\SitesCreateDeploymentReleaseMode;
+use Revenexx\Enums\SitesCreateTemplateDeploymentType;
+use Revenexx\Enums\SitesCreateVcsDeploymentType;
+use Revenexx\Enums\SitesGetDeploymentDownloadType;
 
 final class SitesTest extends TestCase
 {
@@ -87,8 +92,8 @@ final class SitesTest extends TestCase
             ->andReturn($data);
 
         $response = $this->sites->sitesCreate(
-            BuildRuntime::NODE18_0(),
-            Framework::ANALOG(),
+            SitesCreateBuildRuntime::NODE18_0(),
+            SitesCreateFramework::ANALOG(),
             "",
             ""
         );
@@ -235,7 +240,7 @@ final class SitesTest extends TestCase
 
         $response = $this->sites->sitesUpdate(
             "",
-            Framework::ANALOG(),
+            SitesUpdateFramework::ANALOG(),
             ""
         );
 
@@ -454,7 +459,7 @@ final class SitesTest extends TestCase
             "",
             "",
             "",
-            CubesCreateVcsDeploymentType::BRANCH()
+            SitesCreateTemplateDeploymentType::BRANCH()
         );
 
         $this->assertSame($data, $response);
@@ -504,7 +509,7 @@ final class SitesTest extends TestCase
         $response = $this->sites->sitesCreateVcsDeployment(
             "",
             "main",
-            CubesCreateVcsDeploymentType::BRANCH()
+            SitesCreateVcsDeploymentType::BRANCH()
         );
 
         $this->assertSame($data, $response);

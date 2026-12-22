@@ -6,8 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\EntityType;
-use Revenexx\Enums\ProductsListKind;
+use Revenexx\Enums\ProductsAttributeSchemaEntityType;
+use Revenexx\Enums\ProductsKind;
 
 final class ProductsDataModelTest extends TestCase
 {

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\SalesRepsCoverage;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\AssignmentRoleUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -30,6 +30,6 @@ $result = $salesRepsCoverage->salesRepsAssignmentRolesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Field sales', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: AssignmentRoleUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```

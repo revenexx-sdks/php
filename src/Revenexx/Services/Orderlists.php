@@ -141,20 +141,20 @@ class Orderlists extends Service
      * @param string $name
      * @param string $ownerId
      * @param string $ownerName
-     * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
      * @param ?array $items
      * @param ?string $kind
-     * @param ?array $metadata
-     * @param ?string $organizationId
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?bool $shared
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsCreate(string $name, string $ownerId, string $ownerName, ?string $externalId = null, ?array $externalRefs = null, ?array $items = null, ?string $kind = null, ?array $metadata = null, ?string $organizationId = null, ?bool $shared = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function orderlistsCreate(string $name, string $ownerId, string $ownerName, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, ?array $items = null, ?string $kind = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?bool $shared = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -165,27 +165,36 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['metadata'] = $metadata;
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['organization_id'] = $organizationId;
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         $apiParams['owner_id'] = $ownerId;
         $apiParams['owner_name'] = $ownerName;
-
         if (!is_null($shared)) {
             $apiParams['shared'] = $shared;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -320,30 +329,30 @@ class Orderlists extends Service
      *
      * @param string $listId
      * @param string $name
-     * @param ?string $categorySlug
-     * @param ?string $costCenterId
-     * @param ?string $currency
-     * @param ?string $customSku
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $image
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $categorySlug
+     * @param string|\Revenexx\Omitted|null $costCenterId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $customSku
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $image
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $position
      * @param ?mixed $positionTexts
-     * @param ?float $price
-     * @param ?string $productId
+     * @param float|\Revenexx\Omitted|null $price
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $subcategorySlug
-     * @param ?float $taxRate
-     * @param ?string $unit
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $subcategorySlug
+     * @param float|\Revenexx\Omitted|null $taxRate
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemCreate(string $listId, string $name, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function orderlistsItemCreate(string $listId, string $name, string|\Revenexx\Omitted|null $categorySlug = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customSku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $image = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $position = null, mixed $positionTexts = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $price = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantity = null, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subcategorySlug = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $taxRate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -354,33 +363,65 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['category_slug'] = $categorySlug;
-        $apiParams['cost_center_id'] = $costCenterId;
-        $apiParams['currency'] = $currency;
-        $apiParams['custom_sku'] = $customSku;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['image'] = $image;
+        if ($categorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['category_slug'] = $categorySlug;
+        }
+        if ($costCenterId !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center_id'] = $costCenterId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($customSku !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_sku'] = $customSku;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($image !== \Revenexx\Omitted::Value) {
+            $apiParams['image'] = $image;
+        }
         $apiParams['list_id'] = $listId;
-        $apiParams['metadata'] = $metadata;
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['position_texts'] = $positionTexts;
-        $apiParams['price'] = $price;
-        $apiParams['product_id'] = $productId;
-
+        if ($positionTexts !== \Revenexx\Omitted::Value) {
+            $apiParams['position_texts'] = $positionTexts;
+        }
+        if ($price !== \Revenexx\Omitted::Value) {
+            $apiParams['price'] = $price;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-        $apiParams['sku'] = $sku;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['subcategory_slug'] = $subcategorySlug;
-        $apiParams['tax_rate'] = $taxRate;
-        $apiParams['unit'] = $unit;
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($subcategorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['subcategory_slug'] = $subcategorySlug;
+        }
+        if ($taxRate !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_rate'] = $taxRate;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -456,31 +497,31 @@ class Orderlists extends Service
      * columns a position update writes are taken from it.
      *
      * @param string $id
-     * @param ?string $categorySlug
-     * @param ?string $costCenterId
-     * @param ?string $currency
-     * @param ?string $customSku
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $image
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $categorySlug
+     * @param string|\Revenexx\Omitted|null $costCenterId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $customSku
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $image
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?int $position
      * @param ?mixed $positionTexts
-     * @param ?float $price
-     * @param ?string $productId
+     * @param float|\Revenexx\Omitted|null $price
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $subcategorySlug
-     * @param ?float $taxRate
-     * @param ?string $unit
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $subcategorySlug
+     * @param float|\Revenexx\Omitted|null $taxRate
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemUpdate(string $id, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?string $name = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function orderlistsItemUpdate(string $id, string|\Revenexx\Omitted|null $categorySlug = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customSku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $image = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, mixed $positionTexts = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $price = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantity = null, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subcategorySlug = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $taxRate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -491,35 +532,66 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['category_slug'] = $categorySlug;
-        $apiParams['cost_center_id'] = $costCenterId;
-        $apiParams['currency'] = $currency;
-        $apiParams['custom_sku'] = $customSku;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['image'] = $image;
-        $apiParams['metadata'] = $metadata;
-
+        if ($categorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['category_slug'] = $categorySlug;
+        }
+        if ($costCenterId !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center_id'] = $costCenterId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($customSku !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_sku'] = $customSku;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($image !== \Revenexx\Omitted::Value) {
+            $apiParams['image'] = $image;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['position_texts'] = $positionTexts;
-        $apiParams['price'] = $price;
-        $apiParams['product_id'] = $productId;
-
+        if ($positionTexts !== \Revenexx\Omitted::Value) {
+            $apiParams['position_texts'] = $positionTexts;
+        }
+        if ($price !== \Revenexx\Omitted::Value) {
+            $apiParams['price'] = $price;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-        $apiParams['sku'] = $sku;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['subcategory_slug'] = $subcategorySlug;
-        $apiParams['tax_rate'] = $taxRate;
-        $apiParams['unit'] = $unit;
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($subcategorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['subcategory_slug'] = $subcategorySlug;
+        }
+        if ($taxRate !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_rate'] = $taxRate;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -620,17 +692,17 @@ class Orderlists extends Service
      * @param string $code
      * @param string $title
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?OrderListKindTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsKindsCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?OrderListKindTone $tone = null, ?string $idempotencyKey = null): array
+    public function orderlistsKindsCreate(string $code, string $title, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?OrderListKindTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -641,24 +713,26 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -802,10 +876,10 @@ class Orderlists extends Service
      *
      * @param string $id
      * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
      * @param ?OrderListKindTone $tone
@@ -813,7 +887,7 @@ class Orderlists extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsKindsUpdate(string $id, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?OrderListKindTone $tone = null, ?string $idempotencyKey = null): array
+    public function orderlistsKindsUpdate(string $id, ?bool $active = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $isDefault = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?OrderListKindTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -824,26 +898,27 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -1284,21 +1359,21 @@ class Orderlists extends Service
      * changes are all 400s rather than a no-op that only moves `updated_at`.
      *
      * @param string $id
-     * @param ?string $externalId
-     * @param ?array $externalRefs
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
      * @param ?string $kind
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $ownerId
      * @param ?bool $shared
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsUpdate(string $id, ?string $externalId = null, ?array $externalRefs = null, ?string $kind = null, ?array $metadata = null, ?string $name = null, ?string $organizationId = null, ?string $ownerId = null, ?bool $shared = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function orderlistsUpdate(string $id, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, ?string $kind = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $ownerId = null, ?bool $shared = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1309,28 +1384,36 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($ownerId)) {
             $apiParams['owner_id'] = $ownerId;
         }
-
         if (!is_null($shared)) {
             $apiParams['shared'] = $shared;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1394,15 +1477,15 @@ class Orderlists extends Service
      * carts.items.create, carts.items.replace.
      *
      * @param string $id
-     * @param ?string $cartId
-     * @param ?string $currency
-     * @param ?string $market
+     * @param string|\Revenexx\Omitted|null $cartId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $market
      * @param ?OrderListCartMode $mode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsToCart(string $id, ?string $cartId = null, ?string $currency = null, ?string $market = null, ?OrderListCartMode $mode = null, ?string $idempotencyKey = null): array
+    public function orderlistsToCart(string $id, string|\Revenexx\Omitted|null $cartId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $market = \Revenexx\Omitted::Value, ?OrderListCartMode $mode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1413,10 +1496,15 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
-        $apiParams['currency'] = $currency;
-        $apiParams['market'] = $market;
-
+        if ($cartId !== \Revenexx\Omitted::Value) {
+            $apiParams['cart_id'] = $cartId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($market !== \Revenexx\Omitted::Value) {
+            $apiParams['market'] = $market;
+        }
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
@@ -1665,30 +1753,30 @@ class Orderlists extends Service
      *
      * @param string $listId
      * @param string $name
-     * @param ?string $categorySlug
-     * @param ?string $costCenterId
-     * @param ?string $currency
-     * @param ?string $customSku
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $image
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $categorySlug
+     * @param string|\Revenexx\Omitted|null $costCenterId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $customSku
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $image
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $position
      * @param ?mixed $positionTexts
-     * @param ?float $price
-     * @param ?string $productId
+     * @param float|\Revenexx\Omitted|null $price
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $subcategorySlug
-     * @param ?float $taxRate
-     * @param ?string $unit
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $subcategorySlug
+     * @param float|\Revenexx\Omitted|null $taxRate
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemsCreate(string $listId, string $name, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function orderlistsItemsCreate(string $listId, string $name, string|\Revenexx\Omitted|null $categorySlug = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customSku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $image = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $position = null, mixed $positionTexts = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $price = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantity = null, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subcategorySlug = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $taxRate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}'],
@@ -1699,32 +1787,64 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['category_slug'] = $categorySlug;
-        $apiParams['cost_center_id'] = $costCenterId;
-        $apiParams['currency'] = $currency;
-        $apiParams['custom_sku'] = $customSku;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['image'] = $image;
-        $apiParams['metadata'] = $metadata;
+        if ($categorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['category_slug'] = $categorySlug;
+        }
+        if ($costCenterId !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center_id'] = $costCenterId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($customSku !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_sku'] = $customSku;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($image !== \Revenexx\Omitted::Value) {
+            $apiParams['image'] = $image;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['position_texts'] = $positionTexts;
-        $apiParams['price'] = $price;
-        $apiParams['product_id'] = $productId;
-
+        if ($positionTexts !== \Revenexx\Omitted::Value) {
+            $apiParams['position_texts'] = $positionTexts;
+        }
+        if ($price !== \Revenexx\Omitted::Value) {
+            $apiParams['price'] = $price;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-        $apiParams['sku'] = $sku;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['subcategory_slug'] = $subcategorySlug;
-        $apiParams['tax_rate'] = $taxRate;
-        $apiParams['unit'] = $unit;
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($subcategorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['subcategory_slug'] = $subcategorySlug;
+        }
+        if ($taxRate !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_rate'] = $taxRate;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1913,31 +2033,31 @@ class Orderlists extends Service
      *
      * @param string $listId
      * @param string $id
-     * @param ?string $categorySlug
-     * @param ?string $costCenterId
-     * @param ?string $currency
-     * @param ?string $customSku
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $image
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $categorySlug
+     * @param string|\Revenexx\Omitted|null $costCenterId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $customSku
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $image
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?int $position
      * @param ?mixed $positionTexts
-     * @param ?float $price
-     * @param ?string $productId
+     * @param float|\Revenexx\Omitted|null $price
+     * @param string|\Revenexx\Omitted|null $productId
      * @param ?float $quantity
-     * @param ?string $sku
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $subcategorySlug
-     * @param ?float $taxRate
-     * @param ?string $unit
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $subcategorySlug
+     * @param float|\Revenexx\Omitted|null $taxRate
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function orderlistsItemsUpdate(string $listId, string $id, ?string $categorySlug = null, ?string $costCenterId = null, ?string $currency = null, ?string $customSku = null, ?string $externalId = null, ?array $externalRefs = null, ?string $image = null, ?array $metadata = null, ?string $name = null, ?int $position = null, mixed $positionTexts = null, ?float $price = null, ?string $productId = null, ?float $quantity = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $subcategorySlug = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function orderlistsItemsUpdate(string $listId, string $id, string|\Revenexx\Omitted|null $categorySlug = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customSku = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $image = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, mixed $positionTexts = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $price = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, ?float $quantity = null, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subcategorySlug = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $taxRate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{list_id}', '{id}'],
@@ -1948,35 +2068,66 @@ class Orderlists extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['category_slug'] = $categorySlug;
-        $apiParams['cost_center_id'] = $costCenterId;
-        $apiParams['currency'] = $currency;
-        $apiParams['custom_sku'] = $customSku;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['image'] = $image;
-        $apiParams['metadata'] = $metadata;
-
+        if ($categorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['category_slug'] = $categorySlug;
+        }
+        if ($costCenterId !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center_id'] = $costCenterId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($customSku !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_sku'] = $customSku;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($image !== \Revenexx\Omitted::Value) {
+            $apiParams['image'] = $image;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['position_texts'] = $positionTexts;
-        $apiParams['price'] = $price;
-        $apiParams['product_id'] = $productId;
-
+        if ($positionTexts !== \Revenexx\Omitted::Value) {
+            $apiParams['position_texts'] = $positionTexts;
+        }
+        if ($price !== \Revenexx\Omitted::Value) {
+            $apiParams['price'] = $price;
+        }
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-        $apiParams['sku'] = $sku;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['subcategory_slug'] = $subcategorySlug;
-        $apiParams['tax_rate'] = $taxRate;
-        $apiParams['unit'] = $unit;
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($subcategorySlug !== \Revenexx\Omitted::Value) {
+            $apiParams['subcategory_slug'] = $subcategorySlug;
+        }
+        if ($taxRate !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_rate'] = $taxRate;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

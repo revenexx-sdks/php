@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Products;
-use Revenexx\Enums\ProductsCopyParts;
+use Revenexx\Enums\ProductCopyRequestParts;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,6 +16,6 @@ $products = new Products($client);
 $result = $products->productsCopy(
     id: '',
     sku: 'ACME-4712-BLK',
-    parts: [ProductsCopyParts::ATTRIBUTES(), ProductsCopyParts::IMAGES()], // optional
+    parts: [ProductCopyRequestParts::ATTRIBUTES(), ProductCopyRequestParts::IMAGES()], // optional
     idempotencyKey: '' // optional
 );```

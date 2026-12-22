@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CampaignsCalendar;
-use Revenexx\Enums\Scope;
+use Revenexx\Enums\CampaignsCalendarReadScope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,5 +21,5 @@ $result = $campaignsCalendar->campaignsCalendarRead(
     status: '', // optional
     ownerId: '', // optional
     campaignId: '', // optional
-    scope: Scope::ALL() // optional
+    scope: CampaignsCalendarReadScope::ALL() // optional
 );```

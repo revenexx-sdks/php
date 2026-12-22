@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PromotionsVouchers;
-use Revenexx\Enums\PromotionsBatchesCreateStatus;
+use Revenexx\Enums\VoucherBatchWriteStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,6 +21,6 @@ $result = $promotionsVouchers->promotionsBatchesCreate(
     pattern: '', // optional
     requestRef: '', // optional
     requested: 1, // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    status: VoucherBatchWriteStatus::ACTIVE(), // optional
     idempotencyKey: '' // optional
 );```

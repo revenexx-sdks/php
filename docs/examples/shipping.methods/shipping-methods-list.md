@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ShippingMethods;
-use Revenexx\Enums\PricingType;
+use Revenexx\Enums\ShippingMethodsListPricingType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,7 +19,7 @@ $result = $shippingMethods->shippingMethodsList(
     order: 'position.asc', // optional
     code: 'express', // optional
     enabled: true, // optional
-    pricingType: PricingType::MATRIX(), // optional
+    pricingType: ShippingMethodsListPricingType::MATRIX(), // optional
     carrierId: '8a4d1c7e-2b93-4f61-b0d2-6c5a9e3f1a44', // optional
     carrier: 'acme-parcel', // optional
     externalId: 'VERSANDART-02', // optional

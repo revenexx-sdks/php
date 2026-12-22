@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\SearchEventsType;
+use Revenexx\Enums\EventRequestType;
 
 class Search extends Service
 {
@@ -217,59 +217,45 @@ class Search extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($excludeFields)) {
             $apiParams['exclude_fields'] = $excludeFields;
         }
-
         if (!is_null($facetBy)) {
             $apiParams['facet_by'] = $facetBy;
         }
-
         if (!is_null($filterBy)) {
             $apiParams['filter_by'] = $filterBy;
         }
-
         if (!is_null($groupBy)) {
             $apiParams['group_by'] = $groupBy;
         }
-
         if (!is_null($highlightFullFields)) {
             $apiParams['highlight_full_fields'] = $highlightFullFields;
         }
-
         if (!is_null($includeFields)) {
             $apiParams['include_fields'] = $includeFields;
         }
-
         if (!is_null($maxFacetValues)) {
             $apiParams['max_facet_values'] = $maxFacetValues;
         }
-
         if (!is_null($numTypos)) {
             $apiParams['num_typos'] = $numTypos;
         }
-
         if (!is_null($page)) {
             $apiParams['page'] = $page;
         }
-
         if (!is_null($perPage)) {
             $apiParams['per_page'] = $perPage;
         }
-
         if (!is_null($prefix)) {
             $apiParams['prefix'] = $prefix;
         }
-
         if (!is_null($q)) {
             $apiParams['q'] = $q;
         }
-
         if (!is_null($queryBy)) {
             $apiParams['query_by'] = $queryBy;
         }
-
         if (!is_null($sortBy)) {
             $apiParams['sort_by'] = $sortBy;
         }
@@ -347,7 +333,7 @@ class Search extends Service
      * action; a `revx_` key may report events for its own collection only.
      *
      * @param string $collection
-     * @param SearchEventsType $type
+     * @param EventRequestType $type
      * @param ?string $docId
      * @param ?int $position
      * @param ?string $q
@@ -357,7 +343,7 @@ class Search extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function searchEvents(string $collection, SearchEventsType $type, ?string $docId = null, ?int $position = null, ?string $q = null, ?string $queryId = null, ?string $userToken = null, ?string $xRevenexxLocale = null): array
+    public function searchEvents(string $collection, EventRequestType $type, ?string $docId = null, ?int $position = null, ?string $q = null, ?string $queryId = null, ?string $userToken = null, ?string $xRevenexxLocale = null): array
     {
         $apiPath = str_replace(
             [],
@@ -369,24 +355,19 @@ class Search extends Service
 
         $apiParams = [];
         $apiParams['collection'] = $collection;
-
         if (!is_null($docId)) {
             $apiParams['doc_id'] = $docId;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($q)) {
             $apiParams['q'] = $q;
         }
-
         if (!is_null($queryId)) {
             $apiParams['query_id'] = $queryId;
         }
         $apiParams['type'] = $type;
-
         if (!is_null($userToken)) {
             $apiParams['user_token'] = $userToken;
         }
@@ -451,11 +432,9 @@ class Search extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($app)) {
             $apiParams['app'] = $app;
         }
-
         if (!is_null($vendor)) {
             $apiParams['vendor'] = $vendor;
         }
@@ -572,27 +551,21 @@ class Search extends Service
 
         $apiParams = [];
         $apiParams['collection'] = $collection;
-
         if (!is_null($filters)) {
             $apiParams['filters'] = $filters;
         }
-
         if (!is_null($page)) {
             $apiParams['page'] = $page;
         }
-
         if (!is_null($perPage)) {
             $apiParams['per_page'] = $perPage;
         }
-
         if (!is_null($q)) {
             $apiParams['q'] = $q;
         }
-
         if (!is_null($sort)) {
             $apiParams['sort'] = $sort;
         }
-
         if (!is_null($view)) {
             $apiParams['view'] = $view;
         }
@@ -658,11 +631,9 @@ class Search extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($collections)) {
             $apiParams['collections'] = $collections;
         }
-
         if (!is_null($perPage)) {
             $apiParams['per_page'] = $perPage;
         }

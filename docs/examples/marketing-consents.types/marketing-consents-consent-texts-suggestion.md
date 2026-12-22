@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsTypes;
-use Revenexx\Enums\Locale;
+use Revenexx\Enums\MarketingConsentsConsentTextsSuggestionLocale;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,5 +14,5 @@ $client = (new Client())
 $marketingConsentsTypes = new MarketingConsentsTypes($client);
 
 $result = $marketingConsentsTypes->marketingConsentsConsentTextsSuggestion(
-    locale: Locale::DE() // optional
+    locale: MarketingConsentsConsentTextsSuggestionLocale::DE() // optional
 );```

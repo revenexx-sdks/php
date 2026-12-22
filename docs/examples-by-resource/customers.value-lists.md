@@ -31,7 +31,7 @@ Add an address type
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\AddressTypeRowCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -56,7 +56,7 @@ $result = $customersValueLists->customersAddressTypesCreate(
         'en' => 'Shipping address'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: AddressTypeRowCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -114,7 +114,7 @@ Rename an address type or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\AddressTypeRowUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -139,7 +139,7 @@ $result = $customersValueLists->customersAddressTypesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Shipping address', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: AddressTypeRowUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -174,7 +174,7 @@ Add an activity type
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactEventKindCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -199,7 +199,7 @@ $result = $customersValueLists->customersContactEventKindsCreate(
         'en' => 'Phone call'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactEventKindCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -257,7 +257,7 @@ Rename an activity type or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactEventKindUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -282,7 +282,7 @@ $result = $customersValueLists->customersContactEventKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Phone call', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactEventKindUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -317,7 +317,7 @@ Add a contact stage
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactLifecycleStageCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -342,7 +342,7 @@ $result = $customersValueLists->customersContactLifecycleStagesCreate(
         'en' => 'Lead'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactLifecycleStageCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -400,7 +400,7 @@ Rename a contact stage or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactLifecycleStageUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -425,7 +425,7 @@ $result = $customersValueLists->customersContactLifecycleStagesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Lead', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactLifecycleStageUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -460,7 +460,7 @@ Add a recipient type
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactPointKindCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -485,7 +485,7 @@ $result = $customersValueLists->customersContactPointKindsCreate(
         'en' => 'Invoice'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactPointKindCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -543,7 +543,7 @@ Rename a recipient type or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ContactPointKindUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -568,7 +568,7 @@ $result = $customersValueLists->customersContactPointKindsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Invoice', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ContactPointKindUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -603,7 +603,7 @@ Add a customer group
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\CustomerGroupCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -628,7 +628,7 @@ $result = $customersValueLists->customersCustomerGroupsCreate(
         'en' => 'Electrical installer'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: CustomerGroupCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -686,7 +686,7 @@ Rename a customer group or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\CustomerGroupUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -711,7 +711,7 @@ $result = $customersValueLists->customersCustomerGroupsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Electrical installer', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: CustomerGroupUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -769,7 +769,7 @@ Add a legal form
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\LegalFormCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -794,7 +794,7 @@ $result = $customersValueLists->customersLegalFormsCreate(
         'en' => 'GmbH'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: LegalFormCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -852,7 +852,7 @@ Rename a legal form or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\LegalFormUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -877,7 +877,7 @@ $result = $customersValueLists->customersLegalFormsUpdate(
     ], // optional
     position: 1, // optional
     title: 'GmbH', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: LegalFormUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -912,7 +912,7 @@ Add a lifecycle stage
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\LifecycleStageCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -937,7 +937,7 @@ $result = $customersValueLists->customersLifecycleStagesCreate(
         'en' => 'Customer'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: LifecycleStageCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -995,7 +995,7 @@ Rename a lifecycle stage or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\LifecycleStageUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1020,7 +1020,7 @@ $result = $customersValueLists->customersLifecycleStagesUpdate(
     ], // optional
     position: 1, // optional
     title: 'Customer', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: LifecycleStageUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -1055,7 +1055,7 @@ Add a payment term
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\PaymentTermCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1080,7 +1080,7 @@ $result = $customersValueLists->customersPaymentTermsCreate(
         'en' => 'Net 30 days'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: PaymentTermCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -1138,7 +1138,7 @@ Rename a payment term or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\PaymentTermUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1163,7 +1163,7 @@ $result = $customersValueLists->customersPaymentTermsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Net 30 days', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: PaymentTermUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 

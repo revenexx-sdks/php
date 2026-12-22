@@ -8,6 +8,8 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\VisitsVocabulariesGetName;
 use Revenexx\Enums\VisitsVocabularyValuesListVocabulary;
+use Revenexx\Enums\VocabularyValueCreateVocabulary;
+use Revenexx\Enums\VocabularyValueUpdateVocabulary;
 
 class VisitsTemplates extends Service
 {
@@ -131,25 +133,20 @@ class VisitsTemplates extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($fields)) {
             $apiParams['fields'] = $fields;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -279,31 +276,24 @@ class VisitsTemplates extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($fields)) {
             $apiParams['fields'] = $fields;
         }
-
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -451,7 +441,7 @@ class VisitsTemplates extends Service
      * Cockpit users only.
      *
      * @param string $code
-     * @param VisitsVocabularyValuesListVocabulary $vocabulary
+     * @param VocabularyValueCreateVocabulary $vocabulary
      * @param ?bool $active
      * @param ?array $labels
      * @param ?int $position
@@ -459,7 +449,7 @@ class VisitsTemplates extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function visitsVocabularyValuesCreate(string $code, VisitsVocabularyValuesListVocabulary $vocabulary, ?bool $active = null, ?array $labels = null, ?int $position = null, ?string $idempotencyKey = null): array
+    public function visitsVocabularyValuesCreate(string $code, VocabularyValueCreateVocabulary $vocabulary, ?bool $active = null, ?array $labels = null, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -470,16 +460,13 @@ class VisitsTemplates extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -590,12 +577,12 @@ class VisitsTemplates extends Service
      * @param ?string $code
      * @param ?array $labels
      * @param ?int $position
-     * @param ?VisitsVocabularyValuesListVocabulary $vocabulary
+     * @param ?VocabularyValueUpdateVocabulary $vocabulary
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function visitsVocabularyValuesUpdate(string $id, ?bool $active = null, ?string $code = null, ?array $labels = null, ?int $position = null, ?VisitsVocabularyValuesListVocabulary $vocabulary = null, ?string $idempotencyKey = null): array
+    public function visitsVocabularyValuesUpdate(string $id, ?bool $active = null, ?string $code = null, ?array $labels = null, ?int $position = null, ?VocabularyValueUpdateVocabulary $vocabulary = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -606,23 +593,18 @@ class VisitsTemplates extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($vocabulary)) {
             $apiParams['vocabulary'] = $vocabulary;
         }

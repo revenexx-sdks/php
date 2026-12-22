@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsListDeadLettersStatus;
+use Revenexx\Enums\IntegrationsGetDeadLettersSummaryStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $integrations = new Integrations($client);
 
 $result = $integrations->integrationsGetDeadLettersSummary(
-    status: [IntegrationsListDeadLettersStatus::PENDING()], // optional
+    status: [IntegrationsGetDeadLettersSummaryStatus::PENDING()], // optional
     workflowId: 1, // optional
     since: '', // optional
     until: '', // optional

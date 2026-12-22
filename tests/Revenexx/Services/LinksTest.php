@@ -6,12 +6,12 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\CodeAlphabet;
-use Revenexx\Enums\UnknownPath;
-use Revenexx\Enums\LinksLinkStoreKind;
-use Revenexx\Enums\MatchEnum;
-use Revenexx\Enums\RedirectStatus;
-use Revenexx\Enums\LinksLinkStoreStatus;
+use Revenexx\Enums\LinksHostSettingsCodeAlphabet;
+use Revenexx\Enums\LinksHostSettingsUnknownPath;
+use Revenexx\Enums\LinkInputKind;
+use Revenexx\Enums\LinkInputMatch;
+use Revenexx\Enums\LinkInputRedirectStatus;
+use Revenexx\Enums\LinkInputStatus;
 
 final class LinksTest extends TestCase
 {

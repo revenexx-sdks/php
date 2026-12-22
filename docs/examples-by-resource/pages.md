@@ -207,7 +207,7 @@ Update a menu's label and items
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
-use Revenexx\Enums\Site;
+use Revenexx\Enums\MenuUpdateRequestSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -232,7 +232,7 @@ $result = $pages->pagesMenusUpdate(
     purgeBlockedReason: 'this record is still referenced by other records', // optional
     tenantId: '', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
-    site: Site::SHOP(), // optional
+    site: MenuUpdateRequestSite::SHOP(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -246,7 +246,7 @@ List pages
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PageStatus;
-use Revenexx\Enums\Deleted;
+use Revenexx\Enums\PagesDeleted;
 use Revenexx\Enums\PageSite;
 
 $client = (new Client())
@@ -264,7 +264,7 @@ $result = $pages->pagesList(
     bundle: 'standard', // optional
     status: PageStatus::DRAFT(), // optional
     q: 'contact', // optional
-    deleted: Deleted::ONLY(), // optional
+    deleted: PagesDeleted::ONLY(), // optional
     site: PageSite::SHOP() // optional
 );```
 
@@ -310,7 +310,7 @@ List the page types in use
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
-use Revenexx\Enums\Deleted;
+use Revenexx\Enums\PagesDeleted;
 use Revenexx\Enums\PageSite;
 
 $client = (new Client())
@@ -324,7 +324,7 @@ $pages = new Pages($client);
 $result = $pages->pagesBundles(
     limit: 1, // optional
     offset: 1, // optional
-    deleted: Deleted::ONLY(), // optional
+    deleted: PagesDeleted::ONLY(), // optional
     site: PageSite::SHOP() // optional
 );```
 
@@ -430,7 +430,7 @@ Update page metadata
 use Revenexx\Client;
 use Revenexx\Services\Pages;
 use Revenexx\Enums\PageStatus;
-use Revenexx\Enums\Site;
+use Revenexx\Enums\PageUpdateRequestSite;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -464,7 +464,7 @@ about-us', // optional
     title: 'About us', // optional
     updatedAt: '2026-01-01T12:00:00Z', // optional
     updatedBy: '', // optional
-    site: Site::SHOP(), // optional
+    site: PageUpdateRequestSite::SHOP(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -661,7 +661,7 @@ Seed a theme's default content
 
 use Revenexx\Client;
 use Revenexx\Services\Pages;
-use Revenexx\Enums\PagesSeedMode;
+use Revenexx\Enums\SeedRequestMode;
 use Revenexx\Enums\PageSite;
 
 $client = (new Client())
@@ -676,7 +676,7 @@ $result = $pages->pagesSeed(
     actor: [], // optional
     library: [], // optional
     menus: [], // optional
-    mode: PagesSeedMode::FILL(), // optional
+    mode: SeedRequestMode::FILL(), // optional
     pages: [], // optional
     settings: [], // optional
     site: PageSite::SHOP(), // optional

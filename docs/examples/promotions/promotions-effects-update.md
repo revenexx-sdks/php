@@ -3,10 +3,10 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsEffectsCreateKind;
-use Revenexx\Enums\TargetScope;
-use Revenexx\Enums\UnitChoice;
-use Revenexx\Enums\ValueType;
+use Revenexx\Enums\PromotionEffectPatchKind;
+use Revenexx\Enums\PromotionEffectPatchTargetScope;
+use Revenexx\Enums\PromotionEffectPatchUnitChoice;
+use Revenexx\Enums\PromotionEffectPatchValueType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -26,7 +26,7 @@ $result = $promotions->promotionsEffectsUpdate(
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
     freeItems: null, // optional
-    kind: PromotionsEffectsCreateKind::DISCOUNT(), // optional
+    kind: PromotionEffectPatchKind::DISCOUNT(), // optional
     maxDiscount: 9.99, // optional
     message: null, // optional
     metadata: null, // optional
@@ -34,9 +34,9 @@ $result = $promotions->promotionsEffectsUpdate(
     promotionId: '', // optional
     requiresChoice: true, // optional
     spread: true, // optional
-    targetScope: TargetScope::UNITPRICE(), // optional
-    unitChoice: UnitChoice::CHEAPEST(), // optional
+    targetScope: PromotionEffectPatchTargetScope::UNITPRICE(), // optional
+    unitChoice: PromotionEffectPatchUnitChoice::CHEAPEST(), // optional
     unitPosition: 1, // optional
-    valueType: ValueType::PERCENTAGE(), // optional
+    valueType: PromotionEffectPatchValueType::PERCENTAGE(), // optional
     idempotencyKey: '' // optional
 );```

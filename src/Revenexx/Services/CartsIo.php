@@ -35,20 +35,20 @@ class CartsIo extends Service
      * a next one — keep calling until `next_cursor` is null. Nothing is stored
      * and nothing about any cart changes.
      *
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $createdFrom
      * @param ?string $createdTo
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?CartExportFormat $format
      * @param ?int $limit
      * @param ?string $market
-     * @param ?string $profileId
+     * @param string|\Revenexx\Omitted|null $profileId
      * @param ?mixed $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsExportAll(?string $contactId = null, ?string $createdFrom = null, ?string $createdTo = null, ?string $cursor = null, ?CartExportFormat $format = null, ?int $limit = null, ?string $market = null, ?string $profileId = null, mixed $status = null, ?string $idempotencyKey = null): array
+    public function cartsExportAll(string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $createdFrom = null, ?string $createdTo = null, string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?CartExportFormat $format = null, ?int $limit = null, ?string $market = null, string|\Revenexx\Omitted|null $profileId = \Revenexx\Omitted::Value, mixed $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -59,30 +59,30 @@ class CartsIo extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($createdFrom)) {
             $apiParams['created_from'] = $createdFrom;
         }
-
         if (!is_null($createdTo)) {
             $apiParams['created_to'] = $createdTo;
         }
-        $apiParams['cursor'] = $cursor;
-
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
         if (!is_null($format)) {
             $apiParams['format'] = $format;
         }
-
         if (!is_null($limit)) {
             $apiParams['limit'] = $limit;
         }
-
         if (!is_null($market)) {
             $apiParams['market'] = $market;
         }
-        $apiParams['profile_id'] = $profileId;
-
+        if ($profileId !== \Revenexx\Omitted::Value) {
+            $apiParams['profile_id'] = $profileId;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -125,20 +125,20 @@ class CartsIo extends Service
      * rather than a quiet no-op.
      *
      * @param ?string $sessionKey
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $csv
      * @param ?string $name
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?mixed $payload
-     * @param ?string $profileId
+     * @param string|\Revenexx\Omitted|null $profileId
      * @param ?string $sessionKeyBody
-     * @param ?string $targetCartId
+     * @param string|\Revenexx\Omitted|null $targetCartId
      * @param ?string $xlsx
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsImport(?string $sessionKey = null, ?string $contactId = null, ?string $csv = null, ?string $name = null, ?string $organizationId = null, mixed $payload = null, ?string $profileId = null, ?string $sessionKeyBody = null, ?string $targetCartId = null, ?string $xlsx = null, ?string $idempotencyKey = null): array
+    public function cartsImport(?string $sessionKey = null, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $csv = null, ?string $name = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, mixed $payload = null, string|\Revenexx\Omitted|null $profileId = \Revenexx\Omitted::Value, ?string $sessionKeyBody = null, string|\Revenexx\Omitted|null $targetCartId = \Revenexx\Omitted::Value, ?string $xlsx = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -152,27 +152,30 @@ class CartsIo extends Service
         }
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($csv)) {
             $apiParams['csv'] = $csv;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($payload)) {
             $apiParams['payload'] = $payload;
         }
-        $apiParams['profile_id'] = $profileId;
-
+        if ($profileId !== \Revenexx\Omitted::Value) {
+            $apiParams['profile_id'] = $profileId;
+        }
         if (!is_null($sessionKeyBody)) {
             $apiParams['session_key'] = $sessionKeyBody;
         }
-        $apiParams['target_cart_id'] = $targetCartId;
-
+        if ($targetCartId !== \Revenexx\Omitted::Value) {
+            $apiParams['target_cart_id'] = $targetCartId;
+        }
         if (!is_null($xlsx)) {
             $apiParams['xlsx'] = $xlsx;
         }
@@ -360,13 +363,13 @@ class CartsIo extends Service
      * @param ?CartIoEntity $entity
      * @param ?CartIoFormat $format
      * @param ?bool $isTemplate
-     * @param ?array $mapping
-     * @param ?array $options
+     * @param array|\Revenexx\Omitted|null $mapping
+     * @param array|\Revenexx\Omitted|null $options
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsIoProfilesCreate(CartIoDirection $direction, string $name, ?bool $active = null, ?CartIoApplyMode $applyMode = null, ?CartIoEntity $entity = null, ?CartIoFormat $format = null, ?bool $isTemplate = null, ?array $mapping = null, ?array $options = null, ?string $idempotencyKey = null): array
+    public function cartsIoProfilesCreate(CartIoDirection $direction, string $name, ?bool $active = null, ?CartIoApplyMode $applyMode = null, ?CartIoEntity $entity = null, ?CartIoFormat $format = null, ?bool $isTemplate = null, array|\Revenexx\Omitted|null $mapping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $options = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -377,30 +380,29 @@ class CartsIo extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($applyMode)) {
             $apiParams['apply_mode'] = $applyMode;
         }
         $apiParams['direction'] = $direction;
-
         if (!is_null($entity)) {
             $apiParams['entity'] = $entity;
         }
-
         if (!is_null($format)) {
             $apiParams['format'] = $format;
         }
-
         if (!is_null($isTemplate)) {
             $apiParams['is_template'] = $isTemplate;
         }
-        $apiParams['mapping'] = $mapping;
+        if ($mapping !== \Revenexx\Omitted::Value) {
+            $apiParams['mapping'] = $mapping;
+        }
         $apiParams['name'] = $name;
-        $apiParams['options'] = $options;
+        if ($options !== \Revenexx\Omitted::Value) {
+            $apiParams['options'] = $options;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -579,14 +581,14 @@ class CartsIo extends Service
      * @param ?CartIoEntity $entity
      * @param ?CartIoFormat $format
      * @param ?bool $isTemplate
-     * @param ?array $mapping
+     * @param array|\Revenexx\Omitted|null $mapping
      * @param ?string $name
-     * @param ?array $options
+     * @param array|\Revenexx\Omitted|null $options
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsIoProfilesUpdate(string $id, ?bool $active = null, ?CartIoApplyMode $applyMode = null, ?CartIoDirection $direction = null, ?CartIoEntity $entity = null, ?CartIoFormat $format = null, ?bool $isTemplate = null, ?array $mapping = null, ?string $name = null, ?array $options = null, ?string $idempotencyKey = null): array
+    public function cartsIoProfilesUpdate(string $id, ?bool $active = null, ?CartIoApplyMode $applyMode = null, ?CartIoDirection $direction = null, ?CartIoEntity $entity = null, ?CartIoFormat $format = null, ?bool $isTemplate = null, array|\Revenexx\Omitted|null $mapping = \Revenexx\Omitted::Value, ?string $name = null, array|\Revenexx\Omitted|null $options = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -597,36 +599,33 @@ class CartsIo extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($applyMode)) {
             $apiParams['apply_mode'] = $applyMode;
         }
-
         if (!is_null($direction)) {
             $apiParams['direction'] = $direction;
         }
-
         if (!is_null($entity)) {
             $apiParams['entity'] = $entity;
         }
-
         if (!is_null($format)) {
             $apiParams['format'] = $format;
         }
-
         if (!is_null($isTemplate)) {
             $apiParams['is_template'] = $isTemplate;
         }
-        $apiParams['mapping'] = $mapping;
-
+        if ($mapping !== \Revenexx\Omitted::Value) {
+            $apiParams['mapping'] = $mapping;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['options'] = $options;
+        if ($options !== \Revenexx\Omitted::Value) {
+            $apiParams['options'] = $options;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -678,7 +677,6 @@ class CartsIo extends Service
 
         $apiParams = [];
         $apiParams['name'] = $name;
-
         if (!is_null($parts)) {
             $apiParams['parts'] = $parts;
         }
@@ -720,12 +718,12 @@ class CartsIo extends Service
      * @param string $id
      * @param ?string $sessionKey
      * @param ?CartExportFormat $format
-     * @param ?string $profileId
+     * @param string|\Revenexx\Omitted|null $profileId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function cartsExport(string $id, ?string $sessionKey = null, ?CartExportFormat $format = null, ?string $profileId = null, ?string $idempotencyKey = null): array
+    public function cartsExport(string $id, ?string $sessionKey = null, ?CartExportFormat $format = null, string|\Revenexx\Omitted|null $profileId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -739,11 +737,12 @@ class CartsIo extends Service
         }
 
         $apiParams = [];
-
         if (!is_null($format)) {
             $apiParams['format'] = $format;
         }
-        $apiParams['profile_id'] = $profileId;
+        if ($profileId !== \Revenexx\Omitted::Value) {
+            $apiParams['profile_id'] = $profileId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

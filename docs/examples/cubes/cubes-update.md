@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Cubes;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\CubesUpdateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -23,5 +23,5 @@ $result = $cubes->cubesUpdate(
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: CubesUpdateVcsTriggerMode::PUSH() // optional
 );```

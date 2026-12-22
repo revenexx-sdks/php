@@ -45,9 +45,9 @@ Add a rule or a group to an audience
 
 use Revenexx\Client;
 use Revenexx\Services\AudiencesRules;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\AudienceRuleWriteChannel;
+use Revenexx\Enums\AudienceRuleWriteKind;
+use Revenexx\Enums\AudienceRuleWriteMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -59,10 +59,10 @@ $audiencesRules = new AudiencesRules($client);
 
 $result = $audiencesRules->audiencesRulesCreate(
     audienceId: '',
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: AudienceRuleWriteChannel::EMAIL(), // optional
     field: '', // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: AudienceRuleWriteKind::GROUP(), // optional
+    matchMode: AudienceRuleWriteMatchMode::ALL(), // optional
     negate: true, // optional
     operator: '', // optional
     parentId: '', // optional
@@ -128,9 +128,9 @@ Correct a rule
 
 use Revenexx\Client;
 use Revenexx\Services\AudiencesRules;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\AudienceRulePatchChannel;
+use Revenexx\Enums\AudienceRulePatchKind;
+use Revenexx\Enums\AudienceRulePatchMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -143,10 +143,10 @@ $audiencesRules = new AudiencesRules($client);
 $result = $audiencesRules->audiencesRulesUpdate(
     id: '',
     audienceId: '', // optional
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: AudienceRulePatchChannel::EMAIL(), // optional
     field: '', // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: AudienceRulePatchKind::GROUP(), // optional
+    matchMode: AudienceRulePatchMatchMode::ALL(), // optional
     negate: true, // optional
     operator: '', // optional
     parentId: '', // optional

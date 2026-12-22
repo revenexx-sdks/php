@@ -6,7 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Vocabulary;
+use Revenexx\Enums\PipelineVocabularyValuesListVocabulary;
+use Revenexx\Enums\ValueCreateVocabulary;
 
 class PipelineVocabularyValues extends Service
 {
@@ -18,11 +19,11 @@ class PipelineVocabularyValues extends Service
     /**
      * The values, switched-off ones too for Cockpit users.
      *
-     * @param ?Vocabulary $vocabulary
+     * @param ?PipelineVocabularyValuesListVocabulary $vocabulary
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineVocabularyValuesList(?Vocabulary $vocabulary = null): array
+    public function pipelineVocabularyValuesList(?PipelineVocabularyValuesListVocabulary $vocabulary = null): array
     {
         $apiPath = str_replace(
             [],
@@ -59,13 +60,13 @@ class PipelineVocabularyValues extends Service
      *
      * @param string $code
      * @param array $labels
-     * @param Vocabulary $vocabulary
+     * @param ValueCreateVocabulary $vocabulary
      * @param ?int $position
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function pipelineVocabularyValuesCreate(string $code, array $labels, Vocabulary $vocabulary, ?int $position = null, ?string $idempotencyKey = null): array
+    public function pipelineVocabularyValuesCreate(string $code, array $labels, ValueCreateVocabulary $vocabulary, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -78,7 +79,6 @@ class PipelineVocabularyValues extends Service
         $apiParams = [];
         $apiParams['code'] = $code;
         $apiParams['labels'] = $labels;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -168,15 +168,12 @@ class PipelineVocabularyValues extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }

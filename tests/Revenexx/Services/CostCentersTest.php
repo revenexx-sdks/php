@@ -6,10 +6,12 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Discarded;
-use Revenexx\Enums\BudgetType;
-use Revenexx\Enums\Conditions;
-use Revenexx\Enums\CostCentersRestrictionsCreateType;
+use Revenexx\Enums\CostCentersBudgetsListDiscarded;
+use Revenexx\Enums\CostCenterCreateRequestBudgetType;
+use Revenexx\Enums\CostCenterUpdateRequestBudgetType;
+use Revenexx\Enums\EvaluateRequestConditions;
+use Revenexx\Enums\CostCenterRestrictionCreateRequestType;
+use Revenexx\Enums\CostCenterRestrictionUpdateRequestType;
 use Revenexx\Enums\CostCentersVocabularyName;
 
 final class CostCentersTest extends TestCase
@@ -488,7 +490,7 @@ final class CostCentersTest extends TestCase
         $response = $this->costCenters->costCentersRestrictionsCreate(
             "",
             array(),
-            CostCentersRestrictionsCreateType::CONTACT()
+            CostCenterRestrictionCreateRequestType::CONTACT()
         );
 
         $this->assertSame($data, $response);

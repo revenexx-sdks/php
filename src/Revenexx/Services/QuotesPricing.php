@@ -6,7 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\PriceReason;
+use Revenexx\Enums\AddItemRequestPriceReason;
+use Revenexx\Enums\PriceItemRequestPriceReason;
 
 class QuotesPricing extends Service
 {
@@ -90,7 +91,6 @@ class QuotesPricing extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($limit)) {
             $apiParams['limit'] = $limit;
         }
@@ -186,13 +186,13 @@ class QuotesPricing extends Service
      * as `rep:<code>`.
      *
      * @param string $id
-     * @param ?string $assignee
-     * @param ?string $followUpAt
+     * @param string|\Revenexx\Omitted|null $assignee
+     * @param string|\Revenexx\Omitted|null $followUpAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingFollowUp(string $id, ?string $assignee = null, ?string $followUpAt = null, ?string $idempotencyKey = null): array
+    public function quotesPricingFollowUp(string $id, string|\Revenexx\Omitted|null $assignee = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $followUpAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -203,8 +203,12 @@ class QuotesPricing extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['assignee'] = $assignee;
-        $apiParams['follow_up_at'] = $followUpAt;
+        if ($assignee !== \Revenexx\Omitted::Value) {
+            $apiParams['assignee'] = $assignee;
+        }
+        if ($followUpAt !== \Revenexx\Omitted::Value) {
+            $apiParams['follow_up_at'] = $followUpAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -249,7 +253,7 @@ class QuotesPricing extends Service
      * @param ?array $metadata
      * @param ?string $name
      * @param ?int $position
-     * @param ?PriceReason $priceReason
+     * @param ?AddItemRequestPriceReason $priceReason
      * @param ?string $productId
      * @param ?float $quantity
      * @param ?float $quotedPrice
@@ -262,7 +266,7 @@ class QuotesPricing extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingAddItem(string $id, ?array $configuration = null, ?float $discountPercent = null, ?string $externalId = null, ?array $externalRefs = null, ?int $leadTimeDays = null, ?float $listPrice = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?PriceReason $priceReason = null, ?string $productId = null, ?float $quantity = null, ?float $quotedPrice = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function quotesPricingAddItem(string $id, ?array $configuration = null, ?float $discountPercent = null, ?string $externalId = null, ?array $externalRefs = null, ?int $leadTimeDays = null, ?float $listPrice = null, ?array $metadata = null, ?string $name = null, ?int $position = null, ?AddItemRequestPriceReason $priceReason = null, ?string $productId = null, ?float $quantity = null, ?float $quotedPrice = null, ?string $sku = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?float $taxRate = null, ?string $unit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -273,75 +277,57 @@ class QuotesPricing extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($configuration)) {
             $apiParams['configuration'] = $configuration;
         }
-
         if (!is_null($discountPercent)) {
             $apiParams['discount_percent'] = $discountPercent;
         }
-
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($leadTimeDays)) {
             $apiParams['lead_time_days'] = $leadTimeDays;
         }
-
         if (!is_null($listPrice)) {
             $apiParams['list_price'] = $listPrice;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($priceReason)) {
             $apiParams['price_reason'] = $priceReason;
         }
-
         if (!is_null($productId)) {
             $apiParams['product_id'] = $productId;
         }
-
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-
         if (!is_null($quotedPrice)) {
             $apiParams['quoted_price'] = $quotedPrice;
         }
-
         if (!is_null($sku)) {
             $apiParams['sku'] = $sku;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-
         if (!is_null($sourceSyncedAt)) {
             $apiParams['source_synced_at'] = $sourceSyncedAt;
         }
-
         if (!is_null($taxRate)) {
             $apiParams['tax_rate'] = $taxRate;
         }
-
         if (!is_null($unit)) {
             $apiParams['unit'] = $unit;
         }
@@ -383,18 +369,18 @@ class QuotesPricing extends Service
      *
      * @param string $id
      * @param string $itemId
-     * @param ?float $discountPercent
-     * @param ?float $effectiveDiscountPercent
-     * @param ?int $leadTimeDays
-     * @param ?PriceReason $priceReason
+     * @param float|\Revenexx\Omitted|null $discountPercent
+     * @param float|\Revenexx\Omitted|null $effectiveDiscountPercent
+     * @param int|\Revenexx\Omitted|null $leadTimeDays
+     * @param PriceItemRequestPriceReason|\Revenexx\Omitted|null $priceReason
      * @param ?float $quantity
-     * @param ?float $quotedPrice
-     * @param ?float $unitPrice
+     * @param float|\Revenexx\Omitted|null $quotedPrice
+     * @param float|\Revenexx\Omitted|null $unitPrice
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function quotesPricingItem(string $id, string $itemId, ?float $discountPercent = null, ?float $effectiveDiscountPercent = null, ?int $leadTimeDays = null, ?PriceReason $priceReason = null, ?float $quantity = null, ?float $quotedPrice = null, ?float $unitPrice = null, ?string $idempotencyKey = null): array
+    public function quotesPricingItem(string $id, string $itemId, float|\Revenexx\Omitted|null $discountPercent = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $effectiveDiscountPercent = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $leadTimeDays = \Revenexx\Omitted::Value, PriceItemRequestPriceReason|\Revenexx\Omitted|null $priceReason = \Revenexx\Omitted::Value, ?float $quantity = null, float|\Revenexx\Omitted|null $quotedPrice = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $unitPrice = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}', '{item_id}'],
@@ -405,16 +391,27 @@ class QuotesPricing extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['discount_percent'] = $discountPercent;
-        $apiParams['effective_discount_percent'] = $effectiveDiscountPercent;
-        $apiParams['lead_time_days'] = $leadTimeDays;
-        $apiParams['price_reason'] = $priceReason;
-
+        if ($discountPercent !== \Revenexx\Omitted::Value) {
+            $apiParams['discount_percent'] = $discountPercent;
+        }
+        if ($effectiveDiscountPercent !== \Revenexx\Omitted::Value) {
+            $apiParams['effective_discount_percent'] = $effectiveDiscountPercent;
+        }
+        if ($leadTimeDays !== \Revenexx\Omitted::Value) {
+            $apiParams['lead_time_days'] = $leadTimeDays;
+        }
+        if ($priceReason !== \Revenexx\Omitted::Value) {
+            $apiParams['price_reason'] = $priceReason;
+        }
         if (!is_null($quantity)) {
             $apiParams['quantity'] = $quantity;
         }
-        $apiParams['quoted_price'] = $quotedPrice;
-        $apiParams['unit_price'] = $unitPrice;
+        if ($quotedPrice !== \Revenexx\Omitted::Value) {
+            $apiParams['quoted_price'] = $quotedPrice;
+        }
+        if ($unitPrice !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_price'] = $unitPrice;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -483,43 +480,33 @@ class QuotesPricing extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-
         if (!is_null($sellerNote)) {
             $apiParams['seller_note'] = $sellerNote;
         }
-
         if (!is_null($senderCountry)) {
             $apiParams['sender_country'] = $senderCountry;
         }
-
         if (!is_null($shippingAmount)) {
             $apiParams['shipping_amount'] = $shippingAmount;
         }
-
         if (!is_null($shippingTaxRate)) {
             $apiParams['shipping_tax_rate'] = $shippingTaxRate;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-
         if (!is_null($sourceSyncedAt)) {
             $apiParams['source_synced_at'] = $sourceSyncedAt;
         }
-
         if (!is_null($validUntil)) {
             $apiParams['valid_until'] = $validUntil;
         }
@@ -569,7 +556,6 @@ class QuotesPricing extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($ownerId)) {
             $apiParams['owner_id'] = $ownerId;
         }

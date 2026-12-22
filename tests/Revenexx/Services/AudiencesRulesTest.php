@@ -6,9 +6,12 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\AudienceRuleWriteChannel;
+use Revenexx\Enums\AudienceRuleWriteKind;
+use Revenexx\Enums\AudienceRuleWriteMatchMode;
+use Revenexx\Enums\AudienceRulePatchChannel;
+use Revenexx\Enums\AudienceRulePatchKind;
+use Revenexx\Enums\AudienceRulePatchMatchMode;
 
 final class AudiencesRulesTest extends TestCase
 {

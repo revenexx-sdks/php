@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Type;
+use Revenexx\Enums\AppsCreateTemplateDeploymentType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,6 +19,6 @@ $result = $apps->appsCreateTemplateDeployment(
     reference: '',
     repository: '',
     rootDirectory: '',
-    type: Type::COMMIT(),
+    type: AppsCreateTemplateDeploymentType::COMMIT(),
     activate: true // optional
 );```

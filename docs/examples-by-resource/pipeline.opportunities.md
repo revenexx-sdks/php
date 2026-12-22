@@ -11,7 +11,7 @@ use Revenexx\Client;
 use Revenexx\Services\PipelineOpportunities;
 use Revenexx\Enums\PipelineOpportunitiesListOrder;
 use Revenexx\Enums\PipelineOpportunitiesListStatus;
-use Revenexx\Enums\Queue;
+use Revenexx\Enums\PipelineOpportunitiesListQueue;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -31,7 +31,7 @@ $result = $pipelineOpportunities->pipelineOpportunitiesList(
     owner: '', // optional
     organizationId: '', // optional
     contactId: '', // optional
-    queue: Queue::OPEN(), // optional
+    queue: PipelineOpportunitiesListQueue::OPEN(), // optional
     closeFrom: '2026-01-01', // optional
     closeTo: '2026-01-01' // optional
 );```

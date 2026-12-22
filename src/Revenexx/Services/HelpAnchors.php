@@ -6,8 +6,11 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 use Revenexx\Enums\HelpAnchorsListState;
+use Revenexx\Enums\HelpAnchorWriteSurface;
+use Revenexx\Enums\AnchorReportSurface;
+use Revenexx\Enums\HelpAnchorChangeSurface;
 
 class HelpAnchors extends Service
 {
@@ -19,7 +22,7 @@ class HelpAnchors extends Service
     /**
      * The merchant's anchors in every state.
      *
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpSurface $surface
      * @param ?HelpAnchorsListState $state
      * @param ?string $name
      * @param ?int $limit
@@ -28,7 +31,7 @@ class HelpAnchors extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function helpAnchorsList(?HelpAnchorsListSurface $surface = null, ?HelpAnchorsListState $state = null, ?string $name = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function helpAnchorsList(?HelpSurface $surface = null, ?HelpAnchorsListState $state = null, ?string $name = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -79,12 +82,12 @@ class HelpAnchors extends Service
      * Added at the end unless a position is given.
      *
      * @param string $name
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpAnchorWriteSurface $surface
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpAnchorsCreate(string $name, ?HelpAnchorsListSurface $surface = null, ?string $idempotencyKey = null): array
+    public function helpAnchorsCreate(string $name, ?HelpAnchorWriteSurface $surface = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -96,7 +99,6 @@ class HelpAnchors extends Service
 
         $apiParams = [];
         $apiParams['name'] = $name;
-
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
@@ -125,11 +127,11 @@ class HelpAnchors extends Service
     /**
      * One line per step, with the page it is on.
      *
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpSurface $surface
      * @throws RevenexxException
      * @return array
      */
-    public function helpAnchorsExpected(?HelpAnchorsListSurface $surface = null): array
+    public function helpAnchorsExpected(?HelpSurface $surface = null): array
     {
         $apiPath = str_replace(
             [],
@@ -166,12 +168,12 @@ class HelpAnchors extends Service
      *
      * @param ?array $found
      * @param ?array $missing
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?AnchorReportSurface $surface
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpAnchorsReport(?array $found = null, ?array $missing = null, ?HelpAnchorsListSurface $surface = null, ?string $idempotencyKey = null): array
+    public function helpAnchorsReport(?array $found = null, ?array $missing = null, ?AnchorReportSurface $surface = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -182,15 +184,12 @@ class HelpAnchors extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($found)) {
             $apiParams['found'] = $found;
         }
-
         if (!is_null($missing)) {
             $apiParams['missing'] = $missing;
         }
-
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }
@@ -299,12 +298,12 @@ class HelpAnchors extends Service
      *
      * @param string $id
      * @param ?string $name
-     * @param ?HelpAnchorsListSurface $surface
+     * @param ?HelpAnchorChangeSurface $surface
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function helpAnchorsUpdate(string $id, ?string $name = null, ?HelpAnchorsListSurface $surface = null, ?string $idempotencyKey = null): array
+    public function helpAnchorsUpdate(string $id, ?string $name = null, ?HelpAnchorChangeSurface $surface = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -315,11 +314,9 @@ class HelpAnchors extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($surface)) {
             $apiParams['surface'] = $surface;
         }

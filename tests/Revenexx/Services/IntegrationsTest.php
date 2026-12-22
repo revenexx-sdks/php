@@ -7,19 +7,24 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\IntegrationsListDeadLettersStatus;
-use Revenexx\Enums\Fields;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\ReleaseMode;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
-use Revenexx\Enums\IntegrationsListTenantRunsStatus;
-use Revenexx\Enums\TriggerType;
-use Revenexx\Enums\Sort;
-use Revenexx\Enums\Direction;
-use Revenexx\Enums\IncludeEnum;
-use Revenexx\Enums\BlobDefinitionVersion;
-use Revenexx\Enums\ExecutionMode;
-use Revenexx\Enums\IncludePayloads;
+use Revenexx\Enums\IntegrationsGetDeadLettersSummaryStatus;
+use Revenexx\Enums\IntegrationsListNodesFields;
+use Revenexx\Enums\IntegrationsCreatePackageVcsTriggerMode;
+use Revenexx\Enums\IntegrationsUpdatePackageVcsTriggerMode;
+use Revenexx\Enums\IntegrationsCreatePackageDeploymentReleaseMode;
+use Revenexx\Enums\IntegrationsCreatePackageVcsDeploymentType;
+use Revenexx\Enums\IntegrationsStatus;
+use Revenexx\Enums\IntegrationsTriggerType;
+use Revenexx\Enums\IntegrationsSort;
+use Revenexx\Enums\IntegrationsDirection;
+use Revenexx\Enums\IntegrationsListTemplatesInclude;
+use Revenexx\Enums\IntegrationsCreateWorkflowBlobDefinitionVersion;
+use Revenexx\Enums\IntegrationsCreateWorkflowExecutionMode;
+use Revenexx\Enums\IntegrationsUpdateWorkflowBlobDefinitionVersion;
+use Revenexx\Enums\IntegrationsUpdateWorkflowExecutionMode;
+use Revenexx\Enums\IntegrationsListRunStepsIncludePayloads;
 use Revenexx\Enums\IntegrationsCreateTriggerType;
+use Revenexx\Enums\IntegrationsUpdateTriggerType;
 
 final class IntegrationsTest extends TestCase
 {
@@ -571,7 +576,7 @@ final class IntegrationsTest extends TestCase
         $response = $this->integrations->integrationsCreatePackageVcsDeployment(
             "",
             "",
-            CubesCreateVcsDeploymentType::BRANCH()
+            IntegrationsCreatePackageVcsDeploymentType::BRANCH()
         );
 
         $this->assertSame($data, $response);
@@ -920,7 +925,7 @@ final class IntegrationsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->integrations->integrationsCreateWorkflow(
-            BlobDefinitionVersion::V0DRAFT(),
+            IntegrationsCreateWorkflowBlobDefinitionVersion::V0DRAFT(),
             ""
         );
 
@@ -971,8 +976,8 @@ final class IntegrationsTest extends TestCase
         $response = $this->integrations->integrationsUpdateWorkflow(
             "",
             true,
-            BlobDefinitionVersion::V0DRAFT(),
-            ExecutionMode::ASYNCONLY(),
+            IntegrationsUpdateWorkflowBlobDefinitionVersion::V0DRAFT(),
+            IntegrationsUpdateWorkflowExecutionMode::ASYNCONLY(),
             ""
         );
 
@@ -1261,7 +1266,7 @@ final class IntegrationsTest extends TestCase
             "",
             "",
             true,
-            IntegrationsCreateTriggerType::MANUAL()
+            IntegrationsUpdateTriggerType::MANUAL()
         );
 
         $this->assertSame($data, $response);

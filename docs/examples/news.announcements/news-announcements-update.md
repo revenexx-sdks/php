@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\NewsAnnouncements;
-use Revenexx\Enums\Priority;
-use Revenexx\Enums\Purpose;
+use Revenexx\Enums\AnnouncementChangePriority;
+use Revenexx\Enums\AnnouncementChangePurpose;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -24,10 +24,10 @@ $result = $newsAnnouncements->newsAnnouncementsUpdate(
     notifyEmail: true, // optional
     notifyPush: true, // optional
     pinnedUntil: '2026-01-01T12:00:00Z', // optional
-    priority: Priority::NORMAL(), // optional
+    priority: AnnouncementChangePriority::NORMAL(), // optional
     productIds: [], // optional
     publishAt: '2026-01-01T12:00:00Z', // optional
-    purpose: Purpose::SERVICE(), // optional
+    purpose: AnnouncementChangePurpose::SERVICE(), // optional
     requiresAck: true, // optional
     title: '', // optional
     translations: [], // optional

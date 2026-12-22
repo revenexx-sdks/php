@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\PromotionConditionPatchKind;
+use Revenexx\Enums\PromotionConditionPatchMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -21,8 +21,8 @@ $result = $promotions->promotionsConditionsUpdate(
     compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: PromotionConditionPatchKind::GROUP(), // optional
+    matchMode: PromotionConditionPatchMatchMode::ALL(), // optional
     negate: true, // optional
     parentId: '', // optional
     position: 1, // optional

@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\DeliveryPointType;
-use Revenexx\Enums\ValidationStatus;
+use Revenexx\Enums\CustomersAddressesListDeliveryPointType;
+use Revenexx\Enums\CustomersAddressesListValidationStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -37,11 +37,11 @@ $result = $customersOrganizations->customersAddressesList(
     streetName: 'Musterstraße', // optional
     houseNumber: '12', // optional
     houseNumberAddition: 'a', // optional
-    deliveryPointType: DeliveryPointType::STREET(), // optional
+    deliveryPointType: CustomersAddressesListDeliveryPointType::STREET(), // optional
     deliveryPointId: '123', // optional
     languageCode: 'ja', // optional
     script: 'Jpan', // optional
-    validationStatus: ValidationStatus::UNCHECKED(), // optional
+    validationStatus: CustomersAddressesListValidationStatus::UNCHECKED(), // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     isDefault: true, // optional

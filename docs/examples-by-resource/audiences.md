@@ -47,8 +47,8 @@ Create an audience
 
 use Revenexx\Client;
 use Revenexx\Services\Audiences;
-use Revenexx\Enums\Kind;
-use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\AudienceWriteKind;
+use Revenexx\Enums\AudienceWriteRuleMatch;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -64,10 +64,10 @@ $result = $audiences->audiencesCreate(
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    kind: Kind::ACTIVE(), // optional
+    kind: AudienceWriteKind::ACTIVE(), // optional
     labels: null, // optional
     metadata: null, // optional
-    ruleMatch: RuleMatch::ALL(), // optional
+    ruleMatch: AudienceWriteRuleMatch::ALL(), // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional
@@ -193,8 +193,8 @@ Correct an audience
 
 use Revenexx\Client;
 use Revenexx\Services\Audiences;
-use Revenexx\Enums\Kind;
-use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\AudiencePatchKind;
+use Revenexx\Enums\AudiencePatchRuleMatch;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -211,10 +211,10 @@ $result = $audiences->audiencesUpdate(
     description: '', // optional
     externalId: '', // optional
     externalRefs: null, // optional
-    kind: Kind::ACTIVE(), // optional
+    kind: AudiencePatchKind::ACTIVE(), // optional
     labels: null, // optional
     metadata: null, // optional
-    ruleMatch: RuleMatch::ALL(), // optional
+    ruleMatch: AudiencePatchRuleMatch::ALL(), // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     idempotencyKey: '' // optional
@@ -256,7 +256,7 @@ Count who would be in an audience, writing nothing
 
 use Revenexx\Client;
 use Revenexx\Services\Audiences;
-use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\AudiencePreviewRequestRuleMatch;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -268,7 +268,7 @@ $audiences = new Audiences($client);
 
 $result = $audiences->audiencesPreview(
     id: '',
-    ruleMatch: RuleMatch::ALL(), // optional
+    ruleMatch: AudiencePreviewRequestRuleMatch::ALL(), // optional
     rules: [], // optional
     idempotencyKey: '' // optional
 );```

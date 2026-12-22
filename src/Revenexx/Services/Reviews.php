@@ -7,8 +7,8 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\ReviewsCreateSource;
-use Revenexx\Enums\ReviewsCreateState;
+use Revenexx\Enums\ReviewWriteSource;
+use Revenexx\Enums\ReviewWriteState;
 
 class Reviews extends Service
 {
@@ -154,28 +154,28 @@ class Reviews extends Service
      *
      * @param string $productId
      * @param mixed $rating
-     * @param ?string $authorFirstName
-     * @param ?string $authorLastName
-     * @param ?string $body
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $authorFirstName
+     * @param string|\Revenexx\Omitted|null $authorLastName
+     * @param string|\Revenexx\Omitted|null $body
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $externalId
      * @param ?array $externalRefs
-     * @param ?string $locale
-     * @param ?string $market
-     * @param ?string $orderId
-     * @param ?string $productName
-     * @param ?string $publishedAt
-     * @param ?string $sku
-     * @param ?ReviewsCreateSource $source
+     * @param string|\Revenexx\Omitted|null $locale
+     * @param string|\Revenexx\Omitted|null $market
+     * @param string|\Revenexx\Omitted|null $orderId
+     * @param string|\Revenexx\Omitted|null $productName
+     * @param string|\Revenexx\Omitted|null $publishedAt
+     * @param string|\Revenexx\Omitted|null $sku
+     * @param ReviewWriteSource|\Revenexx\Omitted|null $source
      * @param ?array $sourceData
      * @param ?string $sourceSyncedAt
-     * @param ?ReviewsCreateState $state
-     * @param ?string $title
+     * @param ReviewWriteState|\Revenexx\Omitted|null $state
+     * @param string|\Revenexx\Omitted|null $title
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function reviewsCreate(string $productId, mixed $rating, ?string $authorFirstName = null, ?string $authorLastName = null, ?string $body = null, ?string $contactId = null, ?string $externalId = null, ?array $externalRefs = null, ?string $locale = null, ?string $market = null, ?string $orderId = null, ?string $productName = null, ?string $publishedAt = null, ?string $sku = null, ?ReviewsCreateSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?ReviewsCreateState $state = null, ?string $title = null, ?string $idempotencyKey = null): array
+    public function reviewsCreate(string $productId, mixed $rating, string|\Revenexx\Omitted|null $authorFirstName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $authorLastName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $body = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $externalId = null, ?array $externalRefs = null, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $market = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $orderId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $publishedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ReviewWriteSource|\Revenexx\Omitted|null $source = \Revenexx\Omitted::Value, ?array $sourceData = null, ?string $sourceSyncedAt = null, ReviewWriteState|\Revenexx\Omitted|null $state = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $title = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -186,37 +186,59 @@ class Reviews extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['author_first_name'] = $authorFirstName;
-        $apiParams['author_last_name'] = $authorLastName;
-        $apiParams['body'] = $body;
-        $apiParams['contact_id'] = $contactId;
-
+        if ($authorFirstName !== \Revenexx\Omitted::Value) {
+            $apiParams['author_first_name'] = $authorFirstName;
+        }
+        if ($authorLastName !== \Revenexx\Omitted::Value) {
+            $apiParams['author_last_name'] = $authorLastName;
+        }
+        if ($body !== \Revenexx\Omitted::Value) {
+            $apiParams['body'] = $body;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
-        $apiParams['locale'] = $locale;
-        $apiParams['market'] = $market;
-        $apiParams['order_id'] = $orderId;
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
+        if ($market !== \Revenexx\Omitted::Value) {
+            $apiParams['market'] = $market;
+        }
+        if ($orderId !== \Revenexx\Omitted::Value) {
+            $apiParams['order_id'] = $orderId;
+        }
         $apiParams['product_id'] = $productId;
-        $apiParams['product_name'] = $productName;
-        $apiParams['published_at'] = $publishedAt;
+        if ($productName !== \Revenexx\Omitted::Value) {
+            $apiParams['product_name'] = $productName;
+        }
+        if ($publishedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['published_at'] = $publishedAt;
+        }
         $apiParams['rating'] = $rating;
-        $apiParams['sku'] = $sku;
-        $apiParams['source'] = $source;
-
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
+        if ($source !== \Revenexx\Omitted::Value) {
+            $apiParams['source'] = $source;
+        }
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-
         if (!is_null($sourceSyncedAt)) {
             $apiParams['source_synced_at'] = $sourceSyncedAt;
         }
-        $apiParams['state'] = $state;
-        $apiParams['title'] = $title;
+        if ($state !== \Revenexx\Omitted::Value) {
+            $apiParams['state'] = $state;
+        }
+        if ($title !== \Revenexx\Omitted::Value) {
+            $apiParams['title'] = $title;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -272,11 +294,9 @@ class Reviews extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($after)) {
             $apiParams['after'] = $after;
         }
-
         if (!is_null($limit)) {
             $apiParams['limit'] = $limit;
         }

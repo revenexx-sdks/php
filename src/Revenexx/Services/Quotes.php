@@ -6,8 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Origin;
-use Revenexx\Enums\QuotesCopyParts;
+use Revenexx\Enums\QuotesListOrigin;
+use Revenexx\Enums\CopyQuoteRequestParts;
 use Revenexx\Enums\Audience;
 use Revenexx\Enums\QuotesVocabularyName;
 
@@ -91,7 +91,7 @@ class Quotes extends Service
      * @param ?int $offset
      * @param ?string $order
      * @param ?string $status
-     * @param ?Origin $origin
+     * @param ?QuotesListOrigin $origin
      * @param ?string $organizationId
      * @param ?string $contactId
      * @param ?string $ownerId
@@ -101,7 +101,7 @@ class Quotes extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function quotesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $status = null, ?Origin $origin = null, ?string $organizationId = null, ?string $contactId = null, ?string $ownerId = null, ?string $cartId = null, ?string $number = null, ?string $externalId = null): array
+    public function quotesList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $status = null, ?QuotesListOrigin $origin = null, ?string $organizationId = null, ?string $contactId = null, ?string $ownerId = null, ?string $cartId = null, ?string $number = null, ?string $externalId = null): array
     {
         $apiPath = str_replace(
             [],
@@ -203,57 +203,44 @@ class Quotes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($billingAddress)) {
             $apiParams['billing_address'] = $billingAddress;
         }
-
         if (!is_null($buyer)) {
             $apiParams['buyer'] = $buyer;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
         $apiParams['currency'] = $currency;
-
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
         $apiParams['items'] = $items;
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($ownerId)) {
             $apiParams['owner_id'] = $ownerId;
         }
-
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;
         }
-
         if (!is_null($sellerNote)) {
             $apiParams['seller_note'] = $sellerNote;
         }
-
         if (!is_null($shippingAddress)) {
             $apiParams['shipping_address'] = $shippingAddress;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-
         if (!is_null($sourceSyncedAt)) {
             $apiParams['source_synced_at'] = $sourceSyncedAt;
         }
@@ -351,7 +338,6 @@ class Quotes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($parts)) {
             $apiParams['parts'] = $parts;
         }
@@ -500,57 +486,44 @@ class Quotes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($billingAddress)) {
             $apiParams['billing_address'] = $billingAddress;
         }
-
         if (!is_null($buyer)) {
             $apiParams['buyer'] = $buyer;
         }
-
         if (!is_null($buyerNote)) {
             $apiParams['buyer_note'] = $buyerNote;
         }
-
         if (!is_null($cartId)) {
             $apiParams['cart_id'] = $cartId;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
         $apiParams['currency'] = $currency;
-
         if (!is_null($externalId)) {
             $apiParams['external_id'] = $externalId;
         }
-
         if (!is_null($externalRefs)) {
             $apiParams['external_refs'] = $externalRefs;
         }
         $apiParams['items'] = $items;
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;
         }
-
         if (!is_null($shippingAddress)) {
             $apiParams['shipping_address'] = $shippingAddress;
         }
-
         if (!is_null($sourceData)) {
             $apiParams['source_data'] = $sourceData;
         }
-
         if (!is_null($sourceSyncedAt)) {
             $apiParams['source_synced_at'] = $sourceSyncedAt;
         }

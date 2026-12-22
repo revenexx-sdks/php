@@ -3,9 +3,9 @@
 
 use Revenexx\Client;
 use Revenexx\Services\MarketingConsentsSubscriptions;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListState;
-use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
+use Revenexx\Enums\MarketingConsentsLegalBasis;
 use Revenexx\Enums\MarketingConsentsSubscriptionsListSource;
 
 $client = (new Client())
@@ -19,12 +19,12 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsList(
     id: '', // optional
     contactId: '', // optional
-    channel: AudiencesRulesCreateChannel::EMAIL(), // optional
+    channel: MarketingConsentsChannel::EMAIL(), // optional
     address: '', // optional
     addressHash: '', // optional
     subscriptionTypeId: '', // optional
     state: MarketingConsentsSubscriptionsListState::PENDING(), // optional
-    legalBasis: MarketingConsentsConsentEventsListLegalBasis::CONSENTDOI(), // optional
+    legalBasis: MarketingConsentsLegalBasis::CONSENTDOI(), // optional
     consentTextId: '', // optional
     locale: '', // optional
     market: '', // optional

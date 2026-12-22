@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\SalesRepsRights;
-use Revenexx\Enums\SalesRepsRolesListScope;
+use Revenexx\Enums\SalesRoleCreateRequestScope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -31,6 +31,6 @@ $result = $salesRepsRights->salesRepsRolesCreate(
     ], // optional
     permissions: [], // optional
     position: 1, // optional
-    scope: SalesRepsRolesListScope::OWN(), // optional
+    scope: SalesRoleCreateRequestScope::OWN(), // optional
     idempotencyKey: '' // optional
 );```

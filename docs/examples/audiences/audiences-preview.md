@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Audiences;
-use Revenexx\Enums\RuleMatch;
+use Revenexx\Enums\AudiencePreviewRequestRuleMatch;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $audiences = new Audiences($client);
 
 $result = $audiences->audiencesPreview(
     id: '',
-    ruleMatch: RuleMatch::ALL(), // optional
+    ruleMatch: AudiencePreviewRequestRuleMatch::ALL(), // optional
     rules: [], // optional
     idempotencyKey: '' // optional
 );```

@@ -6,7 +6,22 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\AddressTypeRowCreateRequestTone;
+use Revenexx\Enums\AddressTypeRowUpdateRequestTone;
+use Revenexx\Enums\ContactEventKindCreateRequestTone;
+use Revenexx\Enums\ContactEventKindUpdateRequestTone;
+use Revenexx\Enums\ContactLifecycleStageCreateRequestTone;
+use Revenexx\Enums\ContactLifecycleStageUpdateRequestTone;
+use Revenexx\Enums\ContactPointKindCreateRequestTone;
+use Revenexx\Enums\ContactPointKindUpdateRequestTone;
+use Revenexx\Enums\CustomerGroupCreateRequestTone;
+use Revenexx\Enums\CustomerGroupUpdateRequestTone;
+use Revenexx\Enums\LegalFormCreateRequestTone;
+use Revenexx\Enums\LegalFormUpdateRequestTone;
+use Revenexx\Enums\LifecycleStageCreateRequestTone;
+use Revenexx\Enums\LifecycleStageUpdateRequestTone;
+use Revenexx\Enums\PaymentTermCreateRequestTone;
+use Revenexx\Enums\PaymentTermUpdateRequestTone;
 use Revenexx\Enums\CustomersVocabulariesGetName;
 
 final class CustomersValueListsTest extends TestCase

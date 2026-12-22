@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Integrations;
-use Revenexx\Enums\IntegrationsCreateTriggerType;
+use Revenexx\Enums\IntegrationsUpdateTriggerType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,7 +17,7 @@ $result = $integrations->integrationsUpdateTrigger(
     workflowId: '',
     triggerId: '',
     active: true,
-    type: IntegrationsCreateTriggerType::MANUAL(),
+    type: IntegrationsUpdateTriggerType::MANUAL(),
     config: [], // optional
     name: '' // optional
 );```

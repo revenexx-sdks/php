@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudienceReachRequestChannel;
 
 final class AudiencesMembersTest extends TestCase
 {

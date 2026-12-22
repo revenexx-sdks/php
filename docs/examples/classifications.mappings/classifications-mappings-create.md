@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsMappings;
-use Revenexx\Enums\ClassificationsHiddenListKind;
-use Revenexx\Enums\Relation;
+use Revenexx\Enums\ClassificationsMappingsCreateKind;
+use Revenexx\Enums\ClassificationsMappingsCreateRelation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,8 +19,8 @@ $result = $classificationsMappings->classificationsMappingsCreate(
     fromSystem: 'ETIM',
     toCode: '39111800',
     toSystem: 'UNSPSC',
-    kind: ClassificationsHiddenListKind::CLASS_(), // optional
+    kind: ClassificationsMappingsCreateKind::CLASS_(), // optional
     note: '', // optional
-    relation: Relation::EXACT(), // optional
+    relation: ClassificationsMappingsCreateRelation::EXACT(), // optional
     idempotencyKey: '' // optional
 );```

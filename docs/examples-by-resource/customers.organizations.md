@@ -30,7 +30,7 @@ Read the address rules of one country
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\Country;
+use Revenexx\Enums\CustomersAddressFormatGetCountry;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -41,7 +41,7 @@ $client = (new Client())
 $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersAddressFormatGet(
-    country: Country::AC()
+    country: CustomersAddressFormatGetCountry::AC()
 );```
 
 ## customers-addresses-list
@@ -53,8 +53,8 @@ Browse the stored postal addresses
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\DeliveryPointType;
-use Revenexx\Enums\ValidationStatus;
+use Revenexx\Enums\CustomersAddressesListDeliveryPointType;
+use Revenexx\Enums\CustomersAddressesListValidationStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -87,11 +87,11 @@ $result = $customersOrganizations->customersAddressesList(
     streetName: 'Musterstraße', // optional
     houseNumber: '12', // optional
     houseNumberAddition: 'a', // optional
-    deliveryPointType: DeliveryPointType::STREET(), // optional
+    deliveryPointType: CustomersAddressesListDeliveryPointType::STREET(), // optional
     deliveryPointId: '123', // optional
     languageCode: 'ja', // optional
     script: 'Jpan', // optional
-    validationStatus: ValidationStatus::UNCHECKED(), // optional
+    validationStatus: CustomersAddressesListValidationStatus::UNCHECKED(), // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
     isDefault: true, // optional
@@ -113,8 +113,8 @@ Add a postal address
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\DeliveryPointType;
-use Revenexx\Enums\ValidationStatus;
+use Revenexx\Enums\AddressCreateRequestDeliveryPointType;
+use Revenexx\Enums\AddressCreateRequestValidationStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -138,7 +138,7 @@ $result = $customersOrganizations->customersAddressesCreate(
     countryCode: '', // optional
     createdAt: '2026-01-01T12:00:00Z', // optional
     deliveryPointId: '123', // optional
-    deliveryPointType: DeliveryPointType::PACKSTATION(), // optional
+    deliveryPointType: AddressCreateRequestDeliveryPointType::PACKSTATION(), // optional
     dependentLocality: 'Copacabana', // optional
     email: 'wareneingang@example.com', // optional
     externalId: 'R_ADD000005', // optional
@@ -166,7 +166,7 @@ $result = $customersOrganizations->customersAddressesCreate(
     type: 'shipping', // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
-    validationStatus: ValidationStatus::UNCHECKED(), // optional
+    validationStatus: AddressCreateRequestValidationStatus::UNCHECKED(), // optional
     zip: '10115', // optional
     idempotencyKey: '' // optional
 );```
@@ -225,8 +225,8 @@ Update an address
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\DeliveryPointType;
-use Revenexx\Enums\ValidationStatus;
+use Revenexx\Enums\AddressUpdateRequestDeliveryPointType;
+use Revenexx\Enums\AddressUpdateRequestValidationStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -250,7 +250,7 @@ $result = $customersOrganizations->customersAddressesUpdate(
     country: 'DE', // optional
     countryCode: '', // optional
     deliveryPointId: '123', // optional
-    deliveryPointType: DeliveryPointType::PACKSTATION(), // optional
+    deliveryPointType: AddressUpdateRequestDeliveryPointType::PACKSTATION(), // optional
     dependentLocality: 'Copacabana', // optional
     email: 'wareneingang@example.com', // optional
     externalId: 'R_ADD000005', // optional
@@ -278,7 +278,7 @@ $result = $customersOrganizations->customersAddressesUpdate(
     type: 'shipping', // optional
     validatedAt: '2026-01-01T12:00:00Z', // optional
     validationSource: 'endereco', // optional
-    validationStatus: ValidationStatus::UNCHECKED(), // optional
+    validationStatus: AddressUpdateRequestValidationStatus::UNCHECKED(), // optional
     zip: '10115', // optional
     idempotencyKey: '' // optional
 );```
@@ -869,8 +869,8 @@ Block a company from ordering or from delivery
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\CustomersOrganizationsBlockReason;
-use Revenexx\Enums\CustomersOrganizationsBlockKind;
+use Revenexx\Enums\OrganizationBlockRequestReason;
+use Revenexx\Enums\OrganizationBlockRequestKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -882,9 +882,9 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsBlock(
     id: '',
-    reason: CustomersOrganizationsBlockReason::PAYMENTOVERDUE(),
+    reason: OrganizationBlockRequestReason::PAYMENTOVERDUE(),
     actor: '', // optional
-    kind: CustomersOrganizationsBlockKind::ORDER(), // optional
+    kind: OrganizationBlockRequestKind::ORDER(), // optional
     note: '', // optional
     idempotencyKey: '' // optional
 );```
@@ -920,8 +920,8 @@ Change a company's credit, with a reason
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\CustomersOrganizationsChangeCreditReason;
-use Revenexx\Enums\CreditLimitMode;
+use Revenexx\Enums\OrganizationChangeCreditRequestReason;
+use Revenexx\Enums\OrganizationChangeCreditRequestCreditLimitMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -933,9 +933,9 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsChangeCredit(
     id: '',
-    reason: CustomersOrganizationsChangeCreditReason::RATINGCHANGED(),
+    reason: OrganizationChangeCreditRequestReason::RATINGCHANGED(),
     creditLimit: 9.99, // optional
-    creditLimitMode: CreditLimitMode::UNSET(), // optional
+    creditLimitMode: OrganizationChangeCreditRequestCreditLimitMode::UNSET(), // optional
     note: '', // optional
     idempotencyKey: '' // optional
 );```

@@ -7,15 +7,15 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\CustomersContactsListStatus;
-use Revenexx\Enums\ShopAccess;
+use Revenexx\Enums\CustomersContactsListShopAccess;
 use Revenexx\Enums\OrderApprovalMode;
 use Revenexx\Enums\RegistrationStatus;
 use Revenexx\Enums\LeadSource;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\CustomersContactsCreateRegistrationStatus;
+use Revenexx\Enums\ContactCreateRequestRegistrationStatus;
 use Revenexx\Enums\ContactStatus;
 use Revenexx\Enums\ContactActivityKind;
-use Revenexx\Enums\Reason;
+use Revenexx\Enums\ContactRevokeAccessRequestReason;
 
 final class CustomersContactsTest extends TestCase
 {
@@ -250,7 +250,7 @@ final class CustomersContactsTest extends TestCase
 
         $response = $this->customersContacts->customersContactsRevokeAccess(
             "",
-            Reason::LEFTCOMPANY()
+            ContactRevokeAccessRequestReason::LEFTCOMPANY()
         );
 
         $this->assertSame($data, $response);

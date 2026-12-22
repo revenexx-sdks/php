@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\HelpTours;
-use Revenexx\Enums\HelpArticlesListAudience;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpTourChangeAudience;
+use Revenexx\Enums\HelpTourChangeSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,14 +16,14 @@ $helpTours = new HelpTours($client);
 
 $result = $helpTours->helpToursUpdate(
     id: '',
-    audience: HelpArticlesListAudience::EVERYONE(), // optional
+    audience: HelpTourChangeAudience::EVERYONE(), // optional
     durationSeconds: 1, // optional
     key: '', // optional
     pages: [], // optional
     position: 1, // optional
     startPath: '', // optional
     summary: [], // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpTourChangeSurface::SHOP(), // optional
     title: [], // optional
     idempotencyKey: '' // optional
 );```

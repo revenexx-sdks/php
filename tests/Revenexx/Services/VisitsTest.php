@@ -8,7 +8,7 @@ use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\VisitsListOrder;
 use Revenexx\Enums\VisitsListState;
-use Revenexx\Enums\ReportState;
+use Revenexx\Enums\VisitsListReportState;
 use Revenexx\Enums\VisitsCheckInKind;
 
 final class VisitsTest extends TestCase

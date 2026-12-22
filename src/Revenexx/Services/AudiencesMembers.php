@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Channel;
+use Revenexx\Enums\AudienceReachRequestChannel;
 
 class AudiencesMembers extends Service
 {
@@ -78,15 +78,12 @@ class AudiencesMembers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($emails)) {
             $apiParams['emails'] = $emails;
         }
-
         if (!is_null($filename)) {
             $apiParams['filename'] = $filename;
         }
-
         if (!is_null($rows)) {
             $apiParams['rows'] = $rows;
         }
@@ -181,11 +178,9 @@ class AudiencesMembers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($contactIds)) {
             $apiParams['contact_ids'] = $contactIds;
         }
@@ -684,12 +679,12 @@ class AudiencesMembers extends Service
      * all, and says `capped` when it stopped there.
      *
      * @param array $audienceIds
-     * @param ?Channel $channel
+     * @param ?AudienceReachRequestChannel $channel
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function audiencesMembersReach(array $audienceIds, ?Channel $channel = null, ?string $idempotencyKey = null): array
+    public function audiencesMembersReach(array $audienceIds, ?AudienceReachRequestChannel $channel = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -701,7 +696,6 @@ class AudiencesMembers extends Service
 
         $apiParams = [];
         $apiParams['audience_ids'] = $audienceIds;
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }

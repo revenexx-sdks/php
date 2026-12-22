@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Quotes;
-use Revenexx\Enums\QuotesCopyParts;
+use Revenexx\Enums\CopyQuoteRequestParts;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,6 +15,6 @@ $quotes = new Quotes($client);
 
 $result = $quotes->quotesCopy(
     id: '',
-    parts: [QuotesCopyParts::ITEMS()], // optional
+    parts: [CopyQuoteRequestParts::ITEMS()], // optional
     idempotencyKey: '' // optional
 );```

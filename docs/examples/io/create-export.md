@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Io;
-use Revenexx\Enums\Format;
+use Revenexx\Enums\CreateExportFormat;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,6 +17,6 @@ $result = $io->createExport(
     app: '',
     entity: '',
     vendor: '',
-    format: Format::CSV(), // optional
+    format: CreateExportFormat::CSV(), // optional
     profileId: '' // optional
 );```

@@ -7,10 +7,13 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\LoyaltyProgramsCreateKind;
-use Revenexx\Enums\Holder;
-use Revenexx\Enums\Period;
-use Revenexx\Enums\Order;
+use Revenexx\Enums\LoyaltyProgramWriteKind;
+use Revenexx\Enums\LoyaltyProgramWriteHolder;
+use Revenexx\Enums\LoyaltyProgramWritePeriod;
+use Revenexx\Enums\LoyaltyProgramPatchHolder;
+use Revenexx\Enums\LoyaltyProgramPatchKind;
+use Revenexx\Enums\LoyaltyProgramPatchPeriod;
+use Revenexx\Enums\LoyaltyProgramsNearNextTierOrder;
 use Revenexx\Enums\Lang;
 
 final class LoyaltyProgramsTest extends TestCase
@@ -53,7 +56,7 @@ final class LoyaltyProgramsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->loyaltyPrograms->loyaltyProgramsCreate(
-            LoyaltyProgramsCreateKind::POINTS(),
+            LoyaltyProgramWriteKind::POINTS(),
             null
         );
 

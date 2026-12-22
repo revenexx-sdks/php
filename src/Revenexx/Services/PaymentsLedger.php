@@ -170,28 +170,28 @@ class PaymentsLedger extends Service
      *
      * @param float $amount
      * @param string $methodCode
-     * @param ?string $cartId
-     * @param ?string $contactId
-     * @param ?string $country
+     * @param string|\Revenexx\Omitted|null $cartId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $country
      * @param ?string $currency
-     * @param ?array $customer
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $idempotencyKey
-     * @param ?array $instrument
-     * @param ?string $language
-     * @param ?array $metadata
-     * @param ?string $orderId
-     * @param ?string $orderRef
-     * @param ?string $organizationId
-     * @param ?string $returnUrl
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param array|\Revenexx\Omitted|null $customer
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $idempotencyKey
+     * @param array|\Revenexx\Omitted|null $instrument
+     * @param string|\Revenexx\Omitted|null $language
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $orderId
+     * @param string|\Revenexx\Omitted|null $orderRef
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $returnUrl
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKeyHeader
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsCreate(float $amount, string $methodCode, ?string $cartId = null, ?string $contactId = null, ?string $country = null, ?string $currency = null, ?array $customer = null, ?string $externalId = null, ?array $externalRefs = null, ?string $idempotencyKey = null, ?array $instrument = null, ?string $language = null, ?array $metadata = null, ?string $orderId = null, ?string $orderRef = null, ?string $organizationId = null, ?string $returnUrl = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKeyHeader = null): array
+    public function paymentsCreate(float $amount, string $methodCode, string|\Revenexx\Omitted|null $cartId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $country = \Revenexx\Omitted::Value, ?string $currency = null, array|\Revenexx\Omitted|null $customer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $idempotencyKey = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $instrument = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $language = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $orderId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $orderRef = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $returnUrl = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKeyHeader = null): array
     {
         $apiPath = str_replace(
             [],
@@ -203,27 +203,58 @@ class PaymentsLedger extends Service
 
         $apiParams = [];
         $apiParams['amount'] = $amount;
-        $apiParams['cart_id'] = $cartId;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['country'] = $country;
-
+        if ($cartId !== \Revenexx\Omitted::Value) {
+            $apiParams['cart_id'] = $cartId;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($country !== \Revenexx\Omitted::Value) {
+            $apiParams['country'] = $country;
+        }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
         }
-        $apiParams['customer'] = $customer;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['idempotency_key'] = $idempotencyKey;
-        $apiParams['instrument'] = $instrument;
-        $apiParams['language'] = $language;
-        $apiParams['metadata'] = $metadata;
+        if ($customer !== \Revenexx\Omitted::Value) {
+            $apiParams['customer'] = $customer;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($idempotencyKey !== \Revenexx\Omitted::Value) {
+            $apiParams['idempotency_key'] = $idempotencyKey;
+        }
+        if ($instrument !== \Revenexx\Omitted::Value) {
+            $apiParams['instrument'] = $instrument;
+        }
+        if ($language !== \Revenexx\Omitted::Value) {
+            $apiParams['language'] = $language;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['method_code'] = $methodCode;
-        $apiParams['order_id'] = $orderId;
-        $apiParams['order_ref'] = $orderRef;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['return_url'] = $returnUrl;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($orderId !== \Revenexx\Omitted::Value) {
+            $apiParams['order_id'] = $orderId;
+        }
+        if ($orderRef !== \Revenexx\Omitted::Value) {
+            $apiParams['order_ref'] = $orderRef;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($returnUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['return_url'] = $returnUrl;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -300,13 +331,13 @@ class PaymentsLedger extends Service
      * reports what it would touch and changes nothing until apply:true.
      * Idempotent: rows already carrying a taxonomy message are skipped.
      *
-     * @param ?bool $apply
-     * @param ?int $limit
+     * @param bool|\Revenexx\Omitted|null $apply
+     * @param int|\Revenexx\Omitted|null $limit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsErrorsRedact(?bool $apply = null, ?int $limit = null, ?string $idempotencyKey = null): array
+    public function paymentsErrorsRedact(bool|\Revenexx\Omitted|null $apply = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $limit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -317,8 +348,12 @@ class PaymentsLedger extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['apply'] = $apply;
-        $apiParams['limit'] = $limit;
+        if ($apply !== \Revenexx\Omitted::Value) {
+            $apiParams['apply'] = $apply;
+        }
+        if ($limit !== \Revenexx\Omitted::Value) {
+            $apiParams['limit'] = $limit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -357,14 +392,14 @@ class PaymentsLedger extends Service
      * cannot be asked answers 502 `orders_unavailable` and the run stops where it
      * was.
      *
-     * @param ?string $after
-     * @param ?bool $apply
-     * @param ?int $limit
+     * @param string|\Revenexx\Omitted|null $after
+     * @param bool|\Revenexx\Omitted|null $apply
+     * @param int|\Revenexx\Omitted|null $limit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsOrdersRelink(?string $after = null, ?bool $apply = null, ?int $limit = null, ?string $idempotencyKey = null): array
+    public function paymentsOrdersRelink(string|\Revenexx\Omitted|null $after = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $apply = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $limit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -375,9 +410,15 @@ class PaymentsLedger extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['after'] = $after;
-        $apiParams['apply'] = $apply;
-        $apiParams['limit'] = $limit;
+        if ($after !== \Revenexx\Omitted::Value) {
+            $apiParams['after'] = $after;
+        }
+        if ($apply !== \Revenexx\Omitted::Value) {
+            $apiParams['apply'] = $apply;
+        }
+        if ($limit !== \Revenexx\Omitted::Value) {
+            $apiParams['limit'] = $limit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -577,19 +618,15 @@ class PaymentsLedger extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($id)) {
             $apiParams['id'] = $id;
         }
-
         if (!is_null($receivedAt)) {
             $apiParams['received_at'] = $receivedAt;
         }
-
         if (!is_null($request)) {
             $apiParams['request'] = $request;
         }
-
         if (!is_null($verified)) {
             $apiParams['verified'] = $verified;
         }
@@ -678,12 +715,12 @@ class PaymentsLedger extends Service
      * clock: the stage goes back to `none` and the due date is cleared.
      *
      * @param string $id
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsCancel(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function paymentsCancel(string $id, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -694,7 +731,9 @@ class PaymentsLedger extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -787,12 +826,12 @@ class PaymentsLedger extends Service
      * another contact answers 404.
      *
      * @param string $id
-     * @param ?array $returnParams
+     * @param array|\Revenexx\Omitted|null $returnParams
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsConfirm(string $id, ?array $returnParams = null, ?string $idempotencyKey = null): array
+    public function paymentsConfirm(string $id, array|\Revenexx\Omitted|null $returnParams = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -803,7 +842,9 @@ class PaymentsLedger extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['return_params'] = $returnParams;
+        if ($returnParams !== \Revenexx\Omitted::Value) {
+            $apiParams['return_params'] = $returnParams;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -843,12 +884,12 @@ class PaymentsLedger extends Service
      * against the transaction and it has to be made by bank transfer.
      *
      * @param string $id
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsRefund(string $id, ?string $reason = null, ?string $idempotencyKey = null): array
+    public function paymentsRefund(string $id, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -859,7 +900,9 @@ class PaymentsLedger extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

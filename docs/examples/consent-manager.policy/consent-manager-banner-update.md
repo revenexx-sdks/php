@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ConsentManagerPolicy;
-use Revenexx\Enums\Layout;
+use Revenexx\Enums\BannerDraftUpdateRequestLayout;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -15,7 +15,7 @@ $consentManagerPolicy = new ConsentManagerPolicy($client);
 
 $result = $consentManagerPolicy->consentManagerBannerUpdate(
     imprintUrl: '/impressum', // optional
-    layout: Layout::BOX(), // optional
+    layout: BannerDraftUpdateRequestLayout::BOX(), // optional
     privacyUrl: '/datenschutz', // optional
     texts: [], // optional
     idempotencyKey: '' // optional

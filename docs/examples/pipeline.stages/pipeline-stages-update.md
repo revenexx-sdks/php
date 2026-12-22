@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PipelineStages;
-use Revenexx\Enums\ReachedBy;
+use Revenexx\Enums\StageUpdateReachedBy;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -20,7 +20,7 @@ $result = $pipelineStages->pipelineStagesUpdate(
     labels: [], // optional
     name: '', // optional
     probability: 1, // optional
-    reachedBy: ReachedBy::QUOTESENT(), // optional
+    reachedBy: StageUpdateReachedBy::QUOTESENT(), // optional
     staleAfterDays: 1, // optional
     idempotencyKey: '' // optional
 );```

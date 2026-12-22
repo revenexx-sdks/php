@@ -6,10 +6,10 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\TagManagerTagsCreateKind;
-use Revenexx\Enums\Load;
-use Revenexx\Enums\TagManagerTriggersCreateKind;
-use Revenexx\Enums\TagManagerVariablesCreateKind;
+use Revenexx\Enums\TagManagerMarketingTagInputKind;
+use Revenexx\Enums\TagManagerMarketingTagInputLoad;
+use Revenexx\Enums\TagManagerTriggerInputKind;
+use Revenexx\Enums\TagManagerVariableInputKind;
 use Revenexx\Enums\TagManagerVocabulariesGetName;
 
 class TagManagerTags extends Service
@@ -167,21 +167,21 @@ class TagManagerTags extends Service
      * @param ?array $chainedVendorCodes
      * @param ?string $code
      * @param ?array $config
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?array $eventMap
      * @param ?bool $isActive
-     * @param ?TagManagerTagsCreateKind $kind
-     * @param ?Load $load
+     * @param ?TagManagerMarketingTagInputKind $kind
+     * @param ?TagManagerMarketingTagInputLoad $load
      * @param ?string $name
      * @param ?string $purposeCode
-     * @param ?string $registryKey
-     * @param ?string $scriptUrl
+     * @param string|\Revenexx\Omitted|null $registryKey
+     * @param string|\Revenexx\Omitted|null $scriptUrl
      * @param ?string $vendorCode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerTagsCreate(?array $chainedVendorCodes = null, ?string $code = null, ?array $config = null, ?string $description = null, ?array $eventMap = null, ?bool $isActive = null, ?TagManagerTagsCreateKind $kind = null, ?Load $load = null, ?string $name = null, ?string $purposeCode = null, ?string $registryKey = null, ?string $scriptUrl = null, ?string $vendorCode = null, ?string $idempotencyKey = null): array
+    public function tagManagerTagsCreate(?array $chainedVendorCodes = null, ?string $code = null, ?array $config = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?array $eventMap = null, ?bool $isActive = null, ?TagManagerMarketingTagInputKind $kind = null, ?TagManagerMarketingTagInputLoad $load = null, ?string $name = null, ?string $purposeCode = null, string|\Revenexx\Omitted|null $registryKey = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $scriptUrl = \Revenexx\Omitted::Value, ?string $vendorCode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -192,46 +192,42 @@ class TagManagerTags extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($chainedVendorCodes)) {
             $apiParams['chained_vendor_codes'] = $chainedVendorCodes;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($config)) {
             $apiParams['config'] = $config;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($eventMap)) {
             $apiParams['event_map'] = $eventMap;
         }
-
         if (!is_null($isActive)) {
             $apiParams['is_active'] = $isActive;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($load)) {
             $apiParams['load'] = $load;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($purposeCode)) {
             $apiParams['purpose_code'] = $purposeCode;
         }
-        $apiParams['registry_key'] = $registryKey;
-        $apiParams['script_url'] = $scriptUrl;
-
+        if ($registryKey !== \Revenexx\Omitted::Value) {
+            $apiParams['registry_key'] = $registryKey;
+        }
+        if ($scriptUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['script_url'] = $scriptUrl;
+        }
         if (!is_null($vendorCode)) {
             $apiParams['vendor_code'] = $vendorCode;
         }
@@ -340,21 +336,21 @@ class TagManagerTags extends Service
      * @param ?array $chainedVendorCodes
      * @param ?string $code
      * @param ?array $config
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?array $eventMap
      * @param ?bool $isActive
-     * @param ?TagManagerTagsCreateKind $kind
-     * @param ?Load $load
+     * @param ?TagManagerMarketingTagInputKind $kind
+     * @param ?TagManagerMarketingTagInputLoad $load
      * @param ?string $name
      * @param ?string $purposeCode
-     * @param ?string $registryKey
-     * @param ?string $scriptUrl
+     * @param string|\Revenexx\Omitted|null $registryKey
+     * @param string|\Revenexx\Omitted|null $scriptUrl
      * @param ?string $vendorCode
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerTagsUpdate(string $id, ?array $chainedVendorCodes = null, ?string $code = null, ?array $config = null, ?string $description = null, ?array $eventMap = null, ?bool $isActive = null, ?TagManagerTagsCreateKind $kind = null, ?Load $load = null, ?string $name = null, ?string $purposeCode = null, ?string $registryKey = null, ?string $scriptUrl = null, ?string $vendorCode = null, ?string $idempotencyKey = null): array
+    public function tagManagerTagsUpdate(string $id, ?array $chainedVendorCodes = null, ?string $code = null, ?array $config = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?array $eventMap = null, ?bool $isActive = null, ?TagManagerMarketingTagInputKind $kind = null, ?TagManagerMarketingTagInputLoad $load = null, ?string $name = null, ?string $purposeCode = null, string|\Revenexx\Omitted|null $registryKey = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $scriptUrl = \Revenexx\Omitted::Value, ?string $vendorCode = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -365,46 +361,42 @@ class TagManagerTags extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($chainedVendorCodes)) {
             $apiParams['chained_vendor_codes'] = $chainedVendorCodes;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($config)) {
             $apiParams['config'] = $config;
         }
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($eventMap)) {
             $apiParams['event_map'] = $eventMap;
         }
-
         if (!is_null($isActive)) {
             $apiParams['is_active'] = $isActive;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($load)) {
             $apiParams['load'] = $load;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($purposeCode)) {
             $apiParams['purpose_code'] = $purposeCode;
         }
-        $apiParams['registry_key'] = $registryKey;
-        $apiParams['script_url'] = $scriptUrl;
-
+        if ($registryKey !== \Revenexx\Omitted::Value) {
+            $apiParams['registry_key'] = $registryKey;
+        }
+        if ($scriptUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['script_url'] = $scriptUrl;
+        }
         if (!is_null($vendorCode)) {
             $apiParams['vendor_code'] = $vendorCode;
         }
@@ -671,14 +663,14 @@ class TagManagerTags extends Service
      *
      * @param ?string $code
      * @param ?array $conditions
-     * @param ?string $eventName
-     * @param ?TagManagerTriggersCreateKind $kind
+     * @param string|\Revenexx\Omitted|null $eventName
+     * @param ?TagManagerTriggerInputKind $kind
      * @param ?string $name
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerTriggersCreate(?string $code = null, ?array $conditions = null, ?string $eventName = null, ?TagManagerTriggersCreateKind $kind = null, ?string $name = null, ?string $idempotencyKey = null): array
+    public function tagManagerTriggersCreate(?string $code = null, ?array $conditions = null, string|\Revenexx\Omitted|null $eventName = \Revenexx\Omitted::Value, ?TagManagerTriggerInputKind $kind = null, ?string $name = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -689,20 +681,18 @@ class TagManagerTags extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($conditions)) {
             $apiParams['conditions'] = $conditions;
         }
-        $apiParams['event_name'] = $eventName;
-
+        if ($eventName !== \Revenexx\Omitted::Value) {
+            $apiParams['event_name'] = $eventName;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
@@ -810,14 +800,14 @@ class TagManagerTags extends Service
      * @param string $id
      * @param ?string $code
      * @param ?array $conditions
-     * @param ?string $eventName
-     * @param ?TagManagerTriggersCreateKind $kind
+     * @param string|\Revenexx\Omitted|null $eventName
+     * @param ?TagManagerTriggerInputKind $kind
      * @param ?string $name
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerTriggersUpdate(string $id, ?string $code = null, ?array $conditions = null, ?string $eventName = null, ?TagManagerTriggersCreateKind $kind = null, ?string $name = null, ?string $idempotencyKey = null): array
+    public function tagManagerTriggersUpdate(string $id, ?string $code = null, ?array $conditions = null, string|\Revenexx\Omitted|null $eventName = \Revenexx\Omitted::Value, ?TagManagerTriggerInputKind $kind = null, ?string $name = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -828,20 +818,18 @@ class TagManagerTags extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($conditions)) {
             $apiParams['conditions'] = $conditions;
         }
-        $apiParams['event_name'] = $eventName;
-
+        if ($eventName !== \Revenexx\Omitted::Value) {
+            $apiParams['event_name'] = $eventName;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
@@ -950,14 +938,14 @@ class TagManagerTags extends Service
      *
      * @param ?string $code
      * @param ?mixed $constantValue
-     * @param ?TagManagerVariablesCreateKind $kind
+     * @param ?TagManagerVariableInputKind $kind
      * @param ?string $name
-     * @param ?string $xpath
+     * @param string|\Revenexx\Omitted|null $xpath
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerVariablesCreate(?string $code = null, mixed $constantValue = null, ?TagManagerVariablesCreateKind $kind = null, ?string $name = null, ?string $xpath = null, ?string $idempotencyKey = null): array
+    public function tagManagerVariablesCreate(?string $code = null, mixed $constantValue = null, ?TagManagerVariableInputKind $kind = null, ?string $name = null, string|\Revenexx\Omitted|null $xpath = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -968,23 +956,21 @@ class TagManagerTags extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($constantValue)) {
             $apiParams['constant_value'] = $constantValue;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['path'] = $xpath;
+        if ($xpath !== \Revenexx\Omitted::Value) {
+            $apiParams['path'] = $xpath;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1089,14 +1075,14 @@ class TagManagerTags extends Service
      * @param string $id
      * @param ?string $code
      * @param ?mixed $constantValue
-     * @param ?TagManagerVariablesCreateKind $kind
+     * @param ?TagManagerVariableInputKind $kind
      * @param ?string $name
-     * @param ?string $xpath
+     * @param string|\Revenexx\Omitted|null $xpath
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function tagManagerVariablesUpdate(string $id, ?string $code = null, mixed $constantValue = null, ?TagManagerVariablesCreateKind $kind = null, ?string $name = null, ?string $xpath = null, ?string $idempotencyKey = null): array
+    public function tagManagerVariablesUpdate(string $id, ?string $code = null, mixed $constantValue = null, ?TagManagerVariableInputKind $kind = null, ?string $name = null, string|\Revenexx\Omitted|null $xpath = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1107,23 +1093,21 @@ class TagManagerTags extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($constantValue)) {
             $apiParams['constant_value'] = $constantValue;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['path'] = $xpath;
+        if ($xpath !== \Revenexx\Omitted::Value) {
+            $apiParams['path'] = $xpath;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -6,7 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Vocabulary;
+use Revenexx\Enums\PipelineVocabularyValuesListVocabulary;
+use Revenexx\Enums\ValueCreateVocabulary;
 
 final class PipelineVocabularyValuesTest extends TestCase
 {
@@ -50,7 +51,7 @@ final class PipelineVocabularyValuesTest extends TestCase
         $response = $this->pipelineVocabularyValues->pipelineVocabularyValuesCreate(
             "",
             array(),
-            Vocabulary::LOSTREASONS()
+            ValueCreateVocabulary::LOSTREASONS()
         );
 
         $this->assertSame($data, $response);

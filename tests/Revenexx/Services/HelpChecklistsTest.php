@@ -6,9 +6,12 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\DoneWhen;
-use Revenexx\Enums\HelpAnchorsListSurface;
-use Revenexx\Enums\HelpArticlesListStatus;
+use Revenexx\Enums\HelpItemWriteDoneWhen;
+use Revenexx\Enums\HelpItemChangeDoneWhen;
+use Revenexx\Enums\HelpSurface;
+use Revenexx\Enums\HelpStatus;
+use Revenexx\Enums\HelpChecklistWriteSurface;
+use Revenexx\Enums\HelpChecklistChangeSurface;
 
 final class HelpChecklistsTest extends TestCase
 {

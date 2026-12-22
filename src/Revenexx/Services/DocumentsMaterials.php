@@ -127,18 +127,18 @@ class DocumentsMaterials extends Service
      *
      * @param string $code
      * @param string $title
-     * @param ?bool $active
-     * @param ?string $description
-     * @param ?array $descriptions
-     * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param bool|\Revenexx\Omitted|null $active
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
+     * @param bool|\Revenexx\Omitted|null $isDefault
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?MaterialCategoryTone $tone
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsMaterialCategoriesCreate(string $code, string $title, ?bool $active = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?MaterialCategoryTone $tone = null, ?string $idempotencyKey = null): array
+    public function documentsMaterialCategoriesCreate(string $code, string $title, bool|\Revenexx\Omitted|null $active = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isDefault = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?MaterialCategoryTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -149,18 +149,26 @@ class DocumentsMaterials extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['active'] = $active;
+        if ($active !== \Revenexx\Omitted::Value) {
+            $apiParams['active'] = $active;
+        }
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-        $apiParams['is_default'] = $isDefault;
-        $apiParams['labels'] = $labels;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
+        if ($isDefault !== \Revenexx\Omitted::Value) {
+            $apiParams['is_default'] = $isDefault;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['title'] = $title;
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -282,12 +290,12 @@ class DocumentsMaterials extends Service
      * position and whether it is offered are edited here; the `code` is fixed.
      *
      * @param string $id
-     * @param ?bool $active
+     * @param bool|\Revenexx\Omitted|null $active
      * @param ?string $code
-     * @param ?string $description
-     * @param ?array $descriptions
-     * @param ?bool $isDefault
-     * @param ?array $labels
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
+     * @param bool|\Revenexx\Omitted|null $isDefault
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?string $title
      * @param ?MaterialCategoryTone $tone
@@ -295,7 +303,7 @@ class DocumentsMaterials extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function documentsMaterialCategoriesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $description = null, ?array $descriptions = null, ?bool $isDefault = null, ?array $labels = null, ?int $position = null, ?string $title = null, ?MaterialCategoryTone $tone = null, ?string $idempotencyKey = null): array
+    public function documentsMaterialCategoriesUpdate(string $id, bool|\Revenexx\Omitted|null $active = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isDefault = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?string $title = null, ?MaterialCategoryTone $tone = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -306,24 +314,30 @@ class DocumentsMaterials extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['active'] = $active;
-
+        if ($active !== \Revenexx\Omitted::Value) {
+            $apiParams['active'] = $active;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-        $apiParams['is_default'] = $isDefault;
-        $apiParams['labels'] = $labels;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
+        if ($isDefault !== \Revenexx\Omitted::Value) {
+            $apiParams['is_default'] = $isDefault;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-
         if (!is_null($tone)) {
             $apiParams['tone'] = $tone;
         }
@@ -654,30 +668,30 @@ class DocumentsMaterials extends Service
      * @param string $category
      * @param string $filename
      * @param string $title
-     * @param ?int $byteSize
-     * @param ?string $contentType
-     * @param ?string $description
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $externalUrl
-     * @param ?string $language
-     * @param ?array $metadata
-     * @param ?int $pageCount
+     * @param int|\Revenexx\Omitted|null $byteSize
+     * @param string|\Revenexx\Omitted|null $contentType
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $externalUrl
+     * @param string|\Revenexx\Omitted|null $language
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param int|\Revenexx\Omitted|null $pageCount
      * @param ?bool $pinnedDefault
-     * @param ?array $productRefs
+     * @param array|\Revenexx\Omitted|null $productRefs
      * @param ?bool $shareable
      * @param ?MaterialSource $source
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $storageAssetId
-     * @param ?array $tags
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $storageAssetId
+     * @param array|\Revenexx\Omitted|null $tags
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsMaterialsCreate(string $category, string $filename, string $title, ?int $byteSize = null, ?string $contentType = null, ?string $description = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $language = null, ?array $metadata = null, ?int $pageCount = null, ?bool $pinnedDefault = null, ?array $productRefs = null, ?bool $shareable = null, ?MaterialSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?array $tags = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function documentsMaterialsCreate(string $category, string $filename, string $title, int|\Revenexx\Omitted|null $byteSize = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contentType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $language = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $pageCount = \Revenexx\Omitted::Value, ?bool $pinnedDefault = null, array|\Revenexx\Omitted|null $productRefs = \Revenexx\Omitted::Value, ?bool $shareable = null, ?MaterialSource $source = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $storageAssetId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $tags = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -688,37 +702,66 @@ class DocumentsMaterials extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['byte_size'] = $byteSize;
+        if ($byteSize !== \Revenexx\Omitted::Value) {
+            $apiParams['byte_size'] = $byteSize;
+        }
         $apiParams['category'] = $category;
-        $apiParams['content_type'] = $contentType;
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['external_url'] = $externalUrl;
+        if ($contentType !== \Revenexx\Omitted::Value) {
+            $apiParams['content_type'] = $contentType;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($externalUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['external_url'] = $externalUrl;
+        }
         $apiParams['filename'] = $filename;
-        $apiParams['language'] = $language;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['page_count'] = $pageCount;
-
+        if ($language !== \Revenexx\Omitted::Value) {
+            $apiParams['language'] = $language;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($pageCount !== \Revenexx\Omitted::Value) {
+            $apiParams['page_count'] = $pageCount;
+        }
         if (!is_null($pinnedDefault)) {
             $apiParams['pinned_default'] = $pinnedDefault;
         }
-        $apiParams['product_refs'] = $productRefs;
-
+        if ($productRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['product_refs'] = $productRefs;
+        }
         if (!is_null($shareable)) {
             $apiParams['shareable'] = $shareable;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['storage_asset_id'] = $storageAssetId;
-        $apiParams['tags'] = $tags;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($storageAssetId !== \Revenexx\Omitted::Value) {
+            $apiParams['storage_asset_id'] = $storageAssetId;
+        }
+        if ($tags !== \Revenexx\Omitted::Value) {
+            $apiParams['tags'] = $tags;
+        }
         $apiParams['title'] = $title;
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -939,33 +982,33 @@ class DocumentsMaterials extends Service
      * off stops every share already sent.
      *
      * @param string $id
-     * @param ?int $byteSize
+     * @param int|\Revenexx\Omitted|null $byteSize
      * @param ?string $category
-     * @param ?string $contentType
-     * @param ?string $description
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $externalUrl
+     * @param string|\Revenexx\Omitted|null $contentType
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $externalUrl
      * @param ?string $filename
-     * @param ?string $language
-     * @param ?array $metadata
-     * @param ?int $pageCount
+     * @param string|\Revenexx\Omitted|null $language
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param int|\Revenexx\Omitted|null $pageCount
      * @param ?bool $pinnedDefault
-     * @param ?array $productRefs
+     * @param array|\Revenexx\Omitted|null $productRefs
      * @param ?bool $shareable
      * @param ?MaterialSource $source
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $storageAssetId
-     * @param ?array $tags
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $storageAssetId
+     * @param array|\Revenexx\Omitted|null $tags
      * @param ?string $title
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsMaterialsUpdate(string $id, ?int $byteSize = null, ?string $category = null, ?string $contentType = null, ?string $description = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $filename = null, ?string $language = null, ?array $metadata = null, ?int $pageCount = null, ?bool $pinnedDefault = null, ?array $productRefs = null, ?bool $shareable = null, ?MaterialSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?array $tags = null, ?string $title = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function documentsMaterialsUpdate(string $id, int|\Revenexx\Omitted|null $byteSize = \Revenexx\Omitted::Value, ?string $category = null, string|\Revenexx\Omitted|null $contentType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalUrl = \Revenexx\Omitted::Value, ?string $filename = null, string|\Revenexx\Omitted|null $language = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $pageCount = \Revenexx\Omitted::Value, ?bool $pinnedDefault = null, array|\Revenexx\Omitted|null $productRefs = \Revenexx\Omitted::Value, ?bool $shareable = null, ?MaterialSource $source = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $storageAssetId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $tags = \Revenexx\Omitted::Value, ?string $title = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -976,46 +1019,72 @@ class DocumentsMaterials extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['byte_size'] = $byteSize;
-
+        if ($byteSize !== \Revenexx\Omitted::Value) {
+            $apiParams['byte_size'] = $byteSize;
+        }
         if (!is_null($category)) {
             $apiParams['category'] = $category;
         }
-        $apiParams['content_type'] = $contentType;
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['external_url'] = $externalUrl;
-
+        if ($contentType !== \Revenexx\Omitted::Value) {
+            $apiParams['content_type'] = $contentType;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($externalUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['external_url'] = $externalUrl;
+        }
         if (!is_null($filename)) {
             $apiParams['filename'] = $filename;
         }
-        $apiParams['language'] = $language;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['page_count'] = $pageCount;
-
+        if ($language !== \Revenexx\Omitted::Value) {
+            $apiParams['language'] = $language;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($pageCount !== \Revenexx\Omitted::Value) {
+            $apiParams['page_count'] = $pageCount;
+        }
         if (!is_null($pinnedDefault)) {
             $apiParams['pinned_default'] = $pinnedDefault;
         }
-        $apiParams['product_refs'] = $productRefs;
-
+        if ($productRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['product_refs'] = $productRefs;
+        }
         if (!is_null($shareable)) {
             $apiParams['shareable'] = $shareable;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['storage_asset_id'] = $storageAssetId;
-        $apiParams['tags'] = $tags;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($storageAssetId !== \Revenexx\Omitted::Value) {
+            $apiParams['storage_asset_id'] = $storageAssetId;
+        }
+        if ($tags !== \Revenexx\Omitted::Value) {
+            $apiParams['tags'] = $tags;
+        }
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1103,32 +1172,32 @@ class DocumentsMaterials extends Service
      *
      * @param string $id
      * @param string $filename
-     * @param ?int $byteSize
+     * @param int|\Revenexx\Omitted|null $byteSize
      * @param ?string $category
-     * @param ?string $contentType
-     * @param ?string $description
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?string $externalUrl
-     * @param ?string $language
-     * @param ?array $metadata
-     * @param ?int $pageCount
+     * @param string|\Revenexx\Omitted|null $contentType
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param string|\Revenexx\Omitted|null $externalUrl
+     * @param string|\Revenexx\Omitted|null $language
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param int|\Revenexx\Omitted|null $pageCount
      * @param ?bool $pinnedDefault
-     * @param ?array $productRefs
+     * @param array|\Revenexx\Omitted|null $productRefs
      * @param ?bool $shareable
      * @param ?MaterialSource $source
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $storageAssetId
-     * @param ?array $tags
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $storageAssetId
+     * @param array|\Revenexx\Omitted|null $tags
      * @param ?string $title
-     * @param ?string $validFrom
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $validFrom
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsMaterialsReplace(string $id, string $filename, ?int $byteSize = null, ?string $category = null, ?string $contentType = null, ?string $description = null, ?string $externalId = null, ?array $externalRefs = null, ?string $externalUrl = null, ?string $language = null, ?array $metadata = null, ?int $pageCount = null, ?bool $pinnedDefault = null, ?array $productRefs = null, ?bool $shareable = null, ?MaterialSource $source = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $storageAssetId = null, ?array $tags = null, ?string $title = null, ?string $validFrom = null, ?string $validUntil = null, ?string $idempotencyKey = null): array
+    public function documentsMaterialsReplace(string $id, string $filename, int|\Revenexx\Omitted|null $byteSize = \Revenexx\Omitted::Value, ?string $category = null, string|\Revenexx\Omitted|null $contentType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $language = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $pageCount = \Revenexx\Omitted::Value, ?bool $pinnedDefault = null, array|\Revenexx\Omitted|null $productRefs = \Revenexx\Omitted::Value, ?bool $shareable = null, ?MaterialSource $source = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $storageAssetId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $tags = \Revenexx\Omitted::Value, ?string $title = null, string|\Revenexx\Omitted|null $validFrom = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1139,43 +1208,70 @@ class DocumentsMaterials extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['byte_size'] = $byteSize;
-
+        if ($byteSize !== \Revenexx\Omitted::Value) {
+            $apiParams['byte_size'] = $byteSize;
+        }
         if (!is_null($category)) {
             $apiParams['category'] = $category;
         }
-        $apiParams['content_type'] = $contentType;
-        $apiParams['description'] = $description;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['external_url'] = $externalUrl;
+        if ($contentType !== \Revenexx\Omitted::Value) {
+            $apiParams['content_type'] = $contentType;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($externalUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['external_url'] = $externalUrl;
+        }
         $apiParams['filename'] = $filename;
-        $apiParams['language'] = $language;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['page_count'] = $pageCount;
-
+        if ($language !== \Revenexx\Omitted::Value) {
+            $apiParams['language'] = $language;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($pageCount !== \Revenexx\Omitted::Value) {
+            $apiParams['page_count'] = $pageCount;
+        }
         if (!is_null($pinnedDefault)) {
             $apiParams['pinned_default'] = $pinnedDefault;
         }
-        $apiParams['product_refs'] = $productRefs;
-
+        if ($productRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['product_refs'] = $productRefs;
+        }
         if (!is_null($shareable)) {
             $apiParams['shareable'] = $shareable;
         }
-
         if (!is_null($source)) {
             $apiParams['source'] = $source;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['storage_asset_id'] = $storageAssetId;
-        $apiParams['tags'] = $tags;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($storageAssetId !== \Revenexx\Omitted::Value) {
+            $apiParams['storage_asset_id'] = $storageAssetId;
+        }
+        if ($tags !== \Revenexx\Omitted::Value) {
+            $apiParams['tags'] = $tags;
+        }
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
-        $apiParams['valid_from'] = $validFrom;
-        $apiParams['valid_until'] = $validUntil;
+        if ($validFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_from'] = $validFrom;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1257,12 +1353,12 @@ class DocumentsMaterials extends Service
      *
      * @param string $id
      * @param string $organizationId
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function documentsMaterialSharesCreate(string $id, string $organizationId, ?string $contactId = null, ?string $idempotencyKey = null): array
+    public function documentsMaterialSharesCreate(string $id, string $organizationId, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1273,7 +1369,9 @@ class DocumentsMaterials extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         $apiParams['organization_id'] = $organizationId;
 
         $apiHeaders = [];

@@ -6,17 +6,22 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Country;
-use Revenexx\Enums\DeliveryPointType;
-use Revenexx\Enums\ValidationStatus;
+use Revenexx\Enums\CustomersAddressFormatGetCountry;
+use Revenexx\Enums\CustomersAddressesListDeliveryPointType;
+use Revenexx\Enums\CustomersAddressesListValidationStatus;
+use Revenexx\Enums\AddressCreateRequestDeliveryPointType;
+use Revenexx\Enums\AddressCreateRequestValidationStatus;
+use Revenexx\Enums\AddressUpdateRequestDeliveryPointType;
+use Revenexx\Enums\AddressUpdateRequestValidationStatus;
 use Revenexx\Enums\CustomersOrganizationsListStatus;
 use Revenexx\Enums\CreditLimitMode;
 use Revenexx\Enums\ShippingAdvice;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\OrganizationStatus;
-use Revenexx\Enums\CustomersOrganizationsBlockReason;
-use Revenexx\Enums\CustomersOrganizationsBlockKind;
-use Revenexx\Enums\CustomersOrganizationsChangeCreditReason;
+use Revenexx\Enums\OrganizationBlockRequestReason;
+use Revenexx\Enums\OrganizationBlockRequestKind;
+use Revenexx\Enums\OrganizationChangeCreditRequestReason;
+use Revenexx\Enums\OrganizationChangeCreditRequestCreditLimitMode;
 
 class CustomersOrganizations extends Service
 {
@@ -78,11 +83,11 @@ class CustomersOrganizations extends Service
      * null`; an address there gives the region by name in
      * `administrative_area_name`.
      *
-     * @param Country $country
+     * @param CustomersAddressFormatGetCountry $country
      * @throws RevenexxException
      * @return array
      */
-    public function customersAddressFormatGet(Country $country): array
+    public function customersAddressFormatGet(CustomersAddressFormatGetCountry $country): array
     {
         $apiPath = str_replace(
             ['{country}'],
@@ -149,11 +154,11 @@ class CustomersOrganizations extends Service
      * @param ?string $streetName
      * @param ?string $houseNumber
      * @param ?string $houseNumberAddition
-     * @param ?DeliveryPointType $deliveryPointType
+     * @param ?CustomersAddressesListDeliveryPointType $deliveryPointType
      * @param ?string $deliveryPointId
      * @param ?string $languageCode
      * @param ?string $script
-     * @param ?ValidationStatus $validationStatus
+     * @param ?CustomersAddressesListValidationStatus $validationStatus
      * @param ?string $validatedAt
      * @param ?string $validationSource
      * @param ?bool $isDefault
@@ -167,7 +172,7 @@ class CustomersOrganizations extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function customersAddressesList(?string $id = null, ?string $organizationId = null, ?string $contactId = null, ?string $type = null, ?string $company = null, ?string $name = null, ?string $name2 = null, ?string $street = null, ?string $street2 = null, ?string $zip = null, ?string $city = null, ?string $region = null, ?string $country = null, ?string $phone = null, ?string $email = null, ?string $addressLine3 = null, ?string $dependentLocality = null, ?string $administrativeAreaCode = null, ?string $sortingCode = null, ?string $streetName = null, ?string $houseNumber = null, ?string $houseNumberAddition = null, ?DeliveryPointType $deliveryPointType = null, ?string $deliveryPointId = null, ?string $languageCode = null, ?string $script = null, ?ValidationStatus $validationStatus = null, ?string $validatedAt = null, ?string $validationSource = null, ?bool $isDefault = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function customersAddressesList(?string $id = null, ?string $organizationId = null, ?string $contactId = null, ?string $type = null, ?string $company = null, ?string $name = null, ?string $name2 = null, ?string $street = null, ?string $street2 = null, ?string $zip = null, ?string $city = null, ?string $region = null, ?string $country = null, ?string $phone = null, ?string $email = null, ?string $addressLine3 = null, ?string $dependentLocality = null, ?string $administrativeAreaCode = null, ?string $sortingCode = null, ?string $streetName = null, ?string $houseNumber = null, ?string $houseNumberAddition = null, ?CustomersAddressesListDeliveryPointType $deliveryPointType = null, ?string $deliveryPointId = null, ?string $languageCode = null, ?string $script = null, ?CustomersAddressesListValidationStatus $validationStatus = null, ?string $validatedAt = null, ?string $validationSource = null, ?bool $isDefault = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -322,52 +327,52 @@ class CustomersOrganizations extends Service
      * database. Two rows of this tenant may not share `external_id` (while
      * external_id IS NOT NULL).
      *
-     * @param ?string $addressLine1
-     * @param ?string $addressLine2
-     * @param ?string $addressLine3
-     * @param ?string $administrativeAreaCode
-     * @param ?string $administrativeAreaName
-     * @param ?string $careOf
-     * @param ?string $city
-     * @param ?string $company
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $addressLine1
+     * @param string|\Revenexx\Omitted|null $addressLine2
+     * @param string|\Revenexx\Omitted|null $addressLine3
+     * @param string|\Revenexx\Omitted|null $administrativeAreaCode
+     * @param string|\Revenexx\Omitted|null $administrativeAreaName
+     * @param string|\Revenexx\Omitted|null $careOf
+     * @param string|\Revenexx\Omitted|null $city
+     * @param string|\Revenexx\Omitted|null $company
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $country
      * @param ?string $countryCode
      * @param ?string $createdAt
-     * @param ?string $deliveryPointId
-     * @param ?DeliveryPointType $deliveryPointType
-     * @param ?string $dependentLocality
-     * @param ?string $email
-     * @param ?string $externalId
-     * @param ?string $houseNumber
-     * @param ?string $houseNumberAddition
+     * @param string|\Revenexx\Omitted|null $deliveryPointId
+     * @param AddressCreateRequestDeliveryPointType|\Revenexx\Omitted|null $deliveryPointType
+     * @param string|\Revenexx\Omitted|null $dependentLocality
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param string|\Revenexx\Omitted|null $houseNumber
+     * @param string|\Revenexx\Omitted|null $houseNumberAddition
      * @param ?bool $isDefault
-     * @param ?string $languageCode
-     * @param ?array $latin
-     * @param ?string $locality
-     * @param ?string $name
-     * @param ?string $name2
-     * @param ?string $organizationId
-     * @param ?string $organizationName
-     * @param ?string $phone
-     * @param ?string $postalCode
-     * @param ?string $recipientName
-     * @param ?string $region
-     * @param ?string $script
-     * @param ?string $sortingCode
+     * @param string|\Revenexx\Omitted|null $languageCode
+     * @param array|\Revenexx\Omitted|null $latin
+     * @param string|\Revenexx\Omitted|null $locality
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $name2
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationName
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param string|\Revenexx\Omitted|null $postalCode
+     * @param string|\Revenexx\Omitted|null $recipientName
+     * @param string|\Revenexx\Omitted|null $region
+     * @param string|\Revenexx\Omitted|null $script
+     * @param string|\Revenexx\Omitted|null $sortingCode
      * @param ?string $street
-     * @param ?string $street2
-     * @param ?string $streetName
+     * @param string|\Revenexx\Omitted|null $street2
+     * @param string|\Revenexx\Omitted|null $streetName
      * @param ?string $type
-     * @param ?string $validatedAt
-     * @param ?string $validationSource
-     * @param ?ValidationStatus $validationStatus
-     * @param ?string $zip
+     * @param string|\Revenexx\Omitted|null $validatedAt
+     * @param string|\Revenexx\Omitted|null $validationSource
+     * @param AddressCreateRequestValidationStatus|\Revenexx\Omitted|null $validationStatus
+     * @param string|\Revenexx\Omitted|null $zip
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAddressesCreate(?string $addressLine1 = null, ?string $addressLine2 = null, ?string $addressLine3 = null, ?string $administrativeAreaCode = null, ?string $administrativeAreaName = null, ?string $careOf = null, ?string $city = null, ?string $company = null, ?string $contactId = null, ?string $country = null, ?string $countryCode = null, ?string $createdAt = null, ?string $deliveryPointId = null, ?DeliveryPointType $deliveryPointType = null, ?string $dependentLocality = null, ?string $email = null, ?string $externalId = null, ?string $houseNumber = null, ?string $houseNumberAddition = null, ?bool $isDefault = null, ?string $languageCode = null, ?array $latin = null, ?string $locality = null, ?string $name = null, ?string $name2 = null, ?string $organizationId = null, ?string $organizationName = null, ?string $phone = null, ?string $postalCode = null, ?string $recipientName = null, ?string $region = null, ?string $script = null, ?string $sortingCode = null, ?string $street = null, ?string $street2 = null, ?string $streetName = null, ?string $type = null, ?string $validatedAt = null, ?string $validationSource = null, ?ValidationStatus $validationStatus = null, ?string $zip = null, ?string $idempotencyKey = null): array
+    public function customersAddressesCreate(string|\Revenexx\Omitted|null $addressLine1 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $addressLine2 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $addressLine3 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $administrativeAreaCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $administrativeAreaName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $careOf = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $city = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $company = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $country = null, ?string $countryCode = null, ?string $createdAt = null, string|\Revenexx\Omitted|null $deliveryPointId = \Revenexx\Omitted::Value, AddressCreateRequestDeliveryPointType|\Revenexx\Omitted|null $deliveryPointType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dependentLocality = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $houseNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $houseNumberAddition = \Revenexx\Omitted::Value, ?bool $isDefault = null, string|\Revenexx\Omitted|null $languageCode = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $latin = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locality = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name2 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $postalCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $recipientName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $region = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $script = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sortingCode = \Revenexx\Omitted::Value, ?string $street = null, string|\Revenexx\Omitted|null $street2 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $streetName = \Revenexx\Omitted::Value, ?string $type = null, string|\Revenexx\Omitted|null $validatedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validationSource = \Revenexx\Omitted::Value, AddressCreateRequestValidationStatus|\Revenexx\Omitted|null $validationStatus = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $zip = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -378,65 +383,129 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address_line1'] = $addressLine1;
-        $apiParams['address_line2'] = $addressLine2;
-        $apiParams['address_line3'] = $addressLine3;
-        $apiParams['administrative_area_code'] = $administrativeAreaCode;
-        $apiParams['administrative_area_name'] = $administrativeAreaName;
-        $apiParams['care_of'] = $careOf;
-        $apiParams['city'] = $city;
-        $apiParams['company'] = $company;
-        $apiParams['contact_id'] = $contactId;
-
+        if ($addressLine1 !== \Revenexx\Omitted::Value) {
+            $apiParams['address_line1'] = $addressLine1;
+        }
+        if ($addressLine2 !== \Revenexx\Omitted::Value) {
+            $apiParams['address_line2'] = $addressLine2;
+        }
+        if ($addressLine3 !== \Revenexx\Omitted::Value) {
+            $apiParams['address_line3'] = $addressLine3;
+        }
+        if ($administrativeAreaCode !== \Revenexx\Omitted::Value) {
+            $apiParams['administrative_area_code'] = $administrativeAreaCode;
+        }
+        if ($administrativeAreaName !== \Revenexx\Omitted::Value) {
+            $apiParams['administrative_area_name'] = $administrativeAreaName;
+        }
+        if ($careOf !== \Revenexx\Omitted::Value) {
+            $apiParams['care_of'] = $careOf;
+        }
+        if ($city !== \Revenexx\Omitted::Value) {
+            $apiParams['city'] = $city;
+        }
+        if ($company !== \Revenexx\Omitted::Value) {
+            $apiParams['company'] = $company;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($country)) {
             $apiParams['country'] = $country;
         }
-
         if (!is_null($countryCode)) {
             $apiParams['country_code'] = $countryCode;
         }
-
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
-        $apiParams['delivery_point_id'] = $deliveryPointId;
-        $apiParams['delivery_point_type'] = $deliveryPointType;
-        $apiParams['dependent_locality'] = $dependentLocality;
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['house_number'] = $houseNumber;
-        $apiParams['house_number_addition'] = $houseNumberAddition;
-
+        if ($deliveryPointId !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_point_id'] = $deliveryPointId;
+        }
+        if ($deliveryPointType !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_point_type'] = $deliveryPointType;
+        }
+        if ($dependentLocality !== \Revenexx\Omitted::Value) {
+            $apiParams['dependent_locality'] = $dependentLocality;
+        }
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($houseNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['house_number'] = $houseNumber;
+        }
+        if ($houseNumberAddition !== \Revenexx\Omitted::Value) {
+            $apiParams['house_number_addition'] = $houseNumberAddition;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['language_code'] = $languageCode;
-        $apiParams['latin'] = $latin;
-        $apiParams['locality'] = $locality;
-        $apiParams['name'] = $name;
-        $apiParams['name2'] = $name2;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['organization_name'] = $organizationName;
-        $apiParams['phone'] = $phone;
-        $apiParams['postal_code'] = $postalCode;
-        $apiParams['recipient_name'] = $recipientName;
-        $apiParams['region'] = $region;
-        $apiParams['script'] = $script;
-        $apiParams['sorting_code'] = $sortingCode;
-
+        if ($languageCode !== \Revenexx\Omitted::Value) {
+            $apiParams['language_code'] = $languageCode;
+        }
+        if ($latin !== \Revenexx\Omitted::Value) {
+            $apiParams['latin'] = $latin;
+        }
+        if ($locality !== \Revenexx\Omitted::Value) {
+            $apiParams['locality'] = $locality;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($name2 !== \Revenexx\Omitted::Value) {
+            $apiParams['name2'] = $name2;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($organizationName !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_name'] = $organizationName;
+        }
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
+        if ($postalCode !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_code'] = $postalCode;
+        }
+        if ($recipientName !== \Revenexx\Omitted::Value) {
+            $apiParams['recipient_name'] = $recipientName;
+        }
+        if ($region !== \Revenexx\Omitted::Value) {
+            $apiParams['region'] = $region;
+        }
+        if ($script !== \Revenexx\Omitted::Value) {
+            $apiParams['script'] = $script;
+        }
+        if ($sortingCode !== \Revenexx\Omitted::Value) {
+            $apiParams['sorting_code'] = $sortingCode;
+        }
         if (!is_null($street)) {
             $apiParams['street'] = $street;
         }
-        $apiParams['street2'] = $street2;
-        $apiParams['street_name'] = $streetName;
-
+        if ($street2 !== \Revenexx\Omitted::Value) {
+            $apiParams['street2'] = $street2;
+        }
+        if ($streetName !== \Revenexx\Omitted::Value) {
+            $apiParams['street_name'] = $streetName;
+        }
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-        $apiParams['validated_at'] = $validatedAt;
-        $apiParams['validation_source'] = $validationSource;
-        $apiParams['validation_status'] = $validationStatus;
-        $apiParams['zip'] = $zip;
+        if ($validatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['validated_at'] = $validatedAt;
+        }
+        if ($validationSource !== \Revenexx\Omitted::Value) {
+            $apiParams['validation_source'] = $validationSource;
+        }
+        if ($validationStatus !== \Revenexx\Omitted::Value) {
+            $apiParams['validation_status'] = $validationStatus;
+        }
+        if ($zip !== \Revenexx\Omitted::Value) {
+            $apiParams['zip'] = $zip;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -567,51 +636,51 @@ class CustomersOrganizations extends Service
      * may not share `external_id` (while external_id IS NOT NULL).
      *
      * @param string $id
-     * @param ?string $addressLine1
-     * @param ?string $addressLine2
-     * @param ?string $addressLine3
-     * @param ?string $administrativeAreaCode
-     * @param ?string $administrativeAreaName
-     * @param ?string $careOf
-     * @param ?string $city
-     * @param ?string $company
-     * @param ?string $contactId
+     * @param string|\Revenexx\Omitted|null $addressLine1
+     * @param string|\Revenexx\Omitted|null $addressLine2
+     * @param string|\Revenexx\Omitted|null $addressLine3
+     * @param string|\Revenexx\Omitted|null $administrativeAreaCode
+     * @param string|\Revenexx\Omitted|null $administrativeAreaName
+     * @param string|\Revenexx\Omitted|null $careOf
+     * @param string|\Revenexx\Omitted|null $city
+     * @param string|\Revenexx\Omitted|null $company
+     * @param string|\Revenexx\Omitted|null $contactId
      * @param ?string $country
      * @param ?string $countryCode
-     * @param ?string $deliveryPointId
-     * @param ?DeliveryPointType $deliveryPointType
-     * @param ?string $dependentLocality
-     * @param ?string $email
-     * @param ?string $externalId
-     * @param ?string $houseNumber
-     * @param ?string $houseNumberAddition
+     * @param string|\Revenexx\Omitted|null $deliveryPointId
+     * @param AddressUpdateRequestDeliveryPointType|\Revenexx\Omitted|null $deliveryPointType
+     * @param string|\Revenexx\Omitted|null $dependentLocality
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param string|\Revenexx\Omitted|null $houseNumber
+     * @param string|\Revenexx\Omitted|null $houseNumberAddition
      * @param ?bool $isDefault
-     * @param ?string $languageCode
-     * @param ?array $latin
-     * @param ?string $locality
-     * @param ?string $name
-     * @param ?string $name2
-     * @param ?string $organizationId
-     * @param ?string $organizationName
-     * @param ?string $phone
-     * @param ?string $postalCode
-     * @param ?string $recipientName
-     * @param ?string $region
-     * @param ?string $script
-     * @param ?string $sortingCode
+     * @param string|\Revenexx\Omitted|null $languageCode
+     * @param array|\Revenexx\Omitted|null $latin
+     * @param string|\Revenexx\Omitted|null $locality
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $name2
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationName
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param string|\Revenexx\Omitted|null $postalCode
+     * @param string|\Revenexx\Omitted|null $recipientName
+     * @param string|\Revenexx\Omitted|null $region
+     * @param string|\Revenexx\Omitted|null $script
+     * @param string|\Revenexx\Omitted|null $sortingCode
      * @param ?string $street
-     * @param ?string $street2
-     * @param ?string $streetName
+     * @param string|\Revenexx\Omitted|null $street2
+     * @param string|\Revenexx\Omitted|null $streetName
      * @param ?string $type
-     * @param ?string $validatedAt
-     * @param ?string $validationSource
-     * @param ?ValidationStatus $validationStatus
-     * @param ?string $zip
+     * @param string|\Revenexx\Omitted|null $validatedAt
+     * @param string|\Revenexx\Omitted|null $validationSource
+     * @param AddressUpdateRequestValidationStatus|\Revenexx\Omitted|null $validationStatus
+     * @param string|\Revenexx\Omitted|null $zip
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersAddressesUpdate(string $id, ?string $addressLine1 = null, ?string $addressLine2 = null, ?string $addressLine3 = null, ?string $administrativeAreaCode = null, ?string $administrativeAreaName = null, ?string $careOf = null, ?string $city = null, ?string $company = null, ?string $contactId = null, ?string $country = null, ?string $countryCode = null, ?string $deliveryPointId = null, ?DeliveryPointType $deliveryPointType = null, ?string $dependentLocality = null, ?string $email = null, ?string $externalId = null, ?string $houseNumber = null, ?string $houseNumberAddition = null, ?bool $isDefault = null, ?string $languageCode = null, ?array $latin = null, ?string $locality = null, ?string $name = null, ?string $name2 = null, ?string $organizationId = null, ?string $organizationName = null, ?string $phone = null, ?string $postalCode = null, ?string $recipientName = null, ?string $region = null, ?string $script = null, ?string $sortingCode = null, ?string $street = null, ?string $street2 = null, ?string $streetName = null, ?string $type = null, ?string $validatedAt = null, ?string $validationSource = null, ?ValidationStatus $validationStatus = null, ?string $zip = null, ?string $idempotencyKey = null): array
+    public function customersAddressesUpdate(string $id, string|\Revenexx\Omitted|null $addressLine1 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $addressLine2 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $addressLine3 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $administrativeAreaCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $administrativeAreaName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $careOf = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $city = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $company = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $country = null, ?string $countryCode = null, string|\Revenexx\Omitted|null $deliveryPointId = \Revenexx\Omitted::Value, AddressUpdateRequestDeliveryPointType|\Revenexx\Omitted|null $deliveryPointType = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $dependentLocality = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $houseNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $houseNumberAddition = \Revenexx\Omitted::Value, ?bool $isDefault = null, string|\Revenexx\Omitted|null $languageCode = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $latin = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locality = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name2 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $postalCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $recipientName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $region = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $script = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sortingCode = \Revenexx\Omitted::Value, ?string $street = null, string|\Revenexx\Omitted|null $street2 = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $streetName = \Revenexx\Omitted::Value, ?string $type = null, string|\Revenexx\Omitted|null $validatedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validationSource = \Revenexx\Omitted::Value, AddressUpdateRequestValidationStatus|\Revenexx\Omitted|null $validationStatus = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $zip = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -622,61 +691,126 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address_line1'] = $addressLine1;
-        $apiParams['address_line2'] = $addressLine2;
-        $apiParams['address_line3'] = $addressLine3;
-        $apiParams['administrative_area_code'] = $administrativeAreaCode;
-        $apiParams['administrative_area_name'] = $administrativeAreaName;
-        $apiParams['care_of'] = $careOf;
-        $apiParams['city'] = $city;
-        $apiParams['company'] = $company;
-        $apiParams['contact_id'] = $contactId;
-
+        if ($addressLine1 !== \Revenexx\Omitted::Value) {
+            $apiParams['address_line1'] = $addressLine1;
+        }
+        if ($addressLine2 !== \Revenexx\Omitted::Value) {
+            $apiParams['address_line2'] = $addressLine2;
+        }
+        if ($addressLine3 !== \Revenexx\Omitted::Value) {
+            $apiParams['address_line3'] = $addressLine3;
+        }
+        if ($administrativeAreaCode !== \Revenexx\Omitted::Value) {
+            $apiParams['administrative_area_code'] = $administrativeAreaCode;
+        }
+        if ($administrativeAreaName !== \Revenexx\Omitted::Value) {
+            $apiParams['administrative_area_name'] = $administrativeAreaName;
+        }
+        if ($careOf !== \Revenexx\Omitted::Value) {
+            $apiParams['care_of'] = $careOf;
+        }
+        if ($city !== \Revenexx\Omitted::Value) {
+            $apiParams['city'] = $city;
+        }
+        if ($company !== \Revenexx\Omitted::Value) {
+            $apiParams['company'] = $company;
+        }
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
         if (!is_null($country)) {
             $apiParams['country'] = $country;
         }
-
         if (!is_null($countryCode)) {
             $apiParams['country_code'] = $countryCode;
         }
-        $apiParams['delivery_point_id'] = $deliveryPointId;
-        $apiParams['delivery_point_type'] = $deliveryPointType;
-        $apiParams['dependent_locality'] = $dependentLocality;
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['house_number'] = $houseNumber;
-        $apiParams['house_number_addition'] = $houseNumberAddition;
-
+        if ($deliveryPointId !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_point_id'] = $deliveryPointId;
+        }
+        if ($deliveryPointType !== \Revenexx\Omitted::Value) {
+            $apiParams['delivery_point_type'] = $deliveryPointType;
+        }
+        if ($dependentLocality !== \Revenexx\Omitted::Value) {
+            $apiParams['dependent_locality'] = $dependentLocality;
+        }
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($houseNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['house_number'] = $houseNumber;
+        }
+        if ($houseNumberAddition !== \Revenexx\Omitted::Value) {
+            $apiParams['house_number_addition'] = $houseNumberAddition;
+        }
         if (!is_null($isDefault)) {
             $apiParams['is_default'] = $isDefault;
         }
-        $apiParams['language_code'] = $languageCode;
-        $apiParams['latin'] = $latin;
-        $apiParams['locality'] = $locality;
-        $apiParams['name'] = $name;
-        $apiParams['name2'] = $name2;
-        $apiParams['organization_id'] = $organizationId;
-        $apiParams['organization_name'] = $organizationName;
-        $apiParams['phone'] = $phone;
-        $apiParams['postal_code'] = $postalCode;
-        $apiParams['recipient_name'] = $recipientName;
-        $apiParams['region'] = $region;
-        $apiParams['script'] = $script;
-        $apiParams['sorting_code'] = $sortingCode;
-
+        if ($languageCode !== \Revenexx\Omitted::Value) {
+            $apiParams['language_code'] = $languageCode;
+        }
+        if ($latin !== \Revenexx\Omitted::Value) {
+            $apiParams['latin'] = $latin;
+        }
+        if ($locality !== \Revenexx\Omitted::Value) {
+            $apiParams['locality'] = $locality;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($name2 !== \Revenexx\Omitted::Value) {
+            $apiParams['name2'] = $name2;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
+        if ($organizationName !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_name'] = $organizationName;
+        }
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
+        if ($postalCode !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_code'] = $postalCode;
+        }
+        if ($recipientName !== \Revenexx\Omitted::Value) {
+            $apiParams['recipient_name'] = $recipientName;
+        }
+        if ($region !== \Revenexx\Omitted::Value) {
+            $apiParams['region'] = $region;
+        }
+        if ($script !== \Revenexx\Omitted::Value) {
+            $apiParams['script'] = $script;
+        }
+        if ($sortingCode !== \Revenexx\Omitted::Value) {
+            $apiParams['sorting_code'] = $sortingCode;
+        }
         if (!is_null($street)) {
             $apiParams['street'] = $street;
         }
-        $apiParams['street2'] = $street2;
-        $apiParams['street_name'] = $streetName;
-
+        if ($street2 !== \Revenexx\Omitted::Value) {
+            $apiParams['street2'] = $street2;
+        }
+        if ($streetName !== \Revenexx\Omitted::Value) {
+            $apiParams['street_name'] = $streetName;
+        }
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-        $apiParams['validated_at'] = $validatedAt;
-        $apiParams['validation_source'] = $validationSource;
-        $apiParams['validation_status'] = $validationStatus;
-        $apiParams['zip'] = $zip;
+        if ($validatedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['validated_at'] = $validatedAt;
+        }
+        if ($validationSource !== \Revenexx\Omitted::Value) {
+            $apiParams['validation_source'] = $validationSource;
+        }
+        if ($validationStatus !== \Revenexx\Omitted::Value) {
+            $apiParams['validation_status'] = $validationStatus;
+        }
+        if ($zip !== \Revenexx\Omitted::Value) {
+            $apiParams['zip'] = $zip;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -827,18 +961,18 @@ class CustomersOrganizations extends Service
      *
      * @param string $kind
      * @param string $organizationId
-     * @param ?string $addressId
+     * @param string|\Revenexx\Omitted|null $addressId
      * @param ?string $createdAt
-     * @param ?string $email
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?bool $isPrimary
-     * @param ?string $phone
+     * @param string|\Revenexx\Omitted|null $phone
      * @param ?int $position
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactPointsCreate(string $kind, string $organizationId, ?string $addressId = null, ?string $createdAt = null, ?string $email = null, ?string $externalId = null, ?bool $isPrimary = null, ?string $phone = null, ?int $position = null, ?string $idempotencyKey = null): array
+    public function customersContactPointsCreate(string $kind, string $organizationId, string|\Revenexx\Omitted|null $addressId = \Revenexx\Omitted::Value, ?string $createdAt = null, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, ?bool $isPrimary = null, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -849,21 +983,26 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address_id'] = $addressId;
-
+        if ($addressId !== \Revenexx\Omitted::Value) {
+            $apiParams['address_id'] = $addressId;
+        }
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($isPrimary)) {
             $apiParams['is_primary'] = $isPrimary;
         }
         $apiParams['kind'] = $kind;
         $apiParams['organization_id'] = $organizationId;
-        $apiParams['phone'] = $phone;
-
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -1000,19 +1139,19 @@ class CustomersOrganizations extends Service
      * is_primary) or `external_id` (while external_id IS NOT NULL).
      *
      * @param string $id
-     * @param ?string $addressId
-     * @param ?string $email
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $addressId
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?bool $isPrimary
      * @param ?string $kind
      * @param ?string $organizationId
-     * @param ?string $phone
+     * @param string|\Revenexx\Omitted|null $phone
      * @param ?int $position
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactPointsUpdate(string $id, ?string $addressId = null, ?string $email = null, ?string $externalId = null, ?bool $isPrimary = null, ?string $kind = null, ?string $organizationId = null, ?string $phone = null, ?int $position = null, ?string $idempotencyKey = null): array
+    public function customersContactPointsUpdate(string $id, string|\Revenexx\Omitted|null $addressId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, ?bool $isPrimary = null, ?string $kind = null, ?string $organizationId = null, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1023,23 +1162,27 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address_id'] = $addressId;
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-
+        if ($addressId !== \Revenexx\Omitted::Value) {
+            $apiParams['address_id'] = $addressId;
+        }
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
         if (!is_null($isPrimary)) {
             $apiParams['is_primary'] = $isPrimary;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
-        $apiParams['phone'] = $phone;
-
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -1300,14 +1443,14 @@ class CustomersOrganizations extends Service
      * organizations in a single call — the targeted path after a customer
      * ordered.
      *
-     * @param ?string $asOf
-     * @param ?string $cursor
-     * @param ?array $organizationIds
+     * @param string|\Revenexx\Omitted|null $asOf
+     * @param string|\Revenexx\Omitted|null $cursor
+     * @param array|\Revenexx\Omitted|null $organizationIds
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationMetricsRefresh(?string $asOf = null, ?string $cursor = null, ?array $organizationIds = null, ?string $idempotencyKey = null): array
+    public function customersOrganizationMetricsRefresh(string|\Revenexx\Omitted|null $asOf = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $organizationIds = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1318,9 +1461,15 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['as_of'] = $asOf;
-        $apiParams['cursor'] = $cursor;
-        $apiParams['organization_ids'] = $organizationIds;
+        if ($asOf !== \Revenexx\Omitted::Value) {
+            $apiParams['as_of'] = $asOf;
+        }
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
+        if ($organizationIds !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_ids'] = $organizationIds;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1663,30 +1812,30 @@ class CustomersOrganizations extends Service
      *
      * @param string $name
      * @param ?mixed $allowedPaymentMethods
-     * @param ?float $balance
-     * @param ?float $balanceDue
-     * @param ?string $branche
-     * @param ?string $claimedCustomerNumber
+     * @param float|\Revenexx\Omitted|null $balance
+     * @param float|\Revenexx\Omitted|null $balanceDue
+     * @param string|\Revenexx\Omitted|null $branche
+     * @param string|\Revenexx\Omitted|null $claimedCustomerNumber
      * @param ?string $createdAt
-     * @param ?float $creditLimit
+     * @param float|\Revenexx\Omitted|null $creditLimit
      * @param ?CreditLimitMode $creditLimitMode
-     * @param ?string $customerNumber
+     * @param string|\Revenexx\Omitted|null $customerNumber
      * @param ?bool $deliveryBlock
      * @param ?string $lifecycleStage
-     * @param ?string $locationCode
-     * @param ?string $paymentTerms
-     * @param ?string $priceList
-     * @param ?array $settings
-     * @param ?ShippingAdvice $shippingAdvice
+     * @param string|\Revenexx\Omitted|null $locationCode
+     * @param string|\Revenexx\Omitted|null $paymentTerms
+     * @param string|\Revenexx\Omitted|null $priceList
+     * @param array|\Revenexx\Omitted|null $settings
+     * @param ShippingAdvice|\Revenexx\Omitted|null $shippingAdvice
      * @param ?OrganizationStatus $status
-     * @param ?string $vatId
-     * @param ?string $customerGroup
-     * @param ?string $legalForm
+     * @param string|\Revenexx\Omitted|null $vatId
+     * @param string|\Revenexx\Omitted|null $customerGroup
+     * @param string|\Revenexx\Omitted|null $legalForm
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsCreate(string $name, mixed $allowedPaymentMethods = null, ?float $balance = null, ?float $balanceDue = null, ?string $branche = null, ?string $claimedCustomerNumber = null, ?string $createdAt = null, ?float $creditLimit = null, ?CreditLimitMode $creditLimitMode = null, ?string $customerNumber = null, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, ?string $locationCode = null, ?string $paymentTerms = null, ?string $priceList = null, ?array $settings = null, ?ShippingAdvice $shippingAdvice = null, ?OrganizationStatus $status = null, ?string $vatId = null, ?string $customerGroup = null, ?string $legalForm = null, ?string $idempotencyKey = null): array
+    public function customersOrganizationsCreate(string $name, mixed $allowedPaymentMethods = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $balance = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $balanceDue = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $branche = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $claimedCustomerNumber = \Revenexx\Omitted::Value, ?string $createdAt = null, float|\Revenexx\Omitted|null $creditLimit = \Revenexx\Omitted::Value, ?CreditLimitMode $creditLimitMode = null, string|\Revenexx\Omitted|null $customerNumber = \Revenexx\Omitted::Value, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, string|\Revenexx\Omitted|null $locationCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $paymentTerms = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $priceList = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $settings = \Revenexx\Omitted::Value, ShippingAdvice|\Revenexx\Omitted|null $shippingAdvice = \Revenexx\Omitted::Value, ?OrganizationStatus $status = null, string|\Revenexx\Omitted|null $vatId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerGroup = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalForm = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1697,42 +1846,67 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['allowed_payment_methods'] = $allowedPaymentMethods;
-        $apiParams['balance'] = $balance;
-        $apiParams['balance_due'] = $balanceDue;
-        $apiParams['branche'] = $branche;
-        $apiParams['claimed_customer_number'] = $claimedCustomerNumber;
-
+        if ($allowedPaymentMethods !== \Revenexx\Omitted::Value) {
+            $apiParams['allowed_payment_methods'] = $allowedPaymentMethods;
+        }
+        if ($balance !== \Revenexx\Omitted::Value) {
+            $apiParams['balance'] = $balance;
+        }
+        if ($balanceDue !== \Revenexx\Omitted::Value) {
+            $apiParams['balance_due'] = $balanceDue;
+        }
+        if ($branche !== \Revenexx\Omitted::Value) {
+            $apiParams['branche'] = $branche;
+        }
+        if ($claimedCustomerNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['claimed_customer_number'] = $claimedCustomerNumber;
+        }
         if (!is_null($createdAt)) {
             $apiParams['created_at'] = $createdAt;
         }
-        $apiParams['credit_limit'] = $creditLimit;
-
+        if ($creditLimit !== \Revenexx\Omitted::Value) {
+            $apiParams['credit_limit'] = $creditLimit;
+        }
         if (!is_null($creditLimitMode)) {
             $apiParams['credit_limit_mode'] = $creditLimitMode;
         }
-        $apiParams['customer_group'] = $customerGroup;
-        $apiParams['customer_number'] = $customerNumber;
-
+        if ($customerGroup !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_group'] = $customerGroup;
+        }
+        if ($customerNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_number'] = $customerNumber;
+        }
         if (!is_null($deliveryBlock)) {
             $apiParams['delivery_block'] = $deliveryBlock;
         }
-        $apiParams['legal_form'] = $legalForm;
-
+        if ($legalForm !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_form'] = $legalForm;
+        }
         if (!is_null($lifecycleStage)) {
             $apiParams['lifecycle_stage'] = $lifecycleStage;
         }
-        $apiParams['location_code'] = $locationCode;
+        if ($locationCode !== \Revenexx\Omitted::Value) {
+            $apiParams['location_code'] = $locationCode;
+        }
         $apiParams['name'] = $name;
-        $apiParams['payment_terms'] = $paymentTerms;
-        $apiParams['price_list'] = $priceList;
-        $apiParams['settings'] = $settings;
-        $apiParams['shipping_advice'] = $shippingAdvice;
-
+        if ($paymentTerms !== \Revenexx\Omitted::Value) {
+            $apiParams['payment_terms'] = $paymentTerms;
+        }
+        if ($priceList !== \Revenexx\Omitted::Value) {
+            $apiParams['price_list'] = $priceList;
+        }
+        if ($settings !== \Revenexx\Omitted::Value) {
+            $apiParams['settings'] = $settings;
+        }
+        if ($shippingAdvice !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_advice'] = $shippingAdvice;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['vat_id'] = $vatId;
+        if ($vatId !== \Revenexx\Omitted::Value) {
+            $apiParams['vat_id'] = $vatId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1775,41 +1949,41 @@ class CustomersOrganizations extends Service
      * credit fields without `revenexx.customers.credit.read`.
      *
      * @param string $name
-     * @param ?string $accountManager
-     * @param ?string $billingCity
-     * @param ?string $billingCountry
-     * @param ?string $billingStreet
-     * @param ?string $billingZip
-     * @param ?string $branche
-     * @param ?string $contactEmail
-     * @param ?string $contactFirstName
-     * @param ?string $contactJobTitle
-     * @param ?string $contactLastName
-     * @param ?string $contactPhone
-     * @param ?string $contactRole
-     * @param ?string $customerNumber
-     * @param ?string $lifecycleStage
-     * @param ?string $paymentTerms
+     * @param string|\Revenexx\Omitted|null $accountManager
+     * @param string|\Revenexx\Omitted|null $billingCity
+     * @param string|\Revenexx\Omitted|null $billingCountry
+     * @param string|\Revenexx\Omitted|null $billingStreet
+     * @param string|\Revenexx\Omitted|null $billingZip
+     * @param string|\Revenexx\Omitted|null $branche
+     * @param string|\Revenexx\Omitted|null $contactEmail
+     * @param string|\Revenexx\Omitted|null $contactFirstName
+     * @param string|\Revenexx\Omitted|null $contactJobTitle
+     * @param string|\Revenexx\Omitted|null $contactLastName
+     * @param string|\Revenexx\Omitted|null $contactPhone
+     * @param string|\Revenexx\Omitted|null $contactRole
+     * @param string|\Revenexx\Omitted|null $customerNumber
+     * @param string|\Revenexx\Omitted|null $lifecycleStage
+     * @param string|\Revenexx\Omitted|null $paymentTerms
      * @param ?bool $sendInvite
      * @param ?string $url
-     * @param ?string $vatId
-     * @param ?string $billingEmail
-     * @param ?string $billingPhone
-     * @param ?string $contactLeadSource
-     * @param ?string $contactLifecycleStage
-     * @param ?string $contactSalutation
-     * @param ?string $customerGroup
-     * @param ?string $legalForm
-     * @param ?string $note
-     * @param ?string $shippingCity
-     * @param ?string $shippingCountry
-     * @param ?string $shippingStreet
-     * @param ?string $shippingZip
+     * @param string|\Revenexx\Omitted|null $vatId
+     * @param string|\Revenexx\Omitted|null $billingEmail
+     * @param string|\Revenexx\Omitted|null $billingPhone
+     * @param string|\Revenexx\Omitted|null $contactLeadSource
+     * @param string|\Revenexx\Omitted|null $contactLifecycleStage
+     * @param string|\Revenexx\Omitted|null $contactSalutation
+     * @param string|\Revenexx\Omitted|null $customerGroup
+     * @param string|\Revenexx\Omitted|null $legalForm
+     * @param string|\Revenexx\Omitted|null $note
+     * @param string|\Revenexx\Omitted|null $shippingCity
+     * @param string|\Revenexx\Omitted|null $shippingCountry
+     * @param string|\Revenexx\Omitted|null $shippingStreet
+     * @param string|\Revenexx\Omitted|null $shippingZip
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsOnboard(string $name, ?string $accountManager = null, ?string $billingCity = null, ?string $billingCountry = null, ?string $billingStreet = null, ?string $billingZip = null, ?string $branche = null, ?string $contactEmail = null, ?string $contactFirstName = null, ?string $contactJobTitle = null, ?string $contactLastName = null, ?string $contactPhone = null, ?string $contactRole = null, ?string $customerNumber = null, ?string $lifecycleStage = null, ?string $paymentTerms = null, ?bool $sendInvite = null, ?string $url = null, ?string $vatId = null, ?string $billingEmail = null, ?string $billingPhone = null, ?string $contactLeadSource = null, ?string $contactLifecycleStage = null, ?string $contactSalutation = null, ?string $customerGroup = null, ?string $legalForm = null, ?string $note = null, ?string $shippingCity = null, ?string $shippingCountry = null, ?string $shippingStreet = null, ?string $shippingZip = null, ?string $idempotencyKey = null): array
+    public function customersOrganizationsOnboard(string $name, string|\Revenexx\Omitted|null $accountManager = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $billingCity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $billingCountry = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $billingStreet = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $billingZip = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $branche = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactEmail = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactFirstName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactJobTitle = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactLastName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactPhone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactRole = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $lifecycleStage = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $paymentTerms = \Revenexx\Omitted::Value, ?bool $sendInvite = null, ?string $url = null, string|\Revenexx\Omitted|null $vatId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $billingEmail = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $billingPhone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactLeadSource = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactLifecycleStage = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactSalutation = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerGroup = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalForm = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $shippingCity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $shippingCountry = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $shippingStreet = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $shippingZip = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1820,43 +1994,97 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['account_manager'] = $accountManager;
-        $apiParams['billing_city'] = $billingCity;
-        $apiParams['billing_country'] = $billingCountry;
-        $apiParams['billing_email'] = $billingEmail;
-        $apiParams['billing_phone'] = $billingPhone;
-        $apiParams['billing_street'] = $billingStreet;
-        $apiParams['billing_zip'] = $billingZip;
-        $apiParams['branche'] = $branche;
-        $apiParams['contact_email'] = $contactEmail;
-        $apiParams['contact_first_name'] = $contactFirstName;
-        $apiParams['contact_job_title'] = $contactJobTitle;
-        $apiParams['contact_last_name'] = $contactLastName;
-        $apiParams['contact_lead_source'] = $contactLeadSource;
-        $apiParams['contact_lifecycle_stage'] = $contactLifecycleStage;
-        $apiParams['contact_phone'] = $contactPhone;
-        $apiParams['contact_role'] = $contactRole;
-        $apiParams['contact_salutation'] = $contactSalutation;
-        $apiParams['customer_group'] = $customerGroup;
-        $apiParams['customer_number'] = $customerNumber;
-        $apiParams['legal_form'] = $legalForm;
-        $apiParams['lifecycle_stage'] = $lifecycleStage;
+        if ($accountManager !== \Revenexx\Omitted::Value) {
+            $apiParams['account_manager'] = $accountManager;
+        }
+        if ($billingCity !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_city'] = $billingCity;
+        }
+        if ($billingCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_country'] = $billingCountry;
+        }
+        if ($billingEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_email'] = $billingEmail;
+        }
+        if ($billingPhone !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_phone'] = $billingPhone;
+        }
+        if ($billingStreet !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_street'] = $billingStreet;
+        }
+        if ($billingZip !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_zip'] = $billingZip;
+        }
+        if ($branche !== \Revenexx\Omitted::Value) {
+            $apiParams['branche'] = $branche;
+        }
+        if ($contactEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_email'] = $contactEmail;
+        }
+        if ($contactFirstName !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_first_name'] = $contactFirstName;
+        }
+        if ($contactJobTitle !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_job_title'] = $contactJobTitle;
+        }
+        if ($contactLastName !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_last_name'] = $contactLastName;
+        }
+        if ($contactLeadSource !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_lead_source'] = $contactLeadSource;
+        }
+        if ($contactLifecycleStage !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_lifecycle_stage'] = $contactLifecycleStage;
+        }
+        if ($contactPhone !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_phone'] = $contactPhone;
+        }
+        if ($contactRole !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_role'] = $contactRole;
+        }
+        if ($contactSalutation !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_salutation'] = $contactSalutation;
+        }
+        if ($customerGroup !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_group'] = $customerGroup;
+        }
+        if ($customerNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_number'] = $customerNumber;
+        }
+        if ($legalForm !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_form'] = $legalForm;
+        }
+        if ($lifecycleStage !== \Revenexx\Omitted::Value) {
+            $apiParams['lifecycle_stage'] = $lifecycleStage;
+        }
         $apiParams['name'] = $name;
-        $apiParams['note'] = $note;
-        $apiParams['payment_terms'] = $paymentTerms;
-
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
+        if ($paymentTerms !== \Revenexx\Omitted::Value) {
+            $apiParams['payment_terms'] = $paymentTerms;
+        }
         if (!is_null($sendInvite)) {
             $apiParams['send_invite'] = $sendInvite;
         }
-        $apiParams['shipping_city'] = $shippingCity;
-        $apiParams['shipping_country'] = $shippingCountry;
-        $apiParams['shipping_street'] = $shippingStreet;
-        $apiParams['shipping_zip'] = $shippingZip;
-
+        if ($shippingCity !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_city'] = $shippingCity;
+        }
+        if ($shippingCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_country'] = $shippingCountry;
+        }
+        if ($shippingStreet !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_street'] = $shippingStreet;
+        }
+        if ($shippingZip !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_zip'] = $shippingZip;
+        }
         if (!is_null($url)) {
             $apiParams['url'] = $url;
         }
-        $apiParams['vat_id'] = $vatId;
+        if ($vatId !== \Revenexx\Omitted::Value) {
+            $apiParams['vat_id'] = $vatId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2043,30 +2271,30 @@ class CustomersOrganizations extends Service
      *
      * @param string $id
      * @param ?mixed $allowedPaymentMethods
-     * @param ?float $balance
-     * @param ?float $balanceDue
-     * @param ?string $branche
-     * @param ?string $claimedCustomerNumber
-     * @param ?float $creditLimit
+     * @param float|\Revenexx\Omitted|null $balance
+     * @param float|\Revenexx\Omitted|null $balanceDue
+     * @param string|\Revenexx\Omitted|null $branche
+     * @param string|\Revenexx\Omitted|null $claimedCustomerNumber
+     * @param float|\Revenexx\Omitted|null $creditLimit
      * @param ?CreditLimitMode $creditLimitMode
-     * @param ?string $customerNumber
+     * @param string|\Revenexx\Omitted|null $customerNumber
      * @param ?bool $deliveryBlock
      * @param ?string $lifecycleStage
-     * @param ?string $locationCode
+     * @param string|\Revenexx\Omitted|null $locationCode
      * @param ?string $name
-     * @param ?string $paymentTerms
-     * @param ?string $priceList
-     * @param ?array $settings
-     * @param ?ShippingAdvice $shippingAdvice
+     * @param string|\Revenexx\Omitted|null $paymentTerms
+     * @param string|\Revenexx\Omitted|null $priceList
+     * @param array|\Revenexx\Omitted|null $settings
+     * @param ShippingAdvice|\Revenexx\Omitted|null $shippingAdvice
      * @param ?OrganizationStatus $status
-     * @param ?string $vatId
-     * @param ?string $customerGroup
-     * @param ?string $legalForm
+     * @param string|\Revenexx\Omitted|null $vatId
+     * @param string|\Revenexx\Omitted|null $customerGroup
+     * @param string|\Revenexx\Omitted|null $legalForm
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsUpdate(string $id, mixed $allowedPaymentMethods = null, ?float $balance = null, ?float $balanceDue = null, ?string $branche = null, ?string $claimedCustomerNumber = null, ?float $creditLimit = null, ?CreditLimitMode $creditLimitMode = null, ?string $customerNumber = null, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, ?string $locationCode = null, ?string $name = null, ?string $paymentTerms = null, ?string $priceList = null, ?array $settings = null, ?ShippingAdvice $shippingAdvice = null, ?OrganizationStatus $status = null, ?string $vatId = null, ?string $customerGroup = null, ?string $legalForm = null, ?string $idempotencyKey = null): array
+    public function customersOrganizationsUpdate(string $id, mixed $allowedPaymentMethods = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $balance = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $balanceDue = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $branche = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $claimedCustomerNumber = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $creditLimit = \Revenexx\Omitted::Value, ?CreditLimitMode $creditLimitMode = null, string|\Revenexx\Omitted|null $customerNumber = \Revenexx\Omitted::Value, ?bool $deliveryBlock = null, ?string $lifecycleStage = null, string|\Revenexx\Omitted|null $locationCode = \Revenexx\Omitted::Value, ?string $name = null, string|\Revenexx\Omitted|null $paymentTerms = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $priceList = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $settings = \Revenexx\Omitted::Value, ShippingAdvice|\Revenexx\Omitted|null $shippingAdvice = \Revenexx\Omitted::Value, ?OrganizationStatus $status = null, string|\Revenexx\Omitted|null $vatId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerGroup = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalForm = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2077,41 +2305,66 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['allowed_payment_methods'] = $allowedPaymentMethods;
-        $apiParams['balance'] = $balance;
-        $apiParams['balance_due'] = $balanceDue;
-        $apiParams['branche'] = $branche;
-        $apiParams['claimed_customer_number'] = $claimedCustomerNumber;
-        $apiParams['credit_limit'] = $creditLimit;
-
+        if ($allowedPaymentMethods !== \Revenexx\Omitted::Value) {
+            $apiParams['allowed_payment_methods'] = $allowedPaymentMethods;
+        }
+        if ($balance !== \Revenexx\Omitted::Value) {
+            $apiParams['balance'] = $balance;
+        }
+        if ($balanceDue !== \Revenexx\Omitted::Value) {
+            $apiParams['balance_due'] = $balanceDue;
+        }
+        if ($branche !== \Revenexx\Omitted::Value) {
+            $apiParams['branche'] = $branche;
+        }
+        if ($claimedCustomerNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['claimed_customer_number'] = $claimedCustomerNumber;
+        }
+        if ($creditLimit !== \Revenexx\Omitted::Value) {
+            $apiParams['credit_limit'] = $creditLimit;
+        }
         if (!is_null($creditLimitMode)) {
             $apiParams['credit_limit_mode'] = $creditLimitMode;
         }
-        $apiParams['customer_group'] = $customerGroup;
-        $apiParams['customer_number'] = $customerNumber;
-
+        if ($customerGroup !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_group'] = $customerGroup;
+        }
+        if ($customerNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_number'] = $customerNumber;
+        }
         if (!is_null($deliveryBlock)) {
             $apiParams['delivery_block'] = $deliveryBlock;
         }
-        $apiParams['legal_form'] = $legalForm;
-
+        if ($legalForm !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_form'] = $legalForm;
+        }
         if (!is_null($lifecycleStage)) {
             $apiParams['lifecycle_stage'] = $lifecycleStage;
         }
-        $apiParams['location_code'] = $locationCode;
-
+        if ($locationCode !== \Revenexx\Omitted::Value) {
+            $apiParams['location_code'] = $locationCode;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['payment_terms'] = $paymentTerms;
-        $apiParams['price_list'] = $priceList;
-        $apiParams['settings'] = $settings;
-        $apiParams['shipping_advice'] = $shippingAdvice;
-
+        if ($paymentTerms !== \Revenexx\Omitted::Value) {
+            $apiParams['payment_terms'] = $paymentTerms;
+        }
+        if ($priceList !== \Revenexx\Omitted::Value) {
+            $apiParams['price_list'] = $priceList;
+        }
+        if ($settings !== \Revenexx\Omitted::Value) {
+            $apiParams['settings'] = $settings;
+        }
+        if ($shippingAdvice !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_advice'] = $shippingAdvice;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-        $apiParams['vat_id'] = $vatId;
+        if ($vatId !== \Revenexx\Omitted::Value) {
+            $apiParams['vat_id'] = $vatId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2144,15 +2397,15 @@ class CustomersOrganizations extends Service
      * block is its own call, with a note.
      *
      * @param string $id
-     * @param CustomersOrganizationsBlockReason $reason
-     * @param ?string $actor
-     * @param ?CustomersOrganizationsBlockKind $kind
-     * @param ?string $note
+     * @param OrganizationBlockRequestReason $reason
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param ?OrganizationBlockRequestKind $kind
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsBlock(string $id, CustomersOrganizationsBlockReason $reason, ?string $actor = null, ?CustomersOrganizationsBlockKind $kind = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function customersOrganizationsBlock(string $id, OrganizationBlockRequestReason $reason, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, ?OrganizationBlockRequestKind $kind = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2163,12 +2416,15 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['actor'] = $actor;
-
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['note'] = $note;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];
@@ -2237,15 +2493,15 @@ class CustomersOrganizations extends Service
      * mode needs an amount, any other mode clears it.
      *
      * @param string $id
-     * @param CustomersOrganizationsChangeCreditReason $reason
-     * @param ?float $creditLimit
-     * @param ?CreditLimitMode $creditLimitMode
-     * @param ?string $note
+     * @param OrganizationChangeCreditRequestReason $reason
+     * @param float|\Revenexx\Omitted|null $creditLimit
+     * @param ?OrganizationChangeCreditRequestCreditLimitMode $creditLimitMode
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function customersOrganizationsChangeCredit(string $id, CustomersOrganizationsChangeCreditReason $reason, ?float $creditLimit = null, ?CreditLimitMode $creditLimitMode = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function customersOrganizationsChangeCredit(string $id, OrganizationChangeCreditRequestReason $reason, float|\Revenexx\Omitted|null $creditLimit = \Revenexx\Omitted::Value, ?OrganizationChangeCreditRequestCreditLimitMode $creditLimitMode = null, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2256,12 +2512,15 @@ class CustomersOrganizations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['credit_limit'] = $creditLimit;
-
+        if ($creditLimit !== \Revenexx\Omitted::Value) {
+            $apiParams['credit_limit'] = $creditLimit;
+        }
         if (!is_null($creditLimitMode)) {
             $apiParams['credit_limit_mode'] = $creditLimitMode;
         }
-        $apiParams['note'] = $note;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['reason'] = $reason;
 
         $apiHeaders = [];

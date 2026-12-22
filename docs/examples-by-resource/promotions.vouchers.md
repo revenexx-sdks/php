@@ -43,7 +43,7 @@ Create a code batch
 
 use Revenexx\Client;
 use Revenexx\Services\PromotionsVouchers;
-use Revenexx\Enums\PromotionsBatchesCreateStatus;
+use Revenexx\Enums\VoucherBatchWriteStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -61,7 +61,7 @@ $result = $promotionsVouchers->promotionsBatchesCreate(
     pattern: '', // optional
     requestRef: '', // optional
     requested: 1, // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    status: VoucherBatchWriteStatus::ACTIVE(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -119,7 +119,7 @@ Correct a batch
 
 use Revenexx\Client;
 use Revenexx\Services\PromotionsVouchers;
-use Revenexx\Enums\PromotionsBatchesCreateStatus;
+use Revenexx\Enums\VoucherBatchPatchStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -138,7 +138,7 @@ $result = $promotionsVouchers->promotionsBatchesUpdate(
     promotionId: '', // optional
     requestRef: '', // optional
     requested: 1, // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    status: VoucherBatchPatchStatus::ACTIVE(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -458,7 +458,7 @@ Issue a voucher code
 
 use Revenexx\Client;
 use Revenexx\Services\PromotionsVouchers;
-use Revenexx\Enums\PromotionsBatchesCreateStatus;
+use Revenexx\Enums\VoucherWriteStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -481,7 +481,7 @@ $result = $promotionsVouchers->promotionsVouchersCreate(
     reservationRequired: true, // optional
     residualValue: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    status: VoucherWriteStatus::ACTIVE(), // optional
     usageLimit: 1, // optional
     idempotencyKey: '' // optional
 );```
@@ -540,7 +540,7 @@ Correct a voucher
 
 use Revenexx\Client;
 use Revenexx\Services\PromotionsVouchers;
-use Revenexx\Enums\PromotionsBatchesCreateStatus;
+use Revenexx\Enums\VoucherPatchStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -564,7 +564,7 @@ $result = $promotionsVouchers->promotionsVouchersUpdate(
     reservationRequired: true, // optional
     residualValue: 9.99, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: PromotionsBatchesCreateStatus::ACTIVE(), // optional
+    status: VoucherPatchStatus::ACTIVE(), // optional
     usageLimit: 1, // optional
     idempotencyKey: '' // optional
 );```

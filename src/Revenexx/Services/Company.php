@@ -6,8 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Slot;
-use Revenexx\Enums\Entity;
+use Revenexx\Enums\CompanySlot;
+use Revenexx\Enums\CompanyListRevisionsEntity;
 
 class Company extends Service
 {
@@ -106,11 +106,11 @@ class Company extends Service
      * @param string $key
      * @param ?string $name
      * @param ?string $primaryColor
-     * @param ?string $accentColor
+     * @param string|\Revenexx\Omitted|null $accentColor
      * @throws RevenexxException
      * @return array
      */
-    public function companyCreateBrandProfile(string $key, ?string $name, ?string $primaryColor, ?string $accentColor = null): array
+    public function companyCreateBrandProfile(string $key, ?string $name, ?string $primaryColor, string|\Revenexx\Omitted|null $accentColor = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -122,7 +122,9 @@ class Company extends Service
 
         $apiParams = [];
         $apiParams['key'] = $key;
-        $apiParams['accent_color'] = $accentColor;
+        if ($accentColor !== \Revenexx\Omitted::Value) {
+            $apiParams['accent_color'] = $accentColor;
+        }
         $apiParams['name'] = $name;
         $apiParams['primary_color'] = $primaryColor;
 
@@ -230,13 +232,13 @@ class Company extends Service
      *
      * @param string $key
      * @param string $ifMatch
-     * @param ?string $accentColor
-     * @param ?string $name
-     * @param ?string $primaryColor
+     * @param string|\Revenexx\Omitted|null $accentColor
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $primaryColor
      * @throws RevenexxException
      * @return array
      */
-    public function companyUpdateBrandProfile(string $key, string $ifMatch, ?string $accentColor = null, ?string $name = null, ?string $primaryColor = null): array
+    public function companyUpdateBrandProfile(string $key, string $ifMatch, string|\Revenexx\Omitted|null $accentColor = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $primaryColor = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -247,9 +249,15 @@ class Company extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['accent_color'] = $accentColor;
-        $apiParams['name'] = $name;
-        $apiParams['primary_color'] = $primaryColor;
+        if ($accentColor !== \Revenexx\Omitted::Value) {
+            $apiParams['accent_color'] = $accentColor;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($primaryColor !== \Revenexx\Omitted::Value) {
+            $apiParams['primary_color'] = $primaryColor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -276,12 +284,12 @@ class Company extends Service
      * An API key needs the scope `company.brands.write`.
      *
      * @param string $key
-     * @param Slot $slot
+     * @param CompanySlot $slot
      * @param string $ifMatch
      * @throws RevenexxException
      * @return array
      */
-    public function companyDeleteBrandAsset(string $key, Slot $slot, string $ifMatch): array
+    public function companyDeleteBrandAsset(string $key, CompanySlot $slot, string $ifMatch): array
     {
         $apiPath = str_replace(
             ['{key}', '{slot}'],
@@ -318,13 +326,13 @@ class Company extends Service
      * An API key needs the scope `company.brands.write`.
      *
      * @param string $key
-     * @param Slot $slot
+     * @param CompanySlot $slot
      * @param string $data
      * @param string $ifMatch
      * @throws RevenexxException
      * @return array
      */
-    public function companyPutBrandAsset(string $key, Slot $slot, string $data, string $ifMatch): array
+    public function companyPutBrandAsset(string $key, CompanySlot $slot, string $data, string $ifMatch): array
     {
         $apiPath = str_replace(
             ['{key}', '{slot}'],
@@ -522,18 +530,18 @@ class Company extends Service
      *
      * An API key needs the scope `company.entities.write`.
      *
-     * @param ?string $issuer
-     * @param ?string $kind
-     * @param ?string $legalEntity
-     * @param ?string $name
-     * @param ?string $number
-     * @param ?bool $xpublic
-     * @param ?string $url
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $issuer
+     * @param string|\Revenexx\Omitted|null $kind
+     * @param string|\Revenexx\Omitted|null $legalEntity
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $number
+     * @param bool|\Revenexx\Omitted|null $xpublic
+     * @param string|\Revenexx\Omitted|null $url
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @throws RevenexxException
      * @return array
      */
-    public function companyCreateCertificate(?string $issuer = null, ?string $kind = null, ?string $legalEntity = null, ?string $name = null, ?string $number = null, ?bool $xpublic = null, ?string $url = null, ?string $validUntil = null): array
+    public function companyCreateCertificate(string|\Revenexx\Omitted|null $issuer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $kind = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalEntity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $number = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $xpublic = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $url = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -544,14 +552,30 @@ class Company extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['issuer'] = $issuer;
-        $apiParams['kind'] = $kind;
-        $apiParams['legal_entity'] = $legalEntity;
-        $apiParams['name'] = $name;
-        $apiParams['number'] = $number;
-        $apiParams['public'] = $xpublic;
-        $apiParams['url'] = $url;
-        $apiParams['valid_until'] = $validUntil;
+        if ($issuer !== \Revenexx\Omitted::Value) {
+            $apiParams['issuer'] = $issuer;
+        }
+        if ($kind !== \Revenexx\Omitted::Value) {
+            $apiParams['kind'] = $kind;
+        }
+        if ($legalEntity !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_entity'] = $legalEntity;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($number !== \Revenexx\Omitted::Value) {
+            $apiParams['number'] = $number;
+        }
+        if ($xpublic !== \Revenexx\Omitted::Value) {
+            $apiParams['public'] = $xpublic;
+        }
+        if ($url !== \Revenexx\Omitted::Value) {
+            $apiParams['url'] = $url;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -655,18 +679,18 @@ class Company extends Service
      *
      * @param string $key
      * @param string $ifMatch
-     * @param ?string $issuer
-     * @param ?string $kind
-     * @param ?string $legalEntity
-     * @param ?string $name
-     * @param ?string $number
-     * @param ?bool $xpublic
-     * @param ?string $url
-     * @param ?string $validUntil
+     * @param string|\Revenexx\Omitted|null $issuer
+     * @param string|\Revenexx\Omitted|null $kind
+     * @param string|\Revenexx\Omitted|null $legalEntity
+     * @param string|\Revenexx\Omitted|null $name
+     * @param string|\Revenexx\Omitted|null $number
+     * @param bool|\Revenexx\Omitted|null $xpublic
+     * @param string|\Revenexx\Omitted|null $url
+     * @param string|\Revenexx\Omitted|null $validUntil
      * @throws RevenexxException
      * @return array
      */
-    public function companyUpdateCertificate(string $key, string $ifMatch, ?string $issuer = null, ?string $kind = null, ?string $legalEntity = null, ?string $name = null, ?string $number = null, ?bool $xpublic = null, ?string $url = null, ?string $validUntil = null): array
+    public function companyUpdateCertificate(string $key, string $ifMatch, string|\Revenexx\Omitted|null $issuer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $kind = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalEntity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $number = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $xpublic = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $url = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $validUntil = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -677,14 +701,30 @@ class Company extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['issuer'] = $issuer;
-        $apiParams['kind'] = $kind;
-        $apiParams['legal_entity'] = $legalEntity;
-        $apiParams['name'] = $name;
-        $apiParams['number'] = $number;
-        $apiParams['public'] = $xpublic;
-        $apiParams['url'] = $url;
-        $apiParams['valid_until'] = $validUntil;
+        if ($issuer !== \Revenexx\Omitted::Value) {
+            $apiParams['issuer'] = $issuer;
+        }
+        if ($kind !== \Revenexx\Omitted::Value) {
+            $apiParams['kind'] = $kind;
+        }
+        if ($legalEntity !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_entity'] = $legalEntity;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
+        if ($number !== \Revenexx\Omitted::Value) {
+            $apiParams['number'] = $number;
+        }
+        if ($xpublic !== \Revenexx\Omitted::Value) {
+            $apiParams['public'] = $xpublic;
+        }
+        if ($url !== \Revenexx\Omitted::Value) {
+            $apiParams['url'] = $url;
+        }
+        if ($validUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['valid_until'] = $validUntil;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -920,24 +960,24 @@ class Company extends Service
      * @param ?string $legalForm
      * @param ?string $legalName
      * @param ?string $tradingName
-     * @param ?string $brandProfile
-     * @param ?array $contact
-     * @param ?string $description
-     * @param ?array $dpo
-     * @param ?string $economicId
-     * @param ?string $euRepresentative
-     * @param ?string $privacyAuthority
-     * @param ?string $privacyContactEmail
-     * @param ?string $professionalRules
-     * @param ?array $register
-     * @param ?array $representatives
-     * @param ?string $supervisoryAuthority
-     * @param ?string $taxNumber
-     * @param ?string $vatId
+     * @param string|\Revenexx\Omitted|null $brandProfile
+     * @param array|\Revenexx\Omitted|null $contact
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $dpo
+     * @param string|\Revenexx\Omitted|null $economicId
+     * @param string|\Revenexx\Omitted|null $euRepresentative
+     * @param string|\Revenexx\Omitted|null $privacyAuthority
+     * @param string|\Revenexx\Omitted|null $privacyContactEmail
+     * @param string|\Revenexx\Omitted|null $professionalRules
+     * @param array|\Revenexx\Omitted|null $register
+     * @param array|\Revenexx\Omitted|null $representatives
+     * @param string|\Revenexx\Omitted|null $supervisoryAuthority
+     * @param string|\Revenexx\Omitted|null $taxNumber
+     * @param string|\Revenexx\Omitted|null $vatId
      * @throws RevenexxException
      * @return array
      */
-    public function companyCreateLegalEntity(string $key, ?array $address, ?array $imprintContact, ?string $legalForm, ?string $legalName, ?string $tradingName, ?string $brandProfile = null, ?array $contact = null, ?string $description = null, ?array $dpo = null, ?string $economicId = null, ?string $euRepresentative = null, ?string $privacyAuthority = null, ?string $privacyContactEmail = null, ?string $professionalRules = null, ?array $register = null, ?array $representatives = null, ?string $supervisoryAuthority = null, ?string $taxNumber = null, ?string $vatId = null): array
+    public function companyCreateLegalEntity(string $key, ?array $address, ?array $imprintContact, ?string $legalForm, ?string $legalName, ?string $tradingName, string|\Revenexx\Omitted|null $brandProfile = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $contact = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $dpo = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $economicId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $euRepresentative = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyAuthority = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyContactEmail = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $professionalRules = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $register = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $representatives = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $supervisoryAuthority = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $taxNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $vatId = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -950,24 +990,52 @@ class Company extends Service
         $apiParams = [];
         $apiParams['key'] = $key;
         $apiParams['address'] = $address;
-        $apiParams['brand_profile'] = $brandProfile;
-        $apiParams['contact'] = $contact;
-        $apiParams['description'] = $description;
-        $apiParams['dpo'] = $dpo;
-        $apiParams['economic_id'] = $economicId;
-        $apiParams['eu_representative'] = $euRepresentative;
+        if ($brandProfile !== \Revenexx\Omitted::Value) {
+            $apiParams['brand_profile'] = $brandProfile;
+        }
+        if ($contact !== \Revenexx\Omitted::Value) {
+            $apiParams['contact'] = $contact;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($dpo !== \Revenexx\Omitted::Value) {
+            $apiParams['dpo'] = $dpo;
+        }
+        if ($economicId !== \Revenexx\Omitted::Value) {
+            $apiParams['economic_id'] = $economicId;
+        }
+        if ($euRepresentative !== \Revenexx\Omitted::Value) {
+            $apiParams['eu_representative'] = $euRepresentative;
+        }
         $apiParams['imprint_contact'] = $imprintContact;
         $apiParams['legal_form'] = $legalForm;
         $apiParams['legal_name'] = $legalName;
-        $apiParams['privacy_authority'] = $privacyAuthority;
-        $apiParams['privacy_contact_email'] = $privacyContactEmail;
-        $apiParams['professional_rules'] = $professionalRules;
-        $apiParams['register'] = $register;
-        $apiParams['representatives'] = $representatives;
-        $apiParams['supervisory_authority'] = $supervisoryAuthority;
-        $apiParams['tax_number'] = $taxNumber;
+        if ($privacyAuthority !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_authority'] = $privacyAuthority;
+        }
+        if ($privacyContactEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_contact_email'] = $privacyContactEmail;
+        }
+        if ($professionalRules !== \Revenexx\Omitted::Value) {
+            $apiParams['professional_rules'] = $professionalRules;
+        }
+        if ($register !== \Revenexx\Omitted::Value) {
+            $apiParams['register'] = $register;
+        }
+        if ($representatives !== \Revenexx\Omitted::Value) {
+            $apiParams['representatives'] = $representatives;
+        }
+        if ($supervisoryAuthority !== \Revenexx\Omitted::Value) {
+            $apiParams['supervisory_authority'] = $supervisoryAuthority;
+        }
+        if ($taxNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_number'] = $taxNumber;
+        }
         $apiParams['trading_name'] = $tradingName;
-        $apiParams['vat_id'] = $vatId;
+        if ($vatId !== \Revenexx\Omitted::Value) {
+            $apiParams['vat_id'] = $vatId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1077,29 +1145,29 @@ class Company extends Service
      *
      * @param string $key
      * @param string $ifMatch
-     * @param ?array $address
-     * @param ?string $brandProfile
-     * @param ?array $contact
-     * @param ?string $description
-     * @param ?array $dpo
-     * @param ?string $economicId
-     * @param ?string $euRepresentative
-     * @param ?array $imprintContact
-     * @param ?string $legalForm
-     * @param ?string $legalName
-     * @param ?string $privacyAuthority
-     * @param ?string $privacyContactEmail
-     * @param ?string $professionalRules
-     * @param ?array $register
-     * @param ?array $representatives
-     * @param ?string $supervisoryAuthority
-     * @param ?string $taxNumber
-     * @param ?string $tradingName
-     * @param ?string $vatId
+     * @param array|\Revenexx\Omitted|null $address
+     * @param string|\Revenexx\Omitted|null $brandProfile
+     * @param array|\Revenexx\Omitted|null $contact
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $dpo
+     * @param string|\Revenexx\Omitted|null $economicId
+     * @param string|\Revenexx\Omitted|null $euRepresentative
+     * @param array|\Revenexx\Omitted|null $imprintContact
+     * @param string|\Revenexx\Omitted|null $legalForm
+     * @param string|\Revenexx\Omitted|null $legalName
+     * @param string|\Revenexx\Omitted|null $privacyAuthority
+     * @param string|\Revenexx\Omitted|null $privacyContactEmail
+     * @param string|\Revenexx\Omitted|null $professionalRules
+     * @param array|\Revenexx\Omitted|null $register
+     * @param array|\Revenexx\Omitted|null $representatives
+     * @param string|\Revenexx\Omitted|null $supervisoryAuthority
+     * @param string|\Revenexx\Omitted|null $taxNumber
+     * @param string|\Revenexx\Omitted|null $tradingName
+     * @param string|\Revenexx\Omitted|null $vatId
      * @throws RevenexxException
      * @return array
      */
-    public function companyUpdateLegalEntity(string $key, string $ifMatch, ?array $address = null, ?string $brandProfile = null, ?array $contact = null, ?string $description = null, ?array $dpo = null, ?string $economicId = null, ?string $euRepresentative = null, ?array $imprintContact = null, ?string $legalForm = null, ?string $legalName = null, ?string $privacyAuthority = null, ?string $privacyContactEmail = null, ?string $professionalRules = null, ?array $register = null, ?array $representatives = null, ?string $supervisoryAuthority = null, ?string $taxNumber = null, ?string $tradingName = null, ?string $vatId = null): array
+    public function companyUpdateLegalEntity(string $key, string $ifMatch, array|\Revenexx\Omitted|null $address = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $brandProfile = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $contact = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $dpo = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $economicId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $euRepresentative = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $imprintContact = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalForm = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyAuthority = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $privacyContactEmail = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $professionalRules = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $register = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $representatives = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $supervisoryAuthority = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $taxNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $tradingName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $vatId = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{key}'],
@@ -1110,25 +1178,63 @@ class Company extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address'] = $address;
-        $apiParams['brand_profile'] = $brandProfile;
-        $apiParams['contact'] = $contact;
-        $apiParams['description'] = $description;
-        $apiParams['dpo'] = $dpo;
-        $apiParams['economic_id'] = $economicId;
-        $apiParams['eu_representative'] = $euRepresentative;
-        $apiParams['imprint_contact'] = $imprintContact;
-        $apiParams['legal_form'] = $legalForm;
-        $apiParams['legal_name'] = $legalName;
-        $apiParams['privacy_authority'] = $privacyAuthority;
-        $apiParams['privacy_contact_email'] = $privacyContactEmail;
-        $apiParams['professional_rules'] = $professionalRules;
-        $apiParams['register'] = $register;
-        $apiParams['representatives'] = $representatives;
-        $apiParams['supervisory_authority'] = $supervisoryAuthority;
-        $apiParams['tax_number'] = $taxNumber;
-        $apiParams['trading_name'] = $tradingName;
-        $apiParams['vat_id'] = $vatId;
+        if ($address !== \Revenexx\Omitted::Value) {
+            $apiParams['address'] = $address;
+        }
+        if ($brandProfile !== \Revenexx\Omitted::Value) {
+            $apiParams['brand_profile'] = $brandProfile;
+        }
+        if ($contact !== \Revenexx\Omitted::Value) {
+            $apiParams['contact'] = $contact;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($dpo !== \Revenexx\Omitted::Value) {
+            $apiParams['dpo'] = $dpo;
+        }
+        if ($economicId !== \Revenexx\Omitted::Value) {
+            $apiParams['economic_id'] = $economicId;
+        }
+        if ($euRepresentative !== \Revenexx\Omitted::Value) {
+            $apiParams['eu_representative'] = $euRepresentative;
+        }
+        if ($imprintContact !== \Revenexx\Omitted::Value) {
+            $apiParams['imprint_contact'] = $imprintContact;
+        }
+        if ($legalForm !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_form'] = $legalForm;
+        }
+        if ($legalName !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_name'] = $legalName;
+        }
+        if ($privacyAuthority !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_authority'] = $privacyAuthority;
+        }
+        if ($privacyContactEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['privacy_contact_email'] = $privacyContactEmail;
+        }
+        if ($professionalRules !== \Revenexx\Omitted::Value) {
+            $apiParams['professional_rules'] = $professionalRules;
+        }
+        if ($register !== \Revenexx\Omitted::Value) {
+            $apiParams['register'] = $register;
+        }
+        if ($representatives !== \Revenexx\Omitted::Value) {
+            $apiParams['representatives'] = $representatives;
+        }
+        if ($supervisoryAuthority !== \Revenexx\Omitted::Value) {
+            $apiParams['supervisory_authority'] = $supervisoryAuthority;
+        }
+        if ($taxNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['tax_number'] = $taxNumber;
+        }
+        if ($tradingName !== \Revenexx\Omitted::Value) {
+            $apiParams['trading_name'] = $tradingName;
+        }
+        if ($vatId !== \Revenexx\Omitted::Value) {
+            $apiParams['vat_id'] = $vatId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1269,12 +1375,12 @@ class Company extends Service
      * An API key needs the scope `company.entities.write`.
      *
      * @param string $ifMatch
-     * @param ?string $description
-     * @param ?array $sameAs
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $sameAs
      * @throws RevenexxException
      * @return array
      */
-    public function companyUpdateProfile(string $ifMatch, ?string $description = null, ?array $sameAs = null): array
+    public function companyUpdateProfile(string $ifMatch, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sameAs = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1285,8 +1391,12 @@ class Company extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['description'] = $description;
-        $apiParams['same_as'] = $sameAs;
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($sameAs !== \Revenexx\Omitted::Value) {
+            $apiParams['same_as'] = $sameAs;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1356,13 +1466,13 @@ class Company extends Service
      *
      * An API key needs the scope `company.entities.read`.
      *
-     * @param ?Entity $entity
+     * @param ?CompanyListRevisionsEntity $entity
      * @param ?string $key
      * @param ?int $before
      * @throws RevenexxException
      * @return array
      */
-    public function companyListRevisions(?Entity $entity = null, ?string $key = null, ?int $before = null): array
+    public function companyListRevisions(?CompanyListRevisionsEntity $entity = null, ?string $key = null, ?int $before = null): array
     {
         $apiPath = str_replace(
             [],

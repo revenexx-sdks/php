@@ -32,7 +32,7 @@ Upload an asset
 use Revenexx\Client;
 use Revenexx\InputFile;
 use Revenexx\Services\Storage;
-use Revenexx\Enums\AssetStoreVisibility;
+use Revenexx\Enums\StoreAssetRequestVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -51,7 +51,7 @@ $result = $storage->assetStore(
     keepArchive: true, // optional
     tags: [], // optional
     unpack: true, // optional
-    visibility: AssetStoreVisibility::PUBLIC() // optional
+    visibility: StoreAssetRequestVisibility::PUBLIC() // optional
 );```
 
 ## asset-bulk
@@ -130,7 +130,7 @@ Update an asset
 
 use Revenexx\Client;
 use Revenexx\Services\Storage;
-use Revenexx\Enums\AssetStoreVisibility;
+use Revenexx\Enums\AssetUpdateVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -148,7 +148,7 @@ $result = $storage->assetUpdate(
     folderId: '', // optional
     name: '', // optional
     tags: [], // optional
-    visibility: AssetStoreVisibility::PUBLIC() // optional
+    visibility: AssetUpdateVisibility::PUBLIC() // optional
 );```
 
 ## document-show
@@ -726,7 +726,7 @@ Start an upload in parts
 
 use Revenexx\Client;
 use Revenexx\Services\Storage;
-use Revenexx\Enums\UploadStoreVisibility;
+use Revenexx\Enums\CreateUploadRequestVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -744,7 +744,7 @@ $result = $storage->uploadStore(
     displayName: '', // optional
     folderId: '', // optional
     tags: [], // optional
-    visibility: UploadStoreVisibility::PUBLIC() // optional
+    visibility: CreateUploadRequestVisibility::PUBLIC() // optional
 );```
 
 ## upload-destroy

@@ -6,13 +6,14 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Source;
+use Revenexx\Enums\CustomersSegmentMembersListSource;
 use Revenexx\Enums\SegmentMemberSource;
 use Revenexx\Enums\RuleMatch;
-use Revenexx\Enums\MemberType;
+use Revenexx\Enums\CustomersSegmentsListMemberType;
 use Revenexx\Enums\Trashed;
 use Revenexx\Enums\SegmentRuleMatch;
-use Revenexx\Enums\Target;
+use Revenexx\Enums\SegmentRulePreviewRequestRuleMatch;
+use Revenexx\Enums\SegmentRulePreviewRequestTarget;
 
 final class CustomersSegmentsTest extends TestCase
 {

@@ -68,7 +68,7 @@ Browse the people at the buying companies
 use Revenexx\Client;
 use Revenexx\Services\CustomersContacts;
 use Revenexx\Enums\CustomersContactsListStatus;
-use Revenexx\Enums\ShopAccess;
+use Revenexx\Enums\CustomersContactsListShopAccess;
 use Revenexx\Enums\OrderApprovalMode;
 use Revenexx\Enums\RegistrationStatus;
 use Revenexx\Enums\LeadSource;
@@ -94,7 +94,7 @@ $result = $customersContacts->customersContactsList(
     salutation: 'Frau', // optional
     role: 'buyer', // optional
     status: CustomersContactsListStatus::INVITED(), // optional
-    shopAccess: ShopAccess::CANORDER(), // optional
+    shopAccess: CustomersContactsListShopAccess::CANORDER(), // optional
     invitedAt: '2026-01-01T12:00:00Z', // optional
     accessBlockedReason: '', // optional
     orderApprovalMode: OrderApprovalMode::NONE(), // optional
@@ -140,7 +140,7 @@ Create a contact
 use Revenexx\Client;
 use Revenexx\Services\CustomersContacts;
 use Revenexx\Enums\OrderApprovalMode;
-use Revenexx\Enums\CustomersContactsCreateRegistrationStatus;
+use Revenexx\Enums\ContactCreateRequestRegistrationStatus;
 use Revenexx\Enums\ContactStatus;
 
 $client = (new Client())
@@ -164,7 +164,7 @@ $result = $customersContacts->customersContactsCreate(
     orderApprovalMode: OrderApprovalMode::LIMITED(), // optional
     organizationId: '', // optional
     phone: '+49 30 5550123', // optional
-    registrationStatus: CustomersContactsCreateRegistrationStatus::PENDING(), // optional
+    registrationStatus: ContactCreateRequestRegistrationStatus::PENDING(), // optional
     role: 'buyer', // optional
     salutation: 'Frau', // optional
     status: ContactStatus::INVITED(), // optional
@@ -401,7 +401,7 @@ Revoke a person's shop access
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersContacts;
-use Revenexx\Enums\Reason;
+use Revenexx\Enums\ContactRevokeAccessRequestReason;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -413,7 +413,7 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsRevokeAccess(
     contactId: '',
-    reason: Reason::LEFTCOMPANY(),
+    reason: ContactRevokeAccessRequestReason::LEFTCOMPANY(),
     actor: '', // optional
     note: '', // optional
     idempotencyKey: '' // optional

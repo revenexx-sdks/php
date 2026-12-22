@@ -104,7 +104,7 @@ Add a position to a quote being shaped
 
 use Revenexx\Client;
 use Revenexx\Services\QuotesPricing;
-use Revenexx\Enums\PriceReason;
+use Revenexx\Enums\AddItemRequestPriceReason;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -128,7 +128,7 @@ $result = $quotesPricing->quotesPricingAddItem(
     metadata: [], // optional
     name: '', // optional
     position: 1, // optional
-    priceReason: PriceReason::VOLUME(), // optional
+    priceReason: AddItemRequestPriceReason::VOLUME(), // optional
     productId: '', // optional
     quantity: 10, // optional
     quotedPrice: 9.99, // optional
@@ -155,7 +155,7 @@ Price one position
 
 use Revenexx\Client;
 use Revenexx\Services\QuotesPricing;
-use Revenexx\Enums\PriceReason;
+use Revenexx\Enums\PriceItemRequestPriceReason;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -171,7 +171,7 @@ $result = $quotesPricing->quotesPricingItem(
     discountPercent: 8, // optional
     effectiveDiscountPercent: 8, // optional
     leadTimeDays: 1, // optional
-    priceReason: PriceReason::VOLUME(), // optional
+    priceReason: PriceItemRequestPriceReason::VOLUME(), // optional
     quantity: 12, // optional
     quotedPrice: 980, // optional
     unitPrice: 980, // optional

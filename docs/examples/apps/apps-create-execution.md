@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\Method;
+use Revenexx\Enums\AppsCreateExecutionMethod;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -18,7 +18,7 @@ $result = $apps->appsCreateExecution(
     async: true, // optional
     body: '', // optional
     headers: [], // optional
-    method: Method::GET(), // optional
+    method: AppsCreateExecutionMethod::GET(), // optional
     path: '/', // optional
     scheduledAt: '' // optional
 );```

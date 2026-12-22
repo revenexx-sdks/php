@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Procurement;
-use Revenexx\Enums\ProcurementPurchaseRequestItemsCreateType;
+use Revenexx\Enums\PurchaseRequestItemCreateRequestType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -41,7 +41,7 @@ $result = $procurement->procurementPurchaseRequestItemsCreate(
     sourceSyncedAt: '2026-11-20T06:00:00Z', // optional
     taxAmount: 9.99, // optional
     taxRate: 9.99, // optional
-    type: ProcurementPurchaseRequestItemsCreateType::PRODUCT(), // optional
+    type: PurchaseRequestItemCreateRequestType::PRODUCT(), // optional
     unit: '', // optional
     unitPrice: 9.99, // optional
     userData: [], // optional

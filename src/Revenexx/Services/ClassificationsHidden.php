@@ -7,6 +7,7 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\ClassificationsHiddenListKind;
+use Revenexx\Enums\ClassificationsHiddenCreateKind;
 
 class ClassificationsHidden extends Service
 {
@@ -106,16 +107,16 @@ class ClassificationsHidden extends Service
      * answers it, marked. Not checked against the standard.
      *
      * @param string $code
-     * @param ClassificationsHiddenListKind $kind
+     * @param ClassificationsHiddenCreateKind $kind
      * @param string $system
-     * @param ?string $classCode
-     * @param ?string $featureCode
-     * @param ?string $note
+     * @param string|\Revenexx\Omitted|null $classCode
+     * @param string|\Revenexx\Omitted|null $featureCode
+     * @param string|\Revenexx\Omitted|null $note
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsHiddenCreate(string $code, ClassificationsHiddenListKind $kind, string $system, ?string $classCode = null, ?string $featureCode = null, ?string $note = null, ?string $idempotencyKey = null): array
+    public function classificationsHiddenCreate(string $code, ClassificationsHiddenCreateKind $kind, string $system, string|\Revenexx\Omitted|null $classCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $featureCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $note = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -126,11 +127,17 @@ class ClassificationsHidden extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['class_code'] = $classCode;
+        if ($classCode !== \Revenexx\Omitted::Value) {
+            $apiParams['class_code'] = $classCode;
+        }
         $apiParams['code'] = $code;
-        $apiParams['feature_code'] = $featureCode;
+        if ($featureCode !== \Revenexx\Omitted::Value) {
+            $apiParams['feature_code'] = $featureCode;
+        }
         $apiParams['kind'] = $kind;
-        $apiParams['note'] = $note;
+        if ($note !== \Revenexx\Omitted::Value) {
+            $apiParams['note'] = $note;
+        }
         $apiParams['system'] = $system;
 
         $apiHeaders = [];

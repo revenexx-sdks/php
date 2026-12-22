@@ -6,10 +6,10 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\TagManagerTagsCreateKind;
-use Revenexx\Enums\Load;
-use Revenexx\Enums\TagManagerTriggersCreateKind;
-use Revenexx\Enums\TagManagerVariablesCreateKind;
+use Revenexx\Enums\TagManagerMarketingTagInputKind;
+use Revenexx\Enums\TagManagerMarketingTagInputLoad;
+use Revenexx\Enums\TagManagerTriggerInputKind;
+use Revenexx\Enums\TagManagerVariableInputKind;
 use Revenexx\Enums\TagManagerVocabulariesGetName;
 
 final class TagManagerTagsTest extends TestCase

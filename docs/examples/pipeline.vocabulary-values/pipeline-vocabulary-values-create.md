@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PipelineVocabularyValues;
-use Revenexx\Enums\Vocabulary;
+use Revenexx\Enums\ValueCreateVocabulary;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,7 +16,7 @@ $pipelineVocabularyValues = new PipelineVocabularyValues($client);
 $result = $pipelineVocabularyValues->pipelineVocabularyValuesCreate(
     code: '',
     labels: [],
-    vocabulary: Vocabulary::LOSTREASONS(),
+    vocabulary: ValueCreateVocabulary::LOSTREASONS(),
     position: 1, // optional
     idempotencyKey: '' // optional
 );```

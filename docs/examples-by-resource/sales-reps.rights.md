@@ -93,7 +93,7 @@ Add one role
 
 use Revenexx\Client;
 use Revenexx\Services\SalesRepsRights;
-use Revenexx\Enums\SalesRepsRolesListScope;
+use Revenexx\Enums\SalesRoleCreateRequestScope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -121,7 +121,7 @@ $result = $salesRepsRights->salesRepsRolesCreate(
     ], // optional
     permissions: [], // optional
     position: 1, // optional
-    scope: SalesRepsRolesListScope::OWN(), // optional
+    scope: SalesRoleCreateRequestScope::OWN(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -202,7 +202,7 @@ Change one role's rights, words or order, or switch it off
 
 use Revenexx\Client;
 use Revenexx\Services\SalesRepsRights;
-use Revenexx\Enums\SalesRepsRolesListScope;
+use Revenexx\Enums\SalesRoleUpdateRequestScope;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -230,7 +230,7 @@ $result = $salesRepsRights->salesRepsRolesUpdate(
     ], // optional
     permissions: [], // optional
     position: 1, // optional
-    scope: SalesRepsRolesListScope::OWN(), // optional
+    scope: SalesRoleUpdateRequestScope::OWN(), // optional
     title: 'Field sales', // optional
     idempotencyKey: '' // optional
 );```

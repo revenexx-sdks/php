@@ -7,19 +7,24 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\IntegrationsListDeadLettersStatus;
-use Revenexx\Enums\Fields;
-use Revenexx\Enums\VcsTriggerMode;
-use Revenexx\Enums\ReleaseMode;
-use Revenexx\Enums\CubesCreateVcsDeploymentType;
-use Revenexx\Enums\IntegrationsListTenantRunsStatus;
-use Revenexx\Enums\TriggerType;
-use Revenexx\Enums\Sort;
-use Revenexx\Enums\Direction;
-use Revenexx\Enums\IncludeEnum;
-use Revenexx\Enums\BlobDefinitionVersion;
-use Revenexx\Enums\ExecutionMode;
-use Revenexx\Enums\IncludePayloads;
+use Revenexx\Enums\IntegrationsGetDeadLettersSummaryStatus;
+use Revenexx\Enums\IntegrationsListNodesFields;
+use Revenexx\Enums\IntegrationsCreatePackageVcsTriggerMode;
+use Revenexx\Enums\IntegrationsUpdatePackageVcsTriggerMode;
+use Revenexx\Enums\IntegrationsCreatePackageDeploymentReleaseMode;
+use Revenexx\Enums\IntegrationsCreatePackageVcsDeploymentType;
+use Revenexx\Enums\IntegrationsStatus;
+use Revenexx\Enums\IntegrationsTriggerType;
+use Revenexx\Enums\IntegrationsSort;
+use Revenexx\Enums\IntegrationsDirection;
+use Revenexx\Enums\IntegrationsListTemplatesInclude;
+use Revenexx\Enums\IntegrationsCreateWorkflowBlobDefinitionVersion;
+use Revenexx\Enums\IntegrationsCreateWorkflowExecutionMode;
+use Revenexx\Enums\IntegrationsUpdateWorkflowBlobDefinitionVersion;
+use Revenexx\Enums\IntegrationsUpdateWorkflowExecutionMode;
+use Revenexx\Enums\IntegrationsListRunStepsIncludePayloads;
 use Revenexx\Enums\IntegrationsCreateTriggerType;
+use Revenexx\Enums\IntegrationsUpdateTriggerType;
 
 class Integrations extends Service
 {
@@ -153,11 +158,11 @@ class Integrations extends Service
      * @param array $config
      * @param string $credentialTypeSlug
      * @param string $name
-     * @param ?string $network
+     * @param string|\Revenexx\Omitted|null $network
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsCreateCredential(array $config, string $credentialTypeSlug, string $name, ?string $network = null): array
+    public function integrationsCreateCredential(array $config, string $credentialTypeSlug, string $name, string|\Revenexx\Omitted|null $network = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -171,7 +176,9 @@ class Integrations extends Service
         $apiParams['config'] = $config;
         $apiParams['credential_type_slug'] = $credentialTypeSlug;
         $apiParams['name'] = $name;
-        $apiParams['network'] = $network;
+        if ($network !== \Revenexx\Omitted::Value) {
+            $apiParams['network'] = $network;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -199,11 +206,11 @@ class Integrations extends Service
      *
      * @param array $config
      * @param string $credentialTypeSlug
-     * @param ?string $network
+     * @param string|\Revenexx\Omitted|null $network
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsTestCredentialDraft(array $config, string $credentialTypeSlug, ?string $network = null): array
+    public function integrationsTestCredentialDraft(array $config, string $credentialTypeSlug, string|\Revenexx\Omitted|null $network = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -216,7 +223,9 @@ class Integrations extends Service
         $apiParams = [];
         $apiParams['config'] = $config;
         $apiParams['credential_type_slug'] = $credentialTypeSlug;
-        $apiParams['network'] = $network;
+        if ($network !== \Revenexx\Omitted::Value) {
+            $apiParams['network'] = $network;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -320,11 +329,11 @@ class Integrations extends Service
      * @param string $id
      * @param ?array $config
      * @param ?string $name
-     * @param ?string $network
+     * @param string|\Revenexx\Omitted|null $network
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsUpdateCredential(string $id, ?array $config = null, ?string $name = null, ?string $network = null): array
+    public function integrationsUpdateCredential(string $id, ?array $config = null, ?string $name = null, string|\Revenexx\Omitted|null $network = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -335,15 +344,15 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($config)) {
             $apiParams['config'] = $config;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['network'] = $network;
+        if ($network !== \Revenexx\Omitted::Value) {
+            $apiParams['network'] = $network;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -411,7 +420,6 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($config)) {
             $apiParams['config'] = $config;
         }
@@ -656,11 +664,11 @@ class Integrations extends Service
      *
      * @param ?string $xnamespace
      * @param ?string $fields
-     * @param ?Fields $fieldsBody
+     * @param ?IntegrationsListNodesFields $fieldsBody
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsListNodes(?string $xnamespace = null, ?string $fields = null, ?Fields $fieldsBody = null): array
+    public function integrationsListNodes(?string $xnamespace = null, ?string $fields = null, ?IntegrationsListNodesFields $fieldsBody = null): array
     {
         $apiPath = str_replace(
             [],
@@ -677,7 +685,6 @@ class Integrations extends Service
         }
 
         $apiParams = [];
-
         if (!is_null($fieldsBody)) {
             $apiParams['fields'] = $fieldsBody;
         }
@@ -882,11 +889,11 @@ class Integrations extends Service
      * @param ?string $providerRootDirectory
      * @param ?bool $providerSilentMode
      * @param ?bool $vcsPreviewsEnabled
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?IntegrationsCreatePackageVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsCreatePackage(string $integrationId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?bool $vcsPreviewsEnabled = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function integrationsCreatePackage(string $integrationId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?bool $vcsPreviewsEnabled = null, ?IntegrationsCreatePackageVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             [],
@@ -897,41 +904,32 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
         $apiParams['integrationId'] = $integrationId;
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
-
         if (!is_null($vcsPreviewsEnabled)) {
             $apiParams['vcsPreviewsEnabled'] = $vcsPreviewsEnabled;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -1038,11 +1036,11 @@ class Integrations extends Service
      * @param ?string $providerRootDirectory
      * @param ?bool $providerSilentMode
      * @param ?bool $vcsPreviewsEnabled
-     * @param ?VcsTriggerMode $vcsTriggerMode
+     * @param ?IntegrationsUpdatePackageVcsTriggerMode $vcsTriggerMode
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsUpdatePackage(string $packageId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?bool $vcsPreviewsEnabled = null, ?VcsTriggerMode $vcsTriggerMode = null): array
+    public function integrationsUpdatePackage(string $packageId, string $name, ?bool $enabled = null, ?string $installationId = null, ?bool $logging = null, ?string $providerBranch = null, ?string $providerRepositoryId = null, ?string $providerRootDirectory = null, ?bool $providerSilentMode = null, ?bool $vcsPreviewsEnabled = null, ?IntegrationsUpdatePackageVcsTriggerMode $vcsTriggerMode = null): array
     {
         $apiPath = str_replace(
             ['{packageId}'],
@@ -1053,40 +1051,31 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($installationId)) {
             $apiParams['installationId'] = $installationId;
         }
-
         if (!is_null($logging)) {
             $apiParams['logging'] = $logging;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($providerBranch)) {
             $apiParams['providerBranch'] = $providerBranch;
         }
-
         if (!is_null($providerRepositoryId)) {
             $apiParams['providerRepositoryId'] = $providerRepositoryId;
         }
-
         if (!is_null($providerRootDirectory)) {
             $apiParams['providerRootDirectory'] = $providerRootDirectory;
         }
-
         if (!is_null($providerSilentMode)) {
             $apiParams['providerSilentMode'] = $providerSilentMode;
         }
-
         if (!is_null($vcsPreviewsEnabled)) {
             $apiParams['vcsPreviewsEnabled'] = $vcsPreviewsEnabled;
         }
-
         if (!is_null($vcsTriggerMode)) {
             $apiParams['vcsTriggerMode'] = $vcsTriggerMode;
         }
@@ -1166,11 +1155,11 @@ class Integrations extends Service
      * @param string $packageId
      * @param InputFile $code
      * @param ?bool $activate
-     * @param ?ReleaseMode $releaseMode
+     * @param ?IntegrationsCreatePackageDeploymentReleaseMode $releaseMode
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsCreatePackageDeployment(string $packageId, InputFile $code, ?bool $activate = null, ?ReleaseMode $releaseMode = null, ?callable $onProgress = null): array
+    public function integrationsCreatePackageDeployment(string $packageId, InputFile $code, ?bool $activate = null, ?IntegrationsCreatePackageDeploymentReleaseMode $releaseMode = null, ?callable $onProgress = null): array
     {
         $apiPath = str_replace(
             ['{packageId}'],
@@ -1181,12 +1170,10 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($releaseMode)) {
             $apiParams['releaseMode'] = $releaseMode;
         }
@@ -1226,12 +1213,12 @@ class Integrations extends Service
      *
      * @param string $packageId
      * @param string $reference
-     * @param CubesCreateVcsDeploymentType $type
+     * @param IntegrationsCreatePackageVcsDeploymentType $type
      * @param ?bool $activate
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsCreatePackageVcsDeployment(string $packageId, string $reference, CubesCreateVcsDeploymentType $type, ?bool $activate = null): array
+    public function integrationsCreatePackageVcsDeployment(string $packageId, string $reference, IntegrationsCreatePackageVcsDeploymentType $type, ?bool $activate = null): array
     {
         $apiPath = str_replace(
             ['{packageId}'],
@@ -1242,7 +1229,6 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($activate)) {
             $apiParams['activate'] = $activate;
         }
@@ -1368,11 +1354,9 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($rc)) {
             $apiParams['rc'] = $rc;
         }
-
         if (!is_null($version)) {
             $apiParams['version'] = $version;
         }
@@ -1419,7 +1403,6 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($commit)) {
             $apiParams['commit'] = $commit;
         }
@@ -1464,14 +1447,14 @@ class Integrations extends Service
      * @param ?string $until
      * @param ?int $page
      * @param ?int $perPage
-     * @param ?TriggerType $triggerType
+     * @param ?IntegrationsTriggerType $triggerType
      * @param ?string $search
-     * @param ?Sort $sort
-     * @param ?Direction $direction
+     * @param ?IntegrationsSort $sort
+     * @param ?IntegrationsDirection $direction
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsListTenantRuns(?array $status = null, ?int $workflowId = null, ?string $since = null, ?string $until = null, ?int $page = null, ?int $perPage = null, ?TriggerType $triggerType = null, ?string $search = null, ?Sort $sort = null, ?Direction $direction = null): array
+    public function integrationsListTenantRuns(?array $status = null, ?int $workflowId = null, ?string $since = null, ?string $until = null, ?int $page = null, ?int $perPage = null, ?IntegrationsTriggerType $triggerType = null, ?string $search = null, ?IntegrationsSort $sort = null, ?IntegrationsDirection $direction = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1597,14 +1580,14 @@ class Integrations extends Service
      * @param ?string $until
      * @param ?int $page
      * @param ?int $perPage
-     * @param ?TriggerType $triggerType
+     * @param ?IntegrationsTriggerType $triggerType
      * @param ?string $search
-     * @param ?Sort $sort
-     * @param ?Direction $direction
+     * @param ?IntegrationsSort $sort
+     * @param ?IntegrationsDirection $direction
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsGetRunsSummary(?array $status = null, ?int $workflowId = null, ?string $since = null, ?string $until = null, ?int $page = null, ?int $perPage = null, ?TriggerType $triggerType = null, ?string $search = null, ?Sort $sort = null, ?Direction $direction = null): array
+    public function integrationsGetRunsSummary(?array $status = null, ?int $workflowId = null, ?string $since = null, ?string $until = null, ?int $page = null, ?int $perPage = null, ?IntegrationsTriggerType $triggerType = null, ?string $search = null, ?IntegrationsSort $sort = null, ?IntegrationsDirection $direction = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1894,12 +1877,12 @@ class Integrations extends Service
      *
      * @param ?string $xinclude
      * @param ?string $slugs
-     * @param ?IncludeEnum $includeBody
-     * @param ?string $slugsBody
+     * @param ?IntegrationsListTemplatesInclude $includeBody
+     * @param string|\Revenexx\Omitted|null $slugsBody
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsListTemplates(?string $xinclude = null, ?string $slugs = null, ?IncludeEnum $includeBody = null, ?string $slugsBody = null): array
+    public function integrationsListTemplates(?string $xinclude = null, ?string $slugs = null, ?IntegrationsListTemplatesInclude $includeBody = null, string|\Revenexx\Omitted|null $slugsBody = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1916,11 +1899,12 @@ class Integrations extends Service
         }
 
         $apiParams = [];
-
         if (!is_null($includeBody)) {
             $apiParams['include'] = $includeBody;
         }
-        $apiParams['slugs'] = $slugsBody;
+        if ($slugsBody !== \Revenexx\Omitted::Value) {
+            $apiParams['slugs'] = $slugsBody;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2001,11 +1985,9 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($credentialBindings)) {
             $apiParams['credential_bindings'] = $credentialBindings;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
@@ -2107,17 +2089,17 @@ class Integrations extends Service
      * unique within the tenant. The `blob` is validated against the schema
      * registered for the supplied `blob_definition_version`.
      *
-     * @param BlobDefinitionVersion $blobDefinitionVersion
+     * @param IntegrationsCreateWorkflowBlobDefinitionVersion $blobDefinitionVersion
      * @param string $name
      * @param ?bool $active
      * @param ?array $blob
-     * @param ?string $description
-     * @param ?ExecutionMode $executionMode
+     * @param string|\Revenexx\Omitted|null $description
+     * @param ?IntegrationsCreateWorkflowExecutionMode $executionMode
      * @param ?array $triggers
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsCreateWorkflow(BlobDefinitionVersion $blobDefinitionVersion, string $name, ?bool $active = null, ?array $blob = null, ?string $description = null, ?ExecutionMode $executionMode = null, ?array $triggers = null): array
+    public function integrationsCreateWorkflow(IntegrationsCreateWorkflowBlobDefinitionVersion $blobDefinitionVersion, string $name, ?bool $active = null, ?array $blob = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?IntegrationsCreateWorkflowExecutionMode $executionMode = null, ?array $triggers = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2128,22 +2110,20 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($blob)) {
             $apiParams['blob'] = $blob;
         }
         $apiParams['blob_definition_version'] = $blobDefinitionVersion;
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($executionMode)) {
             $apiParams['execution_mode'] = $executionMode;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($triggers)) {
             $apiParams['triggers'] = $triggers;
         }
@@ -2246,16 +2226,16 @@ class Integrations extends Service
      *
      * @param string $id
      * @param bool $active
-     * @param BlobDefinitionVersion $blobDefinitionVersion
-     * @param ExecutionMode $executionMode
+     * @param IntegrationsUpdateWorkflowBlobDefinitionVersion $blobDefinitionVersion
+     * @param IntegrationsUpdateWorkflowExecutionMode $executionMode
      * @param string $name
      * @param ?array $blob
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?array $triggers
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsUpdateWorkflow(string $id, bool $active, BlobDefinitionVersion $blobDefinitionVersion, ExecutionMode $executionMode, string $name, ?array $blob = null, ?string $description = null, ?array $triggers = null): array
+    public function integrationsUpdateWorkflow(string $id, bool $active, IntegrationsUpdateWorkflowBlobDefinitionVersion $blobDefinitionVersion, IntegrationsUpdateWorkflowExecutionMode $executionMode, string $name, ?array $blob = null, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?array $triggers = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2267,15 +2247,15 @@ class Integrations extends Service
 
         $apiParams = [];
         $apiParams['active'] = $active;
-
         if (!is_null($blob)) {
             $apiParams['blob'] = $blob;
         }
         $apiParams['blob_definition_version'] = $blobDefinitionVersion;
-        $apiParams['description'] = $description;
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         $apiParams['execution_mode'] = $executionMode;
         $apiParams['name'] = $name;
-
         if (!is_null($triggers)) {
             $apiParams['triggers'] = $triggers;
         }
@@ -2356,9 +2336,9 @@ class Integrations extends Service
      * @param ?int $page
      * @param ?int $perPage
      * @param ?array $status
-     * @param ?TriggerType $triggerType
-     * @param ?Sort $sort
-     * @param ?Direction $direction
+     * @param ?IntegrationsTriggerType $triggerType
+     * @param ?IntegrationsSort $sort
+     * @param ?IntegrationsDirection $direction
      * @param ?string $workflowIdQuery
      * @param ?string $since
      * @param ?string $until
@@ -2366,7 +2346,7 @@ class Integrations extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsListRuns(string $workflowId, ?int $page = null, ?int $perPage = null, ?array $status = null, ?TriggerType $triggerType = null, ?Sort $sort = null, ?Direction $direction = null, ?string $workflowIdQuery = null, ?string $since = null, ?string $until = null, ?string $search = null): array
+    public function integrationsListRuns(string $workflowId, ?int $page = null, ?int $perPage = null, ?array $status = null, ?IntegrationsTriggerType $triggerType = null, ?IntegrationsSort $sort = null, ?IntegrationsDirection $direction = null, ?string $workflowIdQuery = null, ?string $since = null, ?string $until = null, ?string $search = null): array
     {
         $apiPath = str_replace(
             ['{workflowId}'],
@@ -2453,15 +2433,12 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
-
         if (!is_null($triggerHandle)) {
             $apiParams['trigger_handle'] = $triggerHandle;
         }
-
         if (!is_null($triggerPayload)) {
             $apiParams['trigger_payload'] = $triggerPayload;
         }
@@ -2530,11 +2507,11 @@ class Integrations extends Service
      *
      * @param string $workflowId
      * @param string $runId
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsCancelRun(string $workflowId, string $runId, ?string $reason = null): array
+    public function integrationsCancelRun(string $workflowId, string $runId, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
@@ -2545,7 +2522,9 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2666,11 +2645,11 @@ class Integrations extends Service
      *
      * @param string $workflowId
      * @param string $runId
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsResumeRun(string $workflowId, string $runId, ?string $reason = null): array
+    public function integrationsResumeRun(string $workflowId, string $runId, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
@@ -2681,7 +2660,9 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2817,11 +2798,11 @@ class Integrations extends Service
      *
      * @param string $workflowId
      * @param string $runId
-     * @param ?IncludePayloads $includePayloads
+     * @param ?IntegrationsListRunStepsIncludePayloads $includePayloads
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsListRunSteps(string $workflowId, string $runId, ?IncludePayloads $includePayloads = null): array
+    public function integrationsListRunSteps(string $workflowId, string $runId, ?IntegrationsListRunStepsIncludePayloads $includePayloads = null): array
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
@@ -2859,11 +2840,11 @@ class Integrations extends Service
      *
      * @param string $workflowId
      * @param string $runId
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsTerminateRun(string $workflowId, string $runId, ?string $reason = null): array
+    public function integrationsTerminateRun(string $workflowId, string $runId, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{workflowId}', '{runId}'],
@@ -2874,7 +2855,9 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2941,12 +2924,12 @@ class Integrations extends Service
      * @param string $handle
      * @param IntegrationsCreateTriggerType $type
      * @param ?bool $active
-     * @param ?array $config
-     * @param ?string $name
+     * @param array|\Revenexx\Omitted|null $config
+     * @param string|\Revenexx\Omitted|null $name
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsCreateTrigger(string $workflowId, string $handle, IntegrationsCreateTriggerType $type, ?bool $active = null, ?array $config = null, ?string $name = null): array
+    public function integrationsCreateTrigger(string $workflowId, string $handle, IntegrationsCreateTriggerType $type, ?bool $active = null, array|\Revenexx\Omitted|null $config = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{workflowId}'],
@@ -2957,13 +2940,16 @@ class Integrations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['config'] = $config;
+        if ($config !== \Revenexx\Omitted::Value) {
+            $apiParams['config'] = $config;
+        }
         $apiParams['handle'] = $handle;
-        $apiParams['name'] = $name;
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
         $apiParams['type'] = $type;
 
         $apiHeaders = [];
@@ -3065,13 +3051,13 @@ class Integrations extends Service
      * @param string $workflowId
      * @param string $triggerId
      * @param bool $active
-     * @param IntegrationsCreateTriggerType $type
-     * @param ?array $config
-     * @param ?string $name
+     * @param IntegrationsUpdateTriggerType $type
+     * @param array|\Revenexx\Omitted|null $config
+     * @param string|\Revenexx\Omitted|null $name
      * @throws RevenexxException
      * @return array
      */
-    public function integrationsUpdateTrigger(string $workflowId, string $triggerId, bool $active, IntegrationsCreateTriggerType $type, ?array $config = null, ?string $name = null): array
+    public function integrationsUpdateTrigger(string $workflowId, string $triggerId, bool $active, IntegrationsUpdateTriggerType $type, array|\Revenexx\Omitted|null $config = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $name = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             ['{workflowId}', '{triggerId}'],
@@ -3083,8 +3069,12 @@ class Integrations extends Service
 
         $apiParams = [];
         $apiParams['active'] = $active;
-        $apiParams['config'] = $config;
-        $apiParams['name'] = $name;
+        if ($config !== \Revenexx\Omitted::Value) {
+            $apiParams['config'] = $config;
+        }
+        if ($name !== \Revenexx\Omitted::Value) {
+            $apiParams['name'] = $name;
+        }
         $apiParams['type'] = $type;
 
         $apiHeaders = [];

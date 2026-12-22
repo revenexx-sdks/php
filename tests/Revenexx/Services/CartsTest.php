@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\CartStatus;
 use Revenexx\Enums\CartMergeStrategy;
 use Revenexx\Enums\CartOrderingChannel;
-use Revenexx\Enums\Name;
+use Revenexx\Enums\CartsVocabulariesGetName;
 
 final class CartsTest extends TestCase
 {
@@ -177,7 +177,7 @@ final class CartsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->carts->cartsVocabulariesGet(
-            Name::IOAPPLYMODES()
+            CartsVocabulariesGetName::IOAPPLYMODES()
         );
 
         $this->assertSame($data, $response);

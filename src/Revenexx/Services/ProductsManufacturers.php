@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\ProductsListTrashed;
+use Revenexx\Enums\ProductsTrashed;
 
 class ProductsManufacturers extends Service
 {
@@ -45,7 +45,7 @@ class ProductsManufacturers extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
-     * @param ?ProductsListTrashed $trashed
+     * @param ?ProductsTrashed $trashed
      * @param ?string $id
      * @param ?string $code
      * @param ?string $name
@@ -85,7 +85,7 @@ class ProductsManufacturers extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsListTrashed $trashed = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $aliases = null, ?string $descriptions = null, ?string $logo = null, ?string $website = null, ?string $legalName = null, ?string $street = null, ?string $postalCode = null, ?string $city = null, ?string $country = null, ?string $email = null, ?string $eeaResponsibleName = null, ?string $eeaResponsibleStreet = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $postalAddress = null, ?string $eeaResponsibleAddress = null, ?bool $gpsrComplete = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
+    public function productsManufacturersList(?int $limit = null, ?int $offset = null, ?string $order = null, ?ProductsTrashed $trashed = null, ?string $id = null, ?string $code = null, ?string $name = null, ?string $aliases = null, ?string $descriptions = null, ?string $logo = null, ?string $website = null, ?string $legalName = null, ?string $street = null, ?string $postalCode = null, ?string $city = null, ?string $country = null, ?string $email = null, ?string $eeaResponsibleName = null, ?string $eeaResponsibleStreet = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $postalAddress = null, ?string $eeaResponsibleAddress = null, ?bool $gpsrComplete = null, ?bool $active = null, ?string $externalId = null, ?string $externalRefs = null, ?string $sourceSyncedAt = null, ?string $sourceData = null, ?string $metadata = null, ?string $createdAt = null, ?string $updatedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null): array
     {
         $apiPath = str_replace(
             [],
@@ -259,38 +259,38 @@ class ProductsManufacturers extends Service
      * @param string $name
      * @param ?bool $active
      * @param ?mixed $aliases
-     * @param ?string $city
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
+     * @param string|\Revenexx\Omitted|null $city
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
      * @param ?mixed $descriptions
      * @param ?mixed $eeaResponsibleAddress
-     * @param ?string $eeaResponsibleCity
-     * @param ?string $eeaResponsibleCountry
-     * @param ?string $eeaResponsibleEmail
-     * @param ?string $eeaResponsibleName
-     * @param ?string $eeaResponsiblePostalCode
-     * @param ?string $eeaResponsibleStreet
-     * @param ?string $email
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleCity
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleCountry
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleEmail
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleName
+     * @param string|\Revenexx\Omitted|null $eeaResponsiblePostalCode
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleStreet
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $legalName
-     * @param ?string $logo
+     * @param string|\Revenexx\Omitted|null $legalName
+     * @param string|\Revenexx\Omitted|null $logo
      * @param ?mixed $metadata
      * @param ?mixed $postalAddress
-     * @param ?string $postalCode
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $postalCode
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $street
-     * @param ?string $trashBatch
-     * @param ?string $website
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $street
+     * @param string|\Revenexx\Omitted|null $trashBatch
+     * @param string|\Revenexx\Omitted|null $website
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersCreate(string $code, ?string $country, string $name, ?bool $active = null, mixed $aliases = null, ?string $city = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, mixed $descriptions = null, mixed $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, mixed $externalRefs = null, ?string $legalName = null, ?string $logo = null, mixed $metadata = null, mixed $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null, ?string $idempotencyKey = null): array
+    public function productsManufacturersCreate(string $code, ?string $country, string $name, ?bool $active = null, mixed $aliases = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $city = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, mixed $descriptions = \Revenexx\Omitted::Value, mixed $eeaResponsibleAddress = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleCity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleCountry = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleEmail = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsiblePostalCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleStreet = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $logo = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, mixed $postalAddress = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $postalCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $street = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $website = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -301,41 +301,96 @@ class ProductsManufacturers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['aliases'] = $aliases;
-        $apiParams['city'] = $city;
+        if ($aliases !== \Revenexx\Omitted::Value) {
+            $apiParams['aliases'] = $aliases;
+        }
+        if ($city !== \Revenexx\Omitted::Value) {
+            $apiParams['city'] = $city;
+        }
         $apiParams['code'] = $code;
         $apiParams['country'] = $country;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-        $apiParams['descriptions'] = $descriptions;
-        $apiParams['eea_responsible_address'] = $eeaResponsibleAddress;
-        $apiParams['eea_responsible_city'] = $eeaResponsibleCity;
-        $apiParams['eea_responsible_country'] = $eeaResponsibleCountry;
-        $apiParams['eea_responsible_email'] = $eeaResponsibleEmail;
-        $apiParams['eea_responsible_name'] = $eeaResponsibleName;
-        $apiParams['eea_responsible_postal_code'] = $eeaResponsiblePostalCode;
-        $apiParams['eea_responsible_street'] = $eeaResponsibleStreet;
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['legal_name'] = $legalName;
-        $apiParams['logo'] = $logo;
-        $apiParams['metadata'] = $metadata;
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
+        if ($eeaResponsibleAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_address'] = $eeaResponsibleAddress;
+        }
+        if ($eeaResponsibleCity !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_city'] = $eeaResponsibleCity;
+        }
+        if ($eeaResponsibleCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_country'] = $eeaResponsibleCountry;
+        }
+        if ($eeaResponsibleEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_email'] = $eeaResponsibleEmail;
+        }
+        if ($eeaResponsibleName !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_name'] = $eeaResponsibleName;
+        }
+        if ($eeaResponsiblePostalCode !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_postal_code'] = $eeaResponsiblePostalCode;
+        }
+        if ($eeaResponsibleStreet !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_street'] = $eeaResponsibleStreet;
+        }
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($legalName !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_name'] = $legalName;
+        }
+        if ($logo !== \Revenexx\Omitted::Value) {
+            $apiParams['logo'] = $logo;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['postal_address'] = $postalAddress;
-        $apiParams['postal_code'] = $postalCode;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['street'] = $street;
-        $apiParams['trash_batch'] = $trashBatch;
-        $apiParams['website'] = $website;
+        if ($postalAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_address'] = $postalAddress;
+        }
+        if ($postalCode !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_code'] = $postalCode;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($street !== \Revenexx\Omitted::Value) {
+            $apiParams['street'] = $street;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
+        if ($website !== \Revenexx\Omitted::Value) {
+            $apiParams['website'] = $website;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -382,13 +437,13 @@ class ProductsManufacturers extends Service
      * with a compare-and-set on `manufacturer_id` being empty, so one linked by
      * hand in the meantime keeps its link and a second run links nothing twice.
      *
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?bool $dryRun
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersMigrate(?string $cursor = null, ?bool $dryRun = null, ?string $idempotencyKey = null): array
+    public function productsManufacturersMigrate(string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?bool $dryRun = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -399,8 +454,9 @@ class ProductsManufacturers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
-
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }
@@ -441,12 +497,12 @@ class ProductsManufacturers extends Service
      * founds, and stays incomplete for GPSR until somebody fills it in.
      *
      * @param string $name
-     * @param ?array $postalAddress
+     * @param array|\Revenexx\Omitted|null $postalAddress
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersResolve(string $name, ?array $postalAddress = null, ?string $idempotencyKey = null): array
+    public function productsManufacturersResolve(string $name, array|\Revenexx\Omitted|null $postalAddress = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -458,7 +514,9 @@ class ProductsManufacturers extends Service
 
         $apiParams = [];
         $apiParams['name'] = $name;
-        $apiParams['postal_address'] = $postalAddress;
+        if ($postalAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_address'] = $postalAddress;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -660,41 +718,41 @@ class ProductsManufacturers extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?mixed $aliases
-     * @param ?string $city
+     * @param string|\Revenexx\Omitted|null $city
      * @param ?string $code
-     * @param ?string $country
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
+     * @param string|\Revenexx\Omitted|null $country
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
      * @param ?mixed $descriptions
      * @param ?mixed $eeaResponsibleAddress
-     * @param ?string $eeaResponsibleCity
-     * @param ?string $eeaResponsibleCountry
-     * @param ?string $eeaResponsibleEmail
-     * @param ?string $eeaResponsibleName
-     * @param ?string $eeaResponsiblePostalCode
-     * @param ?string $eeaResponsibleStreet
-     * @param ?string $email
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleCity
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleCountry
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleEmail
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleName
+     * @param string|\Revenexx\Omitted|null $eeaResponsiblePostalCode
+     * @param string|\Revenexx\Omitted|null $eeaResponsibleStreet
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $legalName
-     * @param ?string $logo
+     * @param string|\Revenexx\Omitted|null $legalName
+     * @param string|\Revenexx\Omitted|null $logo
      * @param ?mixed $metadata
      * @param ?string $name
      * @param ?mixed $postalAddress
-     * @param ?string $postalCode
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
+     * @param string|\Revenexx\Omitted|null $postalCode
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $street
-     * @param ?string $trashBatch
-     * @param ?string $website
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $street
+     * @param string|\Revenexx\Omitted|null $trashBatch
+     * @param string|\Revenexx\Omitted|null $website
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsManufacturersUpdate(string $id, ?bool $active = null, mixed $aliases = null, ?string $city = null, ?string $code = null, ?string $country = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, mixed $descriptions = null, mixed $eeaResponsibleAddress = null, ?string $eeaResponsibleCity = null, ?string $eeaResponsibleCountry = null, ?string $eeaResponsibleEmail = null, ?string $eeaResponsibleName = null, ?string $eeaResponsiblePostalCode = null, ?string $eeaResponsibleStreet = null, ?string $email = null, ?string $externalId = null, mixed $externalRefs = null, ?string $legalName = null, ?string $logo = null, mixed $metadata = null, ?string $name = null, mixed $postalAddress = null, ?string $postalCode = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $street = null, ?string $trashBatch = null, ?string $website = null, ?string $idempotencyKey = null): array
+    public function productsManufacturersUpdate(string $id, ?bool $active = null, mixed $aliases = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $city = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $country = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, mixed $descriptions = \Revenexx\Omitted::Value, mixed $eeaResponsibleAddress = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleCity = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleCountry = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleEmail = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsiblePostalCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $eeaResponsibleStreet = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $legalName = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $logo = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, ?string $name = null, mixed $postalAddress = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $postalCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $street = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $website = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -705,47 +763,102 @@ class ProductsManufacturers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['aliases'] = $aliases;
-        $apiParams['city'] = $city;
-
+        if ($aliases !== \Revenexx\Omitted::Value) {
+            $apiParams['aliases'] = $aliases;
+        }
+        if ($city !== \Revenexx\Omitted::Value) {
+            $apiParams['city'] = $city;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['country'] = $country;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-        $apiParams['descriptions'] = $descriptions;
-        $apiParams['eea_responsible_address'] = $eeaResponsibleAddress;
-        $apiParams['eea_responsible_city'] = $eeaResponsibleCity;
-        $apiParams['eea_responsible_country'] = $eeaResponsibleCountry;
-        $apiParams['eea_responsible_email'] = $eeaResponsibleEmail;
-        $apiParams['eea_responsible_name'] = $eeaResponsibleName;
-        $apiParams['eea_responsible_postal_code'] = $eeaResponsiblePostalCode;
-        $apiParams['eea_responsible_street'] = $eeaResponsibleStreet;
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['legal_name'] = $legalName;
-        $apiParams['logo'] = $logo;
-        $apiParams['metadata'] = $metadata;
-
+        if ($country !== \Revenexx\Omitted::Value) {
+            $apiParams['country'] = $country;
+        }
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
+        if ($eeaResponsibleAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_address'] = $eeaResponsibleAddress;
+        }
+        if ($eeaResponsibleCity !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_city'] = $eeaResponsibleCity;
+        }
+        if ($eeaResponsibleCountry !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_country'] = $eeaResponsibleCountry;
+        }
+        if ($eeaResponsibleEmail !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_email'] = $eeaResponsibleEmail;
+        }
+        if ($eeaResponsibleName !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_name'] = $eeaResponsibleName;
+        }
+        if ($eeaResponsiblePostalCode !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_postal_code'] = $eeaResponsiblePostalCode;
+        }
+        if ($eeaResponsibleStreet !== \Revenexx\Omitted::Value) {
+            $apiParams['eea_responsible_street'] = $eeaResponsibleStreet;
+        }
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($legalName !== \Revenexx\Omitted::Value) {
+            $apiParams['legal_name'] = $legalName;
+        }
+        if ($logo !== \Revenexx\Omitted::Value) {
+            $apiParams['logo'] = $logo;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['postal_address'] = $postalAddress;
-        $apiParams['postal_code'] = $postalCode;
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['street'] = $street;
-        $apiParams['trash_batch'] = $trashBatch;
-        $apiParams['website'] = $website;
+        if ($postalAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_address'] = $postalAddress;
+        }
+        if ($postalCode !== \Revenexx\Omitted::Value) {
+            $apiParams['postal_code'] = $postalCode;
+        }
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($street !== \Revenexx\Omitted::Value) {
+            $apiParams['street'] = $street;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
+        if ($website !== \Revenexx\Omitted::Value) {
+            $apiParams['website'] = $website;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -884,11 +997,9 @@ class ProductsManufacturers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($assetId)) {
             $apiParams['asset_id'] = $assetId;
         }
-
         if (!is_null($xpath)) {
             $apiParams['path'] = $xpath;
         }
@@ -967,7 +1078,6 @@ class ProductsManufacturers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($dryRun)) {
             $apiParams['dry_run'] = $dryRun;
         }

@@ -170,12 +170,12 @@ class ClassificationsStandards extends Service
      * @param string $code
      * @param bool $hasFeatures
      * @param string $name
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsStandardsCreate(string $code, bool $hasFeatures, string $name, ?string $description = null, ?string $idempotencyKey = null): array
+    public function classificationsStandardsCreate(string $code, bool $hasFeatures, string $name, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -187,7 +187,9 @@ class ClassificationsStandards extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['description'] = $description;
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         $apiParams['has_features'] = $hasFeatures;
         $apiParams['name'] = $name;
 
@@ -375,14 +377,14 @@ class ClassificationsStandards extends Service
      * service.
      *
      * @param string $system
-     * @param ?string $description
+     * @param string|\Revenexx\Omitted|null $description
      * @param ?bool $hasFeatures
      * @param ?string $name
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsStandardsUpdate(string $system, ?string $description = null, ?bool $hasFeatures = null, ?string $name = null, ?string $idempotencyKey = null): array
+    public function classificationsStandardsUpdate(string $system, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, ?bool $hasFeatures = null, ?string $name = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{system}'],
@@ -393,12 +395,12 @@ class ClassificationsStandards extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['description'] = $description;
-
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
         if (!is_null($hasFeatures)) {
             $apiParams['has_features'] = $hasFeatures;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
@@ -562,12 +564,12 @@ class ClassificationsStandards extends Service
      *
      * @param string $system
      * @param string $evidence
-     * @param ?string $comment
+     * @param string|\Revenexx\Omitted|null $comment
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsStandardsRequest(string $system, string $evidence, ?string $comment = null, ?string $idempotencyKey = null): array
+    public function classificationsStandardsRequest(string $system, string $evidence, string|\Revenexx\Omitted|null $comment = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{system}'],
@@ -578,7 +580,9 @@ class ClassificationsStandards extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['comment'] = $comment;
+        if ($comment !== \Revenexx\Omitted::Value) {
+            $apiParams['comment'] = $comment;
+        }
         $apiParams['evidence'] = $evidence;
 
         $apiHeaders = [];

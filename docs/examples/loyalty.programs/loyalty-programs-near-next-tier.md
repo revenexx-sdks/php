@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyPrograms;
-use Revenexx\Enums\Order;
+use Revenexx\Enums\LoyaltyProgramsNearNextTierOrder;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,5 +19,5 @@ $result = $loyaltyPrograms->loyaltyProgramsNearNextTier(
     gap: 5000, // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: Order::GAPASC() // optional
+    order: LoyaltyProgramsNearNextTierOrder::GAPASC() // optional
 );```

@@ -6,8 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\CheckIn;
-use Revenexx\Enums\OnSwitchOff;
+use Revenexx\Enums\RecordingPolicyUpdateCheckIn;
+use Revenexx\Enums\RecordingPolicyUpdateOnSwitchOff;
 
 class VisitsRecording extends Service
 {
@@ -93,9 +93,9 @@ class VisitsRecording extends Service
      * choice_required. Recording stops at once.
      *
      * @param string $id
-     * @param ?string $changedBy
-     * @param ?CheckIn $checkIn
-     * @param ?OnSwitchOff $onSwitchOff
+     * @param string|\Revenexx\Omitted|null $changedBy
+     * @param ?RecordingPolicyUpdateCheckIn $checkIn
+     * @param RecordingPolicyUpdateOnSwitchOff|\Revenexx\Omitted|null $onSwitchOff
      * @param ?bool $recordTimes
      * @param ?int $retentionDays
      * @param ?bool $storeCoordinates
@@ -104,7 +104,7 @@ class VisitsRecording extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function visitsRecordingUpdate(string $id, ?string $changedBy = null, ?CheckIn $checkIn = null, ?OnSwitchOff $onSwitchOff = null, ?bool $recordTimes = null, ?int $retentionDays = null, ?bool $storeCoordinates = null, ?int $version = null, ?string $idempotencyKey = null): array
+    public function visitsRecordingUpdate(string $id, string|\Revenexx\Omitted|null $changedBy = \Revenexx\Omitted::Value, ?RecordingPolicyUpdateCheckIn $checkIn = null, RecordingPolicyUpdateOnSwitchOff|\Revenexx\Omitted|null $onSwitchOff = \Revenexx\Omitted::Value, ?bool $recordTimes = null, ?int $retentionDays = null, ?bool $storeCoordinates = null, ?int $version = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -115,25 +115,24 @@ class VisitsRecording extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['changed_by'] = $changedBy;
-
+        if ($changedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['changed_by'] = $changedBy;
+        }
         if (!is_null($checkIn)) {
             $apiParams['check_in'] = $checkIn;
         }
-        $apiParams['on_switch_off'] = $onSwitchOff;
-
+        if ($onSwitchOff !== \Revenexx\Omitted::Value) {
+            $apiParams['on_switch_off'] = $onSwitchOff;
+        }
         if (!is_null($recordTimes)) {
             $apiParams['record_times'] = $recordTimes;
         }
-
         if (!is_null($retentionDays)) {
             $apiParams['retention_days'] = $retentionDays;
         }
-
         if (!is_null($storeCoordinates)) {
             $apiParams['store_coordinates'] = $storeCoordinates;
         }
-
         if (!is_null($version)) {
             $apiParams['version'] = $version;
         }

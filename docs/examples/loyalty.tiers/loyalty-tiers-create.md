@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\LoyaltyTiers;
-use Revenexx\Enums\ThresholdKind;
+use Revenexx\Enums\LoyaltyTierWriteThresholdKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -27,7 +27,7 @@ $result = $loyaltyTiers->loyaltyTiersCreate(
     position: 1, // optional
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
-    thresholdKind: ThresholdKind::ABSOLUTE(), // optional
+    thresholdKind: LoyaltyTierWriteThresholdKind::ABSOLUTE(), // optional
     thresholdValue: 9.99, // optional
     idempotencyKey: '' // optional
 );```

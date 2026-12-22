@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersOrganizations;
-use Revenexx\Enums\CustomersOrganizationsBlockReason;
-use Revenexx\Enums\CustomersOrganizationsBlockKind;
+use Revenexx\Enums\OrganizationBlockRequestReason;
+use Revenexx\Enums\OrganizationBlockRequestKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,9 +16,9 @@ $customersOrganizations = new CustomersOrganizations($client);
 
 $result = $customersOrganizations->customersOrganizationsBlock(
     id: '',
-    reason: CustomersOrganizationsBlockReason::PAYMENTOVERDUE(),
+    reason: OrganizationBlockRequestReason::PAYMENTOVERDUE(),
     actor: '', // optional
-    kind: CustomersOrganizationsBlockKind::ORDER(), // optional
+    kind: OrganizationBlockRequestKind::ORDER(), // optional
     note: '', // optional
     idempotencyKey: '' // optional
 );```

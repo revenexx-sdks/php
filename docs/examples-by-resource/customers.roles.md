@@ -105,7 +105,7 @@ Edit a customer role
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersRoles;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\RoleUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -124,7 +124,7 @@ $result = $customersRoles->customersRolesUpdate(
     labels: [], // optional
     position: 1, // optional
     title: 'Einkauf Zentrale', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: RoleUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 

@@ -6,12 +6,14 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\AudiencesRulesCreateChannel;
+use Revenexx\Enums\MarketingConsentsChannel;
 use Revenexx\Enums\MarketingConsentsConsentEventsListKind;
 use Revenexx\Enums\MarketingConsentsConsentEventsListSource;
-use Revenexx\Enums\MarketingConsentsConsentEventsListLegalBasis;
+use Revenexx\Enums\MarketingConsentsLegalBasis;
 use Revenexx\Enums\MarketingConsentsImportsListLegalBasis;
-use Revenexx\Enums\State;
+use Revenexx\Enums\MarketingConsentsImportsListState;
+use Revenexx\Enums\ConsentImportRequestLegalBasis;
+use Revenexx\Enums\ConsentImportRequestChannel;
 
 class MarketingConsentsEvidence extends Service
 {
@@ -29,12 +31,12 @@ class MarketingConsentsEvidence extends Service
      * @param ?string $subscriptionId
      * @param ?string $contactId
      * @param ?string $subscriptionTypeId
-     * @param ?AudiencesRulesCreateChannel $channel
+     * @param ?MarketingConsentsChannel $channel
      * @param ?string $addressHash
      * @param ?MarketingConsentsConsentEventsListKind $kind
      * @param ?MarketingConsentsConsentEventsListSource $source
      * @param ?string $sourceRef
-     * @param ?MarketingConsentsConsentEventsListLegalBasis $legalBasis
+     * @param ?MarketingConsentsLegalBasis $legalBasis
      * @param ?string $consentTextId
      * @param ?string $campaignRef
      * @param ?string $pageUrl
@@ -49,7 +51,7 @@ class MarketingConsentsEvidence extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsConsentEventsList(?string $id = null, ?string $subscriptionId = null, ?string $contactId = null, ?string $subscriptionTypeId = null, ?AudiencesRulesCreateChannel $channel = null, ?string $addressHash = null, ?MarketingConsentsConsentEventsListKind $kind = null, ?MarketingConsentsConsentEventsListSource $source = null, ?string $sourceRef = null, ?MarketingConsentsConsentEventsListLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $campaignRef = null, ?string $pageUrl = null, ?string $ip = null, ?string $userAgent = null, ?string $ipTruncatedAt = null, ?string $at = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function marketingConsentsConsentEventsList(?string $id = null, ?string $subscriptionId = null, ?string $contactId = null, ?string $subscriptionTypeId = null, ?MarketingConsentsChannel $channel = null, ?string $addressHash = null, ?MarketingConsentsConsentEventsListKind $kind = null, ?MarketingConsentsConsentEventsListSource $source = null, ?string $sourceRef = null, ?MarketingConsentsLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $campaignRef = null, ?string $pageUrl = null, ?string $ip = null, ?string $userAgent = null, ?string $ipTruncatedAt = null, ?string $at = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -304,14 +306,14 @@ class MarketingConsentsEvidence extends Service
      *
      * @param ?string $id
      * @param ?string $subscriptionTypeId
-     * @param ?AudiencesRulesCreateChannel $channel
+     * @param ?MarketingConsentsChannel $channel
      * @param ?MarketingConsentsImportsListLegalBasis $legalBasis
      * @param ?string $fileRef
      * @param ?string $proofNote
      * @param ?int $rows
      * @param ?int $accepted
      * @param ?int $rejected
-     * @param ?State $state
+     * @param ?MarketingConsentsImportsListState $state
      * @param ?string $createdBy
      * @param ?string $finishedAt
      * @param ?string $createdAt
@@ -321,7 +323,7 @@ class MarketingConsentsEvidence extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsImportsList(?string $id = null, ?string $subscriptionTypeId = null, ?AudiencesRulesCreateChannel $channel = null, ?MarketingConsentsImportsListLegalBasis $legalBasis = null, ?string $fileRef = null, ?string $proofNote = null, ?int $rows = null, ?int $accepted = null, ?int $rejected = null, ?State $state = null, ?string $createdBy = null, ?string $finishedAt = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function marketingConsentsImportsList(?string $id = null, ?string $subscriptionTypeId = null, ?MarketingConsentsChannel $channel = null, ?MarketingConsentsImportsListLegalBasis $legalBasis = null, ?string $fileRef = null, ?string $proofNote = null, ?int $rows = null, ?int $accepted = null, ?int $rejected = null, ?MarketingConsentsImportsListState $state = null, ?string $createdBy = null, ?string $finishedAt = null, ?string $createdAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -406,17 +408,17 @@ class MarketingConsentsEvidence extends Service
      * first. An address that withdrew or was erased is refused: an import never
      * overrules an objection.
      *
-     * @param MarketingConsentsImportsListLegalBasis $legalBasis
+     * @param ConsentImportRequestLegalBasis $legalBasis
      * @param string $proofNote
      * @param array $rows
      * @param string $subscriptionType
-     * @param ?AudiencesRulesCreateChannel $channel
+     * @param ?ConsentImportRequestChannel $channel
      * @param ?string $fileRef
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsImportsCreate(MarketingConsentsImportsListLegalBasis $legalBasis, string $proofNote, array $rows, string $subscriptionType, ?AudiencesRulesCreateChannel $channel = null, ?string $fileRef = null, ?string $idempotencyKey = null): array
+    public function marketingConsentsImportsCreate(ConsentImportRequestLegalBasis $legalBasis, string $proofNote, array $rows, string $subscriptionType, ?ConsentImportRequestChannel $channel = null, ?string $fileRef = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -427,11 +429,9 @@ class MarketingConsentsEvidence extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($channel)) {
             $apiParams['channel'] = $channel;
         }
-
         if (!is_null($fileRef)) {
             $apiParams['file_ref'] = $fileRef;
         }

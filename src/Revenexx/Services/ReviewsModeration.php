@@ -149,12 +149,12 @@ class ReviewsModeration extends Service
 
     /**
      * @param string $id
-     * @param ?string $reply
+     * @param string|\Revenexx\Omitted|null $reply
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function reviewsModerationReply(string $id, ?string $reply = null, ?string $idempotencyKey = null): array
+    public function reviewsModerationReply(string $id, string|\Revenexx\Omitted|null $reply = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -165,7 +165,9 @@ class ReviewsModeration extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reply'] = $reply;
+        if ($reply !== \Revenexx\Omitted::Value) {
+            $apiParams['reply'] = $reply;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

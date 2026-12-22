@@ -6,22 +6,37 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Allocation;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
-use Revenexx\Enums\PromotionsEffectsCreateKind;
-use Revenexx\Enums\TargetScope;
-use Revenexx\Enums\UnitChoice;
-use Revenexx\Enums\ValueType;
-use Revenexx\Enums\PromotionsGroupsCreateMode;
+use Revenexx\Enums\PromotionBundleWriteAllocation;
+use Revenexx\Enums\PromotionBundlePatchAllocation;
+use Revenexx\Enums\PromotionConditionWriteKind;
+use Revenexx\Enums\PromotionConditionWriteMatchMode;
+use Revenexx\Enums\ConditionValidateRequestKind;
+use Revenexx\Enums\ConditionValidateRequestMatchMode;
+use Revenexx\Enums\PromotionConditionPatchKind;
+use Revenexx\Enums\PromotionConditionPatchMatchMode;
+use Revenexx\Enums\PromotionEffectWriteKind;
+use Revenexx\Enums\PromotionEffectWriteTargetScope;
+use Revenexx\Enums\PromotionEffectWriteUnitChoice;
+use Revenexx\Enums\PromotionEffectWriteValueType;
+use Revenexx\Enums\PromotionEffectPatchKind;
+use Revenexx\Enums\PromotionEffectPatchTargetScope;
+use Revenexx\Enums\PromotionEffectPatchUnitChoice;
+use Revenexx\Enums\PromotionEffectPatchValueType;
+use Revenexx\Enums\StackingGroupWriteMode;
+use Revenexx\Enums\StackingGroupPatchMode;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\ConditionMatch;
-use Revenexx\Enums\Reach;
-use Revenexx\Enums\RecurrenceKind;
-use Revenexx\Enums\ReturnBehaviour;
-use Revenexx\Enums\PromotionsCreateStatus;
-use Revenexx\Enums\PromotionsCopyParts;
-use Revenexx\Enums\When;
+use Revenexx\Enums\PromotionWriteConditionMatch;
+use Revenexx\Enums\PromotionWriteReach;
+use Revenexx\Enums\PromotionWriteRecurrenceKind;
+use Revenexx\Enums\PromotionWriteReturnBehaviour;
+use Revenexx\Enums\PromotionWriteStatus;
+use Revenexx\Enums\PromotionPatchConditionMatch;
+use Revenexx\Enums\PromotionPatchReach;
+use Revenexx\Enums\PromotionPatchRecurrenceKind;
+use Revenexx\Enums\PromotionPatchReturnBehaviour;
+use Revenexx\Enums\PromotionPatchStatus;
+use Revenexx\Enums\PromotionCopyRequestParts;
+use Revenexx\Enums\PromotionEndRequestWhen;
 use Revenexx\Enums\Lang;
 
 class Promotions extends Service
@@ -107,15 +122,15 @@ class Promotions extends Service
     /**
      * @param string $name
      * @param string $promotionId
-     * @param ?Allocation $allocation
-     * @param ?int $maxPerCart
+     * @param PromotionBundleWriteAllocation|\Revenexx\Omitted|null $allocation
+     * @param int|\Revenexx\Omitted|null $maxPerCart
      * @param ?mixed $selectors
      * @param ?int $unitsRequired
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsBundlesCreate(string $name, string $promotionId, ?Allocation $allocation = null, ?int $maxPerCart = null, mixed $selectors = null, ?int $unitsRequired = null, ?string $idempotencyKey = null): array
+    public function promotionsBundlesCreate(string $name, string $promotionId, PromotionBundleWriteAllocation|\Revenexx\Omitted|null $allocation = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $maxPerCart = \Revenexx\Omitted::Value, mixed $selectors = null, ?int $unitsRequired = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -126,15 +141,17 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['allocation'] = $allocation;
-        $apiParams['max_per_cart'] = $maxPerCart;
+        if ($allocation !== \Revenexx\Omitted::Value) {
+            $apiParams['allocation'] = $allocation;
+        }
+        if ($maxPerCart !== \Revenexx\Omitted::Value) {
+            $apiParams['max_per_cart'] = $maxPerCart;
+        }
         $apiParams['name'] = $name;
         $apiParams['promotion_id'] = $promotionId;
-
         if (!is_null($selectors)) {
             $apiParams['selectors'] = $selectors;
         }
-
         if (!is_null($unitsRequired)) {
             $apiParams['units_required'] = $unitsRequired;
         }
@@ -234,8 +251,8 @@ class Promotions extends Service
 
     /**
      * @param string $id
-     * @param ?Allocation $allocation
-     * @param ?int $maxPerCart
+     * @param PromotionBundlePatchAllocation|\Revenexx\Omitted|null $allocation
+     * @param int|\Revenexx\Omitted|null $maxPerCart
      * @param ?string $name
      * @param ?string $promotionId
      * @param ?mixed $selectors
@@ -244,7 +261,7 @@ class Promotions extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsBundlesUpdate(string $id, ?Allocation $allocation = null, ?int $maxPerCart = null, ?string $name = null, ?string $promotionId = null, mixed $selectors = null, ?int $unitsRequired = null, ?string $idempotencyKey = null): array
+    public function promotionsBundlesUpdate(string $id, PromotionBundlePatchAllocation|\Revenexx\Omitted|null $allocation = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $maxPerCart = \Revenexx\Omitted::Value, ?string $name = null, ?string $promotionId = null, mixed $selectors = null, ?int $unitsRequired = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -255,21 +272,21 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['allocation'] = $allocation;
-        $apiParams['max_per_cart'] = $maxPerCart;
-
+        if ($allocation !== \Revenexx\Omitted::Value) {
+            $apiParams['allocation'] = $allocation;
+        }
+        if ($maxPerCart !== \Revenexx\Omitted::Value) {
+            $apiParams['max_per_cart'] = $maxPerCart;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
-
         if (!is_null($selectors)) {
             $apiParams['selectors'] = $selectors;
         }
-
         if (!is_null($unitsRequired)) {
             $apiParams['units_required'] = $unitsRequired;
         }
@@ -391,23 +408,23 @@ class Promotions extends Service
 
     /**
      * @param string $promotionId
-     * @param ?float $addend
+     * @param float|\Revenexx\Omitted|null $addend
      * @param ?mixed $compareValue
      * @param ?mixed $compareValueTo
-     * @param ?string $comparison
-     * @param ?float $factor
-     * @param ?AudiencesRulesCreateKind $kind
-     * @param ?MatchMode $matchMode
+     * @param string|\Revenexx\Omitted|null $comparison
+     * @param float|\Revenexx\Omitted|null $factor
+     * @param ?PromotionConditionWriteKind $kind
+     * @param PromotionConditionWriteMatchMode|\Revenexx\Omitted|null $matchMode
      * @param ?bool $negate
-     * @param ?string $parentId
+     * @param string|\Revenexx\Omitted|null $parentId
      * @param ?int $position
-     * @param ?string $rightSubject
-     * @param ?string $subject
+     * @param string|\Revenexx\Omitted|null $rightSubject
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsConditionsCreate(string $promotionId, ?float $addend = null, mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?float $factor = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $parentId = null, ?int $position = null, ?string $rightSubject = null, ?string $subject = null, ?string $idempotencyKey = null): array
+    public function promotionsConditionsCreate(string $promotionId, float|\Revenexx\Omitted|null $addend = \Revenexx\Omitted::Value, mixed $compareValue = null, mixed $compareValueTo = null, string|\Revenexx\Omitted|null $comparison = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $factor = \Revenexx\Omitted::Value, ?PromotionConditionWriteKind $kind = null, PromotionConditionWriteMatchMode|\Revenexx\Omitted|null $matchMode = \Revenexx\Omitted::Value, ?bool $negate = null, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $rightSubject = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -418,34 +435,43 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['addend'] = $addend;
-
+        if ($addend !== \Revenexx\Omitted::Value) {
+            $apiParams['addend'] = $addend;
+        }
         if (!is_null($compareValue)) {
             $apiParams['compare_value'] = $compareValue;
         }
-
         if (!is_null($compareValueTo)) {
             $apiParams['compare_value_to'] = $compareValueTo;
         }
-        $apiParams['comparison'] = $comparison;
-        $apiParams['factor'] = $factor;
-
+        if ($comparison !== \Revenexx\Omitted::Value) {
+            $apiParams['comparison'] = $comparison;
+        }
+        if ($factor !== \Revenexx\Omitted::Value) {
+            $apiParams['factor'] = $factor;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['match_mode'] = $matchMode;
-
+        if ($matchMode !== \Revenexx\Omitted::Value) {
+            $apiParams['match_mode'] = $matchMode;
+        }
         if (!is_null($negate)) {
             $apiParams['negate'] = $negate;
         }
-        $apiParams['parent_id'] = $parentId;
-
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['promotion_id'] = $promotionId;
-        $apiParams['right_subject'] = $rightSubject;
-        $apiParams['subject'] = $subject;
+        if ($rightSubject !== \Revenexx\Omitted::Value) {
+            $apiParams['right_subject'] = $rightSubject;
+        }
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -475,17 +501,17 @@ class Promotions extends Service
      *
      * @param ?mixed $compareValue
      * @param ?mixed $compareValueTo
-     * @param ?string $comparison
+     * @param string|\Revenexx\Omitted|null $comparison
      * @param ?int $depth
-     * @param ?AudiencesRulesCreateKind $kind
-     * @param ?MatchMode $matchMode
-     * @param ?string $rightSubject
-     * @param ?string $subject
+     * @param ?ConditionValidateRequestKind $kind
+     * @param ConditionValidateRequestMatchMode|\Revenexx\Omitted|null $matchMode
+     * @param string|\Revenexx\Omitted|null $rightSubject
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsConditionsValidate(mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?int $depth = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?string $rightSubject = null, ?string $subject = null, ?string $idempotencyKey = null): array
+    public function promotionsConditionsValidate(mixed $compareValue = null, mixed $compareValueTo = null, string|\Revenexx\Omitted|null $comparison = \Revenexx\Omitted::Value, ?int $depth = null, ?ConditionValidateRequestKind $kind = null, ConditionValidateRequestMatchMode|\Revenexx\Omitted|null $matchMode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $rightSubject = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -496,26 +522,30 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($compareValue)) {
             $apiParams['compare_value'] = $compareValue;
         }
-
         if (!is_null($compareValueTo)) {
             $apiParams['compare_value_to'] = $compareValueTo;
         }
-        $apiParams['comparison'] = $comparison;
-
+        if ($comparison !== \Revenexx\Omitted::Value) {
+            $apiParams['comparison'] = $comparison;
+        }
         if (!is_null($depth)) {
             $apiParams['depth'] = $depth;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['match_mode'] = $matchMode;
-        $apiParams['right_subject'] = $rightSubject;
-        $apiParams['subject'] = $subject;
+        if ($matchMode !== \Revenexx\Omitted::Value) {
+            $apiParams['match_mode'] = $matchMode;
+        }
+        if ($rightSubject !== \Revenexx\Omitted::Value) {
+            $apiParams['right_subject'] = $rightSubject;
+        }
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -612,24 +642,24 @@ class Promotions extends Service
 
     /**
      * @param string $id
-     * @param ?float $addend
+     * @param float|\Revenexx\Omitted|null $addend
      * @param ?mixed $compareValue
      * @param ?mixed $compareValueTo
-     * @param ?string $comparison
-     * @param ?float $factor
-     * @param ?AudiencesRulesCreateKind $kind
-     * @param ?MatchMode $matchMode
+     * @param string|\Revenexx\Omitted|null $comparison
+     * @param float|\Revenexx\Omitted|null $factor
+     * @param ?PromotionConditionPatchKind $kind
+     * @param PromotionConditionPatchMatchMode|\Revenexx\Omitted|null $matchMode
      * @param ?bool $negate
-     * @param ?string $parentId
+     * @param string|\Revenexx\Omitted|null $parentId
      * @param ?int $position
      * @param ?string $promotionId
-     * @param ?string $rightSubject
-     * @param ?string $subject
+     * @param string|\Revenexx\Omitted|null $rightSubject
+     * @param string|\Revenexx\Omitted|null $subject
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsConditionsUpdate(string $id, ?float $addend = null, mixed $compareValue = null, mixed $compareValueTo = null, ?string $comparison = null, ?float $factor = null, ?AudiencesRulesCreateKind $kind = null, ?MatchMode $matchMode = null, ?bool $negate = null, ?string $parentId = null, ?int $position = null, ?string $promotionId = null, ?string $rightSubject = null, ?string $subject = null, ?string $idempotencyKey = null): array
+    public function promotionsConditionsUpdate(string $id, float|\Revenexx\Omitted|null $addend = \Revenexx\Omitted::Value, mixed $compareValue = null, mixed $compareValueTo = null, string|\Revenexx\Omitted|null $comparison = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $factor = \Revenexx\Omitted::Value, ?PromotionConditionPatchKind $kind = null, PromotionConditionPatchMatchMode|\Revenexx\Omitted|null $matchMode = \Revenexx\Omitted::Value, ?bool $negate = null, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, ?int $position = null, ?string $promotionId = null, string|\Revenexx\Omitted|null $rightSubject = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $subject = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -640,37 +670,45 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['addend'] = $addend;
-
+        if ($addend !== \Revenexx\Omitted::Value) {
+            $apiParams['addend'] = $addend;
+        }
         if (!is_null($compareValue)) {
             $apiParams['compare_value'] = $compareValue;
         }
-
         if (!is_null($compareValueTo)) {
             $apiParams['compare_value_to'] = $compareValueTo;
         }
-        $apiParams['comparison'] = $comparison;
-        $apiParams['factor'] = $factor;
-
+        if ($comparison !== \Revenexx\Omitted::Value) {
+            $apiParams['comparison'] = $comparison;
+        }
+        if ($factor !== \Revenexx\Omitted::Value) {
+            $apiParams['factor'] = $factor;
+        }
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['match_mode'] = $matchMode;
-
+        if ($matchMode !== \Revenexx\Omitted::Value) {
+            $apiParams['match_mode'] = $matchMode;
+        }
         if (!is_null($negate)) {
             $apiParams['negate'] = $negate;
         }
-        $apiParams['parent_id'] = $parentId;
-
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
-        $apiParams['right_subject'] = $rightSubject;
-        $apiParams['subject'] = $subject;
+        if ($rightSubject !== \Revenexx\Omitted::Value) {
+            $apiParams['right_subject'] = $rightSubject;
+        }
+        if ($subject !== \Revenexx\Omitted::Value) {
+            $apiParams['subject'] = $subject;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -785,28 +823,22 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($carriesAmount)) {
             $apiParams['carries_amount'] = $carriesAmount;
         }
-
         if (!is_null($description)) {
             $apiParams['description'] = $description;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($payloadShape)) {
             $apiParams['payload_shape'] = $payloadShape;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
@@ -928,31 +960,24 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($carriesAmount)) {
             $apiParams['carries_amount'] = $carriesAmount;
         }
-
         if (!is_null($description)) {
             $apiParams['description'] = $description;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($payloadShape)) {
             $apiParams['payload_shape'] = $payloadShape;
         }
-
         if (!is_null($title)) {
             $apiParams['title'] = $title;
         }
@@ -1078,30 +1103,30 @@ class Promotions extends Service
 
     /**
      * @param string $promotionId
-     * @param ?float $amount
+     * @param float|\Revenexx\Omitted|null $amount
      * @param ?mixed $appliesTo
-     * @param ?string $bundleId
+     * @param string|\Revenexx\Omitted|null $bundleId
      * @param ?mixed $customPayload
-     * @param ?int $customShapeVersion
-     * @param ?string $customTypeId
-     * @param ?int $freeItemQuantity
+     * @param int|\Revenexx\Omitted|null $customShapeVersion
+     * @param string|\Revenexx\Omitted|null $customTypeId
+     * @param int|\Revenexx\Omitted|null $freeItemQuantity
      * @param ?mixed $freeItems
-     * @param ?PromotionsEffectsCreateKind $kind
-     * @param ?float $maxDiscount
+     * @param ?PromotionEffectWriteKind $kind
+     * @param float|\Revenexx\Omitted|null $maxDiscount
      * @param ?mixed $message
      * @param ?mixed $metadata
      * @param ?int $position
      * @param ?bool $requiresChoice
      * @param ?bool $spread
-     * @param ?TargetScope $targetScope
-     * @param ?UnitChoice $unitChoice
-     * @param ?int $unitPosition
-     * @param ?ValueType $valueType
+     * @param PromotionEffectWriteTargetScope|\Revenexx\Omitted|null $targetScope
+     * @param PromotionEffectWriteUnitChoice|\Revenexx\Omitted|null $unitChoice
+     * @param int|\Revenexx\Omitted|null $unitPosition
+     * @param PromotionEffectWriteValueType|\Revenexx\Omitted|null $valueType
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEffectsCreate(string $promotionId, ?float $amount = null, mixed $appliesTo = null, ?string $bundleId = null, mixed $customPayload = null, ?int $customShapeVersion = null, ?string $customTypeId = null, ?int $freeItemQuantity = null, mixed $freeItems = null, ?PromotionsEffectsCreateKind $kind = null, ?float $maxDiscount = null, mixed $message = null, mixed $metadata = null, ?int $position = null, ?bool $requiresChoice = null, ?bool $spread = null, ?TargetScope $targetScope = null, ?UnitChoice $unitChoice = null, ?int $unitPosition = null, ?ValueType $valueType = null, ?string $idempotencyKey = null): array
+    public function promotionsEffectsCreate(string $promotionId, float|\Revenexx\Omitted|null $amount = \Revenexx\Omitted::Value, mixed $appliesTo = null, string|\Revenexx\Omitted|null $bundleId = \Revenexx\Omitted::Value, mixed $customPayload = null, int|\Revenexx\Omitted|null $customShapeVersion = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customTypeId = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $freeItemQuantity = \Revenexx\Omitted::Value, mixed $freeItems = null, ?PromotionEffectWriteKind $kind = null, float|\Revenexx\Omitted|null $maxDiscount = \Revenexx\Omitted::Value, mixed $message = null, mixed $metadata = null, ?int $position = null, ?bool $requiresChoice = null, ?bool $spread = null, PromotionEffectWriteTargetScope|\Revenexx\Omitted|null $targetScope = \Revenexx\Omitted::Value, PromotionEffectWriteUnitChoice|\Revenexx\Omitted|null $unitChoice = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $unitPosition = \Revenexx\Omitted::Value, PromotionEffectWriteValueType|\Revenexx\Omitted|null $valueType = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1112,53 +1137,64 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['amount'] = $amount;
-
+        if ($amount !== \Revenexx\Omitted::Value) {
+            $apiParams['amount'] = $amount;
+        }
         if (!is_null($appliesTo)) {
             $apiParams['applies_to'] = $appliesTo;
         }
-        $apiParams['bundle_id'] = $bundleId;
-
+        if ($bundleId !== \Revenexx\Omitted::Value) {
+            $apiParams['bundle_id'] = $bundleId;
+        }
         if (!is_null($customPayload)) {
             $apiParams['custom_payload'] = $customPayload;
         }
-        $apiParams['custom_shape_version'] = $customShapeVersion;
-        $apiParams['custom_type_id'] = $customTypeId;
-        $apiParams['free_item_quantity'] = $freeItemQuantity;
-
+        if ($customShapeVersion !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_shape_version'] = $customShapeVersion;
+        }
+        if ($customTypeId !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_type_id'] = $customTypeId;
+        }
+        if ($freeItemQuantity !== \Revenexx\Omitted::Value) {
+            $apiParams['free_item_quantity'] = $freeItemQuantity;
+        }
         if (!is_null($freeItems)) {
             $apiParams['free_items'] = $freeItems;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['max_discount'] = $maxDiscount;
-
+        if ($maxDiscount !== \Revenexx\Omitted::Value) {
+            $apiParams['max_discount'] = $maxDiscount;
+        }
         if (!is_null($message)) {
             $apiParams['message'] = $message;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
         $apiParams['promotion_id'] = $promotionId;
-
         if (!is_null($requiresChoice)) {
             $apiParams['requires_choice'] = $requiresChoice;
         }
-
         if (!is_null($spread)) {
             $apiParams['spread'] = $spread;
         }
-        $apiParams['target_scope'] = $targetScope;
-        $apiParams['unit_choice'] = $unitChoice;
-        $apiParams['unit_position'] = $unitPosition;
-        $apiParams['value_type'] = $valueType;
+        if ($targetScope !== \Revenexx\Omitted::Value) {
+            $apiParams['target_scope'] = $targetScope;
+        }
+        if ($unitChoice !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_choice'] = $unitChoice;
+        }
+        if ($unitPosition !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_position'] = $unitPosition;
+        }
+        if ($valueType !== \Revenexx\Omitted::Value) {
+            $apiParams['value_type'] = $valueType;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1255,31 +1291,31 @@ class Promotions extends Service
 
     /**
      * @param string $id
-     * @param ?float $amount
+     * @param float|\Revenexx\Omitted|null $amount
      * @param ?mixed $appliesTo
-     * @param ?string $bundleId
+     * @param string|\Revenexx\Omitted|null $bundleId
      * @param ?mixed $customPayload
-     * @param ?int $customShapeVersion
-     * @param ?string $customTypeId
-     * @param ?int $freeItemQuantity
+     * @param int|\Revenexx\Omitted|null $customShapeVersion
+     * @param string|\Revenexx\Omitted|null $customTypeId
+     * @param int|\Revenexx\Omitted|null $freeItemQuantity
      * @param ?mixed $freeItems
-     * @param ?PromotionsEffectsCreateKind $kind
-     * @param ?float $maxDiscount
+     * @param ?PromotionEffectPatchKind $kind
+     * @param float|\Revenexx\Omitted|null $maxDiscount
      * @param ?mixed $message
      * @param ?mixed $metadata
      * @param ?int $position
      * @param ?string $promotionId
      * @param ?bool $requiresChoice
      * @param ?bool $spread
-     * @param ?TargetScope $targetScope
-     * @param ?UnitChoice $unitChoice
-     * @param ?int $unitPosition
-     * @param ?ValueType $valueType
+     * @param PromotionEffectPatchTargetScope|\Revenexx\Omitted|null $targetScope
+     * @param PromotionEffectPatchUnitChoice|\Revenexx\Omitted|null $unitChoice
+     * @param int|\Revenexx\Omitted|null $unitPosition
+     * @param PromotionEffectPatchValueType|\Revenexx\Omitted|null $valueType
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEffectsUpdate(string $id, ?float $amount = null, mixed $appliesTo = null, ?string $bundleId = null, mixed $customPayload = null, ?int $customShapeVersion = null, ?string $customTypeId = null, ?int $freeItemQuantity = null, mixed $freeItems = null, ?PromotionsEffectsCreateKind $kind = null, ?float $maxDiscount = null, mixed $message = null, mixed $metadata = null, ?int $position = null, ?string $promotionId = null, ?bool $requiresChoice = null, ?bool $spread = null, ?TargetScope $targetScope = null, ?UnitChoice $unitChoice = null, ?int $unitPosition = null, ?ValueType $valueType = null, ?string $idempotencyKey = null): array
+    public function promotionsEffectsUpdate(string $id, float|\Revenexx\Omitted|null $amount = \Revenexx\Omitted::Value, mixed $appliesTo = null, string|\Revenexx\Omitted|null $bundleId = \Revenexx\Omitted::Value, mixed $customPayload = null, int|\Revenexx\Omitted|null $customShapeVersion = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customTypeId = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $freeItemQuantity = \Revenexx\Omitted::Value, mixed $freeItems = null, ?PromotionEffectPatchKind $kind = null, float|\Revenexx\Omitted|null $maxDiscount = \Revenexx\Omitted::Value, mixed $message = null, mixed $metadata = null, ?int $position = null, ?string $promotionId = null, ?bool $requiresChoice = null, ?bool $spread = null, PromotionEffectPatchTargetScope|\Revenexx\Omitted|null $targetScope = \Revenexx\Omitted::Value, PromotionEffectPatchUnitChoice|\Revenexx\Omitted|null $unitChoice = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $unitPosition = \Revenexx\Omitted::Value, PromotionEffectPatchValueType|\Revenexx\Omitted|null $valueType = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1290,56 +1326,66 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['amount'] = $amount;
-
+        if ($amount !== \Revenexx\Omitted::Value) {
+            $apiParams['amount'] = $amount;
+        }
         if (!is_null($appliesTo)) {
             $apiParams['applies_to'] = $appliesTo;
         }
-        $apiParams['bundle_id'] = $bundleId;
-
+        if ($bundleId !== \Revenexx\Omitted::Value) {
+            $apiParams['bundle_id'] = $bundleId;
+        }
         if (!is_null($customPayload)) {
             $apiParams['custom_payload'] = $customPayload;
         }
-        $apiParams['custom_shape_version'] = $customShapeVersion;
-        $apiParams['custom_type_id'] = $customTypeId;
-        $apiParams['free_item_quantity'] = $freeItemQuantity;
-
+        if ($customShapeVersion !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_shape_version'] = $customShapeVersion;
+        }
+        if ($customTypeId !== \Revenexx\Omitted::Value) {
+            $apiParams['custom_type_id'] = $customTypeId;
+        }
+        if ($freeItemQuantity !== \Revenexx\Omitted::Value) {
+            $apiParams['free_item_quantity'] = $freeItemQuantity;
+        }
         if (!is_null($freeItems)) {
             $apiParams['free_items'] = $freeItems;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['max_discount'] = $maxDiscount;
-
+        if ($maxDiscount !== \Revenexx\Omitted::Value) {
+            $apiParams['max_discount'] = $maxDiscount;
+        }
         if (!is_null($message)) {
             $apiParams['message'] = $message;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
-
         if (!is_null($requiresChoice)) {
             $apiParams['requires_choice'] = $requiresChoice;
         }
-
         if (!is_null($spread)) {
             $apiParams['spread'] = $spread;
         }
-        $apiParams['target_scope'] = $targetScope;
-        $apiParams['unit_choice'] = $unitChoice;
-        $apiParams['unit_position'] = $unitPosition;
-        $apiParams['value_type'] = $valueType;
+        if ($targetScope !== \Revenexx\Omitted::Value) {
+            $apiParams['target_scope'] = $targetScope;
+        }
+        if ($unitChoice !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_choice'] = $unitChoice;
+        }
+        if ($unitPosition !== \Revenexx\Omitted::Value) {
+            $apiParams['unit_position'] = $unitPosition;
+        }
+        if ($valueType !== \Revenexx\Omitted::Value) {
+            $apiParams['value_type'] = $valueType;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1446,14 +1492,14 @@ class Promotions extends Service
      * @param ?bool $active
      * @param ?mixed $labels
      * @param ?mixed $metadata
-     * @param ?PromotionsGroupsCreateMode $mode
-     * @param ?string $parentId
+     * @param ?StackingGroupWriteMode $mode
+     * @param string|\Revenexx\Omitted|null $parentId
      * @param ?int $position
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsGroupsCreate(string $code, string $name, ?bool $active = null, mixed $labels = null, mixed $metadata = null, ?PromotionsGroupsCreateMode $mode = null, ?string $parentId = null, ?int $position = null, ?string $idempotencyKey = null): array
+    public function promotionsGroupsCreate(string $code, string $name, ?bool $active = null, mixed $labels = null, mixed $metadata = null, ?StackingGroupWriteMode $mode = null, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1464,26 +1510,23 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
         $apiParams['name'] = $name;
-        $apiParams['parent_id'] = $parentId;
-
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -1587,15 +1630,15 @@ class Promotions extends Service
      * @param ?string $code
      * @param ?mixed $labels
      * @param ?mixed $metadata
-     * @param ?PromotionsGroupsCreateMode $mode
+     * @param ?StackingGroupPatchMode $mode
      * @param ?string $name
-     * @param ?string $parentId
+     * @param string|\Revenexx\Omitted|null $parentId
      * @param ?int $position
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = null, mixed $metadata = null, ?PromotionsGroupsCreateMode $mode = null, ?string $name = null, ?string $parentId = null, ?int $position = null, ?string $idempotencyKey = null): array
+    public function promotionsGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = null, mixed $metadata = null, ?StackingGroupPatchMode $mode = null, ?string $name = null, string|\Revenexx\Omitted|null $parentId = \Revenexx\Omitted::Value, ?int $position = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1606,32 +1649,27 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($mode)) {
             $apiParams['mode'] = $mode;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['parent_id'] = $parentId;
-
+        if ($parentId !== \Revenexx\Omitted::Value) {
+            $apiParams['parent_id'] = $parentId;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
@@ -1776,51 +1814,51 @@ class Promotions extends Service
      * @param ?mixed $audienceChannels
      * @param ?mixed $audienceRoles
      * @param ?mixed $audienceSegments
-     * @param ?float $budgetDiscount
-     * @param ?int $budgetRedemptions
-     * @param ?string $campaignRef
-     * @param ?string $channelId
+     * @param float|\Revenexx\Omitted|null $budgetDiscount
+     * @param int|\Revenexx\Omitted|null $budgetRedemptions
+     * @param string|\Revenexx\Omitted|null $campaignRef
+     * @param string|\Revenexx\Omitted|null $channelId
      * @param ?string $code
-     * @param ?ConditionMatch $conditionMatch
-     * @param ?string $currency
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
-     * @param ?string $description
-     * @param ?string $endsAt
+     * @param ?PromotionWriteConditionMatch $conditionMatch
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $endsAt
      * @param ?bool $exclusive
-     * @param ?string $groupId
-     * @param ?string $labelId
+     * @param string|\Revenexx\Omitted|null $groupId
+     * @param string|\Revenexx\Omitted|null $labelId
      * @param ?mixed $labels
-     * @param ?int $limitPerContact
-     * @param ?int $limitPerOrganization
+     * @param int|\Revenexx\Omitted|null $limitPerContact
+     * @param int|\Revenexx\Omitted|null $limitPerOrganization
      * @param ?mixed $metadata
      * @param ?int $priority
      * @param ?mixed $productIds
      * @param ?mixed $productSkus
      * @param ?mixed $productSync
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
-     * @param ?Reach $reach
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
+     * @param ?PromotionWriteReach $reach
      * @param ?mixed $recurrenceDays
-     * @param ?string $recurrenceFrom
-     * @param ?RecurrenceKind $recurrenceKind
-     * @param ?string $recurrenceUntil
+     * @param string|\Revenexx\Omitted|null $recurrenceFrom
+     * @param ?PromotionWriteRecurrenceKind $recurrenceKind
+     * @param string|\Revenexx\Omitted|null $recurrenceUntil
      * @param ?mixed $recurrenceWeekdays
-     * @param ?ReturnBehaviour $returnBehaviour
+     * @param PromotionWriteReturnBehaviour|\Revenexx\Omitted|null $returnBehaviour
      * @param ?bool $searchBestCombination
-     * @param ?string $startsAt
-     * @param ?PromotionsCreateStatus $status
+     * @param string|\Revenexx\Omitted|null $startsAt
+     * @param ?PromotionWriteStatus $status
      * @param ?mixed $tags
-     * @param ?string $template
-     * @param ?string $timezone
-     * @param ?string $trashBatch
+     * @param string|\Revenexx\Omitted|null $template
+     * @param string|\Revenexx\Omitted|null $timezone
+     * @param string|\Revenexx\Omitted|null $trashBatch
      * @param ?bool $whileInStock
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsCreate(string $name, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
+    public function promotionsCreate(string $name, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, float|\Revenexx\Omitted|null $budgetDiscount = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $budgetRedemptions = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, ?string $code = null, ?PromotionWriteConditionMatch $conditionMatch = null, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $endsAt = \Revenexx\Omitted::Value, ?bool $exclusive = null, string|\Revenexx\Omitted|null $groupId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $labelId = \Revenexx\Omitted::Value, mixed $labels = null, int|\Revenexx\Omitted|null $limitPerContact = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $limitPerOrganization = \Revenexx\Omitted::Value, mixed $metadata = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, ?PromotionWriteReach $reach = null, mixed $recurrenceDays = null, string|\Revenexx\Omitted|null $recurrenceFrom = \Revenexx\Omitted::Value, ?PromotionWriteRecurrenceKind $recurrenceKind = null, string|\Revenexx\Omitted|null $recurrenceUntil = \Revenexx\Omitted::Value, mixed $recurrenceWeekdays = null, PromotionWriteReturnBehaviour|\Revenexx\Omitted|null $returnBehaviour = \Revenexx\Omitted::Value, ?bool $searchBestCombination = null, string|\Revenexx\Omitted|null $startsAt = \Revenexx\Omitted::Value, ?PromotionWriteStatus $status = null, mixed $tags = null, string|\Revenexx\Omitted|null $template = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $timezone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1831,107 +1869,133 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($audienceChannels)) {
             $apiParams['audience_channels'] = $audienceChannels;
         }
-
         if (!is_null($audienceRoles)) {
             $apiParams['audience_roles'] = $audienceRoles;
         }
-
         if (!is_null($audienceSegments)) {
             $apiParams['audience_segments'] = $audienceSegments;
         }
-        $apiParams['budget_discount'] = $budgetDiscount;
-        $apiParams['budget_redemptions'] = $budgetRedemptions;
-        $apiParams['campaign_ref'] = $campaignRef;
-        $apiParams['channel_id'] = $channelId;
-
+        if ($budgetDiscount !== \Revenexx\Omitted::Value) {
+            $apiParams['budget_discount'] = $budgetDiscount;
+        }
+        if ($budgetRedemptions !== \Revenexx\Omitted::Value) {
+            $apiParams['budget_redemptions'] = $budgetRedemptions;
+        }
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($conditionMatch)) {
             $apiParams['condition_match'] = $conditionMatch;
         }
-        $apiParams['currency'] = $currency;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-        $apiParams['description'] = $description;
-        $apiParams['ends_at'] = $endsAt;
-
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($endsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ends_at'] = $endsAt;
+        }
         if (!is_null($exclusive)) {
             $apiParams['exclusive'] = $exclusive;
         }
-        $apiParams['group_id'] = $groupId;
-        $apiParams['label_id'] = $labelId;
-
+        if ($groupId !== \Revenexx\Omitted::Value) {
+            $apiParams['group_id'] = $groupId;
+        }
+        if ($labelId !== \Revenexx\Omitted::Value) {
+            $apiParams['label_id'] = $labelId;
+        }
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-        $apiParams['limit_per_contact'] = $limitPerContact;
-        $apiParams['limit_per_organization'] = $limitPerOrganization;
-
+        if ($limitPerContact !== \Revenexx\Omitted::Value) {
+            $apiParams['limit_per_contact'] = $limitPerContact;
+        }
+        if ($limitPerOrganization !== \Revenexx\Omitted::Value) {
+            $apiParams['limit_per_organization'] = $limitPerOrganization;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-
         if (!is_null($productSkus)) {
             $apiParams['product_skus'] = $productSkus;
         }
-
         if (!is_null($productSync)) {
             $apiParams['product_sync'] = $productSync;
         }
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
         if (!is_null($reach)) {
             $apiParams['reach'] = $reach;
         }
-
         if (!is_null($recurrenceDays)) {
             $apiParams['recurrence_days'] = $recurrenceDays;
         }
-        $apiParams['recurrence_from'] = $recurrenceFrom;
-
+        if ($recurrenceFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['recurrence_from'] = $recurrenceFrom;
+        }
         if (!is_null($recurrenceKind)) {
             $apiParams['recurrence_kind'] = $recurrenceKind;
         }
-        $apiParams['recurrence_until'] = $recurrenceUntil;
-
+        if ($recurrenceUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['recurrence_until'] = $recurrenceUntil;
+        }
         if (!is_null($recurrenceWeekdays)) {
             $apiParams['recurrence_weekdays'] = $recurrenceWeekdays;
         }
-        $apiParams['return_behaviour'] = $returnBehaviour;
-
+        if ($returnBehaviour !== \Revenexx\Omitted::Value) {
+            $apiParams['return_behaviour'] = $returnBehaviour;
+        }
         if (!is_null($searchBestCombination)) {
             $apiParams['search_best_combination'] = $searchBestCombination;
         }
-        $apiParams['starts_at'] = $startsAt;
-
+        if ($startsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['starts_at'] = $startsAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($tags)) {
             $apiParams['tags'] = $tags;
         }
-        $apiParams['template'] = $template;
-        $apiParams['timezone'] = $timezone;
-        $apiParams['trash_batch'] = $trashBatch;
-
+        if ($template !== \Revenexx\Omitted::Value) {
+            $apiParams['template'] = $template;
+        }
+        if ($timezone !== \Revenexx\Omitted::Value) {
+            $apiParams['timezone'] = $timezone;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
         if (!is_null($whileInStock)) {
             $apiParams['while_in_stock'] = $whileInStock;
         }
@@ -2163,52 +2227,52 @@ class Promotions extends Service
      * @param ?mixed $audienceChannels
      * @param ?mixed $audienceRoles
      * @param ?mixed $audienceSegments
-     * @param ?float $budgetDiscount
-     * @param ?int $budgetRedemptions
-     * @param ?string $campaignRef
-     * @param ?string $channelId
+     * @param float|\Revenexx\Omitted|null $budgetDiscount
+     * @param int|\Revenexx\Omitted|null $budgetRedemptions
+     * @param string|\Revenexx\Omitted|null $campaignRef
+     * @param string|\Revenexx\Omitted|null $channelId
      * @param ?string $code
-     * @param ?ConditionMatch $conditionMatch
-     * @param ?string $currency
-     * @param ?string $deletedAt
-     * @param ?string $deletedBy
-     * @param ?string $deletedById
-     * @param ?string $description
-     * @param ?string $endsAt
+     * @param ?PromotionPatchConditionMatch $conditionMatch
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $deletedAt
+     * @param string|\Revenexx\Omitted|null $deletedBy
+     * @param string|\Revenexx\Omitted|null $deletedById
+     * @param string|\Revenexx\Omitted|null $description
+     * @param string|\Revenexx\Omitted|null $endsAt
      * @param ?bool $exclusive
-     * @param ?string $groupId
-     * @param ?string $labelId
+     * @param string|\Revenexx\Omitted|null $groupId
+     * @param string|\Revenexx\Omitted|null $labelId
      * @param ?mixed $labels
-     * @param ?int $limitPerContact
-     * @param ?int $limitPerOrganization
+     * @param int|\Revenexx\Omitted|null $limitPerContact
+     * @param int|\Revenexx\Omitted|null $limitPerOrganization
      * @param ?mixed $metadata
      * @param ?string $name
      * @param ?int $priority
      * @param ?mixed $productIds
      * @param ?mixed $productSkus
      * @param ?mixed $productSync
-     * @param ?string $purgeAt
-     * @param ?string $purgeBlockedReason
-     * @param ?Reach $reach
+     * @param string|\Revenexx\Omitted|null $purgeAt
+     * @param string|\Revenexx\Omitted|null $purgeBlockedReason
+     * @param ?PromotionPatchReach $reach
      * @param ?mixed $recurrenceDays
-     * @param ?string $recurrenceFrom
-     * @param ?RecurrenceKind $recurrenceKind
-     * @param ?string $recurrenceUntil
+     * @param string|\Revenexx\Omitted|null $recurrenceFrom
+     * @param ?PromotionPatchRecurrenceKind $recurrenceKind
+     * @param string|\Revenexx\Omitted|null $recurrenceUntil
      * @param ?mixed $recurrenceWeekdays
-     * @param ?ReturnBehaviour $returnBehaviour
+     * @param PromotionPatchReturnBehaviour|\Revenexx\Omitted|null $returnBehaviour
      * @param ?bool $searchBestCombination
-     * @param ?string $startsAt
-     * @param ?PromotionsCreateStatus $status
+     * @param string|\Revenexx\Omitted|null $startsAt
+     * @param ?PromotionPatchStatus $status
      * @param ?mixed $tags
-     * @param ?string $template
-     * @param ?string $timezone
-     * @param ?string $trashBatch
+     * @param string|\Revenexx\Omitted|null $template
+     * @param string|\Revenexx\Omitted|null $timezone
+     * @param string|\Revenexx\Omitted|null $trashBatch
      * @param ?bool $whileInStock
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsUpdate(string $id, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, ?float $budgetDiscount = null, ?int $budgetRedemptions = null, ?string $campaignRef = null, ?string $channelId = null, ?string $code = null, ?ConditionMatch $conditionMatch = null, ?string $currency = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $description = null, ?string $endsAt = null, ?bool $exclusive = null, ?string $groupId = null, ?string $labelId = null, mixed $labels = null, ?int $limitPerContact = null, ?int $limitPerOrganization = null, mixed $metadata = null, ?string $name = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?Reach $reach = null, mixed $recurrenceDays = null, ?string $recurrenceFrom = null, ?RecurrenceKind $recurrenceKind = null, ?string $recurrenceUntil = null, mixed $recurrenceWeekdays = null, ?ReturnBehaviour $returnBehaviour = null, ?bool $searchBestCombination = null, ?string $startsAt = null, ?PromotionsCreateStatus $status = null, mixed $tags = null, ?string $template = null, ?string $timezone = null, ?string $trashBatch = null, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
+    public function promotionsUpdate(string $id, mixed $audienceChannels = null, mixed $audienceRoles = null, mixed $audienceSegments = null, float|\Revenexx\Omitted|null $budgetDiscount = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $budgetRedemptions = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, ?string $code = null, ?PromotionPatchConditionMatch $conditionMatch = null, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedBy = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $deletedById = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $endsAt = \Revenexx\Omitted::Value, ?bool $exclusive = null, string|\Revenexx\Omitted|null $groupId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $labelId = \Revenexx\Omitted::Value, mixed $labels = null, int|\Revenexx\Omitted|null $limitPerContact = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $limitPerOrganization = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, ?int $priority = null, mixed $productIds = null, mixed $productSkus = null, mixed $productSync = null, string|\Revenexx\Omitted|null $purgeAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $purgeBlockedReason = \Revenexx\Omitted::Value, ?PromotionPatchReach $reach = null, mixed $recurrenceDays = null, string|\Revenexx\Omitted|null $recurrenceFrom = \Revenexx\Omitted::Value, ?PromotionPatchRecurrenceKind $recurrenceKind = null, string|\Revenexx\Omitted|null $recurrenceUntil = \Revenexx\Omitted::Value, mixed $recurrenceWeekdays = null, PromotionPatchReturnBehaviour|\Revenexx\Omitted|null $returnBehaviour = \Revenexx\Omitted::Value, ?bool $searchBestCombination = null, string|\Revenexx\Omitted|null $startsAt = \Revenexx\Omitted::Value, ?PromotionPatchStatus $status = null, mixed $tags = null, string|\Revenexx\Omitted|null $template = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $timezone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $trashBatch = \Revenexx\Omitted::Value, ?bool $whileInStock = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2219,110 +2283,135 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($audienceChannels)) {
             $apiParams['audience_channels'] = $audienceChannels;
         }
-
         if (!is_null($audienceRoles)) {
             $apiParams['audience_roles'] = $audienceRoles;
         }
-
         if (!is_null($audienceSegments)) {
             $apiParams['audience_segments'] = $audienceSegments;
         }
-        $apiParams['budget_discount'] = $budgetDiscount;
-        $apiParams['budget_redemptions'] = $budgetRedemptions;
-        $apiParams['campaign_ref'] = $campaignRef;
-        $apiParams['channel_id'] = $channelId;
-
+        if ($budgetDiscount !== \Revenexx\Omitted::Value) {
+            $apiParams['budget_discount'] = $budgetDiscount;
+        }
+        if ($budgetRedemptions !== \Revenexx\Omitted::Value) {
+            $apiParams['budget_redemptions'] = $budgetRedemptions;
+        }
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
+        if ($channelId !== \Revenexx\Omitted::Value) {
+            $apiParams['channel_id'] = $channelId;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($conditionMatch)) {
             $apiParams['condition_match'] = $conditionMatch;
         }
-        $apiParams['currency'] = $currency;
-        $apiParams['deleted_at'] = $deletedAt;
-        $apiParams['deleted_by'] = $deletedBy;
-        $apiParams['deleted_by_id'] = $deletedById;
-        $apiParams['description'] = $description;
-        $apiParams['ends_at'] = $endsAt;
-
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($deletedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_at'] = $deletedAt;
+        }
+        if ($deletedBy !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by'] = $deletedBy;
+        }
+        if ($deletedById !== \Revenexx\Omitted::Value) {
+            $apiParams['deleted_by_id'] = $deletedById;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($endsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ends_at'] = $endsAt;
+        }
         if (!is_null($exclusive)) {
             $apiParams['exclusive'] = $exclusive;
         }
-        $apiParams['group_id'] = $groupId;
-        $apiParams['label_id'] = $labelId;
-
+        if ($groupId !== \Revenexx\Omitted::Value) {
+            $apiParams['group_id'] = $groupId;
+        }
+        if ($labelId !== \Revenexx\Omitted::Value) {
+            $apiParams['label_id'] = $labelId;
+        }
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-        $apiParams['limit_per_contact'] = $limitPerContact;
-        $apiParams['limit_per_organization'] = $limitPerOrganization;
-
+        if ($limitPerContact !== \Revenexx\Omitted::Value) {
+            $apiParams['limit_per_contact'] = $limitPerContact;
+        }
+        if ($limitPerOrganization !== \Revenexx\Omitted::Value) {
+            $apiParams['limit_per_organization'] = $limitPerOrganization;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($productIds)) {
             $apiParams['product_ids'] = $productIds;
         }
-
         if (!is_null($productSkus)) {
             $apiParams['product_skus'] = $productSkus;
         }
-
         if (!is_null($productSync)) {
             $apiParams['product_sync'] = $productSync;
         }
-        $apiParams['purge_at'] = $purgeAt;
-        $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
-
+        if ($purgeAt !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_at'] = $purgeAt;
+        }
+        if ($purgeBlockedReason !== \Revenexx\Omitted::Value) {
+            $apiParams['purge_blocked_reason'] = $purgeBlockedReason;
+        }
         if (!is_null($reach)) {
             $apiParams['reach'] = $reach;
         }
-
         if (!is_null($recurrenceDays)) {
             $apiParams['recurrence_days'] = $recurrenceDays;
         }
-        $apiParams['recurrence_from'] = $recurrenceFrom;
-
+        if ($recurrenceFrom !== \Revenexx\Omitted::Value) {
+            $apiParams['recurrence_from'] = $recurrenceFrom;
+        }
         if (!is_null($recurrenceKind)) {
             $apiParams['recurrence_kind'] = $recurrenceKind;
         }
-        $apiParams['recurrence_until'] = $recurrenceUntil;
-
+        if ($recurrenceUntil !== \Revenexx\Omitted::Value) {
+            $apiParams['recurrence_until'] = $recurrenceUntil;
+        }
         if (!is_null($recurrenceWeekdays)) {
             $apiParams['recurrence_weekdays'] = $recurrenceWeekdays;
         }
-        $apiParams['return_behaviour'] = $returnBehaviour;
-
+        if ($returnBehaviour !== \Revenexx\Omitted::Value) {
+            $apiParams['return_behaviour'] = $returnBehaviour;
+        }
         if (!is_null($searchBestCombination)) {
             $apiParams['search_best_combination'] = $searchBestCombination;
         }
-        $apiParams['starts_at'] = $startsAt;
-
+        if ($startsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['starts_at'] = $startsAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($tags)) {
             $apiParams['tags'] = $tags;
         }
-        $apiParams['template'] = $template;
-        $apiParams['timezone'] = $timezone;
-        $apiParams['trash_batch'] = $trashBatch;
-
+        if ($template !== \Revenexx\Omitted::Value) {
+            $apiParams['template'] = $template;
+        }
+        if ($timezone !== \Revenexx\Omitted::Value) {
+            $apiParams['timezone'] = $timezone;
+        }
+        if ($trashBatch !== \Revenexx\Omitted::Value) {
+            $apiParams['trash_batch'] = $trashBatch;
+        }
         if (!is_null($whileInStock)) {
             $apiParams['while_in_stock'] = $whileInStock;
         }
@@ -2454,7 +2543,6 @@ class Promotions extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-
         if (!is_null($parts)) {
             $apiParams['parts'] = $parts;
         }
@@ -2489,12 +2577,12 @@ class Promotions extends Service
      * @param string $id
      * @param ?string $at
      * @param ?bool $honourReservations
-     * @param ?When $when
+     * @param ?PromotionEndRequestWhen $when
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsEnd(string $id, ?string $at = null, ?bool $honourReservations = null, ?When $when = null, ?string $idempotencyKey = null): array
+    public function promotionsEnd(string $id, ?string $at = null, ?bool $honourReservations = null, ?PromotionEndRequestWhen $when = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2505,15 +2593,12 @@ class Promotions extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($at)) {
             $apiParams['at'] = $at;
         }
-
         if (!is_null($honourReservations)) {
             $apiParams['honour_reservations'] = $honourReservations;
         }
-
         if (!is_null($when)) {
             $apiParams['when'] = $when;
         }

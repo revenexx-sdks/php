@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\Services\Products;
 use Revenexx\Enums\ProductsProductClassificationsListSource;
-use Revenexx\Enums\CheckState;
+use Revenexx\Enums\ProductsProductClassificationsListCheckState;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -24,7 +24,7 @@ $result = $products->productsProductClassificationsList(
     release: '10.0', // optional
     classCode: 'EC000062', // optional
     source: ProductsProductClassificationsListSource::IMPORT(), // optional
-    checkState: CheckState::VERIFIED(), // optional
+    checkState: ProductsProductClassificationsListCheckState::VERIFIED(), // optional
     completeness: '{}', // optional
     position: 1, // optional
     createdAt: '2026-01-01T12:00:00Z', // optional

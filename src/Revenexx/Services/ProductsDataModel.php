@@ -6,8 +6,8 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\EntityType;
-use Revenexx\Enums\ProductsListKind;
+use Revenexx\Enums\ProductsAttributeSchemaEntityType;
+use Revenexx\Enums\ProductsKind;
 
 class ProductsDataModel extends Service
 {
@@ -130,7 +130,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetFamiliesCreate(string $code, ?bool $active = null, mixed $labels = null, mixed $namingConvention = null, ?string $idempotencyKey = null): array
+    public function productsAssetFamiliesCreate(string $code, ?bool $active = null, mixed $labels = \Revenexx\Omitted::Value, mixed $namingConvention = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -141,13 +141,16 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['labels'] = $labels;
-        $apiParams['naming_convention'] = $namingConvention;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($namingConvention !== \Revenexx\Omitted::Value) {
+            $apiParams['naming_convention'] = $namingConvention;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -294,7 +297,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssetFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = null, mixed $namingConvention = null, ?string $idempotencyKey = null): array
+    public function productsAssetFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = \Revenexx\Omitted::Value, mixed $namingConvention = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -305,16 +308,18 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['naming_convention'] = $namingConvention;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($namingConvention !== \Revenexx\Omitted::Value) {
+            $apiParams['naming_convention'] = $namingConvention;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -456,7 +461,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssociationTypesCreate(string $code, ?bool $active = null, ?bool $isQuantified = null, ?bool $isTwoWay = null, mixed $labels = null, ?string $idempotencyKey = null): array
+    public function productsAssociationTypesCreate(string $code, ?bool $active = null, ?bool $isQuantified = null, ?bool $isTwoWay = null, mixed $labels = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -467,20 +472,19 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-
         if (!is_null($isQuantified)) {
             $apiParams['is_quantified'] = $isQuantified;
         }
-
         if (!is_null($isTwoWay)) {
             $apiParams['is_two_way'] = $isTwoWay;
         }
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -629,7 +633,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAssociationTypesUpdate(string $id, ?bool $active = null, ?string $code = null, ?bool $isQuantified = null, ?bool $isTwoWay = null, mixed $labels = null, ?string $idempotencyKey = null): array
+    public function productsAssociationTypesUpdate(string $id, ?bool $active = null, ?string $code = null, ?bool $isQuantified = null, ?bool $isTwoWay = null, mixed $labels = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -640,23 +644,21 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-
         if (!is_null($isQuantified)) {
             $apiParams['is_quantified'] = $isQuantified;
         }
-
         if (!is_null($isTwoWay)) {
             $apiParams['is_two_way'] = $isTwoWay;
         }
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -696,18 +698,18 @@ class ProductsDataModel extends Service
      *
      * @param ?string $familyId
      * @param ?string $familyCode
-     * @param ?EntityType $entityType
+     * @param ?ProductsAttributeSchemaEntityType $entityType
      * @param ?string $entityRef
      * @param ?string $locale
      * @param ?string $channel
-     * @param ?ProductsListKind $kind
+     * @param ?ProductsKind $kind
      * @param ?string $system
      * @param ?string $classCode
      * @param ?string $release
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeSchema(?string $familyId = null, ?string $familyCode = null, ?EntityType $entityType = null, ?string $entityRef = null, ?string $locale = null, ?string $channel = null, ?ProductsListKind $kind = null, ?string $system = null, ?string $classCode = null, ?string $release = null): array
+    public function productsAttributeSchema(?string $familyId = null, ?string $familyCode = null, ?ProductsAttributeSchemaEntityType $entityType = null, ?string $entityRef = null, ?string $locale = null, ?string $channel = null, ?ProductsKind $kind = null, ?string $system = null, ?string $classCode = null, ?string $release = null): array
     {
         $apiPath = str_replace(
             [],
@@ -940,19 +942,19 @@ class ProductsDataModel extends Service
      *
      * @param string $code
      * @param ?bool $active
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?int $position
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?bool $storefrontVisible
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeGroupsCreate(string $code, ?bool $active = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null, ?string $idempotencyKey = null): array
+    public function productsAttributeGroupsCreate(string $code, ?bool $active = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, ?int $position = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?bool $storefrontVisible = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -963,22 +965,31 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($storefrontVisible)) {
             $apiParams['storefront_visible'] = $storefrontVisible;
         }
@@ -1128,19 +1139,19 @@ class ProductsDataModel extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?int $position
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?bool $storefrontVisible
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null, ?string $idempotencyKey = null): array
+    public function productsAttributeGroupsUpdate(string $id, ?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, ?int $position = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?bool $storefrontVisible = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1151,25 +1162,33 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($storefrontVisible)) {
             $apiParams['storefront_visible'] = $storefrontVisible;
         }
@@ -1334,19 +1353,19 @@ class ProductsDataModel extends Service
      * @param string $attributeId
      * @param string $code
      * @param ?bool $active
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?int $position
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?mixed $swatch
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeOptionsCreate(string $attributeId, string $code, ?bool $active = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, mixed $swatch = null, ?string $idempotencyKey = null): array
+    public function productsAttributeOptionsCreate(string $attributeId, string $code, ?bool $active = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, ?int $position = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, mixed $swatch = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1357,23 +1376,35 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['attribute_id'] = $attributeId;
         $apiParams['code'] = $code;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['swatch'] = $swatch;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($swatch !== \Revenexx\Omitted::Value) {
+            $apiParams['swatch'] = $swatch;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1517,19 +1548,19 @@ class ProductsDataModel extends Service
      * @param ?bool $active
      * @param ?string $attributeId
      * @param ?string $code
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?int $position
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?mixed $swatch
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributeOptionsUpdate(string $id, ?bool $active = null, ?string $attributeId = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, ?int $position = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, mixed $swatch = null, ?string $idempotencyKey = null): array
+    public function productsAttributeOptionsUpdate(string $id, ?bool $active = null, ?string $attributeId = null, ?string $code = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, ?int $position = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, mixed $swatch = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1540,29 +1571,39 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($attributeId)) {
             $apiParams['attribute_id'] = $attributeId;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['swatch'] = $swatch;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($swatch !== \Revenexx\Omitted::Value) {
+            $apiParams['swatch'] = $swatch;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -1773,11 +1814,11 @@ class ProductsDataModel extends Service
      * @param string $type
      * @param ?bool $active
      * @param ?mixed $config
-     * @param ?string $entityRef
+     * @param string|\Revenexx\Omitted|null $entityRef
      * @param ?string $entityType
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $groupId
+     * @param string|\Revenexx\Omitted|null $groupId
      * @param ?bool $isFilterable
      * @param ?bool $isRequired
      * @param ?bool $isUnique
@@ -1787,7 +1828,7 @@ class ProductsDataModel extends Service
      * @param ?int $position
      * @param ?bool $scopable
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?bool $storefrontVisible
      * @param ?bool $usableInGrid
      * @param ?mixed $validation
@@ -1795,7 +1836,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesCreate(string $code, string $type, ?bool $active = null, mixed $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, mixed $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, mixed $labels = null, ?bool $localizable = null, mixed $metadata = null, ?int $position = null, ?bool $scopable = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null, ?bool $usableInGrid = null, mixed $validation = null, ?string $idempotencyKey = null): array
+    public function productsAttributesCreate(string $code, string $type, ?bool $active = null, mixed $config = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $entityRef = \Revenexx\Omitted::Value, ?string $entityType = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $groupId = \Revenexx\Omitted::Value, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, mixed $labels = \Revenexx\Omitted::Value, ?bool $localizable = null, mixed $metadata = \Revenexx\Omitted::Value, ?int $position = null, ?bool $scopable = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?bool $storefrontVisible = null, ?bool $usableInGrid = null, mixed $validation = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -1806,58 +1847,68 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['config'] = $config;
-        $apiParams['entity_ref'] = $entityRef;
-
+        if ($config !== \Revenexx\Omitted::Value) {
+            $apiParams['config'] = $config;
+        }
+        if ($entityRef !== \Revenexx\Omitted::Value) {
+            $apiParams['entity_ref'] = $entityRef;
+        }
         if (!is_null($entityType)) {
             $apiParams['entity_type'] = $entityType;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['group_id'] = $groupId;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($groupId !== \Revenexx\Omitted::Value) {
+            $apiParams['group_id'] = $groupId;
+        }
         if (!is_null($isFilterable)) {
             $apiParams['is_filterable'] = $isFilterable;
         }
-
         if (!is_null($isRequired)) {
             $apiParams['is_required'] = $isRequired;
         }
-
         if (!is_null($isUnique)) {
             $apiParams['is_unique'] = $isUnique;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($localizable)) {
             $apiParams['localizable'] = $localizable;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($scopable)) {
             $apiParams['scopable'] = $scopable;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($storefrontVisible)) {
             $apiParams['storefront_visible'] = $storefrontVisible;
         }
         $apiParams['type'] = $type;
-
         if (!is_null($usableInGrid)) {
             $apiParams['usable_in_grid'] = $usableInGrid;
         }
-        $apiParams['validation'] = $validation;
+        if ($validation !== \Revenexx\Omitted::Value) {
+            $apiParams['validation'] = $validation;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2054,11 +2105,11 @@ class ProductsDataModel extends Service
      * @param ?bool $active
      * @param ?string $code
      * @param ?mixed $config
-     * @param ?string $entityRef
+     * @param string|\Revenexx\Omitted|null $entityRef
      * @param ?string $entityType
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
-     * @param ?string $groupId
+     * @param string|\Revenexx\Omitted|null $groupId
      * @param ?bool $isFilterable
      * @param ?bool $isRequired
      * @param ?bool $isUnique
@@ -2068,7 +2119,7 @@ class ProductsDataModel extends Service
      * @param ?int $position
      * @param ?bool $scopable
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?bool $storefrontVisible
      * @param ?string $type
      * @param ?bool $usableInGrid
@@ -2077,7 +2128,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsAttributesUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $config = null, ?string $entityRef = null, ?string $entityType = null, ?string $externalId = null, mixed $externalRefs = null, ?string $groupId = null, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, mixed $labels = null, ?bool $localizable = null, mixed $metadata = null, ?int $position = null, ?bool $scopable = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?bool $storefrontVisible = null, ?string $type = null, ?bool $usableInGrid = null, mixed $validation = null, ?string $idempotencyKey = null): array
+    public function productsAttributesUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $config = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $entityRef = \Revenexx\Omitted::Value, ?string $entityType = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $groupId = \Revenexx\Omitted::Value, ?bool $isFilterable = null, ?bool $isRequired = null, ?bool $isUnique = null, mixed $labels = \Revenexx\Omitted::Value, ?bool $localizable = null, mixed $metadata = \Revenexx\Omitted::Value, ?int $position = null, ?bool $scopable = null, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?bool $storefrontVisible = null, ?string $type = null, ?bool $usableInGrid = null, mixed $validation = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2088,64 +2139,72 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['config'] = $config;
-        $apiParams['entity_ref'] = $entityRef;
-
+        if ($config !== \Revenexx\Omitted::Value) {
+            $apiParams['config'] = $config;
+        }
+        if ($entityRef !== \Revenexx\Omitted::Value) {
+            $apiParams['entity_ref'] = $entityRef;
+        }
         if (!is_null($entityType)) {
             $apiParams['entity_type'] = $entityType;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['group_id'] = $groupId;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($groupId !== \Revenexx\Omitted::Value) {
+            $apiParams['group_id'] = $groupId;
+        }
         if (!is_null($isFilterable)) {
             $apiParams['is_filterable'] = $isFilterable;
         }
-
         if (!is_null($isRequired)) {
             $apiParams['is_required'] = $isRequired;
         }
-
         if (!is_null($isUnique)) {
             $apiParams['is_unique'] = $isUnique;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($localizable)) {
             $apiParams['localizable'] = $localizable;
         }
-        $apiParams['metadata'] = $metadata;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($scopable)) {
             $apiParams['scopable'] = $scopable;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
         if (!is_null($storefrontVisible)) {
             $apiParams['storefront_visible'] = $storefrontVisible;
         }
-
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
-
         if (!is_null($usableInGrid)) {
             $apiParams['usable_in_grid'] = $usableInGrid;
         }
-        $apiParams['validation'] = $validation;
+        if ($validation !== \Revenexx\Omitted::Value) {
+            $apiParams['validation'] = $validation;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2464,15 +2523,12 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($classCode)) {
             $apiParams['class_code'] = $classCode;
         }
-
         if (!is_null($familyId)) {
             $apiParams['family_id'] = $familyId;
         }
-
         if (!is_null($system)) {
             $apiParams['system'] = $system;
         }
@@ -2690,20 +2746,20 @@ class ProductsDataModel extends Service
      *
      * @param string $code
      * @param ?bool $active
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $highlightAttributes
-     * @param ?string $imageAttribute
-     * @param ?string $labelAttribute
+     * @param string|\Revenexx\Omitted|null $imageAttribute
+     * @param string|\Revenexx\Omitted|null $labelAttribute
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamiliesCreate(string $code, ?bool $active = null, ?string $externalId = null, mixed $externalRefs = null, mixed $highlightAttributes = null, ?string $imageAttribute = null, ?string $labelAttribute = null, mixed $labels = null, mixed $metadata = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function productsFamiliesCreate(string $code, ?bool $active = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, mixed $highlightAttributes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $imageAttribute = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $labelAttribute = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -2714,20 +2770,37 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['highlight_attributes'] = $highlightAttributes;
-        $apiParams['image_attribute'] = $imageAttribute;
-        $apiParams['label_attribute'] = $labelAttribute;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($highlightAttributes !== \Revenexx\Omitted::Value) {
+            $apiParams['highlight_attributes'] = $highlightAttributes;
+        }
+        if ($imageAttribute !== \Revenexx\Omitted::Value) {
+            $apiParams['image_attribute'] = $imageAttribute;
+        }
+        if ($labelAttribute !== \Revenexx\Omitted::Value) {
+            $apiParams['label_attribute'] = $labelAttribute;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2874,20 +2947,20 @@ class ProductsDataModel extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $highlightAttributes
-     * @param ?string $imageAttribute
-     * @param ?string $labelAttribute
+     * @param string|\Revenexx\Omitted|null $imageAttribute
+     * @param string|\Revenexx\Omitted|null $labelAttribute
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, mixed $highlightAttributes = null, ?string $imageAttribute = null, ?string $labelAttribute = null, mixed $labels = null, mixed $metadata = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function productsFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, mixed $highlightAttributes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $imageAttribute = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $labelAttribute = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2898,23 +2971,39 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['highlight_attributes'] = $highlightAttributes;
-        $apiParams['image_attribute'] = $imageAttribute;
-        $apiParams['label_attribute'] = $labelAttribute;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($highlightAttributes !== \Revenexx\Omitted::Value) {
+            $apiParams['highlight_attributes'] = $highlightAttributes;
+        }
+        if ($imageAttribute !== \Revenexx\Omitted::Value) {
+            $apiParams['image_attribute'] = $imageAttribute;
+        }
+        if ($labelAttribute !== \Revenexx\Omitted::Value) {
+            $apiParams['label_attribute'] = $labelAttribute;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -2950,12 +3039,12 @@ class ProductsDataModel extends Service
      * send back, so drive it in a loop until `done` is true.
      *
      * @param string $id
-     * @param ?string $cursor
+     * @param string|\Revenexx\Omitted|null $cursor
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamiliesCompleteness(string $id, ?string $cursor = null, ?string $idempotencyKey = null): array
+    public function productsFamiliesCompleteness(string $id, string|\Revenexx\Omitted|null $cursor = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -2966,7 +3055,9 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cursor'] = $cursor;
+        if ($cursor !== \Revenexx\Omitted::Value) {
+            $apiParams['cursor'] = $cursor;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -3066,7 +3157,6 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($familyAttributes)) {
             $apiParams['family_attributes'] = $familyAttributes;
         }
@@ -3249,7 +3339,7 @@ class ProductsDataModel extends Service
      *
      * @param string $attributeId
      * @param string $familyId
-     * @param ?string $groupId
+     * @param string|\Revenexx\Omitted|null $groupId
      * @param ?bool $isRequired
      * @param ?int $position
      * @param ?mixed $requiredChannels
@@ -3257,7 +3347,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamilyAttributesCreate(string $attributeId, string $familyId, ?string $groupId = null, ?bool $isRequired = null, ?int $position = null, mixed $requiredChannels = null, ?string $idempotencyKey = null): array
+    public function productsFamilyAttributesCreate(string $attributeId, string $familyId, string|\Revenexx\Omitted|null $groupId = \Revenexx\Omitted::Value, ?bool $isRequired = null, ?int $position = null, mixed $requiredChannels = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -3270,16 +3360,18 @@ class ProductsDataModel extends Service
         $apiParams = [];
         $apiParams['attribute_id'] = $attributeId;
         $apiParams['family_id'] = $familyId;
-        $apiParams['group_id'] = $groupId;
-
+        if ($groupId !== \Revenexx\Omitted::Value) {
+            $apiParams['group_id'] = $groupId;
+        }
         if (!is_null($isRequired)) {
             $apiParams['is_required'] = $isRequired;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['required_channels'] = $requiredChannels;
+        if ($requiredChannels !== \Revenexx\Omitted::Value) {
+            $apiParams['required_channels'] = $requiredChannels;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -3422,7 +3514,7 @@ class ProductsDataModel extends Service
      * @param string $id
      * @param ?string $attributeId
      * @param ?string $familyId
-     * @param ?string $groupId
+     * @param string|\Revenexx\Omitted|null $groupId
      * @param ?bool $isRequired
      * @param ?int $position
      * @param ?mixed $requiredChannels
@@ -3430,7 +3522,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamilyAttributesUpdate(string $id, ?string $attributeId = null, ?string $familyId = null, ?string $groupId = null, ?bool $isRequired = null, ?int $position = null, mixed $requiredChannels = null, ?string $idempotencyKey = null): array
+    public function productsFamilyAttributesUpdate(string $id, ?string $attributeId = null, ?string $familyId = null, string|\Revenexx\Omitted|null $groupId = \Revenexx\Omitted::Value, ?bool $isRequired = null, ?int $position = null, mixed $requiredChannels = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -3441,24 +3533,24 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($attributeId)) {
             $apiParams['attribute_id'] = $attributeId;
         }
-
         if (!is_null($familyId)) {
             $apiParams['family_id'] = $familyId;
         }
-        $apiParams['group_id'] = $groupId;
-
+        if ($groupId !== \Revenexx\Omitted::Value) {
+            $apiParams['group_id'] = $groupId;
+        }
         if (!is_null($isRequired)) {
             $apiParams['is_required'] = $isRequired;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['required_channels'] = $requiredChannels;
+        if ($requiredChannels !== \Revenexx\Omitted::Value) {
+            $apiParams['required_channels'] = $requiredChannels;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -3619,17 +3711,17 @@ class ProductsDataModel extends Service
      * @param string $familyId
      * @param ?bool $active
      * @param ?mixed $axes
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamilyVariantsCreate(string $code, string $familyId, ?bool $active = null, mixed $axes = null, ?string $externalId = null, mixed $externalRefs = null, mixed $labels = null, mixed $metadata = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function productsFamilyVariantsCreate(string $code, string $familyId, ?bool $active = null, mixed $axes = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -3640,19 +3732,32 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['axes'] = $axes;
+        if ($axes !== \Revenexx\Omitted::Value) {
+            $apiParams['axes'] = $axes;
+        }
         $apiParams['code'] = $code;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
         $apiParams['family_id'] = $familyId;
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -3799,18 +3904,18 @@ class ProductsDataModel extends Service
      * @param ?bool $active
      * @param ?mixed $axes
      * @param ?string $code
-     * @param ?string $externalId
+     * @param string|\Revenexx\Omitted|null $externalId
      * @param ?mixed $externalRefs
      * @param ?string $familyId
      * @param ?mixed $labels
      * @param ?mixed $metadata
      * @param ?mixed $sourceData
-     * @param ?string $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function productsFamilyVariantsUpdate(string $id, ?bool $active = null, mixed $axes = null, ?string $code = null, ?string $externalId = null, mixed $externalRefs = null, ?string $familyId = null, mixed $labels = null, mixed $metadata = null, mixed $sourceData = null, ?string $sourceSyncedAt = null, ?string $idempotencyKey = null): array
+    public function productsFamilyVariantsUpdate(string $id, ?bool $active = null, mixed $axes = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, mixed $externalRefs = \Revenexx\Omitted::Value, ?string $familyId = null, mixed $labels = \Revenexx\Omitted::Value, mixed $metadata = \Revenexx\Omitted::Value, mixed $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -3821,25 +3926,36 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-        $apiParams['axes'] = $axes;
-
+        if ($axes !== \Revenexx\Omitted::Value) {
+            $apiParams['axes'] = $axes;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
         if (!is_null($familyId)) {
             $apiParams['family_id'] = $familyId;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -3980,7 +4096,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsMeasurementFamiliesCreate(string $code, string $standardUnit, ?bool $active = null, mixed $labels = null, mixed $units = null, ?string $idempotencyKey = null): array
+    public function productsMeasurementFamiliesCreate(string $code, string $standardUnit, ?bool $active = null, mixed $labels = \Revenexx\Omitted::Value, mixed $units = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -3991,14 +4107,17 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['labels'] = $labels;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         $apiParams['standard_unit'] = $standardUnit;
-        $apiParams['units'] = $units;
+        if ($units !== \Revenexx\Omitted::Value) {
+            $apiParams['units'] = $units;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -4144,7 +4263,7 @@ class ProductsDataModel extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function productsMeasurementFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = null, ?string $standardUnit = null, mixed $units = null, ?string $idempotencyKey = null): array
+    public function productsMeasurementFamiliesUpdate(string $id, ?bool $active = null, ?string $code = null, mixed $labels = \Revenexx\Omitted::Value, ?string $standardUnit = null, mixed $units = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -4155,20 +4274,21 @@ class ProductsDataModel extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['labels'] = $labels;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($standardUnit)) {
             $apiParams['standard_unit'] = $standardUnit;
         }
-        $apiParams['units'] = $units;
+        if ($units !== \Revenexx\Omitted::Value) {
+            $apiParams['units'] = $units;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

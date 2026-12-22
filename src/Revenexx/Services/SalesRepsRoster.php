@@ -170,24 +170,24 @@ class SalesRepsRoster extends Service
      * @param string $code
      * @param string $name
      * @param ?bool $active
-     * @param ?string $email
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?array $metadata
-     * @param ?string $phone
-     * @param ?string $platformUserId
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param string|\Revenexx\Omitted|null $platformUserId
      * @param ?array $roles
      * @param ?bool $showsEmail
      * @param ?bool $showsPhone
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $teamCode
-     * @param ?string $territory
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $teamCode
+     * @param string|\Revenexx\Omitted|null $territory
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsCreate(string $code, string $name, ?bool $active = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
+    public function salesRepsCreate(string $code, string $name, ?bool $active = null, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $platformUserId = \Revenexx\Omitted::Value, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $teamCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $territory = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -198,34 +198,50 @@ class SalesRepsRoster extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
         $apiParams['code'] = $code;
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['metadata'] = $metadata;
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['phone'] = $phone;
-        $apiParams['platform_user_id'] = $platformUserId;
-
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
+        if ($platformUserId !== \Revenexx\Omitted::Value) {
+            $apiParams['platform_user_id'] = $platformUserId;
+        }
         if (!is_null($roles)) {
             $apiParams['roles'] = $roles;
         }
-
         if (!is_null($showsEmail)) {
             $apiParams['shows_email'] = $showsEmail;
         }
-
         if (!is_null($showsPhone)) {
             $apiParams['shows_phone'] = $showsPhone;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['team_code'] = $teamCode;
-        $apiParams['territory'] = $territory;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($teamCode !== \Revenexx\Omitted::Value) {
+            $apiParams['team_code'] = $teamCode;
+        }
+        if ($territory !== \Revenexx\Omitted::Value) {
+            $apiParams['territory'] = $territory;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -421,25 +437,25 @@ class SalesRepsRoster extends Service
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
-     * @param ?string $email
-     * @param ?string $externalId
-     * @param ?array $externalRefs
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $email
+     * @param string|\Revenexx\Omitted|null $externalId
+     * @param array|\Revenexx\Omitted|null $externalRefs
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
-     * @param ?string $phone
-     * @param ?string $platformUserId
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param string|\Revenexx\Omitted|null $platformUserId
      * @param ?array $roles
      * @param ?bool $showsEmail
      * @param ?bool $showsPhone
-     * @param ?array $sourceData
-     * @param ?string $sourceSyncedAt
-     * @param ?string $teamCode
-     * @param ?string $territory
+     * @param array|\Revenexx\Omitted|null $sourceData
+     * @param string|\Revenexx\Omitted|null $sourceSyncedAt
+     * @param string|\Revenexx\Omitted|null $teamCode
+     * @param string|\Revenexx\Omitted|null $territory
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsUpdate(string $id, ?bool $active = null, ?string $code = null, ?string $email = null, ?string $externalId = null, ?array $externalRefs = null, ?array $metadata = null, ?string $name = null, ?string $phone = null, ?string $platformUserId = null, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, ?array $sourceData = null, ?string $sourceSyncedAt = null, ?string $teamCode = null, ?string $territory = null, ?string $idempotencyKey = null): array
+    public function salesRepsUpdate(string $id, ?bool $active = null, ?string $code = null, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $platformUserId = \Revenexx\Omitted::Value, ?array $roles = null, ?bool $showsEmail = null, ?bool $showsPhone = null, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $teamCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $territory = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -450,40 +466,54 @@ class SalesRepsRoster extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($active)) {
             $apiParams['active'] = $active;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['email'] = $email;
-        $apiParams['external_id'] = $externalId;
-        $apiParams['external_refs'] = $externalRefs;
-        $apiParams['metadata'] = $metadata;
-
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
+        if ($externalId !== \Revenexx\Omitted::Value) {
+            $apiParams['external_id'] = $externalId;
+        }
+        if ($externalRefs !== \Revenexx\Omitted::Value) {
+            $apiParams['external_refs'] = $externalRefs;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['phone'] = $phone;
-        $apiParams['platform_user_id'] = $platformUserId;
-
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
+        if ($platformUserId !== \Revenexx\Omitted::Value) {
+            $apiParams['platform_user_id'] = $platformUserId;
+        }
         if (!is_null($roles)) {
             $apiParams['roles'] = $roles;
         }
-
         if (!is_null($showsEmail)) {
             $apiParams['shows_email'] = $showsEmail;
         }
-
         if (!is_null($showsPhone)) {
             $apiParams['shows_phone'] = $showsPhone;
         }
-        $apiParams['source_data'] = $sourceData;
-        $apiParams['source_synced_at'] = $sourceSyncedAt;
-        $apiParams['team_code'] = $teamCode;
-        $apiParams['territory'] = $territory;
+        if ($sourceData !== \Revenexx\Omitted::Value) {
+            $apiParams['source_data'] = $sourceData;
+        }
+        if ($sourceSyncedAt !== \Revenexx\Omitted::Value) {
+            $apiParams['source_synced_at'] = $sourceSyncedAt;
+        }
+        if ($teamCode !== \Revenexx\Omitted::Value) {
+            $apiParams['team_code'] = $teamCode;
+        }
+        if ($territory !== \Revenexx\Omitted::Value) {
+            $apiParams['territory'] = $territory;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

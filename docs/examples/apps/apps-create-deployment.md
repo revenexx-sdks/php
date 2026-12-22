@@ -4,7 +4,7 @@
 use Revenexx\Client;
 use Revenexx\InputFile;
 use Revenexx\Services\Apps;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\AppsCreateDeploymentReleaseMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -20,5 +20,5 @@ $result = $apps->appsCreateDeployment(
     code: InputFile::withPath('file.png'),
     commands: '', // optional
     entrypoint: '', // optional
-    releaseMode: ReleaseMode::DEPLOY() // optional
+    releaseMode: AppsCreateDeploymentReleaseMode::DEPLOY() // optional
 );```

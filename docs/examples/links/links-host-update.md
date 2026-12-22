@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Links;
-use Revenexx\Enums\CodeAlphabet;
-use Revenexx\Enums\UnknownPath;
+use Revenexx\Enums\LinksHostSettingsCodeAlphabet;
+use Revenexx\Enums\LinksHostSettingsUnknownPath;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,9 +16,9 @@ $links = new Links($client);
 
 $result = $links->linksHostUpdate(
     host: '',
-    codeAlphabet: CodeAlphabet::PRINTSAFE(), // optional
+    codeAlphabet: LinksHostSettingsCodeAlphabet::PRINTSAFE(), // optional
     codeCaseSensitive: true, // optional
     codeLength: 4, // optional
     rootRedirect: '', // optional
-    unknownPath: UnknownPath::REDIRECTROOT() // optional
+    unknownPath: LinksHostSettingsUnknownPath::REDIRECTROOT() // optional
 );```

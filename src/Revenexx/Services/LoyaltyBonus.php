@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\TurnoverSource;
+use Revenexx\Enums\BonusAgreementPatchTurnoverSource;
 
 class LoyaltyBonus extends Service
 {
@@ -173,20 +173,16 @@ class LoyaltyBonus extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseTurnover)) {
             $apiParams['base_turnover'] = $baseTurnover;
         }
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($documentRef)) {
             $apiParams['document_ref'] = $documentRef;
         }
         $apiParams['organization_id'] = $organizationId;
-
         if (!is_null($period)) {
             $apiParams['period'] = $period;
         }
@@ -253,14 +249,14 @@ class LoyaltyBonus extends Service
      *
      * @param string $id
      * @param ?float $baseTurnover
-     * @param ?string $documentRef
+     * @param string|\Revenexx\Omitted|null $documentRef
      * @param ?mixed $metadata
-     * @param ?TurnoverSource $turnoverSource
+     * @param ?BonusAgreementPatchTurnoverSource $turnoverSource
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyBonusUpdate(string $id, ?float $baseTurnover = null, ?string $documentRef = null, mixed $metadata = null, ?TurnoverSource $turnoverSource = null, ?string $idempotencyKey = null): array
+    public function loyaltyBonusUpdate(string $id, ?float $baseTurnover = null, string|\Revenexx\Omitted|null $documentRef = \Revenexx\Omitted::Value, mixed $metadata = null, ?BonusAgreementPatchTurnoverSource $turnoverSource = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -271,16 +267,15 @@ class LoyaltyBonus extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($baseTurnover)) {
             $apiParams['base_turnover'] = $baseTurnover;
         }
-        $apiParams['document_ref'] = $documentRef;
-
+        if ($documentRef !== \Revenexx\Omitted::Value) {
+            $apiParams['document_ref'] = $documentRef;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($turnoverSource)) {
             $apiParams['turnover_source'] = $turnoverSource;
         }
@@ -325,11 +320,9 @@ class LoyaltyBonus extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($checkedBy)) {
             $apiParams['checked_by'] = $checkedBy;
         }
-
         if (!is_null($receivablesCleared)) {
             $apiParams['receivables_cleared'] = $receivablesCleared;
         }
@@ -447,13 +440,13 @@ class LoyaltyBonus extends Service
      * or nothing (`off`: the payout is recorded outside and the route refuses).
      *
      * @param string $id
-     * @param ?float $paidAmount
+     * @param float|\Revenexx\Omitted|null $paidAmount
      * @param ?string $payoutRef
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function loyaltyBonusPay(string $id, ?float $paidAmount = null, ?string $payoutRef = null, ?string $idempotencyKey = null): array
+    public function loyaltyBonusPay(string $id, float|\Revenexx\Omitted|null $paidAmount = \Revenexx\Omitted::Value, ?string $payoutRef = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -464,8 +457,9 @@ class LoyaltyBonus extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['paid_amount'] = $paidAmount;
-
+        if ($paidAmount !== \Revenexx\Omitted::Value) {
+            $apiParams['paid_amount'] = $paidAmount;
+        }
         if (!is_null($payoutRef)) {
             $apiParams['payout_ref'] = $payoutRef;
         }
@@ -673,11 +667,9 @@ class LoyaltyBonus extends Service
         $apiParams = [];
         $apiParams['agreement_id'] = $agreementId;
         $apiParams['amount'] = $amount;
-
         if (!is_null($at)) {
             $apiParams['at'] = $at;
         }
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }

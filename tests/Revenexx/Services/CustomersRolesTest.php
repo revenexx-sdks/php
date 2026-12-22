@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\RoleUpdateRequestTone;
 
 final class CustomersRolesTest extends TestCase
 {

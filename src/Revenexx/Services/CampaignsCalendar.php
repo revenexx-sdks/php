@@ -6,7 +6,7 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Scope;
+use Revenexx\Enums\CampaignsCalendarReadScope;
 
 class CampaignsCalendar extends Service
 {
@@ -39,11 +39,11 @@ class CampaignsCalendar extends Service
      * @param ?string $status
      * @param ?string $ownerId
      * @param ?string $campaignId
-     * @param ?Scope $scope
+     * @param ?CampaignsCalendarReadScope $scope
      * @throws RevenexxException
      * @return array
      */
-    public function campaignsCalendarRead(?string $from = null, ?string $to = null, ?string $type = null, ?string $market = null, ?string $status = null, ?string $ownerId = null, ?string $campaignId = null, ?Scope $scope = null): array
+    public function campaignsCalendarRead(?string $from = null, ?string $to = null, ?string $type = null, ?string $market = null, ?string $status = null, ?string $ownerId = null, ?string $campaignId = null, ?CampaignsCalendarReadScope $scope = null): array
     {
         $apiPath = str_replace(
             [],

@@ -6,13 +6,13 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\Code;
+use Revenexx\Enums\AvatarsGetBrowserCode;
 use Revenexx\Enums\AvatarsGetCreditCardCode;
 use Revenexx\Enums\AvatarsGetFlagCode;
-use Revenexx\Enums\Theme;
-use Revenexx\Enums\Timezone;
-use Revenexx\Enums\Permissions;
-use Revenexx\Enums\Output;
+use Revenexx\Enums\AvatarsGetScreenshotTheme;
+use Revenexx\Enums\AvatarsGetScreenshotTimezone;
+use Revenexx\Enums\AvatarsGetScreenshotPermissions;
+use Revenexx\Enums\AvatarsGetScreenshotOutput;
 
 class Avatars extends Service
 {
@@ -33,14 +33,14 @@ class Avatars extends Service
      * image at source quality. If dimensions are not specified, the default size
      * of image returned is 100x100px.
      *
-     * @param Code $code
+     * @param AvatarsGetBrowserCode $code
      * @param ?int $width
      * @param ?int $height
      * @param ?int $quality
      * @throws RevenexxException
      * @return string
      */
-    public function avatarsGetBrowser(Code $code, ?int $width = null, ?int $height = null, ?int $quality = null): string
+    public function avatarsGetBrowser(AvatarsGetBrowserCode $code, ?int $width = null, ?int $height = null, ?int $quality = null): string
     {
         $apiPath = str_replace(
             ['{code}'],
@@ -374,11 +374,11 @@ class Avatars extends Service
      * @param ?int $viewportWidth
      * @param ?int $viewportHeight
      * @param ?float $scale
-     * @param ?Theme $theme
+     * @param ?AvatarsGetScreenshotTheme $theme
      * @param ?string $userAgent
      * @param ?bool $fullpage
      * @param ?string $locale
-     * @param ?Timezone $timezone
+     * @param ?AvatarsGetScreenshotTimezone $timezone
      * @param ?float $latitude
      * @param ?float $longitude
      * @param ?float $accuracy
@@ -388,11 +388,11 @@ class Avatars extends Service
      * @param ?int $width
      * @param ?int $height
      * @param ?int $quality
-     * @param ?Output $output
+     * @param ?AvatarsGetScreenshotOutput $output
      * @throws RevenexxException
      * @return string
      */
-    public function avatarsGetScreenshot(string $url, ?array $headers = null, ?int $viewportWidth = null, ?int $viewportHeight = null, ?float $scale = null, ?Theme $theme = null, ?string $userAgent = null, ?bool $fullpage = null, ?string $locale = null, ?Timezone $timezone = null, ?float $latitude = null, ?float $longitude = null, ?float $accuracy = null, ?bool $touch = null, ?array $permissions = null, ?int $sleep = null, ?int $width = null, ?int $height = null, ?int $quality = null, ?Output $output = null): string
+    public function avatarsGetScreenshot(string $url, ?array $headers = null, ?int $viewportWidth = null, ?int $viewportHeight = null, ?float $scale = null, ?AvatarsGetScreenshotTheme $theme = null, ?string $userAgent = null, ?bool $fullpage = null, ?string $locale = null, ?AvatarsGetScreenshotTimezone $timezone = null, ?float $latitude = null, ?float $longitude = null, ?float $accuracy = null, ?bool $touch = null, ?array $permissions = null, ?int $sleep = null, ?int $width = null, ?int $height = null, ?int $quality = null, ?AvatarsGetScreenshotOutput $output = null): string
     {
         $apiPath = str_replace(
             [],

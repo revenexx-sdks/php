@@ -6,8 +6,9 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\QuotesTrailAttachDirection;
-use Revenexx\Enums\Visibility;
+use Revenexx\Enums\AttachRequestDirection;
+use Revenexx\Enums\AttachRequestVisibility;
+use Revenexx\Enums\NoteRequestVisibility;
 
 final class QuotesTrailTest extends TestCase
 {

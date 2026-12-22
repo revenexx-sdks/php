@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CustomersSegments;
-use Revenexx\Enums\RuleMatch;
-use Revenexx\Enums\Target;
+use Revenexx\Enums\SegmentRulePreviewRequestRuleMatch;
+use Revenexx\Enums\SegmentRulePreviewRequestTarget;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,7 +17,7 @@ $customersSegments = new CustomersSegments($client);
 $result = $customersSegments->customersSegmentsRulesPreview(
     segmentId: '',
     conditions: [],
-    ruleMatch: RuleMatch::ALL(), // optional
-    target: Target::ORGANIZATIONS(), // optional
+    ruleMatch: SegmentRulePreviewRequestRuleMatch::ALL(), // optional
+    target: SegmentRulePreviewRequestTarget::ORGANIZATIONS(), // optional
     idempotencyKey: '' // optional
 );```

@@ -6,8 +6,10 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\DataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesListDataType;
 use Revenexx\Enums\ClassificationsCustomFeaturesListOrigin;
+use Revenexx\Enums\ClassificationsCustomFeaturesCreateDataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesUpdateDataType;
 
 class ClassificationsCustomFeatures extends Service
 {
@@ -24,7 +26,7 @@ class ClassificationsCustomFeatures extends Service
      * @param ?string $system
      * @param ?string $classCode
      * @param ?string $code
-     * @param ?DataType $dataType
+     * @param ?ClassificationsCustomFeaturesListDataType $dataType
      * @param ?string $unit
      * @param ?string $unitSymbol
      * @param ?ClassificationsCustomFeaturesListOrigin $origin
@@ -37,7 +39,7 @@ class ClassificationsCustomFeatures extends Service
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsCustomFeaturesList(?string $id = null, ?string $system = null, ?string $classCode = null, ?string $code = null, ?DataType $dataType = null, ?string $unit = null, ?string $unitSymbol = null, ?ClassificationsCustomFeaturesListOrigin $origin = null, ?int $sort = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function classificationsCustomFeaturesList(?string $id = null, ?string $system = null, ?string $classCode = null, ?string $code = null, ?ClassificationsCustomFeaturesListDataType $dataType = null, ?string $unit = null, ?string $unitSymbol = null, ?ClassificationsCustomFeaturesListOrigin $origin = null, ?int $sort = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
     {
         $apiPath = str_replace(
             [],
@@ -126,16 +128,16 @@ class ClassificationsCustomFeatures extends Service
      * @param string $classCode
      * @param string $code
      * @param string $system
-     * @param ?array $allowedValues
-     * @param ?DataType $dataType
+     * @param array|\Revenexx\Omitted|null $allowedValues
+     * @param ?ClassificationsCustomFeaturesCreateDataType $dataType
      * @param ?array $labels
-     * @param ?int $sort
-     * @param ?string $unit
+     * @param int|\Revenexx\Omitted|null $sort
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsCustomFeaturesCreate(string $classCode, string $code, string $system, ?array $allowedValues = null, ?DataType $dataType = null, ?array $labels = null, ?int $sort = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function classificationsCustomFeaturesCreate(string $classCode, string $code, string $system, array|\Revenexx\Omitted|null $allowedValues = \Revenexx\Omitted::Value, ?ClassificationsCustomFeaturesCreateDataType $dataType = null, ?array $labels = null, int|\Revenexx\Omitted|null $sort = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -146,20 +148,24 @@ class ClassificationsCustomFeatures extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['allowed_values'] = $allowedValues;
+        if ($allowedValues !== \Revenexx\Omitted::Value) {
+            $apiParams['allowed_values'] = $allowedValues;
+        }
         $apiParams['class_code'] = $classCode;
         $apiParams['code'] = $code;
-
         if (!is_null($dataType)) {
             $apiParams['data_type'] = $dataType;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-        $apiParams['sort'] = $sort;
+        if ($sort !== \Revenexx\Omitted::Value) {
+            $apiParams['sort'] = $sort;
+        }
         $apiParams['system'] = $system;
-        $apiParams['unit'] = $unit;
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -317,16 +323,16 @@ class ClassificationsCustomFeatures extends Service
      * is refused (`read_only_field`) — an own label renames it.
      *
      * @param string $id
-     * @param ?array $allowedValues
-     * @param ?DataType $dataType
+     * @param array|\Revenexx\Omitted|null $allowedValues
+     * @param ?ClassificationsCustomFeaturesUpdateDataType $dataType
      * @param ?array $labels
-     * @param ?int $sort
-     * @param ?string $unit
+     * @param int|\Revenexx\Omitted|null $sort
+     * @param string|\Revenexx\Omitted|null $unit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function classificationsCustomFeaturesUpdate(string $id, ?array $allowedValues = null, ?DataType $dataType = null, ?array $labels = null, ?int $sort = null, ?string $unit = null, ?string $idempotencyKey = null): array
+    public function classificationsCustomFeaturesUpdate(string $id, array|\Revenexx\Omitted|null $allowedValues = \Revenexx\Omitted::Value, ?ClassificationsCustomFeaturesUpdateDataType $dataType = null, ?array $labels = null, int|\Revenexx\Omitted|null $sort = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $unit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -337,17 +343,21 @@ class ClassificationsCustomFeatures extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['allowed_values'] = $allowedValues;
-
+        if ($allowedValues !== \Revenexx\Omitted::Value) {
+            $apiParams['allowed_values'] = $allowedValues;
+        }
         if (!is_null($dataType)) {
             $apiParams['data_type'] = $dataType;
         }
-
         if (!is_null($labels)) {
             $apiParams['labels'] = $labels;
         }
-        $apiParams['sort'] = $sort;
-        $apiParams['unit'] = $unit;
+        if ($sort !== \Revenexx\Omitted::Value) {
+            $apiParams['sort'] = $sort;
+        }
+        if ($unit !== \Revenexx\Omitted::Value) {
+            $apiParams['unit'] = $unit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

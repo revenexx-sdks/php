@@ -33,7 +33,7 @@ Add a service level
 
 use Revenexx\Client;
 use Revenexx\Services\ShippingValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingServiceLevelCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -58,7 +58,7 @@ $result = $shippingValueLists->shippingServiceLevelsCreate(
         'en' => 'Night courier'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ShippingServiceLevelCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -116,7 +116,7 @@ Rename a service level or move it in the order
 
 use Revenexx\Client;
 use Revenexx\Services\ShippingValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingServiceLevelUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -141,7 +141,7 @@ $result = $shippingValueLists->shippingServiceLevelsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Night courier', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ShippingServiceLevelUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -246,7 +246,7 @@ Add a weight unit
 
 use Revenexx\Client;
 use Revenexx\Services\ShippingValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingWeightUnitCreateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -272,7 +272,7 @@ $result = $shippingValueLists->shippingWeightUnitsCreate(
         'en' => 'Tonne'
     ], // optional
     position: 1, // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ShippingWeightUnitCreateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -330,7 +330,7 @@ Rename a weight unit or correct its factor
 
 use Revenexx\Client;
 use Revenexx\Services\ShippingValueLists;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingWeightUnitUpdateRequestTone;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -356,7 +356,7 @@ $result = $shippingValueLists->shippingWeightUnitsUpdate(
     ], // optional
     position: 1, // optional
     title: 'Tonne', // optional
-    tone: Tone::NEUTRAL(), // optional
+    tone: ShippingWeightUnitUpdateRequestTone::NEUTRAL(), // optional
     idempotencyKey: '' // optional
 );```
 

@@ -103,27 +103,27 @@ class PaymentsMethods extends Service
      *
      * @param string $code
      * @param string $name
-     * @param ?array $countries
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param array|\Revenexx\Omitted|null $countries
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $enabled
      * @param ?float $feeAmount
      * @param ?string $feeCurrency
      * @param ?PaymentFeeType $feeType
      * @param ?PaymentMethodKind $kind
-     * @param ?array $labels
-     * @param ?float $maxOrderValue
-     * @param ?array $metadata
-     * @param ?float $minOrderValue
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param float|\Revenexx\Omitted|null $maxOrderValue
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param float|\Revenexx\Omitted|null $minOrderValue
      * @param ?int $position
-     * @param ?string $provider
-     * @param ?string $providerMethod
-     * @param ?array $segments
+     * @param string|\Revenexx\Omitted|null $provider
+     * @param string|\Revenexx\Omitted|null $providerMethod
+     * @param array|\Revenexx\Omitted|null $segments
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsMethodsCreate(string $code, string $name, ?array $countries = null, ?string $description = null, ?array $descriptions = null, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, ?array $labels = null, ?float $maxOrderValue = null, ?array $metadata = null, ?float $minOrderValue = null, ?int $position = null, ?string $provider = null, ?string $providerMethod = null, ?array $segments = null, ?string $idempotencyKey = null): array
+    public function paymentsMethodsCreate(string $code, string $name, array|\Revenexx\Omitted|null $countries = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $maxOrderValue = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $minOrderValue = \Revenexx\Omitted::Value, ?int $position = null, string|\Revenexx\Omitted|null $provider = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $providerMethod = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $segments = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -135,41 +135,55 @@ class PaymentsMethods extends Service
 
         $apiParams = [];
         $apiParams['code'] = $code;
-        $apiParams['countries'] = $countries;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($countries !== \Revenexx\Omitted::Value) {
+            $apiParams['countries'] = $countries;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($feeAmount)) {
             $apiParams['fee_amount'] = $feeAmount;
         }
-
         if (!is_null($feeCurrency)) {
             $apiParams['fee_currency'] = $feeCurrency;
         }
-
         if (!is_null($feeType)) {
             $apiParams['fee_type'] = $feeType;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['max_order_value'] = $maxOrderValue;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['min_order_value'] = $minOrderValue;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($maxOrderValue !== \Revenexx\Omitted::Value) {
+            $apiParams['max_order_value'] = $maxOrderValue;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($minOrderValue !== \Revenexx\Omitted::Value) {
+            $apiParams['min_order_value'] = $minOrderValue;
+        }
         $apiParams['name'] = $name;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['provider'] = $provider;
-        $apiParams['provider_method'] = $providerMethod;
-        $apiParams['segments'] = $segments;
+        if ($provider !== \Revenexx\Omitted::Value) {
+            $apiParams['provider'] = $provider;
+        }
+        if ($providerMethod !== \Revenexx\Omitted::Value) {
+            $apiParams['provider_method'] = $providerMethod;
+        }
+        if ($segments !== \Revenexx\Omitted::Value) {
+            $apiParams['segments'] = $segments;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -206,14 +220,14 @@ class PaymentsMethods extends Service
      * method without a copy is never written, not even its `updated_at`, so a
      * second run reports 0.
      *
-     * @param ?string $after
-     * @param ?bool $apply
-     * @param ?int $limit
+     * @param string|\Revenexx\Omitted|null $after
+     * @param bool|\Revenexx\Omitted|null $apply
+     * @param int|\Revenexx\Omitted|null $limit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsMethodsCleanup(?string $after = null, ?bool $apply = null, ?int $limit = null, ?string $idempotencyKey = null): array
+    public function paymentsMethodsCleanup(string|\Revenexx\Omitted|null $after = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $apply = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $limit = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -224,9 +238,15 @@ class PaymentsMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['after'] = $after;
-        $apiParams['apply'] = $apply;
-        $apiParams['limit'] = $limit;
+        if ($after !== \Revenexx\Omitted::Value) {
+            $apiParams['after'] = $after;
+        }
+        if ($apply !== \Revenexx\Omitted::Value) {
+            $apiParams['apply'] = $apply;
+        }
+        if ($limit !== \Revenexx\Omitted::Value) {
+            $apiParams['limit'] = $limit;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -338,15 +358,15 @@ class PaymentsMethods extends Service
      * other method stays offered). A context that matches nothing is 200 with an
      * empty `methods` list, never 404.
      *
-     * @param ?float $amount
-     * @param ?string $country
-     * @param ?string $currency
-     * @param ?string $organizationId
+     * @param float|\Revenexx\Omitted|null $amount
+     * @param string|\Revenexx\Omitted|null $country
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsMethodsEligible(?float $amount = null, ?string $country = null, ?string $currency = null, ?string $organizationId = null, ?string $idempotencyKey = null): array
+    public function paymentsMethodsEligible(float|\Revenexx\Omitted|null $amount = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $country = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -357,10 +377,18 @@ class PaymentsMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['amount'] = $amount;
-        $apiParams['country'] = $country;
-        $apiParams['currency'] = $currency;
-        $apiParams['organization_id'] = $organizationId;
+        if ($amount !== \Revenexx\Omitted::Value) {
+            $apiParams['amount'] = $amount;
+        }
+        if ($country !== \Revenexx\Omitted::Value) {
+            $apiParams['country'] = $country;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -504,28 +532,28 @@ class PaymentsMethods extends Service
      *
      * @param string $id
      * @param ?string $code
-     * @param ?array $countries
-     * @param ?string $description
-     * @param ?array $descriptions
+     * @param array|\Revenexx\Omitted|null $countries
+     * @param string|\Revenexx\Omitted|null $description
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?bool $enabled
      * @param ?float $feeAmount
      * @param ?string $feeCurrency
      * @param ?PaymentFeeType $feeType
      * @param ?PaymentMethodKind $kind
-     * @param ?array $labels
-     * @param ?float $maxOrderValue
-     * @param ?array $metadata
-     * @param ?float $minOrderValue
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param float|\Revenexx\Omitted|null $maxOrderValue
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param float|\Revenexx\Omitted|null $minOrderValue
      * @param ?string $name
      * @param ?int $position
-     * @param ?string $provider
-     * @param ?string $providerMethod
-     * @param ?array $segments
+     * @param string|\Revenexx\Omitted|null $provider
+     * @param string|\Revenexx\Omitted|null $providerMethod
+     * @param array|\Revenexx\Omitted|null $segments
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function paymentsMethodsUpdate(string $id, ?string $code = null, ?array $countries = null, ?string $description = null, ?array $descriptions = null, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, ?array $labels = null, ?float $maxOrderValue = null, ?array $metadata = null, ?float $minOrderValue = null, ?string $name = null, ?int $position = null, ?string $provider = null, ?string $providerMethod = null, ?array $segments = null, ?string $idempotencyKey = null): array
+    public function paymentsMethodsUpdate(string $id, ?string $code = null, array|\Revenexx\Omitted|null $countries = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $description = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?bool $enabled = null, ?float $feeAmount = null, ?string $feeCurrency = null, ?PaymentFeeType $feeType = null, ?PaymentMethodKind $kind = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $maxOrderValue = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $minOrderValue = \Revenexx\Omitted::Value, ?string $name = null, ?int $position = null, string|\Revenexx\Omitted|null $provider = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $providerMethod = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $segments = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -536,48 +564,60 @@ class PaymentsMethods extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['countries'] = $countries;
-        $apiParams['description'] = $description;
-        $apiParams['descriptions'] = $descriptions;
-
+        if ($countries !== \Revenexx\Omitted::Value) {
+            $apiParams['countries'] = $countries;
+        }
+        if ($description !== \Revenexx\Omitted::Value) {
+            $apiParams['description'] = $description;
+        }
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($feeAmount)) {
             $apiParams['fee_amount'] = $feeAmount;
         }
-
         if (!is_null($feeCurrency)) {
             $apiParams['fee_currency'] = $feeCurrency;
         }
-
         if (!is_null($feeType)) {
             $apiParams['fee_type'] = $feeType;
         }
-
         if (!is_null($kind)) {
             $apiParams['kind'] = $kind;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['max_order_value'] = $maxOrderValue;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['min_order_value'] = $minOrderValue;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($maxOrderValue !== \Revenexx\Omitted::Value) {
+            $apiParams['max_order_value'] = $maxOrderValue;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($minOrderValue !== \Revenexx\Omitted::Value) {
+            $apiParams['min_order_value'] = $minOrderValue;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-        $apiParams['provider'] = $provider;
-        $apiParams['provider_method'] = $providerMethod;
-        $apiParams['segments'] = $segments;
+        if ($provider !== \Revenexx\Omitted::Value) {
+            $apiParams['provider'] = $provider;
+        }
+        if ($providerMethod !== \Revenexx\Omitted::Value) {
+            $apiParams['provider_method'] = $providerMethod;
+        }
+        if ($segments !== \Revenexx\Omitted::Value) {
+            $apiParams['segments'] = $segments;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

@@ -162,28 +162,22 @@ class LoyaltyPoints extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($contactId)) {
             $apiParams['contact_id'] = $contactId;
         }
-
         if (!is_null($key)) {
             $apiParams['key'] = $key;
         }
-
         if (!is_null($membershipId)) {
             $apiParams['membership_id'] = $membershipId;
         }
-
         if (!is_null($organizationId)) {
             $apiParams['organization_id'] = $organizationId;
         }
         $apiParams['points'] = $points;
-
         if (!is_null($programCode)) {
             $apiParams['program_code'] = $programCode;
         }
-
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;
         }

@@ -171,21 +171,21 @@ class InventoriesLocations extends Service
      *
      * @param string $code
      * @param string $name
-     * @param ?array $address
+     * @param array|\Revenexx\Omitted|null $address
      * @param ?bool $enabled
-     * @param ?array $labels
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?int $priority
      * @param ?LocationType $type
-     * @param ?string $email
-     * @param ?array $openingHours
-     * @param ?string $phone
-     * @param ?bool $xpublic
+     * @param string|\Revenexx\Omitted|null $email
+     * @param array|\Revenexx\Omitted|null $openingHours
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param bool|\Revenexx\Omitted|null $xpublic
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesLocationsCreate(string $code, string $name, ?array $address = null, ?bool $enabled = null, ?array $labels = null, ?array $metadata = null, ?int $priority = null, ?LocationType $type = null, ?string $email = null, ?array $openingHours = null, ?string $phone = null, ?bool $xpublic = null, ?string $idempotencyKey = null): array
+    public function inventoriesLocationsCreate(string $code, string $name, array|\Revenexx\Omitted|null $address = \Revenexx\Omitted::Value, ?bool $enabled = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?int $priority = null, ?LocationType $type = null, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $openingHours = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $xpublic = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -196,24 +196,35 @@ class InventoriesLocations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address'] = $address;
+        if ($address !== \Revenexx\Omitted::Value) {
+            $apiParams['address'] = $address;
+        }
         $apiParams['code'] = $code;
-        $apiParams['email'] = $email;
-
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['opening_hours'] = $openingHours;
-        $apiParams['phone'] = $phone;
-
+        if ($openingHours !== \Revenexx\Omitted::Value) {
+            $apiParams['opening_hours'] = $openingHours;
+        }
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-        $apiParams['public'] = $xpublic;
-
+        if ($xpublic !== \Revenexx\Omitted::Value) {
+            $apiParams['public'] = $xpublic;
+        }
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }
@@ -418,23 +429,23 @@ class InventoriesLocations extends Service
      * answers a second insert.
      *
      * @param string $id
-     * @param ?array $address
+     * @param array|\Revenexx\Omitted|null $address
      * @param ?string $code
      * @param ?bool $enabled
-     * @param ?array $labels
-     * @param ?array $metadata
+     * @param array|\Revenexx\Omitted|null $labels
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
      * @param ?int $priority
      * @param ?LocationType $type
-     * @param ?string $email
-     * @param ?array $openingHours
-     * @param ?string $phone
-     * @param ?bool $xpublic
+     * @param string|\Revenexx\Omitted|null $email
+     * @param array|\Revenexx\Omitted|null $openingHours
+     * @param string|\Revenexx\Omitted|null $phone
+     * @param bool|\Revenexx\Omitted|null $xpublic
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesLocationsUpdate(string $id, ?array $address = null, ?string $code = null, ?bool $enabled = null, ?array $labels = null, ?array $metadata = null, ?string $name = null, ?int $priority = null, ?LocationType $type = null, ?string $email = null, ?array $openingHours = null, ?string $phone = null, ?bool $xpublic = null, ?string $idempotencyKey = null): array
+    public function inventoriesLocationsUpdate(string $id, array|\Revenexx\Omitted|null $address = \Revenexx\Omitted::Value, ?string $code = null, ?bool $enabled = null, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, ?int $priority = null, ?LocationType $type = null, string|\Revenexx\Omitted|null $email = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $openingHours = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $phone = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $xpublic = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -445,30 +456,39 @@ class InventoriesLocations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['address'] = $address;
-
+        if ($address !== \Revenexx\Omitted::Value) {
+            $apiParams['address'] = $address;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['email'] = $email;
-
+        if ($email !== \Revenexx\Omitted::Value) {
+            $apiParams['email'] = $email;
+        }
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-        $apiParams['labels'] = $labels;
-        $apiParams['metadata'] = $metadata;
-
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['opening_hours'] = $openingHours;
-        $apiParams['phone'] = $phone;
-
+        if ($openingHours !== \Revenexx\Omitted::Value) {
+            $apiParams['opening_hours'] = $openingHours;
+        }
+        if ($phone !== \Revenexx\Omitted::Value) {
+            $apiParams['phone'] = $phone;
+        }
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-        $apiParams['public'] = $xpublic;
-
+        if ($xpublic !== \Revenexx\Omitted::Value) {
+            $apiParams['public'] = $xpublic;
+        }
         if (!is_null($type)) {
             $apiParams['type'] = $type;
         }

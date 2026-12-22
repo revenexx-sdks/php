@@ -3,8 +3,8 @@
 
 use Revenexx\Client;
 use Revenexx\Services\ProductsDataModel;
-use Revenexx\Enums\EntityType;
-use Revenexx\Enums\ProductsListKind;
+use Revenexx\Enums\ProductsAttributeSchemaEntityType;
+use Revenexx\Enums\ProductsKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -17,11 +17,11 @@ $productsDataModel = new ProductsDataModel($client);
 $result = $productsDataModel->productsAttributeSchema(
     familyId: '', // optional
     familyCode: '', // optional
-    entityType: EntityType::PRODUCT(), // optional
+    entityType: ProductsAttributeSchemaEntityType::PRODUCT(), // optional
     entityRef: 'brand', // optional
     locale: 'de', // optional
     channel: 'b2b', // optional
-    kind: ProductsListKind::SIMPLE(), // optional
+    kind: ProductsKind::SIMPLE(), // optional
     system: 'ETIM', // optional
     classCode: 'EC000062', // optional
     release: '10.0' // optional

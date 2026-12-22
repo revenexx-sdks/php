@@ -40,7 +40,7 @@ Name the seo feed of a market for a destination
 
 use Revenexx\Client;
 use Revenexx\Services\AdsFeeds;
-use Revenexx\Enums\Destination;
+use Revenexx\Enums\FeedRefWriteDestination;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -51,7 +51,7 @@ $client = (new Client())
 $adsFeeds = new AdsFeeds($client);
 
 $result = $adsFeeds->adsFeedsCreate(
-    destination: Destination::GOOGLEMERCHANTCENTER(),
+    destination: FeedRefWriteDestination::GOOGLEMERCHANTCENTER(),
     market: '',
     active: true, // optional
     feedId: '', // optional
@@ -115,7 +115,7 @@ Change a feed reference
 
 use Revenexx\Client;
 use Revenexx\Services\AdsFeeds;
-use Revenexx\Enums\Destination;
+use Revenexx\Enums\FeedRefPatchDestination;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -128,7 +128,7 @@ $adsFeeds = new AdsFeeds($client);
 $result = $adsFeeds->adsFeedsUpdate(
     id: '',
     active: true, // optional
-    destination: Destination::GOOGLEMERCHANTCENTER(), // optional
+    destination: FeedRefPatchDestination::GOOGLEMERCHANTCENTER(), // optional
     feedId: '', // optional
     feedUrl: '', // optional
     label: '', // optional

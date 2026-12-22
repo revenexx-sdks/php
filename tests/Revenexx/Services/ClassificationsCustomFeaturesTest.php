@@ -6,8 +6,10 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\DataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesListDataType;
 use Revenexx\Enums\ClassificationsCustomFeaturesListOrigin;
+use Revenexx\Enums\ClassificationsCustomFeaturesCreateDataType;
+use Revenexx\Enums\ClassificationsCustomFeaturesUpdateDataType;
 
 final class ClassificationsCustomFeaturesTest extends TestCase
 {

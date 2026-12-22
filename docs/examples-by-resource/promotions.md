@@ -39,7 +39,7 @@ Define a bundle
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\Allocation;
+use Revenexx\Enums\PromotionBundleWriteAllocation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -52,7 +52,7 @@ $promotions = new Promotions($client);
 $result = $promotions->promotionsBundlesCreate(
     name: '',
     promotionId: '',
-    allocation: Allocation::BESTFORBUYER(), // optional
+    allocation: PromotionBundleWriteAllocation::BESTFORBUYER(), // optional
     maxPerCart: 1, // optional
     selectors: null, // optional
     unitsRequired: 1, // optional
@@ -113,7 +113,7 @@ Correct a bundle
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\Allocation;
+use Revenexx\Enums\PromotionBundlePatchAllocation;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -125,7 +125,7 @@ $promotions = new Promotions($client);
 
 $result = $promotions->promotionsBundlesUpdate(
     id: '',
-    allocation: Allocation::BESTFORBUYER(), // optional
+    allocation: PromotionBundlePatchAllocation::BESTFORBUYER(), // optional
     maxPerCart: 1, // optional
     name: '', // optional
     promotionId: '', // optional
@@ -178,8 +178,8 @@ Add a condition
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\PromotionConditionWriteKind;
+use Revenexx\Enums\PromotionConditionWriteMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -196,8 +196,8 @@ $result = $promotions->promotionsConditionsCreate(
     compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: PromotionConditionWriteKind::GROUP(), // optional
+    matchMode: PromotionConditionWriteMatchMode::ALL(), // optional
     negate: true, // optional
     parentId: '', // optional
     position: 1, // optional
@@ -215,8 +215,8 @@ Check one condition without saving it
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\ConditionValidateRequestKind;
+use Revenexx\Enums\ConditionValidateRequestMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -231,8 +231,8 @@ $result = $promotions->promotionsConditionsValidate(
     compareValueTo: null, // optional
     comparison: '', // optional
     depth: 1, // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: ConditionValidateRequestKind::GROUP(), // optional
+    matchMode: ConditionValidateRequestMatchMode::ALL(), // optional
     rightSubject: '', // optional
     subject: '', // optional
     idempotencyKey: '' // optional
@@ -292,8 +292,8 @@ Correct a condition
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\AudiencesRulesCreateKind;
-use Revenexx\Enums\MatchMode;
+use Revenexx\Enums\PromotionConditionPatchKind;
+use Revenexx\Enums\PromotionConditionPatchMatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -310,8 +310,8 @@ $result = $promotions->promotionsConditionsUpdate(
     compareValueTo: null, // optional
     comparison: '', // optional
     factor: 9.99, // optional
-    kind: AudiencesRulesCreateKind::GROUP(), // optional
-    matchMode: MatchMode::ALL(), // optional
+    kind: PromotionConditionPatchKind::GROUP(), // optional
+    matchMode: PromotionConditionPatchMatchMode::ALL(), // optional
     negate: true, // optional
     parentId: '', // optional
     position: 1, // optional
@@ -499,10 +499,10 @@ Add an effect
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsEffectsCreateKind;
-use Revenexx\Enums\TargetScope;
-use Revenexx\Enums\UnitChoice;
-use Revenexx\Enums\ValueType;
+use Revenexx\Enums\PromotionEffectWriteKind;
+use Revenexx\Enums\PromotionEffectWriteTargetScope;
+use Revenexx\Enums\PromotionEffectWriteUnitChoice;
+use Revenexx\Enums\PromotionEffectWriteValueType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -522,17 +522,17 @@ $result = $promotions->promotionsEffectsCreate(
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
     freeItems: null, // optional
-    kind: PromotionsEffectsCreateKind::DISCOUNT(), // optional
+    kind: PromotionEffectWriteKind::DISCOUNT(), // optional
     maxDiscount: 9.99, // optional
     message: null, // optional
     metadata: null, // optional
     position: 1, // optional
     requiresChoice: true, // optional
     spread: true, // optional
-    targetScope: TargetScope::UNITPRICE(), // optional
-    unitChoice: UnitChoice::CHEAPEST(), // optional
+    targetScope: PromotionEffectWriteTargetScope::UNITPRICE(), // optional
+    unitChoice: PromotionEffectWriteUnitChoice::CHEAPEST(), // optional
     unitPosition: 1, // optional
-    valueType: ValueType::PERCENTAGE(), // optional
+    valueType: PromotionEffectWriteValueType::PERCENTAGE(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -590,10 +590,10 @@ Correct an effect
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsEffectsCreateKind;
-use Revenexx\Enums\TargetScope;
-use Revenexx\Enums\UnitChoice;
-use Revenexx\Enums\ValueType;
+use Revenexx\Enums\PromotionEffectPatchKind;
+use Revenexx\Enums\PromotionEffectPatchTargetScope;
+use Revenexx\Enums\PromotionEffectPatchUnitChoice;
+use Revenexx\Enums\PromotionEffectPatchValueType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -613,7 +613,7 @@ $result = $promotions->promotionsEffectsUpdate(
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
     freeItems: null, // optional
-    kind: PromotionsEffectsCreateKind::DISCOUNT(), // optional
+    kind: PromotionEffectPatchKind::DISCOUNT(), // optional
     maxDiscount: 9.99, // optional
     message: null, // optional
     metadata: null, // optional
@@ -621,10 +621,10 @@ $result = $promotions->promotionsEffectsUpdate(
     promotionId: '', // optional
     requiresChoice: true, // optional
     spread: true, // optional
-    targetScope: TargetScope::UNITPRICE(), // optional
-    unitChoice: UnitChoice::CHEAPEST(), // optional
+    targetScope: PromotionEffectPatchTargetScope::UNITPRICE(), // optional
+    unitChoice: PromotionEffectPatchUnitChoice::CHEAPEST(), // optional
     unitPosition: 1, // optional
-    valueType: ValueType::PERCENTAGE(), // optional
+    valueType: PromotionEffectPatchValueType::PERCENTAGE(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -668,7 +668,7 @@ Create a stacking group
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsGroupsCreateMode;
+use Revenexx\Enums\StackingGroupWriteMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -684,7 +684,7 @@ $result = $promotions->promotionsGroupsCreate(
     active: true, // optional
     labels: null, // optional
     metadata: null, // optional
-    mode: PromotionsGroupsCreateMode::STACK(), // optional
+    mode: StackingGroupWriteMode::STACK(), // optional
     parentId: '', // optional
     position: 1, // optional
     idempotencyKey: '' // optional
@@ -744,7 +744,7 @@ Correct a stacking group
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsGroupsCreateMode;
+use Revenexx\Enums\StackingGroupPatchMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -760,7 +760,7 @@ $result = $promotions->promotionsGroupsUpdate(
     code: '', // optional
     labels: null, // optional
     metadata: null, // optional
-    mode: PromotionsGroupsCreateMode::STACK(), // optional
+    mode: StackingGroupPatchMode::STACK(), // optional
     name: '', // optional
     parentId: '', // optional
     position: 1, // optional
@@ -817,11 +817,11 @@ Write a promotion down
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\ConditionMatch;
-use Revenexx\Enums\Reach;
-use Revenexx\Enums\RecurrenceKind;
-use Revenexx\Enums\ReturnBehaviour;
-use Revenexx\Enums\PromotionsCreateStatus;
+use Revenexx\Enums\PromotionWriteConditionMatch;
+use Revenexx\Enums\PromotionWriteReach;
+use Revenexx\Enums\PromotionWriteRecurrenceKind;
+use Revenexx\Enums\PromotionWriteReturnBehaviour;
+use Revenexx\Enums\PromotionWriteStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -841,7 +841,7 @@ $result = $promotions->promotionsCreate(
     campaignRef: '', // optional
     channelId: '', // optional
     code: '', // optional
-    conditionMatch: ConditionMatch::ALL(), // optional
+    conditionMatch: PromotionWriteConditionMatch::ALL(), // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: '', // optional
@@ -861,16 +861,16 @@ $result = $promotions->promotionsCreate(
     productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
-    reach: Reach::AUTOMATIC(), // optional
+    reach: PromotionWriteReach::AUTOMATIC(), // optional
     recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
-    recurrenceKind: RecurrenceKind::NONE(), // optional
+    recurrenceKind: PromotionWriteRecurrenceKind::NONE(), // optional
     recurrenceUntil: '', // optional
     recurrenceWeekdays: null, // optional
-    returnBehaviour: ReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
+    returnBehaviour: PromotionWriteReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: PromotionsCreateStatus::DRAFT(), // optional
+    status: PromotionWriteStatus::DRAFT(), // optional
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
@@ -998,11 +998,11 @@ Correct a promotion
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\ConditionMatch;
-use Revenexx\Enums\Reach;
-use Revenexx\Enums\RecurrenceKind;
-use Revenexx\Enums\ReturnBehaviour;
-use Revenexx\Enums\PromotionsCreateStatus;
+use Revenexx\Enums\PromotionPatchConditionMatch;
+use Revenexx\Enums\PromotionPatchReach;
+use Revenexx\Enums\PromotionPatchRecurrenceKind;
+use Revenexx\Enums\PromotionPatchReturnBehaviour;
+use Revenexx\Enums\PromotionPatchStatus;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1022,7 +1022,7 @@ $result = $promotions->promotionsUpdate(
     campaignRef: '', // optional
     channelId: '', // optional
     code: '', // optional
-    conditionMatch: ConditionMatch::ALL(), // optional
+    conditionMatch: PromotionPatchConditionMatch::ALL(), // optional
     currency: '', // optional
     deletedAt: '2026-01-01T12:00:00Z', // optional
     deletedBy: '', // optional
@@ -1043,16 +1043,16 @@ $result = $promotions->promotionsUpdate(
     productSync: null, // optional
     purgeAt: '2026-01-01T12:00:00Z', // optional
     purgeBlockedReason: '', // optional
-    reach: Reach::AUTOMATIC(), // optional
+    reach: PromotionPatchReach::AUTOMATIC(), // optional
     recurrenceDays: null, // optional
     recurrenceFrom: '', // optional
-    recurrenceKind: RecurrenceKind::NONE(), // optional
+    recurrenceKind: PromotionPatchRecurrenceKind::NONE(), // optional
     recurrenceUntil: '', // optional
     recurrenceWeekdays: null, // optional
-    returnBehaviour: ReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
+    returnBehaviour: PromotionPatchReturnBehaviour::REVERSEPROPORTIONALLY(), // optional
     searchBestCombination: true, // optional
     startsAt: '2026-01-01T12:00:00Z', // optional
-    status: PromotionsCreateStatus::DRAFT(), // optional
+    status: PromotionPatchStatus::DRAFT(), // optional
     tags: null, // optional
     template: '', // optional
     timezone: '', // optional
@@ -1115,7 +1115,7 @@ Copy a promotion as a draft under a new code
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsCopyParts;
+use Revenexx\Enums\PromotionCopyRequestParts;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1128,7 +1128,7 @@ $promotions = new Promotions($client);
 $result = $promotions->promotionsCopy(
     id: '',
     code: '',
-    parts: [PromotionsCopyParts::CONDITIONS()], // optional
+    parts: [PromotionCopyRequestParts::CONDITIONS()], // optional
     idempotencyKey: '' // optional
 );```
 
@@ -1141,7 +1141,7 @@ End a promotion now or at a date
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\When;
+use Revenexx\Enums\PromotionEndRequestWhen;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -1155,7 +1155,7 @@ $result = $promotions->promotionsEnd(
     id: '',
     at: '2026-01-01T12:00:00Z', // optional
     honourReservations: true, // optional
-    when: When::NOW(), // optional
+    when: PromotionEndRequestWhen::NOW(), // optional
     idempotencyKey: '' // optional
 );```
 

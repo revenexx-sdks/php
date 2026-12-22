@@ -262,14 +262,14 @@ class SalesRepsPortal extends Service
      *
      * @param string $organizationId
      * @param string $contactId
-     * @param ?string $reason
+     * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
-     * @param ?string $tour
+     * @param string|\Revenexx\Omitted|null $tour
      * @param ?bool $tourCounts
      * @throws RevenexxException
      * @return array
      */
-    public function salesRepsMyCustomersContactsAct(string $organizationId, string $contactId, ?string $reason = null, ?string $idempotencyKey = null, ?string $tour = null, ?bool $tourCounts = null): array
+    public function salesRepsMyCustomersContactsAct(string $organizationId, string $contactId, string|\Revenexx\Omitted|null $reason = \Revenexx\Omitted::Value, ?string $idempotencyKey = null, string|\Revenexx\Omitted|null $tour = \Revenexx\Omitted::Value, ?bool $tourCounts = null): array
     {
         $apiPath = str_replace(
             ['{organization_id}', '{contact_id}'],
@@ -280,9 +280,12 @@ class SalesRepsPortal extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['reason'] = $reason;
-        $apiParams['tour'] = $tour;
-
+        if ($reason !== \Revenexx\Omitted::Value) {
+            $apiParams['reason'] = $reason;
+        }
+        if ($tour !== \Revenexx\Omitted::Value) {
+            $apiParams['tour'] = $tour;
+        }
         if (!is_null($tourCounts)) {
             $apiParams['tour_counts'] = $tourCounts;
         }
@@ -465,11 +468,9 @@ class SalesRepsPortal extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($showsEmail)) {
             $apiParams['shows_email'] = $showsEmail;
         }
-
         if (!is_null($showsPhone)) {
             $apiParams['shows_phone'] = $showsPhone;
         }

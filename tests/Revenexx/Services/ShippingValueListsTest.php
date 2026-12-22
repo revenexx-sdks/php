@@ -6,8 +6,11 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Tone;
+use Revenexx\Enums\ShippingServiceLevelCreateRequestTone;
+use Revenexx\Enums\ShippingServiceLevelUpdateRequestTone;
 use Revenexx\Enums\ShippingVocabulariesGetName;
+use Revenexx\Enums\ShippingWeightUnitCreateRequestTone;
+use Revenexx\Enums\ShippingWeightUnitUpdateRequestTone;
 
 final class ShippingValueListsTest extends TestCase
 {

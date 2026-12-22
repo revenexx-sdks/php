@@ -6,8 +6,10 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Event;
-use Revenexx\Enums\ValueSource;
+use Revenexx\Enums\ConversionRuleWriteEvent;
+use Revenexx\Enums\ConversionRuleWriteValueSource;
+use Revenexx\Enums\ConversionRulePatchEvent;
+use Revenexx\Enums\ConversionRulePatchValueSource;
 
 final class AdsRulesTest extends TestCase
 {
@@ -50,7 +52,7 @@ final class AdsRulesTest extends TestCase
 
         $response = $this->adsRules->adsRulesCreate(
             "",
-            Event::ORDERPLACED(),
+            ConversionRuleWriteEvent::ORDERPLACED(),
             ""
         );
 

@@ -6,8 +6,8 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Origin;
-use Revenexx\Enums\QuotesCopyParts;
+use Revenexx\Enums\QuotesListOrigin;
+use Revenexx\Enums\CopyQuoteRequestParts;
 use Revenexx\Enums\Audience;
 use Revenexx\Enums\QuotesVocabularyName;
 

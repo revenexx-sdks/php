@@ -7,9 +7,10 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\Trashed;
-use Revenexx\Enums\Locale;
-use Revenexx\Enums\Locales;
-use Revenexx\Enums\Channels;
+use Revenexx\Enums\MarketingConsentsConsentTextsSuggestionLocale;
+use Revenexx\Enums\SetupConsentTextsRequestLocales;
+use Revenexx\Enums\SubscriptionTypeCreateRequestChannels;
+use Revenexx\Enums\SubscriptionTypeUpdateRequestChannels;
 use Revenexx\Enums\MarketingConsentsVocabulariesGetName;
 
 class MarketingConsentsTypes extends Service
@@ -188,11 +189,11 @@ class MarketingConsentsTypes extends Service
      * have it checked legally before use": the wording is a starting point to
      * edit and have checked, never legal advice.
      *
-     * @param ?Locale $locale
+     * @param ?MarketingConsentsConsentTextsSuggestionLocale $locale
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsConsentTextsSuggestion(?Locale $locale = null): array
+    public function marketingConsentsConsentTextsSuggestion(?MarketingConsentsConsentTextsSuggestionLocale $locale = null): array
     {
         $apiPath = str_replace(
             [],
@@ -547,11 +548,9 @@ class MarketingConsentsTypes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($locales)) {
             $apiParams['locales'] = $locales;
         }
-
         if (!is_null($subscriptionTypeId)) {
             $apiParams['subscription_type_id'] = $subscriptionTypeId;
         }
@@ -701,15 +700,15 @@ class MarketingConsentsTypes extends Service
      * @param ?array $labels
      * @param ?bool $allowsExistingCustomer
      * @param ?array $channels
-     * @param ?array $descriptions
+     * @param array|\Revenexx\Omitted|null $descriptions
      * @param ?int $position
      * @param ?bool $requiresDoi
-     * @param ?array $similarGoodsNote
+     * @param array|\Revenexx\Omitted|null $similarGoodsNote
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsSubscriptionTypesCreate(string $code, ?array $labels, ?bool $allowsExistingCustomer = null, ?array $channels = null, ?array $descriptions = null, ?int $position = null, ?bool $requiresDoi = null, ?array $similarGoodsNote = null, ?string $idempotencyKey = null): array
+    public function marketingConsentsSubscriptionTypesCreate(string $code, ?array $labels, ?bool $allowsExistingCustomer = null, ?array $channels = null, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, ?int $position = null, ?bool $requiresDoi = null, array|\Revenexx\Omitted|null $similarGoodsNote = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -720,26 +719,26 @@ class MarketingConsentsTypes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($allowsExistingCustomer)) {
             $apiParams['allows_existing_customer'] = $allowsExistingCustomer;
         }
-
         if (!is_null($channels)) {
             $apiParams['channels'] = $channels;
         }
         $apiParams['code'] = $code;
-        $apiParams['descriptions'] = $descriptions;
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
         $apiParams['labels'] = $labels;
-
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($requiresDoi)) {
             $apiParams['requires_doi'] = $requiresDoi;
         }
-        $apiParams['similar_goods_note'] = $similarGoodsNote;
+        if ($similarGoodsNote !== \Revenexx\Omitted::Value) {
+            $apiParams['similar_goods_note'] = $similarGoodsNote;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -939,16 +938,16 @@ class MarketingConsentsTypes extends Service
      * @param ?bool $allowsExistingCustomer
      * @param ?array $channels
      * @param ?string $code
-     * @param ?array $descriptions
-     * @param ?array $labels
+     * @param array|\Revenexx\Omitted|null $descriptions
+     * @param array|\Revenexx\Omitted|null $labels
      * @param ?int $position
      * @param ?bool $requiresDoi
-     * @param ?array $similarGoodsNote
+     * @param array|\Revenexx\Omitted|null $similarGoodsNote
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsSubscriptionTypesUpdate(string $id, ?bool $allowsExistingCustomer = null, ?array $channels = null, ?string $code = null, ?array $descriptions = null, ?array $labels = null, ?int $position = null, ?bool $requiresDoi = null, ?array $similarGoodsNote = null, ?string $idempotencyKey = null): array
+    public function marketingConsentsSubscriptionTypesUpdate(string $id, ?bool $allowsExistingCustomer = null, ?array $channels = null, ?string $code = null, array|\Revenexx\Omitted|null $descriptions = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $labels = \Revenexx\Omitted::Value, ?int $position = null, ?bool $requiresDoi = null, array|\Revenexx\Omitted|null $similarGoodsNote = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -959,29 +958,30 @@ class MarketingConsentsTypes extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($allowsExistingCustomer)) {
             $apiParams['allows_existing_customer'] = $allowsExistingCustomer;
         }
-
         if (!is_null($channels)) {
             $apiParams['channels'] = $channels;
         }
-
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['descriptions'] = $descriptions;
-        $apiParams['labels'] = $labels;
-
+        if ($descriptions !== \Revenexx\Omitted::Value) {
+            $apiParams['descriptions'] = $descriptions;
+        }
+        if ($labels !== \Revenexx\Omitted::Value) {
+            $apiParams['labels'] = $labels;
+        }
         if (!is_null($position)) {
             $apiParams['position'] = $position;
         }
-
         if (!is_null($requiresDoi)) {
             $apiParams['requires_doi'] = $requiresDoi;
         }
-        $apiParams['similar_goods_note'] = $similarGoodsNote;
+        if ($similarGoodsNote !== \Revenexx\Omitted::Value) {
+            $apiParams['similar_goods_note'] = $similarGoodsNote;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

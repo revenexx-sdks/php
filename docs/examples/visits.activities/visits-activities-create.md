@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\VisitsActivities;
-use Revenexx\Enums\VisitsActivitiesListKind;
+use Revenexx\Enums\ActivityCreateKind;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -14,7 +14,7 @@ $client = (new Client())
 $visitsActivities = new VisitsActivities($client);
 
 $result = $visitsActivities->visitsActivitiesCreate(
-    kind: VisitsActivitiesListKind::NOTE(),
+    kind: ActivityCreateKind::NOTE(),
     organizationId: '',
     text: '',
     clientId: '', // optional

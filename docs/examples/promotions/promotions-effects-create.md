@@ -3,10 +3,10 @@
 
 use Revenexx\Client;
 use Revenexx\Services\Promotions;
-use Revenexx\Enums\PromotionsEffectsCreateKind;
-use Revenexx\Enums\TargetScope;
-use Revenexx\Enums\UnitChoice;
-use Revenexx\Enums\ValueType;
+use Revenexx\Enums\PromotionEffectWriteKind;
+use Revenexx\Enums\PromotionEffectWriteTargetScope;
+use Revenexx\Enums\PromotionEffectWriteUnitChoice;
+use Revenexx\Enums\PromotionEffectWriteValueType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -26,16 +26,16 @@ $result = $promotions->promotionsEffectsCreate(
     customTypeId: '', // optional
     freeItemQuantity: 1, // optional
     freeItems: null, // optional
-    kind: PromotionsEffectsCreateKind::DISCOUNT(), // optional
+    kind: PromotionEffectWriteKind::DISCOUNT(), // optional
     maxDiscount: 9.99, // optional
     message: null, // optional
     metadata: null, // optional
     position: 1, // optional
     requiresChoice: true, // optional
     spread: true, // optional
-    targetScope: TargetScope::UNITPRICE(), // optional
-    unitChoice: UnitChoice::CHEAPEST(), // optional
+    targetScope: PromotionEffectWriteTargetScope::UNITPRICE(), // optional
+    unitChoice: PromotionEffectWriteUnitChoice::CHEAPEST(), // optional
     unitPosition: 1, // optional
-    valueType: ValueType::PERCENTAGE(), // optional
+    valueType: PromotionEffectWriteValueType::PERCENTAGE(), // optional
     idempotencyKey: '' // optional
 );```

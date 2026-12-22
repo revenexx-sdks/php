@@ -33,7 +33,7 @@ Create Cube
 
 use Revenexx\Client;
 use Revenexx\Services\Cubes;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\CubesCreateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -53,7 +53,7 @@ $result = $cubes->cubesCreate(
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: CubesCreateVcsTriggerMode::PUSH() // optional
 );```
 
 ## cubes-delete
@@ -109,7 +109,7 @@ Update Cube
 
 use Revenexx\Client;
 use Revenexx\Services\Cubes;
-use Revenexx\Enums\VcsTriggerMode;
+use Revenexx\Enums\CubesUpdateVcsTriggerMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -129,7 +129,7 @@ $result = $cubes->cubesUpdate(
     providerRepositoryId: '', // optional
     providerRootDirectory: '', // optional
     providerSilentMode: true, // optional
-    vcsTriggerMode: VcsTriggerMode::PUSH() // optional
+    vcsTriggerMode: CubesUpdateVcsTriggerMode::PUSH() // optional
 );```
 
 ## cubes-list-deployments
@@ -167,7 +167,7 @@ Create deployment
 use Revenexx\Client;
 use Revenexx\InputFile;
 use Revenexx\Services\Cubes;
-use Revenexx\Enums\ReleaseMode;
+use Revenexx\Enums\CubesCreateDeploymentReleaseMode;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -181,7 +181,7 @@ $result = $cubes->cubesCreateDeployment(
     cubeId: '',
     code: InputFile::withPath('file.png'),
     activate: true, // optional
-    releaseMode: ReleaseMode::DEPLOY() // optional
+    releaseMode: CubesCreateDeploymentReleaseMode::DEPLOY() // optional
 );```
 
 ## cubes-create-vcs-deployment

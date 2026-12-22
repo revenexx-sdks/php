@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Model;
+use Revenexx\Enums\AdsSpendRoasModel;
 use Revenexx\Enums\Lang;
 
 final class AdsSpendTest extends TestCase

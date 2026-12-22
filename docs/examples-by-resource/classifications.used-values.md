@@ -9,7 +9,7 @@ List the codes this tenant uses, with their labels
 
 use Revenexx\Client;
 use Revenexx\Services\ClassificationsUsedValues;
-use Revenexx\Enums\ClassificationsSystemsOptionsKind;
+use Revenexx\Enums\ClassificationsUsedValuesListKind;
 use Revenexx\Enums\ClassificationsUsedValuesListOrigin;
 
 $client = (new Client())
@@ -23,7 +23,7 @@ $classificationsUsedValues = new ClassificationsUsedValues($client);
 $result = $classificationsUsedValues->classificationsUsedValuesList(
     id: '', // optional
     system: '', // optional
-    kind: ClassificationsSystemsOptionsKind::CLASS_(), // optional
+    kind: ClassificationsUsedValuesListKind::CLASS_(), // optional
     code: '', // optional
     origin: ClassificationsUsedValuesListOrigin::STANDARD(), // optional
     dataType: '', // optional

@@ -8,7 +8,7 @@ use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\FormStatus;
 use Revenexx\Enums\FormSubmissionStatus;
-use Revenexx\Enums\FormsSubmissionsPruneStatus;
+use Revenexx\Enums\FormSubmissionPruneRequestStatus;
 use Revenexx\Enums\Lang;
 use Revenexx\Enums\FormsVocabulariesGetName;
 
@@ -146,18 +146,18 @@ class Forms extends Service
      * count and the limit.
      *
      * @param string $name
-     * @param ?string $campaignRef
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?array $definition
-     * @param ?string $leadStage
-     * @param ?array $metadata
-     * @param ?array $settings
+     * @param string|\Revenexx\Omitted|null $leadStage
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param array|\Revenexx\Omitted|null $settings
      * @param ?string $slug
      * @param ?FormStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function formsCreate(string $name, ?string $campaignRef = null, ?array $definition = null, ?string $leadStage = null, ?array $metadata = null, ?array $settings = null, ?string $slug = null, ?FormStatus $status = null, ?string $idempotencyKey = null): array
+    public function formsCreate(string $name, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?array $definition = null, string|\Revenexx\Omitted|null $leadStage = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $settings = \Revenexx\Omitted::Value, ?string $slug = null, ?FormStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -168,20 +168,25 @@ class Forms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($definition)) {
             $apiParams['definition'] = $definition;
         }
-        $apiParams['lead_stage'] = $leadStage;
-        $apiParams['metadata'] = $metadata;
+        if ($leadStage !== \Revenexx\Omitted::Value) {
+            $apiParams['lead_stage'] = $leadStage;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         $apiParams['name'] = $name;
-        $apiParams['settings'] = $settings;
-
+        if ($settings !== \Revenexx\Omitted::Value) {
+            $apiParams['settings'] = $settings;
+        }
         if (!is_null($slug)) {
             $apiParams['slug'] = $slug;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -468,20 +473,20 @@ class Forms extends Service
      *
      * @param array $data
      * @param string $formId
-     * @param ?array $attribution
-     * @param ?string $campaignRef
-     * @param ?string $ip
-     * @param ?string $locale
-     * @param ?array $metadata
-     * @param ?string $pageUrl
-     * @param ?string $previewToken
-     * @param ?string $source
-     * @param ?string $userAgent
+     * @param array|\Revenexx\Omitted|null $attribution
+     * @param string|\Revenexx\Omitted|null $campaignRef
+     * @param string|\Revenexx\Omitted|null $ip
+     * @param string|\Revenexx\Omitted|null $locale
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $pageUrl
+     * @param string|\Revenexx\Omitted|null $previewToken
+     * @param string|\Revenexx\Omitted|null $source
+     * @param string|\Revenexx\Omitted|null $userAgent
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function formsSubmissionsCreate(array $data, string $formId, ?array $attribution = null, ?string $campaignRef = null, ?string $ip = null, ?string $locale = null, ?array $metadata = null, ?string $pageUrl = null, ?string $previewToken = null, ?string $source = null, ?string $userAgent = null, ?string $idempotencyKey = null): array
+    public function formsSubmissionsCreate(array $data, string $formId, array|\Revenexx\Omitted|null $attribution = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $ip = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $locale = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $pageUrl = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $previewToken = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $source = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $userAgent = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -492,17 +497,35 @@ class Forms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['attribution'] = $attribution;
-        $apiParams['campaign_ref'] = $campaignRef;
+        if ($attribution !== \Revenexx\Omitted::Value) {
+            $apiParams['attribution'] = $attribution;
+        }
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         $apiParams['data'] = $data;
         $apiParams['form_id'] = $formId;
-        $apiParams['ip'] = $ip;
-        $apiParams['locale'] = $locale;
-        $apiParams['metadata'] = $metadata;
-        $apiParams['page_url'] = $pageUrl;
-        $apiParams['preview_token'] = $previewToken;
-        $apiParams['source'] = $source;
-        $apiParams['user_agent'] = $userAgent;
+        if ($ip !== \Revenexx\Omitted::Value) {
+            $apiParams['ip'] = $ip;
+        }
+        if ($locale !== \Revenexx\Omitted::Value) {
+            $apiParams['locale'] = $locale;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($pageUrl !== \Revenexx\Omitted::Value) {
+            $apiParams['page_url'] = $pageUrl;
+        }
+        if ($previewToken !== \Revenexx\Omitted::Value) {
+            $apiParams['preview_token'] = $previewToken;
+        }
+        if ($source !== \Revenexx\Omitted::Value) {
+            $apiParams['source'] = $source;
+        }
+        if ($userAgent !== \Revenexx\Omitted::Value) {
+            $apiParams['user_agent'] = $userAgent;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -560,16 +583,16 @@ class Forms extends Service
      * number of days within its bounds (4.0.0), the answer is 503 and nothing is
      * deleted.
      *
-     * @param ?bool $dryRun
-     * @param ?string $formSlug
-     * @param ?bool $isPreview
-     * @param ?int $olderThanDays
-     * @param ?FormsSubmissionsPruneStatus $status
+     * @param bool|\Revenexx\Omitted|null $dryRun
+     * @param string|\Revenexx\Omitted|null $formSlug
+     * @param bool|\Revenexx\Omitted|null $isPreview
+     * @param int|\Revenexx\Omitted|null $olderThanDays
+     * @param FormSubmissionPruneRequestStatus|\Revenexx\Omitted|null $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function formsSubmissionsPrune(?bool $dryRun = null, ?string $formSlug = null, ?bool $isPreview = null, ?int $olderThanDays = null, ?FormsSubmissionsPruneStatus $status = null, ?string $idempotencyKey = null): array
+    public function formsSubmissionsPrune(bool|\Revenexx\Omitted|null $dryRun = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $formSlug = \Revenexx\Omitted::Value, bool|\Revenexx\Omitted|null $isPreview = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $olderThanDays = \Revenexx\Omitted::Value, FormSubmissionPruneRequestStatus|\Revenexx\Omitted|null $status = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -580,11 +603,21 @@ class Forms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['dry_run'] = $dryRun;
-        $apiParams['form_slug'] = $formSlug;
-        $apiParams['is_preview'] = $isPreview;
-        $apiParams['older_than_days'] = $olderThanDays;
-        $apiParams['status'] = $status;
+        if ($dryRun !== \Revenexx\Omitted::Value) {
+            $apiParams['dry_run'] = $dryRun;
+        }
+        if ($formSlug !== \Revenexx\Omitted::Value) {
+            $apiParams['form_slug'] = $formSlug;
+        }
+        if ($isPreview !== \Revenexx\Omitted::Value) {
+            $apiParams['is_preview'] = $isPreview;
+        }
+        if ($olderThanDays !== \Revenexx\Omitted::Value) {
+            $apiParams['older_than_days'] = $olderThanDays;
+        }
+        if ($status !== \Revenexx\Omitted::Value) {
+            $apiParams['status'] = $status;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -741,14 +774,14 @@ class Forms extends Service
      * @param ?array $data
      * @param ?string $formId
      * @param ?string $formSlug
-     * @param ?array $metadata
-     * @param ?string $source
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $source
      * @param ?FormSubmissionStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function formsSubmissionsUpdate(string $id, ?array $data = null, ?string $formId = null, ?string $formSlug = null, ?array $metadata = null, ?string $source = null, ?FormSubmissionStatus $status = null, ?string $idempotencyKey = null): array
+    public function formsSubmissionsUpdate(string $id, ?array $data = null, ?string $formId = null, ?string $formSlug = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $source = \Revenexx\Omitted::Value, ?FormSubmissionStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -759,21 +792,21 @@ class Forms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($data)) {
             $apiParams['data'] = $data;
         }
-
         if (!is_null($formId)) {
             $apiParams['form_id'] = $formId;
         }
-
         if (!is_null($formSlug)) {
             $apiParams['form_slug'] = $formSlug;
         }
-        $apiParams['metadata'] = $metadata;
-        $apiParams['source'] = $source;
-
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($source !== \Revenexx\Omitted::Value) {
+            $apiParams['source'] = $source;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -1110,19 +1143,19 @@ class Forms extends Service
      * what that copy is for.
      *
      * @param string $id
-     * @param ?string $campaignRef
+     * @param string|\Revenexx\Omitted|null $campaignRef
      * @param ?array $definition
-     * @param ?string $leadStage
-     * @param ?array $metadata
+     * @param string|\Revenexx\Omitted|null $leadStage
+     * @param array|\Revenexx\Omitted|null $metadata
      * @param ?string $name
-     * @param ?array $settings
+     * @param array|\Revenexx\Omitted|null $settings
      * @param ?string $slug
      * @param ?FormStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function formsUpdate(string $id, ?string $campaignRef = null, ?array $definition = null, ?string $leadStage = null, ?array $metadata = null, ?string $name = null, ?array $settings = null, ?string $slug = null, ?FormStatus $status = null, ?string $idempotencyKey = null): array
+    public function formsUpdate(string $id, string|\Revenexx\Omitted|null $campaignRef = \Revenexx\Omitted::Value, ?array $definition = null, string|\Revenexx\Omitted|null $leadStage = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, ?string $name = null, array|\Revenexx\Omitted|null $settings = \Revenexx\Omitted::Value, ?string $slug = null, ?FormStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1133,23 +1166,27 @@ class Forms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['campaign_ref'] = $campaignRef;
-
+        if ($campaignRef !== \Revenexx\Omitted::Value) {
+            $apiParams['campaign_ref'] = $campaignRef;
+        }
         if (!is_null($definition)) {
             $apiParams['definition'] = $definition;
         }
-        $apiParams['lead_stage'] = $leadStage;
-        $apiParams['metadata'] = $metadata;
-
+        if ($leadStage !== \Revenexx\Omitted::Value) {
+            $apiParams['lead_stage'] = $leadStage;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['settings'] = $settings;
-
+        if ($settings !== \Revenexx\Omitted::Value) {
+            $apiParams['settings'] = $settings;
+        }
         if (!is_null($slug)) {
             $apiParams['slug'] = $slug;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -1348,12 +1385,12 @@ class Forms extends Service
      * revokes one.
      *
      * @param string $id
-     * @param ?int $ttlHours
+     * @param int|\Revenexx\Omitted|null $ttlHours
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function formsPreviewGrant(string $id, ?int $ttlHours = null, ?string $idempotencyKey = null): array
+    public function formsPreviewGrant(string $id, int|\Revenexx\Omitted|null $ttlHours = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1364,7 +1401,9 @@ class Forms extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['ttl_hours'] = $ttlHours;
+        if ($ttlHours !== \Revenexx\Omitted::Value) {
+            $apiParams['ttl_hours'] = $ttlHours;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

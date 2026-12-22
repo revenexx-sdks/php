@@ -6,7 +6,7 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Variant;
+use Revenexx\Enums\PaymentsLogosGetVariant;
 use Revenexx\Enums\PaymentCheckoutMode;
 
 final class PaymentsProvidersTest extends TestCase

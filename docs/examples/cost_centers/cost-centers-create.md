@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\CostCenters;
-use Revenexx\Enums\BudgetType;
+use Revenexx\Enums\CostCenterCreateRequestBudgetType;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -19,7 +19,7 @@ $result = $costCenters->costCentersCreate(
     organizationId: '',
     accountableContactId: '', // optional
     active: true, // optional
-    budgetType: BudgetType::MONETARY(), // optional
+    budgetType: CostCenterCreateRequestBudgetType::MONETARY(), // optional
     currency: '', // optional
     externalId: 'KOSTENSTELLE-4711', // optional
     externalRefs: [

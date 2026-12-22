@@ -327,18 +327,18 @@ class InventoriesReservations extends Service
      * the reference.
      *
      * @param string $orderRef
-     * @param ?string $expiresAt
+     * @param string|\Revenexx\Omitted|null $expiresAt
      * @param ?array $items
-     * @param ?string $locationCode
-     * @param ?string $productId
-     * @param ?float $quantity
-     * @param ?array $shipTo
-     * @param ?string $sku
+     * @param string|\Revenexx\Omitted|null $locationCode
+     * @param string|\Revenexx\Omitted|null $productId
+     * @param float|\Revenexx\Omitted|null $quantity
+     * @param array|\Revenexx\Omitted|null $shipTo
+     * @param string|\Revenexx\Omitted|null $sku
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function inventoriesReserve(string $orderRef, ?string $expiresAt = null, ?array $items = null, ?string $locationCode = null, ?string $productId = null, ?float $quantity = null, ?array $shipTo = null, ?string $sku = null, ?string $idempotencyKey = null): array
+    public function inventoriesReserve(string $orderRef, string|\Revenexx\Omitted|null $expiresAt = \Revenexx\Omitted::Value, ?array $items = null, string|\Revenexx\Omitted|null $locationCode = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $productId = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $quantity = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipTo = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sku = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -349,17 +349,28 @@ class InventoriesReservations extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['expires_at'] = $expiresAt;
-
+        if ($expiresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expires_at'] = $expiresAt;
+        }
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
-        $apiParams['location_code'] = $locationCode;
+        if ($locationCode !== \Revenexx\Omitted::Value) {
+            $apiParams['location_code'] = $locationCode;
+        }
         $apiParams['order_ref'] = $orderRef;
-        $apiParams['product_id'] = $productId;
-        $apiParams['quantity'] = $quantity;
-        $apiParams['ship_to'] = $shipTo;
-        $apiParams['sku'] = $sku;
+        if ($productId !== \Revenexx\Omitted::Value) {
+            $apiParams['product_id'] = $productId;
+        }
+        if ($quantity !== \Revenexx\Omitted::Value) {
+            $apiParams['quantity'] = $quantity;
+        }
+        if ($shipTo !== \Revenexx\Omitted::Value) {
+            $apiParams['ship_to'] = $shipTo;
+        }
+        if ($sku !== \Revenexx\Omitted::Value) {
+            $apiParams['sku'] = $sku;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';

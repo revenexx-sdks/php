@@ -352,11 +352,9 @@ class Signals extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($hours)) {
             $apiParams['hours'] = $hours;
         }
-
         if (!is_null($until)) {
             $apiParams['until'] = $until;
         }
@@ -563,35 +561,27 @@ class Signals extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($days)) {
             $apiParams['days'] = $days;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($factor)) {
             $apiParams['factor'] = $factor;
         }
-
         if (!is_null($minOrders)) {
             $apiParams['min_orders'] = $minOrders;
         }
-
         if (!is_null($minValue)) {
             $apiParams['min_value'] = $minValue;
         }
-
         if (!is_null($percent)) {
             $apiParams['percent'] = $percent;
         }
-
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
-
         if (!is_null($rule)) {
             $apiParams['rule'] = $rule;
         }
@@ -679,31 +669,24 @@ class Signals extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($days)) {
             $apiParams['days'] = $days;
         }
-
         if (!is_null($enabled)) {
             $apiParams['enabled'] = $enabled;
         }
-
         if (!is_null($factor)) {
             $apiParams['factor'] = $factor;
         }
-
         if (!is_null($minOrders)) {
             $apiParams['min_orders'] = $minOrders;
         }
-
         if (!is_null($minValue)) {
             $apiParams['min_value'] = $minValue;
         }
-
         if (!is_null($percent)) {
             $apiParams['percent'] = $percent;
         }
-
         if (!is_null($priority)) {
             $apiParams['priority'] = $priority;
         }
@@ -751,23 +734,18 @@ class Signals extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($days)) {
             $apiParams['days'] = $days;
         }
-
         if (!is_null($factor)) {
             $apiParams['factor'] = $factor;
         }
-
         if (!is_null($minOrders)) {
             $apiParams['min_orders'] = $minOrders;
         }
-
         if (!is_null($minValue)) {
             $apiParams['min_value'] = $minValue;
         }
-
         if (!is_null($percent)) {
             $apiParams['percent'] = $percent;
         }

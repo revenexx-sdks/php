@@ -6,8 +6,10 @@ use Revenexx\Client;
 use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
-use Revenexx\Enums\Action;
-use Revenexx\Enums\Surface;
+use Revenexx\Enums\ConsentManagerRecordsListAction;
+use Revenexx\Enums\ConsentManagerRecordsListSurface;
+use Revenexx\Enums\ConsentRecordCreateRequestAction;
+use Revenexx\Enums\ConsentRecordCreateRequestSurface;
 
 final class ConsentManagerRecordsTest extends TestCase
 {
@@ -49,11 +51,11 @@ final class ConsentManagerRecordsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->consentManagerRecords->consentManagerRecordsCreate(
-            Action::ACCEPTALL(),
+            ConsentRecordCreateRequestAction::ACCEPTALL(),
             "",
             "de",
             "",
-            Surface::FIRSTLAYER()
+            ConsentRecordCreateRequestSurface::FIRSTLAYER()
         );
 
         $this->assertSame($data, $response);

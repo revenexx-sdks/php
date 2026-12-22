@@ -7,6 +7,8 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\Tone;
+use Revenexx\Enums\AssignmentRoleCreateRequestTone;
+use Revenexx\Enums\AssignmentRoleUpdateRequestTone;
 use Revenexx\Enums\SalesRepsVocabulariesGetName;
 
 final class SalesRepsCoverageTest extends TestCase

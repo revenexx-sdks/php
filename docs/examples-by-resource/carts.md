@@ -272,7 +272,7 @@ Read one vocabulary
 
 use Revenexx\Client;
 use Revenexx\Services\Carts;
-use Revenexx\Enums\Name;
+use Revenexx\Enums\CartsVocabulariesGetName;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -283,7 +283,7 @@ $client = (new Client())
 $carts = new Carts($client);
 
 $result = $carts->cartsVocabulariesGet(
-    name: Name::IOAPPLYMODES()
+    name: CartsVocabulariesGetName::IOAPPLYMODES()
 );```
 
 ## carts-delete

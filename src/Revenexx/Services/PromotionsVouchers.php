@@ -6,7 +6,10 @@ use Revenexx\RevenexxException;
 use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
-use Revenexx\Enums\PromotionsBatchesCreateStatus;
+use Revenexx\Enums\VoucherBatchWriteStatus;
+use Revenexx\Enums\VoucherBatchPatchStatus;
+use Revenexx\Enums\VoucherWriteStatus;
+use Revenexx\Enums\VoucherPatchStatus;
 
 class PromotionsVouchers extends Service
 {
@@ -106,17 +109,17 @@ class PromotionsVouchers extends Service
     /**
      * @param string $name
      * @param string $promotionId
-     * @param ?string $alphabet
+     * @param string|\Revenexx\Omitted|null $alphabet
      * @param ?mixed $metadata
-     * @param ?string $pattern
-     * @param ?string $requestRef
+     * @param string|\Revenexx\Omitted|null $pattern
+     * @param string|\Revenexx\Omitted|null $requestRef
      * @param ?int $requested
-     * @param ?PromotionsBatchesCreateStatus $status
+     * @param ?VoucherBatchWriteStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsBatchesCreate(string $name, string $promotionId, ?string $alphabet = null, mixed $metadata = null, ?string $pattern = null, ?string $requestRef = null, ?int $requested = null, ?PromotionsBatchesCreateStatus $status = null, ?string $idempotencyKey = null): array
+    public function promotionsBatchesCreate(string $name, string $promotionId, string|\Revenexx\Omitted|null $alphabet = \Revenexx\Omitted::Value, mixed $metadata = null, string|\Revenexx\Omitted|null $pattern = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $requestRef = \Revenexx\Omitted::Value, ?int $requested = null, ?VoucherBatchWriteStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -127,20 +130,23 @@ class PromotionsVouchers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['alphabet'] = $alphabet;
-
+        if ($alphabet !== \Revenexx\Omitted::Value) {
+            $apiParams['alphabet'] = $alphabet;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
         $apiParams['name'] = $name;
-        $apiParams['pattern'] = $pattern;
+        if ($pattern !== \Revenexx\Omitted::Value) {
+            $apiParams['pattern'] = $pattern;
+        }
         $apiParams['promotion_id'] = $promotionId;
-        $apiParams['request_ref'] = $requestRef;
-
+        if ($requestRef !== \Revenexx\Omitted::Value) {
+            $apiParams['request_ref'] = $requestRef;
+        }
         if (!is_null($requested)) {
             $apiParams['requested'] = $requested;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -240,19 +246,19 @@ class PromotionsVouchers extends Service
 
     /**
      * @param string $id
-     * @param ?string $alphabet
+     * @param string|\Revenexx\Omitted|null $alphabet
      * @param ?mixed $metadata
      * @param ?string $name
-     * @param ?string $pattern
+     * @param string|\Revenexx\Omitted|null $pattern
      * @param ?string $promotionId
-     * @param ?string $requestRef
+     * @param string|\Revenexx\Omitted|null $requestRef
      * @param ?int $requested
-     * @param ?PromotionsBatchesCreateStatus $status
+     * @param ?VoucherBatchPatchStatus $status
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsBatchesUpdate(string $id, ?string $alphabet = null, mixed $metadata = null, ?string $name = null, ?string $pattern = null, ?string $promotionId = null, ?string $requestRef = null, ?int $requested = null, ?PromotionsBatchesCreateStatus $status = null, ?string $idempotencyKey = null): array
+    public function promotionsBatchesUpdate(string $id, string|\Revenexx\Omitted|null $alphabet = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, string|\Revenexx\Omitted|null $pattern = \Revenexx\Omitted::Value, ?string $promotionId = null, string|\Revenexx\Omitted|null $requestRef = \Revenexx\Omitted::Value, ?int $requested = null, ?VoucherBatchPatchStatus $status = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -263,26 +269,27 @@ class PromotionsVouchers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['alphabet'] = $alphabet;
-
+        if ($alphabet !== \Revenexx\Omitted::Value) {
+            $apiParams['alphabet'] = $alphabet;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-
         if (!is_null($name)) {
             $apiParams['name'] = $name;
         }
-        $apiParams['pattern'] = $pattern;
-
+        if ($pattern !== \Revenexx\Omitted::Value) {
+            $apiParams['pattern'] = $pattern;
+        }
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
-        $apiParams['request_ref'] = $requestRef;
-
+        if ($requestRef !== \Revenexx\Omitted::Value) {
+            $apiParams['request_ref'] = $requestRef;
+        }
         if (!is_null($requested)) {
             $apiParams['requested'] = $requested;
         }
-
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
@@ -458,20 +465,16 @@ class PromotionsVouchers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($alphabet)) {
             $apiParams['alphabet'] = $alphabet;
         }
         $apiParams['count'] = $count;
-
         if (!is_null($pattern)) {
             $apiParams['pattern'] = $pattern;
         }
-
         if (!is_null($requestRef)) {
             $apiParams['request_ref'] = $requestRef;
         }
-
         if (!is_null($usageLimit)) {
             $apiParams['usage_limit'] = $usageLimit;
         }
@@ -567,7 +570,6 @@ class PromotionsVouchers extends Service
 
         $apiParams = [];
         $apiParams['codes'] = $codes;
-
         if (!is_null($usageLimit)) {
             $apiParams['usage_limit'] = $usageLimit;
         }
@@ -660,14 +662,14 @@ class PromotionsVouchers extends Service
 
     /**
      * @param string $voucherId
-     * @param ?string $contactId
-     * @param ?string $expiresAt
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $expiresAt
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsVoucherReservationsCreate(string $voucherId, ?string $contactId = null, ?string $expiresAt = null, ?string $organizationId = null, ?string $idempotencyKey = null): array
+    public function promotionsVoucherReservationsCreate(string $voucherId, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expiresAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -678,9 +680,15 @@ class PromotionsVouchers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['expires_at'] = $expiresAt;
-        $apiParams['organization_id'] = $organizationId;
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($expiresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expires_at'] = $expiresAt;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         $apiParams['voucher_id'] = $voucherId;
 
         $apiHeaders = [];
@@ -778,15 +786,15 @@ class PromotionsVouchers extends Service
 
     /**
      * @param string $id
-     * @param ?string $contactId
-     * @param ?string $expiresAt
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $expiresAt
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $voucherId
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsVoucherReservationsUpdate(string $id, ?string $contactId = null, ?string $expiresAt = null, ?string $organizationId = null, ?string $voucherId = null, ?string $idempotencyKey = null): array
+    public function promotionsVoucherReservationsUpdate(string $id, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $expiresAt = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $voucherId = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -797,10 +805,15 @@ class PromotionsVouchers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['expires_at'] = $expiresAt;
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($expiresAt !== \Revenexx\Omitted::Value) {
+            $apiParams['expires_at'] = $expiresAt;
+        }
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($voucherId)) {
             $apiParams['voucher_id'] = $voucherId;
         }
@@ -927,23 +940,23 @@ class PromotionsVouchers extends Service
     /**
      * @param string $code
      * @param string $promotionId
-     * @param ?string $batchId
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?string $endsAt
+     * @param string|\Revenexx\Omitted|null $batchId
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $endsAt
      * @param ?mixed $metadata
-     * @param ?string $organizationId
-     * @param ?int $reservationLimit
+     * @param string|\Revenexx\Omitted|null $organizationId
+     * @param int|\Revenexx\Omitted|null $reservationLimit
      * @param ?bool $reservationRequired
-     * @param ?float $residualValue
-     * @param ?string $startsAt
-     * @param ?PromotionsBatchesCreateStatus $status
+     * @param float|\Revenexx\Omitted|null $residualValue
+     * @param string|\Revenexx\Omitted|null $startsAt
+     * @param ?VoucherWriteStatus $status
      * @param ?int $usageLimit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsVouchersCreate(string $code, string $promotionId, ?string $batchId = null, ?string $contactId = null, ?string $currency = null, ?string $endsAt = null, mixed $metadata = null, ?string $organizationId = null, ?int $reservationLimit = null, ?bool $reservationRequired = null, ?float $residualValue = null, ?string $startsAt = null, ?PromotionsBatchesCreateStatus $status = null, ?int $usageLimit = null, ?string $idempotencyKey = null): array
+    public function promotionsVouchersCreate(string $code, string $promotionId, string|\Revenexx\Omitted|null $batchId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $endsAt = \Revenexx\Omitted::Value, mixed $metadata = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, int|\Revenexx\Omitted|null $reservationLimit = \Revenexx\Omitted::Value, ?bool $reservationRequired = null, float|\Revenexx\Omitted|null $residualValue = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startsAt = \Revenexx\Omitted::Value, ?VoucherWriteStatus $status = null, ?int $usageLimit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -954,29 +967,41 @@ class PromotionsVouchers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['batch_id'] = $batchId;
+        if ($batchId !== \Revenexx\Omitted::Value) {
+            $apiParams['batch_id'] = $batchId;
+        }
         $apiParams['code'] = $code;
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-        $apiParams['ends_at'] = $endsAt;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($endsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ends_at'] = $endsAt;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-        $apiParams['organization_id'] = $organizationId;
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         $apiParams['promotion_id'] = $promotionId;
-        $apiParams['reservation_limit'] = $reservationLimit;
-
+        if ($reservationLimit !== \Revenexx\Omitted::Value) {
+            $apiParams['reservation_limit'] = $reservationLimit;
+        }
         if (!is_null($reservationRequired)) {
             $apiParams['reservation_required'] = $reservationRequired;
         }
-        $apiParams['residual_value'] = $residualValue;
-        $apiParams['starts_at'] = $startsAt;
-
+        if ($residualValue !== \Revenexx\Omitted::Value) {
+            $apiParams['residual_value'] = $residualValue;
+        }
+        if ($startsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['starts_at'] = $startsAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($usageLimit)) {
             $apiParams['usage_limit'] = $usageLimit;
         }
@@ -1076,25 +1101,25 @@ class PromotionsVouchers extends Service
 
     /**
      * @param string $id
-     * @param ?string $batchId
+     * @param string|\Revenexx\Omitted|null $batchId
      * @param ?string $code
-     * @param ?string $contactId
-     * @param ?string $currency
-     * @param ?string $endsAt
+     * @param string|\Revenexx\Omitted|null $contactId
+     * @param string|\Revenexx\Omitted|null $currency
+     * @param string|\Revenexx\Omitted|null $endsAt
      * @param ?mixed $metadata
-     * @param ?string $organizationId
+     * @param string|\Revenexx\Omitted|null $organizationId
      * @param ?string $promotionId
-     * @param ?int $reservationLimit
+     * @param int|\Revenexx\Omitted|null $reservationLimit
      * @param ?bool $reservationRequired
-     * @param ?float $residualValue
-     * @param ?string $startsAt
-     * @param ?PromotionsBatchesCreateStatus $status
+     * @param float|\Revenexx\Omitted|null $residualValue
+     * @param string|\Revenexx\Omitted|null $startsAt
+     * @param ?VoucherPatchStatus $status
      * @param ?int $usageLimit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function promotionsVouchersUpdate(string $id, ?string $batchId = null, ?string $code = null, ?string $contactId = null, ?string $currency = null, ?string $endsAt = null, mixed $metadata = null, ?string $organizationId = null, ?string $promotionId = null, ?int $reservationLimit = null, ?bool $reservationRequired = null, ?float $residualValue = null, ?string $startsAt = null, ?PromotionsBatchesCreateStatus $status = null, ?int $usageLimit = null, ?string $idempotencyKey = null): array
+    public function promotionsVouchersUpdate(string $id, string|\Revenexx\Omitted|null $batchId = \Revenexx\Omitted::Value, ?string $code = null, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $endsAt = \Revenexx\Omitted::Value, mixed $metadata = null, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, ?string $promotionId = null, int|\Revenexx\Omitted|null $reservationLimit = \Revenexx\Omitted::Value, ?bool $reservationRequired = null, float|\Revenexx\Omitted|null $residualValue = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $startsAt = \Revenexx\Omitted::Value, ?VoucherPatchStatus $status = null, ?int $usageLimit = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -1105,35 +1130,45 @@ class PromotionsVouchers extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['batch_id'] = $batchId;
-
+        if ($batchId !== \Revenexx\Omitted::Value) {
+            $apiParams['batch_id'] = $batchId;
+        }
         if (!is_null($code)) {
             $apiParams['code'] = $code;
         }
-        $apiParams['contact_id'] = $contactId;
-        $apiParams['currency'] = $currency;
-        $apiParams['ends_at'] = $endsAt;
-
+        if ($contactId !== \Revenexx\Omitted::Value) {
+            $apiParams['contact_id'] = $contactId;
+        }
+        if ($currency !== \Revenexx\Omitted::Value) {
+            $apiParams['currency'] = $currency;
+        }
+        if ($endsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['ends_at'] = $endsAt;
+        }
         if (!is_null($metadata)) {
             $apiParams['metadata'] = $metadata;
         }
-        $apiParams['organization_id'] = $organizationId;
-
+        if ($organizationId !== \Revenexx\Omitted::Value) {
+            $apiParams['organization_id'] = $organizationId;
+        }
         if (!is_null($promotionId)) {
             $apiParams['promotion_id'] = $promotionId;
         }
-        $apiParams['reservation_limit'] = $reservationLimit;
-
+        if ($reservationLimit !== \Revenexx\Omitted::Value) {
+            $apiParams['reservation_limit'] = $reservationLimit;
+        }
         if (!is_null($reservationRequired)) {
             $apiParams['reservation_required'] = $reservationRequired;
         }
-        $apiParams['residual_value'] = $residualValue;
-        $apiParams['starts_at'] = $startsAt;
-
+        if ($residualValue !== \Revenexx\Omitted::Value) {
+            $apiParams['residual_value'] = $residualValue;
+        }
+        if ($startsAt !== \Revenexx\Omitted::Value) {
+            $apiParams['starts_at'] = $startsAt;
+        }
         if (!is_null($status)) {
             $apiParams['status'] = $status;
         }
-
         if (!is_null($usageLimit)) {
             $apiParams['usage_limit'] = $usageLimit;
         }

@@ -3,7 +3,7 @@
 
 use Revenexx\Client;
 use Revenexx\Services\PromotionsRedemptions;
-use Revenexx\Enums\PromotionsRedemptionsReleaseReason;
+use Revenexx\Enums\PromotionReleaseRequestReason;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -16,6 +16,6 @@ $promotionsRedemptions = new PromotionsRedemptions($client);
 $result = $promotionsRedemptions->promotionsRedemptionsRelease(
     cartId: '', // optional
     orderId: '', // optional
-    reason: PromotionsRedemptionsReleaseReason::CARTRELEASED(), // optional
+    reason: PromotionReleaseRequestReason::CARTRELEASED(), // optional
     idempotencyKey: '' // optional
 );```

@@ -41,7 +41,6 @@ class QuotesAcceptance extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($items)) {
             $apiParams['items'] = $items;
         }
@@ -87,7 +86,6 @@ class QuotesAcceptance extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($reason)) {
             $apiParams['reason'] = $reason;
         }
@@ -137,7 +135,6 @@ class QuotesAcceptance extends Service
         $apiQuery = [];
 
         $apiParams = [];
-
         if (!is_null($itemIds)) {
             $apiParams['item_ids'] = $itemIds;
         }

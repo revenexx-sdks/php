@@ -9,8 +9,8 @@ Attach a file to a quote
 
 use Revenexx\Client;
 use Revenexx\Services\QuotesTrail;
-use Revenexx\Enums\QuotesTrailAttachDirection;
-use Revenexx\Enums\Visibility;
+use Revenexx\Enums\AttachRequestDirection;
+use Revenexx\Enums\AttachRequestVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -26,9 +26,9 @@ $result = $quotesTrail->quotesTrailAttach(
     filename: '',
     byteSize: 1, // optional
     contentType: '', // optional
-    direction: QuotesTrailAttachDirection::BUYER(), // optional
+    direction: AttachRequestDirection::BUYER(), // optional
     metadata: [], // optional
-    visibility: Visibility::INTERNAL(), // optional
+    visibility: AttachRequestVisibility::INTERNAL(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -41,7 +41,7 @@ Write a note on a quote
 
 use Revenexx\Client;
 use Revenexx\Services\QuotesTrail;
-use Revenexx\Enums\Visibility;
+use Revenexx\Enums\NoteRequestVisibility;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -55,6 +55,6 @@ $result = $quotesTrail->quotesTrailNote(
     id: '',
     body: '',
     actor: '', // optional
-    visibility: Visibility::INTERNAL(), // optional
+    visibility: NoteRequestVisibility::INTERNAL(), // optional
     idempotencyKey: '' // optional
 );```

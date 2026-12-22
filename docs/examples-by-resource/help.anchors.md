@@ -9,7 +9,7 @@ List anchors
 
 use Revenexx\Client;
 use Revenexx\Services\HelpAnchors;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 use Revenexx\Enums\HelpAnchorsListState;
 
 $client = (new Client())
@@ -21,7 +21,7 @@ $client = (new Client())
 $helpAnchors = new HelpAnchors($client);
 
 $result = $helpAnchors->helpAnchorsList(
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpSurface::SHOP(), // optional
     state: HelpAnchorsListState::UNKNOWN(), // optional
     name: '', // optional
     limit: 1, // optional
@@ -38,7 +38,7 @@ Create an anchor
 
 use Revenexx\Client;
 use Revenexx\Services\HelpAnchors;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpAnchorWriteSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -50,7 +50,7 @@ $helpAnchors = new HelpAnchors($client);
 
 $result = $helpAnchors->helpAnchorsCreate(
     name: '',
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpAnchorWriteSurface::SHOP(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -63,7 +63,7 @@ List the anchors the live tours need
 
 use Revenexx\Client;
 use Revenexx\Services\HelpAnchors;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -74,7 +74,7 @@ $client = (new Client())
 $helpAnchors = new HelpAnchors($client);
 
 $result = $helpAnchors->helpAnchorsExpected(
-    surface: HelpAnchorsListSurface::SHOP() // optional
+    surface: HelpSurface::SHOP() // optional
 );```
 
 ## help-anchors-report
@@ -86,7 +86,7 @@ Report what a check of the pages found
 
 use Revenexx\Client;
 use Revenexx\Services\HelpAnchors;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\AnchorReportSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -99,7 +99,7 @@ $helpAnchors = new HelpAnchors($client);
 $result = $helpAnchors->helpAnchorsReport(
     found: [], // optional
     missing: [], // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: AnchorReportSurface::SHOP(), // optional
     idempotencyKey: '' // optional
 );```
 
@@ -157,7 +157,7 @@ Change an anchor
 
 use Revenexx\Client;
 use Revenexx\Services\HelpAnchors;
-use Revenexx\Enums\HelpAnchorsListSurface;
+use Revenexx\Enums\HelpAnchorChangeSurface;
 
 $client = (new Client())
     ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
@@ -170,6 +170,6 @@ $helpAnchors = new HelpAnchors($client);
 $result = $helpAnchors->helpAnchorsUpdate(
     id: '',
     name: '', // optional
-    surface: HelpAnchorsListSurface::SHOP(), // optional
+    surface: HelpAnchorChangeSurface::SHOP(), // optional
     idempotencyKey: '' // optional
 );```
