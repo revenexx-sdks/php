@@ -1,3 +1,7 @@
+## v0.15.1
+
+No breaking changes. 2 new methods.
+
 ## v0.15.0
 
 Breaking release: 1 breaking change (All services). 1 new class, 1 new enum, 2173 compatible type

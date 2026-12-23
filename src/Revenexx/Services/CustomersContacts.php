@@ -538,6 +538,57 @@ class CustomersContacts extends Service
     }
 
     /**
+     * What `POST /customers/contacts/{contact_id}/password` does, for up to 50
+     * people in one call: a move from another shop, or a list of test logins.
+     * Each entry names one person by `contact_id`, `external_id`, `email` or
+     * `username` and carries `password` or `password_hash`. Each entry succeeds
+     * or fails on its own and the answer says which, in the order sent. Nobody is
+     * mailed. Merchant only.
+     *
+     * @param array $items
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function customersContactsSetPasswords(array $items, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/customers/contacts/passwords'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        $apiParams['items'] = $items;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Deletes every contact in the trash for good, oldest first and at most fifty
      * per call, each checked on its own exactly like a second DELETE. A contact
      * something still blocks stays in the trash and is listed with the reason;
@@ -749,6 +800,72 @@ class CustomersContacts extends Service
         }
         if (!is_null($url)) {
             $apiParams['url'] = $url;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * For a person a mailed reset does not reach: a login by customer number
+     * without an address, a shop whose mail is not switched on yet, a move from
+     * another shop. A person without a login gets one first. `password` sets or
+     * replaces the password and ends every session of the login. `password_hash`
+     * takes over a bcrypt hash: only for a login that has no password, so an
+     * import run twice never brings back a password its owner changed since. The
+     * state is mirrored: a blocked person can sign in with it once they are let
+     * in again. The password is never answered or written on the timeline; the
+     * timeline says who set it and when. Nobody is mailed unless `notify` is
+     * true, and that mail does not carry the password. Merchant only.
+     *
+     * @param string $contactId
+     * @param string|\Revenexx\Omitted|null $actor
+     * @param ?bool $notify
+     * @param ?string $password
+     * @param ?string $passwordHash
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function customersContactsSetPassword(string $contactId, string|\Revenexx\Omitted|null $actor = \Revenexx\Omitted::Value, ?bool $notify = null, ?string $password = null, ?string $passwordHash = null, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{contact_id}'],
+            [\rawurlencode(Client::simpleValue($contactId, false, false))],
+            '/v1/customers/contacts/{contact_id}/password'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        if ($actor !== \Revenexx\Omitted::Value) {
+            $apiParams['actor'] = $actor;
+        }
+        if (!is_null($notify)) {
+            $apiParams['notify'] = $notify;
+        }
+        if (!is_null($password)) {
+            $apiParams['password'] = $password;
+        }
+        if (!is_null($passwordHash)) {
+            $apiParams['password_hash'] = $passwordHash;
         }
 
         $apiHeaders = [];

@@ -94,6 +94,22 @@ final class CustomersContactsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodCustomersContactsSetPasswords(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersContacts->customersContactsSetPasswords(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodCustomersContactsTrashEmpty(): void
     {
 
@@ -152,6 +168,22 @@ final class CustomersContactsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->customersContacts->customersContactsInvite(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodCustomersContactsSetPassword(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersContacts->customersContactsSetPassword(
             ""
         );
 

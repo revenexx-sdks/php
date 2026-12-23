@@ -127,6 +127,20 @@ POST https://api.revenexx.com/v1/customers/contacts
 
 
 ```http request
+POST https://api.revenexx.com/v1/customers/contacts/passwords
+```
+
+** What `POST /customers/contacts/{contact_id}/password` does, for up to 50 people in one call: a move from another shop, or a list of test logins. Each entry names one person by `contact_id`, `external_id`, `email` or `username` and carries `password` or `password_hash`. Each entry succeeds or fails on its own and the answer says which, in the order sent. Nobody is mailed. Merchant only. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| actor | string | Who set them, for the timeline. |  |
+| items | array | One entry per person. |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/customers/contacts/trash/empty
 ```
 
@@ -185,6 +199,23 @@ POST https://api.revenexx.com/v1/customers/contacts/{contact_id}/invite
 | contact_id | string | **Required** The person being told. They are already a member — this only sends the message. |  |
 | invited_by | string | Who did the inviting, as the recipient should read it. Absent, the company name is used — "Beispiel GmbH invited you" reads better than the name of somebody they have never heard of. Ignored on a buyer's call: the mail then names the buyer, because a name in the shop's own mail is a claim the shop makes. |  |
 | url | string | Where the invitation points — the storefront sign-in, normally. There is no token in it: the person is already a member and only has to sign in. Absent, the shop's first link origin is used, and `invited_at` is stamped either way. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/customers/contacts/{contact_id}/password
+```
+
+** For a person a mailed reset does not reach: a login by customer number without an address, a shop whose mail is not switched on yet, a move from another shop. A person without a login gets one first. `password` sets or replaces the password and ends every session of the login. `password_hash` takes over a bcrypt hash: only for a login that has no password, so an import run twice never brings back a password its owner changed since. The state is mirrored: a blocked person can sign in with it once they are let in again. The password is never answered or written on the timeline; the timeline says who set it and when. Nobody is mailed unless `notify` is true, and that mail does not carry the password. Merchant only. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| contact_id | string | **Required** The person whose password is set. |  |
+| actor | string | Who set it, for the timeline. A signed-in operator is named by the platform instead. |  |
+| notify | boolean | Mail the person that their password was changed. Only a person with an email address. |  |
+| password | string | The new password, 8 to 256 characters. Exactly one of `password` and `password_hash`. |  |
+| password_hash | string | A bcrypt hash from the shop the person comes from (`$2y$`, `$2a$` or `$2b$`). Taken only for a login that has no password yet. |  |
 
 
 ```http request

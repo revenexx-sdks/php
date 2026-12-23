@@ -36,8 +36,10 @@ class DocumentsRegister extends Service
      * being shown. The narrowing only ever narrows: `?visibility=internal` from
      * such a caller answers the customer ones, not a 403. A document in the trash
      * is left out unless an operator asks with `?trashed=only` or
-     * `?trashed=include`, and a storefront caller never sees one. A SALES USER (a
-     * caller the rep portal or the Sales Companion asserts) needs
+     * `?trashed=include`, and a storefront caller never sees one. A BUYER is
+     * answered only the documents of their own organization; one filed without an
+     * `organization_id` is found through its `entity_id`, never in a plain list.
+     * A SALES USER (a caller the rep portal or the Sales Companion asserts) needs
      * revenexx.documents.read, and is answered like a storefront caller —
      * customer documents only, every kind — and on top of that only the
      * documents of the organizations in that permission's data scope, as the
@@ -512,10 +514,12 @@ class DocumentsRegister extends Service
      * because a refusal that admitted the document exists would confirm what a
      * guessed address was fishing for. An operator reads the same row at the same
      * address, a trashed one included; to a storefront caller a document in the
-     * trash is a 404 like an internal one. A SALES USER (a caller the rep portal
-     * or the Sales Companion asserts) needs revenexx.documents.read, and is
-     * answered like a storefront caller — customer documents only, every kind
-     * — and on top of that only the documents of the organizations in that
+     * trash is a 404 like an internal one. A BUYER is answered only the documents
+     * of their own organization; one filed without an `organization_id` is found
+     * through its `entity_id`, never in a plain list. A SALES USER (a caller the
+     * rep portal or the Sales Companion asserts) needs revenexx.documents.read,
+     * and is answered like a storefront caller — customer documents only, every
+     * kind — and on top of that only the documents of the organizations in that
      * permission's data scope, as the gateway states it: their own customers,
      * their team's or all. A document outside the scope is absent from a list and
      * a 404 at its address.
@@ -714,8 +718,10 @@ class DocumentsRegister extends Service
      * caller asking for a link to an `internal` document is answered 404 — not
      * 403 — because a link is the one thing that would turn a guessed id into
      * another buyer's invoice. An `external` document has no asset of ours to
-     * sign and is refused with its `external_url` instead. A SALES USER (a caller
-     * the rep portal or the Sales Companion asserts) needs
+     * sign and is refused with its `external_url` instead. A BUYER is answered
+     * only the documents of their own organization; one filed without an
+     * `organization_id` is found through its `entity_id`, never in a plain list.
+     * A SALES USER (a caller the rep portal or the Sales Companion asserts) needs
      * revenexx.documents.read, and is answered like a storefront caller —
      * customer documents only, every kind — and on top of that only the
      * documents of the organizations in that permission's data scope, as the

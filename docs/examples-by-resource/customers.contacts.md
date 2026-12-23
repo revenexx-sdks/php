@@ -171,6 +171,30 @@ $result = $customersContacts->customersContactsCreate(
     idempotencyKey: '' // optional
 );```
 
+## customers-contacts-set-passwords
+
+Set the passwords of many people
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersContacts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersContacts = new CustomersContacts($client);
+
+$result = $customersContacts->customersContactsSetPasswords(
+    items: [],
+    actor: '', // optional
+    idempotencyKey: '' // optional
+);```
+
 ## customers-contacts-trash-empty
 
 Empty the contact trash
@@ -270,6 +294,33 @@ $result = $customersContacts->customersContactsInvite(
     contactId: '',
     invitedBy: '', // optional
     url: 'https://shop.example.com/anmelden', // optional
+    idempotencyKey: '' // optional
+);```
+
+## customers-contacts-set-password
+
+Set a person's password
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersContacts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersContacts = new CustomersContacts($client);
+
+$result = $customersContacts->customersContactsSetPassword(
+    contactId: '',
+    actor: '', // optional
+    notify: true, // optional
+    password: '', // optional
+    passwordHash: '', // optional
     idempotencyKey: '' // optional
 );```
 
