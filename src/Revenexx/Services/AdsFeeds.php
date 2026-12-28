@@ -93,6 +93,13 @@ class AdsFeeds extends Service
     }
 
     /**
+     * Names the product feed a market hands to a destination. `market`,
+     * `destination` and either `feed_id` or an http(s) `feed_url` are required,
+     * each refused with its own 400 code when missing or wrong. A market that
+     * already has a feed for the destination is refused with 409 `feed_exists`.
+     * The reference starts active, and the feed itself is not built or checked
+     * here.
+     *
      * @param FeedRefWriteDestination $destination
      * @param string $market
      * @param ?bool $active
@@ -155,6 +162,10 @@ class AdsFeeds extends Service
     }
 
     /**
+     * Removes the feed reference for good; the feed itself is not touched. To
+     * switch a reference off and keep it, set `active: false`. An unknown id
+     * answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -193,6 +204,8 @@ class AdsFeeds extends Service
     }
 
     /**
+     * Returns one feed reference. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -227,6 +240,11 @@ class AdsFeeds extends Service
     }
 
     /**
+     * Changes the fields the body names. Another `market` or `destination` is
+     * refused with 400 `feed_fixed`. The result must still name the feed by
+     * `feed_id` or `feed_url` (400 `feed_source_required`), and a `feed_url` must
+     * be an http(s) address (400 `feed_url_invalid`).
+     *
      * @param string $id
      * @param ?bool $active
      * @param ?FeedRefPatchDestination $destination

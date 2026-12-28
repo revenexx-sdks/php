@@ -73,8 +73,7 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
             ->andReturn($data);
 
         $response = $this->marketingConsentsSubscriptions->marketingConsentsEligibilityCheck(
-            array(),
-            "newsletter"
+            array()
         );
 
         $this->assertSame($data, $response);
@@ -138,6 +137,36 @@ final class MarketingConsentsSubscriptionsTest extends TestCase
 
         $response = $this->marketingConsentsSubscriptions->marketingConsentsPreferencesUpdate(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMarketingConsentsPushConsentGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsSubscriptions->marketingConsentsPushConsentGet(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodMarketingConsentsPushConsentUpdate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsSubscriptions->marketingConsentsPushConsentUpdate(
         );
 
         $this->assertSame($data, $response);

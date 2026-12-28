@@ -20,9 +20,14 @@ GET https://api.revenexx.com/v1/ads/accounts
 | external_account_id | string | Keep only rows whose `external_account_id` equals this. |  |
 | name | string | Keep only rows whose `name` equals this. |  |
 | connection_ref | string | Keep only rows whose `connection_ref` equals this. |  |
+| connection_source | string | Keep only rows whose `connection_source` equals this. |  |
+| manager_account_id | string | Keep only rows whose `manager_account_id` equals this. |  |
+| customer_terms_accepted | string | Keep only rows whose `customer_terms_accepted` equals this. |  |
 | status | string | Keep only rows whose `status` equals this. |  |
 | currency | string | Keep only rows whose `currency` equals this. |  |
 | last_error | string | Keep only rows whose `last_error` equals this. |  |
+| problem | string | Keep only rows whose `problem` equals this. |  |
+| spend_through | string | Keep only rows whose `spend_through` equals this. |  |
 | clicks_total | string | Keep only rows whose `clicks_total` equals this. |  |
 | conversions_total | string | Keep only rows whose `conversions_total` equals this. |  |
 | deleted_by | string | Keep only rows whose `deleted_by` equals this. |  |
@@ -35,15 +40,18 @@ GET https://api.revenexx.com/v1/ads/accounts
 POST https://api.revenexx.com/v1/ads/accounts
 ```
 
+** Adds an ad account. `platform`, `external_account_id` and `name` are required, and `currency` defaults to EUR. With a `connection_ref` the account starts as `connected`, without one as `disconnected`; status and totals sent in the body are ignored. An account that already exists is refused with 409 `account_exists`, or 409 `in_trash` when it is in the trash. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | clicks_total | integer | All clicks the spend imports reported. Recounted with spend_total. |  |
-| connection_ref | string | The Integration Studio connection that holds the platform login. Without one the account is not connected. |  |
+| connection_ref | string | The connection a partner's workflow uses. Empty for an account used with the merchant's own login. |  |
 | conversion_value_total | number | The value of those conversions in the account's currency. Recounted with spend_total. |  |
 | conversions_total | integer | Conversions recorded with consent — skipped ones not counted. Recounted with spend_total. |  |
 | currency | string | Three-letter currency code, e.g. EUR. |  |
+| customer_terms_accepted | boolean | Google Ads: the merchant confirmed Google's customer data terms. Without it no audience is uploaded with the own login. |  |
 | external_account_id | string | The account id on the platform (ad account, customer id, LinkedIn account). |  |
 | external_refs | any | Every OTHER system that knows this record, keyed by system name. `external_id` is the leading system; this is the rest. Not a query parameter: a jsonb column is compared as a whole document. |  |
 | figures_at | string | When the totals were last recounted. |  |
@@ -97,6 +105,8 @@ DELETE https://api.revenexx.com/v1/ads/accounts/{id}
 GET https://api.revenexx.com/v1/ads/accounts/{id}
 ```
 
+** Returns one ad account with its connection state and its spend, click and conversion totals. The totals are recounted by the hourly run and after a spend import. An account in the trash is still returned, with `deleted_at` set. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -108,16 +118,19 @@ GET https://api.revenexx.com/v1/ads/accounts/{id}
 PUT https://api.revenexx.com/v1/ads/accounts/{id}
 ```
 
+** Changes the fields the body names; status and totals are ignored. Another `platform` or `external_account_id` is refused with 400 `account_fixed`. A new `connection_ref` sets the status to `connected`, or `disconnected` when it is empty, and clears `last_error`; the same value leaves both as they are. An account in the trash is refused with 409 `in_trash`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
 | clicks_total | integer | All clicks the spend imports reported. Recounted with spend_total. |  |
-| connection_ref | string | The Integration Studio connection that holds the platform login. Without one the account is not connected. |  |
+| connection_ref | string | The connection a partner's workflow uses. Empty for an account used with the merchant's own login. |  |
 | conversion_value_total | number | The value of those conversions in the account's currency. Recounted with spend_total. |  |
 | conversions_total | integer | Conversions recorded with consent — skipped ones not counted. Recounted with spend_total. |  |
 | currency | string | Three-letter currency code, e.g. EUR. |  |
+| customer_terms_accepted | boolean | Google Ads: the merchant confirmed Google's customer data terms. Without it no audience is uploaded with the own login. |  |
 | external_account_id | string | The account id on the platform (ad account, customer id, LinkedIn account). |  |
 | external_refs | any | Every OTHER system that knows this record, keyed by system name. `external_id` is the leading system; this is the rest. Not a query parameter: a jsonb column is compared as a whole document. |  |
 | figures_at | string | When the totals were last recounted. |  |
@@ -131,6 +144,20 @@ PUT https://api.revenexx.com/v1/ads/accounts/{id}
 
 
 ```http request
+POST https://api.revenexx.com/v1/ads/accounts/{id}/connect
+```
+
+** Checks that the login reaches the account and clears its problem. An account a partner served is served by this app from then on, and nothing is announced for it any more. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| data | object | Request body |  |
+
+
+```http request
 POST https://api.revenexx.com/v1/ads/accounts/{id}/restore
 ```
 
@@ -141,6 +168,20 @@ POST https://api.revenexx.com/v1/ads/accounts/{id}/restore
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The row id, as it came back from the list. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/ads/accounts/{id}/spend/import
+```
+
+** The first import reads 30 days, a later one the last week again. `finished` is false when it needs longer than one call: the next run continues. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The row id, as it came back from the list. |  |
+| data | object | Request body |  |
 
 
 ```http request

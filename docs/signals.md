@@ -5,6 +5,8 @@
 POST https://api.revenexx.com/v1/signals/cleanup
 ```
 
+** Permanently deletes hints that were done, dismissed or resolved longer ago than the tenant setting `retention_days` (default 90), and briefings of that age. Open and snoozed hints are kept. Once a hint is deleted, the same cause can raise it again. One call deletes at most 5000 hints of each closed state. A sales user is refused with 403 `operators_only`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -15,6 +17,8 @@ POST https://api.revenexx.com/v1/signals/cleanup
 ```http request
 GET https://api.revenexx.com/v1/signals/hints
 ```
+
+** Returns the open and snoozed hints of all customers, by priority and then newest first. `unassigned=true` keeps only the hints nobody has been given. `page.total` is the number of hints that match; at most 5000 are read. A sales user is refused with 403 `operators_only`. **
 
 ### Parameters
 
@@ -28,6 +32,8 @@ GET https://api.revenexx.com/v1/signals/hints
 ```http request
 POST https://api.revenexx.com/v1/signals/hints/{id}/take
 ```
+
+** Makes the Cockpit user the recipient of an unassigned hint, so it appears among their own hints. A hint that is closed or unknown answers 404, and one that already has a recipient 409 `not_unassigned`. A sales user is refused with 403 `operators_only`. **
 
 ### Parameters
 
@@ -61,6 +67,8 @@ GET https://api.revenexx.com/v1/signals/my/hints
 GET https://api.revenexx.com/v1/signals/my/hints/{id}
 ```
 
+** Returns one hint of the caller with the figures that caused it in `facts`, closed hints included. An unknown id and another person's hint both answer 404. A call that names no person is refused with 403 `person_unknown`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -71,6 +79,8 @@ GET https://api.revenexx.com/v1/signals/my/hints/{id}
 ```http request
 POST https://api.revenexx.com/v1/signals/my/hints/{id}/dismiss
 ```
+
+** Closes the hint with state `dismissed`, for a hint the caller will not act on. The same cause does not raise a new hint for the caller while the closed one is kept. A hint that is already closed is refused with 409 `hint_closed`, and another person's hint answers 404. **
 
 ### Parameters
 
@@ -84,6 +94,8 @@ POST https://api.revenexx.com/v1/signals/my/hints/{id}/dismiss
 POST https://api.revenexx.com/v1/signals/my/hints/{id}/done
 ```
 
+** Closes the hint with state `done`. The same cause does not raise a new hint for the caller while the closed one is kept. A hint that is already closed is refused with 409 `hint_closed`, and another person's hint answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -95,6 +107,8 @@ POST https://api.revenexx.com/v1/signals/my/hints/{id}/done
 ```http request
 POST https://api.revenexx.com/v1/signals/my/hints/{id}/snooze
 ```
+
+** Hides the hint from the caller's list until the given moment; send `until` or `hours`, and `until` wins when both are sent. A missing, past or more than 30 days distant moment is refused with 400 `invalid_value`. Snoozing a snoozed hint replaces the moment. A closed hint is refused with 409 `hint_closed`, and another person's hint answers 404. **
 
 ### Parameters
 
@@ -109,10 +123,14 @@ POST https://api.revenexx.com/v1/signals/my/hints/{id}/snooze
 GET https://api.revenexx.com/v1/signals/my/mutes
 ```
 
+** Returns the keys of the rules the caller has muted, in rule order; the list is empty when none is muted. A call that names no person is refused with 403 `person_unknown`. **
+
 
 ```http request
 PUT https://api.revenexx.com/v1/signals/my/mutes
 ```
+
+** Replaces the caller's muted rules with the list sent, so send every rule that should stay muted; an empty list unmutes all. A muted rule creates no new hint for the caller, and hints already open stay. A missing list or an unknown key is refused with 400 `invalid_value`, and a call that names no person with 403 `person_unknown`. **
 
 ### Parameters
 
@@ -131,6 +149,8 @@ GET https://api.revenexx.com/v1/signals/rules
 ```http request
 POST https://api.revenexx.com/v1/signals/rules/defaults
 ```
+
+** Creates the rows of the rules the tenant does not have yet, with the shipped thresholds and priority, and switched on. A rule that already has a row stays untouched, so a repeat answers `seeded` 0. A sales user is refused with 403 `operators_only`. **
 
 ### Parameters
 
@@ -164,6 +184,8 @@ PUT https://api.revenexx.com/v1/signals/rules/{id}/settings
 GET https://api.revenexx.com/v1/signals/rules/{rule}
 ```
 
+** Returns one rule with its switch, priority, current and shipped thresholds, and whether the apps it reads can be read now. Like the list, it first creates any missing rule rows. A key that is not one of the ten rules answers 404 `unknown_rule`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -195,6 +217,8 @@ PUT https://api.revenexx.com/v1/signals/rules/{rule}
 POST https://api.revenexx.com/v1/signals/rules/{rule}/dry-run
 ```
 
+** Tries the stored rule with the thresholds in the body, also when the rule is off. `count` leaves out hints that already exist for the same cause and person, and for `promotion_fits` it covers only promotions no run has looked at yet. `count` is null for a rule that fires on events or cannot be read. A threshold the rule does not have is refused with 400 `not_a_threshold_of_this_rule`, one out of range with 400 `invalid_threshold`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -210,6 +234,8 @@ POST https://api.revenexx.com/v1/signals/rules/{rule}/dry-run
 ```http request
 POST https://api.revenexx.com/v1/signals/run
 ```
+
+** Does what the hourly schedule does: opens snoozed hints whose time has passed, creates hints for new causes of the hourly rules and sends the notices that go with them. Open hints whose cause is gone are closed as `resolved`. A rule that is off, unavailable or unreadable is skipped. A sales user is refused with 403 `operators_only`. **
 
 ### Parameters
 

@@ -9,6 +9,7 @@ class ConsentImportRequestChannel implements JsonSerializable
     private static ConsentImportRequestChannel $EMAIL;
     private static ConsentImportRequestChannel $SMS;
     private static ConsentImportRequestChannel $WHATSAPP;
+    private static ConsentImportRequestChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class ConsentImportRequestChannel implements JsonSerializable
             self::$WHATSAPP = new ConsentImportRequestChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): ConsentImportRequestChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new ConsentImportRequestChannel('push');
+        }
+        return self::$PUSH;
     }
 }

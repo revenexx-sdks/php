@@ -9,6 +9,7 @@ class ConsentEventChannel implements JsonSerializable
     private static ConsentEventChannel $EMAIL;
     private static ConsentEventChannel $SMS;
     private static ConsentEventChannel $WHATSAPP;
+    private static ConsentEventChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class ConsentEventChannel implements JsonSerializable
             self::$WHATSAPP = new ConsentEventChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): ConsentEventChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new ConsentEventChannel('push');
+        }
+        return self::$PUSH;
     }
 }

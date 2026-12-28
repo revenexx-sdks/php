@@ -28,6 +28,8 @@ GET https://api.revenexx.com/v1/journeys/versions
 GET https://api.revenexx.com/v1/journeys/versions/{id}
 ```
 
+** Returns one version of a journey with its `state` (`draft`, `live` or `retired`), its first step and its whole graph. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

@@ -10,6 +10,7 @@ use Revenexx\Enums\OrderStatus;
 use Revenexx\Enums\OrderPaymentStatus;
 use Revenexx\Enums\OrderFulfillmentStatus;
 use Revenexx\Enums\OrderCancellationKind;
+use Revenexx\Enums\OrderCheckoutStep;
 use Revenexx\Enums\OrderVocabularyTone;
 use Revenexx\Enums\OrderReturnStatus;
 use Revenexx\Enums\OrderReturnRefundMode;
@@ -98,10 +99,13 @@ class Orders extends Service
      * @param ?float $chargeTotal
      * @param ?float $chargeTaxAmount
      * @param ?float $chargeShownTotal
+     * @param ?string $checkoutKey
+     * @param ?OrderCheckoutStep $checkoutStep
+     * @param ?string $checkoutStepAt
      * @throws RevenexxException
      * @return array
      */
-    public function ordersList(?string $id = null, ?string $number = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?string $acknowledgedAt = null, ?string $cartId = null, ?string $contactId = null, ?string $organizationId = null, ?string $channelId = null, ?string $currency = null, ?OrderStatus $status = null, ?OrderPaymentStatus $paymentStatus = null, ?OrderFulfillmentStatus $fulfillmentStatus = null, ?bool $onHold = null, ?string $holdReason = null, ?int $itemCount = null, ?int $lineCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $shippingTaxRate = null, ?float $shippingTaxAmount = null, ?float $paymentFeeAmount = null, ?float $paymentFeeTaxRate = null, ?float $paymentFeeTaxAmount = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $placedAt = null, ?string $placedOn = null, ?string $completedAt = null, ?string $cancelledAt = null, ?OrderCancellationKind $cancellationKind = null, ?string $cancelledBy = null, ?string $cancellationReason = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $requestedDeliveryDate = null, ?string $utmCampaign = null, ?string $campaignRef = null, ?string $placedByRep = null, ?string $placedByRepName = null, ?string $placedByRepExternalId = null, ?string $importedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?float $surchargeTotal = null, ?float $surchargeTaxAmount = null, ?float $chargeTotal = null, ?float $chargeTaxAmount = null, ?float $chargeShownTotal = null): array
+    public function ordersList(?string $id = null, ?string $number = null, ?string $customerOrderNumber = null, ?string $externalRef = null, ?string $acknowledgedAt = null, ?string $cartId = null, ?string $contactId = null, ?string $organizationId = null, ?string $channelId = null, ?string $currency = null, ?OrderStatus $status = null, ?OrderPaymentStatus $paymentStatus = null, ?OrderFulfillmentStatus $fulfillmentStatus = null, ?bool $onHold = null, ?string $holdReason = null, ?int $itemCount = null, ?int $lineCount = null, ?float $subtotal = null, ?float $discountTotal = null, ?float $shippingTotal = null, ?float $shippingTaxRate = null, ?float $shippingTaxAmount = null, ?float $paymentFeeAmount = null, ?float $paymentFeeTaxRate = null, ?float $paymentFeeTaxAmount = null, ?float $taxTotal = null, ?float $grandTotal = null, ?string $placedAt = null, ?string $placedOn = null, ?string $completedAt = null, ?string $cancelledAt = null, ?OrderCancellationKind $cancellationKind = null, ?string $cancelledBy = null, ?string $cancellationReason = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $requestedDeliveryDate = null, ?string $utmCampaign = null, ?string $campaignRef = null, ?string $placedByRep = null, ?string $placedByRepName = null, ?string $placedByRepExternalId = null, ?string $importedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?float $surchargeTotal = null, ?float $surchargeTaxAmount = null, ?float $chargeTotal = null, ?float $chargeTaxAmount = null, ?float $chargeShownTotal = null, ?string $checkoutKey = null, ?OrderCheckoutStep $checkoutStep = null, ?string $checkoutStepAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -251,6 +255,15 @@ class Orders extends Service
         if (!is_null($placedByRepExternalId)) {
             Client::appendQuery($apiQuery, 'placed_by_rep_external_id', $placedByRepExternalId, 'form', true, false);
         }
+        if (!is_null($checkoutKey)) {
+            Client::appendQuery($apiQuery, 'checkout_key', $checkoutKey, 'form', true, false);
+        }
+        if (!is_null($checkoutStep)) {
+            Client::appendQuery($apiQuery, 'checkout_step', $checkoutStep, 'form', true, false);
+        }
+        if (!is_null($checkoutStepAt)) {
+            Client::appendQuery($apiQuery, 'checkout_step_at', $checkoutStepAt, 'form', true, false);
+        }
         if (!is_null($importedAt)) {
             Client::appendQuery($apiQuery, 'imported_at', $importedAt, 'form', true, false);
         }
@@ -277,6 +290,296 @@ class Orders extends Service
 
         $apiResponse = $this->client->call(
             Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Places the order a calculation was worked out for, and takes no figure from
+     * the caller: the body names the calculation and what an order carries that
+     * costs nothing. While the calculation holds and nothing in the cart has
+     * changed, the order is placed from exactly that calculation. Otherwise the
+     * purchase is worked out again. Is it the same goods at the same total, the
+     * order goes through; is it another total, nothing is ordered and the answer
+     * is 409 'total_changed' with the new calculation in details.calculation, for
+     * the buyer to agree to. What the calculation takes off is spent on the order
+     * as soon as it exists, whether it is placed or waits for an approval, and
+     * given back when it breaks off, is rejected or is cancelled as a whole. The
+     * cart or quote is told what it became. Whether the order is placed or waits
+     * for an approval follows the rules of POST /orders/place. ONE state of a
+     * cart becomes ONE order: the call can be repeated after a lost connection
+     * and is answered with the order it made, by 200 instead of 201, and does
+     * whatever the first call did not get to (see `unfinished`). In a shop that
+     * has its spending approved in procurement (the setting
+     * checkout_through_procurement) a buyer's own call is 403 'use_procurement';
+     * the shop's own systems can still order from a calculation. All of it
+     * happens in the market of the calculation, whichever one the call names.
+     *
+     * @param string $calculationId
+     * @param string|\Revenexx\Omitted|null $costCenter
+     * @param string|\Revenexx\Omitted|null $customerOrderNumber
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $placedByRep
+     * @param array|\Revenexx\Omitted|null $userData
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersCheckout(string $calculationId, string|\Revenexx\Omitted|null $costCenter = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $placedByRep = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orders/checkout'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['calculation_id'] = $calculationId;
+        if ($costCenter !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center'] = $costCenter;
+        }
+        if ($customerOrderNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_order_number'] = $customerOrderNumber;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($placedByRep !== \Revenexx\Omitted::Value) {
+            $apiParams['placed_by_rep'] = $placedByRep;
+        }
+        if ($userData !== \Revenexx\Omitted::Value) {
+            $apiParams['user_data'] = $userData;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * What an app on a buyer's phone calls before anything is ordered, and again
+     * whenever the buyer changes a choice. It names a cart or an accepted quote
+     * and what has been chosen so far, and gets the CALCULATION: every position
+     * with its price, the ways to ship and to pay with what they cost, what
+     * promotions and vouchers take off, what installed apps add, the tax per rate
+     * and the total. All of it is looked up by this app from the shop's own apps;
+     * nothing in the calculation comes from the caller, and a body that carries
+     * an amount is refused. It happens in the market the call names, or in the
+     * shop's default one. The cart on its own is enough to begin with: what is
+     * missing is listed under `open`, and what keeps the shop from taking the
+     * purchase under `blocks`. The calculation is kept here until `valid_until`
+     * (the setting checkout_calculation_minutes) and POST /orders/checkout orders
+     * from it. The same cart with the same choices is answered with the same
+     * calculation while it holds. Nothing is ordered, reserved or spent by this
+     * call. An accepted quote keeps the prices, the freight and the addresses
+     * that were agreed; only the payment method is still chosen.
+     *
+     * @param array|\Revenexx\Omitted|null $billingAddress
+     * @param string|\Revenexx\Omitted|null $calculationId
+     * @param string|\Revenexx\Omitted|null $cartId
+     * @param array|\Revenexx\Omitted|null $payment
+     * @param string|\Revenexx\Omitted|null $quoteId
+     * @param string|\Revenexx\Omitted|null $requestedDeliveryDate
+     * @param array|\Revenexx\Omitted|null $shipping
+     * @param array|\Revenexx\Omitted|null $shippingAddress
+     * @param array|\Revenexx\Omitted|null $voucherCodes
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersCheckoutCalculate(array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $calculationId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $cartId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payment = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $quoteId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $requestedDeliveryDate = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shippingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $voucherCodes = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orders/checkout/calculate'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        if ($billingAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['billing_address'] = $billingAddress;
+        }
+        if ($calculationId !== \Revenexx\Omitted::Value) {
+            $apiParams['calculation_id'] = $calculationId;
+        }
+        if ($cartId !== \Revenexx\Omitted::Value) {
+            $apiParams['cart_id'] = $cartId;
+        }
+        if ($payment !== \Revenexx\Omitted::Value) {
+            $apiParams['payment'] = $payment;
+        }
+        if ($quoteId !== \Revenexx\Omitted::Value) {
+            $apiParams['quote_id'] = $quoteId;
+        }
+        if ($requestedDeliveryDate !== \Revenexx\Omitted::Value) {
+            $apiParams['requested_delivery_date'] = $requestedDeliveryDate;
+        }
+        if ($shipping !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping'] = $shipping;
+        }
+        if ($shippingAddress !== \Revenexx\Omitted::Value) {
+            $apiParams['shipping_address'] = $shippingAddress;
+        }
+        if ($voucherCodes !== \Revenexx\Omitted::Value) {
+            $apiParams['voucher_codes'] = $voucherCodes;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * A calculation as it was worked out, for a client that has lost it and for
+     * the app a shop has its spending approved in, which reads the figures here
+     * instead of believing whoever hands them on. The figures are the stored ones
+     * and are not looked up again, so a calculation reads the same after it has
+     * run out: `valid_until` says whether it still holds, and `order_id` whether
+     * an order was placed from it. What depends on who asks is worked out for
+     * this call: whether the order would wait for an approval, whether this
+     * account may order, and which app takes the order. A calculation is gone
+     * about a day after it ran out.
+     *
+     * @param string $id
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersCheckoutCalculationsGet(string $id): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/orders/checkout/calculations/{id}'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * What the app a shop has its spending approved in calls before it asks
+     * anybody: it names a calculation like POST /orders/checkout does, and gets
+     * the calculation and the order it would become, to the last figure, without
+     * ordering it. That app decides by the calculation, keeps the order for as
+     * long as the approval takes, and hands it to POST /orders/place unchanged
+     * once it is given. The calculation may be long gone by then: the order has
+     * the positions, line totals, discounts and total it was prepared with, and
+     * nothing is looked up again except whether a voucher or a promotion it takes
+     * off was used up meanwhile. Whatever would keep the purchase from being
+     * ordered now keeps it from being prepared, with the same answers, so nobody
+     * is asked to approve what cannot be ordered. The setting
+     * checkout_through_procurement is no reason: this call is what that road is
+     * made of. An app that names the buyer it acts for is answered what that
+     * buyer may see and do. Nothing is ordered, reserved, spent or closed.
+     *
+     * @param string $calculationId
+     * @param string|\Revenexx\Omitted|null $costCenter
+     * @param string|\Revenexx\Omitted|null $customerOrderNumber
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $placedByRep
+     * @param array|\Revenexx\Omitted|null $userData
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function ordersCheckoutPrepare(string $calculationId, string|\Revenexx\Omitted|null $costCenter = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $placedByRep = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/orders/checkout/prepare'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['calculation_id'] = $calculationId;
+        if ($costCenter !== \Revenexx\Omitted::Value) {
+            $apiParams['cost_center'] = $costCenter;
+        }
+        if ($customerOrderNumber !== \Revenexx\Omitted::Value) {
+            $apiParams['customer_order_number'] = $customerOrderNumber;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($placedByRep !== \Revenexx\Omitted::Value) {
+            $apiParams['placed_by_rep'] = $placedByRep;
+        }
+        if ($userData !== \Revenexx\Omitted::Value) {
+            $apiParams['user_data'] = $userData;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
             $apiPath,
             $apiHeaders,
             $apiParams,
@@ -1042,10 +1345,11 @@ class Orders extends Service
      * @param array|\Revenexx\Omitted|null $surcharges
      * @param ?string $idempotencyKey
      * @param array|\Revenexx\Omitted|null $charges
+     * @param array|\Revenexx\Omitted|null $checkout
      * @throws RevenexxException
      * @return array
      */
-    public function ordersPlace(array $items, array|\Revenexx\Omitted|null $attribution = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $buyer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $cartId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $discounts = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $grandTotal = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payment = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $placedByRep = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $requestedDeliveryDate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderCountry = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shippingAddress = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $shippingTotal = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $surcharges = \Revenexx\Omitted::Value, ?string $idempotencyKey = null, array|\Revenexx\Omitted|null $charges = \Revenexx\Omitted::Value): array
+    public function ordersPlace(array $items, array|\Revenexx\Omitted|null $attribution = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $buyer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $cartId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $currency = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $discounts = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $externalRefs = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $grandTotal = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payment = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $placedByRep = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $requestedDeliveryDate = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderCountry = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shippingAddress = \Revenexx\Omitted::Value, float|\Revenexx\Omitted|null $shippingTotal = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $sourceData = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $surcharges = \Revenexx\Omitted::Value, ?string $idempotencyKey = null, array|\Revenexx\Omitted|null $charges = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $checkout = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1073,6 +1377,9 @@ class Orders extends Service
         }
         if ($charges !== \Revenexx\Omitted::Value) {
             $apiParams['charges'] = $charges;
+        }
+        if ($checkout !== \Revenexx\Omitted::Value) {
+            $apiParams['checkout'] = $checkout;
         }
         if ($contactId !== \Revenexx\Omitted::Value) {
             $apiParams['contact_id'] = $contactId;
@@ -1659,11 +1966,11 @@ class Orders extends Service
      * two have no constraint behind them and are enforced by the routes instead
      * — 'return-resolutions' and 'event-names' — and the set itself says
      * which ('source'). Discovery for the vocabulary routes. Names:
-     * cancellation-kinds, cancellation-scopes, comment-visibilities,
-     * compare-reasons, delivery-sources, delivery-statuses, discount-applies-to,
-     * discount-effect-kinds, discount-placements, discount-sources,
-     * discount-value-types, event-names, fulfillment-statuses, item-types,
-     * order-cancellation-kinds, payment-statuses, refund-modes,
+     * cancellation-kinds, cancellation-scopes, checkout-steps,
+     * comment-visibilities, compare-reasons, delivery-sources, delivery-statuses,
+     * discount-applies-to, discount-effect-kinds, discount-placements,
+     * discount-sources, discount-value-types, event-names, fulfillment-statuses,
+     * item-types, order-cancellation-kinds, payment-statuses, refund-modes,
      * return-reason-tones, return-resolutions, return-statuses, statuses. Fetch
      * one with GET /orders/vocabularies/{name}; a client holding the qualified
      * pair 'orders.<name>' builds that URL from the pair alone. 'title' and
@@ -1723,11 +2030,11 @@ class Orders extends Service
      * transition that accepts them. 'title' and 'description' are locale maps
      * where the copy was written and plain strings where the key-derived fallback
      * answered, on the vocabulary and on every value alike. Names:
-     * cancellation-kinds, cancellation-scopes, comment-visibilities,
-     * compare-reasons, delivery-sources, delivery-statuses, discount-applies-to,
-     * discount-effect-kinds, discount-placements, discount-sources,
-     * discount-value-types, event-names, fulfillment-statuses, item-types,
-     * order-cancellation-kinds, payment-statuses, refund-modes,
+     * cancellation-kinds, cancellation-scopes, checkout-steps,
+     * comment-visibilities, compare-reasons, delivery-sources, delivery-statuses,
+     * discount-applies-to, discount-effect-kinds, discount-placements,
+     * discount-sources, discount-value-types, event-names, fulfillment-statuses,
+     * item-types, order-cancellation-kinds, payment-statuses, refund-modes,
      * return-reason-tones, return-resolutions, return-statuses, statuses.
      *
      * @param OrdersVocabulariesGetName $name

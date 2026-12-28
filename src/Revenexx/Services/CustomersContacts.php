@@ -248,10 +248,11 @@ class CustomersContacts extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?string $deletionRequestedAt
      * @throws RevenexxException
      * @return array
      */
-    public function customersContactsList(?string $id = null, ?string $organizationId = null, ?string $email = null, ?string $username = null, ?string $firstName = null, ?string $lastName = null, ?string $phone = null, ?string $jobTitle = null, ?string $salutation = null, ?string $role = null, ?CustomersContactsListStatus $status = null, ?CustomersContactsListShopAccess $shopAccess = null, ?string $invitedAt = null, ?string $accessBlockedReason = null, ?OrderApprovalMode $orderApprovalMode = null, ?float $orderApprovalLimit = null, ?RegistrationStatus $registrationStatus = null, ?string $registrationDecidedAt = null, ?string $registrationDecidedBy = null, ?string $registrationReason = null, ?string $locale = null, ?bool $consentMarketing = null, ?string $lifecycleStage = null, ?string $lifecycleChangedAt = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $ownerId = null, ?int $leadScore = null, ?string $consentMarketingSyncedAt = null, ?bool $isPrimary = null, ?string $externalUserId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function customersContactsList(?string $id = null, ?string $organizationId = null, ?string $email = null, ?string $username = null, ?string $firstName = null, ?string $lastName = null, ?string $phone = null, ?string $jobTitle = null, ?string $salutation = null, ?string $role = null, ?CustomersContactsListStatus $status = null, ?CustomersContactsListShopAccess $shopAccess = null, ?string $invitedAt = null, ?string $accessBlockedReason = null, ?OrderApprovalMode $orderApprovalMode = null, ?float $orderApprovalLimit = null, ?RegistrationStatus $registrationStatus = null, ?string $registrationDecidedAt = null, ?string $registrationDecidedBy = null, ?string $registrationReason = null, ?string $locale = null, ?bool $consentMarketing = null, ?string $lifecycleStage = null, ?string $lifecycleChangedAt = null, ?LeadSource $leadSource = null, ?string $leadSourceRef = null, ?string $ownerId = null, ?int $leadScore = null, ?string $consentMarketingSyncedAt = null, ?bool $isPrimary = null, ?string $externalUserId = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $deletedAt = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeAt = null, ?string $purgeBlockedReason = null, ?string $createdAt = null, ?string $updatedAt = null, ?Trashed $trashed = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?string $deletionRequestedAt = null): array
     {
         $apiPath = str_replace(
             [],
@@ -376,6 +377,9 @@ class CustomersContacts extends Service
         }
         if (!is_null($purgeBlockedReason)) {
             Client::appendQuery($apiQuery, 'purge_blocked_reason', $purgeBlockedReason, 'form', true, false);
+        }
+        if (!is_null($deletionRequestedAt)) {
+            Client::appendQuery($apiQuery, 'deletion_requested_at', $deletionRequestedAt, 'form', true, false);
         }
         if (!is_null($createdAt)) {
             Client::appendQuery($apiQuery, 'created_at', $createdAt, 'form', true, false);
@@ -1462,6 +1466,53 @@ class CustomersContacts extends Service
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The buyer leaves. They are signed out everywhere, cannot sign in any more
+     * and are gone from every list at once; what is stored about them is deleted
+     * for good when the tenant's trash retention runs out, thirty days later at
+     * the latest. Until then the merchant can restore the person. Their company,
+     * its orders and its documents stay. The call names nobody: it closes the
+     * account of the buyer the session belongs to.
+     *
+     * @param bool $confirm
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function customersMyAccountClose(bool $confirm, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/customers/my/account/close'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams['confirm'] = $confirm;
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
         $apiHeaders['accept'] = 'application/json';
         if (!is_null($idempotencyKey)) {
             $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);

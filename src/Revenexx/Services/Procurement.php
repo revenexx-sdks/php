@@ -26,6 +26,11 @@ class Procurement extends Service
     }
 
     /**
+     * Returns the approval rules, inactive ones included, one page at a time.
+     * Every column doubles as an exact-match query filter; an unknown query key
+     * is refused with 400 `unknown_filter`. A `limit` above 200 is read as 200. A
+     * buyer's own call is refused with 403 `buyer_not_permitted`.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -71,6 +76,13 @@ class Procurement extends Service
     }
 
     /**
+     * Adds an approval rule that applies from the next checkout submission. A
+     * rule without `cost_center_id` applies to every cart; with one, only to
+     * carts that book to that cost centre. An `approver_type` of `role` needs
+     * `approver_role`, and `contact` needs `approver_contact_id` (400
+     * `approver_missing`). A buyer's own call is refused with 403
+     * `buyer_not_permitted`.
+     *
      * @param ApprovalRuleCreateRequestCondition $condition
      * @param ApprovalRuleCreateRequestEffect $effect
      * @param string $name
@@ -155,6 +167,10 @@ class Procurement extends Service
     }
 
     /**
+     * Removes the rule for good. Approvals it already created stay as they are.
+     * Set `active: false` to switch a rule off instead. An unknown id answers
+     * 404. A buyer's own call is refused with 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -193,6 +209,10 @@ class Procurement extends Service
     }
 
     /**
+     * Returns one approval rule with its condition, effect and approver. An
+     * unknown id answers 404. A buyer's own call is refused with 403
+     * `buyer_not_permitted`.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -227,6 +247,11 @@ class Procurement extends Service
     }
 
     /**
+     * Changes the fields the body names. The rule that results must still name
+     * the approver its `approver_type` needs (400 `approver_missing`). Approvals
+     * already created keep their approver. An unknown id answers 404. A buyer's
+     * own call is refused with 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @param ?bool $active
      * @param string|\Revenexx\Omitted|null $approverContactId
@@ -318,6 +343,12 @@ class Procurement extends Service
     }
 
     /**
+     * Returns the records of budget given back for cancelled or returned orders,
+     * with their state. Every column doubles as an exact-match query filter; an
+     * unknown query key is refused with 400 `unknown_filter`. A `limit` above 200
+     * is read as 200. A buyer's own call is refused with 403
+     * `buyer_not_permitted`.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -363,6 +394,10 @@ class Procurement extends Service
     }
 
     /**
+     * Returns one budget release with its order, scope, state and what was
+     * released or skipped. An unknown id answers 404. A buyer's own call is
+     * refused with 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -397,6 +432,12 @@ class Procurement extends Service
     }
 
     /**
+     * Tries again to give the budget back. Only a `pending` or `refused` record
+     * is accepted (409). The record in the answer shows the result: `released`,
+     * `skipped`, `refused`, or `pending` when the order's budget is not booked
+     * yet or the call failed for a passing reason. An unknown id answers 404. A
+     * buyer's own call is refused with 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -435,6 +476,11 @@ class Procurement extends Service
     }
 
     /**
+     * Closes a `refused` release by hand, so the budget stays booked. `note` is
+     * required (400). Any other state is refused with 409. An acting contact
+     * needs `revenexx.customers.organizations.manage` (403); a call acting for no
+     * contact is accepted.
+     *
      * @param string $id
      * @param string $note
      * @param ?string $idempotencyKey
@@ -476,6 +522,12 @@ class Procurement extends Service
     }
 
     /**
+     * Returns the records of checkouts that became an order without approval,
+     * with the state of their budget booking. Every column doubles as an
+     * exact-match query filter; an unknown query key is refused with 400
+     * `unknown_filter`. A `limit` above 200 is read as 200. A buyer's own call is
+     * refused with 403 `buyer_not_permitted`.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -521,6 +573,10 @@ class Procurement extends Service
     }
 
     /**
+     * Returns one direct order record with its cart, order, amount and booking
+     * state. An unknown id answers 404. A buyer's own call is refused with 403
+     * `buyer_not_permitted`.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -555,6 +611,12 @@ class Procurement extends Service
     }
 
     /**
+     * Books the budget again, with the amounts recorded at checkout. Only a
+     * `commit_pending` or `commit_refused` record is accepted (409). A failure
+     * still answers 200, with `budget_pending: true` and the reason in
+     * `budget_error`. An unknown id answers 404. A buyer's own call is refused
+     * with 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -593,6 +655,11 @@ class Procurement extends Service
     }
 
     /**
+     * Closes a `commit_refused` record by hand, so its budget is never booked.
+     * `note` is required (400). Any other state is refused with 409. An acting
+     * contact needs `revenexx.customers.organizations.manage` (403); a call
+     * acting for no contact is accepted.
+     *
      * @param string $id
      * @param string $note
      * @param ?string $idempotencyKey
@@ -640,7 +707,8 @@ class Procurement extends Service
      * an order line pointing at nothing. `status` widens or narrows which request
      * states count. Each line carries its request's `request_number` and
      * `request_status`; lines are ordered by request number, then position. Not
-     * narrowed for a storefront contact, like every read address here.
+     * narrowed for a storefront contact, like every read address here. A buyer's
+     * own call is refused with 403 `buyer_not_permitted`.
      *
      * @param string $productId
      * @param ?string $status
@@ -689,6 +757,14 @@ class Procurement extends Service
     }
 
     /**
+     * Returns approvals in every state, not only open ones. Filter by
+     * `status=pending` for those still open, or `purchase_request_id` for those
+     * of one request. A buyer's own call is answered with their company's
+     * approvals, or with those naming them when it filters by their own
+     * `approver_contact_id`. Every column doubles as an exact-match query filter;
+     * an unknown query key is refused with 400 `unknown_filter`. A `limit` above
+     * 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -734,6 +810,9 @@ class Procurement extends Service
     }
 
     /**
+     * Returns one approval with its approver, state and, once decided, who
+     * decided it and why. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -768,6 +847,15 @@ class Procurement extends Service
     }
 
     /**
+     * Approves one layer for the acting contact, who must hold
+     * `revenexx.orders.approve` and be the contact or role the approval names, if
+     * it names one (403). With separation of duties switched on, the requester is
+     * refused with 403 `separation_of_duties`. Refused with 409 when the approval
+     * or request is already decided, or an earlier layer of the same cost centre
+     * is open. The last approval marks the request `approved`, then places the
+     * order and confirms the budget. If the order cannot be placed yet, the
+     * answer carries `order_pending: true`.
+     *
      * @param string $id
      * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
@@ -811,6 +899,14 @@ class Procurement extends Service
     }
 
     /**
+     * Declines the request as a whole for the acting contact, who must hold
+     * `revenexx.orders.approve` and be the contact or role this approval names,
+     * if it names one (403). Every other open approval is cancelled and the
+     * budget reservation is withdrawn. Refused with 409 when the approval or
+     * request is already decided, or an earlier layer of the same cost centre is
+     * open. If the budget cannot be released yet, the answer carries
+     * `budget_pending: true`.
+     *
      * @param string $id
      * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
@@ -854,6 +950,13 @@ class Procurement extends Service
     }
 
     /**
+     * Returns the recorded outcomes of purchase requests, such as requested,
+     * approved or ordered, one page at a time. Filter by `purchase_request_id` to
+     * follow one request; a buyer's own call must (400
+     * `purchase_request_required`). The app writes them; callers only read. Every
+     * column doubles as an exact-match query filter; an unknown query key is
+     * refused with 400 `unknown_filter`. A `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -899,6 +1002,9 @@ class Procurement extends Service
     }
 
     /**
+     * Returns one recorded outcome with its name, acting party and a snapshot of
+     * the request. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -933,6 +1039,12 @@ class Procurement extends Service
     }
 
     /**
+     * Returns lines of purchase requests, one page at a time. Filter by
+     * `purchase_request_id` for the lines of one request; a buyer's own call must
+     * (400 `purchase_request_required`). Every column doubles as an exact-match
+     * query filter; an unknown query key is refused with 400 `unknown_filter`. A
+     * `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -982,6 +1094,13 @@ class Procurement extends Service
     }
 
     /**
+     * Adds a line to a `pending` request; any other state is refused with 409
+     * `request_settled`. The budget reservation is moved first, and a refusal
+     * there leaves the request unchanged. The request's `item_count` and totals
+     * are then calculated again. Send `line_total` and `tax_amount`: they are not
+     * calculated for the stored line. A buyer's own call is refused with 403
+     * `buyer_not_permitted`.
+     *
      * @param string $name
      * @param string $purchaseRequestId
      * @param float $quantity
@@ -1102,6 +1221,13 @@ class Procurement extends Service
     }
 
     /**
+     * Removes a line from a `pending` request and recalculates the request's
+     * totals; any other state is refused with 409 `request_settled`. The budget
+     * reservation is reduced to what the remaining lines book. Removing the last
+     * amount booked to a cost centre releases the whole reservation, and the
+     * request cannot reserve again (409). An unknown id answers 404. A buyer's
+     * own call is refused with 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -1140,6 +1266,8 @@ class Procurement extends Service
     }
 
     /**
+     * Returns one purchase request line. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -1174,6 +1302,14 @@ class Procurement extends Service
     }
 
     /**
+     * Changes the fields the body names on a line of a `pending` request, then
+     * moves the budget reservation and recalculates the request's totals. A line
+     * counts with its stored `line_total` and `tax_amount`, so send new ones when
+     * the quantity, price or tax rate changes. A decided request accepts only
+     * origin fields (409 `request_settled`). Moving a line to another request is
+     * refused with 400 `line_request_fixed`. A buyer's own call is refused with
+     * 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @param array|\Revenexx\Omitted|null $configuration
      * @param string|\Revenexx\Omitted|null $costCenter
@@ -1301,6 +1437,12 @@ class Procurement extends Service
     }
 
     /**
+     * Returns the tenant's purchase requests, one page at a time, in every state.
+     * A buyer's own call is answered with their company's requests only; a filter
+     * naming another company is refused with 400 `buyer_mismatch`. Every column
+     * doubles as an exact-match query filter; an unknown query key is refused
+     * with 400 `unknown_filter`. A `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -1365,7 +1507,8 @@ class Procurement extends Service
      * A row that says what is stored is `unchanged`. One row per request per
      * batch (`duplicate_in_batch`). 1 to 100 rows per call (400 `batch_too_large`
      * / `invalid_batch`); rows the call has no time left for are answered
-     * `not_processed`.
+     * `not_processed`. A buyer's own call is refused with 403
+     * `buyer_not_permitted`.
      *
      * @param array $rows
      * @param ?bool $dryRun
@@ -1419,7 +1562,8 @@ class Procurement extends Service
      * submitted, reserved or signed for (RAD-427). A request with lines or
      * approvals is refused with 409 `request_has_lines` /
      * `request_has_approvals`, `details: { lines, approvals }`: cancel it
-     * instead. Answers `{ deleted: true, id }`.
+     * instead. Answers `{ deleted: true, id }`. A buyer's own call is refused
+     * with 403 `buyer_not_permitted`.
      *
      * @param string $id
      * @param ?string $idempotencyKey
@@ -1459,6 +1603,10 @@ class Procurement extends Service
     }
 
     /**
+     * Returns one purchase request with its state, totals and address snapshots.
+     * Its lines and approvals are separate lists, filtered by
+     * `purchase_request_id`. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -1493,6 +1641,15 @@ class Procurement extends Service
     }
 
     /**
+     * Corrects a stored request and moves no budget. While it is `pending`, spend
+     * fields can be corrected; afterwards only references, snapshots, notes and
+     * origin fields (409 `request_settled`), and no addresses once it is
+     * `ordered` (409 `address_handed_over`). State fields are refused with 400
+     * `lifecycle_column`, and what the request was submitted with with 400
+     * `submission_column`. A field sent exactly as stored is ignored. An unknown
+     * id answers 404. A buyer's own call is refused with 403
+     * `buyer_not_permitted`.
+     *
      * @param string $id
      * @param array|\Revenexx\Omitted|null $billingAddress
      * @param PurchaseRequestUpdateRequestBudgetBasis|\Revenexx\Omitted|null $budgetBasis
@@ -1648,6 +1805,13 @@ class Procurement extends Service
     }
 
     /**
+     * Approves all open layers of a `pending` request at once, then places the
+     * order. A contact needs `revenexx.customers.organizations.manage` and
+     * `revenexx.orders.approve` (403); a call acting for no contact is accepted.
+     * With separation of duties switched on, the requester is refused with 403
+     * `separation_of_duties`. A request that is not `pending` is refused with
+     * 409.
+     *
      * @param string $id
      * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
@@ -1691,6 +1855,13 @@ class Procurement extends Service
     }
 
     /**
+     * Cancels a `pending` request, closes its open approvals and withdraws its
+     * budget reservation; any other state is refused with 409. A contact may
+     * cancel their own request, or any request with
+     * `revenexx.customers.organizations.manage` (403). A call acting for no
+     * contact is accepted. If the budget cannot be released yet, the answer
+     * carries `budget_pending: true`.
+     *
      * @param string $id
      * @param string|\Revenexx\Omitted|null $reason
      * @param ?string $idempotencyKey
@@ -1734,6 +1905,14 @@ class Procurement extends Service
     }
 
     /**
+     * Places the order for an `approved` request and confirms its budget, for use
+     * when this did not finish at approval. It does not place a second order, and
+     * an `ordered` request is answered again. While the order waits for its own
+     * approval, the answer carries `order_pending: true`. An order called off
+     * before it was placed cancels the request. A `pending`, `declined` or
+     * `cancelled` request is refused with 409. A buyer's own call is refused with
+     * 403 `buyer_not_permitted`.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -1772,6 +1951,13 @@ class Procurement extends Service
     }
 
     /**
+     * Finishes what earlier calls left open: orders for approved requests, budget
+     * withdrawals and commits, missing outcome records and budget releases. It
+     * also looks for cancelled and returned orders whose budget is due back. It
+     * handles up to `limit` records per state and lists failures in `failed`
+     * without stopping. It runs hourly by itself, so a call is needed only to run
+     * it early. A buyer's own call is refused with 403 `buyer_not_permitted`.
+     *
      * @param ?int $limit
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -1814,6 +2000,17 @@ class Procurement extends Service
     }
 
     /**
+     * Checks a cart against the approval rules and answers 201 with either an
+     * order or a purchase request with its approvals. It answers 409 when a rule
+     * blocks the cart (`prevent`), a cost centre has no active budget
+     * (`no_budget`), currencies differ (`currency_mismatch`) or the cart's
+     * request was declined or cancelled (`decided`). A repeat for the same
+     * `cart_id` answers 200 and finishes what is missing. When the budget cannot
+     * be moved after creation, the answer carries `budget_pending: true`. A
+     * refusal by another app is answered with 502. A buyer submits for
+     * themselves: a body naming somebody else is refused with 400
+     * `buyer_mismatch`.
+     *
      * @param string $cartId
      * @param array $items
      * @param array|\Revenexx\Omitted|null $billingAddress
@@ -1831,10 +2028,12 @@ class Procurement extends Service
      * @param array|\Revenexx\Omitted|null $shippingAddress
      * @param array|\Revenexx\Omitted|null $userData
      * @param ?string $idempotencyKey
+     * @param array|\Revenexx\Omitted|null $charges
+     * @param array|\Revenexx\Omitted|null $surcharges
      * @throws RevenexxException
      * @return array
      */
-    public function procurementSubmit(string $cartId, array $items, array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $buyer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalRef = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payment = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderCountry = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shippingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
+    public function procurementSubmit(string $cartId, array $items, array|\Revenexx\Omitted|null $billingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $buyer = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $channelId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $contactId = \Revenexx\Omitted::Value, ?string $currency = null, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $externalRef = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $organizationId = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $payment = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $senderCountry = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shipping = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $shippingAddress = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value, ?string $idempotencyKey = null, array|\Revenexx\Omitted|null $charges = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $surcharges = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1854,6 +2053,9 @@ class Procurement extends Service
         $apiParams['cart_id'] = $cartId;
         if ($channelId !== \Revenexx\Omitted::Value) {
             $apiParams['channel_id'] = $channelId;
+        }
+        if ($charges !== \Revenexx\Omitted::Value) {
+            $apiParams['charges'] = $charges;
         }
         if ($contactId !== \Revenexx\Omitted::Value) {
             $apiParams['contact_id'] = $contactId;
@@ -1886,6 +2088,9 @@ class Procurement extends Service
         if ($shippingAddress !== \Revenexx\Omitted::Value) {
             $apiParams['shipping_address'] = $shippingAddress;
         }
+        if ($surcharges !== \Revenexx\Omitted::Value) {
+            $apiParams['surcharges'] = $surcharges;
+        }
         if ($userData !== \Revenexx\Omitted::Value) {
             $apiParams['user_data'] = $userData;
         }
@@ -1912,14 +2117,32 @@ class Procurement extends Service
     }
 
     /**
-     * @param string $cartId
+     * The checkout that takes no amounts. Staff and integrations name a cart: it
+     * is read from carts and decided as /procurement/submit decides it. A buyer's
+     * app names the calculation the orders app worked out for it. The approval
+     * rules and the budgets are held against that calculation: the goods after
+     * promotions, and the charges the company pays, its ERP's own included. What
+     * nothing holds is ordered from the calculation at once (`direct`). What a
+     * rule holds, what the buyer may not order alone, and a purchase whose price
+     * is provisional in a shop with approval rules becomes a purchase request
+     * that keeps the whole calculation (`approval`), and is ordered from it once
+     * it is approved. One purchase leads to one order or one request. A client
+     * that got no answer hands the same calculation in again and is told what
+     * became of it, by 200 instead of 201. What the orders app refuses is
+     * answered with its status, `code`, `message` and `details`.
+     *
+     * @param ?string $cartId
      * @param string|\Revenexx\Omitted|null $costCenterId
      * @param string|\Revenexx\Omitted|null $customerOrderNumber
      * @param ?string $idempotencyKey
+     * @param ?string $calculationId
+     * @param array|\Revenexx\Omitted|null $metadata
+     * @param string|\Revenexx\Omitted|null $placedByRep
+     * @param array|\Revenexx\Omitted|null $userData
      * @throws RevenexxException
      * @return array
      */
-    public function procurementSubmitCart(string $cartId, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, ?string $idempotencyKey = null): array
+    public function procurementSubmitCart(?string $cartId = null, string|\Revenexx\Omitted|null $costCenterId = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $customerOrderNumber = \Revenexx\Omitted::Value, ?string $idempotencyKey = null, ?string $calculationId = null, array|\Revenexx\Omitted|null $metadata = \Revenexx\Omitted::Value, string|\Revenexx\Omitted|null $placedByRep = \Revenexx\Omitted::Value, array|\Revenexx\Omitted|null $userData = \Revenexx\Omitted::Value): array
     {
         $apiPath = str_replace(
             [],
@@ -1930,12 +2153,26 @@ class Procurement extends Service
         $apiQuery = [];
 
         $apiParams = [];
-        $apiParams['cart_id'] = $cartId;
+        if (!is_null($calculationId)) {
+            $apiParams['calculation_id'] = $calculationId;
+        }
+        if (!is_null($cartId)) {
+            $apiParams['cart_id'] = $cartId;
+        }
         if ($costCenterId !== \Revenexx\Omitted::Value) {
             $apiParams['cost_center_id'] = $costCenterId;
         }
         if ($customerOrderNumber !== \Revenexx\Omitted::Value) {
             $apiParams['customer_order_number'] = $customerOrderNumber;
+        }
+        if ($metadata !== \Revenexx\Omitted::Value) {
+            $apiParams['metadata'] = $metadata;
+        }
+        if ($placedByRep !== \Revenexx\Omitted::Value) {
+            $apiParams['placed_by_rep'] = $placedByRep;
+        }
+        if ($userData !== \Revenexx\Omitted::Value) {
+            $apiParams['user_data'] = $userData;
         }
 
         $apiHeaders = [];
@@ -1960,6 +2197,9 @@ class Procurement extends Service
     }
 
     /**
+     * Returns the names and titles of the closed value sets this app uses,
+     * without their values. Read one by name for its values.
+     *
      * @throws RevenexxException
      * @return array
      */
@@ -1993,6 +2233,9 @@ class Procurement extends Service
     }
 
     /**
+     * Returns every value of one set with its title and badge tone, in the order
+     * a select should offer them. An unknown name answers 404.
+     *
      * @param ProcurementVocabulariesGetName $name
      * @throws RevenexxException
      * @return array

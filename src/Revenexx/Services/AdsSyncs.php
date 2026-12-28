@@ -118,6 +118,12 @@ class AdsSyncs extends Service
     }
 
     /**
+     * Links an audience to an ad account. `ad_account_id`, `audience_id` and
+     * `subscription_type` are required, and a missing subscription type is
+     * refused with 400 `subscription_type_required`. Nothing is uploaded by this
+     * call. An audience already synced to the account is refused with 409
+     * `sync_exists`, and an account in the trash with 409 `in_trash`.
+     *
      * @param string $adAccountId
      * @param string $audienceId
      * @param string $subscriptionType
@@ -178,6 +184,10 @@ class AdsSyncs extends Service
     }
 
     /**
+     * Removes the sync for good, so no further uploads are requested for it. The
+     * call sends nothing to the ad platform, so an audience already there stays.
+     * To pause a sync, set `active: false` instead. An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -216,6 +226,9 @@ class AdsSyncs extends Service
     }
 
     /**
+     * Returns one audience sync with its state, the counts reported for the last
+     * upload and the last error. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -250,6 +263,12 @@ class AdsSyncs extends Service
     }
 
     /**
+     * Changes `active`, `subscription_type`, `audience_code`,
+     * `external_audience_id` or `metadata`; other fields are ignored. Another
+     * account or audience is refused with 400 `sync_fixed`, and an empty
+     * subscription type with 400 `subscription_type_required`. A sync of an
+     * account in the trash is refused with 409 `in_trash`.
+     *
      * @param string $id
      * @param ?bool $active
      * @param ?string $adAccountId
@@ -364,7 +383,9 @@ class AdsSyncs extends Service
     }
 
     /**
-     * Announces `audience_sync.requested` for the workflow of the platform.
+     * An account used with the own login is uploaded by the next run, within ten
+     * minutes, and `announced` is false. For any other, `audience_sync.requested`
+     * is announced for the workflow.
      *
      * @param string $id
      * @param array $data
@@ -407,6 +428,13 @@ class AdsSyncs extends Service
     }
 
     /**
+     * Records the outcome of an upload, as reported by the connector workflow.
+     * With `ok: false` or an `error` the sync becomes `failed`; otherwise it
+     * becomes `synced` and `last_synced_at` is set. The ad account takes over the
+     * error, or on success its last error is cleared and an `error` status
+     * returns to `connected`. A sync of an account in the trash is refused with
+     * 409 `account_in_trash`.
+     *
      * @param string $id
      * @param ?string $error
      * @param ?string $externalAudienceId

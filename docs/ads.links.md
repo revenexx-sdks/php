@@ -25,6 +25,8 @@ GET https://api.revenexx.com/v1/ads/campaign-links
 POST https://api.revenexx.com/v1/ads/campaign-links
 ```
 
+** Lists an ad campaign of an ad account, mapped to a campaign when `campaign_id` is given. `ad_account_id` and `external_campaign_id` are required. An ad campaign already listed for the account is refused with 409 `link_exists`, and an account in the trash with 409 `in_trash`. A spend import also lists ad campaigns it has not seen before. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -43,6 +45,8 @@ POST https://api.revenexx.com/v1/ads/campaign-links
 DELETE https://api.revenexx.com/v1/ads/campaign-links/{id}
 ```
 
+** Removes the link for good. A link with imported spend is refused with 409 `link_in_use`. A later spend import of the same ad campaign lists it again. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -54,6 +58,8 @@ DELETE https://api.revenexx.com/v1/ads/campaign-links/{id}
 GET https://api.revenexx.com/v1/ads/campaign-links/{id}
 ```
 
+** Returns one ad campaign link with the campaign it is mapped to, if any. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -64,6 +70,8 @@ GET https://api.revenexx.com/v1/ads/campaign-links/{id}
 ```http request
 PUT https://api.revenexx.com/v1/ads/campaign-links/{id}
 ```
+
+** Changes `campaign_id`, `external_name` or `metadata`; other fields are ignored. A new campaign moves the imported spend of the ad campaign to it, books it there and books the previous campaign again without it; the answer then carries `rebooked`. An empty or null `campaign_id` removes the mapping. A link of an account in the trash is refused with 409 `in_trash`. **
 
 ### Parameters
 

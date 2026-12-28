@@ -274,6 +274,29 @@ $result = $marketingConsentsEvidence->marketingConsentsLapseRun(
     idempotencyKey: '' // optional
 );```
 
+## marketing-consents-push-register-run
+
+Report every buyer's push state to the sequencer
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsEvidence;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsEvidence = new MarketingConsentsEvidence($client);
+
+$result = $marketingConsentsEvidence->marketingConsentsPushRegisterRun(
+    data: [],
+    idempotencyKey: '' // optional
+);```
+
 ## marketing-consents-sweep-run
 
 Catch up on announcements that did not arrive

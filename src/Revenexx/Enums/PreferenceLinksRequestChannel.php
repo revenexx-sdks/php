@@ -9,6 +9,7 @@ class PreferenceLinksRequestChannel implements JsonSerializable
     private static PreferenceLinksRequestChannel $EMAIL;
     private static PreferenceLinksRequestChannel $SMS;
     private static PreferenceLinksRequestChannel $WHATSAPP;
+    private static PreferenceLinksRequestChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class PreferenceLinksRequestChannel implements JsonSerializable
             self::$WHATSAPP = new PreferenceLinksRequestChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): PreferenceLinksRequestChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new PreferenceLinksRequestChannel('push');
+        }
+        return self::$PUSH;
     }
 }

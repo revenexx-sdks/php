@@ -139,6 +139,11 @@ class CartsItems extends Service
      * recomputed before the answer, and `max_items_per_cart` /
      * `max_quantity_per_line` are checked on the RESULT of the merge (422), so
      * ten calls of one piece cannot walk past a limit one call of ten would hit.
+     * A BUYER'S APP (the gateway says so in `X-Revenexx-Client`) sends an article
+     * and a quantity: number, name, price and tax rate are asked of the products
+     * and prices apps, whatever the payload says, and the quantity is added to
+     * the article's line at any price, the whole line then costing what the new
+     * quantity costs.
      *
      * @param string $cartId
      * @param ?string $sessionKey
@@ -243,7 +248,10 @@ class CartsItems extends Service
      * identical lines in one payload stay two rows. The limits are checked
      * against the payload BEFORE a single existing line is destroyed, so a sync
      * refused with 422 leaves the cart exactly as it was. The cart must be
-     * active, and its totals are recomputed before the answer.
+     * active, and its totals are recomputed before the answer. The note that an
+     * operator agreed a price stays with its article. For a BUYER'S APP every
+     * line is an article and a quantity, priced as on carts.items.create at its
+     * own quantity, and one article without a price refuses the whole list.
      *
      * @param string $cartId
      * @param array $items
@@ -295,15 +303,17 @@ class CartsItems extends Service
      * catalogue and the price the prices app resolves for THIS cart's buyer —
      * contact, organization, currency and market (the request's market, else the
      * cart's own) — so a cart filled in a customer's name carries the prices
-     * that customer sees in the shop. This app still sets no price: it asks,
+     * that customer sees in the shop. This app computes no price: it asks,
      * exactly as a storefront asks before it adds. An agreed price may be stated
-     * as `unit_price`; the snapshot then keeps the resolved price beside it. From
-     * there the line goes the way every add goes — an identical product line at
-     * the same price folds into the existing one, the line limits apply and the
-     * totals are recomputed. It fails closed: an article prices cannot price for
-     * this buyer answers 422 `no_price` unless an agreed price was sent, and a
-     * tax rate that cannot be resolved is a refusal, never a line at 0 %. A
-     * request acting for a contact is refused with 403.
+     * as `unit_price`; the snapshot then keeps the resolved price beside it, and
+     * notes what was agreed for how many (`agreed_price`, `agreed_quantity`), so
+     * that a buyer's app and carts.reprice let it stand. From there the line goes
+     * the way every add goes — an identical product line at the same price
+     * folds into the existing one, the line limits apply and the totals are
+     * recomputed. It fails closed: an article prices cannot price for this buyer
+     * answers 422 `no_price` unless an agreed price was sent, and a tax rate that
+     * cannot be resolved is a refusal, never a line at 0 %. A request acting for
+     * a contact is refused with 403.
      *
      * @param string $cartId
      * @param ?string $sessionKey
@@ -427,9 +437,8 @@ class CartsItems extends Service
      * cart they asked about. The line carries both of its prices — the working
      * `unit_price`, which a resync or a repricing job may have moved, and the
      * `snapshot` the buyer was shown when the line was added — and its own
-     * `line_total`, which is always quantity × unit_price and never what a
-     * payload claimed. To read a whole cart's lines, list them: this route is for
-     * one known line.
+     * `line_total`, which is never what a payload claimed. To read a whole cart's
+     * lines, list them: this route is for one known line.
      *
      * @param string $cartId
      * @param string $id
@@ -471,16 +480,18 @@ class CartsItems extends Service
 
     /**
      * Changes one line of an ACTIVE cart — the quantity stepper on the cart
-     * page, and the route a repricing job writes through. The fields sent are
-     * merged onto the stored line and the whole line is validated again, so
-     * `quantity` must still be greater than zero and `type` still one of the
-     * three. `line_total` is not settable: it is recomputed as quantity ×
-     * unit_price, and the cart's `item_count` and `subtotal` follow before the
-     * answer. What it will NOT do is merge — only carts.items.create folds one
-     * line into another, so giving this line the same product and price as a
-     * sibling leaves two rows standing, and the next add joins whichever it
+     * page. The fields sent are merged onto the stored line and the whole line is
+     * validated again, so `quantity` must still be greater than zero and `type`
+     * still one of the three. `line_total` is not settable: it is recomputed as
+     * quantity × unit_price, and the cart's `item_count` and `subtotal` follow
+     * before the answer. What it will NOT do is merge — only carts.items.create
+     * folds one line into another, so giving this line the same product and price
+     * as a sibling leaves two rows standing, and the next add joins whichever it
      * matches. `max_quantity_per_line` is enforced on the result (422). A
-     * quantity of zero is not the way to remove a line; the delete is.
+     * quantity of zero is not the way to remove a line; the delete is. For a
+     * BUYER'S APP the line is priced anew at its quantity, as on
+     * carts.items.create. A custom or configured line the shop wrote keeps the
+     * price it holds, and the app may change its quantity, position and metadata.
      *
      * @param string $cartId
      * @param string $id

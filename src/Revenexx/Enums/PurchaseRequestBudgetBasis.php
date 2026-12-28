@@ -7,6 +7,7 @@ use JsonSerializable;
 class PurchaseRequestBudgetBasis implements JsonSerializable
 {
     private static PurchaseRequestBudgetBasis $DISCOUNTED;
+    private static PurchaseRequestBudgetBasis $WITHCHARGES;
 
     private string $value;
 
@@ -31,5 +32,12 @@ class PurchaseRequestBudgetBasis implements JsonSerializable
             self::$DISCOUNTED = new PurchaseRequestBudgetBasis('discounted');
         }
         return self::$DISCOUNTED;
+    }
+    public static function WITHCHARGES(): PurchaseRequestBudgetBasis
+    {
+        if (!isset(self::$WITHCHARGES)) {
+            self::$WITHCHARGES = new PurchaseRequestBudgetBasis('with_charges');
+        }
+        return self::$WITHCHARGES;
     }
 }

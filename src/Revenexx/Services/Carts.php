@@ -1292,4 +1292,62 @@ class Carts extends Service
         return $apiResponse === '' ? [] : $apiResponse;
 
     }
+
+    /**
+     * What a checkout calls before it states what an order costs. A line holds
+     * the price it was written with, days ago or by a buyer's browser; this asks
+     * the products and prices apps for every article once more, in one call each,
+     * writes what changed, asks the charge providers again, recomputes the bill
+     * and answers the cart WITH its lines, each saying where its price comes
+     * from. Prices are asked for the acting buyer and their company, else for the
+     * cart's, in the market the call names, else in the cart's own. A price an
+     * operator agreed stays from the agreed quantity on. A line nobody can price
+     * (a custom or configured line, an article on request, one the catalogue no
+     * longer knows) is left as it was and named in `pricing.unpriced` with the
+     * reason: whether it stops an order is the checkout's decision. The answered
+     * lines are the ones that were priced; a quantity changed meanwhile is asked
+     * again once, and a cart that keeps changing answers 409. A cart that names
+     * no company is booked to the acting buyer's. Discounts and shipping stay as
+     * the storefront handed them in. Safe to repeat.
+     *
+     * @param string $id
+     * @param ?string $sessionKey
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function cartsReprice(string $id, ?string $sessionKey = null, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/carts/{id}/reprice'
+        );
+
+        $apiQuery = [];
+        if (!is_null($sessionKey)) {
+            Client::appendQuery($apiQuery, 'session_key', $sessionKey, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
 }

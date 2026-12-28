@@ -121,6 +121,8 @@ DELETE https://api.revenexx.com/v1/reviews/reviews/{id}
 GET https://api.revenexx.com/v1/reviews/reviews/{id}
 ```
 
+** Returns one review in any state, with its moderation data, the merchant reply and its author. A review in the trash is still returned, with `deleted_at` set. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

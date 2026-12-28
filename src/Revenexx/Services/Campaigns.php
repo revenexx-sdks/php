@@ -167,6 +167,13 @@ class Campaigns extends Service
     }
 
     /**
+     * Creates a campaign, as a `draft` unless the body sets another `status`.
+     * `name` is required, and a missing `code` is made from the name. A code or
+     * UTM value another campaign holds is refused with 409 `code_taken` or
+     * `utm_taken`, or `in_trash` when that campaign is in the trash. A
+     * `compare_campaign_id` that names no campaign is refused with 400
+     * `unknown_campaign`.
+     *
      * @param string $name
      * @param CampaignWriteAttributionModel|\Revenexx\Omitted|null $attributionModel
      * @param ?mixed $audienceIds
@@ -413,6 +420,10 @@ class Campaigns extends Service
     }
 
     /**
+     * Returns one campaign with its effective state, budget totals and result
+     * figures. A campaign in the trash is still returned, with `deleted_at` set.
+     * An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -447,6 +458,13 @@ class Campaigns extends Service
     }
 
     /**
+     * Changes the fields the body names; fields the app keeps itself are ignored.
+     * The effective state is read again against the window, and a new goal or
+     * attribution model recalculates the result figures. An emptied `code` is
+     * made again from the name, and a code or UTM value held by another campaign
+     * is refused with 409. A campaign in the trash is refused with 409
+     * `in_trash`.
+     *
      * @param string $id
      * @param CampaignPatchAttributionModel|\Revenexx\Omitted|null $attributionModel
      * @param ?mixed $audienceIds

@@ -32,6 +32,8 @@ GET https://api.revenexx.com/v1/audiences/rules
 POST https://api.revenexx.com/v1/audiences/rules
 ```
 
+** Adds a group or a question to the rules of an active audience, inside the group `parent_id` or at the top level. A group takes `match_mode`; a question takes `subject` and `operator`, plus whatever else that subject needs. Without `position` the rule goes last among its siblings. The audience becomes due for a recompute, and its members change only when that runs. A rule the vocabulary does not allow is refused with 400, a static audience with 409 `static_audience`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -55,6 +57,8 @@ POST https://api.revenexx.com/v1/audiences/rules
 DELETE https://api.revenexx.com/v1/audiences/rules/{id}
 ```
 
+** Deletes a rule for good; deleting a group also deletes the rules inside it. The audience becomes due for a recompute, and its members stay as they are until then. An unknown id answers 404, and a rule of an audience in the trash is refused with 409 `in_trash`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -66,6 +70,8 @@ DELETE https://api.revenexx.com/v1/audiences/rules/{id}
 GET https://api.revenexx.com/v1/audiences/rules/{id}
 ```
 
+** Returns one rule row, a group or a question, with its place in the tree (`parent_id`, `position`) and `summary`, the rule as one German sentence. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -76,6 +82,8 @@ GET https://api.revenexx.com/v1/audiences/rules/{id}
 ```http request
 PUT https://api.revenexx.com/v1/audiences/rules/{id}
 ```
+
+** Changes the fields the body names, then checks the resulting rule as a whole. So a new `subject` or `operator` may require clearing `field` or `value` by sending null. A rule cannot move to another audience (400 `invalid_rule`). The audience becomes due for a recompute. A rule of an audience in the trash is refused with 409 `in_trash`. **
 
 ### Parameters
 

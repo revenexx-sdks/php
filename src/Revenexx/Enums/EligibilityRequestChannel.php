@@ -9,6 +9,7 @@ class EligibilityRequestChannel implements JsonSerializable
     private static EligibilityRequestChannel $EMAIL;
     private static EligibilityRequestChannel $SMS;
     private static EligibilityRequestChannel $WHATSAPP;
+    private static EligibilityRequestChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class EligibilityRequestChannel implements JsonSerializable
             self::$WHATSAPP = new EligibilityRequestChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): EligibilityRequestChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new EligibilityRequestChannel('push');
+        }
+        return self::$PUSH;
     }
 }

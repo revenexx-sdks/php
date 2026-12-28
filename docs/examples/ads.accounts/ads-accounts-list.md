@@ -31,5 +31,10 @@ $result = $adsAccounts->adsAccountsList(
     deletedBy: '', // optional
     deletedById: '', // optional
     trashBatch: '', // optional
-    purgeBlockedReason: '' // optional
+    purgeBlockedReason: '', // optional
+    connectionSource: '', // optional
+    managerAccountId: '', // optional
+    customerTermsAccepted: '', // optional
+    problem: '', // optional
+    spendThrough: '' // optional
 );```

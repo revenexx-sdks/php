@@ -17,10 +17,10 @@ editor is a log that says whatever the last editor wanted. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| resource_type | string |  |  |
-| resource_id | string |  |  |
-| subject | string |  |  |
-| limit | integer |  |  |
+| resource_type | string | Only entries about this kind of resource. |  |
+| resource_id | string | Only entries about the resource with this id. |  |
+| subject | string | Only entries recorded under this name, for example a template key or a layout name. The match is exact. |  |
+| limit | integer | How many entries to return, newest first. Default 50, at most 200. |  |
 
 
 ```http request
@@ -34,7 +34,7 @@ of this list: "what does this event actually do". **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| event_topic | string |  |  |
+| event_topic | string | Only bindings for this event topic. The match is exact. |  |
 
 
 ```http request
@@ -77,7 +77,7 @@ when the intent is to pause rather than to forget. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the binding. |  |
 
 
 ```http request
@@ -91,7 +91,7 @@ answered differently would say whether it exists. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the binding. |  |
 
 
 ```http request
@@ -109,7 +109,7 @@ This path answers on `PUT` and `PATCH`, both routed to the same action. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the binding. |  |
 | channel | string |  |  |
 | enabled | boolean |  |  |
 | event_topic | string |  |  |
@@ -137,7 +137,7 @@ This path answers on `PUT` and `PATCH`, both routed to the same action. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the binding. |  |
 | channel | string |  |  |
 | enabled | boolean |  |  |
 | event_topic | string |  |  |
@@ -211,7 +211,7 @@ hold no credentials, and it does. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string | **Required**  |  |
+| channel | string | **Required** Channel whose credentials are removed, for example `email` or `sms`. A channel with nothing to configure is refused with 422 `channel_not_configurable`. |  |
 | market | string | Which market's credentials this call is about. Absent means the GLOBAL bag — what every
 send used before markets reached this path, and what a market with no override of its own
 still uses.
@@ -253,7 +253,7 @@ This path answers on `PUT` and `PATCH`, both routed to the same action. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string | **Required**  |  |
+| channel | string | **Required** Channel whose credentials are written, for example `email` or `sms`. A channel with nothing to configure is refused with 422 `channel_not_configurable`. |  |
 | market | string | Which market's credentials this call is about. Absent means the GLOBAL bag — what every
 send used before markets reached this path, and what a market with no override of its own
 still uses.
@@ -296,7 +296,7 @@ This path answers on `PUT` and `PATCH`, both routed to the same action. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string | **Required**  |  |
+| channel | string | **Required** Channel whose credentials are written, for example `email` or `sms`. A channel with nothing to configure is refused with 422 `channel_not_configurable`. |  |
 | market | string | Which market's credentials this call is about. Absent means the GLOBAL bag — what every
 send used before markets reached this path, and what a market with no override of its own
 still uses.
@@ -330,7 +330,7 @@ that has worked since provisioning in the same red as a wrong token. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string | **Required**  |  |
+| channel | string | **Required** Channel whose stored credentials are checked, for example `email` or `sms`. A channel that takes no credentials answers `ok: true`. |  |
 | market | string | Which market's credentials this call is about. Absent means the GLOBAL bag — what every
 send used before markets reached this path, and what a market with no override of its own
 still uses.
@@ -503,7 +503,7 @@ one they would only discover from the next mail that went out. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the layout. |  |
 
 
 ```http request
@@ -518,7 +518,7 @@ layout keeps mailing on it whatever market the reader is looking at. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the layout. |  |
 
 
 ```http request
@@ -547,7 +547,7 @@ one until they are recompiled. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the layout. |  |
 
 
 ```http request
@@ -562,8 +562,8 @@ them into `/v1/templates`, and it is the clone that a tenant owns. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string |  |  |
-| locale | string |  |  |
+| channel | string | Only templates for this channel, for example `email`. |  |
+| locale | string | Only templates in this locale. The match is exact, for example `de`. |  |
 
 
 ```http request
@@ -581,8 +581,8 @@ requests, so this is not an archive. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string |  |  |
-| status | string |  |  |
+| channel | string | Only messages sent on this channel. `inapp` is the in-app inbox. |  |
+| status | string | Only messages in this status: `queued`, `scheduled`, `retrying`, `sent`, `failed`, `suppressed` or `test`. |  |
 
 
 ```http request
@@ -597,7 +597,7 @@ data and why it can be erased — see POST /v1/privacy/erasures. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the message. |  |
 
 
 ```http request
@@ -670,7 +670,7 @@ never seen our id — this is called from a service worker reacting to
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| endpoint | string | **Required**  |  |
+| endpoint | string | **Required** The push endpoint of the browser to unregister, as the browser reported it. |  |
 
 
 ```http request
@@ -689,7 +689,7 @@ else can push with. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| subscriber_id | string | **Required**  |  |
+| subscriber_id | string | **Required** Your id for the person whose browsers are listed. |  |
 
 
 ```http request
@@ -852,11 +852,11 @@ address left to match on, and the question is still the same question. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string |  |  |
-| scope | string |  |  |
-| reason | string |  |  |
-| address | string |  |  |
-| limit | integer |  |  |
+| channel | string | Only suppressions on this channel. |  |
+| scope | string | Only suppressions with this scope: `all` blocks every message, `marketing` blocks marketing only. |  |
+| reason | string | Only suppressions with this reason. |  |
+| address | string | Only suppressions for this address, also when the person has since been erased. Without `channel` it is looked up as an email address. |  |
+| limit | integer | How many suppressions to return, newest first. Default 50, at most 200. |  |
 
 
 ```http request
@@ -898,7 +898,7 @@ not to mail — if a complaint turns into a spam report later, "who took
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the suppression. |  |
 
 
 ```http request
@@ -913,7 +913,7 @@ point — the clear text is gone and the address is still blocked. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the suppression. |  |
 
 
 ```http request
@@ -930,7 +930,7 @@ security, and no value of either parameter reaches another tenant's rows. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| channel | string |  |  |
+| channel | string | Only templates for this channel, for example `email`. |  |
 | markets | string | Set to `all` for the unscoped read: every row whatever its markets, ignoring the `X-Revenexx-Market` header. The deliberate admin case, spelled in the query string so it is asked for rather than fallen into. No other value has any effect. |  |
 
 
@@ -1020,7 +1020,7 @@ something an operator can act on six weeks later. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the template. |  |
 
 
 ```http request
@@ -1038,7 +1038,7 @@ and somebody holding an id may read the row. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the template. |  |
 
 
 ```http request
@@ -1064,7 +1064,7 @@ This path answers on `PUT` and `PATCH`, both routed to the same action. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the template. |  |
 | body_html | string |  |  |
 | body_text | string |  |  |
 | content_sid | string |  |  |
@@ -1116,7 +1116,7 @@ This path answers on `PUT` and `PATCH`, both routed to the same action. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the template. |  |
 | body_html | string |  |  |
 | body_text | string |  |  |
 | content_sid | string |  |  |
@@ -1157,7 +1157,7 @@ whether its press did anything without diffing the payload. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| templateId | string | **Required**  |  |
+| templateId | string | **Required** Id of the template. |  |
 | note | string |  |  |
 
 
@@ -1181,7 +1181,7 @@ the draft has moved on since. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| templateId | string | **Required**  |  |
+| templateId | string | **Required** Id of the template. |  |
 
 
 ```http request
@@ -1200,8 +1200,8 @@ is the thing to read when the question is "what did the mail we sent in
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| templateId | string | **Required**  |  |
-| version | string | **Required**  |  |
+| templateId | string | **Required** Id of the template. |  |
+| version | string | **Required** Version number as shown in the history, not the id of the snapshot. |  |
 
 
 ```http request
@@ -1216,7 +1216,7 @@ the caller for a second round trip. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| templateId | string | **Required**  |  |
-| version | string | **Required**  |  |
+| templateId | string | **Required** Id of the template. |  |
+| version | string | **Required** Version number as shown in the history, not the id of the snapshot. |  |
 | publish | boolean |  |  |
 

@@ -43,6 +43,8 @@ POST https://api.revenexx.com/v1/campaigns/touches
 GET https://api.revenexx.com/v1/campaigns/touches/{id}
 ```
 
+** Returns one recorded touch: the campaign, the kind of reaction, such as an on-site impression or a click, and when it happened. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

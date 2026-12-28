@@ -121,6 +121,14 @@ class LoyaltyMemberships extends Service
     }
 
     /**
+     * Enrols a contact or a company, whichever the programme collects for;
+     * without that id the call is refused with 400 `holder_required`. A holder
+     * who is already a member gets the existing membership back with 200,
+     * whatever its status. A new membership is `active` with no points and
+     * answers 201. Of the body only `program_id`, `contact_id`, `organization_id`
+     * and `market` are used. A programme that is switched off is refused with 409
+     * `program_inactive`, and one in the trash with 409 `in_trash`.
+     *
      * @param string $programId
      * @param string|\Revenexx\Omitted|null $contactId
      * @param string|\Revenexx\Omitted|null $externalId
@@ -243,6 +251,10 @@ class LoyaltyMemberships extends Service
     }
 
     /**
+     * Deletes a membership for good and lowers the member count of its programme.
+     * A membership with point bookings, a bonus agreement or a referral code is
+     * refused with 409 `membership_in_use`; set its status to `ended` instead.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -281,6 +293,9 @@ class LoyaltyMemberships extends Service
     }
 
     /**
+     * Returns one membership with its holder, status, tier and point balances. An
+     * unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -315,6 +330,11 @@ class LoyaltyMemberships extends Service
     }
 
     /**
+     * Changes `status`, `market` or `metadata`; other fields are ignored. A
+     * paused membership earns no points or turnover from orders and cannot redeem
+     * rewards. Setting `ended` records `ended_at` and is final: a later change of
+     * status is refused with 409 `membership_ended`.
+     *
      * @param string $id
      * @param string|\Revenexx\Omitted|null $contactId
      * @param string|\Revenexx\Omitted|null $externalId

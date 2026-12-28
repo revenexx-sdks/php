@@ -221,7 +221,9 @@ class MarketingConsentsEvidence extends Service
      * (so the sequencer suppresses), then removes address, contact, IP, browser
      * and page from every row and keeps type, basis, times and the address hash
      * — so eligibility answers `erased` and an import cannot bring the address
-     * back. Publishes `consents.erased` per address.
+     * back. A push consent's withdrawal is reported to the sequencer's push
+     * consent register; its row keeps the `contact:<id>` address only until the
+     * register confirmed it. Publishes `consents.erased` per address.
      *
      * @param string $contactId
      * @param array $data
@@ -543,8 +545,11 @@ class MarketingConsentsEvidence extends Service
 
     /**
      * Turns every pending subscription whose link expired into lapsed — no
-     * reminder is sent — and retries suppressions the sequencer did not
-     * receive. Bounded per call; the hourly `lapse-pending` schedule runs it.
+     * reminder is sent — retries suppressions the sequencer did not receive,
+     * and reports to the sequencer's push consent register every buyer whose push
+     * change it has not confirmed or whose push state changed without a change of
+     * their own (the channel switched, a type archived). Bounded per call; the
+     * hourly `lapse-pending` schedule runs it.
      *
      * @param array $data
      * @param ?string $idempotencyKey
@@ -557,6 +562,53 @@ class MarketingConsentsEvidence extends Service
             [],
             [],
             '/v1/marketing-consents/lapse/run'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams = \array_merge($apiParams, $data);
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The backfill for marketing by push: sends every buyer's push state —
+     * granted while the channel is switched on and an active type offered by push
+     * allows the buyer — to the sequencer's push consent register, with the
+     * time of the buyer's latest consent change, whether or not it changed.
+     * Idempotent: the register keeps the newer change and ignores one it holds.
+     * The hourly `lapse-pending` schedule sends only what changed.
+     *
+     * @param array $data
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function marketingConsentsPushRegisterRun(array $data, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/marketing-consents/push-register/run'
         );
 
         $apiQuery = [];

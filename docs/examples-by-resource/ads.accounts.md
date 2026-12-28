@@ -37,7 +37,12 @@ $result = $adsAccounts->adsAccountsList(
     deletedBy: '', // optional
     deletedById: '', // optional
     trashBatch: '', // optional
-    purgeBlockedReason: '' // optional
+    purgeBlockedReason: '', // optional
+    connectionSource: '', // optional
+    managerAccountId: '', // optional
+    customerTermsAccepted: '', // optional
+    problem: '', // optional
+    spendThrough: '' // optional
 );```
 
 ## ads-accounts-create
@@ -75,7 +80,8 @@ $result = $adsAccounts->adsAccountsCreate(
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     spendTotal: 9.99, // optional
-    idempotencyKey: '' // optional
+    idempotencyKey: '', // optional
+    customerTermsAccepted: true // optional
 );```
 
 ## ads-accounts-empty-trash
@@ -203,6 +209,31 @@ $result = $adsAccounts->adsAccountsUpdate(
     sourceData: null, // optional
     sourceSyncedAt: '2026-01-01T12:00:00Z', // optional
     spendTotal: 9.99, // optional
+    idempotencyKey: '', // optional
+    customerTermsAccepted: true // optional
+);```
+
+## ads-accounts-connect
+
+Use the own login for an ad account that is already here
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AdsAccounts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$adsAccounts = new AdsAccounts($client);
+
+$result = $adsAccounts->adsAccountsConnect(
+    id: '',
+    data: [],
     idempotencyKey: '' // optional
 );```
 
@@ -226,6 +257,30 @@ $adsAccounts = new AdsAccounts($client);
 
 $result = $adsAccounts->adsAccountsRestore(
     id: '',
+    idempotencyKey: '' // optional
+);```
+
+## ads-accounts-import-spend
+
+Import the daily spend of an ad account now
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\AdsAccounts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$adsAccounts = new AdsAccounts($client);
+
+$result = $adsAccounts->adsAccountsImportSpend(
+    id: '',
+    data: [],
     idempotencyKey: '' // optional
 );```
 

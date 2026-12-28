@@ -127,7 +127,8 @@ $result = $customersContacts->customersContactsList(
     trashed: Trashed::EXCLUDE(), // optional
     limit: 1, // optional
     offset: 1, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    deletionRequestedAt: '2026-01-01T12:00:00Z' // optional
 );```
 
 ## customers-contacts-create
@@ -597,6 +598,29 @@ $customersContacts = new CustomersContacts($client);
 
 $result = $customersContacts->customersContactsRestore(
     id: '',
+    idempotencyKey: '' // optional
+);```
+
+## customers-my-account-close
+
+Close the signed-in buyer's own account
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\CustomersContacts;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$customersContacts = new CustomersContacts($client);
+
+$result = $customersContacts->customersMyAccountClose(
+    confirm: true,
     idempotencyKey: '' // optional
 );```
 

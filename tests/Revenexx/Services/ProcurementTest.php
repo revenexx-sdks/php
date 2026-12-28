@@ -602,7 +602,6 @@ final class ProcurementTest extends TestCase
             ->andReturn($data);
 
         $response = $this->procurement->procurementSubmitCart(
-            ""
         );
 
         $this->assertSame($data, $response);

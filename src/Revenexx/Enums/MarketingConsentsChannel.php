@@ -9,6 +9,7 @@ class MarketingConsentsChannel implements JsonSerializable
     private static MarketingConsentsChannel $EMAIL;
     private static MarketingConsentsChannel $SMS;
     private static MarketingConsentsChannel $WHATSAPP;
+    private static MarketingConsentsChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class MarketingConsentsChannel implements JsonSerializable
             self::$WHATSAPP = new MarketingConsentsChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): MarketingConsentsChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new MarketingConsentsChannel('push');
+        }
+        return self::$PUSH;
     }
 }

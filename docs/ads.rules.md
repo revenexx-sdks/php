@@ -28,6 +28,8 @@ GET https://api.revenexx.com/v1/ads/conversion-rules
 POST https://api.revenexx.com/v1/ads/conversion-rules
 ```
 
+** Adds a rule that reports one kind of event to one ad account. `ad_account_id`, `name` and `event` are required. `value_source` defaults to `order_net`, `consent_purpose` to the tenant setting, and the rule starts active. A `fixed` value needs a `fixed_value` above 0 (400), and an account in the trash is refused with 409 `in_trash`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -36,7 +38,7 @@ POST https://api.revenexx.com/v1/ads/conversion-rules
 | ad_account_id | string | The ad account this row belongs to. |  |
 | consent_purpose | string | The consent manager purpose the visitor must have allowed. |  |
 | event | string | `order.placed`, `subscription.confirmed` or `form.submitted`. |  |
-| external_conversion_ref | string | The conversion action or event name on the platform. |  |
+| external_conversion_ref | string | The conversion on the platform: the conversion action id at Google Ads, the pixel id at Meta. Conversions of a rule without one wait. |  |
 | fixed_value | number | The value when value_source is fixed. |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
 | name | string | What the merchant calls the rule. |  |
@@ -46,6 +48,8 @@ POST https://api.revenexx.com/v1/ads/conversion-rules
 ```http request
 DELETE https://api.revenexx.com/v1/ads/conversion-rules/{id}
 ```
+
+** Removes a rule for good. A rule that has recorded a conversion, sent or not, is refused with 409 `rule_in_use`; set `active: false` to switch it off instead. **
 
 ### Parameters
 
@@ -58,6 +62,8 @@ DELETE https://api.revenexx.com/v1/ads/conversion-rules/{id}
 GET https://api.revenexx.com/v1/ads/conversion-rules/{id}
 ```
 
+** Returns one conversion rule. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -69,6 +75,8 @@ GET https://api.revenexx.com/v1/ads/conversion-rules/{id}
 PUT https://api.revenexx.com/v1/ads/conversion-rules/{id}
 ```
 
+** Changes the fields the body names; the resulting rule is checked like a new one. Another `ad_account_id` is refused with 400 `rule_fixed`, and an empty `consent_purpose` with 400. Conversions already recorded keep their value and state. A rule of an account in the trash is refused with 409 `in_trash`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -78,7 +86,7 @@ PUT https://api.revenexx.com/v1/ads/conversion-rules/{id}
 | ad_account_id | string | The ad account this row belongs to. |  |
 | consent_purpose | string | The consent manager purpose the visitor must have allowed. |  |
 | event | string | `order.placed`, `subscription.confirmed` or `form.submitted`. |  |
-| external_conversion_ref | string | The conversion action or event name on the platform. |  |
+| external_conversion_ref | string | The conversion on the platform: the conversion action id at Google Ads, the pixel id at Meta. Conversions of a rule without one wait. |  |
 | fixed_value | number | The value when value_source is fixed. |  |
 | metadata | any | Free-form JSON a caller may keep on the row. Nothing here reads it. |  |
 | name | string | What the merchant calls the rule. |  |

@@ -46,6 +46,8 @@ POST https://api.revenexx.com/v1/journeys/stock-watches
 DELETE https://api.revenexx.com/v1/journeys/stock-watches/{id}
 ```
 
+** Deletes a back-in-stock request for good, so it no longer enrols the person when the product returns. An enrollment it already started is not affected. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -56,6 +58,8 @@ DELETE https://api.revenexx.com/v1/journeys/stock-watches/{id}
 ```http request
 GET https://api.revenexx.com/v1/journeys/stock-watches/{id}
 ```
+
+** Returns one back-in-stock request with the person, the product and its `state`. An unknown id answers 404. **
 
 ### Parameters
 

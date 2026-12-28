@@ -23,6 +23,8 @@ GET https://api.revenexx.com/v1/mailings/clicks
 GET https://api.revenexx.com/v1/mailings/clicks/{id}
 ```
 
+** Returns one clicked link of one mailing with its clicks, unique clickers and the first and latest click. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -55,6 +57,8 @@ GET https://api.revenexx.com/v1/mailings/engagements
 ```http request
 GET https://api.revenexx.com/v1/mailings/engagements/{id}
 ```
+
+** Returns one recorded reaction to a mailing, such as a delivery, an open or a click, with the address and the time. An open by a machine has `is_machine` set. An unknown id answers 404. **
 
 ### Parameters
 
@@ -135,6 +139,8 @@ POST https://api.revenexx.com/v1/mailings/stats/sweep
 ```http request
 GET https://api.revenexx.com/v1/mailings/stats/{id}
 ```
+
+** Returns one figures row, the stored counters of a mailing: delivered, bounced, opened, clicked, unsubscribed, complained and revenue. The id is that of the row, not of the mailing. An unknown id answers 404. **
 
 ### Parameters
 

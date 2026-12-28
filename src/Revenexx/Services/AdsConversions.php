@@ -37,10 +37,12 @@ class AdsConversions extends Service
      * @param ?string $attempts
      * @param ?string $externalRef
      * @param ?string $lastError
+     * @param ?string $pageUrl
+     * @param ?string $clientUserAgent
      * @throws RevenexxException
      * @return array
      */
-    public function adsConversionsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $ruleId = null, ?string $adAccountId = null, ?string $eventKey = null, ?string $event = null, ?string $platform = null, ?string $sourceRef = null, ?string $orderId = null, ?string $clickId = null, ?string $clickIdKind = null, ?string $hashedEmail = null, ?string $currency = null, ?string $state = null, ?string $attempts = null, ?string $externalRef = null, ?string $lastError = null): array
+    public function adsConversionsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $id = null, ?string $ruleId = null, ?string $adAccountId = null, ?string $eventKey = null, ?string $event = null, ?string $platform = null, ?string $sourceRef = null, ?string $orderId = null, ?string $clickId = null, ?string $clickIdKind = null, ?string $hashedEmail = null, ?string $currency = null, ?string $state = null, ?string $attempts = null, ?string $externalRef = null, ?string $lastError = null, ?string $pageUrl = null, ?string $clientUserAgent = null): array
     {
         $apiPath = str_replace(
             [],
@@ -91,6 +93,12 @@ class AdsConversions extends Service
         if (!is_null($hashedEmail)) {
             Client::appendQuery($apiQuery, 'hashed_email', $hashedEmail, 'form', true, false);
         }
+        if (!is_null($pageUrl)) {
+            Client::appendQuery($apiQuery, 'page_url', $pageUrl, 'form', true, false);
+        }
+        if (!is_null($clientUserAgent)) {
+            Client::appendQuery($apiQuery, 'client_user_agent', $clientUserAgent, 'form', true, false);
+        }
         if (!is_null($currency)) {
             Client::appendQuery($apiQuery, 'currency', $currency, 'form', true, false);
         }
@@ -127,6 +135,10 @@ class AdsConversions extends Service
     }
 
     /**
+     * Returns one recorded conversion with its state, value and send attempts.
+     * The click id and the hashed e-mail address are kept only when the visitor
+     * consented. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -161,6 +173,11 @@ class AdsConversions extends Service
     }
 
     /**
+     * Records the outcome of a send, as reported by the connector workflow. With
+     * `ok: false` or an `error` the conversion becomes `failed`, otherwise
+     * `sent`; both count as an attempt. A conversion already `sent` is answered
+     * unchanged. One recorded without consent is refused with 409 `not_sendable`.
+     *
      * @param string $id
      * @param ?string $error
      * @param ?string $externalRef
@@ -212,6 +229,10 @@ class AdsConversions extends Service
     }
 
     /**
+     * Sets a `failed` conversion back to `ready` and announces it again for the
+     * connector workflow. Nothing is announced while the ad account is in the
+     * trash. A conversion in any other state is refused with 409 `not_failed`.
+     *
      * @param string $id
      * @param array $data
      * @param ?string $idempotencyKey

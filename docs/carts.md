@@ -53,13 +53,13 @@ POST https://api.revenexx.com/v1/carts
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | attribution | object | Where the cart came from (RAD-287): the UTM values of the visit, the campaign, the ad click id, the landing page and referrer, first and last touch, the consent state of the consent manager and whether the objection notice for existing-customer mail was shown. The storefront writes it whole on every touch while the cart is open; it is frozen once the cart is ordered, and the order copies it at placement. A merge keeps the survivor's, or adopts the merged cart's when the survivor has none. Null until written. |  |
-| channel_id | string | The sales channel this cart is being opened in, as a channel of the channels app. Stored for attribution; nothing in this app reads it. |  |
+| channel_id | string | The sales channel this cart is being opened in, as a channel of the channels app. Stored for attribution, and handed to the prices app with every price this app asks for. Not a buyer's app's to set (400). |  |
 | contact_id | string | The customer who owns this cart, as a contact of the customers app. Send this OR session_key — a cart with neither owner is refused. |  |
 | currency | string | ISO 4217 code EVERY amount in this cart will be read in, lines included — a line carries no currency of its own. Omit it and the cart is opened in the market's `default_currency` setting (EUR unless a market says otherwise), which is resolved once here and written to the row: changing that setting later never re-denominates a cart that already exists. |  |
 | is_current | boolean | Make this THE current cart of its owner as it is created — the same thing carts.activate does later, and it clears the flag on every sibling cart of the same owner. |  |
 | metadata | object | Free-form data the storefront hangs on the cart. Stored and returned verbatim; no key in here is read by this app, and none is indexed. |  |
 | name | string | What the buyer calls this cart (default 'Cart'). An empty string is legal and lands on the default. |  |
-| organization_id | string | The buyer's company, as an organization of the customers app. Stored as sent; this app never looks it up. |  |
+| organization_id | string | The buyer's company, as an organization of the customers app. Optional. Stored as sent; this app never looks it up. A call acting for a contact that names none is filled in with that contact's own company, if it has one. From a buyer's app, naming another is a 400. |  |
 | session_key | string | The guest session that owns this cart — the key the storefront already keeps in its own session or cookie. Any non-empty string is accepted; this app issues none and parses none, so the example shows a shape and not a format. Send this OR contact_id. |  |
 
 
@@ -74,7 +74,7 @@ POST https://api.revenexx.com/v1/carts/claim
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | contact_id | string | The contact taking ownership. Every active cart of that session ends up with this contact — adopted as it stands, or folded into `target_cart_id`. |  |
-| organization_id | string | The contact's company, written onto every cart that is adopted as it stands. Omit it and an adopted cart keeps what it had. |  |
+| organization_id | string | The contact's company, written onto every cart that is adopted as it stands. Omit it on a call acting for a contact and that contact's own company is written, if it has one; otherwise an adopted cart keeps what it had. From a buyer's app, naming another is a 400. |  |
 | session_key | string | The guest session whose active carts are handed over — the key the storefront keeps in its own session or cookie and has been sending on every anonymous call. This app neither issues nor parses it, so the example shows the shape of an opaque token and not a format anything enforces. |  |
 | strategy | string | Override the tenant's cart_merge_strategy for this call: 'merge' keeps the target cart's own lines, 'replace' clears them first. Omit to use the setting. |  |
 | target_cart_id | string | Merge the session carts into this cart instead of adopting them. |  |
@@ -220,14 +220,14 @@ PUT https://api.revenexx.com/v1/carts/{id}
 | id | string | **Required** The cart, by its id — the `id` every cart answer carries. A uuid: the data plane casts the segment, so a code or a slug is refused before the cart is looked up. |  |
 | session_key | string | For a call acting for a contact: the session key of a cart owned by no contact — a guest's, or a punchout visit's pSid. Such a cart answers 404 to a buyer who does not present its key. A contact's cart is never reached by a key. Ignored on a call acting for no contact. |  |
 | attribution | object | Where the cart came from (RAD-287): the UTM values of the visit, the campaign, the ad click id, the landing page and referrer, first and last touch, the consent state of the consent manager and whether the objection notice for existing-customer mail was shown. The storefront writes it whole on every touch while the cart is open; it is frozen once the cart is ordered, and the order copies it at placement. A merge keeps the survivor's, or adopts the merged cart's when the survivor has none. Null until written. Replaced whole; `null` clears it. An ordered or merged cart answers 409 `attribution_frozen`. |  |
-| channel_id | string | Move the cart to another sales channel. |  |
+| channel_id | string | Move the cart to another sales channel. Not a buyer's app's to change (400). |  |
 | currency | string | Re-denominate the cart — which re-denominates every amount in it, because the lines are read in this code and hold none of their own. Only while the cart is still empty of money: a cart whose subtotal or any line price is non-zero answers 409 `currency_mismatch`, since nothing here converts and a changed code would restate a history in a currency it was never in. `null` is refused: a cart is always priced in one. |  |
-| discount_lines | array | The discounts the storefront evaluated for this cart with the promotions app, replacing the stored ones. An entry naming a voucher must name one the cart holds (400 `voucher_not_held`). The cart recomputes discount_total, tax_total and grand_total from them. Only on an active cart. `null` clears them. |  |
+| discount_lines | array | The discounts the storefront evaluated for this cart with the promotions app, replacing the stored ones. An entry naming a voucher must name one the cart holds (400 `voucher_not_held`). The cart recomputes discount_total, tax_total and grand_total from them. Only on an active cart. `null` clears them. Not a buyer's app's to send (400). |  |
 | metadata | object | Free-form data the storefront hangs on the cart. Stored and returned verbatim; no key in here is read by this app, and none is indexed. |  |
 | name | string | Rename the cart. Unlike on create, this is written verbatim — `null` and `''` are refused by the database. |  |
-| organization_id | string | Set or correct the buyer's company. `null` clears it. |  |
-| shipping_method | string | The method shipping_total was quoted for. |  |
-| shipping_total | number | Shipping for this cart as the shipping app quoted it, net. The cart recomputes its tax and total. Only on an active cart. |  |
+| organization_id | string | Set or correct the buyer's company. `null` clears it. A buyer's app can only name the buyer's own, and `null` from one sets that. |  |
+| shipping_method | string | The method shipping_total was quoted for. Not a buyer's app's to send (400). |  |
+| shipping_total | number | Shipping for this cart as the shipping app quoted it, net. The cart recomputes its tax and total. Only on an active cart. Not a buyer's app's to send (400). |  |
 | voucher_codes | array | Replace the codes the buyer entered. A discount line naming a code that is no longer in the list is dropped, and the totals are recomputed. |  |
 
 
@@ -308,6 +308,20 @@ POST https://api.revenexx.com/v1/carts/{id}/reopen
 ```
 
 ** Takes an abandoned cart back to 'active' with its lines exactly as they were — what a storefront calls when a buyer follows a recovery mail, and the way out of the 400 a write gets on a cart the maintenance sweep closed while nobody was looking. It also CLEARS `abandoned_at`, so a cart that was abandoned and reopened leaves nothing behind in the funnel: the funnel counts carts that are still abandoned, not carts that ever were. It does not restore `is_current` — a reopened cart is active but not current until carts.activate says so. Only an abandoned cart may be reopened; 'ordered' and 'merged' are final and answer 400 naming the status the cart holds. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| id | string | **Required** The cart, by its id — the `id` every cart answer carries. A uuid: the data plane casts the segment, so a code or a slug is refused before the cart is looked up. |  |
+| session_key | string | For a call acting for a contact: the session key of a cart owned by no contact — a guest's, or a punchout visit's pSid. Such a cart answers 404 to a buyer who does not present its key. A contact's cart is never reached by a key. Ignored on a call acting for no contact. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/carts/{id}/reprice
+```
+
+** What a checkout calls before it states what an order costs. A line holds the price it was written with, days ago or by a buyer's browser; this asks the products and prices apps for every article once more, in one call each, writes what changed, asks the charge providers again, recomputes the bill and answers the cart WITH its lines, each saying where its price comes from. Prices are asked for the acting buyer and their company, else for the cart's, in the market the call names, else in the cart's own. A price an operator agreed stays from the agreed quantity on. A line nobody can price (a custom or configured line, an article on request, one the catalogue no longer knows) is left as it was and named in `pricing.unpriced` with the reason: whether it stops an order is the checkout's decision. The answered lines are the ones that were priced; a quantity changed meanwhile is asked again once, and a cart that keeps changing answers 409. A cart that names no company is booked to the acting buyer's. Discounts and shipping stay as the storefront handed them in. Safe to repeat. **
 
 ### Parameters
 

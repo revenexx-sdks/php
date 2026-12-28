@@ -92,6 +92,8 @@ GET https://api.revenexx.com/v1/promotions/vocabularies
 GET https://api.revenexx.com/v1/promotions/vocabularies/{name}
 ```
 
+** Returns one closed list with its values in display order, each with a key, a title, a description and a tone. An unknown name answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

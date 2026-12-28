@@ -70,7 +70,7 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsEligibilityCheck(
     recipients: [],
-    subscriptionType: 'newsletter',
+    subscriptionType: 'newsletter', // optional
     channel: EligibilityRequestChannel::EMAIL(), // optional
     idempotencyKey: '' // optional
 );```
@@ -174,6 +174,55 @@ $result = $marketingConsentsSubscriptions->marketingConsentsPreferencesUpdate(
     idempotencyKey: '' // optional
 );```
 
+## marketing-consents-push-consent-get
+
+Read the signed-in buyer's consent to marketing by push
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsSubscriptions;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
+
+$result = $marketingConsentsSubscriptions->marketingConsentsPushConsentGet(
+    locale: 'de' // optional
+);```
+
+## marketing-consents-push-consent-update
+
+Give or withdraw the signed-in buyer's consent to marketing by push
+
+```php
+<?php
+
+use Revenexx\Client;
+use Revenexx\Services\MarketingConsentsSubscriptions;
+
+$client = (new Client())
+    ->setEndpoint('https://api.revenexx.com') // Your API Endpoint
+    ->setTenant('<TENANT_SLUG>') // Your tenant slug
+    ->setApiKeyAuth('<API_KEY>') // A gateway-managed scoped API key (rvxk_…).
+;
+
+$marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
+
+$result = $marketingConsentsSubscriptions->marketingConsentsPushConsentUpdate(
+    choices: [], // optional
+    ip: '', // optional
+    locale: '', // optional
+    unsubscribeAll: true, // optional
+    userAgent: '', // optional
+    idempotencyKey: '' // optional
+);```
+
 ## marketing-consents-subscriptions-list
 
 List the subscriptions
@@ -225,7 +274,8 @@ $result = $marketingConsentsSubscriptions->marketingConsentsSubscriptionsList(
     updatedAt: '2026-01-01T12:00:00Z', // optional
     limit: 50, // optional
     offset: 0, // optional
-    order: 'created_at.desc' // optional
+    order: 'created_at.desc', // optional
+    registerGranted: true // optional
 );```
 
 ## marketing-consents-subscriptions-request

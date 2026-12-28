@@ -42,6 +42,8 @@ GET https://api.revenexx.com/v1/campaigns/campaigns
 POST https://api.revenexx.com/v1/campaigns/campaigns
 ```
 
+** Creates a campaign, as a `draft` unless the body sets another `status`. `name` is required, and a missing `code` is made from the name. A code or UTM value another campaign holds is refused with 409 `code_taken` or `utm_taken`, or `in_trash` when that campaign is in the trash. A `compare_campaign_id` that names no campaign is refused with 400 `unknown_campaign`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -109,6 +111,8 @@ DELETE https://api.revenexx.com/v1/campaigns/campaigns/{id}
 GET https://api.revenexx.com/v1/campaigns/campaigns/{id}
 ```
 
+** Returns one campaign with its effective state, budget totals and result figures. A campaign in the trash is still returned, with `deleted_at` set. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -119,6 +123,8 @@ GET https://api.revenexx.com/v1/campaigns/campaigns/{id}
 ```http request
 PUT https://api.revenexx.com/v1/campaigns/campaigns/{id}
 ```
+
+** Changes the fields the body names; fields the app keeps itself are ignored. The effective state is read again against the window, and a new goal or attribution model recalculates the result figures. An emptied `code` is made again from the name, and a code or UTM value held by another campaign is refused with 409. A campaign in the trash is refused with 409 `in_trash`. **
 
 ### Parameters
 

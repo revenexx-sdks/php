@@ -98,6 +98,12 @@ class AdsRules extends Service
     }
 
     /**
+     * Adds a rule that reports one kind of event to one ad account.
+     * `ad_account_id`, `name` and `event` are required. `value_source` defaults
+     * to `order_net`, `consent_purpose` to the tenant setting, and the rule
+     * starts active. A `fixed` value needs a `fixed_value` above 0 (400), and an
+     * account in the trash is refused with 409 `in_trash`.
+     *
      * @param string $adAccountId
      * @param ConversionRuleWriteEvent $event
      * @param string $name
@@ -166,6 +172,10 @@ class AdsRules extends Service
     }
 
     /**
+     * Removes a rule for good. A rule that has recorded a conversion, sent or
+     * not, is refused with 409 `rule_in_use`; set `active: false` to switch it
+     * off instead.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -204,6 +214,8 @@ class AdsRules extends Service
     }
 
     /**
+     * Returns one conversion rule. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -238,6 +250,12 @@ class AdsRules extends Service
     }
 
     /**
+     * Changes the fields the body names; the resulting rule is checked like a new
+     * one. Another `ad_account_id` is refused with 400 `rule_fixed`, and an empty
+     * `consent_purpose` with 400. Conversions already recorded keep their value
+     * and state. A rule of an account in the trash is refused with 409
+     * `in_trash`.
+     *
      * @param string $id
      * @param ?bool $active
      * @param ?string $adAccountId

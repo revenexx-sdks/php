@@ -368,6 +368,22 @@ final class CustomersContactsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodCustomersMyAccountClose(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->customersContacts->customersMyAccountClose(
+            true
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodCustomersMyPreferencesGet(): void
     {
 

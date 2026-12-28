@@ -5,6 +5,8 @@
 GET https://api.revenexx.com/v1/punchout/accounts
 ```
 
+** Returns punchout accounts, one page at a time, enabled or not, never with their credentials. Each carries `entry_url`, the address to give the external system. Columns such as `code`, `protocol`, `enabled` and `external_id` filter by exact value; a key that cannot be filtered on is ignored. A `limit` above 200 is read as 200. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -18,6 +20,8 @@ GET https://api.revenexx.com/v1/punchout/accounts
 ```http request
 POST https://api.revenexx.com/v1/punchout/accounts
 ```
+
+** Adds a punchout account; its credentials are stored and never returned. `enabled` defaults to false, and creating an enabled account is refused with 409 unless the tenant has switched the entry URL check off. A `code` or `external_id` already in use is refused with 409. A version the protocol does not have, a half-filled `classification_target` or a `frame_ancestors` entry that is not an origin is refused with 400. **
 
 ### Parameters
 
@@ -57,33 +61,39 @@ POST https://api.revenexx.com/v1/punchout/accounts
 DELETE https://api.revenexx.com/v1/punchout/accounts/{id}
 ```
 
+** Deletes the account together with its sessions, its own field mappings and its refused entries. An account with a transfer on record is refused with 409; set `enabled: false` instead. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout account. |  |
 
 
 ```http request
 GET https://api.revenexx.com/v1/punchout/accounts/{id}
 ```
 
+** Returns one punchout account with its `entry_url`. Credentials are never returned. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout account. |  |
 
 
 ```http request
 PUT https://api.revenexx.com/v1/punchout/accounts/{id}
 ```
 
+** Changes the fields the body names, credentials included. Enabling a disabled account is refused with 409 until its current entry URL has passed the probe, unless the tenant has switched that check off. A change that alters the entry URL clears the stored probe result. Invalid values are refused with 400 as on create. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout account. |  |
 | auth_strategy | string | Null is ignored: a new account takes the default, a corrected one keeps its value. |  |
 | channel_code | string |  |  |
 | classification_target | object | The classification system and release this account's procurement system files lines under, `{system, release}` — a system code and a release version as the classifications app offers them (GET /v1/classifications/standards). A mapping reading the `classification` source sends each article's class in that target: exactly where the article carries it, translated where a mapping exists, empty where nothing fits. Null — the ordinary case — means the tenant's delivery default, and with none either the shipped cXML rows send the `unspsc` attribute as before. One half without the other is refused. |  |
@@ -124,7 +134,7 @@ POST https://api.revenexx.com/v1/punchout/accounts/{id}/preview
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout account. |  |
 | cart_id | string | The cart to produce the payload for — already priced, the way a hand-back reads one. |  |
 
 
@@ -138,7 +148,7 @@ POST https://api.revenexx.com/v1/punchout/accounts/{id}/probe
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout account. |  |
 | data | object | Request body |  |
 
 
@@ -152,13 +162,15 @@ POST https://api.revenexx.com/v1/punchout/accounts/{id}/test
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout account. |  |
 | data | object | Request body |  |
 
 
 ```http request
 POST https://api.revenexx.com/v1/punchout/defaults
 ```
+
+** Adds the shipped field mappings the tenant is missing, for all three protocols. A tenant-wide mapping with the same scope and target is left as it is, switched off or not. Some older mappings are also moved to current sources. It runs on install and upgrade too, and is safe to repeat. **
 
 ### Parameters
 
@@ -170,6 +182,8 @@ POST https://api.revenexx.com/v1/punchout/defaults
 ```http request
 GET https://api.revenexx.com/v1/punchout/entry-refusals
 ```
+
+** Returns the refused entry calls and claims, with the reason the external system is not told. The app writes them; callers only read. Every column doubles as an exact-match query filter; an unknown query key is refused with 400 `unknown_filter`. A `limit` above 200 is read as 200. **
 
 ### Parameters
 
@@ -190,7 +204,7 @@ POST https://api.revenexx.com/v1/punchout/entry/cxml/{account_code}
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| account_code | string | **Required**  |  |
+| account_code | string | **Required** The `code` of the punchout account the external system enters. |  |
 | body_b64 | string | The raw request body, base64-encoded. Base64 because a cXML or IDS document must survive byte-for-byte — re-serialising it breaks signatures and encodings. |  |
 | client_ip | string | The external system's IP, for the session record and rate accounting. |  |
 | content_type | string | The body content type as sent. |  |
@@ -227,7 +241,7 @@ POST https://api.revenexx.com/v1/punchout/entry/oci/{account_code}
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| account_code | string | **Required**  |  |
+| account_code | string | **Required** The `code` of the punchout account the external system enters. |  |
 | body_b64 | string | The raw request body, base64-encoded. Base64 because a cXML or IDS document must survive byte-for-byte — re-serialising it breaks signatures and encodings. |  |
 | client_ip | string | The external system's IP, for the session record and rate accounting. |  |
 | content_type | string | The body content type as sent. |  |
@@ -239,6 +253,8 @@ POST https://api.revenexx.com/v1/punchout/entry/oci/{account_code}
 ```http request
 GET https://api.revenexx.com/v1/punchout/field-mappings
 ```
+
+** Returns field mappings, one page at a time, both the tenant-wide ones and those of single accounts. Every column doubles as an exact-match query filter; an unknown query key is refused with 400 `unknown_filter`. A `limit` above 200 is read as 200. **
 
 ### Parameters
 
@@ -252,6 +268,8 @@ GET https://api.revenexx.com/v1/punchout/field-mappings
 ```http request
 POST https://api.revenexx.com/v1/punchout/field-mappings
 ```
+
+** Adds a mapping that fills one field of the hand-back. Without `account_id` it applies to every account of the protocol; with one, it replaces the tenant-wide mapping of the same scope and target for that account. A `target_kind` the protocol cannot serve is refused with 400. A second mapping for the same account, protocol, document, scope and target is refused with 409. **
 
 ### Parameters
 
@@ -303,33 +321,39 @@ POST https://api.revenexx.com/v1/punchout/field-mappings/import
 DELETE https://api.revenexx.com/v1/punchout/field-mappings/{id}
 ```
 
+** Removes the mapping for good. A deleted shipped default comes back the next time the defaults are seeded, so set `enabled: false` to switch one off. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the field mapping. |  |
 
 
 ```http request
 GET https://api.revenexx.com/v1/punchout/field-mappings/{id}
 ```
 
+** Returns one field mapping with its target, source and mutators. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the field mapping. |  |
 
 
 ```http request
 PUT https://api.revenexx.com/v1/punchout/field-mappings/{id}
 ```
 
+** Changes the fields the body names. The mapping that results must still be one its protocol can serve (400). An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the field mapping. |  |
 | account_id | string |  |  |
 | document | string |  |  |
 | emit | string |  |  |
@@ -348,6 +372,8 @@ PUT https://api.revenexx.com/v1/punchout/field-mappings/{id}
 GET https://api.revenexx.com/v1/punchout/sessions
 ```
 
+** Returns punchout sessions, one page at a time, test visits included. Open sessions that have run out are marked `expired` before the list is read. Every column doubles as an exact-match query filter, and other query keys are ignored. A `limit` above 200 is read as 200. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -360,6 +386,8 @@ GET https://api.revenexx.com/v1/punchout/sessions
 ```http request
 POST https://api.revenexx.com/v1/punchout/sessions
 ```
+
+** Opens a session by hand for an account, without the checks an entry call makes. An `account_id` that names no account is refused with 400. The session always starts as `open` and takes its `purchase_mode` from the account. **
 
 ### Parameters
 
@@ -399,33 +427,39 @@ POST https://api.revenexx.com/v1/punchout/sessions
 DELETE https://api.revenexx.com/v1/punchout/sessions/{id}
 ```
 
+** Removes the session for good. A session with a transfer on record is refused with 409. To end a visit and keep its record, set `status` to `revoked` instead. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout session, not its `psid`. |  |
 
 
 ```http request
 GET https://api.revenexx.com/v1/punchout/sessions/{id}
 ```
 
+** Returns one session by its id. An open session past `expires_at` is marked `expired` first. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout session, not its `psid`. |  |
 
 
 ```http request
 PUT https://api.revenexx.com/v1/punchout/sessions/{id}
 ```
 
+** Changes an `open` session; one that is closed or has run out is refused with 409. Setting `status` to `transferred`, `expired` or `revoked` closes it for good. `ordered` is refused with 400, because only POST /punchout/sessions/{psid}/ordered records an order. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the punchout session, not its `psid`. |  |
 | account_id | string |  |  |
 | cart_id | string |  |  |
 | channel_code | string |  |  |
@@ -466,7 +500,7 @@ POST https://api.revenexx.com/v1/punchout/sessions/{psid}/claim
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| psid | string | **Required**  |  |
+| psid | string | **Required** Session handle of the visit, as the entry redirect carried it. |  |
 | data | object | Request body |  |
 
 
@@ -480,7 +514,7 @@ POST https://api.revenexx.com/v1/punchout/sessions/{psid}/ordered
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| psid | string | **Required**  |  |
+| psid | string | **Required** Session handle of the visit, as the entry redirect carried it. |  |
 | data | object | Request body |  |
 
 
@@ -494,7 +528,7 @@ POST https://api.revenexx.com/v1/punchout/sessions/{psid}/return
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| psid | string | **Required**  |  |
+| psid | string | **Required** Session handle of the visit, as the entry redirect carried it. |  |
 | data | object | Request body |  |
 
 
@@ -509,6 +543,8 @@ GET https://api.revenexx.com/v1/punchout/setup
 GET https://api.revenexx.com/v1/punchout/transfer-items
 ```
 
+** Returns lines of transfers, one page at a time. Filter by `transfer_id` for the lines of one transfer. Every column doubles as an exact-match query filter; an unknown query key is refused with 400 `unknown_filter`. A `limit` above 200 is read as 200. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -521,6 +557,8 @@ GET https://api.revenexx.com/v1/punchout/transfer-items
 ```http request
 POST https://api.revenexx.com/v1/punchout/transfer-items
 ```
+
+** Records one line on a transfer. The transfer must exist and `quantity` must be greater than 0 (400). The transfer's totals are not calculated again, and a line cannot be changed or removed afterwards. **
 
 ### Parameters
 
@@ -546,16 +584,20 @@ POST https://api.revenexx.com/v1/punchout/transfer-items
 GET https://api.revenexx.com/v1/punchout/transfer-items/{id}
 ```
 
+** Returns one transfer line with its quantity, prices and tax rate. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the transfer line. |  |
 
 
 ```http request
 GET https://api.revenexx.com/v1/punchout/transfers
 ```
+
+** Returns the records of carts handed back to external systems, one page at a time. Every column doubles as an exact-match query filter; an unknown query key is refused with 400 `unknown_filter`. A `limit` above 200 is read as 200. **
 
 ### Parameters
 
@@ -569,6 +611,8 @@ GET https://api.revenexx.com/v1/punchout/transfers
 ```http request
 POST https://api.revenexx.com/v1/punchout/transfers
 ```
+
+** Records a transfer by hand; nothing is handed back and no session is closed. The hand-back call records its own. `session_id` and `account_id` must exist (400), and a `correlation_key` or `external_id` already in use is refused with 409. **
 
 ### Parameters
 
@@ -601,22 +645,26 @@ POST https://api.revenexx.com/v1/punchout/transfers
 GET https://api.revenexx.com/v1/punchout/transfers/{id}
 ```
 
+** Returns one transfer with its correlation key, totals, payload and any missing fields. Its lines are listed separately, filtered by `transfer_id`. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the transfer. |  |
 
 
 ```http request
 PUT https://api.revenexx.com/v1/punchout/transfers/{id}
 ```
 
+** Changes the fields the body names, for example the receiving system's `external_id` or a matched order. An `external_id` or `correlation_key` already in use is refused with 409. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the transfer. |  |
 | account_id | string |  |  |
 | cart_id | string |  |  |
 | contact_id | string |  |  |

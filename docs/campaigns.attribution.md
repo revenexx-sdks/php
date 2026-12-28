@@ -34,6 +34,8 @@ GET https://api.revenexx.com/v1/campaigns/attribution-facts
 GET https://api.revenexx.com/v1/campaigns/attribution-facts/{id}
 ```
 
+** Returns one attribution fact: the order, the campaign, the touch that links them and the amount credited. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

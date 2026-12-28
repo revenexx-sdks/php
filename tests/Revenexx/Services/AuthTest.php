@@ -23,6 +23,21 @@ final class AuthTest extends TestCase
         $this->auth = new Auth($this->client);
     }
 
+    public function testMethodAuthGetAppConfig(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->auth->authGetAppConfig(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodAuthRegisterDevice(): void
     {
 

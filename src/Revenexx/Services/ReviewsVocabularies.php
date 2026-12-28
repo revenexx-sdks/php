@@ -15,6 +15,9 @@ class ReviewsVocabularies extends Service
     }
 
     /**
+     * Lists the closed value sets of this app, such as review states and sources,
+     * with their names and titles. Read one by name for its values.
+     *
      * @throws RevenexxException
      * @return array
      */
@@ -48,6 +51,9 @@ class ReviewsVocabularies extends Service
     }
 
     /**
+     * Returns one value set: every value with its title, description, tone and
+     * whether it is final. An unknown name answers 404.
+     *
      * @param string $name
      * @throws RevenexxException
      * @return array

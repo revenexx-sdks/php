@@ -67,6 +67,8 @@ GET https://api.revenexx.com/v1/promotions/redemptions
 GET https://api.revenexx.com/v1/promotions/redemptions/{id}
 ```
 
+** Returns one ledger entry: what a promotion gave on a cart or an order, and its state. A hold past `expires_at` no longer counts, though it can still read `reserved` until the sweep releases it. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

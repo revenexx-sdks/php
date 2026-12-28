@@ -9,6 +9,7 @@ class ConfirmResponseChannel implements JsonSerializable
     private static ConfirmResponseChannel $EMAIL;
     private static ConfirmResponseChannel $SMS;
     private static ConfirmResponseChannel $WHATSAPP;
+    private static ConfirmResponseChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class ConfirmResponseChannel implements JsonSerializable
             self::$WHATSAPP = new ConfirmResponseChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): ConfirmResponseChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new ConfirmResponseChannel('push');
+        }
+        return self::$PUSH;
     }
 }

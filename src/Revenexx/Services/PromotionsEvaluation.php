@@ -354,6 +354,9 @@ class PromotionsEvaluation extends Service
     }
 
     /**
+     * Returns one closed list with its values in display order, each with a key,
+     * a title, a description and a tone. An unknown name answers 404.
+     *
      * @param string $name
      * @throws RevenexxException
      * @return array

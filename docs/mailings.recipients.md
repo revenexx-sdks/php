@@ -29,6 +29,8 @@ GET https://api.revenexx.com/v1/mailings/recipients
 GET https://api.revenexx.com/v1/mailings/recipients/{id}
 ```
 
+** Returns one recipient row: one address of one mailing, with its `outcome`, the `reason` when it was not sent to and, where there are any, the voucher code and message id. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

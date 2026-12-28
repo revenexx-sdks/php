@@ -118,6 +118,10 @@ class JourneysEnrollments extends Service
     }
 
     /**
+     * Returns one enrollment, the passage of one person through a journey: the
+     * version they are on, their current step, their `state` and, once it has
+     * ended, when and why. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -152,6 +156,12 @@ class JourneysEnrollments extends Service
     }
 
     /**
+     * Ends an `active` or `waiting` enrollment with state `exited` and exit
+     * reason `removed`. The person gets no further steps of this run, and the
+     * counts of the journey are updated. An enrollment that has ended is refused
+     * with 409 `enrollment_ended`. If the step job moves it at the same moment,
+     * the call is refused with 409 `enrollment_moved` and can be repeated.
+     *
      * @param string $id
      * @param array $data
      * @param ?string $idempotencyKey

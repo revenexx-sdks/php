@@ -452,6 +452,10 @@ class Reviews extends Service
     }
 
     /**
+     * Returns one review in any state, with its moderation data, the merchant
+     * reply and its author. A review in the trash is still returned, with
+     * `deleted_at` set. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

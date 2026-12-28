@@ -117,6 +117,14 @@ class AudiencesRules extends Service
     }
 
     /**
+     * Adds a group or a question to the rules of an active audience, inside the
+     * group `parent_id` or at the top level. A group takes `match_mode`; a
+     * question takes `subject` and `operator`, plus whatever else that subject
+     * needs. Without `position` the rule goes last among its siblings. The
+     * audience becomes due for a recompute, and its members change only when that
+     * runs. A rule the vocabulary does not allow is refused with 400, a static
+     * audience with 409 `static_audience`.
+     *
      * @param string $audienceId
      * @param AudienceRuleWriteChannel|\Revenexx\Omitted|null $channel
      * @param string|\Revenexx\Omitted|null $field
@@ -205,6 +213,11 @@ class AudiencesRules extends Service
     }
 
     /**
+     * Deletes a rule for good; deleting a group also deletes the rules inside it.
+     * The audience becomes due for a recompute, and its members stay as they are
+     * until then. An unknown id answers 404, and a rule of an audience in the
+     * trash is refused with 409 `in_trash`.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -243,6 +256,10 @@ class AudiencesRules extends Service
     }
 
     /**
+     * Returns one rule row, a group or a question, with its place in the tree
+     * (`parent_id`, `position`) and `summary`, the rule as one German sentence.
+     * An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -277,6 +294,12 @@ class AudiencesRules extends Service
     }
 
     /**
+     * Changes the fields the body names, then checks the resulting rule as a
+     * whole. So a new `subject` or `operator` may require clearing `field` or
+     * `value` by sending null. A rule cannot move to another audience (400
+     * `invalid_rule`). The audience becomes due for a recompute. A rule of an
+     * audience in the trash is refused with 409 `in_trash`.
+     *
      * @param string $id
      * @param ?string $audienceId
      * @param AudienceRulePatchChannel|\Revenexx\Omitted|null $channel

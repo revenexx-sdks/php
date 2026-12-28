@@ -8,6 +8,7 @@ class OrderVocabularySummaryName implements JsonSerializable
 {
     private static OrderVocabularySummaryName $CANCELLATIONKINDS;
     private static OrderVocabularySummaryName $CANCELLATIONSCOPES;
+    private static OrderVocabularySummaryName $CHECKOUTSTEPS;
     private static OrderVocabularySummaryName $COMMENTVISIBILITIES;
     private static OrderVocabularySummaryName $COMPAREREASONS;
     private static OrderVocabularySummaryName $DELIVERYSOURCES;
@@ -58,6 +59,13 @@ class OrderVocabularySummaryName implements JsonSerializable
             self::$CANCELLATIONSCOPES = new OrderVocabularySummaryName('cancellation-scopes');
         }
         return self::$CANCELLATIONSCOPES;
+    }
+    public static function CHECKOUTSTEPS(): OrderVocabularySummaryName
+    {
+        if (!isset(self::$CHECKOUTSTEPS)) {
+            self::$CHECKOUTSTEPS = new OrderVocabularySummaryName('checkout-steps');
+        }
+        return self::$CHECKOUTSTEPS;
     }
     public static function COMMENTVISIBILITIES(): OrderVocabularySummaryName
     {

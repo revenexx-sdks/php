@@ -90,6 +90,7 @@ GET https://api.revenexx.com/v1/customers/contacts
 | trash_batch | string | Filter to rows whose `trash_batch` is exactly this value. The trash action this record went with. An organization and the contacts it took along share one; a restore brings back exactly the records that carry it. |  |
 | purge_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the daily purge deletes it for good unless it is restored first: `deleted_at` plus the tenant's trash retention (30 days unless the tenant says otherwise). Null while it is live, and while the tenant has switched the automatic purge off. |  |
 | purge_blocked_reason | string | Filter to rows whose `purge_blocked_reason` is exactly this value. Why the purge could not delete it for good — an open order, a quote, a price list another app still holds. Null when nothing stopped it. Cleared by a restore. |  |
+| deletion_requested_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When the person closed their own account (POST /customers/my/account/close). They are deleted for good thirty days later at the latest, whatever the trash retention says. Null when the merchant deleted them, and cleared by a restore. Server-owned. |  |
 | created_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When this person record was created in this app. |  |
 | updated_at | string | Exact timestamp equality — this API has no range filter. To bound a period, sort with `order` and page. When any column of this row last changed. |  |
 | trashed | string | Whether the trash is part of the answer. `exclude` (the default) leaves records in the trash out, `only` answers the trash itself, `include` both. A call acting for a buyer is always `exclude`. |  |
@@ -381,6 +382,19 @@ POST https://api.revenexx.com/v1/customers/contacts/{id}/restore
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | id | string | **Required** The contact to restore. |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/customers/my/account/close
+```
+
+** The buyer leaves. They are signed out everywhere, cannot sign in any more and are gone from every list at once; what is stored about them is deleted for good when the tenant's trash retention runs out, thirty days later at the latest. Until then the merchant can restore the person. Their company, its orders and its documents stay. The call names nobody: it closes the account of the buyer the session belongs to. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| confirm | boolean | Must be `true`: the buyer was told what happens and agreed. |  |
 
 
 ```http request

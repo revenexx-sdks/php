@@ -40,10 +40,15 @@ class AdsAccounts extends Service
      * @param ?string $deletedById
      * @param ?string $trashBatch
      * @param ?string $purgeBlockedReason
+     * @param ?string $connectionSource
+     * @param ?string $managerAccountId
+     * @param ?string $customerTermsAccepted
+     * @param ?string $problem
+     * @param ?string $spendThrough
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?Trashed $trashed = null, ?string $id = null, ?string $platform = null, ?string $externalAccountId = null, ?string $name = null, ?string $connectionRef = null, ?string $status = null, ?string $currency = null, ?string $lastError = null, ?string $clicksTotal = null, ?string $conversionsTotal = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeBlockedReason = null): array
+    public function adsAccountsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?Trashed $trashed = null, ?string $id = null, ?string $platform = null, ?string $externalAccountId = null, ?string $name = null, ?string $connectionRef = null, ?string $status = null, ?string $currency = null, ?string $lastError = null, ?string $clicksTotal = null, ?string $conversionsTotal = null, ?string $deletedBy = null, ?string $deletedById = null, ?string $trashBatch = null, ?string $purgeBlockedReason = null, ?string $connectionSource = null, ?string $managerAccountId = null, ?string $customerTermsAccepted = null, ?string $problem = null, ?string $spendThrough = null): array
     {
         $apiPath = str_replace(
             [],
@@ -79,6 +84,15 @@ class AdsAccounts extends Service
         if (!is_null($connectionRef)) {
             Client::appendQuery($apiQuery, 'connection_ref', $connectionRef, 'form', true, false);
         }
+        if (!is_null($connectionSource)) {
+            Client::appendQuery($apiQuery, 'connection_source', $connectionSource, 'form', true, false);
+        }
+        if (!is_null($managerAccountId)) {
+            Client::appendQuery($apiQuery, 'manager_account_id', $managerAccountId, 'form', true, false);
+        }
+        if (!is_null($customerTermsAccepted)) {
+            Client::appendQuery($apiQuery, 'customer_terms_accepted', $customerTermsAccepted, 'form', true, false);
+        }
         if (!is_null($status)) {
             Client::appendQuery($apiQuery, 'status', $status, 'form', true, false);
         }
@@ -87,6 +101,12 @@ class AdsAccounts extends Service
         }
         if (!is_null($lastError)) {
             Client::appendQuery($apiQuery, 'last_error', $lastError, 'form', true, false);
+        }
+        if (!is_null($problem)) {
+            Client::appendQuery($apiQuery, 'problem', $problem, 'form', true, false);
+        }
+        if (!is_null($spendThrough)) {
+            Client::appendQuery($apiQuery, 'spend_through', $spendThrough, 'form', true, false);
         }
         if (!is_null($clicksTotal)) {
             Client::appendQuery($apiQuery, 'clicks_total', $clicksTotal, 'form', true, false);
@@ -127,6 +147,13 @@ class AdsAccounts extends Service
     }
 
     /**
+     * Adds an ad account. `platform`, `external_account_id` and `name` are
+     * required, and `currency` defaults to EUR. With a `connection_ref` the
+     * account starts as `connected`, without one as `disconnected`; status and
+     * totals sent in the body are ignored. An account that already exists is
+     * refused with 409 `account_exists`, or 409 `in_trash` when it is in the
+     * trash.
+     *
      * @param string $externalAccountId
      * @param string $name
      * @param AdAccountWritePlatform $platform
@@ -143,10 +170,11 @@ class AdsAccounts extends Service
      * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?float $spendTotal
      * @param ?string $idempotencyKey
+     * @param ?bool $customerTermsAccepted
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsCreate(string $externalAccountId, string $name, AdAccountWritePlatform $platform, ?int $clicksTotal = null, string|\Revenexx\Omitted|null $connectionRef = \Revenexx\Omitted::Value, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, mixed $externalRefs = null, string|\Revenexx\Omitted|null $figuresAt = \Revenexx\Omitted::Value, mixed $metadata = null, float|\Revenexx\Omitted|null $roas = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $spendTotal = null, ?string $idempotencyKey = null): array
+    public function adsAccountsCreate(string $externalAccountId, string $name, AdAccountWritePlatform $platform, ?int $clicksTotal = null, string|\Revenexx\Omitted|null $connectionRef = \Revenexx\Omitted::Value, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, mixed $externalRefs = null, string|\Revenexx\Omitted|null $figuresAt = \Revenexx\Omitted::Value, mixed $metadata = null, float|\Revenexx\Omitted|null $roas = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $spendTotal = null, ?string $idempotencyKey = null, ?bool $customerTermsAccepted = null): array
     {
         $apiPath = str_replace(
             [],
@@ -171,6 +199,9 @@ class AdsAccounts extends Service
         }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
+        }
+        if (!is_null($customerTermsAccepted)) {
+            $apiParams['customer_terms_accepted'] = $customerTermsAccepted;
         }
         $apiParams['external_account_id'] = $externalAccountId;
         if (!is_null($externalRefs)) {
@@ -352,6 +383,11 @@ class AdsAccounts extends Service
     }
 
     /**
+     * Returns one ad account with its connection state and its spend, click and
+     * conversion totals. The totals are recounted by the hourly run and after a
+     * spend import. An account in the trash is still returned, with `deleted_at`
+     * set. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -386,6 +422,12 @@ class AdsAccounts extends Service
     }
 
     /**
+     * Changes the fields the body names; status and totals are ignored. Another
+     * `platform` or `external_account_id` is refused with 400 `account_fixed`. A
+     * new `connection_ref` sets the status to `connected`, or `disconnected` when
+     * it is empty, and clears `last_error`; the same value leaves both as they
+     * are. An account in the trash is refused with 409 `in_trash`.
+     *
      * @param string $id
      * @param ?int $clicksTotal
      * @param string|\Revenexx\Omitted|null $connectionRef
@@ -403,10 +445,11 @@ class AdsAccounts extends Service
      * @param string|\Revenexx\Omitted|null $sourceSyncedAt
      * @param ?float $spendTotal
      * @param ?string $idempotencyKey
+     * @param ?bool $customerTermsAccepted
      * @throws RevenexxException
      * @return array
      */
-    public function adsAccountsUpdate(string $id, ?int $clicksTotal = null, string|\Revenexx\Omitted|null $connectionRef = \Revenexx\Omitted::Value, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, ?string $externalAccountId = null, mixed $externalRefs = null, string|\Revenexx\Omitted|null $figuresAt = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, ?AdAccountPatchPlatform $platform = null, float|\Revenexx\Omitted|null $roas = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $spendTotal = null, ?string $idempotencyKey = null): array
+    public function adsAccountsUpdate(string $id, ?int $clicksTotal = null, string|\Revenexx\Omitted|null $connectionRef = \Revenexx\Omitted::Value, ?float $conversionValueTotal = null, ?int $conversionsTotal = null, ?string $currency = null, ?string $externalAccountId = null, mixed $externalRefs = null, string|\Revenexx\Omitted|null $figuresAt = \Revenexx\Omitted::Value, mixed $metadata = null, ?string $name = null, ?AdAccountPatchPlatform $platform = null, float|\Revenexx\Omitted|null $roas = \Revenexx\Omitted::Value, mixed $sourceData = null, string|\Revenexx\Omitted|null $sourceSyncedAt = \Revenexx\Omitted::Value, ?float $spendTotal = null, ?string $idempotencyKey = null, ?bool $customerTermsAccepted = null): array
     {
         $apiPath = str_replace(
             ['{id}'],
@@ -431,6 +474,9 @@ class AdsAccounts extends Service
         }
         if (!is_null($currency)) {
             $apiParams['currency'] = $currency;
+        }
+        if (!is_null($customerTermsAccepted)) {
+            $apiParams['customer_terms_accepted'] = $customerTermsAccepted;
         }
         if (!is_null($externalAccountId)) {
             $apiParams['external_account_id'] = $externalAccountId;
@@ -485,6 +531,51 @@ class AdsAccounts extends Service
     }
 
     /**
+     * Checks that the login reaches the account and clears its problem. An
+     * account a partner served is served by this app from then on, and nothing is
+     * announced for it any more.
+     *
+     * @param string $id
+     * @param array $data
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function adsAccountsConnect(string $id, array $data, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/ads/accounts/{id}/connect'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams = \array_merge($apiParams, $data);
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Clears the trash marks on the ad account. Its parts were never touched, so
      * they come back with it, in the state it was in. The same right as deleting.
      *
@@ -506,6 +597,50 @@ class AdsAccounts extends Service
         $apiParams = [];
 
         $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * The first import reads 30 days, a later one the last week again. `finished`
+     * is false when it needs longer than one call: the next run continues.
+     *
+     * @param string $id
+     * @param array $data
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function adsAccountsImportSpend(string $id, array $data, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            ['{id}'],
+            [\rawurlencode(Client::simpleValue($id, false, false))],
+            '/v1/ads/accounts/{id}/spend/import'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        $apiParams = \array_merge($apiParams, $data);
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
         $apiHeaders['accept'] = 'application/json';
         if (!is_null($idempotencyKey)) {
             $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);

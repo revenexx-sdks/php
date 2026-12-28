@@ -64,7 +64,7 @@ GET https://api.revenexx.com/v1/marketing-consents/contacts/{contact_id}
 POST https://api.revenexx.com/v1/marketing-consents/contacts/{contact_id}/erase
 ```
 
-** An erasure request (Art. 17 GDPR). Withdraws every open subscription first (so the sequencer suppresses), then removes address, contact, IP, browser and page from every row and keeps type, basis, times and the address hash — so eligibility answers `erased` and an import cannot bring the address back. Publishes `consents.erased` per address. **
+** An erasure request (Art. 17 GDPR). Withdraws every open subscription first (so the sequencer suppresses), then removes address, contact, IP, browser and page from every row and keeps type, basis, times and the address hash — so eligibility answers `erased` and an import cannot bring the address back. A push consent's withdrawal is reported to the sequencer's push consent register; its row keeps the `contact:<id>` address only until the register confirmed it. Publishes `consents.erased` per address. **
 
 ### Parameters
 
@@ -163,7 +163,20 @@ POST https://api.revenexx.com/v1/marketing-consents/ip-retention/run
 POST https://api.revenexx.com/v1/marketing-consents/lapse/run
 ```
 
-** Turns every pending subscription whose link expired into lapsed — no reminder is sent — and retries suppressions the sequencer did not receive. Bounded per call; the hourly `lapse-pending` schedule runs it. **
+** Turns every pending subscription whose link expired into lapsed — no reminder is sent — retries suppressions the sequencer did not receive, and reports to the sequencer's push consent register every buyer whose push change it has not confirmed or whose push state changed without a change of their own (the channel switched, a type archived). Bounded per call; the hourly `lapse-pending` schedule runs it. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| data | object | Request body |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/marketing-consents/push-register/run
+```
+
+** The backfill for marketing by push: sends every buyer's push state — granted while the channel is switched on and an active type offered by push allows the buyer — to the sequencer's push consent register, with the time of the buyer's latest consent change, whether or not it changed. Idempotent: the register keeps the newer change and ignores one it holds. The hourly `lapse-pending` schedule sends only what changed. **
 
 ### Parameters
 

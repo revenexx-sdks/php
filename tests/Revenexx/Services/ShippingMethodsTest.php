@@ -7,6 +7,7 @@ use Revenexx\InputFile;
 use Mockery;
 use PHPUnit\Framework\TestCase;
 use Revenexx\Enums\ShippingMethodsListPricingType;
+use Revenexx\Enums\ShippingMethodsListScope;
 use Revenexx\Enums\ShippingMethodMatrixBasis;
 use Revenexx\Enums\ShippingMethodPricingType;
 

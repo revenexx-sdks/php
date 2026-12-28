@@ -126,21 +126,26 @@ class MarketingConsentsSubscriptions extends Service
     }
 
     /**
-     * The one call `mailings` and `journeys` make before every batch. Per
-     * recipient: allowed or not, with the legal basis or the reason. Only a
-     * confirmed subscription allows; `contract` never does; `existing_customer`
-     * only on a type that allows it; an erased address answers `erased`. At most
-     * 500 recipients per call. The sequencer's suppression stays the last refusal
-     * at send time.
+     * The one call `mailings` and `journeys` make before every batch, and the
+     * messaging service before every marketing push to a person. Per recipient:
+     * allowed or not, with the legal basis or the reason. Only a confirmed
+     * subscription allows; `contract` never does; `existing_customer` only on a
+     * type that allows it; an erased address answers `erased`. At most 500
+     * recipients per call. The sequencer's suppression stays the last refusal at
+     * send time. On `channel: push` a recipient is the person `contact:<id>` (or
+     * `contact_id`), the type is optional — without one, any active type
+     * offered by push whose consent allows answers yes, and the item names it —
+     * and while the tenant has marketing by push switched off every recipient is
+     * refused for `push_channel_disabled`.
      *
      * @param array $recipients
-     * @param string $subscriptionType
+     * @param ?string $subscriptionType
      * @param ?EligibilityRequestChannel $channel
      * @param ?string $idempotencyKey
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsEligibilityCheck(array $recipients, string $subscriptionType, ?EligibilityRequestChannel $channel = null, ?string $idempotencyKey = null): array
+    public function marketingConsentsEligibilityCheck(array $recipients, ?string $subscriptionType = null, ?EligibilityRequestChannel $channel = null, ?string $idempotencyKey = null): array
     {
         $apiPath = str_replace(
             [],
@@ -155,7 +160,9 @@ class MarketingConsentsSubscriptions extends Service
             $apiParams['channel'] = $channel;
         }
         $apiParams['recipients'] = $recipients;
-        $apiParams['subscription_type'] = $subscriptionType;
+        if (!is_null($subscriptionType)) {
+            $apiParams['subscription_type'] = $subscriptionType;
+        }
 
         $apiHeaders = [];
         $apiHeaders['content-type'] = 'application/json';
@@ -382,6 +389,115 @@ class MarketingConsentsSubscriptions extends Service
     }
 
     /**
+     * For the shop's and the app's push toggles: every active type offered by
+     * push, where the signed-in buyer stands on each, the wording to show, and
+     * whether the tenant has the channel switched on. The buyer is the contact
+     * the gateway named; nobody reads another buyer's push consent here.
+     *
+     * @param ?string $locale
+     * @throws RevenexxException
+     * @return array
+     */
+    public function marketingConsentsPushConsentGet(?string $locale = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/marketing-consents/push-consent'
+        );
+
+        $apiQuery = [];
+        if (!is_null($locale)) {
+            Client::appendQuery($apiQuery, 'locale', $locale, 'form', true, false);
+        }
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
+     * Per type: `subscribed: true` gives the buyer's consent to marketing by
+     * push, confirmed at once on `consent_single` with the proof (source
+     * storefront, the wording version, IP and browser when sent); `subscribed:
+     * false` withdraws at once. `unsubscribe_all: true` withdraws every push
+     * consent. Consent for push is kept apart from e-mail, SMS and WhatsApp.
+     * While the tenant has marketing by push switched off, a yes is refused and a
+     * no still works: a no in the same request is applied, and the yes is
+     * answered as `refused` with reason `push_channel_disabled`.
+     *
+     * @param ?array $choices
+     * @param ?string $ip
+     * @param ?string $locale
+     * @param ?bool $unsubscribeAll
+     * @param ?string $userAgent
+     * @param ?string $idempotencyKey
+     * @throws RevenexxException
+     * @return array
+     */
+    public function marketingConsentsPushConsentUpdate(?array $choices = null, ?string $ip = null, ?string $locale = null, ?bool $unsubscribeAll = null, ?string $userAgent = null, ?string $idempotencyKey = null): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/marketing-consents/push-consent'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+        if (!is_null($choices)) {
+            $apiParams['choices'] = $choices;
+        }
+        if (!is_null($ip)) {
+            $apiParams['ip'] = $ip;
+        }
+        if (!is_null($locale)) {
+            $apiParams['locale'] = $locale;
+        }
+        if (!is_null($unsubscribeAll)) {
+            $apiParams['unsubscribe_all'] = $unsubscribeAll;
+        }
+        if (!is_null($userAgent)) {
+            $apiParams['user_agent'] = $userAgent;
+        }
+
+        $apiHeaders = [];
+        $apiHeaders['content-type'] = 'application/json';
+        $apiHeaders['accept'] = 'application/json';
+        if (!is_null($idempotencyKey)) {
+            $apiHeaders['Idempotency-Key'] = Client::simpleValue($idempotencyKey, false, false);
+        }
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_POST,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Every subscription. Filter by `subscription_type_id`, `state`, `channel`,
      * `contact_id`, `address`.
      *
@@ -414,10 +530,11 @@ class MarketingConsentsSubscriptions extends Service
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
+     * @param ?bool $registerGranted
      * @throws RevenexxException
      * @return array
      */
-    public function marketingConsentsSubscriptionsList(?string $id = null, ?string $contactId = null, ?MarketingConsentsChannel $channel = null, ?string $address = null, ?string $addressHash = null, ?string $subscriptionTypeId = null, ?MarketingConsentsSubscriptionsListState $state = null, ?MarketingConsentsLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $locale = null, ?string $market = null, ?string $campaignRef = null, ?MarketingConsentsSubscriptionsListSource $source = null, ?string $sourceRef = null, ?string $requestedAt = null, ?string $confirmationSentAt = null, ?string $confirmedAt = null, ?string $withdrawnAt = null, ?string $lapseAt = null, ?string $erasedAt = null, ?string $suppressionWrittenAt = null, ?string $suppressionRef = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null): array
+    public function marketingConsentsSubscriptionsList(?string $id = null, ?string $contactId = null, ?MarketingConsentsChannel $channel = null, ?string $address = null, ?string $addressHash = null, ?string $subscriptionTypeId = null, ?MarketingConsentsSubscriptionsListState $state = null, ?MarketingConsentsLegalBasis $legalBasis = null, ?string $consentTextId = null, ?string $locale = null, ?string $market = null, ?string $campaignRef = null, ?MarketingConsentsSubscriptionsListSource $source = null, ?string $sourceRef = null, ?string $requestedAt = null, ?string $confirmationSentAt = null, ?string $confirmedAt = null, ?string $withdrawnAt = null, ?string $lapseAt = null, ?string $erasedAt = null, ?string $suppressionWrittenAt = null, ?string $suppressionRef = null, ?string $externalId = null, ?string $sourceSyncedAt = null, ?string $createdAt = null, ?string $updatedAt = null, ?int $limit = null, ?int $offset = null, ?string $order = null, ?bool $registerGranted = null): array
     {
         $apiPath = str_replace(
             [],
@@ -492,6 +609,9 @@ class MarketingConsentsSubscriptions extends Service
         if (!is_null($suppressionRef)) {
             Client::appendQuery($apiQuery, 'suppression_ref', $suppressionRef, 'form', true, false);
         }
+        if (!is_null($registerGranted)) {
+            Client::appendQuery($apiQuery, 'register_granted', $registerGranted, 'form', true, false);
+        }
         if (!is_null($externalId)) {
             Client::appendQuery($apiQuery, 'external_id', $externalId, 'form', true, false);
         }
@@ -540,7 +660,11 @@ class MarketingConsentsSubscriptions extends Service
      * for the advertising-free confirmation. The token is in that message only
      * — never in this answer. A confirmed address is answered as it is; a
      * pending one asked again within ten minutes gets no second mail. A type
-     * without double opt-in is confirmed at once on the single-opt-in basis.
+     * without double opt-in is confirmed at once on the single-opt-in basis. On
+     * `channel: push` only the signed-in buyer signs up, for themselves (the
+     * address is `contact:<id>` of the contact the gateway named), confirmed at
+     * once on `consent_single`, and only while the tenant has marketing by push
+     * switched on.
      *
      * @param string $subscriptionType
      * @param ?string $address

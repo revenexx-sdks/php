@@ -94,6 +94,9 @@ class JourneysTimeline extends Service
     }
 
     /**
+     * Returns one entry in the history of an enrollment: what happened, at which
+     * step, when and with what outcome. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

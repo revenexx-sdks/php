@@ -102,6 +102,10 @@ class LoyaltyPoints extends Service
     }
 
     /**
+     * Returns one entry of the point ledger: the signed points, why and when they
+     * moved, and for a credit what is left of it and when that expires. An
+     * unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

@@ -146,6 +146,10 @@ class CampaignsTouches extends Service
     }
 
     /**
+     * Returns one recorded touch: the campaign, the kind of reaction, such as an
+     * on-site impression or a click, and when it happened. An unknown id answers
+     * 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

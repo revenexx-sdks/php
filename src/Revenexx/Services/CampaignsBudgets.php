@@ -90,6 +90,12 @@ class CampaignsBudgets extends Service
     }
 
     /**
+     * Adds a budget line, entered by hand, to a campaign, and updates the budget
+     * totals of the campaign. `campaign_id` and `line` are required, and
+     * `currency` defaults to the currency of the campaign. A line name the
+     * campaign already uses is refused with 409 `line_taken`. A body that names a
+     * `platform` or the source `ads` is refused with 409 `budget_line_from_ads`.
+     *
      * @param string $campaignId
      * @param string $line
      * @param ?string $currency
@@ -148,6 +154,10 @@ class CampaignsBudgets extends Service
     }
 
     /**
+     * Removes a budget line for good and updates the budget totals of the
+     * campaign. A line fed by ad spend is refused with 409
+     * `budget_line_from_ads`.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -186,6 +196,9 @@ class CampaignsBudgets extends Service
     }
 
     /**
+     * Returns one budget line with its planned and spent amounts. An unknown id
+     * answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -220,6 +233,11 @@ class CampaignsBudgets extends Service
     }
 
     /**
+     * Changes the fields the body names and updates the budget totals of the
+     * campaign. A line fed by ad spend is refused with 409
+     * `budget_line_from_ads`. A budget line cannot move to another campaign
+     * (400), and `planned` and `spent` cannot be negative (400).
+     *
      * @param string $id
      * @param ?string $campaignId
      * @param ?string $currency

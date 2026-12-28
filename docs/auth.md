@@ -2,6 +2,13 @@
 
 
 ```http request
+GET https://api.revenexx.com/v1/auth/app-config
+```
+
+** What a tenant's mobile app reads at its start, before anybody signs in: colours, start page, switches, texts, and the oldest version phones may still run. Public as a whole; needs no token. Send the ETag of the last answer as If-None-Match and 304 says that it still holds. Any client that is not the tenant's own answers 404. Rate-limited per IP. **
+
+
+```http request
 PUT https://api.revenexx.com/v1/auth/devices
 ```
 

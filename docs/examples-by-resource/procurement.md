@@ -963,12 +963,14 @@ $result = $procurement->procurementSubmit(
     shipping: [], // optional
     shippingAddress: [], // optional
     userData: [], // optional
-    idempotencyKey: '' // optional
+    idempotencyKey: '', // optional
+    charges: [], // optional
+    surcharges: [] // optional
 );```
 
 ## procurement-submit-cart
 
-Check out a stored cart by id — read it from carts and submit it as /procurement/submit does, then mark the cart ordered once an Order exists
+Check out by id — a stored cart, submitted as /procurement/submit does, or the calculation the orders app worked out for a buyer, ordered from that calculation or kept as a request
 
 ```php
 <?php
@@ -985,10 +987,14 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementSubmitCart(
-    cartId: '',
+    cartId: '', // optional
     costCenterId: '', // optional
     customerOrderNumber: '', // optional
-    idempotencyKey: '' // optional
+    idempotencyKey: '', // optional
+    calculationId: '', // optional
+    metadata: [], // optional
+    placedByRep: '', // optional
+    userData: [] // optional
 );```
 
 ## procurement-vocabularies-list

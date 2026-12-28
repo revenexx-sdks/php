@@ -14,12 +14,12 @@ never here; this surface is read-only.
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| type | string |  |  |
-| status | string |  |  |
-| vendor | string |  |  |
-| app | string |  |  |
-| entity | string |  |  |
-| limit | integer |  | 50 |
+| type | string | Only jobs of this type. Any other value is refused with 422. |  |
+| status | string | Only jobs with this status. Any other value is refused with 422. |  |
+| vendor | string | Only jobs for data of apps from this vendor. |  |
+| app | string | Only jobs for data of this app. |  |
+| entity | string | Only jobs for this entity. |  |
+| limit | integer | The most jobs to return, newest first, from 1 to 200. The default is 50. A value outside the range is refused with 422. | 50 |
 
 
 ```http request
@@ -37,7 +37,7 @@ intent.
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** The id of the bulk job. An id that is not a job of your tenant is answered with 404. |  |
 
 
 ```http request
@@ -211,7 +211,7 @@ does not belong to the tenant still answers `200`, with `deleted: 0`.
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** The id of the saved profile. A profile of another tenant counts as unknown: reading, updating or running it answers 404, and deleting it answers 200 with `deleted: 0`. |  |
 
 
 ```http request
@@ -226,7 +226,7 @@ is indistinguishable from a non-existent one and answers `404`.
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** The id of the saved profile. A profile of another tenant counts as unknown: reading, updating or running it answers 404, and deleting it answers 200 with `deleted: 0`. |  |
 
 
 ```http request
@@ -239,7 +239,7 @@ PUT https://api.revenexx.com/v1/io/profiles/{id}
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** The id of the saved profile. A profile of another tenant counts as unknown: reading, updating or running it answers 404, and deleting it answers 200 with `deleted: 0`. |  |
 | app | string |  |  |
 | apply_mode | string |  | upsert |
 | direction | string |  |  |
@@ -270,7 +270,7 @@ POST https://api.revenexx.com/v1/io/profiles/{id}/run
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** The id of the saved profile. A profile of another tenant counts as unknown: reading, updating or running it answers 404, and deleting it answers 200 with `deleted: 0`. |  |
 | dry_run | boolean | Import only (PE-886): parse, resolve and merge as for real,
 then roll back. The job reports its counts with
 `progress.dry_run: true`; `progress.warnings` lists what the

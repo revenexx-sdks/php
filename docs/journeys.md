@@ -102,6 +102,8 @@ DELETE https://api.revenexx.com/v1/journeys/journeys/{id}
 GET https://api.revenexx.com/v1/journeys/journeys/{id}
 ```
 
+** Returns one journey with its status, trigger, goal, version numbers and counters. A journey in the trash is returned too, with `deleted_at` set. The steps are not included; read them from the graph of the journey. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -252,6 +254,8 @@ POST https://api.revenexx.com/v1/journeys/journeys/{id}/restore
 ```http request
 POST https://api.revenexx.com/v1/journeys/journeys/{id}/resume
 ```
+
+** Sets a paused journey live again. Everyone stays at the step they were at, and whatever fell due during the pause is worked by the next runs of the step job. A journey that is not paused is refused with 409 `not_paused`, and one in the trash with 409 `in_trash`. **
 
 ### Parameters
 

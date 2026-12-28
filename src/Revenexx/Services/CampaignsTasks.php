@@ -125,6 +125,12 @@ class CampaignsTasks extends Service
     }
 
     /**
+     * Adds a task to a campaign. `title` and `campaign_id` are required, and a
+     * campaign that does not exist or is in the trash is refused with 400. With
+     * an `assignee_user_id` the assignee name is taken from the Cockpit team. An
+     * unknown or inactive member is refused with 400, and nothing is written when
+     * the team cannot be read (403 or 502).
+     *
      * @param string $campaignId
      * @param string $title
      * @param string|\Revenexx\Omitted|null $assignee
@@ -187,6 +193,8 @@ class CampaignsTasks extends Service
     }
 
     /**
+     * Removes the task for good. An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -225,6 +233,9 @@ class CampaignsTasks extends Service
     }
 
     /**
+     * Returns one task with its assignee, due date and, once ticked off,
+     * `done_at`. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -259,6 +270,11 @@ class CampaignsTasks extends Service
     }
 
     /**
+     * Changes the fields the body names. A task cannot move to another campaign
+     * (400), and `title` cannot be emptied (400). Picking another
+     * `assignee_user_id` checks the Cockpit team and writes the name, and an
+     * empty value removes the assignee.
+     *
      * @param string $id
      * @param string|\Revenexx\Omitted|null $assignee
      * @param string|\Revenexx\Omitted|null $assigneeUserId
@@ -366,6 +382,8 @@ class CampaignsTasks extends Service
     }
 
     /**
+     * Clears `done_at`, so the task is open again. An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException

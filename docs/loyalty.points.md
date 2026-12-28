@@ -30,6 +30,8 @@ GET https://api.revenexx.com/v1/loyalty/point-ledger
 GET https://api.revenexx.com/v1/loyalty/point-ledger/{id}
 ```
 
+** Returns one entry of the point ledger: the signed points, why and when they moved, and for a credit what is left of it and when that expires. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

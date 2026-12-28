@@ -107,6 +107,8 @@ DELETE https://api.revenexx.com/v1/mailings/mailings/{id}
 GET https://api.revenexx.com/v1/mailings/mailings/{id}
 ```
 
+** Returns one mailing with its content, audience, send time, `state`, `folder` and recipient counts. A mailing in the trash is returned too, with `deleted_at` set. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -179,6 +181,8 @@ GET https://api.revenexx.com/v1/mailings/mailings/{id}/ab-test
 ```http request
 POST https://api.revenexx.com/v1/mailings/mailings/{id}/archive
 ```
+
+** Moves a mailing to the `archived` folder; its `state` stays as it is. Archiving an archived mailing answers with it unchanged. A scheduled or sending mailing is refused with 409 `mailing_active` (cancel it first), and one in the trash with 409 `in_trash`. **
 
 ### Parameters
 
@@ -325,6 +329,8 @@ POST https://api.revenexx.com/v1/mailings/mailings/{id}/test
 ```http request
 POST https://api.revenexx.com/v1/mailings/mailings/{id}/unarchive
 ```
+
+** Takes a mailing out of the archive and puts it back into the folder that fits its `state`. A mailing that is not archived is answered unchanged. One in the trash is refused with 409 `in_trash`. **
 
 ### Parameters
 

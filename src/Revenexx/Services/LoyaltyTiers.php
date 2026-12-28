@@ -114,6 +114,13 @@ class LoyaltyTiers extends Service
     }
 
     /**
+     * Adds a tier to a programme. `program_id` and `labels` are required, and
+     * without a `code` one is made from the name. A new tier is by default an
+     * active `absolute` tier with threshold 0, which every member holds.
+     * `relative_to_base` thresholds are only for turnover bonus programmes. A
+     * code already used in the programme is refused with 409 `code_taken`, or
+     * `in_trash` when a tier or programme in the trash is in the way.
+     *
      * @param mixed $labels
      * @param string $programId
      * @param ?bool $active
@@ -337,6 +344,10 @@ class LoyaltyTiers extends Service
     }
 
     /**
+     * Returns one tier with its threshold, bonus percentage, points multiplier
+     * and perks. A tier in the trash is still returned, with `deleted_at` set. An
+     * unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -371,6 +382,12 @@ class LoyaltyTiers extends Service
     }
 
     /**
+     * Changes the fields the body names. A tier cannot move to another programme.
+     * A new `code` is also written to every membership that holds the tier. Bonus
+     * agreements already opened keep the tiers they were opened with. A code
+     * already used in the programme is refused with 409 `code_taken`. A record in
+     * the trash is refused with 409 `in_trash`.
+     *
      * @param string $id
      * @param ?bool $active
      * @param ?float $bonusPercent

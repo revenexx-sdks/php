@@ -94,6 +94,9 @@ class JourneysVersions extends Service
     }
 
     /**
+     * Returns one version of a journey with its `state` (`draft`, `live` or
+     * `retired`), its first step and its whole graph. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

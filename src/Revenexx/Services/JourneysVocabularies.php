@@ -15,6 +15,10 @@ class JourneysVocabularies extends Service
     }
 
     /**
+     * Lists the closed lists this app enforces, such as journey statuses,
+     * triggers and step kinds. The values are not included; read one list by name
+     * for them.
+     *
      * @throws RevenexxException
      * @return array
      */
@@ -48,6 +52,9 @@ class JourneysVocabularies extends Service
     }
 
     /**
+     * Returns one list with its values in display order, each with its stored
+     * key, its titles and a tone. An unknown name answers 404.
+     *
      * @param string $name
      * @throws RevenexxException
      * @return array

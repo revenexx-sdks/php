@@ -99,6 +99,10 @@ class MailingsRecipients extends Service
     }
 
     /**
+     * Returns one recipient row: one address of one mailing, with its `outcome`,
+     * the `reason` when it was not sent to and, where there are any, the voucher
+     * code and message id. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

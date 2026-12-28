@@ -328,4 +328,20 @@ final class CartsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodCartsReprice(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->carts->cartsReprice(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
 }

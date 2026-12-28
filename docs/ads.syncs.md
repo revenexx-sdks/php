@@ -34,6 +34,8 @@ GET https://api.revenexx.com/v1/ads/audience-syncs
 POST https://api.revenexx.com/v1/ads/audience-syncs
 ```
 
+** Links an audience to an ad account. `ad_account_id`, `audience_id` and `subscription_type` are required, and a missing subscription type is refused with 400 `subscription_type_required`. Nothing is uploaded by this call. An audience already synced to the account is refused with 409 `sync_exists`, and an account in the trash with 409 `in_trash`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -51,6 +53,8 @@ POST https://api.revenexx.com/v1/ads/audience-syncs
 DELETE https://api.revenexx.com/v1/ads/audience-syncs/{id}
 ```
 
+** Removes the sync for good, so no further uploads are requested for it. The call sends nothing to the ad platform, so an audience already there stays. To pause a sync, set `active: false` instead. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -62,6 +66,8 @@ DELETE https://api.revenexx.com/v1/ads/audience-syncs/{id}
 GET https://api.revenexx.com/v1/ads/audience-syncs/{id}
 ```
 
+** Returns one audience sync with its state, the counts reported for the last upload and the last error. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -72,6 +78,8 @@ GET https://api.revenexx.com/v1/ads/audience-syncs/{id}
 ```http request
 PUT https://api.revenexx.com/v1/ads/audience-syncs/{id}
 ```
+
+** Changes `active`, `subscription_type`, `audience_code`, `external_audience_id` or `metadata`; other fields are ignored. Another account or audience is refused with 400 `sync_fixed`, and an empty subscription type with 400 `subscription_type_required`. A sync of an account in the trash is refused with 409 `in_trash`. **
 
 ### Parameters
 
@@ -106,7 +114,7 @@ GET https://api.revenexx.com/v1/ads/audience-syncs/{id}/members
 POST https://api.revenexx.com/v1/ads/audience-syncs/{id}/request
 ```
 
-** Announces `audience_sync.requested` for the workflow of the platform. **
+** An account used with the own login is uploaded by the next run, within ten minutes, and `announced` is false. For any other, `audience_sync.requested` is announced for the workflow. **
 
 ### Parameters
 
@@ -119,6 +127,8 @@ POST https://api.revenexx.com/v1/ads/audience-syncs/{id}/request
 ```http request
 POST https://api.revenexx.com/v1/ads/audience-syncs/{id}/result
 ```
+
+** Records the outcome of an upload, as reported by the connector workflow. With `ok: false` or an `error` the sync becomes `failed`; otherwise it becomes `synced` and `last_synced_at` is set. The ad account takes over the error, or on success its last error is cleared and an `error` status returns to `connected`. A sync of an account in the trash is refused with 409 `account_in_trash`. **
 
 ### Parameters
 

@@ -10,6 +10,7 @@ class WithdrawResponseSuppression implements JsonSerializable
     private static WithdrawResponseSuppression $FAILED;
     private static WithdrawResponseSuppression $SKIPPED;
     private static WithdrawResponseSuppression $BYSEQUENCER;
+    private static WithdrawResponseSuppression $NOTNEEDED;
 
     private string $value;
 
@@ -55,5 +56,12 @@ class WithdrawResponseSuppression implements JsonSerializable
             self::$BYSEQUENCER = new WithdrawResponseSuppression('by_sequencer');
         }
         return self::$BYSEQUENCER;
+    }
+    public static function NOTNEEDED(): WithdrawResponseSuppression
+    {
+        if (!isset(self::$NOTNEEDED)) {
+            self::$NOTNEEDED = new WithdrawResponseSuppression('not_needed');
+        }
+        return self::$NOTNEEDED;
     }
 }

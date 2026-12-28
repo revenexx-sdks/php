@@ -31,6 +31,8 @@ GET https://api.revenexx.com/v1/journeys/steps
 GET https://api.revenexx.com/v1/journeys/steps/{id}
 ```
 
+** Returns one step of one journey version, with its kind, its settings and where it leads. Saving a draft writes its step rows anew, so a row id of a draft does not last. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

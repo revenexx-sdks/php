@@ -34,7 +34,7 @@ POST https://api.revenexx.com/v1/marketing-consents/contacts/link/run
 POST https://api.revenexx.com/v1/marketing-consents/eligibility
 ```
 
-** The one call `mailings` and `journeys` make before every batch. Per recipient: allowed or not, with the legal basis or the reason. Only a confirmed subscription allows; `contract` never does; `existing_customer` only on a type that allows it; an erased address answers `erased`. At most 500 recipients per call. The sequencer's suppression stays the last refusal at send time. **
+** The one call `mailings` and `journeys` make before every batch, and the messaging service before every marketing push to a person. Per recipient: allowed or not, with the legal basis or the reason. Only a confirmed subscription allows; `contract` never does; `existing_customer` only on a type that allows it; an erased address answers `erased`. At most 500 recipients per call. The sequencer's suppression stays the last refusal at send time. On `channel: push` a recipient is the person `contact:<id>` (or `contact_id`), the type is optional — without one, any active type offered by push whose consent allows answers yes, and the item names it — and while the tenant has marketing by push switched off every recipient is refused for `push_channel_disabled`. **
 
 ### Parameters
 
@@ -42,7 +42,7 @@ POST https://api.revenexx.com/v1/marketing-consents/eligibility
 | --- | --- | --- | --- |
 | channel | string | Defaults to email. |  |
 | recipients | array | Up to 500 recipients. |  |
-| subscription_type | string | The code of the type the send is under. |  |
+| subscription_type | string | The code of the type the send is under. Required except on push. |  |
 
 
 ```http request
@@ -105,6 +105,36 @@ POST https://api.revenexx.com/v1/marketing-consents/preferences/{token}
 
 
 ```http request
+GET https://api.revenexx.com/v1/marketing-consents/push-consent
+```
+
+** For the shop's and the app's push toggles: every active type offered by push, where the signed-in buyer stands on each, the wording to show, and whether the tenant has the channel switched on. The buyer is the contact the gateway named; nobody reads another buyer's push consent here. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| locale | string | The language for labels and wording (default de). |  |
+
+
+```http request
+POST https://api.revenexx.com/v1/marketing-consents/push-consent
+```
+
+** Per type: `subscribed: true` gives the buyer's consent to marketing by push, confirmed at once on `consent_single` with the proof (source storefront, the wording version, IP and browser when sent); `subscribed: false` withdraws at once. `unsubscribe_all: true` withdraws every push consent. Consent for push is kept apart from e-mail, SMS and WhatsApp. While the tenant has marketing by push switched off, a yes is refused and a no still works: a no in the same request is applied, and the yes is answered as `refused` with reason `push_channel_disabled`. **
+
+### Parameters
+
+| Field Name | Type | Description | Default |
+| --- | --- | --- | --- |
+| choices | array | The choices. |  |
+| ip | string | The buyer's IP address, as the shop or app saw it. |  |
+| locale | string | The language of the screen. |  |
+| unsubscribe_all | boolean | Withdraw every push consent. |  |
+| user_agent | string | The buyer's browser or app. |  |
+
+
+```http request
 GET https://api.revenexx.com/v1/marketing-consents/subscriptions
 ```
 
@@ -136,6 +166,7 @@ GET https://api.revenexx.com/v1/marketing-consents/subscriptions
 | erased_at | string | Filter to rows whose `erased_at` is exactly this value. When the address was erased on request. The row keeps type, basis, times and the address hash. |  |
 | suppression_written_at | string | Filter to rows whose `suppression_written_at` is exactly this value. When the sequencer's suppression received the withdrawal. Null on a withdrawn row means the hourly job will try again. |  |
 | suppression_ref | string | Filter to rows whose `suppression_ref` is exactly this value. The id of the suppression this app wrote into the sequencer for the withdrawal, so the sweep can tell this app's own rows from unsubscribes it has to act on. |  |
+| register_granted | boolean | Filter to rows whose `register_granted` is exactly this value. Push only: whether the sequencer's push consent register holds a yes for this person, as it last confirmed. Null means a change waits to be reported; the hourly job sends it again until the register confirms it. Empty on other channels. |  |
 | external_id | string | Filter to rows whose `external_id` is exactly this value. The key of this record in the system that leads it — a marketing tool, an ERP, an ad platform. Unique per tenant when set; an import matches on it. |  |
 | source_synced_at | string | Filter to rows whose `source_synced_at` is exactly this value. When a sync last wrote this record from its source system. Null for a record only ever kept here. |  |
 | created_at | string | Filter to rows whose `created_at` is exactly this value. When the row was created. Server-set. |  |
@@ -149,7 +180,7 @@ GET https://api.revenexx.com/v1/marketing-consents/subscriptions
 POST https://api.revenexx.com/v1/marketing-consents/subscriptions/request
 ```
 
-** Used by the forms listener and the storefront. Opens (or reopens) a pending subscription, creates the `customers` contact when the address has none (stage `subscriber`), writes the `requested` proof and asks the sequencer for the advertising-free confirmation. The token is in that message only — never in this answer. A confirmed address is answered as it is; a pending one asked again within ten minutes gets no second mail. A type without double opt-in is confirmed at once on the single-opt-in basis. **
+** Used by the forms listener and the storefront. Opens (or reopens) a pending subscription, creates the `customers` contact when the address has none (stage `subscriber`), writes the `requested` proof and asks the sequencer for the advertising-free confirmation. The token is in that message only — never in this answer. A confirmed address is answered as it is; a pending one asked again within ten minutes gets no second mail. A type without double opt-in is confirmed at once on the single-opt-in basis. On `channel: push` only the signed-in buyer signs up, for themselves (the address is `contact:<id>` of the contact the gateway named), confirmed at once on `consent_single`, and only while the tenant has marketing by push switched on. **
 
 ### Parameters
 

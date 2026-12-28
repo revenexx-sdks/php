@@ -10,6 +10,7 @@ use Revenexx\Enums\OrderStatus;
 use Revenexx\Enums\OrderPaymentStatus;
 use Revenexx\Enums\OrderFulfillmentStatus;
 use Revenexx\Enums\OrderCancellationKind;
+use Revenexx\Enums\OrderCheckoutStep;
 use Revenexx\Enums\OrderVocabularyTone;
 use Revenexx\Enums\OrderReturnStatus;
 use Revenexx\Enums\OrderReturnRefundMode;
@@ -43,6 +44,69 @@ final class OrdersTest extends TestCase
             ->andReturn($data);
 
         $response = $this->orders->ordersList(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrdersCheckout(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->orders->ordersCheckout(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrdersCheckoutCalculate(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->orders->ordersCheckoutCalculate(
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrdersCheckoutCalculationsGet(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->orders->ordersCheckoutCalculationsGet(
+            ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodOrdersCheckoutPrepare(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->orders->ordersCheckoutPrepare(
+            ""
         );
 
         $this->assertSame($data, $response);

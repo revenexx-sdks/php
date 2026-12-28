@@ -119,6 +119,9 @@ class CampaignsAttribution extends Service
     }
 
     /**
+     * Returns one attribution fact: the order, the campaign, the touch that links
+     * them and the amount credited. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

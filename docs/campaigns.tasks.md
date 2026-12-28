@@ -33,6 +33,8 @@ GET https://api.revenexx.com/v1/campaigns/tasks
 POST https://api.revenexx.com/v1/campaigns/tasks
 ```
 
+** Adds a task to a campaign. `title` and `campaign_id` are required, and a campaign that does not exist or is in the trash is refused with 400. With an `assignee_user_id` the assignee name is taken from the Cockpit team. An unknown or inactive member is refused with 400, and nothing is written when the team cannot be read (403 or 502). **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -50,6 +52,8 @@ POST https://api.revenexx.com/v1/campaigns/tasks
 DELETE https://api.revenexx.com/v1/campaigns/tasks/{id}
 ```
 
+** Removes the task for good. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -61,6 +65,8 @@ DELETE https://api.revenexx.com/v1/campaigns/tasks/{id}
 GET https://api.revenexx.com/v1/campaigns/tasks/{id}
 ```
 
+** Returns one task with its assignee, due date and, once ticked off, `done_at`. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -71,6 +77,8 @@ GET https://api.revenexx.com/v1/campaigns/tasks/{id}
 ```http request
 PUT https://api.revenexx.com/v1/campaigns/tasks/{id}
 ```
+
+** Changes the fields the body names. A task cannot move to another campaign (400), and `title` cannot be emptied (400). Picking another `assignee_user_id` checks the Cockpit team and writes the name, and an empty value removes the assignee. **
 
 ### Parameters
 
@@ -102,6 +110,8 @@ POST https://api.revenexx.com/v1/campaigns/tasks/{id}/complete
 ```http request
 POST https://api.revenexx.com/v1/campaigns/tasks/{id}/reopen
 ```
+
+** Clears `done_at`, so the task is open again. An unknown id answers 404. **
 
 ### Parameters
 

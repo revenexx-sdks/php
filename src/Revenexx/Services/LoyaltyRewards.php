@@ -99,6 +99,9 @@ class LoyaltyRewards extends Service
     }
 
     /**
+     * Returns one redeemed reward with the points it cost, the voucher code and
+     * its state. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -244,6 +247,13 @@ class LoyaltyRewards extends Service
     }
 
     /**
+     * Adds a reward to a points programme. `program_id`, `code`, `labels`,
+     * `points_cost` and `promotion_id` are required. The reward is active unless
+     * the body says otherwise. A programme of another kind is refused with 400
+     * `not_points_programme`, and a code already used in the programme with 409
+     * `code_taken`, or `in_trash` when a reward or programme in the trash is in
+     * the way.
+     *
      * @param string $code
      * @param mixed $labels
      * @param int $pointsCost
@@ -457,6 +467,10 @@ class LoyaltyRewards extends Service
     }
 
     /**
+     * Returns one reward with its point cost, its promotion and how often it was
+     * redeemed. A reward in the trash is still returned, with `deleted_at` set.
+     * An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -491,6 +505,11 @@ class LoyaltyRewards extends Service
     }
 
     /**
+     * Changes the fields the body names. A reward cannot move to another
+     * programme, and `redeemed_count` is ignored. `min_tier_id` must name a tier
+     * of the same programme. A code already used in the programme is refused with
+     * 409 `code_taken`. A record in the trash is refused with 409 `in_trash`.
+     *
      * @param string $id
      * @param ?bool $active
      * @param ?string $code

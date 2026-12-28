@@ -192,6 +192,22 @@ final class MarketingConsentsEvidenceTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodMarketingConsentsPushRegisterRun(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->marketingConsentsEvidence->marketingConsentsPushRegisterRun(
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodMarketingConsentsSweepRun(): void
     {
 

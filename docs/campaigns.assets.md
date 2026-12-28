@@ -28,6 +28,8 @@ GET https://api.revenexx.com/v1/campaigns/assets
 GET https://api.revenexx.com/v1/campaigns/assets/{id}
 ```
 
+** Returns one asset row: which app owns the asset, its id there and the campaign that holds it. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

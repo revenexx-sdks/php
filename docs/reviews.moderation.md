@@ -32,6 +32,8 @@ POST https://api.revenexx.com/v1/reviews/reviews/{id}/publish
 POST https://api.revenexx.com/v1/reviews/reviews/{id}/reject
 ```
 
+** Rejects a review and keeps the reason. A published review leaves the shop and its product figures are recomputed. A review that is already rejected is returned unchanged, with its first reason. A missing `reason` is refused with 400 `reason_required`, and a review in the trash with 409 `in_trash`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -43,6 +45,8 @@ POST https://api.revenexx.com/v1/reviews/reviews/{id}/reject
 ```http request
 POST https://api.revenexx.com/v1/reviews/reviews/{id}/reply
 ```
+
+** Sets the public answer of the merchant on a review, replacing any earlier one. An empty or missing `reply` removes the answer. The state of the review stays as it is. A rejected review is refused with 409 `review_rejected`, one in the trash with 409 `in_trash`, and a reply over 5000 characters with 400 `too_long`. **
 
 ### Parameters
 

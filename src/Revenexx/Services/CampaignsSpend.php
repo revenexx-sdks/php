@@ -137,6 +137,9 @@ class CampaignsSpend extends Service
     }
 
     /**
+     * Returns the ad spend booked to one campaign for one platform and day. An
+     * unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

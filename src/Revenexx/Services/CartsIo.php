@@ -122,7 +122,9 @@ class CartsIo extends Service
      * lines fold into identical product lines exactly as carts.items.create does,
      * so `imported_lines` counts the lines READ and the cart may have gained
      * fewer rows than that. A payload that parses to no line at all is a 400
-     * rather than a quiet no-op.
+     * rather than a quiet no-op. An import by a BUYER'S APP is priced as a whole
+     * before a line is cleared or a cart is opened, one line per article, and
+     * taken whole or not at all; the document's `channel_id` is not read.
      *
      * @param ?string $sessionKey
      * @param string|\Revenexx\Omitted|null $contactId

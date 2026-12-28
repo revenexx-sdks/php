@@ -9,6 +9,7 @@ class PreferenceCentreChannel implements JsonSerializable
     private static PreferenceCentreChannel $EMAIL;
     private static PreferenceCentreChannel $SMS;
     private static PreferenceCentreChannel $WHATSAPP;
+    private static PreferenceCentreChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class PreferenceCentreChannel implements JsonSerializable
             self::$WHATSAPP = new PreferenceCentreChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): PreferenceCentreChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new PreferenceCentreChannel('push');
+        }
+        return self::$PUSH;
     }
 }

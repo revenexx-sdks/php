@@ -37,7 +37,9 @@ $result = $adsConversions->adsConversionsList(
     state: '', // optional
     attempts: '', // optional
     externalRef: '', // optional
-    lastError: '' // optional
+    lastError: '', // optional
+    pageUrl: '', // optional
+    clientUserAgent: '' // optional
 );```
 
 ## ads-conversions-get

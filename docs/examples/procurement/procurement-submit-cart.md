@@ -13,8 +13,12 @@ $client = (new Client())
 $procurement = new Procurement($client);
 
 $result = $procurement->procurementSubmitCart(
-    cartId: '',
+    cartId: '', // optional
     costCenterId: '', // optional
     customerOrderNumber: '', // optional
-    idempotencyKey: '' // optional
+    idempotencyKey: '', // optional
+    calculationId: '', // optional
+    metadata: [], // optional
+    placedByRep: '', // optional
+    userData: [] // optional
 );```

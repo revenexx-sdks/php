@@ -32,6 +32,8 @@ GET https://api.revenexx.com/v1/journeys/step-stats
 GET https://api.revenexx.com/v1/journeys/step-stats/{id}
 ```
 
+** Returns the counters of one step in one journey version, such as how many entered, passed, were sent a message or left. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

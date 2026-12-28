@@ -26,6 +26,8 @@ GET https://api.revenexx.com/v1/promotions/bundles
 POST https://api.revenexx.com/v1/promotions/bundles
 ```
 
+** Adds a bundle to a promotion. It discounts through an effect of kind `bundle` that names it. `units_required` is 2 unless the body says otherwise. A `promotion_id` that names no promotion is refused with 400 `foreign_key_violation`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -42,6 +44,8 @@ POST https://api.revenexx.com/v1/promotions/bundles
 DELETE https://api.revenexx.com/v1/promotions/bundles/{id}
 ```
 
+** Removes the bundle for good, together with the effects that name it. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -53,6 +57,8 @@ DELETE https://api.revenexx.com/v1/promotions/bundles/{id}
 GET https://api.revenexx.com/v1/promotions/bundles/{id}
 ```
 
+** Returns one bundle with its selectors and limits. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -63,6 +69,8 @@ GET https://api.revenexx.com/v1/promotions/bundles/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/bundles/{id}
 ```
+
+** Changes the fields the body names and leaves the rest as they are. An empty body is refused with 400 `empty_update`, and an unknown id answers 404. **
 
 ### Parameters
 
@@ -107,6 +115,8 @@ GET https://api.revenexx.com/v1/promotions/conditions
 POST https://api.revenexx.com/v1/promotions/conditions
 ```
 
+** Adds a group or a question to the condition tree of a promotion and rewrites the summary texts. A question with an unknown `subject` or `comparison`, a `between` without both values, or a place deeper than the tenant allows is refused with 400. For `in` and `not_in` a comma, semicolon or line separated string is stored as a list, and numeric text for a number comparison is stored as a number. The `summary` fields are written by the app. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -150,6 +160,8 @@ POST https://api.revenexx.com/v1/promotions/conditions/validate
 DELETE https://api.revenexx.com/v1/promotions/conditions/{id}
 ```
 
+** Removes the condition for good. Deleting a group also deletes everything inside it. The summary texts of the promotion are written again. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -161,6 +173,8 @@ DELETE https://api.revenexx.com/v1/promotions/conditions/{id}
 GET https://api.revenexx.com/v1/promotions/conditions/{id}
 ```
 
+** Returns one row of a condition tree, either a group or a question, with its sentence in `summary`. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -171,6 +185,8 @@ GET https://api.revenexx.com/v1/promotions/conditions/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/conditions/{id}
 ```
+
+** Changes the fields the body names. The resulting row is checked and normalised as on create, and its sentence and the summary texts of the promotion are written again. An unknown id answers 404. **
 
 ### Parameters
 
@@ -216,6 +232,8 @@ GET https://api.revenexx.com/v1/promotions/custom-effect-types
 POST https://api.revenexx.com/v1/promotions/custom-effect-types
 ```
 
+** Registers an effect type of the tenant with `shape_version` 1, active unless the body says otherwise. `name` is required, and a name already in use is refused with 409 `conflict`. In `payload_shape.properties` a plain string is stored as the description of that field. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -233,6 +251,8 @@ POST https://api.revenexx.com/v1/promotions/custom-effect-types
 DELETE https://api.revenexx.com/v1/promotions/custom-effect-types/{id}
 ```
 
+** Removes the type for good. A type that any effect uses is refused with 409 `conflict`, which names the promotions; set `active` to false to stop new use. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -244,6 +264,8 @@ DELETE https://api.revenexx.com/v1/promotions/custom-effect-types/{id}
 GET https://api.revenexx.com/v1/promotions/custom-effect-types/{id}
 ```
 
+** Returns one registered effect type with its payload shape and `shape_version`. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -254,6 +276,8 @@ GET https://api.revenexx.com/v1/promotions/custom-effect-types/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/custom-effect-types/{id}
 ```
+
+** Changes the fields the body names. A `payload_shape` that differs from the stored one raises `shape_version` by one. While effects use the type, removing a property or requiring a new one is refused with 409 `conflict`, which names the promotions. An unknown id answers 404. **
 
 ### Parameters
 
@@ -300,6 +324,8 @@ GET https://api.revenexx.com/v1/promotions/effects
 POST https://api.revenexx.com/v1/promotions/effects
 ```
 
+** Adds an effect to a promotion. `kind` is required: `discount`, `surcharge` and `bundle` need `value_type` and `amount`, a discount also `target_scope`, a bundle effect `bundle_id`, a free item `free_items` and a custom effect `custom_type_id`. A surcharge is refused with 400 while the tenant has surcharges switched off, and an inactive custom type with 409 `custom_type_inactive`. A custom payload must carry the fields its type requires and stay within 8192 bytes. The summary texts and product marks of the promotion are updated. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -330,6 +356,8 @@ POST https://api.revenexx.com/v1/promotions/effects
 DELETE https://api.revenexx.com/v1/promotions/effects/{id}
 ```
 
+** Removes the effect for good and updates the summary texts and product marks of its promotion. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -341,6 +369,8 @@ DELETE https://api.revenexx.com/v1/promotions/effects/{id}
 GET https://api.revenexx.com/v1/promotions/effects/{id}
 ```
 
+** Returns one effect with its sentence in `summary`. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -351,6 +381,8 @@ GET https://api.revenexx.com/v1/promotions/effects/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/effects/{id}
 ```
+
+** Changes the fields the body names. The resulting effect is checked as on create, so an incomplete one is refused with 400. Moving it onto an inactive custom type is refused with 409 `custom_type_inactive`; an effect already of that type keeps it. An unknown id answers 404. **
 
 ### Parameters
 
@@ -405,6 +437,8 @@ GET https://api.revenexx.com/v1/promotions/groups
 POST https://api.revenexx.com/v1/promotions/groups
 ```
 
+** Creates a stacking group; `mode` is `stack` and `active` is true unless the body says otherwise. A parent that would put the group deeper than the tenant setting `max_nesting_depth` (default 3) is refused with 400. An inactive parent is refused with 409 `group_inactive`, and a `code` already in use with 409 `unique_violation`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -423,6 +457,8 @@ POST https://api.revenexx.com/v1/promotions/groups
 DELETE https://api.revenexx.com/v1/promotions/groups/{id}
 ```
 
+** Removes the group for good. Its promotions and child groups are kept and no longer belong to a group, so those promotions follow the tenant default for stacking. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -434,6 +470,8 @@ DELETE https://api.revenexx.com/v1/promotions/groups/{id}
 GET https://api.revenexx.com/v1/promotions/groups/{id}
 ```
 
+** Returns one stacking group with its mode, its parent group and whether it still takes new members. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -444,6 +482,8 @@ GET https://api.revenexx.com/v1/promotions/groups/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/groups/{id}
 ```
+
+** Changes the fields the body names. Naming the group as its own parent, or a parent that is nested too deep, is refused with 400. Moving it into an inactive group is refused with 409 `group_inactive`. Setting `active` to false keeps what is already in the group. An unknown id answers 404. **
 
 ### Parameters
 
@@ -494,6 +534,8 @@ GET https://api.revenexx.com/v1/promotions/promotions
 ```http request
 POST https://api.revenexx.com/v1/promotions/promotions
 ```
+
+** Creates a promotion, as a draft that applies on its own unless `status` or `reach` say otherwise. Without a `code` one is formed from the `name`; a code held by a promotion in the trash is refused with 409 `in_trash`, any other taken code with 409 `unique_violation`. An inactive `group_id` is refused with 409 `group_inactive`. A running total or a trash field with a value is refused with 400 `read_only_field`, and a recurrence stated both by weekdays and by days of the month with 400. **
 
 ### Parameters
 
@@ -593,6 +635,8 @@ DELETE https://api.revenexx.com/v1/promotions/promotions/{id}
 GET https://api.revenexx.com/v1/promotions/promotions/{id}
 ```
 
+** Returns one promotion by its id, a promotion in the trash included. `effective_state` and the summary texts are the stored values; use the state operation for what the clock makes of it now. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -603,6 +647,8 @@ GET https://api.revenexx.com/v1/promotions/promotions/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/promotions/{id}
 ```
+
+** Changes the fields the body names. A promotion in the trash is refused with 409 `in_trash`, and pausing a draft with 409 `conflict`. A new code or group is refused as on create. Changing a running total or a trash field is refused with 400 `read_only_field`; sending back the stored value is accepted. An unknown id answers 404. **
 
 ### Parameters
 

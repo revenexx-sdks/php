@@ -15,7 +15,7 @@ $marketingConsentsSubscriptions = new MarketingConsentsSubscriptions($client);
 
 $result = $marketingConsentsSubscriptions->marketingConsentsEligibilityCheck(
     recipients: [],
-    subscriptionType: 'newsletter',
+    subscriptionType: 'newsletter', // optional
     channel: EligibilityRequestChannel::EMAIL(), // optional
     idempotencyKey: '' // optional
 );```

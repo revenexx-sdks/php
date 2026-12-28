@@ -7,6 +7,7 @@ use Revenexx\Client;
 use Revenexx\Service;
 use Revenexx\InputFile;
 use Revenexx\Enums\ShippingMethodsListPricingType;
+use Revenexx\Enums\ShippingMethodsListScope;
 use Revenexx\Enums\ShippingMethodMatrixBasis;
 use Revenexx\Enums\ShippingMethodPricingType;
 
@@ -38,10 +39,11 @@ class ShippingMethods extends Service
      * @param ?string $carrier
      * @param ?string $externalId
      * @param ?string $taxClass
+     * @param ?ShippingMethodsListScope $scope
      * @throws RevenexxException
      * @return array
      */
-    public function shippingMethodsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $code = null, ?bool $enabled = null, ?ShippingMethodsListPricingType $pricingType = null, ?string $carrierId = null, ?string $carrier = null, ?string $externalId = null, ?string $taxClass = null): array
+    public function shippingMethodsList(?int $limit = null, ?int $offset = null, ?string $order = null, ?string $code = null, ?bool $enabled = null, ?ShippingMethodsListPricingType $pricingType = null, ?string $carrierId = null, ?string $carrier = null, ?string $externalId = null, ?string $taxClass = null, ?ShippingMethodsListScope $scope = null): array
     {
         $apiPath = str_replace(
             [],
@@ -79,6 +81,9 @@ class ShippingMethods extends Service
         }
         if (!is_null($taxClass)) {
             Client::appendQuery($apiQuery, 'tax_class', $taxClass, 'form', true, false);
+        }
+        if (!is_null($scope)) {
+            Client::appendQuery($apiQuery, 'scope', $scope, 'form', true, false);
         }
 
         $apiParams = [];

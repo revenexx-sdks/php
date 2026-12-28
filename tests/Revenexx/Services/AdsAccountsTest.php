@@ -141,6 +141,23 @@ final class AdsAccountsTest extends TestCase
         $this->assertSame($data, $response);
     }
 
+    public function testMethodAdsAccountsConnect(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->adsAccounts->adsAccountsConnect(
+            "",
+            array()
+        );
+
+        $this->assertSame($data, $response);
+    }
+
     public function testMethodAdsAccountsRestore(): void
     {
 
@@ -152,6 +169,23 @@ final class AdsAccountsTest extends TestCase
 
         $response = $this->adsAccounts->adsAccountsRestore(
             ""
+        );
+
+        $this->assertSame($data, $response);
+    }
+
+    public function testMethodAdsAccountsImportSpend(): void
+    {
+
+        $data = array();
+
+        $this->client
+            ->shouldReceive('call')->withAnyArgs()
+            ->andReturn($data);
+
+        $response = $this->adsAccounts->adsAccountsImportSpend(
+            "",
+            array()
         );
 
         $this->assertSame($data, $response);

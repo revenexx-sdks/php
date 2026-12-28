@@ -56,7 +56,7 @@ An API key needs the scope `company.brands.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -71,7 +71,7 @@ An API key needs the scope `company.brands.read`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -86,7 +86,7 @@ An API key needs the scope `company.brands.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 | accent_color | string |  |  |
 | name | string |  |  |
 | primary_color | string | Such as #f5a300. |  |
@@ -104,8 +104,8 @@ An API key needs the scope `company.brands.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
-| slot | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
+| slot | string | **Required** Which picture of the profile: `logo_light` for white and light surfaces, `logo_on_color` for the primary colour and dark surfaces, `symbol` for the square mark, `favicon` for where the symbol does not serve as one. |  |
 
 
 ```http request
@@ -120,8 +120,8 @@ An API key needs the scope `company.brands.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
-| slot | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
+| slot | string | **Required** Which picture of the profile: `logo_light` for white and light surfaces, `logo_on_color` for the primary colour and dark surfaces, `symbol` for the square mark, `favicon` for where the symbol does not serve as one. |  |
 | data | string | The picture itself. A logo is at most 1 MB, a symbol or favicon 512 KB. |  |
 
 
@@ -137,7 +137,7 @@ An API key needs the scope `company.brands.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -152,7 +152,7 @@ An API key needs the scope `company.brands.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 | revision | integer | The id of the entry. |  |
 
 
@@ -168,7 +168,7 @@ An API key needs the scope `company.brands.read`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -220,7 +220,7 @@ An API key needs the scope `company.entities.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -235,7 +235,7 @@ An API key needs the scope `company.entities.read`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -250,7 +250,7 @@ An API key needs the scope `company.entities.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 | issuer | string |  |  |
 | kind | string |  |  |
 | legal_entity | string | Key of the company that holds it. Empty means all of them. |  |
@@ -273,7 +273,7 @@ An API key needs the scope `company.entities.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -288,7 +288,7 @@ An API key needs the scope `company.entities.read`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -303,7 +303,7 @@ An API key needs the scope `company.entities.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 | data | file | The PDF itself, at most 5 MB. |  |
 
 
@@ -329,7 +329,7 @@ An API key needs the scope `company.entities.read`. **
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
 | q | string | Part of a key, a name, a VAT ID or a city. |  |
-| page | integer |  |  |
+| page | integer | Page of the list, starting at 1. A page holds 25 legal entities, and `meta.pages` says how many pages there are. |  |
 
 
 ```http request
@@ -378,7 +378,7 @@ An API key needs the scope `company.entities.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -393,7 +393,7 @@ An API key needs the scope `company.entities.read`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -408,7 +408,7 @@ An API key needs the scope `company.entities.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 | address | object |  |  |
 | brand_profile | string | Key of a brand profile. Empty means the default one. |  |
 | contact | object |  |  |
@@ -442,7 +442,7 @@ An API key needs the scope `company.entities.write`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -457,7 +457,7 @@ An API key needs the scope `company.entities.read`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| key | string | **Required**  |  |
+| key | string | **Required** The key of the record. It never changes. A legal entity and a brand profile keep the key chosen when they were added; a certificate gets its key from the service. A key with no record behind it is refused with 404. |  |
 
 
 ```http request
@@ -513,7 +513,7 @@ An API key needs the scope `company.entities.read`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| entity | string |  |  |
+| entity | string | Only changes to records of this kind. Any other value is refused with 422. |  |
 | key | string | The record. |  |
 | before | integer | `meta.next_before` of the previous page. |  |
 

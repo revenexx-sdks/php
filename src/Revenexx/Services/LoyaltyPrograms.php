@@ -136,6 +136,13 @@ class LoyaltyPrograms extends Service
     }
 
     /**
+     * Creates a programme. `labels` and `kind` are required, and a `points`
+     * programme needs a `holder`; a `turnover_bonus` programme defaults to
+     * `organization` and `calendar_year`. Without a `code` one is made from the
+     * name. The currency defaults to `EUR`, and the programme is switched off
+     * unless `active` is true. A code that is taken is refused with 409
+     * `code_taken`, or `in_trash` when a programme in the trash holds it.
+     *
      * @param LoyaltyProgramWriteKind $kind
      * @param mixed $labels
      * @param ?bool $active
@@ -356,6 +363,9 @@ class LoyaltyPrograms extends Service
     }
 
     /**
+     * Returns one programme. A programme in the trash is still returned, with
+     * `deleted_at` set. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -390,6 +400,12 @@ class LoyaltyPrograms extends Service
     }
 
     /**
+     * Changes the fields the body names. `kind` and `holder` cannot change (400
+     * `kind_fixed`), and `member_count` is ignored. Switching the programme on
+     * runs the same checks as the start operation and is refused with 422
+     * `no_tiers` or `not_ready`. A code that is taken answers 409 `code_taken`. A
+     * record in the trash is refused with 409 `in_trash`.
+     *
      * @param string $id
      * @param ?bool $active
      * @param ?bool $autoEnroll

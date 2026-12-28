@@ -9,6 +9,7 @@ class SubscriptionChannel implements JsonSerializable
     private static SubscriptionChannel $EMAIL;
     private static SubscriptionChannel $SMS;
     private static SubscriptionChannel $WHATSAPP;
+    private static SubscriptionChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class SubscriptionChannel implements JsonSerializable
             self::$WHATSAPP = new SubscriptionChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): SubscriptionChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new SubscriptionChannel('push');
+        }
+        return self::$PUSH;
     }
 }

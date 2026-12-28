@@ -122,6 +122,13 @@ class Audiences extends Service
     }
 
     /**
+     * Creates an audience, `active` unless `kind` says `static`. A new one has no
+     * members: an active one gets them when it is recomputed, a static one by
+     * import or by hand. Without `code` one is made from the name in `labels`,
+     * and without both the call is refused with 400 `invalid_audience`. A `code`
+     * you choose that is taken is refused with 409 `code_taken`, or `in_trash`
+     * when the audience holding it is in the trash.
+     *
      * @param ?bool $active
      * @param ?string $code
      * @param string|\Revenexx\Omitted|null $description
@@ -375,6 +382,10 @@ class Audiences extends Service
     }
 
     /**
+     * Returns one audience with its kind, its rule match, its member counts and
+     * the state of its last recompute. An audience in the trash is returned too,
+     * with `deleted_at` set. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -409,6 +420,13 @@ class Audiences extends Service
     }
 
     /**
+     * Changes the fields the body names. `kind` and `code` cannot change (409
+     * `kind_immutable`, `code_immutable`), and calculated fields such as the
+     * counts are ignored. A new `rule_match`, or switching an active audience
+     * back on, makes it due for a recompute. A body with nothing to change is
+     * refused with 400 `empty_update`, and an audience in the trash with 409
+     * `in_trash`.
+     *
      * @param string $id
      * @param ?bool $active
      * @param ?string $code
@@ -829,6 +847,10 @@ class Audiences extends Service
     }
 
     /**
+     * Lists the closed lists this app works with, such as audience kinds, rule
+     * subjects and operators, each with its name and title. Read one by name for
+     * its values.
+     *
      * @throws RevenexxException
      * @return array
      */
@@ -862,6 +884,10 @@ class Audiences extends Service
     }
 
     /**
+     * Returns one list with its values in display order, each with a key, a title
+     * and a display tone. The `subjects` list also says which operators each
+     * subject takes. An unknown name answers 404.
+     *
      * @param string $name
      * @throws RevenexxException
      * @return array

@@ -106,6 +106,10 @@ class JourneysSteps extends Service
     }
 
     /**
+     * Returns one step of one journey version, with its kind, its settings and
+     * where it leads. Saving a draft writes its step rows anew, so a row id of a
+     * draft does not last. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

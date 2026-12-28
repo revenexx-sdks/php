@@ -86,6 +86,9 @@ class LoyaltyReferrals extends Service
     }
 
     /**
+     * Returns one referral code with its member, how often it was claimed and
+     * whether it is active. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -120,6 +123,11 @@ class LoyaltyReferrals extends Service
     }
 
     /**
+     * Switches a referral code off, so a new claim of it answers 404
+     * `unknown_code`. Referrals already claimed carry on. The next request for
+     * the code of that membership makes a new one. A code that is already off is
+     * returned unchanged.
+     *
      * @param string $id
      * @param array $data
      * @param ?string $idempotencyKey
@@ -294,6 +302,9 @@ class LoyaltyReferrals extends Service
     }
 
     /**
+     * Returns one referral: who referred whom, its state, the qualifying order
+     * and the voucher codes. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -328,6 +339,11 @@ class LoyaltyReferrals extends Service
     }
 
     /**
+     * Rejects a referral that is `pending` or `qualified` and keeps the reason.
+     * Any other state is refused with 409 `referral_closed`, and a missing reason
+     * with 400. The referred person cannot claim another code afterwards.
+     * Vouchers already issued are not withdrawn.
+     *
      * @param string $id
      * @param string $reason
      * @param ?string $idempotencyKey

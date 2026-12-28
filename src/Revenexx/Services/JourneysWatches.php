@@ -159,6 +159,10 @@ class JourneysWatches extends Service
     }
 
     /**
+     * Deletes a back-in-stock request for good, so it no longer enrols the person
+     * when the product returns. An enrollment it already started is not affected.
+     * An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -197,6 +201,9 @@ class JourneysWatches extends Service
     }
 
     /**
+     * Returns one back-in-stock request with the person, the product and its
+     * `state`. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

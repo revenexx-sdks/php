@@ -41,6 +41,8 @@ POST https://api.revenexx.com/v1/campaigns/spend
 GET https://api.revenexx.com/v1/campaigns/spend/{id}
 ```
 
+** Returns the ad spend booked to one campaign for one platform and day. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

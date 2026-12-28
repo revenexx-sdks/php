@@ -30,6 +30,8 @@ GET https://api.revenexx.com/v1/promotions/batches
 POST https://api.revenexx.com/v1/promotions/batches
 ```
 
+** Creates an empty batch for a promotion; it makes no codes. Fill it with the generate or import operations. A `request_ref` already used by another batch is refused with 409 `unique_violation`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -48,6 +50,8 @@ POST https://api.revenexx.com/v1/promotions/batches
 DELETE https://api.revenexx.com/v1/promotions/batches/{id}
 ```
 
+** Removes the batch for good. Its codes are kept and no longer belong to a batch, so a block set only on the batch no longer applies to them. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -59,6 +63,8 @@ DELETE https://api.revenexx.com/v1/promotions/batches/{id}
 GET https://api.revenexx.com/v1/promotions/batches/{id}
 ```
 
+** Returns one batch with `created_count`, the codes it holds, and `redeemed_count`, those used at least once. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -69,6 +75,8 @@ GET https://api.revenexx.com/v1/promotions/batches/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/batches/{id}
 ```
+
+** Changes the fields the body names. While `status` is `disabled`, every code in the batch is refused at checkout. The disable operation also marks each code disabled. An empty body is refused with 400 `empty_update`, and an unknown id answers 404. **
 
 ### Parameters
 
@@ -194,6 +202,8 @@ GET https://api.revenexx.com/v1/promotions/voucher-reservations
 POST https://api.revenexx.com/v1/promotions/voucher-reservations
 ```
 
+** Reserves a code, named by `voucher_id`, for a buyer. A code whose `reservation_limit` is already taken by unexpired reservations is refused with 409 `conflict`. Without `expires_at` the tenant setting `reservation_lifetime_days` sets one; at 0, the default, the reservation does not expire. An evaluation matches a reservation by its `contact_id`. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -208,6 +218,8 @@ POST https://api.revenexx.com/v1/promotions/voucher-reservations
 DELETE https://api.revenexx.com/v1/promotions/voucher-reservations/{id}
 ```
 
+** Removes the reservation for good, so it no longer counts against the limit of the code. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -219,6 +231,8 @@ DELETE https://api.revenexx.com/v1/promotions/voucher-reservations/{id}
 GET https://api.revenexx.com/v1/promotions/voucher-reservations/{id}
 ```
 
+** Returns one reservation of a code, an expired one included. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -229,6 +243,8 @@ GET https://api.revenexx.com/v1/promotions/voucher-reservations/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/voucher-reservations/{id}
 ```
+
+** Changes the fields the body names, such as `expires_at`. The `reservation_limit` of the code is not checked again. An empty body is refused with 400 `empty_update`, and an unknown id answers 404. **
 
 ### Parameters
 
@@ -272,6 +288,8 @@ GET https://api.revenexx.com/v1/promotions/vouchers
 POST https://api.revenexx.com/v1/promotions/vouchers
 ```
 
+** Issues a code for a promotion whose `reach` is `code`; any other promotion is refused with 409 `conflict`. `promotion_id` and `code` are required (400). A code that already exists is refused with 409 `conflict`, and a promotion or code held in the trash with 409 `in_trash`. `usage_count` and `residual_used` in the body are ignored. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -296,6 +314,8 @@ POST https://api.revenexx.com/v1/promotions/vouchers
 DELETE https://api.revenexx.com/v1/promotions/vouchers/{id}
 ```
 
+** Removes the code for good, together with its reservations. A code with a redemption on record, or a `usage_count` above 0, is refused with 409 `conflict`; set its `status` to `disabled` instead. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -307,6 +327,8 @@ DELETE https://api.revenexx.com/v1/promotions/vouchers/{id}
 GET https://api.revenexx.com/v1/promotions/vouchers/{id}
 ```
 
+** Returns one voucher code with its limits, how often it has been used and its validity window. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -317,6 +339,8 @@ GET https://api.revenexx.com/v1/promotions/vouchers/{id}
 ```http request
 PUT https://api.revenexx.com/v1/promotions/vouchers/{id}
 ```
+
+** Changes the fields the body names. A new `code` is matched from then on, and one already taken is refused with 409 `unique_violation`. `usage_count` and `residual_used` are ignored. Moving the code to another batch recounts both batches. An unknown id answers 404. **
 
 ### Parameters
 

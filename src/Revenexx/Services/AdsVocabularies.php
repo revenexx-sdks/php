@@ -15,6 +15,10 @@ class AdsVocabularies extends Service
     }
 
     /**
+     * Lists the closed value sets this app uses, such as platforms and conversion
+     * states, with their titles in English and German. Read one by name for its
+     * values.
+     *
      * @throws RevenexxException
      * @return array
      */
@@ -48,6 +52,9 @@ class AdsVocabularies extends Service
     }
 
     /**
+     * Returns every value of one set with its title in English and German, a tone
+     * and whether the value is final. An unknown name answers 404.
+     *
      * @param string $name
      * @throws RevenexxException
      * @return array

@@ -17,6 +17,12 @@ class Punchout extends Service
     }
 
     /**
+     * Returns punchout accounts, one page at a time, enabled or not, never with
+     * their credentials. Each carries `entry_url`, the address to give the
+     * external system. Columns such as `code`, `protocol`, `enabled` and
+     * `external_id` filter by exact value; a key that cannot be filtered on is
+     * ignored. A `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -66,6 +72,13 @@ class Punchout extends Service
     }
 
     /**
+     * Adds a punchout account; its credentials are stored and never returned.
+     * `enabled` defaults to false, and creating an enabled account is refused
+     * with 409 unless the tenant has switched the entry URL check off. A `code`
+     * or `external_id` already in use is refused with 409. A version the protocol
+     * does not have, a half-filled `classification_target` or a `frame_ancestors`
+     * entry that is not an origin is refused with 400.
+     *
      * @param string $channelCode
      * @param string $code
      * @param string $name
@@ -208,6 +221,10 @@ class Punchout extends Service
     }
 
     /**
+     * Deletes the account together with its sessions, its own field mappings and
+     * its refused entries. An account with a transfer on record is refused with
+     * 409; set `enabled: false` instead. An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -246,6 +263,9 @@ class Punchout extends Service
     }
 
     /**
+     * Returns one punchout account with its `entry_url`. Credentials are never
+     * returned. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -280,6 +300,12 @@ class Punchout extends Service
     }
 
     /**
+     * Changes the fields the body names, credentials included. Enabling a
+     * disabled account is refused with 409 until its current entry URL has passed
+     * the probe, unless the tenant has switched that check off. A change that
+     * alters the entry URL clears the stored probe result. Invalid values are
+     * refused with 400 as on create. An unknown id answers 404.
+     *
      * @param string $id
      * @param string|\Revenexx\Omitted|null $authStrategy
      * @param ?string $channelCode
@@ -585,6 +611,11 @@ class Punchout extends Service
     }
 
     /**
+     * Adds the shipped field mappings the tenant is missing, for all three
+     * protocols. A tenant-wide mapping with the same scope and target is left as
+     * it is, switched off or not. Some older mappings are also moved to current
+     * sources. It runs on install and upgrade too, and is safe to repeat.
+     *
      * @param array $data
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -625,6 +656,11 @@ class Punchout extends Service
     }
 
     /**
+     * Returns the refused entry calls and claims, with the reason the external
+     * system is not told. The app writes them; callers only read. Every column
+     * doubles as an exact-match query filter; an unknown query key is refused
+     * with 400 `unknown_filter`. A `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -895,6 +931,11 @@ class Punchout extends Service
     }
 
     /**
+     * Returns field mappings, one page at a time, both the tenant-wide ones and
+     * those of single accounts. Every column doubles as an exact-match query
+     * filter; an unknown query key is refused with 400 `unknown_filter`. A
+     * `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -940,6 +981,13 @@ class Punchout extends Service
     }
 
     /**
+     * Adds a mapping that fills one field of the hand-back. Without `account_id`
+     * it applies to every account of the protocol; with one, it replaces the
+     * tenant-wide mapping of the same scope and target for that account. A
+     * `target_kind` the protocol cannot serve is refused with 400. A second
+     * mapping for the same account, protocol, document, scope and target is
+     * refused with 409.
+     *
      * @param string $protocol
      * @param string $source
      * @param string $target
@@ -1113,6 +1161,10 @@ class Punchout extends Service
     }
 
     /**
+     * Removes the mapping for good. A deleted shipped default comes back the next
+     * time the defaults are seeded, so set `enabled: false` to switch one off. An
+     * unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -1151,6 +1203,9 @@ class Punchout extends Service
     }
 
     /**
+     * Returns one field mapping with its target, source and mutators. An unknown
+     * id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -1185,6 +1240,9 @@ class Punchout extends Service
     }
 
     /**
+     * Changes the fields the body names. The mapping that results must still be
+     * one its protocol can serve (400). An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $accountId
      * @param ?string $document
@@ -1272,6 +1330,11 @@ class Punchout extends Service
     }
 
     /**
+     * Returns punchout sessions, one page at a time, test visits included. Open
+     * sessions that have run out are marked `expired` before the list is read.
+     * Every column doubles as an exact-match query filter, and other query keys
+     * are ignored. A `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -1317,6 +1380,11 @@ class Punchout extends Service
     }
 
     /**
+     * Opens a session by hand for an account, without the checks an entry call
+     * makes. An `account_id` that names no account is refused with 400. The
+     * session always starts as `open` and takes its `purchase_mode` from the
+     * account.
+     *
      * @param string $accountId
      * @param string $channelCode
      * @param string $expiresAt
@@ -1457,6 +1525,10 @@ class Punchout extends Service
     }
 
     /**
+     * Removes the session for good. A session with a transfer on record is
+     * refused with 409. To end a visit and keep its record, set `status` to
+     * `revoked` instead. An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $idempotencyKey
      * @throws RevenexxException
@@ -1495,6 +1567,9 @@ class Punchout extends Service
     }
 
     /**
+     * Returns one session by its id. An open session past `expires_at` is marked
+     * `expired` first. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -1529,6 +1604,12 @@ class Punchout extends Service
     }
 
     /**
+     * Changes an `open` session; one that is closed or has run out is refused
+     * with 409. Setting `status` to `transferred`, `expired` or `revoked` closes
+     * it for good. `ordered` is refused with 400, because only POST
+     * /punchout/sessions/{psid}/ordered records an order. An unknown id answers
+     * 404.
+     *
      * @param string $id
      * @param ?string $accountId
      * @param ?string $cartId
@@ -1883,6 +1964,11 @@ class Punchout extends Service
     }
 
     /**
+     * Returns lines of transfers, one page at a time. Filter by `transfer_id` for
+     * the lines of one transfer. Every column doubles as an exact-match query
+     * filter; an unknown query key is refused with 400 `unknown_filter`. A
+     * `limit` above 200 is read as 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -1928,6 +2014,10 @@ class Punchout extends Service
     }
 
     /**
+     * Records one line on a transfer. The transfer must exist and `quantity` must
+     * be greater than 0 (400). The transfer's totals are not calculated again,
+     * and a line cannot be changed or removed afterwards.
+     *
      * @param string $name
      * @param float $quantity
      * @param string $transferId
@@ -2016,6 +2106,9 @@ class Punchout extends Service
     }
 
     /**
+     * Returns one transfer line with its quantity, prices and tax rate. An
+     * unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -2050,6 +2143,11 @@ class Punchout extends Service
     }
 
     /**
+     * Returns the records of carts handed back to external systems, one page at a
+     * time. Every column doubles as an exact-match query filter; an unknown query
+     * key is refused with 400 `unknown_filter`. A `limit` above 200 is read as
+     * 200.
+     *
      * @param ?int $limit
      * @param ?int $offset
      * @param ?string $order
@@ -2095,6 +2193,11 @@ class Punchout extends Service
     }
 
     /**
+     * Records a transfer by hand; nothing is handed back and no session is
+     * closed. The hand-back call records its own. `session_id` and `account_id`
+     * must exist (400), and a `correlation_key` or `external_id` already in use
+     * is refused with 409.
+     *
      * @param string $accountId
      * @param string $correlationKey
      * @param string $protocol
@@ -2209,6 +2312,10 @@ class Punchout extends Service
     }
 
     /**
+     * Returns one transfer with its correlation key, totals, payload and any
+     * missing fields. Its lines are listed separately, filtered by `transfer_id`.
+     * An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -2243,6 +2350,10 @@ class Punchout extends Service
     }
 
     /**
+     * Changes the fields the body names, for example the receiving system's
+     * `external_id` or a matched order. An `external_id` or `correlation_key`
+     * already in use is refused with 409. An unknown id answers 404.
+     *
      * @param string $id
      * @param ?string $accountId
      * @param ?string $cartId

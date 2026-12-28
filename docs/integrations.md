@@ -193,7 +193,7 @@ including the count of those still waiting. **
 | until | string | Only firings captured at or before this instant. Must not precede `since`. Must be a valid date. Must be a date after or equal to <code>since</code>. |  |
 | page | integer | Page number to retrieve (1-based). Defaults to 1. Must be at least 1. |  |
 | per_page | integer | Firings per page. Clamped to the configured maximum (100) rather than rejected. |  |
-| search | string |  |  |
+| search | string | Not accepted: missed firings are not searched by text. A request that sends a value is refused with 422. |  |
 
 
 ```http request
@@ -218,7 +218,7 @@ as "not loaded yet". **
 | until | string | Only firings captured at or before this instant. Must not precede `since`. Must be a valid date. Must be a date after or equal to <code>since</code>. |  |
 | page | integer | Page number to retrieve (1-based). Defaults to 1. Must be at least 1. |  |
 | per_page | integer | Firings per page. Clamped to the configured maximum (100) rather than rejected. |  |
-| search | string |  |  |
+| search | string | Not accepted: missed firings are not searched by text. A request that sends a value is refused with 422. |  |
 
 
 ```http request
@@ -883,10 +883,10 @@ and the total counts what the narrowing leaves. **
 | trigger_type | string | Restrict to runs started by this kind of trigger (manual, schedule, webhook, event). |  |
 | sort | string | Which order to read the list in (created_at, started_at, duration). Defaults to `created_at`. `duration` is the time between a run starting and finishing. A run the chosen column cannot describe — one that never started, or one still running — is listed last whichever direction is asked for. Ordering is always broken by the run id, so paging never repeats or loses a row. |  |
 | direction | string | Which way to read the order: `desc` (the default) or `asc`. |  |
-| workflow_id_query | string |  |  |
-| since | string |  |  |
-| until | string |  |  |
-| search | string |  |  |
+| workflow_id_query | string | Not accepted here: the path already names the workflow. A request that sends a value is refused with 422. |  |
+| since | string | Not accepted here. A request that sends a value is refused with 422. To narrow by time, use the tenant-wide run list and set its `workflow_id`. |  |
+| until | string | Not accepted here. A request that sends a value is refused with 422. To narrow by time, use the tenant-wide run list and set its `workflow_id`. |  |
+| search | string | Not accepted here. A request that sends a value is refused with 422. The tenant-wide run list searches by workflow name. |  |
 
 
 ```http request

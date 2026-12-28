@@ -332,6 +332,9 @@ class AdsSpend extends Service
     }
 
     /**
+     * Returns the imported spend of one ad campaign on one day, with its budget
+     * booking state. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

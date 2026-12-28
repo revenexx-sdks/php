@@ -9,6 +9,7 @@ class PreferenceUpdateResponseChannel implements JsonSerializable
     private static PreferenceUpdateResponseChannel $EMAIL;
     private static PreferenceUpdateResponseChannel $SMS;
     private static PreferenceUpdateResponseChannel $WHATSAPP;
+    private static PreferenceUpdateResponseChannel $PUSH;
 
     private string $value;
 
@@ -47,5 +48,12 @@ class PreferenceUpdateResponseChannel implements JsonSerializable
             self::$WHATSAPP = new PreferenceUpdateResponseChannel('whatsapp');
         }
         return self::$WHATSAPP;
+    }
+    public static function PUSH(): PreferenceUpdateResponseChannel
+    {
+        if (!isset(self::$PUSH)) {
+            self::$PUSH = new PreferenceUpdateResponseChannel('push');
+        }
+        return self::$PUSH;
     }
 }

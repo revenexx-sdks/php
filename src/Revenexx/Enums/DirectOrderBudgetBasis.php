@@ -7,6 +7,7 @@ use JsonSerializable;
 class DirectOrderBudgetBasis implements JsonSerializable
 {
     private static DirectOrderBudgetBasis $DISCOUNTED;
+    private static DirectOrderBudgetBasis $WITHCHARGES;
 
     private string $value;
 
@@ -31,5 +32,12 @@ class DirectOrderBudgetBasis implements JsonSerializable
             self::$DISCOUNTED = new DirectOrderBudgetBasis('discounted');
         }
         return self::$DISCOUNTED;
+    }
+    public static function WITHCHARGES(): DirectOrderBudgetBasis
+    {
+        if (!isset(self::$WITHCHARGES)) {
+            self::$WITHCHARGES = new DirectOrderBudgetBasis('with_charges');
+        }
+        return self::$WITHCHARGES;
     }
 }

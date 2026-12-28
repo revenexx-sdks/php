@@ -102,6 +102,8 @@ POST https://api.revenexx.com/v1/ads/spend
 GET https://api.revenexx.com/v1/ads/spend/{id}
 ```
 
+** Returns the imported spend of one ad campaign on one day, with its budget booking state. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

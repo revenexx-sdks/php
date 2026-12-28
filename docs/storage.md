@@ -20,7 +20,7 @@ Records only: no file content is returned — fetch bytes with
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| search | string |  |  |
+| search | string | Text to look for, anywhere in the original name, display name, alt text or description. |  |
 
 
 ```http request
@@ -97,7 +97,7 @@ to erase it and free the quota immediately. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 
 
 ```http request
@@ -114,7 +114,7 @@ visible here until `POST /assets/{id}/restore` brings it back. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 
 
 ```http request
@@ -134,7 +134,7 @@ upload a new asset. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 | alt_text | string |  |  |
 | description | string |  |  |
 | display_name | string |  |  |
@@ -157,7 +157,7 @@ delivery parameters `d=manifest|outline|page|thumb|text`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the PDF asset. |  |
 
 
 ```http request
@@ -176,7 +176,7 @@ answered and no second one starts. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the PDF asset. |  |
 
 
 ```http request
@@ -195,7 +195,7 @@ credential, mint a link with `POST /assets/{id}/sign` instead. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 
 
 ```http request
@@ -213,7 +213,7 @@ reversible variant. Requires the elevated (admin) tier. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 
 
 ```http request
@@ -234,7 +234,7 @@ served, not here. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 
 
 ```http request
@@ -252,7 +252,7 @@ nothing left to restore. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 
 
 ```http request
@@ -273,7 +273,7 @@ carries an unsigned delivery URL on its record and does not need this. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 | ttl_seconds | integer |  |  |
 
 
@@ -299,7 +299,7 @@ inline with `unpack`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the asset. |  |
 | keep_archive | boolean |  |  |
 | target_folder_id | string |  |  |
 
@@ -354,8 +354,8 @@ System folders cannot be deleted. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
-| recursive | boolean |  |  |
+| id | string | **Required** Id of the folder. |  |
+| recursive | boolean | `true` deletes the folder with everything beneath it. Without it, a folder that is not empty is refused with 409 `conflict`. |  |
 
 
 ```http request
@@ -373,7 +373,7 @@ Its contents are not included — list them with `GET /assets` and
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the folder. |  |
 
 
 ```http request
@@ -395,7 +395,7 @@ among its new siblings. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the folder. |  |
 | name | string |  |  |
 | parent_id | string |  |  |
 
@@ -462,7 +462,7 @@ Requires the elevated (admin) tier. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the sync rule. |  |
 
 
 ```http request
@@ -481,7 +481,7 @@ not whether it succeeded. What a run did is in
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the sync rule. |  |
 
 
 ```http request
@@ -501,7 +501,7 @@ Requires the elevated (admin) tier. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the sync rule. |  |
 | enabled | boolean |  |  |
 | options | array |  |  |
 | schedule | string |  |  |
@@ -527,7 +527,7 @@ up. Requires the elevated (admin) tier. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the sync rule. |  |
 
 
 ```http request
@@ -549,8 +549,8 @@ is an empty protocol, not a 404. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
-| runId | string | **Required**  |  |
+| id | string | **Required** Id of the sync rule. |  |
+| runId | string | **Required** Id of the run, the `run_id` of a sync history entry. |  |
 
 
 ```http request
@@ -574,7 +574,7 @@ nothing leaves one too. To read a single run whole instead, group by
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| rule_id | string |  |  |
+| rule_id | string | Only entries recorded by this sync rule. |  |
 | from | string | Only runs recorded at or after this instant. |  |
 | to | string | Only runs recorded at or before this instant. |  |
 
@@ -674,7 +674,7 @@ is `open` or `failed`. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the upload. |  |
 
 
 ```http request
@@ -691,7 +691,7 @@ being checked for viruses. `completed` carries the `asset_id`.
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the upload. |  |
 
 
 ```http request
@@ -708,7 +708,7 @@ again is safe, and on a `failed` upload it starts the scan again. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
+| id | string | **Required** Id of the upload. |  |
 
 
 ```http request
@@ -725,6 +725,6 @@ it. **
 
 | Field Name | Type | Description | Default |
 | --- | --- | --- | --- |
-| id | string | **Required**  |  |
-| number | integer | **Required**  |  |
+| id | string | **Required** Id of the upload. |  |
+| number | integer | **Required** Number of the part, from 1 to the `part_count` of the upload. A number outside that range is refused with 422 `part_out_of_range`. |  |
 

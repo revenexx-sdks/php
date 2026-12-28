@@ -1,3 +1,8 @@
+## v0.15.2
+
+No breaking changes. 1 new class, 32 new methods, 22 new optional fields, 21 new enums, 20 new enum
+cases, 4 compatible type changes.
+
 ## v0.15.1
 
 No breaking changes. 2 new methods.

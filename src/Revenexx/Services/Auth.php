@@ -16,6 +16,45 @@ class Auth extends Service
     }
 
     /**
+     * What a tenant's mobile app reads at its start, before anybody signs in:
+     * colours, start page, switches, texts, and the oldest version phones may
+     * still run. Public as a whole; needs no token. Send the ETag of the last
+     * answer as If-None-Match and 304 says that it still holds. Any client that
+     * is not the tenant's own answers 404. Rate-limited per IP.
+     *
+     * @throws RevenexxException
+     * @return array
+     */
+    public function authGetAppConfig(): array
+    {
+        $apiPath = str_replace(
+            [],
+            [],
+            '/v1/auth/app-config'
+        );
+
+        $apiQuery = [];
+
+        $apiParams = [];
+
+        $apiHeaders = [];
+        $apiHeaders['accept'] = 'application/json';
+
+        $apiResponse = $this->client->call(
+            Client::METHOD_GET,
+            $apiPath,
+            $apiHeaders,
+            $apiParams,
+            null,
+            $apiQuery
+        );
+
+        // A success response with no body (202, an empty 200) is no data.
+        return $apiResponse === '' ? [] : $apiResponse;
+
+    }
+
+    /**
      * Registers a push device for the signed-in person's sign-in with the
      * messaging service. The gateway adds the tenant, the client, the person and
      * the sign-in; the client sends only the device. Ending the sign-in removes

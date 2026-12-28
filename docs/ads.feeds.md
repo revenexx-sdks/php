@@ -27,6 +27,8 @@ GET https://api.revenexx.com/v1/ads/feed-refs
 POST https://api.revenexx.com/v1/ads/feed-refs
 ```
 
+** Names the product feed a market hands to a destination. `market`, `destination` and either `feed_id` or an http(s) `feed_url` are required, each refused with its own 400 code when missing or wrong. A market that already has a feed for the destination is refused with 409 `feed_exists`. The reference starts active, and the feed itself is not built or checked here. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -44,6 +46,8 @@ POST https://api.revenexx.com/v1/ads/feed-refs
 DELETE https://api.revenexx.com/v1/ads/feed-refs/{id}
 ```
 
+** Removes the feed reference for good; the feed itself is not touched. To switch a reference off and keep it, set `active: false`. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -55,6 +59,8 @@ DELETE https://api.revenexx.com/v1/ads/feed-refs/{id}
 GET https://api.revenexx.com/v1/ads/feed-refs/{id}
 ```
 
+** Returns one feed reference. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |
@@ -65,6 +71,8 @@ GET https://api.revenexx.com/v1/ads/feed-refs/{id}
 ```http request
 PUT https://api.revenexx.com/v1/ads/feed-refs/{id}
 ```
+
+** Changes the fields the body names. Another `market` or `destination` is refused with 400 `feed_fixed`. The result must still name the feed by `feed_id` or `feed_url` (400 `feed_source_required`), and a `feed_url` must be an http(s) address (400 `feed_url_invalid`). **
 
 ### Parameters
 

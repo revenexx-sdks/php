@@ -55,6 +55,8 @@ DELETE https://api.revenexx.com/v1/mailings/variants/{id}
 GET https://api.revenexx.com/v1/mailings/variants/{id}
 ```
 
+** Returns one A/B variant with its share, the content it overrides, whether it won and its figures. An empty override means the variant takes that value from the mailing. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

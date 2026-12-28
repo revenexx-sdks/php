@@ -210,6 +210,10 @@ class LoyaltyBonus extends Service
     }
 
     /**
+     * Returns one bonus agreement with its base, its frozen tiers, its state and
+     * the figures last computed (`computed_at`). Use the progress operation for
+     * the figures as of today. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
@@ -302,6 +306,12 @@ class LoyaltyBonus extends Service
     }
 
     /**
+     * Approves a calculated bonus and records who approved it and when. Unless
+     * the shop settings waive it, `receivables_cleared` must be true (409
+     * `receivables_unconfirmed`). Any other state than `calculated` is refused
+     * with 409 `not_calculated`. An approved agreement takes no more turnover. No
+     * money is paid by this call.
+     *
      * @param string $id
      * @param ?string $checkedBy
      * @param ?bool $receivablesCleared
@@ -394,6 +404,11 @@ class LoyaltyBonus extends Service
     }
 
     /**
+     * Forfeits a bonus that is calculated or approved. The state becomes
+     * `forfeited`, the bonus amount is set to 0 and the reason is kept. Without a
+     * `reason` the call is refused with 400 `reason_required`, and in any other
+     * state with 409 `not_calculated`.
+     *
      * @param string $id
      * @param string $reason
      * @param ?string $idempotencyKey
@@ -697,6 +712,9 @@ class LoyaltyBonus extends Service
     }
 
     /**
+     * Returns one turnover line of an agreement: its source, reference, signed
+     * amount and date. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array

@@ -28,6 +28,8 @@ GET https://api.revenexx.com/v1/journeys/enrollment-events
 GET https://api.revenexx.com/v1/journeys/enrollment-events/{id}
 ```
 
+** Returns one entry in the history of an enrollment: what happened, at which step, when and with what outcome. An unknown id answers 404. **
+
 ### Parameters
 
 | Field Name | Type | Description | Default |

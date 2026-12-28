@@ -185,6 +185,10 @@ class MailingsVariants extends Service
     }
 
     /**
+     * Returns one A/B variant with its share, the content it overrides, whether
+     * it won and its figures. An empty override means the variant takes that
+     * value from the mailing. An unknown id answers 404.
+     *
      * @param string $id
      * @throws RevenexxException
      * @return array
